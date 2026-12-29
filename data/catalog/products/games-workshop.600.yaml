@@ -401,14 +401,15 @@ products:
     gameSystems: [warhammer-40k]
     category: miniatures
     packaging: set
-    status: discontinued
-    basis: {status: archive, category: code, gameSystems: code}
+    status: suspected-discontinued
+    availability: in_stock
+    basis: {status: dropped, category: code, gameSystems: code}
     firstListed: '2018-08-23'
-    lastListed: '2018-11-29'
     priceGbp: 90.0
     priceDate: '2018-11-29'
-    url: https://web.archive.org/web/20181129205226/https://www.games-workshop.com/en-GB/Warhammer-40000-Tooth-Claw-2018-eng
-    evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Tooth-Claw-2018-eng]
+    url: https://tistaminis.com/products/warhammer-tooth-and-claw
+    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/products/57_127d9ccb-4f64-4584-893e-d874210268d6.jpg?v=1760191470
+    evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Tooth-Claw-2018-eng, ret-tistaminis:warhammer-tooth-and-claw]
   - id: games-workshop/60010199021
     name: Wake the Dead
     productCode: '60010199021'
@@ -1148,6 +1149,7 @@ products:
       - ret-gamenerdz:/warhammer-40k-kill-team-armageddon
       - ret-gamenerdz:/warhammer-40k-kill-team-armageddon-preorder
       - ret-radaddel:kill-team-armageddon-englisch
+      - ret-tistaminis:kill-team-armageddon
   - id: games-workshop/60010199084
     name: 'Kill Team: Exodite (English)'
     productCode: '60010199084'
@@ -1381,14 +1383,15 @@ products:
     category: miniatures
     packaging: set
     status: current
-    availability: out_of_stock
+    availability: in_stock
     basis: {status: maker, category: code, gameSystems: mapped}
     releaseDate: '2026-09-26'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-sons-of-behemat-brawlers-of-behemat
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_09_60010231001_ENGSonsOfBehematBrawlersOfBehemat01.jpg?v=1789177256
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/sons-of-behemat-brawlers-of-behemat-englisch-games-workshop-radaddel.webp?v=1789175303
     evidence:
       - mfr-gw-trade:60010231001
       - ret-gamenerdz:/warhammer-age-of-sigmar-sons-of-behemat-brawlers-of-behemat
+      - ret-radaddel:sons-of-behemat-brawlers-of-behemat-englisch
       - ret-tistaminis:age-of-sigmar-brawlers-of-behemat-pre-order
   - id: games-workshop/60010299005
     name: The Island of Blood
@@ -2726,8 +2729,10 @@ products:
     status: discontinued
     basis: {status: maker, category: code, gameSystems: code}
     firstListed: '2020-11-09'
+    lastListed: '2025-05-19'
     withdrawnDate: '2025-10-27'
-    evidence: [mfr-gw-trade:60010999005]
+    url: https://web.archive.org/web/20250519152955/https://wargameportal.com/products/blood-bowl-second-season-edition
+    evidence: [arc-wargameportal:/products/blood-bowl-second-season-edition, mfr-gw-trade:60010999005]
   - id: games-workshop/60010999007
     name: 'Blood Bowl: Dungeon Bowl (English)'
     productCode: '60010999007'

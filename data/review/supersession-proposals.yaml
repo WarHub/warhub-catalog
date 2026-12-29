@@ -1,145 +1,20 @@
 # Written by `warhub products`: which product took the place of which, by Games Workshop's registers of changed codes.
 # Look at a sample of `readyToPromote`, then copy it into `supersessions` of data/catalog/matches.yaml.
 summary:
-  ready: 9
+  ready: 0
   merged-with-survivor: 0
   conflicting: 1
   stale-register-row: 46
   contradicts-declared: 13
+  other-edition: 10
   retired-already-declared: 0
   unobserved-retired-code: 1
   regional-variant: 308
   same-code: 0
-  already-declared: 796
+  already-declared: 795
   surviving-entity-unresolved: 0
-readyToPromote:
-  games-workshop/01249999657: games-workshop/01249999669
-  games-workshop/02010199084: games-workshop/04010199084
-  games-workshop/02030213008: games-workshop/03030213008
-  games-workshop/03010199084: games-workshop/02010199084
-  games-workshop/03050199060: games-workshop/60050199060
-  games-workshop/04249999657: games-workshop/04249999669
-  games-workshop/60050599022: games-workshop/60050599036
-  games-workshop/60050799011: games-workshop/99120199133
-  games-workshop/60249999622: games-workshop/60249999621
+readyToPromote: {}
 proposals:
-  - bucket: ready
-    manufacturer: games-workshop
-    retiredCode: '01249999657'
-    retiredEan: '5011921263936'
-    retiredSsc: WD08-01
-    survivingSsc: WD08-01
-    retiredEntity: games-workshop/01249999657
-    survivingEntity: games-workshop/01249999669
-    survivingCode: '01249999669'
-    survivingName: White Dwarf 527 (Aug-26) (Français)
-    survivingEan: '5011921264063'
-    changedOn: '2026-08-21'
-    assertedBy: mfr-gw-trade:01249999669
-  - bucket: ready
-    manufacturer: games-workshop
-    retiredCode: '02010199084'
-    retiredEan: '5011921272396'
-    retiredSsc: 103-17
-    survivingSsc: 103-17
-    retiredEntity: games-workshop/02010199084
-    survivingEntity: games-workshop/04010199084
-    survivingCode: '04010199084'
-    survivingName: 'Kill Team: Exoditen (Deutsch)'
-    survivingEan: '5011921272419'
-    changedOn: '2026-08-28'
-    assertedBy: mfr-gw-trade:04010199084
-  - bucket: ready
-    manufacturer: games-workshop
-    retiredCode: '02030213008'
-    retiredEan: '9781804577370'
-    retiredSsc: 95-03
-    survivingSsc: 95-03
-    retiredEntity: games-workshop/02030213008
-    survivingEntity: games-workshop/03030213008
-    survivingCode: '03030213008'
-    survivingName: 'Tomo de Batalla: Ogor Mawtribes (Español)'
-    survivingEan: '9781804577387'
-    changedOn: '2026-08-14'
-    assertedBy: mfr-gw-trade:03030213008
-  - bucket: ready
-    manufacturer: games-workshop
-    retiredCode: '03010199084'
-    retiredEan: '5011921272402'
-    retiredSsc: 103-17
-    survivingSsc: 103-17
-    retiredEntity: games-workshop/03010199084
-    survivingEntity: games-workshop/02010199084
-    survivingCode: '02010199084'
-    survivingName: 'Kill Team: Esoditi (Italiano)'
-    survivingEan: '5011921272396'
-    changedOn: '2026-08-21'
-    assertedBy: mfr-gw-trade:02010199084
-  - bucket: ready
-    manufacturer: games-workshop
-    retiredCode: '03050199060'
-    retiredEan: '5011921252701'
-    retiredSsc: 102-63
-    survivingSsc: 102-63
-    retiredEntity: games-workshop/03050199060
-    survivingEntity: games-workshop/60050199060
-    survivingCode: '60050199060'
-    survivingName: 'Kill Team: Approved Ops Cards 2025 (English)'
-    survivingEan: '5011921252671'
-    changedOn: '2026-07-24'
-    assertedBy: mfr-gw-trade:60050199060
-  - bucket: ready
-    manufacturer: games-workshop
-    retiredCode: '04249999657'
-    retiredEan: '5011921264544'
-    retiredSsc: WD08-04
-    survivingSsc: WD08-04
-    retiredEntity: games-workshop/04249999657
-    survivingEntity: games-workshop/04249999669
-    survivingCode: '04249999669'
-    survivingName: White Dwarf 527 (Aug-26) (Deutsch)
-    survivingEan: '5011921264728'
-    changedOn: '2026-08-21'
-    assertedBy: mfr-gw-trade:04249999669
-  - bucket: ready
-    manufacturer: games-workshop
-    retiredCode: '60050599022'
-    retiredEan: '5011921213658'
-    retiredSsc: 301-19
-    survivingSsc: 301-19
-    retiredEntity: games-workshop/60050599022
-    survivingEntity: games-workshop/60050599036
-    survivingCode: '60050599036'
-    survivingName: 'Necromunda: Core Gang Tactics Cards'
-    survivingEan: '5011921282074'
-    changedOn: '2026-07-24'
-    assertedBy: mfr-gw-trade:60050599036
-  - bucket: ready
-    manufacturer: games-workshop
-    retiredCode: '60050799011'
-    retiredEan: '5011921219179'
-    retiredSsc: 109-31
-    survivingSsc: 66-72
-    retiredEntity: games-workshop/60050799011
-    survivingEntity: games-workshop/99120199133
-    survivingCode: '99120199133'
-    survivingName: 'Warhammer 40,000: Void War Bases'
-    survivingEan: '5011921232949'
-    changedOn: '2024-09-02'
-    assertedBy: mfr-gw-trade:99120199133
-  - bucket: ready
-    manufacturer: games-workshop
-    retiredCode: '60249999622'
-    retiredEan: '5011921189342'
-    retiredSsc: WD08-60
-    survivingSsc: WD08-60
-    retiredEntity: games-workshop/60249999622
-    survivingEntity: games-workshop/60249999621
-    survivingCode: '60249999621'
-    survivingName: White Dwarf 479 (Aug-22) (English)
-    survivingEan: '5011921189335'
-    changedOn: '2022-09-12'
-    assertedBy: mfr-gw-trade:60249999621
   - bucket: conflicting
     manufacturer: games-workshop
     retiredCode: '99120207141'
@@ -920,6 +795,136 @@ proposals:
     survivingEan: '5011921084838'
     changedOn: '2020-11-16'
     assertedBy: mfr-gw-trade:99120999001
+  - bucket: other-edition
+    manufacturer: games-workshop
+    retiredCode: '01249999657'
+    retiredEan: '5011921263936'
+    retiredSsc: WD08-01
+    survivingSsc: WD08-01
+    retiredEntity: games-workshop/01249999657
+    survivingEntity: games-workshop/01249999669
+    survivingCode: '01249999669'
+    survivingName: White Dwarf 527 (Aug-26) (Français)
+    survivingEan: '5011921264063'
+    changedOn: '2026-08-21'
+    assertedBy: mfr-gw-trade:01249999669
+  - bucket: other-edition
+    manufacturer: games-workshop
+    retiredCode: '02010199084'
+    retiredEan: '5011921272396'
+    retiredSsc: 103-17
+    survivingSsc: 103-17
+    retiredEntity: games-workshop/02010199084
+    survivingEntity: games-workshop/04010199084
+    survivingCode: '04010199084'
+    survivingName: 'Kill Team: Exoditen (Deutsch)'
+    survivingEan: '5011921272419'
+    changedOn: '2026-08-28'
+    assertedBy: mfr-gw-trade:04010199084
+  - bucket: other-edition
+    manufacturer: games-workshop
+    retiredCode: '02030213008'
+    retiredEan: '9781804577370'
+    retiredSsc: 95-03
+    survivingSsc: 95-03
+    retiredEntity: games-workshop/02030213008
+    survivingEntity: games-workshop/03030213008
+    survivingCode: '03030213008'
+    survivingName: 'Tomo de Batalla: Ogor Mawtribes (Español)'
+    survivingEan: '9781804577387'
+    changedOn: '2026-08-14'
+    assertedBy: mfr-gw-trade:03030213008
+  - bucket: other-edition
+    manufacturer: games-workshop
+    retiredCode: '02040299080'
+    retiredEan: '9781788266017'
+    retiredSsc: 111-23
+    survivingSsc: 111-23
+    retiredEntity: games-workshop/02040299080
+    survivingEntity: games-workshop/60040299107
+    survivingCode: '60040299107'
+    survivingName: 'Age of Sigmar: Warcry Core Book (English)'
+    survivingEan: '9781839060878'
+    changedOn: '2021-05-10'
+    assertedBy: mfr-gw-trade:60040299107
+  - bucket: other-edition
+    manufacturer: games-workshop
+    retiredCode: '02050199040'
+    retiredEan: '5011921141142'
+    retiredSsc: 40-14
+    survivingSsc: 40-14
+    retiredEntity: games-workshop/02050199040
+    survivingEntity: games-workshop/60050199040
+    survivingCode: '60050199040'
+    survivingName: 'Battlezone Manufactorum: Datasheet Cards (English)'
+    survivingEan: '5011921141128'
+    changedOn: '2021-01-18'
+    assertedBy: mfr-gw-trade:60050199040
+  - bucket: other-edition
+    manufacturer: games-workshop
+    retiredCode: '03010199084'
+    retiredEan: '5011921272402'
+    retiredSsc: 103-17
+    survivingSsc: 103-17
+    retiredEntity: games-workshop/03010199084
+    survivingEntity: games-workshop/02010199084
+    survivingCode: '02010199084'
+    survivingName: 'Kill Team: Esoditi (Italiano)'
+    survivingEan: '5011921272396'
+    changedOn: '2026-08-21'
+    assertedBy: mfr-gw-trade:02010199084
+  - bucket: other-edition
+    manufacturer: games-workshop
+    retiredCode: '03050199060'
+    retiredEan: '5011921252701'
+    retiredSsc: 102-63
+    survivingSsc: 102-63
+    retiredEntity: games-workshop/03050199060
+    survivingEntity: games-workshop/60050199060
+    survivingCode: '60050199060'
+    survivingName: 'Kill Team: Approved Ops Cards 2025 (English)'
+    survivingEan: '5011921252671'
+    changedOn: '2026-07-24'
+    assertedBy: mfr-gw-trade:60050199060
+  - bucket: other-edition
+    manufacturer: games-workshop
+    retiredCode: '04249999657'
+    retiredEan: '5011921264544'
+    retiredSsc: WD08-04
+    survivingSsc: WD08-04
+    retiredEntity: games-workshop/04249999657
+    survivingEntity: games-workshop/04249999669
+    survivingCode: '04249999669'
+    survivingName: White Dwarf 527 (Aug-26) (Deutsch)
+    survivingEan: '5011921264728'
+    changedOn: '2026-08-21'
+    assertedBy: mfr-gw-trade:04249999669
+  - bucket: other-edition
+    manufacturer: games-workshop
+    retiredCode: '60050799011'
+    retiredEan: '5011921219179'
+    retiredSsc: 109-31
+    survivingSsc: 66-72
+    retiredEntity: games-workshop/60050799011
+    survivingEntity: games-workshop/99120199133
+    survivingCode: '99120199133'
+    survivingName: 'Warhammer 40,000: Void War Bases'
+    survivingEan: '5011921232949'
+    changedOn: '2024-09-02'
+    assertedBy: mfr-gw-trade:99120199133
+  - bucket: other-edition
+    manufacturer: games-workshop
+    retiredCode: '60249999622'
+    retiredEan: '5011921189342'
+    retiredSsc: WD08-60
+    survivingSsc: WD08-60
+    retiredEntity: games-workshop/60249999622
+    survivingEntity: games-workshop/60249999621
+    survivingCode: '60249999621'
+    survivingName: White Dwarf 479 (Aug-22) (English)
+    survivingEan: '5011921189335'
+    changedOn: '2022-09-12'
+    assertedBy: mfr-gw-trade:60249999621
   - bucket: unobserved-retired-code
     manufacturer: games-workshop
     retiredCode: '9923999910404'
@@ -4952,19 +4957,6 @@ proposals:
     assertedBy: mfr-gw-trade:01040299156
   - bucket: already-declared
     manufacturer: games-workshop
-    retiredCode: '02040299080'
-    retiredEan: '9781788266017'
-    retiredSsc: 111-23
-    survivingSsc: 111-23
-    retiredEntity: games-workshop/02040299080
-    survivingEntity: games-workshop/60040299107
-    survivingCode: '60040299107'
-    survivingName: 'Age of Sigmar: Warcry Core Book (English)'
-    survivingEan: '9781839060878'
-    changedOn: '2021-05-10'
-    assertedBy: mfr-gw-trade:60040299107
-  - bucket: already-declared
-    manufacturer: games-workshop
     retiredCode: '02040299086'
     retiredEan: '9781839063961'
     retiredSsc: 80-02
@@ -4976,19 +4968,6 @@ proposals:
     survivingEan: '9781804573648'
     changedOn: '2024-07-05'
     assertedBy: mfr-gw-trade:02040299156
-  - bucket: already-declared
-    manufacturer: games-workshop
-    retiredCode: '02050199040'
-    retiredEan: '5011921141142'
-    retiredSsc: 40-14
-    survivingSsc: 40-14
-    retiredEntity: games-workshop/02050199040
-    survivingEntity: games-workshop/60050199040
-    survivingCode: '60050199040'
-    survivingName: 'Battlezone Manufactorum: Datasheet Cards (English)'
-    survivingEan: '5011921141128'
-    changedOn: '2021-01-18'
-    assertedBy: mfr-gw-trade:60050199040
   - bucket: already-declared
     manufacturer: games-workshop
     retiredCode: '03040299086'
@@ -5262,6 +5241,19 @@ proposals:
     survivingEan: '9781804575840'
     changedOn: '2025-05-23'
     assertedBy: mfr-gw-trade:60040299160
+  - bucket: already-declared
+    manufacturer: games-workshop
+    retiredCode: '60050599022'
+    retiredEan: '5011921213658'
+    retiredSsc: 301-19
+    survivingSsc: 301-19
+    retiredEntity: games-workshop/60050599022
+    survivingEntity: games-workshop/60050599036
+    survivingCode: '60050599036'
+    survivingName: 'Necromunda: Core Gang Tactics Cards'
+    survivingEan: '5011921282074'
+    changedOn: '2026-07-24'
+    assertedBy: mfr-gw-trade:60050599036
   - bucket: already-declared
     manufacturer: games-workshop
     retiredCode: '99070101002'

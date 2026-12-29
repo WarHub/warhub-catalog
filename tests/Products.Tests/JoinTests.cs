@@ -12,12 +12,12 @@ public class JoinTests
         {
             Rows =
             [
-                Row("maker:1", "Knight", "IW-001", Ean(1)), Row("shop:1", "Knights", "iw-001"), Row("shop:2", "Ritter", "77", Ean(1)), Row("shop:3", "Squire", "IW-002"), Row("store:3", "Squire", ean: Ean(3)),
+                Row("maker:1", "Knight", "IW-001", Ean(1)), Row("shop:1", "Knights", "iw-001"), Row("shop:2", "Ritter", "77", Ean(1)), Row("shop:3", "Squire", "IW-002"), Row("store:3", "Page", ean: Ean(3)),
                 Row("archive:3", "Knappe", ean: Ean(3)), Row("shop:5", "Tree", "IW-001", maker: "oak"),
                 Row("paints:6", "Knight Red", "IW-001"), // is in the other catalog
             ],
         };
-        Assert.Equal(["iron/IW-001: maker:1 shop:1 shop:2", "iron/IW-002: shop:3", "iron/squire: archive:3 store:3", "oak/tree: shop:5"], small.Groups);
+        Assert.Equal(["iron/IW-001: maker:1 shop:1 shop:2", "iron/IW-002: shop:3", "iron/page: archive:3 store:3", "oak/tree: shop:5"], small.Groups);
         Assert.Empty(small.Remarks);
     }
 
@@ -196,13 +196,13 @@ public class JoinTests
                 Row("shop:other", "Page", ean: Ean(3), hints: "{tags: IW-003}"), Row("maker:2", "Horse", "IW-003", Ean(4)), // and here the code has another barcode
                 Row("shop:fits", "Mule", ean: Ean(5), hints: "{tags: IW-005}"),
                 Row("shop:two-a", "Ox", ean: Ean(6), hints: "{tags: IW-006}"), Row("shop:two-b", "Cow", ean: Ean(6), hints: "{tags: IW-007}"), // two codes for one barcode
-                Row("maker:8", "Dog", "IW-008"), Row("shop:three-a", "Dog", ean: Ean(8), hints: "{tags: IW-008}"), Row("shop:three-b", "Cat", ean: Ean(9), hints: "{tags: IW-008}"), // two barcodes for one code
+                Row("maker:8", "Dog", "IW-008"), Row("shop:three-a", "Hound", ean: Ean(8), hints: "{tags: IW-008}"), Row("shop:three-b", "Cat", ean: Ean(9), hints: "{tags: IW-008}"), // two barcodes for one code
             ],
         };
         small.Sources["shop"] = small.Sources["shop"] with { CodeFromHint = "tags" };
         Assert.Equal(
         [
-            "iron/IW-002: maker:1 shop:taken", "iron/IW-003: maker:2", "iron/IW-005: shop:fits", "iron/IW-008: maker:8", "iron/cat: shop:three-b", "iron/dog: shop:three-a", "iron/ox: shop:two-a shop:two-b", "iron/page: shop:other",
+            "iron/IW-002: maker:1 shop:taken", "iron/IW-003: maker:2", "iron/IW-005: shop:fits", "iron/IW-008: maker:8", "iron/cat: shop:three-b", "iron/hound: shop:three-a", "iron/ox: shop:two-a shop:two-b", "iron/page: shop:other",
         ], small.Groups);
         Assert.Empty(small.Remarks);
     }
@@ -483,17 +483,50 @@ public class JoinTests
         Observation[] rows =
         [
             Row("maker:1", "Knight", "IW-001", seen: "2020-01-01/2020-02-01"), Row("maker:2", "Knight", "IW-002", seen: "2020-03-01/2020-12-01"), Row("shop:1", "KNIGHT!", seen: $"2020-01-10/{lastSeen}"),
-            Row("maker:3", "Squire", "IW-003"), Row("shop:2", "Squire"), Row("shop:3", "Squire", maker: "oak"), Row("shop:4", "Squire", ean: Ean(1)),
+            Row("maker:3", "Squire", "IW-003"), Row("shop:2", "Squire"), Row("shop:3", "Squire", maker: "oak"),
             Row("store:2", "Knight", "IW-002", seen: "2020-06-01/2020-12-01"), Row("store:3", "Knappe", "IW-003"), Row("shop:5", "Knappe"),
         ];
         var small = new Small { Rows = rows, Matches = "supersessions: {iron/IW-001: iron/IW-002}" };
         Assert.Equal(code ?? "none", small.Products.Single(product => product.Evidence.Contains("shop:1", StringComparer.Ordinal)).ProductCode ?? "none");
         Assert.Equal(["maker:3", "shop:2", "shop:5", "store:3"], small["iron/IW-003"].Evidence);
-        Assert.Equal(["shop:4"], small["iron/squire"].Evidence);
         Assert.Equal(code is null ? ["{'type':'ambiguous-join','name':'KNIGHT!','keys':['shop:1'],'candidates':['iron/IW-001','iron/IW-002']}"] : [], small.Remarks);
 
         // Two products that are no releases of each other: the day says nothing.
         Assert.Contains("ambiguous-join", new Small { Rows = rows }.Remarks.Single(), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("Squire", "Squire", true)]
+    [InlineData("War: Squire", "Squire", true)] // one shop writes the game before the name
+    [InlineData("Squire", "War: Squire", true)]
+    [InlineData("Ironworks War Squire", "War - Squire", true)] // or the maker as well
+    [InlineData("War: Squire", "Other: Squire", false)]
+    [InlineData("Squire of War", "Squire", false)]
+    public void The_game_and_the_maker_before_a_name_are_no_part_of_it(string name, string coded, bool isOne)
+        => Assert.Equal(isOne ? 1 : 2, new Small { Rows = [Row("maker:1", coded, "IW-001"), Row("shop:1", name)] }.Products.Count);
+
+    [Fact]
+    public void Of_two_products_a_row_is_the_one_that_is_written_alike()
+    {
+        var small = new Small { Rows = [Row("maker:1", "War: Dice", "IW-001"), Row("maker:2", "Other: Dice", "IW-002"), Row("maker:3", "Dice", "IW-003"), Row("shop:1", "Other: Dice"), Row("shop:2", "Dice")] };
+        Assert.Equal(["iron/IW-001: maker:1", "iron/IW-002: maker:2 shop:1", "iron/IW-003: maker:3 shop:2"], small.Groups);
+        Assert.Empty(small.Remarks);
+    }
+
+    [Fact]
+    public void A_row_with_a_barcode_joins_by_name_only_what_has_none()
+    {
+        var small = new Small
+        {
+            Rows =
+            [
+                Row("maker:1", "Knight", "IW-001"), Row("shop:1", "Knight", ean: Ean(1)), Row("store:1", "Knight", ean: Ean(1)),
+                Row("maker:2", "Squire", "IW-002", ean: Ean(2)), Row("shop:2", "Squire", ean: Ean(3)), // another release
+                Row("maker:3", "Page", "IW-003"), Row("shop:3", "Page", ean: Ean(4)), Row("store:3", "War: Page", ean: Ean(5)), // which of the two is it?
+            ],
+        };
+        Assert.Equal(["iron/IW-001: maker:1 shop:1 store:1", "iron/IW-002: maker:2", "iron/IW-003: maker:3", "iron/page: shop:3", "iron/squire: shop:2", "iron/war-page: store:3"], small.Groups);
+        Assert.Equal(Ean(1), small["iron/IW-001"].Ean);
     }
 
     [Fact]

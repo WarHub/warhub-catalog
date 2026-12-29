@@ -26,10 +26,83 @@
 # change, an edition-content change, or a premium/limited-variant line make them DISTINCT products
 # with no lineage at all.
 joins:
+  # Pages of shops without the maker's number, for the box that has the same name in other words, the same price and
+  # days, and a barcode that fits: Games Workshop's rise with time (2026-12-29).
+  'ret-radaddel:warpaints-air-most-wanted': army-painter/AW8004
+  'ret-radaddel:star-wars-legion-arc-troopers': atomic-mass-games/SWQ133
+  'ret-radaddel:star-wars-legion-attack-dice-pack': atomic-mass-games/SWQ131
+  'ret-radaddel:star-wars-legion-defense-dice-pack': atomic-mass-games/SWQ132
+  'ret-radaddel:star-wars-legion-customizable-jedi-general-knight': atomic-mass-games/SWQ20
+  'ret-radaddel:star-wars-legion-fleet-troopers': atomic-mass-games/SWQ197
+  'ret-radaddel:star-wars-legion-galactic-battlefield-terrain-starter-set': atomic-mass-games/SWQ163
+  'ret-radaddel:star-wars-legion-hondo-ohnaka-and-weequay-pirates': atomic-mass-games/SWQ45
+  'ret-radaddel:star-wars-legion-logray-wicket-1': atomic-mass-games/SWL110
+  'ret-radaddel:star-wars-legion-the-bad-batch': atomic-mass-games/SWQ90
+  'ret-radaddel:star-wars-legion-tx-130-saber-tank': atomic-mass-games/SWQ27
+  'ret-radaddel:star-wars-shatterpoint-not-accepting-surrenders-squad': atomic-mass-games/SWP28
+  'ret-radaddel:star-wars-shatterpoint-plans-and-preparation-squad-pack': atomic-mass-games/SWP04
+  'ret-radaddel:colour-forge-spray-ashen-grey-500ml-signature-series': colour-forge/57578
+  'ret-radaddel:colour-forge-spray-dead-animal-bits-500ml-signature-series': colour-forge/57579
+  'ret-radaddel:colour-forge-spray-midwinter-ice-500ml-signature-series': colour-forge/57580
+  'ret-radaddel:colour-forge-spray-peachy-peach-500ml-signature-series': colour-forge/57581
+  'ret-radaddel:colour-forge-spray-siege-armour-500ml-signature-series': colour-forge/57582
+  'ret-radaddel:colour-forge-spray-reliquary-red-500ml-signature-series': colour-forge/57583
+  'ret-radaddel:colour-forge-spray-rogue-pink-500ml-signature-series': colour-forge/57584
+  'ret-radaddel:colour-forge-spray-valrak-yellow-500ml-signature-series': colour-forge/57585
+  # A box for 25 EUR. The one of that name, `280756`, is a single figure for half of that.
+  'ret-radaddel:varangian-guard': corvus-belli/varangian-guard
+  'ret-radaddel:yuan-yuan': corvus-belli/280785
+  'arc-wargameportal:/products/blood-bowl-second-season-edition': games-workshop/60010999005
+  'arc-wargameportal:/products/citadel-plastic-glue': games-workshop/99219999037
+  'ret-gamenerdz:/old-warhammer-40k-craftworlds-wraithlord': games-workshop/99120104054
+  'ret-gamenerdz:/old-warhammer-age-of-sigmar-hedonites-of-slaanesh-dexcessa-the-talon-of-slaanesh': games-workshop/99129915059
+  'ret-gamenerdz:/warhammer-40k-apocalypse': games-workshop/60220199015
+  'ret-gamenerdz:/warhammer-40k-apocalypse-aeldari-datasheet-cards': games-workshop/60220104022
+  'ret-gamenerdz:/warhammer-40k-apocalypse-astra-militarum-datasheet-cards': games-workshop/60220105016
+  'ret-gamenerdz:/warhammer-40k-apocalypse-chaos-daemons-datasheet-cards': games-workshop/60220115004
+  'ret-gamenerdz:/warhammer-40k-apocalypse-chaos-space-marines-datasheet-cards': games-workshop/60220102021
+  'ret-gamenerdz:/warhammer-40k-apocalypse-necrons-datasheet-cards': games-workshop/60220110025
+  'ret-gamenerdz:/warhammer-40k-apocalypse-orks-datasheet-cards': games-workshop/60220103026
+  'ret-gamenerdz:/warhammer-40k-apocalypse-tau-empire-datasheet-cards': games-workshop/60220113027
+  'ret-gamenerdz:/warhammer-40k-apocalypse-tyranids-genestealer-cults-datasheet-cards': games-workshop/60220106003
+  'ret-gamenerdz:/warhammer-40k-astra-militarum-cadian-heavy-weapon-squad': games-workshop/99120105079
+  'ret-gamenerdz:/warhammer-40k-datacards-genestealer-cults': games-workshop/60220117002
+  'ret-radaddel:citadel-water-pot': games-workshop/99229999171
+  'ret-radaddel:khazalite-holds-magmic-fyrd-spearhead': games-workshop/99120205084
+  'ret-radaddel:maggotkin-of-nurgle-faction-pack-englisch': games-workshop/60050201011
+  'ret-radaddel:skaven-schriftrollenkarten-deutsch': games-workshop/04050206002
+  'ret-radaddel:sons-of-behemat-battletome-englisch': games-workshop/60030231001
+  'ret-radaddel:sons-of-behemat-brawlers-of-behemat-englisch': games-workshop/60010231001
+  'ret-radaddel:sons-of-behemat-dice-set': games-workshop/99220231001
+  'ret-radaddel:sons-of-behemat-kriegsbuch-deutsch': games-workshop/04030231001
+  'ret-radaddel:sons-of-behemat-schriftrollenkarten-deutsch': games-workshop/04050231001
+  'ret-radaddel:space-marines-command-pack-englisch': games-workshop/60050101028
+  'ret-radaddel:space-marines-dice-set': games-workshop/99220101041
+  'ret-radaddel:space-marines-kommandoset-deutsch': games-workshop/04050101028
+  'ret-radaddel:the-infinite-and-the-divine-hb-englisch': games-workshop/60040181504
+  'ret-radaddel:the-lords-of-silence-hb-englisch': games-workshop/the-lords-of-silence-hb
+  'ret-radaddel:the-relentless-dead-pb-englisch': games-workshop/60100181556
+  'ret-radaddel:the-sundering-pb-englisch': games-workshop/60102781006
+  'ret-radaddel:the-wicked-and-the-warped-hb-englisch': games-workshop/60040181452
+  'ret-radaddel:tomb-kings-of-khemri-dice-set': games-workshop/99222717002
+  'ret-radaddel:underhive-journal-escher-house-of-blades-englisch': games-workshop/60040599052
+  'ret-radaddel:underhive-journal-goliath-house-of-chains-englisch': games-workshop/60040599053
+  'ret-radaddel:voice-of-command-hb-englisch': games-workshop/60040181469
+  'ret-radaddel:witch-hunters-the-omnibus-pb-englisch': games-workshop/60100281334
+  'ret-tistaminis:kill-team-datacards-farstalker-kinband-pre-order': games-workshop/60050113006
+  'ret-tistaminis:warhammer-broken-realms-belakor': games-workshop/60040299091
+  'ret-tistaminis:white-dwarf-517-oct-25-pre-order': games-workshop/60249999659
+  'ret-tistaminis:white-dwarf-518-nov-25-pre-order': games-workshop/60249999660
+  'ret-tistaminis:white-dwarf-529-oct-26-pre-order': games-workshop/60249999671
+  'ret-tistaminis:white-dwarf-531-dec-26': games-workshop/60249999673
+  'ret-radaddel:konflikt-47-invasion-amerika-englisch': warlord-games/451010005
+  # The name is that of another box, and these are not it, by the day or the barcode (2026-12-29).
+  'arc-wargameportal:/products/citadel-woods': games-workshop/citadel-woods
+  'ret-gamenerdz:/warhammer-40k-codex-adepta-sororitas': games-workshop/warhammer-40k-codex-adepta-sororitas
+  'ret-tistaminis:warhammer-40k-space-marines-paint-set': games-workshop/warhammer-40-000-space-marines-paint-set
   # One page of the maker's shop that the old import and today's reader have under two titles, and without a
   # number. The old id does not move when the title changes again (2026-12-25).
   'mfr-cmon:a-song-of-ice-fire-tactics-cmon-play': cmon/a-song-of-ice-fire-tactics-cmon-play
-  'mfr-cmon:frozen-shore-bear-riders': cmon/CMNSIF414
   'mfr-wyrd-store:outcast-t-shirt': wyrd-games/outcast-t-shirt
   'mfr-wyrd-store:red-guild-t-shirt': wyrd-games/guild-t-shirt
   'mfr-wyrd-store:tos-abyssinia-t-shirt': wyrd-games/tos-abyssinia-t-shirt
@@ -44,10 +117,7 @@ joins:
   'mfr-manticgames:539221': mantic-games/heroes-of-reach-bundle
   # Listings of Corvus Belli's boxes without its number, by the maker's own title (2026-12-25). Radaddel's two N5
   # books are the English ones, by title and tag; their barcodes are the next after those other shops state.
-  'legacy-catalog:corvus-belli/aristeia/general/all-in-one-aristeia-core-prime-time-bundle': corvus-belli/CBARI50
-  'mfr-corvus-belli:aristeia:all-in-one-aristeia-core-prime-time-bundle': corvus-belli/CBARI50
   'ret-gamenerdz:/infinity-essentials-start-here-jsa-panoceania-2-player-starter-set': corvus-belli/280057
-  'ret-radaddel:aleph-marut-tag-pack': corvus-belli/280893
   'ret-radaddel:essentials-start-here-en': corvus-belli/280057
   'ret-radaddel:infinity-aftermath-graphic-novel-limited-edition-en': corvus-belli/288003
   'ret-radaddel:infinity-n5-en': corvus-belli/287703
@@ -63,44 +133,19 @@ joins:
   # barcode of two of them. The four Bolton boxes have a page as Neutral, whose numbers they carry, and one since
   # 2024 as Bolton, with the same picture. Only a page for one edition is here: where Marvel United has a
   # Kickstarter and a shop edition and Game Nerdz has the first alone, the page has no number.
-  'mfr-cmon:broken-compass-adventure-journal': cmon/CMNAMGBKN001
-  'mfr-cmon:army-of-the-dead-a-zombicide-game': cmon/CMNATD001
-  'mfr-cmon:bloodborne-the-board-game': cmon/CMNBBE001
   'mfr-cmon:chalice-dungeon': cmon/CMNBBE002
   'mfr-cmon:hunters-dream': cmon/CMNBBE003
   'mfr-cmon:forsaken-cainhurst-castle': cmon/CMNBBE004
   'mfr-cmon:forbidden-woods': cmon/CMNBBE005
-  'mfr-cmon:bloodborne-the-card-game': cmon/CMNBBN001
   'mfr-cmon:the-hunters-nightmare': cmon/CMNBBN002
-  'mfr-cmon:bug-hunt': cmon/CMNBGH001
-  'mfr-cmon:broken-compass-narrator-accessory-kit': cmon/CMNBKN006
-  'mfr-cmon:classic-art': cmon/CMNCLA001
-  'mfr-cmon:cyberpunk-2077-gangs-of-night-city': cmon/CMNCPG001
-  'mfr-cmon:dceased': cmon/CMNDCS002
   'mfr-cmon:dc-super-heroes-united': cmon/CMNDCU002
-  'mfr-cmon:cthulhu-dark-providence': cmon/CMNDKP001
-  'mfr-cmon:dream-on': cmon/CMNDRM001
-  'mfr-cmon:dune-war-for-arrakis': cmon/CMNDUN001
-  'mfr-cmon:ethnos-2nd-edition': cmon/CMNETN001
-  'mfr-cmon:gizmos-second-edition': cmon/CMNGIZ002
-  'mfr-cmon:god-of-war-the-card-game': cmon/CMNGOW001
-  'mfr-cmon:the-grizzled-at-your-orders': cmon/CMNGRZ002
   'mfr-cmon:kick-ass': cmon/CMNKKS001
-  'mfr-cmon:looney-tunes-mayhem': cmon/CMNLTM001
-  'mfr-cmon:massive-darkness-2-hellscape': cmon/CMNMD015
-  'mfr-cmon:heavenfall': cmon/CMNMD016
   'mfr-cmon:feyfolk': cmon/CMNMD017
   'mfr-cmon:bards-tinkerers-vs-metal-angel': cmon/CMNMD018
   'mfr-cmon:necromancers-vs-paragon': cmon/CMNMD019
-  'mfr-cmon:gates-of-hell': cmon/CMNMD020
-  'mfr-cmon:upgrade-pack': cmon/CMNMD021
   'mfr-cmon:original-tiles-pack': cmon/CMNMD111
-  'mfr-cmon:modern-art': cmon/CMNMDA001
-  'mfr-cmon:metal-gear-solid-the-board-game': cmon/CMNMGS001
-  'mfr-cmon:side-quest': cmon/CMNMKD002
   'mfr-cmon:cthulhu': cmon/CMNMKD003
   'mfr-cmon:board-silly': cmon/CMNMKD004
-  'mfr-cmon:monolyth': cmon/CMNMNL001
   'mfr-cmon:rise-of-the-black-panther': cmon/CMNMUN002
   'mfr-cmon:guardians-of-the-galaxy-remix': cmon/CMNMUN005
   'mfr-cmon:gold-team': cmon/CMNMUN013
@@ -108,83 +153,33 @@ joins:
   'mfr-cmon:marvel-united-multiverse': cmon/CMNMUN016
   'mfr-cmon:marvel-zombies-a-zombicide-game': cmon/CMNMZB002
   'mfr-cmon:x-men-resistance': cmon/CMNMZB003
-  'mfr-cmon:fantastic-4-under-siege': cmon/CMNMZB004
-  'mfr-cmon:hydra-resurrection': cmon/CMNMZB005
-  'mfr-cmon:clash-of-the-sinister-six': cmon/CMNMZB006
-  'mfr-cmon:guardians-of-the-galaxy': cmon/CMNMZB007
-  'mfr-cmon:nova-era': cmon/CMNNVE001
-  'mfr-cmon:nyakuza': cmon/CMNNYA001
-  'mfr-cmon:peanuts-talent-show': cmon/CMNPEA001
-  'mfr-cmon:scooby-doo-the-board-game': cmon/CMNSBD001
-  'mfr-cmon:sheriff-of-nottingham-2nd-edition': cmon/CMNSHF004
-  'mfr-cmon:nights-watch-starter-set': cmon/CMNSIF002
-  'mfr-cmon:free-folk-starter-set': cmon/CMNSIF003
-  'legacy-catalog:cmon/asoiaf/bolton/bolton-starter-set': cmon/CMNSIF005
-  'mfr-cmon:bolton-starter-set': cmon/CMNSIF005
-  'mfr-cmon:targaryen-starter-set': cmon/CMNSIF006
-  'mfr-cmon:martell-starter-set': cmon/CMNSIF007
-  'mfr-cmon:greyjoy-starter-set': cmon/CMNSIF009
   'mfr-cmon:brotherhood-without-banners-sworn-knights': cmon/CMNSIF014
-  'legacy-catalog:cmon/asoiaf/stark/stark-outriders': cmon/CMNSIF102
-  'mfr-cmon:stark-outriders': cmon/CMNSIF102
   'mfr-cmon:umber-berserkers': cmon/CMNSIF103
-  'legacy-catalog:cmon/asoiaf/stark/stark-tully-sworn-shields': cmon/CMNSIF105
-  'mfr-cmon:tully-sworn-shields': cmon/CMNSIF105
-  'mfr-cmon:karstark-spearmen': cmon/CMNSIF114
-  'legacy-catalog:cmon/asoiaf/lannister/lannister-crossbowmen': cmon/CMNSIF206
-  'mfr-cmon:lannister-crossbowmen': cmon/CMNSIF206
   'legacy-catalog:cmon/asoiaf/neutral/neutral-stormcrow-archers': cmon/CMNSIF512
   'mfr-cmon:stormcrow-archers': cmon/CMNSIF512
-  'mfr-cmon:martell-heroes-box-1': cmon/CMNSIF709
   'mfr-cmon:lannister-guardsmen': cmon/CMNSIF201
-  'mfr-cmon:lannister-halberdiers': cmon/CMNSIF202
-  'mfr-cmon:pyromancers': cmon/CMNSIF204
-  'mfr-cmon:poor-fellows': cmon/CMNSIF208
-  'legacy-catalog:cmon/asoiaf/lannister/lannister-heroes-1': cmon/CMNSIF209
-  'mfr-cmon:lannister-heroes-1': cmon/CMNSIF209
-  'legacy-catalog:cmon/asoiaf/lannister/lannister-heroes-2': cmon/CMNSIF210
-  'mfr-cmon:lannister-heroes-2': cmon/CMNSIF210
   'legacy-catalog:cmon/asoiaf/lannister/lannister-cleganes-brigands': cmon/CMNSIF214
   'mfr-cmon:cleganes-brigands': cmon/CMNSIF214
-  'legacy-catalog:cmon/asoiaf/lannister/lannister-attachments-1': cmon/CMNSIF216
-  'mfr-cmon:lannister-attachments-1': cmon/CMNSIF216
-  'mfr-cmon:lannister-gold-cloaks': cmon/CMNSIF217
   'mfr-cmon:sworn-brothers': cmon/CMNSIF301
   'mfr-cmon:builder-crossbowmen': cmon/CMNSIF304
   'mfr-cmon:ranger-hunters': cmon/CMNSIF305
   'mfr-cmon:ranger-vanguards': cmon/CMNSIF312
-  'mfr-cmon:free-folk-raiders': cmon/CMNSIF401
-  'mfr-cmon:free-folk-trappers': cmon/CMNSIF403
-  'mfr-cmon:thenn-warriors': cmon/CMNSIF404
   'legacy-catalog:cmon/asoiaf/free-folk/free-folk-spearwives': cmon/CMNSIF405
   'mfr-cmon:spearwives': cmon/CMNSIF405
-  'mfr-cmon:savage-giants': cmon/CMNSIF406
-  'mfr-cmon:cave-dwellers-savages': cmon/CMNSIF408
-  'legacy-catalog:cmon/asoiaf/free-folk/free-folk-heroes-1': cmon/CMNSIF409
-  'mfr-cmon:free-folk-heroes-1': cmon/CMNSIF409
-  'mfr-cmon:war-mammoths': cmon/CMNSIF412
   'legacy-catalog:cmon/asoiaf/free-folk/free-folk-frozen-shore-hunters': cmon/CMNSIF413
   'mfr-cmon:free-folk-frozen-shore-hunters': cmon/CMNSIF413
   'legacy-catalog:cmon/asoiaf/free-folk/free-folk-attachments-1': cmon/CMNSIF416
   'mfr-cmon:free-folk-attachments-1': cmon/CMNSIF416
-  'legacy-catalog:cmon/asoiaf/bolton/bolton-cutthroats': cmon/CMNSIF501
   'legacy-catalog:cmon/asoiaf/neutral/neutral-bolton-cutthroats': cmon/CMNSIF501
   'mfr-cmon:bolton-cutthroats': cmon/CMNSIF501
-  'mfr-cmon:bolton-cutthroats-2': cmon/CMNSIF501
-  'legacy-catalog:cmon/asoiaf/bolton/bolton-bastards-girls': cmon/CMNSIF502
   'legacy-catalog:cmon/asoiaf/neutral/neutral-bolton-bastards-girls': cmon/CMNSIF502
   'mfr-cmon:bolton-bastards-girls': cmon/CMNSIF502
-  'mfr-cmon:bolton-bastards-girls-2': cmon/CMNSIF502
-  'legacy-catalog:cmon/asoiaf/bolton/bolton-flayed-men': cmon/CMNSIF503
   'legacy-catalog:cmon/asoiaf/neutral/neutral-bolton-flayed-men': cmon/CMNSIF503
   'mfr-cmon:bolton-flayed-men': cmon/CMNSIF503
-  'mfr-cmon:bolton-flayed-men-2': cmon/CMNSIF503
   'legacy-catalog:cmon/asoiaf/bolton/bolton-blackguards': cmon/CMNSIF504
   'legacy-catalog:cmon/asoiaf/neutral/neutral-bolton-blackguards': cmon/CMNSIF504
   'mfr-cmon:bolton-blackguards': cmon/CMNSIF504
   'mfr-cmon:bolton-blackguards-2': cmon/CMNSIF504
-  'legacy-catalog:cmon/asoiaf/neutral/neutral-heroes-1': cmon/CMNSIF505
-  'mfr-cmon:neutral-heroes-1': cmon/CMNSIF505
   'legacy-catalog:cmon/asoiaf/neutral/neutral-bloody-mummer-zorse-riders': cmon/CMNSIF509
   'mfr-cmon:bloody-mummer-zorse-riders': cmon/CMNSIF509
   'legacy-catalog:cmon/asoiaf/neutral/neutral-stormcrow-mercenaries': cmon/CMNSIF511
@@ -197,39 +192,10 @@ joins:
   'mfr-cmon:lysene-sellswords': cmon/CMNSIF519
   'legacy-catalog:cmon/asoiaf/neutral/neutral-stone-crows': cmon/CMNSIF521
   'mfr-cmon:neutral-stone-crows': cmon/CMNSIF521
-  'mfr-cmon:dreadfort-spearmen': cmon/CMNSIF522
-  'mfr-cmon:dreadfort-archers': cmon/CMNSIF523
-  'mfr-cmon:dothraki-screamers': cmon/CMNSIF601
-  'mfr-cmon:dothraki-outriders': cmon/CMNSIF603
-  'legacy-catalog:cmon/asoiaf/targaryen/targaryen-dothraki-hrakkars': cmon/CMNSIF604
-  'mfr-cmon:dothraki-hrakkars': cmon/CMNSIF604
-  'mfr-cmon:freedmen': cmon/CMNSIF605
-  'mfr-cmon:brazen-beasts': cmon/CMNSIF611
-  'mfr-cmon:targaryen-pit-fighters': cmon/CMNSIF612
-  'mfr-cmon:martell-spearmen': cmon/CMNSIF701
-  'mfr-cmon:sand-skirmishers': cmon/CMNSIF702
-  'mfr-cmon:baratheon-sentinels': cmon/CMNSIF802
-  'mfr-cmon:stag-knights': cmon/CMNSIF803
-  'legacy-catalog:cmon/asoiaf/baratheon/baratheon-halberdiers': cmon/CMNSIF817
-  'mfr-cmon:baratheon-baratheon-halberdiers': cmon/CMNSIF817
-  'mfr-cmon:ironborn-reavers': cmon/CMNSIF901
-  'mfr-cmon:ironborn-bowmen': cmon/CMNSIF902
-  'mfr-cmon:ironborn-trappers': cmon/CMNSIF904
-  'mfr-cmon:house-harlaw-reapers': cmon/CMNSIF905
-  'mfr-cmon:drowned-men': cmon/CMNSIF907
-  'legacy-catalog:cmon/asoiaf/greyjoy/greyjoy-heroes-1': cmon/CMNSIF909
-  'mfr-cmon:greyjoy-heroes-1': cmon/CMNSIF909
-  'mfr-cmon:greyjoy-stony-shore-pillagers': cmon/CMNSIF911
   'mfr-cmon:nights-watch-faction-pack': cmon/CMNSIFFP3
-  'mfr-cmon:free-folk-faction-pack': cmon/CMNSIFFP4
-  'mfr-cmon:neutral-faction-pack': cmon/CMNSIFFP5
-  'mfr-cmon:on-her-majestys-service': cmon/CMNSM001
-  'mfr-cmon:strangerthings': cmon/CMNSTG001
-  'mfr-cmon:trudvang-legends': cmon/CMNTRD001
   'mfr-cmon:trudvang-legends-westmark': cmon/CMNTRD002
   'mfr-cmon:trudvang-legends-wildland': cmon/CMNTRD003
   'mfr-cmon:trudvang-legends-darkwoods': cmon/CMNTRD004
-  'mfr-cmon:teen-titans-go-mayhem': cmon/CMNTTG001
   # The same boxes in CMON Play's list, which has a number for each and leaves the army out of the name. A
   # second barcode is another printing: ten boxes have two under one number, such as SIF211 and SIF511. Each
   # army has one box of attachments, and Bolton one of heroes (2026-12-28).
@@ -324,7 +290,6 @@ joins:
   'ret-radaddel:lattenzaun': renedra/PICKETFENCE
   'ret-radaddel:palisade': renedra/PALFENCE
   'ret-radaddel:sandsacke': renedra/SANDBAG
-  'mfr-warlord-store:bohemian-knights': north-star-military-figures/NSHWP001
   # GW has sold three sets of dice as ORKS DICE. This listing names none of them; its picture is GW's own
   # file 99220103009_OrksDice02.jpg, uploaded for the wave of August 2026 (2026-12-23).
   'ret-tistaminis:warhammer-40000-orks-dice-pre-order': games-workshop/99220103009
@@ -333,7 +298,6 @@ joins:
   # Shade Brush Small that took the glaze brush's place at 63-30. The other has the name and article
   # number of the Citadel Small Base Brush and the barcode of the brush that came after it.
   'ret-goblingaming:synthetic-glaze-brush': games-workshop/99199999079
-  'ret-goblingaming:citadel-small-base-brush': games-workshop/99199999043
   # Radaddel tags Army Painter's replacement tips for its paint markers SM8006. The maker's shop sells
   # them as PS6084, and SM8006 nowhere (2026-12-23).
   'ret-radaddel:speedpaint-marker-replacement-tips': army-painter/PS6084
@@ -397,11 +361,7 @@ joins:
   # this family by picking between the candidates: `ogor-mawtribes-butcher` scans as 5011921266906,
   # which is `games-workshop/99120213044` -- GW's own catalogue calls that kit "Cleavers/Gutseers"
   # and it is neither candidate. The shop names it for one of the two units it builds.
-  'ret-radaddel:speedpaint-most-wanted-set-2-0': army-painter/WP8060
-  'ret-radaddel:chaos-space-marines-raptors-1': games-workshop/99120102259
-  'ret-radaddel:legiones-astartes-mkiv-tactical-squad': games-workshop/99123001085
   'ret-radaddel:ogor-mawtribes-butcher': games-workshop/99120213044
-  'ret-radaddel:ogor-mawtribes-ironguts': games-workshop/99120213041
   'ret-radaddel:warriors-of-chaos-chaos-warriors': games-workshop/99122701018
   'ret-radaddel:/star-wars-legion-at-st-walker': atomic-mass-games/SWQ10
   'ret-radaddel:/star-wars-legion-range-troopers': atomic-mass-games/SWQ89
@@ -433,7 +393,6 @@ joins:
   #     article number, 137595, was entered between those of 280863 and 280868.
   #   * Intercessor Squad: the other listing (117349) is tagged 99120101309, the 2020 box. This one
   #     (136820) came with the shop's new arrivals of 2026-12-16, and 99120101496 is the new box.
-  'ret-radaddel:yadu-troops': corvus-belli/280864
   'ret-radaddel:space-marines-intercessor-squad-1': games-workshop/99120101496
   # Article 129886 is live in this store's CURRENT generation and
   # already resolves onto 99122701005, so article 136605 is a second, distinct article and the
@@ -442,7 +401,6 @@ joins:
   # Same shape: article 133518 is live in the current generation and already resolves onto
   # 99120599109 (Palanite Enforcer Weapons & Upgrades), so article 132807 is the other one --
   # 99120599079, the discontinued Necromunda: Enforcer Weapons & Upgrades.
-  'ret-radaddel:necromunda-enforcer-weapons-upgrades': games-workshop/99120599079
   # THREE PAGES ARCHIVED ON 2023-03-28 whose name two editions share. The other edition of each came
   # out in 2025 or 2026, so the page is not about it.
   'arc-tistaminis:/products/battletome-blades-of-khorne': games-workshop/60030201013
@@ -453,9 +411,6 @@ joins:
   'arc-tistaminis:/products/battletome-gloomspite-gitz-pre-order': games-workshop/60030209015
   'ret-tistaminis:battletome-gloomspite-gitz-pre-order': games-workshop/60030209015
   # Boxes of Splash Paints to which its shop gives no number, or the name in its place (2026-12-27).
-  'mfr-splash-paints:engine-color-set': splash-paints/engine-color-set
-  'mfr-splash-paints:gtlm-amg-package': splash-paints/gtd-amg-package
-  'mfr-splash-paints:military-color-set': splash-paints/military-color-set
 # `{key of a row: correct manufacturer slug}`, for a row whose source has the wrong maker. Done
 # before all else: the row is grouped, named and published as that maker's. The bar for an entry is
 # that the item's own manufacturer, or its GS1 company prefix, says otherwise, and the entry says
@@ -485,6 +440,7 @@ joins:
 # three barcodes and these exact three ids.
 #
 # NOT USED AS EVIDENCE: any of these records' own url slugs or image filenames.
+
 reassignManufacturer:
   # `Spectre – Out of Time`, a supplement for Spectre: Operations that Perry's shop sells.
   'mfr-perry:183886': spectre-miniatures
@@ -605,6 +561,9 @@ reassignManufacturer:
 # item's own manufacturer gives it another barcode, or the number is another product's, by its
 # prefix or by its place among the maker's numbers. That two sources disagree is not enough.
 rejectEans:
+  # Tistaminis has one barcode for two boxes of Wargames Atlantic. Sorcerer's Spoils is the older one, and the page of
+  # the newer is a copy of its page (2026-12-29).
+  'ret-tistaminis:wargames-atlantic-monstrous-mutations': ['673498518953']
   # CMON Play gives Sworn Swords the barcode of Outriders, whose number is SIF102 in its list and at Game Nerdz.
   # Entoyment has the one before it, 889696005564, for Sworn Swords (2026-12-28).
   'mfr-cmon-play:sif-stark-sworn-swords': ['889696005571']
@@ -1308,6 +1267,7 @@ aliases:
 # own productCode, its own primary `ean`, its own name/firstSeen and gains `supersededBy`; the
 # current one gains `supersedes`.
 supersessions:
+  games-workshop/60050599022: games-workshop/60050599036
   # Stormcrow Archers: CMON's own shop sells SIF512, Game Nerdz CMNSIF1512 with a later barcode (2026-12-28).
   cmon/CMNSIF512: cmon/CMNSIF1512
   # --- SECRET WEAPON'S BASES UNDER THEIR NEW OWNER (2026-12-25) ----------------------------------
@@ -2118,7 +2078,6 @@ supersessions:
   # kept out of this block.
   games-workshop/01040299086: games-workshop/01040299156
   games-workshop/02040299086: games-workshop/02040299156
-  games-workshop/02050199040: games-workshop/60050199040
   games-workshop/03040299086: games-workshop/03040299156
   games-workshop/04040299086: games-workshop/04040299156
   games-workshop/52170206001: games-workshop/52170206002
@@ -2799,7 +2758,6 @@ supersessions:
   # own reason. Chains are expected and legal here (a code re-coded twice, or a discontinued region
   # folding into another); cycles are not, and both directions of a self-contradicting pair are
   # kept out of this block.
-  games-workshop/02040299080: games-workshop/60040299107
   games-workshop/99070101015: games-workshop/99070101057
   games-workshop/99070101032: games-workshop/99070101053
   games-workshop/99070101040: games-workshop/99070101059
@@ -3636,6 +3594,15 @@ rejectCodes:
 # Osprey's titles: the code is the ISBN, and shops order a title by North Star's number for it, `BP` and four
 #   digits. Each pair is one title by its name, and by its barcode where a shop states both.
 codeAliases:
+  # The maker's own shop has the pack on two pages, with one name and price (2026-12-29).
+  copplestone-castings/BC5: copplestone-castings/BC05
+  copplestone-castings/BC8: copplestone-castings/BC08
+  # Tistaminis writes both numbers in the title: its own CEM, and the maker's (2026-12-29).
+  pulp-figures/CEM01: pulp-figures/10451
+  pulp-figures/CEM02: pulp-figures/10452
+  pulp-figures/CEM03: pulp-figures/10453
+  pulp-figures/CEM04: pulp-figures/10455
+  pulp-figures/CEM05: pulp-figures/10456
   # Game Nerdz writes a 1 before the number. Crossbowmen's barcode there is the one Asmodee's Canadian shop had under
   # SIF206, and Martell's heroes have one barcode under both numbers (2026-12-28).
   cmon/CMNSIF1206: cmon/CMNSIF206

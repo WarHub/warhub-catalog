@@ -1090,17 +1090,21 @@ products:
   - id: games-workshop/99120101123
     name: Blood Angels Terminator Assault Squad
     productCode: '99120101123'
+    ean: '5011921056880'
+    eanConfidence: provisional
     gameSystems: [warhammer-40k]
     faction: blood-angels
     category: miniatures
     status: discontinued
     basis: {status: archive, category: code, gameSystems: code}
     firstListed: '2015-01-03'
-    lastListed: '2015-01-03'
+    lastListed: '2025-02-11'
     priceGbp: 35.0
     priceDate: '2015-01-03'
     url: https://web.archive.org/web/20150103230030/http://www.games-workshop.com/en-GB/Blood-Angels-Terminator-Assault-Squad?
-    evidence: [arc-gw-webstore:/en-GB/Blood-Angels-Terminator-Assault-Squad]
+    evidence:
+      - arc-gw-webstore:/en-GB/Blood-Angels-Terminator-Assault-Squad
+      - arc-wargameportal:/products/blood-angels-terminator-assault-squad
   - id: games-workshop/99120101124
     name: Sanguine Strike Company
     productCode: '99120101124'
@@ -7209,6 +7213,7 @@ products:
       - mfr-gw-trade:99120101497
       - ret-gamenerdz:/warhammer-40k-space-marines-vanguard-veteran-squad-with-jump-packs
       - ret-gamenerdz:/warhammer-40k-space-marines-vanguard-veteran-squad-with-jump-packs-preorder
+      - ret-radaddel:space-marines-vanguard-veteran-squad-with-jump-packs
       - ret-tistaminis:space-marine-vanguard-veteran-squad-w-jump-packs-pre-order
   - id: games-workshop/99120101498
     name: Outrider Squad

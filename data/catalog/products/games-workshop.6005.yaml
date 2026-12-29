@@ -337,11 +337,12 @@ products:
     basis: {status: maker, category: code, gameSystems: mapped}
     releaseDate: '2026-10-03'
     url: https://www.gamenerdz.com/warhammer-40k-space-marines-command-pack
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_09_60050101028_ENGSpaceMarinesCommandPack1.jpg?v=1789782491
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/space-marines-command-pack-englisch-games-workshop-radaddel.webp?v=1789781012
     evidence:
       - mfr-gw-trade:60050101028
       - ret-gamenerdz:/warhammer-40k-space-marines-command-pack
       - ret-gamenerdz:/warhammer-40k-space-marines-command-pack-preorder
+      - ret-radaddel:space-marines-command-pack-englisch
       - ret-tistaminis:command-pack-space-marines-pre-order
   - id: games-workshop/60050101029
     name: 'Kill Team Datacards: Wolf Scouts (English)'
@@ -1917,6 +1918,7 @@ products:
       - ret-goblingaming:farstalker-kinband-datacards-kill-team
       - ret-radaddel:/kill-team-farstalker-kinband-datacards-englisch
       - ret-radaddel:kill-team-farstalker-kinband-datacards-englisch
+      - ret-tistaminis:kill-team-datacards-farstalker-kinband-pre-order
   - id: games-workshop/60050113007
     name: 'Kill Team Datacards: XV26 Stealth Battlesuits (English)'
     productCode: '60050113007'
@@ -2255,7 +2257,6 @@ products:
     shortCode: 40-14
     ean: '5011921141128'
     eanConfidence: confirmed
-    supersedes: [games-workshop/02050199040]
     language: en
     gameSystems: [warhammer-40k]
     category: game-accessory
@@ -2705,7 +2706,7 @@ products:
     category: game-accessory
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, gameSystems: classified}
+    basis: {status: retailer, category: mapped, gameSystems: mapped}
     firstListed: '2024-07-01'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-maggotkin-of-nurgle-faction-pack-preorder
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2024_07_TR-74-22-60050201011-FactionPackMaggotkinofNurgle.jpg?v=1720171983
@@ -2713,6 +2714,7 @@ products:
       - mfr-gw-trade:60050201011
       - ret-gamenerdz:/warhammer-age-of-sigmar-maggotkin-of-nurgle-faction-pack-preorder
       - ret-goblingaming:faction-pack-maggotkin-of-nurgle
+      - ret-radaddel:maggotkin-of-nurgle-faction-pack-englisch
   - id: games-workshop/60050201012
     name: 'Faction Pack: Hedonites of Slaanesh (English)'
     productCode: '60050201012'
@@ -4091,6 +4093,7 @@ products:
     shortCode: 301-19
     ean: '5011921213658'
     eanConfidence: confirmed
+    supersededBy: games-workshop/60050599036
     language: en
     gameSystems: [necromunda]
     category: game-accessory
@@ -4280,6 +4283,7 @@ products:
     shortCode: 301-19
     ean: '5011921282074'
     eanConfidence: confirmed
+    supersedes: [games-workshop/60050599022]
     language: en
     gameSystems: [necromunda]
     category: game-accessory

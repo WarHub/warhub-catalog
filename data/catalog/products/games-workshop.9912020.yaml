@@ -3843,6 +3843,9 @@ products:
   - id: games-workshop/99120201259
     name: Thricefold Discord
     productCode: '99120201259'
+    shortCode: 83-117
+    ean: '5011921266654'
+    eanConfidence: provisional
     gameSystems: [age-of-sigmar]
     faction: hedonites-of-slaanesh
     category: miniatures
@@ -3853,7 +3856,10 @@ products:
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/hedonites-of-slaanesh-thricefold-discord-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120201259_ThricefoldDiscord1.jpg
-    evidence: [mfr-gw-algolia:P-251804-99120201259, ret-goblingaming:hedonites-of-slaanesh-thricefold-discord]
+    evidence:
+      - mfr-gw-algolia:P-251804-99120201259
+      - ret-goblingaming:hedonites-of-slaanesh-thricefold-discord
+      - ret-tistaminis:warhammer-hedonites-of-slaanesh-thricefold-discord
   - id: games-workshop/99120201262
     name: 'Disciples of Tzeentch: Warpflame Cavalcade'
     productCode: '99120201262'
@@ -7193,6 +7199,9 @@ products:
   - id: games-workshop/99120205084
     name: 'Spearhead: Khazalite Holds – Magmic Fyrd'
     productCode: '99120205084'
+    shortCode: 84-71
+    ean: '5011921268160'
+    eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     faction: khazalite-holds
     category: miniatures
@@ -7203,7 +7212,10 @@ products:
     priceDate: '2026-11-15'
     url: https://www.warhammer.com/en-GB/shop/spearhead-magmic-fyrd-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120205084_MagmicFyrdSpearhead1.jpg
-    evidence: [mfr-gw-algolia:P-265314-99120205084]
+    evidence:
+      - mfr-gw-algolia:P-265314-99120205084
+      - ret-radaddel:khazalite-holds-magmic-fyrd-spearhead
+      - ret-tistaminis:spearhead-magmic-fyrd-pre-order
   - id: games-workshop/99120205085
     name: 'Regiment of Renown: Fjori''s Vengeance'
     productCode: '99120205085'
@@ -7533,8 +7545,8 @@ products:
     gameSystems: [age-of-sigmar, warhammer-fantasy-battle]
     faction: skaven
     category: miniatures
-    status: current
-    basis: {status: retailer, category: code, gameSystems: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: code}
     firstListed: '2015-01-19'
     priceGbp: 38.5
     priceDate: '2015-01-19'
@@ -12529,6 +12541,9 @@ products:
   - id: games-workshop/99120207265
     name: 'Nighthaunt Battleforce: Court of the Undying King'
     productCode: '99120207265'
+    shortCode: 71-911
+    ean: '5011921270927'
+    eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     faction: nighthaunt
     category: miniatures
@@ -12540,7 +12555,12 @@ products:
     priceDate: '2026-11-15'
     url: https://www.warhammer.com/en-GB/shop/nighthaunt-court-of-the-undying-king-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120207265_NighthauntCourtUndyingKing1.jpg
-    evidence: [mfr-gw-algolia:P-265765-99120207265]
+    evidence:
+      - mfr-gw-algolia:P-265765-99120207265
+      - ret-gamenerdz:/warhammer-age-of-sigmar-nighthaunt-battleforce-court-of-the-undying-king
+      - ret-gamenerdz:/warhammer-age-of-sigmar-nighthaunt-battleforce-court-of-the-undying-king-preorder
+      - ret-radaddel:nighthaunt-court-of-the-undying-king-hofstaat-des-todlosen-konigs
+      - ret-tistaminis:nighthaunt-court-of-the-undying-king-pre-order
   - id: games-workshop/99120208003
     name: Saurus Warrior Regiment
     productCode: '99120208003'

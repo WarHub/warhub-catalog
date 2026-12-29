@@ -48,6 +48,16 @@ public class RecordsTests
     }
 
     [Fact]
+    public void An_old_page_of_the_maker_names_a_product_before_a_shop_does()
+    {
+        var small = new Small { Rows = [Row("archive:1", "Knight of Iron", "IW-001"), Row("shop:1", "KNIGHT x5", "IW-001")] };
+        Assert.Equal("KNIGHT x5", small.Product.Name);
+        small = new Small { Rows = small.Rows };
+        small.Sources["archive"] = small.Sources["archive"] with { Makes = ["iron"] };
+        Assert.Equal("Knight of Iron", small.Product.Name);
+    }
+
+    [Fact]
     public void What_a_reader_fills_in_is_no_statement()
     {
         var small = new Small
@@ -361,9 +371,11 @@ public class RecordsTests
     [InlineData("shop:archived", Status.SuspectedDiscontinued, Witness.Archive, null)]
     [InlineData("shop:archived numbers", Status.SuspectedDiscontinued, Witness.Archive, null)]
     [InlineData("old:archived", Status.Discontinued, Witness.Archive, null)] // an archive of the maker's own shop
+    [InlineData("old:archived shop", Status.SuspectedDiscontinued, Witness.Dropped, "in_stock")] // the maker once had it, and shops sell the rest
     [InlineData("person", Status.SuspectedDiscontinued, Witness.Unverified, null)] // no person has it on a shelf
     [InlineData("person:elsewhere", Status.Current, Witness.Unverified, null)] // but may have seen it where no source looks
     [InlineData("person:elsewhere maker:gone", Status.SuspectedDiscontinued, Witness.Dropped, null)]
+    [InlineData("person:elsewhere old:archived", Status.SuspectedDiscontinued, Witness.Unverified, null)] // where they sell what is left
     [InlineData("person maker:gone", Status.SuspectedDiscontinued, Witness.Dropped, null)]
     [InlineData("numbers maker:gone", Status.SuspectedDiscontinued, Witness.Dropped, null)]
     [InlineData("shop:retired", Status.Current, Witness.Retailer, "in_stock")] // only a person's word is that
