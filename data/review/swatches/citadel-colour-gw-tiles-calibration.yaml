@@ -5,10 +5,7 @@
 # colour is taken, chosen from `curve`. Below stands each release, the worst first.
 brand: citadel-colour
 chart: gw-tiles
-gate:
-  median: 2.5
-  p90: 5.0
-  minN: 10
+gate: {median: 2.5, p90: 5.0, minN: 10}
 releases: 562
 measured: 28
 colourless: 8
@@ -16,19 +13,13 @@ withoutImage: 443
 sets:
   Dry:
     layout: svg
-    calibratedOn:
-      - Dry
-      - Spray
+    calibratedOn: [Dry, Spray]
     tiles: 20
     n: 28
     median: 0.0
     p90: 0.0
     max: 0.35
-    own:
-      n: 20
-      median: 0.0
-      p90: 0.0
-      max: 0.0
+    own: {n: 20, median: 0.0, p90: 0.0, max: 0.0}
     passed: true
     hexFilled: 0
     rows:
@@ -214,19 +205,13 @@ sets:
         hex: 'not filled: reference hex present (archive)'
   Spray:
     layout: svg
-    calibratedOn:
-      - Dry
-      - Spray
+    calibratedOn: [Dry, Spray]
     tiles: 8
     n: 28
     median: 0.0
     p90: 0.0
     max: 0.35
-    own:
-      n: 8
-      median: 0.0
-      p90: 0.35
-      max: 0.35
+    own: {n: 8, median: 0.0, p90: 0.35, max: 0.35}
     passed: true
     hexFilled: 0
     rows:
@@ -302,10 +287,7 @@ sets:
         referenceFrom: archive
         dE00: 0.0
         hex: 'not filled: reference hex present (archive)'
-unconfiguredSets:
-  Foundation (discontinued): 69
-  Foundation Wash (discontinued): 4
-  Glaze: 4
+unconfiguredSets: {Foundation (discontinued): 69, Foundation Wash (discontinued): 4, Glaze: 4}
 unusable:
   - 'gw:23-04/dry/12ml: tile refused -- no pot fill (https://www.warhammer.com/app/resources/catalog/product/920x950/99189952004_dryPraxetiWhite.svg)'
   - 'gw:23-13/dry/12ml: tile refused -- pot fill is a paint server (url(#gradient_#FAFAFA_#9DA3A7)), not a flat colour (https://www.warhammer.com/app/resources/catalog/product/920x950/99189952013_dryNecronCompound.svg)'

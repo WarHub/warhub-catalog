@@ -2,12 +2,7 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 vallejo:
   stores:
-    htmodel:
-      baseUrl: https://www.htmodel.sk
-      snapshot: '2026-12-23'
-      scanned: 366
-      withBarcode: 366
-      contributed: 366
+    htmodel: {baseUrl: https://www.htmodel.sk, snapshot: '2026-12-23', scanned: 366, withBarcode: 366, contributed: 366}
   items:
     - sku: 3207280-04
       ean: '8429551280044'

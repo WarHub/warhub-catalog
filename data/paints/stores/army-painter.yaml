@@ -2,24 +2,9 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 army-painter:
   stores:
-    rpgmodels:
-      baseUrl: https://www.rpgmodels.co.uk
-      snapshot: '2026-12-23'
-      scanned: 124
-      withBarcode: 75
-      contributed: 75
-    4tk:
-      baseUrl: https://www.4tk.co.uk
-      snapshot: '2026-12-23'
-      scanned: 24
-      withBarcode: 20
-      contributed: 20
-    coloursofwarriors:
-      baseUrl: https://www.coloursofwarriors.com
-      snapshot: '2026-12-23'
-      scanned: 54
-      withBarcode: 54
-      contributed: 53
+    rpgmodels: {baseUrl: https://www.rpgmodels.co.uk, snapshot: '2026-12-23', scanned: 124, withBarcode: 75, contributed: 75}
+    4tk: {baseUrl: https://www.4tk.co.uk, snapshot: '2026-12-23', scanned: 24, withBarcode: 20, contributed: 20}
+    coloursofwarriors: {baseUrl: https://www.coloursofwarriors.com, snapshot: '2026-12-23', scanned: 54, withBarcode: 54, contributed: 53}
   items:
     - sku: AP 00094
       ean: '5713799110106'
@@ -571,11 +556,7 @@ army-painter:
       name: Warpaints Mixing Medium
       url: https://www.rpgmodels.co.uk/warpaints-mixing-medium-3748-p
       store: rpgmodels
-    - sku: AP-WP1478
-      ean: '2561478111118'
-      name: Wet Mud
-      url: https://www.rpgmodels.co.uk/wet-mud-3751-p
-      store: rpgmodels
+    - {sku: AP-WP1478, ean: '2561478111118', name: Wet Mud, url: https://www.rpgmodels.co.uk/wet-mud-3751-p, store: rpgmodels}
     - sku: AP-WP1479
       ean: '2561479111113'
       name: Dry Rust

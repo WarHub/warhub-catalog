@@ -2,36 +2,11 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 tamiya:
   stores:
-    aztoyhobby:
-      baseUrl: https://aztoyhobby.com
-      snapshot: '2026-12-23'
-      scanned: 10000
-      withBarcode: 380
-      contributed: 380
-    centralhobbies:
-      baseUrl: https://www.centralhobbies.com
-      snapshot: '2026-12-23'
-      scanned: 191
-      withBarcode: 176
-      contributed: 135
-    htmodel:
-      baseUrl: https://www.htmodel.sk
-      snapshot: '2026-12-23'
-      scanned: 536
-      withBarcode: 536
-      contributed: 536
-    1001hobbies:
-      baseUrl: https://www.1001hobbies.fr
-      snapshot: '2026-12-28'
-      scanned: 549
-      withBarcode: 549
-      contributed: 549
-    super-hobby:
-      baseUrl: https://www.super-hobby.com
-      snapshot: '2026-12-29'
-      scanned: 98
-      withBarcode: 81
-      contributed: 81
+    aztoyhobby: {baseUrl: https://aztoyhobby.com, snapshot: '2026-12-23', scanned: 10000, withBarcode: 380, contributed: 380}
+    centralhobbies: {baseUrl: https://www.centralhobbies.com, snapshot: '2026-12-23', scanned: 191, withBarcode: 176, contributed: 135}
+    htmodel: {baseUrl: https://www.htmodel.sk, snapshot: '2026-12-23', scanned: 536, withBarcode: 536, contributed: 536}
+    1001hobbies: {baseUrl: https://www.1001hobbies.fr, snapshot: '2026-12-28', scanned: 549, withBarcode: 549, contributed: 549}
+    super-hobby: {baseUrl: https://www.super-hobby.com, snapshot: '2026-12-29', scanned: 98, withBarcode: 81, contributed: 81}
   items:
     - sku: '80001'
       ean: '4950344066735'

@@ -2,24 +2,9 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 scale75:
   stores:
-    philibert:
-      baseUrl: https://www.philibertnet.com
-      snapshot: '2026-12-23'
-      scanned: 103
-      withBarcode: 103
-      contributed: 103
-    coloursofwarriors:
-      baseUrl: https://www.coloursofwarriors.com
-      snapshot: '2026-12-23'
-      scanned: 357
-      withBarcode: 333
-      contributed: 333
-    gapgames:
-      baseUrl: https://www.gapgames.com.au
-      snapshot: '2026-12-29'
-      scanned: 296
-      withBarcode: 244
-      contributed: 244
+    philibert: {baseUrl: https://www.philibertnet.com, snapshot: '2026-12-23', scanned: 103, withBarcode: 103, contributed: 103}
+    coloursofwarriors: {baseUrl: https://www.coloursofwarriors.com, snapshot: '2026-12-23', scanned: 357, withBarcode: 333, contributed: 333}
+    gapgames: {baseUrl: https://www.gapgames.com.au, snapshot: '2026-12-29', scanned: 296, withBarcode: 244, contributed: 244}
   items:
     - sku: SAP-001
       ean: '8412548265728'

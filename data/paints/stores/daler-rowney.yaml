@@ -2,12 +2,7 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 daler-rowney:
   stores:
-    rapidonline:
-      baseUrl: https://www.rapidonline.com
-      snapshot: '2026-12-27'
-      scanned: 22
-      withBarcode: 22
-      contributed: 22
+    rapidonline: {baseUrl: https://www.rapidonline.com, snapshot: '2026-12-27', scanned: 22, withBarcode: 22, contributed: 22}
   items:
     - sku: D160029011
       ean: '0000050761920'

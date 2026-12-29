@@ -2,30 +2,10 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 ak-interactive:
   stores:
-    htmodel:
-      baseUrl: https://www.htmodel.sk
-      snapshot: '2026-12-23'
-      scanned: 197
-      withBarcode: 197
-      contributed: 197
-    coloursofwarriors:
-      baseUrl: https://www.coloursofwarriors.com
-      snapshot: '2026-12-23'
-      scanned: 591
-      withBarcode: 591
-      contributed: 591
-    1001hobbies:
-      baseUrl: https://www.1001hobbies.fr
-      snapshot: '2026-12-28'
-      scanned: 599
-      withBarcode: 599
-      contributed: 599
-    super-hobby:
-      baseUrl: https://www.super-hobby.com
-      snapshot: '2026-12-29'
-      scanned: 520
-      withBarcode: 463
-      contributed: 463
+    htmodel: {baseUrl: https://www.htmodel.sk, snapshot: '2026-12-23', scanned: 197, withBarcode: 197, contributed: 197}
+    coloursofwarriors: {baseUrl: https://www.coloursofwarriors.com, snapshot: '2026-12-23', scanned: 591, withBarcode: 591, contributed: 591}
+    1001hobbies: {baseUrl: https://www.1001hobbies.fr, snapshot: '2026-12-28', scanned: 599, withBarcode: 599, contributed: 599}
+    super-hobby: {baseUrl: https://www.super-hobby.com, snapshot: '2026-12-29', scanned: 520, withBarcode: 463, contributed: 463}
   items:
     - sku: ABT-001
       ean: '8436535579001'
@@ -7642,11 +7622,7 @@ ak-interactive:
       name: Terrains Light Earth - 250ml
       url: https://www.htmodel.sk/terrains-light-earth-250ml/
       store: htmodel
-    - sku: AKI-AK8028
-      ean: '8436564921109'
-      name: Puddles - 60ml
-      url: https://www.htmodel.sk/puddles-60ml/
-      store: htmodel
+    - {sku: AKI-AK8028, ean: '8436564921109', name: Puddles - 60ml, url: https://www.htmodel.sk/puddles-60ml/, store: htmodel}
     - sku: AKI-AK8031
       ean: '8436564921130'
       name: Splatter Effects Accumulated Dust 100ml (Acrylic)
