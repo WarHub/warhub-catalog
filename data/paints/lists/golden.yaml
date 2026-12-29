@@ -8,6 +8,8 @@
 # reading in Lab, which is made a number here the way the site does it for Heavy Body. Paints whose reading is empty have
 # none. For Quinacridone Burnt Orange and Quinacridone Crimson of Heavy Body the site states one and the same reading, so theirs
 # are the chips of the booklet. The readings of the Mineral Spirit colours are left out too: they stand on the pages of other colours.
+# Paints without a number have the maker's picture of the painted colour, which data/paints/swatch-sources.yaml reads. The metals of
+# OPEN and High Flow have none: their pictures are thin strokes, and in Fluid Acrylics such a stroke is far darker than the paint.
 #
 # Withdrawn paints that the site has no page for are from the maker's booklet "More Colors", printed after High Flow came out in
 # July 2013, with the flat chips it shows. "C.P. Cadmium" and "Turquois" there are "Cadmium" and "Turquoise" on the site.
@@ -147,40 +149,40 @@ golden:
         '1577': {name: Light Phthalo Blue, hex: '#8FD9F2', barcode: '0738797015340', volumeMl: 59, finish: Gloss}
         '1578': {name: Light Phthalo Green, hex: '#B3ECD8', barcode: '0738797015463', volumeMl: 59, finish: Gloss}
         '1579': {name: Naphthol Pink, hex: '#DA5664', barcode: '0738797157927', volumeMl: 59, finish: Gloss}
-        '4003': {name: Iridescent Bronze (Fine), barcode: '0738797400320', volumeMl: 59, metallic: true}
-        '4005': {name: Iridescent Copper (Fine), barcode: '0738797400528', volumeMl: 59, metallic: true}
-        '4006': {name: Iridescent Copper Light (Fine), barcode: '0738797400627', volumeMl: 59, metallic: true}
-        '4010': {name: Iridescent Gold (Fine), barcode: '0738797401020', volumeMl: 59, metallic: true}
-        '4012': {name: Iridescent Bright Gold (Fine), barcode: '0738797401228', volumeMl: 59, metallic: true}
-        '4015': {name: Iridescent Gold Deep (Fine), barcode: '0738797401525', volumeMl: 59, metallic: true}
-        '4020': {name: Iridescent Pearl (Fine), barcode: '0738797402027', volumeMl: 59, metallic: true}
-        '4025': {name: Iridescent Silver (Fine), barcode: '0738797402522', volumeMl: 59, metallic: true}
-        '4027': {name: Iridescent Stainless Steel (Coarse), barcode: '0738797402720', volumeMl: 59, metallic: true}
-        '4028': {name: Iridescent Stainless Steel (Fine), barcode: '0738797402829', volumeMl: 59, metallic: true}
-        '4030': {name: Interference Blue (Fine), barcode: '0738797403024', volumeMl: 59, type: Colorshift, metallic: true}
-        '4040': {name: Interference Gold (Fine), barcode: '0738797404021', volumeMl: 59, type: Colorshift, metallic: true}
-        '4050': {name: Interference Green (Fine), barcode: '0738797405028', volumeMl: 59, type: Colorshift, metallic: true}
-        '4055': {name: Interference Orange (Fine), barcode: '0738797405523', volumeMl: 59, type: Colorshift, metallic: true}
-        '4060': {name: Interference Red (Fine), barcode: '0738797406025', volumeMl: 59, type: Colorshift, metallic: true}
-        '4070': {name: Interference Violet (Fine), barcode: '0738797407022', volumeMl: 59, type: Colorshift, metallic: true}
-        '4075': {name: Black Mica Flake (Small), barcode: '0738797407541', volumeMl: 118, container: jar, metallic: true}
-        '4076': {name: Gold Mica Flake (Small), barcode: '0738797407640', volumeMl: 118, container: jar, metallic: true}
-        '4077': {name: Pearl Mica Flake (Small), barcode: '0738797407749', volumeMl: 118, container: jar, metallic: true}
-        '4078': {name: Gold Mica Flake (Large), barcode: '0738797407848', volumeMl: 118, container: jar, metallic: true}
-        '4080': {name: Micaceous Iron Oxide, barcode: '0738797408043', volumeMl: 118, container: jar, metallic: true}
-        '4082': {name: Coarse Alumina, barcode: '0738797408241', volumeMl: 118, container: jar, finish: Matte}
-        '4105': {name: Iridescent Copper (Coarse), barcode: '0738797410527', volumeMl: 59, metallic: true}
-        '4106': {name: Iridescent Copper Light (Coarse), barcode: '0738797410626', volumeMl: 59, metallic: true}
-        '4110': {name: Iridescent Gold (Coarse), barcode: '0738797411029', volumeMl: 59, metallic: true}
-        '4120': {name: Iridescent Pearl (Coarse), barcode: '0738797412026', volumeMl: 59, metallic: true}
-        '4605': {name: Fluorescent Blue, hex: '#006EBA', barcode: '0738797460522', volumeMl: 59}
-        '4615': {name: Fluorescent Chartreuse, hex: '#FFFF00', barcode: '0738797461529', volumeMl: 59}
-        '4620': {name: Fluorescent Green, hex: '#00C20D', barcode: '0738797462021', volumeMl: 59}
-        '4625': {name: Fluorescent Magenta, hex: '#F30053', barcode: '0738797462526', volumeMl: 59}
-        '4630': {name: Fluorescent Orange, hex: '#FF4B00', barcode: '0738797463028', volumeMl: 59}
-        '4640': {name: Fluorescent Orange-Yellow, hex: '#FF6C00', barcode: '0738797464025', volumeMl: 59}
-        '4645': {name: Fluorescent Pink, hex: '#FF0B52', barcode: '0738797464520', volumeMl: 59}
-        '4650': {name: Fluorescent Red, hex: '#FF1720', barcode: '0738797465022', volumeMl: 59}
+        '4003': {name: Iridescent Bronze (Fine), barcode: '0738797400320', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4003-iridescent-bronze-fine-drawdown.webp}
+        '4005': {name: Iridescent Copper (Fine), barcode: '0738797400528', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4005-iridescent-copper-fine-drawdown.webp}
+        '4006': {name: Iridescent Copper Light (Fine), barcode: '0738797400627', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4006-iridescent-copper-light-fine-drawdown.webp}
+        '4010': {name: Iridescent Gold (Fine), barcode: '0738797401020', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4010-iridescent-gold-fine-drawdown.webp}
+        '4012': {name: Iridescent Bright Gold (Fine), barcode: '0738797401228', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4012-iridescent-bright-gold-fine-drawdown.webp}
+        '4015': {name: Iridescent Gold Deep (Fine), barcode: '0738797401525', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4015-iridescent-gold-deep-fine-drawdown.webp}
+        '4020': {name: Iridescent Pearl (Fine), barcode: '0738797402027', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4020-iridescent-pearl-fine-drawdown.webp}
+        '4025': {name: Iridescent Silver (Fine), barcode: '0738797402522', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4025-iridescent-silver-fine-drawdown.webp}
+        '4027': {name: Iridescent Stainless Steel (Coarse), barcode: '0738797402720', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4027-iridescent-stainless-steel-coarse-drawdown.webp}
+        '4028': {name: Iridescent Stainless Steel (Fine), barcode: '0738797402829', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4028-iridescent-stainless-steel-fine-drawdown.webp}
+        '4030': {name: Interference Blue (Fine), barcode: '0738797403024', volumeMl: 59, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4030-interference-blue-fine-drawdown.webp}
+        '4040': {name: Interference Gold (Fine), barcode: '0738797404021', volumeMl: 59, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4040-interference-gold-fine-drawdown.webp}
+        '4050': {name: Interference Green (Fine), barcode: '0738797405028', volumeMl: 59, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4050-interference-green-fine-drawdown.webp}
+        '4055': {name: Interference Orange (Fine), barcode: '0738797405523', volumeMl: 59, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4055-interference-orange-fine-drawdown.webp}
+        '4060': {name: Interference Red (Fine), barcode: '0738797406025', volumeMl: 59, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4060-interference-red-fine-drawdown.webp}
+        '4070': {name: Interference Violet (Fine), barcode: '0738797407022', volumeMl: 59, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4070-interference-violet-fine-drawdown.webp}
+        '4075': {name: Black Mica Flake (Small), barcode: '0738797407541', volumeMl: 118, container: jar, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4075-black-mica-flake-small-drawdown.webp}
+        '4076': {name: Gold Mica Flake (Small), barcode: '0738797407640', volumeMl: 118, container: jar, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4076-gold-mica-flake-small-drawdown.webp}
+        '4077': {name: Pearl Mica Flake (Small), barcode: '0738797407749', volumeMl: 118, container: jar, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4077-pearl-mica-flake-small-drawdown.webp}
+        '4078': {name: Gold Mica Flake (Large), barcode: '0738797407848', volumeMl: 118, container: jar, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4078-gold-mica-flake-large-drawdown.webp}
+        '4080': {name: Micaceous Iron Oxide, barcode: '0738797408043', volumeMl: 118, container: jar, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4080-micaceous-iron-oxide-drawdown.webp}
+        '4082': {name: Coarse Alumina, barcode: '0738797408241', volumeMl: 118, container: jar, finish: Matte, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4082-coarse-alumina-drawdown.webp}
+        '4105': {name: Iridescent Copper (Coarse), barcode: '0738797410527', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4105-iridescent-copper-coarse-drawdown.webp}
+        '4106': {name: Iridescent Copper Light (Coarse), barcode: '0738797410626', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4106-iridescent-copper-light-coarse-drawdown.webp}
+        '4110': {name: Iridescent Gold (Coarse), barcode: '0738797411029', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4110-iridescent-gold-coarse-drawdown.webp}
+        '4120': {name: Iridescent Pearl (Coarse), barcode: '0738797412026', volumeMl: 59, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4120-iridescent-pearl-coarse-drawdown.webp}
+        '4605': {name: Fluorescent Blue, hex: '#006EBA', barcode: '0738797460522', volumeMl: 59, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4605-fluorescent-blue-drawdown.webp}
+        '4615': {name: Fluorescent Chartreuse, hex: '#FFFF00', barcode: '0738797461529', volumeMl: 59, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4615-fluorescent-chartreuse-drawdown.webp}
+        '4620': {name: Fluorescent Green, hex: '#00C20D', barcode: '0738797462021', volumeMl: 59, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4620-fluorescent-green-drawdown.webp}
+        '4625': {name: Fluorescent Magenta, hex: '#F30053', barcode: '0738797462526', volumeMl: 59, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4625-fluorescent-magenta-drawdown.webp}
+        '4630': {name: Fluorescent Orange, hex: '#FF4B00', barcode: '0738797463028', volumeMl: 59, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4630-fluorescent-orange-drawdown.webp}
+        '4640': {name: Fluorescent Orange-Yellow, hex: '#FF6C00', barcode: '0738797464025', volumeMl: 59, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4640-fluorescent-orange-yellow-drawdown.webp}
+        '4645': {name: Fluorescent Pink, hex: '#FF0B52', barcode: '0738797464520', volumeMl: 59, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4645-fluorescent-pink-drawdown.webp}
+        '4650': {name: Fluorescent Red, hex: '#FF1720', barcode: '0738797465022', volumeMl: 59, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/tint-glaze/4650-fluorescent-red-drawdown.webp}
         '4900': {name: Phosphorescent Green, hex: '#E2DFC5', barcode: '0738797490024', volumeMl: 59}
     - set: Heavy Body Acrylics
       url: https://goldenartistcolors.com/products/heavy-body
@@ -270,21 +272,21 @@ golden:
         '2440': {name: Sap Green Hue, hex: '#3D443D', barcode: '0738797244016', volumeMl: 30}
         '2442': {name: Van Dyke Brown Hue, hex: '#403F40', barcode: '0738797244214', volumeMl: 30}
         '2443': {name: Viridian Green Hue, hex: '#026051', barcode: '0738797244313', volumeMl: 30}
-        '2450': {name: Iridescent Bronze (Fine), barcode: '0738797245013', volumeMl: 30, metallic: true}
-        '2451': {name: Iridescent Copper (Fine), barcode: '0738797245112', volumeMl: 30, metallic: true}
-        '2452': {name: Iridescent Copper Light (Fine), barcode: '0738797245211', volumeMl: 30, metallic: true}
-        '2453': {name: Iridescent Gold (Fine), barcode: '0738797245310', volumeMl: 30, metallic: true}
-        '2454': {name: Iridescent Bright Gold (Fine), barcode: '0738797245419', volumeMl: 30, metallic: true}
-        '2455': {name: Iridescent Gold Deep (Fine), barcode: '0738797245518', volumeMl: 30, metallic: true}
-        '2456': {name: Iridescent Pearl (Fine), barcode: '0738797245617', volumeMl: 30, metallic: true}
-        '2457': {name: Iridescent Silver (Fine), barcode: '0738797245716', volumeMl: 30, metallic: true}
-        '2458': {name: Iridescent Stainless Steel (Coarse), barcode: '0738797245815', volumeMl: 30, metallic: true}
-        '2460': {name: Micaceous Iron Oxide, barcode: '0738797246010', volumeMl: 30, metallic: true}
-        '2465': {name: Interference Blue (Fine), barcode: '0738797246515', volumeMl: 30, type: Colorshift, metallic: true}
-        '2466': {name: Interference Green (Fine), barcode: '0738797246614', volumeMl: 30, type: Colorshift, metallic: true}
-        '2467': {name: Interference Gold (Fine), barcode: '0738797246713', volumeMl: 30, type: Colorshift, metallic: true}
-        '2469': {name: Interference Red (Fine), barcode: '0738797246911', volumeMl: 30, type: Colorshift, metallic: true}
-        '2470': {name: Interference Violet (Fine), barcode: '0738797247017', volumeMl: 30, type: Colorshift, metallic: true}
+        '2450': {name: Iridescent Bronze (Fine), barcode: '0738797245013', volumeMl: 30, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2450-iridescent-bronze-fine-tint-glaze.webp}
+        '2451': {name: Iridescent Copper (Fine), barcode: '0738797245112', volumeMl: 30, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2451-iridescent-copper-fine-tint-glaze.webp}
+        '2452': {name: Iridescent Copper Light (Fine), barcode: '0738797245211', volumeMl: 30, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2452-iridescent-copper-light-fine-tint-glaze.webp}
+        '2453': {name: Iridescent Gold (Fine), barcode: '0738797245310', volumeMl: 30, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2453-iridescent-gold-fine-tint-glaze.webp}
+        '2454': {name: Iridescent Bright Gold (Fine), barcode: '0738797245419', volumeMl: 30, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2454-iridescent-bright-gold-fine-tint-glaze.webp}
+        '2455': {name: Iridescent Gold Deep (Fine), barcode: '0738797245518', volumeMl: 30, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2455-iridescent-gold-deep-fine-tint-glaze.webp}
+        '2456': {name: Iridescent Pearl (Fine), barcode: '0738797245617', volumeMl: 30, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2456-iridescent-pearl-fine-tint-glaze.webp}
+        '2457': {name: Iridescent Silver (Fine), barcode: '0738797245716', volumeMl: 30, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2457-iridescent-silver-fine-tint-glaze.webp}
+        '2458': {name: Iridescent Stainless Steel (Coarse), barcode: '0738797245815', volumeMl: 30, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2458-iridescent-stainless-steel-coarse-tint-glaze.webp}
+        '2460': {name: Micaceous Iron Oxide, barcode: '0738797246010', volumeMl: 30, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2460-micaceous-iron-oxide-tint-glaze.webp}
+        '2465': {name: Interference Blue (Fine), barcode: '0738797246515', volumeMl: 30, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2465-interference-blue-fine-tint-glaze.webp}
+        '2466': {name: Interference Green (Fine), barcode: '0738797246614', volumeMl: 30, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2466-interference-green-fine-tint-glaze.webp}
+        '2467': {name: Interference Gold (Fine), barcode: '0738797246713', volumeMl: 30, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2467-interference-gold-fine-tint-glaze.webp}
+        '2469': {name: Interference Red (Fine), barcode: '0738797246911', volumeMl: 30, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2469-interference-red-fine-tint-glaze.webp}
+        '2470': {name: Interference Violet (Fine), barcode: '0738797247017', volumeMl: 30, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2470-interference-violet-fine-tint-glaze.webp}
         '2490': {name: Fluorescent Yellow, hex: '#FFFF00', barcode: '0738797249011', volumeMl: 30}
         '2491': {name: Fluorescent Red, hex: '#FF2129', barcode: '0738797249110', volumeMl: 30}
         '2492': {name: Fluorescent Pink, hex: '#FF1E5C', barcode: '0738797249219', volumeMl: 30}
@@ -302,9 +304,9 @@ golden:
         '2386': {name: Transparent Yellow Iron Oxide, hex: '#996748', barcode: '0738797238671', volumeMl: 946, metallic: false}
         '2405': {name: Violet Oxide, hex: '#69413F', barcode: '0738797240513', volumeMl: 30}
         '2410': {name: Yellow Oxide, hex: '#C18846', barcode: '0738797241015', volumeMl: 30}
-        '2484': {name: C.T. Interference Green-Blue, barcode: '0738797248410', volumeMl: 30, type: Colorshift, metallic: true}
-        '2485': {name: C.T. Interference Green-Orange, barcode: '0738797248519', volumeMl: 30, type: Colorshift, metallic: true}
-        '2486': {name: C.T. Interference Violet-Green, barcode: '0738797248618', volumeMl: 30, type: Colorshift, metallic: true}
+        '2484': {name: C.T. Interference Green-Blue, barcode: '0738797248410', volumeMl: 30, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2484-ct-interference-green-blue-tint-glaze.webp}
+        '2485': {name: C.T. Interference Green-Orange, barcode: '0738797248519', volumeMl: 30, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2485-ct-interference-green-orange-tint-glaze.webp}
+        '2486': {name: C.T. Interference Violet-Green, barcode: '0738797248618', volumeMl: 30, type: Colorshift, metallic: true, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/tint-glaze/2486-ct-interference-violet-green-tint-glaze.webp}
     # Printed in the booklet, and on no page of the site any more.
     - set: Fluid Acrylics
       status: discontinued
@@ -332,10 +334,10 @@ golden:
         '8511': {name: Iridescent Bright Gold (Fine), barcode: '0738797851115', volumeMl: 30, metallic: true}
         '8512': {name: Iridescent Bronze (Fine), barcode: '0738797851214', volumeMl: 30, metallic: true}
         '8513': {name: Iridescent Gold Deep (Fine), barcode: '0738797851313', volumeMl: 30, metallic: true}
-        '8514': {name: Light Magenta, hex: '#F397AB', barcode: '0738797851412', volumeMl: 30}
+        '8514': {name: Light Magenta, hex: '#F397AB', barcode: '0738797851412', volumeMl: 30, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/high-flow-color/swatches-web-1000px/8514-light-magenta-swatch.webp}
         '8515': {name: Light Phthalo Blue, hex: '#83D5EF', barcode: '0738797851511', volumeMl: 30}
         '8516': {name: Light Phthalo Green, hex: '#AEEBD6', barcode: '0738797851610', volumeMl: 30}
-        '8517': {name: Light Ultramarine Blue, barcode: '0738797851719', volumeMl: 30}
+        '8517': {name: Light Ultramarine Blue, barcode: '0738797851719', volumeMl: 30, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/high-flow-color/swatches-web-1000px/8517-light-ultramarine-blue-swatch.webp}
         '8518': {name: Mars Black, hex: '#3A3A3A', barcode: '0738797851818', volumeMl: 30}
         '8519': {name: Medium Magenta, hex: '#B65594', barcode: '0738797851917', volumeMl: 30}
         '8520': {name: N8 Neutral Gray, hex: '#C6C8C7', barcode: '0738797852013', volumeMl: 30}
@@ -370,7 +372,7 @@ golden:
         '8552': {name: Yellow Oxide, hex: '#B87C3A', barcode: '0738797855212', volumeMl: 30}
         '8553': {name: Benzimidazolone Yellow Medium, hex: '#FFC100', barcode: '0738797016026', volumeMl: 30}
         '8554': {name: Benzimidazolone Yellow Light, hex: '#FFD400', barcode: '0738797016088', volumeMl: 30}
-        '8555': {name: Transparent Benzimidazolone Yellow Medium, barcode: '0738797016149', volumeMl: 30}
+        '8555': {name: Transparent Benzimidazolone Yellow Medium, barcode: '0738797016149', volumeMl: 30, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/high-flow-color/swatches-web-1000px/8555-transparent-benzimidazolone-yellow-medium-swatch.webp}
         '8556': {name: Transparent Dioxazine Purple, hex: '#4C3A8A', barcode: '0738797855618', volumeMl: 30}
         '8558': {name: Transparent Naphthol Red Light, hex: '#E14642', barcode: '0738797855816', volumeMl: 30}
         '8559': {name: Transparent Phthalo Blue (Green Shade), hex: '#0076A7', barcode: '0738797855915', volumeMl: 30}
@@ -398,7 +400,7 @@ golden:
         '8581': {name: Prussian Blue Hue, hex: '#3A3A41', barcode: '0738797858114', volumeMl: 30}
         '8582': {name: Pyrrole Red, hex: '#BB2F31', barcode: '0738797858213', volumeMl: 30}
         '8583': {name: Titan Green Pale, hex: '#CACEB6', barcode: '0738797858312', volumeMl: 30}
-        '8584': {name: Titan Mars Pale, hex: '#EEC1AE', barcode: '0738797858411', volumeMl: 30}
+        '8584': {name: Titan Mars Pale, hex: '#EEC1AE', barcode: '0738797858411', volumeMl: 30, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/high-flow-color/swatches-web-1000px/8584-titan-mars-pale-swatch.webp}
         '8585': {name: Titan Violet Pale, hex: '#E2D8DC', barcode: '0738797858510', volumeMl: 30}
         '8586': {name: Viridian Green Hue, hex: '#275F56', barcode: '0738797858619', volumeMl: 30}
         '8587': {name: Light Green (Yellow Shade), hex: '#BAC123', barcode: '0738797858718', volumeMl: 30}
@@ -586,44 +588,44 @@ golden:
     - set: Mineral Spirit Acrylic Color
       url: https://goldenartistcolors.com/products/mineral-spirit-acrylic-color
       paints:
-      - {name: Anthraquinone Blue}
-      - {name: Bone Black}
-      - {name: Burnt Sienna}
-      - {name: Burnt Umber}
-      - {name: Burnt Umber Light}
-      - {name: Cadmium Orange}
-      - {name: Cadmium Red Dark}
-      - {name: Cadmium Red Light}
-      - {name: Cadmium Red Medium}
-      - {name: Cadmium Yellow Dark}
-      - {name: Cadmium Yellow Light}
-      - {name: Cadmium Yellow Medium}
-      - {name: Cadmium Yellow Primrose}
-      - {name: Carbon Black}
-      - {name: Cerulean Blue}
-      - {name: Chromium Oxide Green}
-      - {name: Cobalt Blue}
-      - {name: Cobalt Green}
-      - {name: Cobalt Turquoise}
-      - {name: Diarylide Yellow}
-      - {name: Dioxazine Purple}
-      - {name: Graphite Gray}
-      - {name: Green Gold, metallic: false}
-      - {name: Hansa Yellow Light}
-      - {name: Hansa Yellow Medium}
-      - {name: Jenkins Green}
-      - {name: Mars Black}
-      - {name: Mars Yellow}
-      - {name: Naphthol Red Light}
-      - {name: Naphthol Red Medium}
-      - {name: Nickel Azo Yellow}
-      - {name: 'Payne''s Gray'}
-      - {name: Permanent Green Light}
-      - {name: Phthalo Blue (Green Shade)}
-      - {name: Phthalo Blue (Red Shade)}
-      - {name: Phthalo Green (Blue Shade)}
-      - {name: Phthalo Green (Yellow Shade)}
-      - {name: Pyrrole Red}
+      - {name: Anthraquinone Blue, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0005-msa-anthraquinone-blue-swatch.webp}
+      - {name: Bone Black, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0010-msa-bone-black-swatch.webp}
+      - {name: Burnt Sienna, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0020-msa-burnt-sienna-swatch.webp}
+      - {name: Burnt Umber, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0030-msa-burnt-umber-swatch.webp}
+      - {name: Burnt Umber Light, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0035-msa-burnt-umber-light-swatch.webp}
+      - {name: Cadmium Orange, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0070-msa-cp-cadmium-orange-swatch.webp}
+      - {name: Cadmium Red Dark, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0080-msa-cp-cadmium-red-dark-swatch.webp}
+      - {name: Cadmium Red Light, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0090-msa-cp-cadmium-red-light-swatch.webp}
+      - {name: Cadmium Red Medium, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0100-msa-cp-cadmium-red-medium-swatch.webp}
+      - {name: Cadmium Yellow Dark, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0110-msa-cp-cadmium-yellow-dark-swatch.webp}
+      - {name: Cadmium Yellow Light, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0120-msa-cp-cadmium-yellow-light-swatch.webp}
+      - {name: Cadmium Yellow Medium, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0130-msa-cp-cadmium-yellow-medium-swatch.webp}
+      - {name: Cadmium Yellow Primrose, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0135-msa-cp-cadmium-yellow-primrose-swatch.webp}
+      - {name: Carbon Black, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0040-msa-carbon-black-swatch.webp}
+      - {name: Cerulean Blue, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0050-msa-cerulean-blue-chromium-swatch.webp}
+      - {name: Chromium Oxide Green, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0060-msa-chromium-oxide-green-swatch.webp}
+      - {name: Cobalt Blue, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0140-msa-cobalt-blue-swatch.webp}
+      - {name: Cobalt Green, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0142-msa-cobalt-green-swatch.webp}
+      - {name: Cobalt Turquoise, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0144-msa-cobalt-turquoise-swatch.webp}
+      - {name: Diarylide Yellow, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0147-msa-diarylide-yellow-swatch.webp}
+      - {name: Dioxazine Purple, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0150-msa-dioxazine-purple-swatch.webp}
+      - {name: Graphite Gray, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0160-msa-graphite-gray-swatch.webp}
+      - {name: Green Gold, metallic: false, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0170-msa-green-gold-swatch.webp}
+      - {name: Hansa Yellow Light, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0180-msa-hansa-yellow-light-swatch.webp}
+      - {name: Hansa Yellow Medium, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0190-msa-hansa-yellow-medium-swatch.webp}
+      - {name: Jenkins Green, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0195-msa-jenkins-green-swatch.webp}
+      - {name: Mars Black, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0200-msa-mars-black-swatch.webp}
+      - {name: Mars Yellow, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0202-msa-mars-yellow-swatch.webp}
+      - {name: Naphthol Red Light, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0210-msa-naphthol-red-light-swatch.webp}
+      - {name: Naphthol Red Medium, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0220-msa-naphthol-red-medium-swatch.webp}
+      - {name: Nickel Azo Yellow, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0225-msa-nickel-azo-yellow-swatch.webp}
+      - {name: 'Payne''s Gray', imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0240-msa-paynes-gray-swatch.webp}
+      - {name: Permanent Green Light, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0250-msa-permanent-green-light-swatch.webp}
+      - {name: Phthalo Blue (Green Shade), imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0255-msa-phthalo-blue-green-shade-swatch.webp}
+      - {name: Phthalo Blue (Red Shade), imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0260-msa-phthalo-blue-red-shade-swatch.webp}
+      - {name: Phthalo Green (Blue Shade), imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0270-msa-phthalo-green-blue-shade-swatch.webp}
+      - {name: Phthalo Green (Yellow Shade), imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0275-msa-phthalo-green-yellow-shade-swatch.webp}
+      - {name: Pyrrole Red, imageUrl: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/mineral-spirit-acrylic-color/x-0277-msa-pyrrole-red-swatch.webp}
     - set: 'Gel & Paste Mediums'
       url: https://goldenartistcolors.com/products/gel-paste-mediums
       container: jar

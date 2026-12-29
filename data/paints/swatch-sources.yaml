@@ -3676,8 +3676,38 @@ angelus:
       rejectBackdrop: false
 golden:
   # Numbers of the maker's own site and of its booklet, as data/paints/lists/golden.yaml says.
+  # The site states no number for metals, pearls, interference and mica, but shows each of them painted. A drawdown covers a white
+  # card with a black bar, and is read above the bar: what lets the ground show has its colour over white.
+  # They are scanned flat, so no light plays on them: no chart gives a sheen.
+  rps: 0.5
   charts:
     - { id: colour-list, type: stated, source: golden-site }
+    - id: drawdowns
+      type: item-image
+      urlPrefix: https://images.goldenartistcolors.com/products/golden-artist-acrylics/fluid-color/
+      regions: [{ x0: 0.34, y0: 0.14, x1: 0.66, y1: 0.40 }]
+      rejectBackdrop: false
+    - id: drawdowns-heavy-body
+      type: item-image
+      urlPrefix: https://images.goldenartistcolors.com/products/golden-artist-acrylics/heavy-body-color/
+      regions: [{ x0: 0.34, y0: 0.14, x1: 0.66, y1: 0.40 }]
+      maxSpread: 90
+      rejectBackdrop: false
+    # OPEN and High Flow have only a brush stroke over three slanted black bars, read on the white between the first two. In
+    # Fluid Acrylics the strokes of metals come out far darker than their drawdowns, so of these ranges only two flat colours have a picture.
+    - id: strokes
+      type: item-image
+      urlPrefix: https://images.goldenartistcolors.com/products/golden-artist-acrylics/high-flow-color/
+      regions: [{ x0: 0.34, y0: 0.46, x1: 0.42, y1: 0.54 }]
+      rejectBackdrop: false
+    # The Mineral Spirit colours have an even field.
+    - id: mineral-spirit
+      type: item-image
+      set: Mineral Spirit Acrylic Color
+      urlPrefix: https://images.goldenartistcolors.com/products/golden-artist-acrylics/custom-products/
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
 liquitex:
   # The colours of the flat chips in the maker's leaflets, as data/paints/lists/liquitex.yaml says.
   charts:
