@@ -2537,16 +2537,17 @@ reaper:
     # What Reaper's page of MSP Remastered and Talon Games' of the CAV Ultra-Colors show as flat swatches.
     - {id: colour-list, type: stated, source: reaper-archived-site}
     # A white square is a white paint. A metallic or pearly one runs from light to dark, so those paints get no colour.
+    # A white square is a white paint. A metallic one runs from light to dark in the same way on all of a line, so those paints get
+    # no colour. A pearly one is light only in the middle, so the corner is read where there are such.
     - {id: squares-hd, type: item-image, urlPrefix: 'https://web.archive.org/', set: Master Series Paints High Density, rejectBackdrop: false,
        regions: &strips [{x0: 0.1, y0: 0.86, x1: 0.9, y1: 0.95}, {x0: 0.1, y0: 0.05, x1: 0.9, y1: 0.12}]}
     - {id: squares-core, type: item-image, urlPrefix: 'https://web.archive.org/', set: Master Series Paints Core Colors, rejectBackdrop: false, regions: *strips,
        skipCodes: ['61122', '61123', '61128', '61132']}
     - {id: squares-pro-2008, type: item-image, urlPrefix: 'https://web.archive.org/', set: Pro Paints 2008, rejectBackdrop: false, regions: *strips,
        skipCodes: ['19094', '19095', '19096', '19097', '19098', '19099', '19100', '19101', '19102', '19103', '19104']}
-    - {id: squares-pro, type: item-image, urlPrefix: 'https://web.archive.org/', set: Pro Paints, rejectBackdrop: false, regions: *strips,
-       skipCodes: ['8101', '8102', '8103', '8104', '8105', '8106', '8107', '8108', '8109', '8110', '8111', '8112',
-                   '8113', '8301', '8302', '8303', '8304', '8305', '8306', '8307', '8308', '8309',
-                   '8310', '8311', '8312']}
+    - {id: squares-pro, type: item-image, urlPrefix: 'https://web.archive.org/', set: Pro Paints, rejectBackdrop: false,
+       region: {x0: 0.03, y0: 0.04, x1: 0.13, y1: 0.12},
+       skipCodes: ['8101', '8102', '8103', '8104', '8105', '8106', '8107', '8108', '8109', '8110', '8111', '8112', '8113', '8301']}
     - id: triads-2009-page-1
       type: grid-image
       url: &triads https://web.archive.org/web/20140309002033id_/http://www.reapermini.com:80/misc/MSP_swatches_all.pdf
