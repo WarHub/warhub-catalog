@@ -395,6 +395,25 @@ public class ListedBrandTests
         Assert.Equal(Yaml.Write(published), Yaml.Write(new Small { Additions = "[{name: Red, set: Base, productCode: A1, source: mfr-acme, sourceUrl: https://a}]", Published = [published] }.Paint));
     }
 
+    [Theory]
+    [InlineData("", "{}", "")] // nobody shows another
+    [InlineData("", "{Red|Base|A1: {hex: '#E72EBA', method: stated, chart: c, source: s, confidence: high}}", "")] // the source is still wrong
+    [InlineData("", "{Red|Base|A1: {hex: '#EE0000', method: stated, chart: c, source: s, confidence: high}}", "#EE0000")]
+    [InlineData("Red|A1|Base|#E72EBA", "{Red|Base|A1: {hex: '#EE0000', method: stated, chart: c, source: s, confidence: high}}", "#EE0000")] // the list is the wrong one
+    [InlineData("Red|A1|Base|#FF0000", "{}", "#FF0000")]
+    public void A_colour_that_was_a_mistake_goes_and_makes_room_for_the_right_one(string row, string swatches, string hex)
+    {
+        var small = new Small
+        {
+            Upstream = row.Length > 0 ? [row] : [],
+            Additions = row.Length > 0 ? "[]" : "[{name: Red, set: Base, productCode: A1, source: mfr-acme, sourceUrl: https://a}]",
+            Published = [Was("acme/red", "Red", code: "A1", hex: "#E72EBA")],
+            Overrides = "{acme: {Red|Base|A1: {wrongHex: '#E72EBA'}}}",
+            Swatches = swatches,
+        };
+        Assert.Equal(("acme/red", hex), (small.Paint.Id, small.Paint.Details.Hex));
+    }
+
     [Fact]
     public void Who_else_states_a_paint_is_told_until_the_maker_does()
     {

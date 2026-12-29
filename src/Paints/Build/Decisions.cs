@@ -21,29 +21,37 @@ internal sealed class Decisions
     public PaintKey NameOf(PaintKey source) =>
         On(source) is { } decided ? source with { Name = decided.Name ?? source.Name, Set = decided.Set ?? source.Set, Code = decided.ProductCode ?? source.Code } : source;
 
-    /// <summary>A paint of a source, under the name, set and code that people decided on. The rest of the decision comes at the end.</summary>
-    public Draft OnListed(Paint paint) => new(Called(paint, NameOf(PaintKey.Of(paint)))) { Decision = On(PaintKey.Of(paint)) };
+    /// <summary>
+    /// A paint of a source, under the name, set and code that people decided on, and without a colour that they call wrong, so that
+    /// a chart can give it the right one. The rest of the decision comes at the end.
+    /// </summary>
+    public Draft OnListed(Paint paint)
+    {
+        var decided = On(PaintKey.Of(paint));
+        return new(Without(decided, Called(paint, NameOf(PaintKey.Of(paint))))) { Decision = decided };
+    }
 
     /// <summary>A paint of the archive, which <see cref="Named"/> has given its name.</summary>
-    public Draft OnArchived(Paint paint) =>
-        new(paint) { Decision = byGivenName[PaintKey.Of(paint)].Concat(byGivenName[PaintKey.Of(paint).WithoutCode]).FirstOrDefault() };
+    public Draft OnArchived(Paint paint) => new(paint) { Decision = OnGiven(paint) };
 
     /// <summary>
     /// The archive under the names, sets and codes that people have decided on since it was written, so that every step calls
     /// a paint the same. A name that is taken was given in an earlier run, and what has the old one now is another paint.
+    /// A colour that was published by mistake goes here, or it would keep out the right one.
     /// </summary>
     public IReadOnlyList<Paint> Named(IReadOnlyList<Paint> archive)
     {
         var names = archive.Select(paint => PaintKey.Of(paint)).Select(old => (Old: old, New: NameOf(aliases.GetValueOrDefault(old, old)))).ToList();
         var taken = names.Where(name => name.New == name.Old).Select(name => name.Old).ToHashSet();
-        return [.. archive.Zip(names, (paint, name) => name.New != name.Old && taken.Contains(name.New) ? paint : Called(paint, name.New))];
+        return [.. archive.Zip(names, (paint, name) => name.New != name.Old && taken.Contains(name.New) ? paint : Called(paint, name.New))
+            .Select(paint => Without(OnGiven(paint), paint))];
     }
 
     /// <summary>All of a decision but the name, set and code, which had to be known before, and the role, which <see cref="Kinds"/> decides.</summary>
     public static Paint Apply(Draft draft)
     {
         if (draft.Decision is not { } decided) return draft.Paint;
-        var paint = draft.Paint;
+        var paint = Without(decided, draft.Paint);
         var ean = decided.Ean ?? paint.Ean;
         var details = decided.Hex is { } hex ? paint.Details.Coloured(hex, HexBasis.Override) : paint.Details;
         return WithStatus(decided.IsDiscontinued, paint) with
@@ -57,6 +65,13 @@ internal sealed class Decisions
     }
 
     private PaintOverride? On(PaintKey source) => bySource.GetValueOrDefault(source) ?? bySource.GetValueOrDefault(source.WithoutCode);
+
+    private PaintOverride? OnGiven(Paint paint) => byGivenName[PaintKey.Of(paint)].Concat(byGivenName[PaintKey.Of(paint).WithoutCode]).FirstOrDefault();
+
+    private static Paint Without(PaintOverride? decided, Paint paint) =>
+        paint.Details.Hex.Length > 0 && paint.Details.Hex.Equals(decided?.WrongHex, StringComparison.OrdinalIgnoreCase)
+            ? paint with { Details = paint.Details.Coloured("", null) }
+            : paint;
 
     private static Paint Called(Paint paint, PaintKey name) => paint with { Name = name.Name, ProductCode = name.Code, Details = paint.Details with { Set = name.Set } };
 

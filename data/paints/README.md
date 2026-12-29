@@ -65,6 +65,9 @@ Commands write these. Do not edit them:
 - `madeFor` says what its maker sells it for where that is not models and miniatures: `art`, `craft`, `fabric`,
   `leather`, `body`, `print`. It comes from the maker's file. Such a paint stands in only for its like among the
   equivalents, so that a painter of miniatures is not sent to a tube of artists' colour.
+- `type: Ceramic Glaze` means that it is fired in a kiln. Its `hex` is the colour the maker shows, which the firing can
+  change, and it stands in for no other paint. Its range gives a paint this type, never the word "glaze" in
+  a name.
 - An empty `hex` means that nobody knows the colour. `colourless: true` means that there is none, as with a
   varnish.
 - `hexBasis` says how a colour was read: `chart`, `gw-tile` and `svg-fill` (Games Workshop's pictures), or
@@ -77,7 +80,9 @@ Commands write these. Do not edit them:
   [How to show a paint](#how-to-show-a-paint).
 - `statedBy` marks a paint that neither its maker nor the upstream list names: `maker-print` (the maker's print in
   other hands, such as an importer's list), `shop` (a shop that states the maker's code or barcode, or two shops that
-  agree on name and range) or `community` (two hobby lists that agree on code and name). It goes when the maker names it.
+  agree on name and range), `community` (two hobbyists who agree on code and name, and neither copied the other: each has
+  errors of its own, or used the pot) or `unconfirmed` (one hobby list alone, or two that may have one origin). It goes
+  when the maker names it.
 - A paint never leaves its file because it is no longer sold. Only `retract` in `overrides.yaml` takes one
   out.
 
@@ -91,7 +96,7 @@ maker's own shop or printed list has are added. What is missing in one place is 
 | value | from |
 |---|---|
 | name, range, code | the list; else the maker's shop or printed list. A shop that sells other makers' paints never adds one by itself: only a person does, in `lists/`, with `statedBy`, where the maker's word cannot be had |
-| colour | the list or the maker; else a chart; else a shop or a hobbyist. What was published stays when no source states a colour any more |
+| colour | the list or the maker; else a chart; else a shop or a hobbyist. What was published stays when no source states a colour any more, unless `wrongHex` in `overrides.yaml` calls it a mistake |
 | size and container | the paint's own page; else its range in the maker's file |
 | type, finish, role | the maker; else the paint's name and its range in the maker's file |
 | effects | what the paint's name, its range and the maker's file say of it; `effects` under `names` in the maker's file replaces all of that |

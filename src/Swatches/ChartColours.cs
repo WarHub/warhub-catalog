@@ -137,7 +137,7 @@ internal static class ChartColours
     private static string MethodOf(StatedBy? who) => who switch
     {
         StatedBy.Shop => "stated-by-shop",
-        StatedBy.Community => "stated-by-community",
+        StatedBy.Community or StatedBy.Unconfirmed => "stated-by-community",
         _ => Stated,
     };
 

@@ -94,6 +94,8 @@ public sealed record PaintOverride : IJsonOnDeserialized
     public string? Set { get; init; }
     public string? ProductCode { get; init; }
     public string? Hex { get; init; }
+    /// <summary>A colour that was published or stated by mistake. The paint has none until a source gives it another.</summary>
+    public string? WrongHex { get; init; }
     public bool? Colourless { get; init; }
     public Role? Role { get; init; }
     public int? VolumeMl { get; init; }
@@ -108,6 +110,7 @@ public sealed record PaintOverride : IJsonOnDeserialized
     void IJsonOnDeserialized.OnDeserialized()
     {
         // Without its # it would be read as another colour.
-        if (Hex is not null && !Hex.Equals(Colour.Hex(Hex), StringComparison.OrdinalIgnoreCase)) throw new JsonException($"hex: '{Hex}' is not written like #1A2B3C");
+        foreach (var (key, hex) in new[] { ("hex", Hex), ("wrongHex", WrongHex) })
+            if (hex is not null && !hex.Equals(Colour.Hex(hex), StringComparison.OrdinalIgnoreCase)) throw new JsonException($"{key}: '{hex}' is not written like #1A2B3C");
     }
 }

@@ -133,6 +133,7 @@ public class RecordsTests
     [InlineData("b:\n  Red|Base:\n    hue: 1", "f:3: b.Red|Base.hue: there is no such key")]
     [InlineData("b:\n  Red|Base:\n    hex: FF0000", "f:3: b.Red|Base: hex: 'FF0000' is not written like #1A2B3C")]
     [InlineData("b:\n  Red|Base:\n    hex: '#F00'", "f:3: b.Red|Base: hex: '#F00' is not written like #1A2B3C")]
+    [InlineData("b:\n  Red|Base:\n    wrongHex: '#F00'", "f:3: b.Red|Base: wrongHex: '#F00' is not written like #1A2B3C")]
     [InlineData("b:\n  Red|Base: {}\n  Red: {}\n  Blue|Base: {}", "f:3: b: 'Red' is no Name|Set|Code")]
     [InlineData("b:\n  Red|Base|A1|x: {}", "f:2: b: 'Red|Base|A1|x' is no Name|Set|Code")]
     [InlineData("b:\n  Red|Base: {}\n  red  |Base|: {}\n  Blue|Base: {}", "f:3: b: 'red  |Base|' stands twice")]
