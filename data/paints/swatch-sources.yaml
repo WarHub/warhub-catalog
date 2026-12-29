@@ -2568,6 +2568,7 @@ sunin7:
       set: Waterbased Spray
       showsSheen: true
       grid: { cellWidth: 110, cellHeight: 35 }
+      sample: { x0: 0.38, y0: 0.03, x1: 0.72, y1: 0.62 } # around the light: the room is mirrored below it
       places:
         { W101: { x: 23.5, y: 73.5 }, W102: { x: 168, y: 73.5 }, W103: { x: 309.5, y: 73.5 }, W104: { x: 453, y: 73.5 },
           W105: { x: 23.5, y: 151 }, W106: { x: 168, y: 151 }, W107: { x: 309.5, y: 151 }, W108: { x: 453, y: 151 },
@@ -2577,7 +2578,6 @@ sunin7:
           W121: { x: 23.5, y: 458.5 }, W122: { x: 168, y: 458.5 }, W123: { x: 309.5, y: 458.5 }, W124: { x: 453, y: 458.5 },
           W125: { x: 23.5, y: 535 }, W126: { x: 168, y: 535 }, W127: { x: 309.5, y: 535 }, W128: { x: 453, y: 535 },
           W129: { x: 24, y: 591 } }
-      sample: { x0: 0.38, y0: 0.1, x1: 0.86, y1: 0.9 }
     # The bars over the bottles on the maker's charts, beside the text.
     - id: brush-025
       type: grid-image
