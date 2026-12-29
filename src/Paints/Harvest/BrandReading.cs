@@ -92,11 +92,11 @@ internal sealed class BrandReading
         if (!inputs.Sources.TryGetValue(source, out var descriptor)) throw new DataException(DataFolder.SourceFile(source), null, "the harvest reads this source, and it has no descriptor");
         var rows = inputs.Evidence(source).Where(among ?? (_ => true)).ToList();
         var isNumbered = !descriptor.SkuIsListingId;
-        var listed = rows.Where(row => isNumbered && row.MissStreak == 0).Select(row => row.Sku).OfType<string>().ToHashSet(StringComparer.Ordinal);
+        var listed = rows.Where(row => isNumbered && row.MissStreak == 0).Select(row => row.Sku).OfType<string>().Select(AsWeWrite).ToHashSet(StringComparer.Ordinal);
         var paints = new List<Observation>();
         foreach (var row in rows)
         {
-            if (row.MissStreak > 0 && row.Sku is not null && listed.Contains(row.Sku)) Refuse(row, "old page of a product the shop lists at another address");
+            if (row.MissStreak > 0 && row.Sku is not null && listed.Contains(AsWeWrite(row.Sku))) Refuse(row, "old page of a product the shop lists at another address");
             // A coloured paint is one here as well, though its maker sells it beside the pots: a marker.
             else if (Crossover.Of(descriptor, row.Name, row.Sku, row.Hints) is { } product && product.Role != Role.Colour)
             {
@@ -137,7 +137,7 @@ internal sealed class BrandReading
                 continue;
             }
             if (facts is not null) paint = facts(row, paint);
-            if (InArchive(paint) is { } held) onSale.Add(held.Id);
+            if (row.MissStreak == 0 && InArchive(paint) is { } held) onSale.Add(held.Id);
             File(row, paint, unplaced);
         }
     }

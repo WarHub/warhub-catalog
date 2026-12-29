@@ -8,14 +8,19 @@ public enum Currency { Gbp, Usd, Eur, Cad }
 /// <summary>What something costs, in each currency that is known.</summary>
 public readonly record struct Prices(decimal? Gbp = null, decimal? Usd = null, decimal? Eur = null, decimal? Cad = null)
 {
-    public static Prices Of(Currency currency, decimal? amount) => currency switch
+    /// <summary>Some shops calculate in binary numbers and state 6.95 as 6.9500000000000002, so it is rounded to cents.</summary>
+    public static Prices Of(Currency currency, decimal? amount)
     {
-        Currency.Gbp => new(Gbp: amount),
-        Currency.Usd => new(Usd: amount),
-        Currency.Eur => new(Eur: amount),
-        Currency.Cad => new(Cad: amount),
-        _ => throw new ArgumentOutOfRangeException(nameof(currency)),
-    };
+        var price = amount is { } exact ? Math.Round(exact, 2, MidpointRounding.AwayFromZero) : amount;
+        return currency switch
+        {
+            Currency.Gbp => new(Gbp: price),
+            Currency.Usd => new(Usd: price),
+            Currency.Eur => new(Eur: price),
+            Currency.Cad => new(Cad: price),
+            _ => throw new ArgumentOutOfRangeException(nameof(currency)),
+        };
+    }
 
     /// <summary>
     /// An amount as a page prints it. A shop that has no price for an item prints 0, or nothing. A comma is refused, because it

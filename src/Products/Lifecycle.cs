@@ -25,8 +25,8 @@ internal static class Lifecycle
             return (members.Any(row => row.Source.IsMakersOwn(row.Maker)) ? Status.Discontinued : Status.SuspectedDiscontinued, Witness.Archive);
 
         // Shops sell it, and the maker's own never had it or is not among our sources. If it once had it, they sell what is left.
-        // A shop that hides what is sold out says nothing here: it does not have it, or the maker's would have decided above.
-        var shops = members.Where(row => IsOfShop(row) && !row.Source.HidesSoldOut).ToList();
+        // A shop that hides what is sold out says nothing with a page that is missing.
+        var shops = members.Where(row => IsOfShop(row) && !(row.Source.HidesSoldOut && Statements.IsGone(row))).ToList();
         var wasAtMaker = shops.Exists(SpeaksAsMaker) || members.Any(row => row.Stated.Archived && row.Source.IsMakersOwn(row.Maker));
         if (listed.Count > 0 && !wasAtMaker) return (Status.Current, Witness.Retailer);
 

@@ -55,6 +55,13 @@ public class RecordsTests
         Assert.Equal(["war"], knight.GameSystems.ToList());
     }
 
+    [Theory]
+    [InlineData("https://maker/list.PDF", "https://shop", 0, "https://shop")]
+    [InlineData("https://maker/list.pdf", "https://shop", 3, "https://maker/list.pdf")] // the shop has it no more
+    [InlineData("https://maker/list.pdf", null, 0, "https://maker/list.pdf")]
+    public void A_page_of_the_product_is_a_better_link_than_a_catalogue(string catalogue, string? page, int misses, string expected) =>
+        Assert.Equal(expected, new Small { Rows = [Row("person:1", "Knight", "IW-001") with { Url = catalogue }, Row("shop:1", "Knight", "IW-001") with { Url = page, MissStreak = misses }] }.Product.Url);
+
     [Fact]
     public void An_old_page_of_the_maker_names_a_product_before_a_shop_does()
     {
@@ -391,6 +398,8 @@ public class RecordsTests
     [InlineData("hides:gone shop", Status.Current, Witness.Retailer, "in_stock")]
     [InlineData("hides:gone shop:gone", Status.SuspectedDiscontinued, Witness.Dropped, null)]
     [InlineData("hides:gone old:archived", Status.SuspectedDiscontinued, Witness.Unverified, null)]
+    [InlineData("hiding:gone", Status.Current, Witness.Unverified, null)] // and another's
+    [InlineData("hiding:discontinued", Status.SuspectedDiscontinued, Witness.Dropped, "in_stock")] // whose page is there and says so
     [InlineData("person:hidden", Status.Current, Witness.Unverified, null)]
     [InlineData("shop:retired", Status.Current, Witness.Retailer, "in_stock")] // only a person's word is that
     [InlineData("person:retired maker", Status.Discontinued, Witness.Override, "in_stock")]
@@ -408,6 +417,7 @@ public class RecordsTests
         };
         small.Sources["old"] = small.Sources["archive"] with { Id = "old", Makes = ["iron"] };
         small.Sources["hides"] = small.Sources["maker"] with { Id = "hides", BaseUrl = "https://hidden.test", HidesSoldOut = true };
+        small.Sources["hiding"] = small.Sources["shop"] with { Id = "hiding", HidesSoldOut = true };
         Assert.Equal((status, basis, availability), (small.Product.Status, small.Product.StatusBasis, small.Product.Availability));
     }
 

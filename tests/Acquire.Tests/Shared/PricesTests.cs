@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace WarHub.Catalog.Acquire.Tests;
 
 public class PricesTests
@@ -8,6 +10,12 @@ public class PricesTests
         Assert.Equal(new Prices(Usd: 4.5m), Prices.Of(Prices.Parse("usd")!.Value, 4.5m));
         Assert.Null(Prices.Parse("SEK"));
     }
+
+    [Theory]
+    [InlineData("6.9500000000000002", "6.95")]
+    [InlineData("9.9499999999999993", "9.95")]
+    [InlineData("4", "4")]
+    public void A_price_is_in_whole_cents(string stated, string price) => Assert.Equal(price, $"{Prices.Of(Currency.Eur, decimal.Parse(stated, CultureInfo.InvariantCulture)).Eur?.ToString(CultureInfo.InvariantCulture)}");
 
     [Theory]
     [InlineData("12.50", 12.5)]
