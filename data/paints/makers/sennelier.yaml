@@ -1,0 +1,25 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The French artists' colours of Max Sauer in Saint-Brieuc. Its oils, watercolours, gouache and pastels are not here.
+name: Sennelier
+maker: sennelier
+boxesOf: [sennelier]
+madeFor: art
+ranges:
+  Extra-Fine Artist Acrylics: {type: Standard, volumeMl: 60, container: tube, hasMetallics: true}
+  # A heavy body in a soft pouch, satin when dry.
+  Abstract: {type: Standard, volumeMl: 120, finish: Satin, hasMetallics: true}
+  # The soft body, in a smaller pouch.
+  Abstract Matt: {type: Standard, volumeMl: 60, finish: Matte}
+  # The satin paint in a pen with a fine nozzle, for relief and outlines.
+  Abstract Liner: {type: Standard, volumeMl: 27, container: tube, finish: Satin, hasMetallics: true}
+  Abstract Ink: {type: Ink, volumeMl: 30, container: dropper, hasMetallics: true}
+  # Bound with shellac.
+  Drawing Ink: {type: Ink, volumeMl: 30, container: bottle, hasMetallics: true}
+  Mediums: {type: Technical, role: medium}
+names:
+- {range: Drawing Ink, name: '^Thinner$', role: medium}
+- {range: Mediums, name: '\bGesso\b', role: primer, type: Primer}
+- {range: Mediums, name: '\bVarnish$', role: varnish, type: Varnish}
+- {range: Mediums, name: 'Paste$', role: texture}
+harvest: {isOnlySource: true}

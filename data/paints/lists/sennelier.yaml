@@ -1,0 +1,403 @@
+# Sennelier's acrylics and inks. Its two sites answer our name with 418, so these are others' words.
+# The extra fine range is what the French shop Dalbe sells in tubes of 60 ml, with number and barcode. The English names are
+# those of the shops Dick Blick, Utrecht and Local Art Shop, for the same numbers. Eight numbers have no English name there and
+# stand here with the French one put into English, as the maker's other ranges have it: 305, 395, 537, 577, 609, 611, 769, 835;
+# 255 keeps its French name. The colours are those that the French shop Creastore draws beside each number. Not taken: its plain
+# white and black, and what shimmers.
+# Which colour of Abstract comes as pouch, matt pouch, liner and ink is what the maker's own brochure of 2019 marks. Its article
+# is N121121 and the number for the pouch, N134010 and the number for the drawing ink. The shops' own articles stay out.
+# A colour has one number in all forms. It stands with the pouch only, because the catalog knows a paint by its number.
+# Corrected: "Primairy Red", "Quinacridone Fuschia", "Vermillion", "Walnut Satin".
+# Left out: oils, watercolours, gouache, pastels, the bottles of 250 and 500 ml, sets.
+#
+# Read by `warhub paints`.
+sennelier:
+  source: sennelier-shops
+  lists:
+    - title: Brochure of Abstract, 2019, with the colour chart
+      url: https://assets.ctfassets.net/f1fikihmjtrp/3Rmn1hVjabju4CVZoWk7SF/d8fdb5cb2fd7fc47d0db98bd92695893/00760_-_Sennelier_Abstract_Acrylics.pdf
+      pages: '4-5'
+      read: '2026-12-29'
+    - title: Extra fine acrylics of 60 ml, shop Dalbe
+      url: https://dalbe.fr/products/copie-de-acrylique-extra-fine-60-ml-120-couleurs-2
+      read: '2026-12-29'
+    - title: Extra fine acrylics, English names, shop Local Art Shop
+      url: https://www.localartshop.co.uk/product/sennelier-acrylique-artist-quality-acrylic-paint-60ml-tubes-2/
+      read: '2026-12-29'
+    - title: Extra fine acrylics, a colour for each number, shop Creastore
+      url: https://www.creastore.com/peinture-acrylique-extra-fine/4597-acrylique-extra-fine-sennelier.html
+      read: '2026-12-29'
+    - title: Abstract, article and barcode, shop Artemiranda
+      url: https://www.artemiranda.com/gb/sennelier-abstract-heavy-body-multi-support-acrylic-ink/4316
+      read: '2026-12-29'
+    - title: Drawing inks, article and barcode, shop Artemiranda
+      url: https://www.artemiranda.com/gb/sennelier-drawing-ink/3945
+      read: '2026-12-29'
+    - title: Abstract inks, liners and mediums, shop Melbourne Etching Supplies
+      url: https://mes.net.au/collections/sennelier
+      read: '2026-12-29'
+  ranges:
+    - set: Extra-Fine Artist Acrylics
+      statedBy: shop
+      hexStatedBy: shop
+      url: https://dalbe.fr/products/copie-de-acrylique-extra-fine-60-ml-120-couleurs-2
+      volumeMl: 60
+      container: tube
+      paints:
+        - {name: Titanium White, number: '116', barcode: '3046450063995'}
+        - {name: Tint White, number: '119', barcode: '3046450064008'}
+        - {name: Titan Buff, number: '136', barcode: '3046450064015', hex: '#FDF0CD', metallic: false}
+        - {name: Parchment, number: '138', barcode: '3046450064022', hex: '#F9EFCC'}
+        - {name: Burnt Umber, number: '202', barcode: '3046450064039', hex: '#683B30'}
+        - {name: Raw Umber, number: '205', barcode: '3046450064046', hex: '#5C4A37'}
+        - {name: Raw Sienna, number: '208', barcode: '3046450064053', hex: '#CC7500'}
+        - {name: Burnt Sienna, number: '211', barcode: '3046450064060', hex: '#A96234'}
+        - {name: Green Earth, number: '213', barcode: '3046450064077', hex: '#35492D'}
+        - {name: Burnt Green Earth, number: '214', barcode: '3046450064084', hex: '#304936'}
+        - {name: Flesh Ochre, number: '250', barcode: '3046450064091', hex: '#DD8964'}
+        - {name: Yellow Ochre, number: '252', barcode: '3046450064107', hex: '#EFB244'}
+        - {name: Ocre de Ru, number: '255', barcode: '3046450064114', hex: '#B07E59'}
+        - {name: Red Ochre, number: '259', barcode: '3046450064121', hex: '#BC7049'}
+        - {name: Cobalt Blue Hue, number: '303', barcode: '3046450064596', hex: '#0B5BA5'}
+        - {name: Cerulean Blue, number: '305', barcode: '3046450065074', hex: '#005F9D'}
+        - {name: Cobalt Blue, number: '307', barcode: '3046450065081', hex: '#035DA1'}
+        - {name: Indigo, number: '308', barcode: '3046450064299', hex: '#194457'}
+        - {name: Ultramarine Blue Light, number: '312', barcode: '3046450064305', hex: '#17559D'}
+        - {name: Dark Ultramarine Blue (Red Shade), number: '314', barcode: '3046450064312', hex: '#00378B'}
+        - {name: Ultramarine Blue (Green Shade), number: '316', barcode: '3046450064329', hex: '#004494'}
+        - {name: Prussian Blue, number: '318', barcode: '3046450064336', hex: '#0C2F4D'}
+        - {name: Azure Blue, number: '320', barcode: '3046450064343', hex: '#68A1DB'}
+        - {name: Cerulean Blue Hue, number: '323', barcode: '3046450064350', hex: '#236EAE'}
+        - {name: Phthalo Blue (Green Shade), number: '326', barcode: '3046450064367', hex: '#003476'}
+        - {name: Cobalt Teal, number: '337', barcode: '3046450065036', hex: '#3AA7B5'}
+        - {name: Light Turquoise, number: '339', barcode: '3046450064602', hex: '#0BA3A4'}
+        - {name: Turquoise, number: '341', barcode: '3046450064619', hex: '#4EBFAB'}
+        - {name: Cobalt Turquoise, number: '343', barcode: '3046450065098', hex: '#008993'}
+        - {name: Phthalo Blue (Red Shade), number: '347', barcode: '3046450064374', hex: '#002052'}
+        - {name: Delft Blue, number: '349', barcode: '3046450064626', hex: '#4772C4'}
+        - {name: Blue Light, number: '365', barcode: '3046450064138', hex: '#00ABDF'}
+        - {name: Primary Cyan, number: '385', barcode: '3046450064381', hex: '#005AA2'}
+        - {name: Anthraquinone Blue, number: '395', barcode: '3046450065043', hex: '#1D3274'}
+        - {name: Van Dyck Brown, number: '407', barcode: '3046450064145', hex: '#4D342F'}
+        - {name: Sennelier Brown, number: '412', barcode: '3046450064398', hex: '#4F2208'}
+        - {name: Sepia, number: '438', barcode: '3046450064152', hex: '#6C4D38'}
+        - {name: Lemon Yellow Hansa, number: '501', barcode: '3046450064404', hex: '#F9E700'}
+        - {name: Mars Yellow Light, number: '504', barcode: '3046450064169', hex: '#E98400'}
+        - {name: Transparent Yellow Iron Oxyde, number: '505', barcode: '3046450064411', hex: '#E47E00', metallic: false}
+        - {name: Warm Bright Yellow, number: '513', barcode: '3046450064428', hex: '#F9C177'}
+        - {name: Indian Yellow, number: '517', barcode: '3046450064435', hex: '#F89B34'}
+        - {name: Cadmium Yellow Light, number: '529', barcode: '3046450065104', hex: '#FFEB00'}
+        - {name: Cadmium Yellow Medium, number: '531', barcode: '3046450065111', hex: '#FFD100'}
+        - {name: Cadmium Yellow Dark, number: '533', barcode: '3046450065128', hex: '#FECC00'}
+        - {name: Cadmium Yellow Lemon, number: '535', barcode: '3046450065135', hex: '#F5CA01'}
+        - {name: Cadmium Yellow Orange, number: '537', barcode: '3046450065142', hex: '#FABA00'}
+        - {name: Yellow Lake, number: '561', barcode: '3046450064442', hex: '#DD9917'}
+        - {name: Naples Yellow Warm, number: '563', barcode: '3046450064459', hex: '#FBCFAB'}
+        - {name: Dark Naples Yellow, number: '566', barcode: '3046450064466', hex: '#F0AB27'}
+        - {name: Light Naples Yellow, number: '568', barcode: '3046450064473', hex: '#FDE792'}
+        - {name: Primary Yellow, number: '574', barcode: '3046450064480', hex: '#F9D01B'}
+        - {name: Hansa Yellow Medium, number: '575', barcode: '3046450064497', hex: '#FFD908'}
+        - {name: Hansa Yellow Deep, number: '577', barcode: '3046450064633', hex: '#FCC300'}
+        - {name: Diarylide Yellow, number: '579', barcode: '3046450064763', hex: '#FCC015'}
+        - {name: Quinacridone Gold, number: '599', barcode: '3046450064770', hex: '#CF5F1F', metallic: false}
+        - {name: Cadmium Red Light, number: '605', barcode: '3046450065159', hex: '#EB690A'}
+        - {name: Cadmium Red, number: '608', barcode: '3046450065166', hex: '#E2001A'}
+        - {name: Cadmium Red Orange, number: '609', barcode: '3046450065173', hex: '#EC7405'}
+        - {name: Cadmium Red Purple, number: '611', barcode: '3046450065180', hex: '#C0002A'}
+        - {name: Cadmium Red Hue, number: '614', barcode: '3046450064640', hex: '#E53517'}
+        - {name: Venetian Red, number: '623', barcode: '3046450064176', hex: '#D4513D'}
+        - {name: English Red, number: '627', barcode: '3046450064183', hex: '#76201F'}
+        - {name: Transparent Red Iron Oxyde, number: '631', barcode: '3046450064503', hex: '#C84B12', metallic: false}
+        - {name: Quinacridone Carmine, number: '639', barcode: '3046450064787', hex: '#8C1230'}
+        - {name: Red Orange, number: '640', barcode: '3046450064657', hex: '#F44B00'}
+        - {name: Quinacridone Burnt Orange, number: '642', barcode: '3046450064794', hex: '#B7261B'}
+        - {name: Chinese Orange, number: '645', barcode: '3046450064664', hex: '#B13423'}
+        - {name: Rose Ochre, number: '650', barcode: '3046450064190', hex: '#C56250'}
+        - {name: Quinacridone Red Orange, number: '655', barcode: '3046450064800', hex: '#9D0C15'}
+        - {name: Naphthol Red, number: '656', barcode: '3046450065050', hex: '#BE0E2E'}
+        - {name: Quinacridone Pink, number: '658', barcode: '3046450064817', hex: '#DB2249'}
+        - {name: Quinacridone Fuchsia, number: '671', barcode: '3046450064824', hex: '#8D0048'}
+        - {name: Quinacridone Red Light, number: '672', barcode: '3046450064831', hex: '#D0007D'}
+        - {name: Vermilion, number: '674', barcode: '3046450064848', hex: '#E75112'}
+        - {name: Quinacridone Red, number: '679', barcode: '3046450064855', hex: '#DA1131'}
+        - {name: Pyrrole Red Light, number: '683', barcode: '3046450064671', hex: '#D3021D'}
+        - {name: Pyrrole Red, number: '685', barcode: '3046450065197', hex: '#C90104'}
+        - {name: Primary Red, number: '686', barcode: '3046450064862', hex: '#B81C25'}
+        - {name: Cadmium Orange, number: '687', barcode: '3046450065203', hex: '#FF6000'}
+        - {name: Pink Madder, number: '690', barcode: '3046450064688', hex: '#DD1740'}
+        - {name: Quinacridone Crimson, number: '692', barcode: '3046450064879', hex: '#9C0A1A'}
+        - {name: 'Payne''s Grey', number: '703', barcode: '3046450064510', hex: '#012E50'}
+        - {name: Warm Grey, number: '705', barcode: '3046450064206', hex: '#B3A07F'}
+        - {name: Light Grey, number: '707', barcode: '3046450064213', hex: '#677383'}
+        - {name: Ivory Black, number: '755', barcode: '3046450064220', hex: '#27261F'}
+        - {name: Mars Black, number: '759', barcode: '3046450064237', hex: '#00000F'}
+        - {name: Carbon Black, number: '761', barcode: '3046450064244'}
+        - {name: Intense Black, number: '763', barcode: '3046450064251'}
+        - {name: Graphite, number: '766', barcode: '3046450064268'}
+        - {name: Perylene Black, number: '769', barcode: '3046451988440'}
+        - {name: Chromium Green Light, number: '805', barcode: '3046450064695', hex: '#4D9C23'}
+        - {name: Chromium Green Deep, number: '807', barcode: '3046450064701', hex: '#104236'}
+        - {name: 'Hooker''s Green', number: '809', barcode: '3046450065067', hex: '#007761'}
+        - {name: Permanent Green Light, number: '811', barcode: '3046450064527', hex: '#007F33'}
+        - {name: Olive Green, number: '813', barcode: '3046450064718', hex: '#3C501C'}
+        - {name: Chromium Oxyde Green, number: '815', barcode: '3046450064725', hex: '#3A4C32'}
+        - {name: Sap Green, number: '819', barcode: '3046450064534', hex: '#254F24'}
+        - {name: Yellow Cinnabar Green, number: '831', barcode: '3046450064732', hex: '#14A046'}
+        - {name: Cobalt Green Deep, number: '835', barcode: '3046450065210', hex: '#3C4C44'}
+        - {name: Emerald Green, number: '837', barcode: '3046450064909', hex: '#137354'}
+        - {name: Bright Yellow Green, number: '871', barcode: '3046450064275', hex: '#C8CD19'}
+        - {name: Phthalo Green, number: '896', barcode: '3046450064541', hex: '#003627'}
+        - {name: Phthalo Green (Yellow Shade), number: '897', barcode: '3046450064558', hex: '#007D40'}
+        - {name: Ultramarine Violet, number: '916', barcode: '3046450064565', hex: '#5D569E'}
+        - {name: Dioxazine Purple, number: '917', barcode: '3046450064916', hex: '#232A45'}
+        - {name: Medium Violet, number: '918', barcode: '3046450064923', hex: '#7E66A5'}
+        - {name: Mars Violet, number: '919', barcode: '3046450064282', hex: '#52263A'}
+        - {name: Light Violet, number: '921', barcode: '3046450064572', hex: '#727AB1'}
+        - {name: Neutral Tint, number: '931', barcode: '3046450064589', hex: '#1E2526'}
+        - {name: Permanent Violet Dark, number: '941', barcode: '3046450064954', hex: '#360034'}
+        - {name: Iridescent Pearl, number: '020', barcode: '3046450063766', finish: Metallic}
+        - {name: Iridescent Bright Bronze, number: '022', barcode: '3046450063964', finish: Metallic}
+        - {name: Iridescent Antique Gold, number: '025', barcode: '3046450063971', finish: Metallic}
+        - {name: Iridescent Bright Gold, number: '028', barcode: '3046450063988', finish: Metallic}
+        - {name: Iridescent Bright Silver, number: '029', barcode: '3046450064749', finish: Metallic}
+        - {name: Iridescent Bright Copper, number: '036', barcode: '3046450064756', finish: Metallic}
+        - {name: Interference Blue, number: '050', barcode: '3046450064985', finish: Metallic}
+        - {name: Interference Pearl, number: '051', barcode: '3046450065005', finish: Metallic}
+        - {name: Interference Green, number: '052', barcode: '3046450065012', finish: Metallic}
+        - {name: Interference Violet, number: '053', barcode: '3046450065029', finish: Metallic}
+    - set: Abstract
+      statedBy: maker-print
+      url: https://assets.ctfassets.net/f1fikihmjtrp/3Rmn1hVjabju4CVZoWk7SF/d8fdb5cb2fd7fc47d0db98bd92695893/00760_-_Sennelier_Abstract_Acrylics.pdf
+      volumeMl: 120
+      paints:
+        N121121.020: {name: Iridescent Pearl, number: '020', barcode: '3046450042570', finish: Metallic}
+        N121121.022: {name: Iridescent Bronze, number: '022', barcode: '3046450042587', finish: Metallic}
+        N121121.028: {name: Iridescent Gold, number: '028', barcode: '3046450042594', finish: Metallic}
+        N121121.029: {name: Iridescent Silver, number: '029', barcode: '3046450042600', finish: Metallic}
+        N121121.036: {name: Iridescent Copper, number: '036', barcode: '3046450042617', finish: Metallic}
+        N121121.070: {name: Iridescent Black, number: '070', barcode: '3046450042631', finish: Metallic}
+        N121121.116: {name: Titanium White, number: '116', barcode: '3046450042006'}
+        N121121.136: {name: Titan Buff, number: '136', barcode: '3046450042013', metallic: false}
+        N121121.202: {name: Burnt Umber, number: '202', barcode: '3046450042020'}
+        N121121.205: {name: Raw Umber, number: '205', barcode: '3046450042037'}
+        N121121.208: {name: Raw Sienna, number: '208', barcode: '3046450042044'}
+        N121121.211: {name: Burnt Sienna, number: '211', barcode: '3046450042051'}
+        N121121.214: {name: Burnt Green Earth, number: '214', barcode: '3046450042105'}
+        N121121.250: {name: Flesh Ochre, number: '250', barcode: '3046450042129'}
+        N121121.252: {name: Yellow Ochre, number: '252', barcode: '3046450042136'}
+        N121121.303: {name: Cobalt Blue Hue, number: '303', barcode: '3046450042143'}
+        N121121.308: {name: Indigo Blue, number: '308', barcode: '3046451884582'}
+        N121121.314: {name: Ultramarine Blue, number: '314', barcode: '3046450042150'}
+        N121121.320: {name: Azure Blue, number: '320', barcode: '3046450042167'}
+        N121121.323: {name: Cerulean Blue Hue, number: '323', barcode: '3046450042174'}
+        N121121.341: {name: Turquoise, number: '341', barcode: '3046450042198'}
+        N121121.346: {name: Chinese Blue, number: '346', barcode: '3046451884599'}
+        N121121.385: {name: Primary Blue, number: '385', barcode: '3046450042181'}
+        N121121.502: {name: Fluorescent Yellow, number: '502', barcode: '3046450042754'}
+        N121121.541: {name: Cadmium Yellow Medium Hue, number: '541', barcode: '3046450042204'}
+        N121121.543: {name: Cadmium Yellow Deep Hue, number: '543', barcode: '3046450042211'}
+        N121121.545: {name: Cadmium Yellow Lemon Hue, number: '545', barcode: '3046450042228'}
+        N121121.566: {name: Dark Naples Yellow, number: '566', barcode: '3046451884629'}
+        N121121.567: {name: Naples Yellow, number: '567', barcode: '3046450042235'}
+        N121121.574: {name: Primary Yellow, number: '574', barcode: '3046450042242'}
+        N121121.606: {name: Cadmium Red Deep Hue, number: '606', barcode: '3046450042259'}
+        N121121.613: {name: Cadmium Red Light Hue, number: '613', barcode: '3046450042266'}
+        N121121.615: {name: Cadmium Red Orange Hue, number: '615', barcode: '3046450042273'}
+        N121121.627: {name: Light English Red, number: '627', barcode: '3046451884650'}
+        N121121.635: {name: Carmine Red, number: '635', barcode: '3046450042280'}
+        N121121.640: {name: Red Orange, number: '640', barcode: '3046451884636'}
+        N121121.645: {name: Chinese Orange, number: '645', barcode: '3046451884674'}
+        N121121.648: {name: Fluorescent Orange, number: '648', barcode: '3046450042792'}
+        N121121.650: {name: Blush Tint, number: '650', barcode: '3046451884537'}
+        N121121.651: {name: Venetian Pink, number: '651', barcode: '3046451884575'}
+        N121121.654: {name: Fluorescent Pink, number: '654', barcode: '3046450042815'}
+        N121121.658: {name: Quinacridone Pink, number: '658', barcode: '3046450042297'}
+        N121121.671: {name: Deep Magenta, number: '671', barcode: '3046450042303'}
+        N121121.674: {name: Vermilion, number: '674', barcode: '3046450042310'}
+        N121121.686: {name: Primary Red, number: '686', barcode: '3046450042327'}
+        N121121.701: {name: Neutral Grey, number: '701', barcode: '3046450042334'}
+        N121121.703: {name: 'Payne''s Grey', number: '703', barcode: '3046451884612'}
+        N121121.705: {name: Warm Grey, number: '705', barcode: '3046451884643'}
+        N121121.759: {name: Mars Black, number: '759', barcode: '3046450042341'}
+        N121121.809: {name: 'Hooker''s Green', number: '809', barcode: '3046450042358'}
+        N121121.811: {name: Permanent Green Light, number: '811', barcode: '3046450042365'}
+        N121121.812: {name: Light Olive Green, number: '812', barcode: '3046451884605'}
+        N121121.819: {name: Sap Green, number: '819', barcode: '3046451884681'}
+        N121121.835: {name: Cobalt Green Deep Hue, number: '835', barcode: '3046451884704'}
+        N121121.871: {name: Bright Yellow Green, number: '871', barcode: '3046450042457'}
+        N121121.895: {name: Fluorescent Green, number: '895', barcode: '3046450042822'}
+        N121121.896: {name: Phthalo Green, number: '896', barcode: '3046450042471'}
+        N121121.917: {name: Purple, number: '917', barcode: '3046450042488'}
+        N121121.919: {name: Caput Mortuum, number: '919', barcode: '3046451884667'}
+        N121121.921: {name: Light Violet, number: '921', barcode: '3046450042518'}
+    - set: Abstract
+      statedBy: shop
+      url: https://mes.net.au/products/sennelier-abstract-acrylic-satin-120ml
+      volumeMl: 120
+      paints:
+        - {name: Iridescent Fluo Blue, number: '304', finish: Metallic}
+    - set: Abstract Matt
+      statedBy: maker-print
+      url: https://assets.ctfassets.net/f1fikihmjtrp/3Rmn1hVjabju4CVZoWk7SF/d8fdb5cb2fd7fc47d0db98bd92695893/00760_-_Sennelier_Abstract_Acrylics.pdf
+      volumeMl: 60
+      paints:
+        - {name: Titanium White}
+        - {name: Burnt Umber}
+        - {name: Raw Sienna}
+        - {name: Burnt Sienna}
+        - {name: Yellow Ochre}
+        - {name: Cobalt Blue Hue}
+        - {name: Indigo Blue}
+        - {name: Ultramarine Blue}
+        - {name: Azure Blue}
+        - {name: Turquoise}
+        - {name: Chinese Blue}
+        - {name: Primary Blue}
+        - {name: Cadmium Yellow Deep Hue}
+        - {name: Cadmium Yellow Lemon Hue}
+        - {name: Naples Yellow}
+        - {name: Primary Yellow}
+        - {name: Cadmium Red Deep Hue}
+        - {name: Cadmium Red Light Hue}
+        - {name: Cadmium Red Orange Hue}
+        - {name: Blush Tint}
+        - {name: Venetian Pink}
+        - {name: Quinacridone Pink}
+        - {name: Deep Magenta}
+        - {name: Vermilion}
+        - {name: Primary Red}
+        - {name: Neutral Grey}
+        - {name: 'Payne''s Grey'}
+        - {name: Mars Black}
+        - {name: 'Hooker''s Green'}
+        - {name: Permanent Green Light}
+        - {name: Light Olive Green}
+        - {name: Bright Yellow Green}
+        - {name: Phthalo Green}
+        - {name: Purple}
+        - {name: Light Violet}
+    - set: Abstract Liner
+      statedBy: maker-print
+      url: https://assets.ctfassets.net/f1fikihmjtrp/3Rmn1hVjabju4CVZoWk7SF/d8fdb5cb2fd7fc47d0db98bd92695893/00760_-_Sennelier_Abstract_Acrylics.pdf
+      volumeMl: 27
+      container: tube
+      paints:
+        - {name: Iridescent Gold, barcode: '3046451891177', finish: Metallic}
+        - {name: Iridescent Silver, barcode: '3046451891184', finish: Metallic}
+        - {name: Titanium White, barcode: '3046451890965'}
+        - {name: Burnt Sienna, barcode: '3046451891139'}
+        - {name: Flesh Ochre, barcode: '3046451891146'}
+        - {name: Yellow Ochre, barcode: '3046451891122'}
+        - {name: Ultramarine Blue, barcode: '3046451891085'}
+        - {name: Azure Blue, barcode: '3046451891092'}
+        - {name: Turquoise, barcode: '3046451891108'}
+        - {name: Fluorescent Yellow, barcode: '3046451891191'}
+        - {name: Primary Yellow, barcode: '3046451890996'}
+        - {name: Cadmium Red Light Hue, barcode: '3046451891023'}
+        - {name: Cadmium Red Orange Hue, barcode: '3046451891009'}
+        - {name: Fluorescent Pink, barcode: '3046451891207'}
+        - {name: Quinacridone Pink}
+        - {name: Deep Magenta, barcode: '3046451891030'}
+        - {name: Neutral Grey, barcode: '3046451891153'}
+        - {name: Mars Black, barcode: '3046451891160'}
+        - {name: Bright Yellow Green, barcode: '3046451891115'}
+        - {name: Fluorescent Green, barcode: '3046451891214'}
+    - set: Abstract Ink
+      statedBy: maker-print
+      url: https://assets.ctfassets.net/f1fikihmjtrp/3Rmn1hVjabju4CVZoWk7SF/d8fdb5cb2fd7fc47d0db98bd92695893/00760_-_Sennelier_Abstract_Acrylics.pdf
+      volumeMl: 30
+      container: dropper
+      paints:
+        - {name: Iridescent Gold, barcode: '3046451891719', finish: Metallic}
+        - {name: Iridescent Silver, barcode: '3046451891702', finish: Metallic}
+        - {name: Titanium White, barcode: '3046451891344'}
+        - {name: Burnt Umber, barcode: '3046451891665'}
+        - {name: Raw Sienna, barcode: '3046451891627'}
+        - {name: Burnt Sienna, barcode: '3046451891641'}
+        - {name: Yellow Ochre, barcode: '3046451891610'}
+        - {name: Sanguine, barcode: '3046451891634'}
+        - {name: Cobalt Blue Hue, barcode: '3046451891498'}
+        - {name: Indigo Blue, barcode: '3046451891528'}
+        - {name: Ultramarine Blue, barcode: '3046451891504'}
+        - {name: Azure Blue, barcode: '3046451891542'}
+        - {name: Turquoise, barcode: '3046451891559'}
+        - {name: Chinese Blue, barcode: '3046451891535'}
+        - {name: Primary Blue, barcode: '3046451891511'}
+        - {name: Sepia, barcode: '3046451891726'}
+        - {name: Fluorescent Yellow, barcode: '3046451891733'}
+        - {name: Cadmium Yellow Deep Hue, barcode: '3046451891382'}
+        - {name: Cadmium Yellow Lemon Hue, barcode: '3046451891368'}
+        - {name: Naples Yellow, barcode: '3046451891351'}
+        - {name: Primary Yellow, barcode: '3046451891375'}
+        - {name: Cadmium Red Deep Hue, barcode: '3046451891436'}
+        - {name: Cadmium Red Light Hue, barcode: '3046451891429'}
+        - {name: Cadmium Red Orange Hue, barcode: '3046451891399'}
+        - {name: Chinese Orange, barcode: '3046451891801'}
+        - {name: Fluorescent Orange, barcode: '3046451891740'}
+        - {name: Blush Tint, barcode: '3046451891658'}
+        - {name: Venetian Pink, barcode: '3046451891412'}
+        - {name: Fluorescent Pink, barcode: '3046451891757'}
+        - {name: Quinacridone Pink, barcode: '3046451891467'}
+        - {name: Deep Magenta, barcode: '3046451891450'}
+        - {name: Vermilion, barcode: '3046451891405'}
+        - {name: Primary Red, barcode: '3046451891443'}
+        - {name: Neutral Grey, barcode: '3046451891672'}
+        - {name: 'Payne''s Grey', barcode: '3046451891689'}
+        - {name: Carbon Black, barcode: '3046451891696'}
+        - {name: 'Hooker''s Green', barcode: '3046451891573'}
+        - {name: Permanent Green Light, barcode: '3046451891580'}
+        - {name: Light Olive Green, barcode: '3046451891603'}
+        - {name: Bright Yellow Green, barcode: '3046451891597'}
+        - {name: Phthalo Green, barcode: '3046451891566'}
+        - {name: Purple, barcode: '3046451891481'}
+        - {name: Light Violet, barcode: '3046451891474'}
+    - set: Drawing Ink
+      statedBy: shop
+      url: https://www.artemiranda.com/gb/sennelier-drawing-ink/3945
+      volumeMl: 30
+      container: bottle
+      paints:
+        N134010.01: {name: Opaque White, barcode: '3046450223917'}
+        N134010.501: {name: Lemon Yellow, barcode: '3046450223696'}
+        N134010.521: {name: Yellow Light, barcode: '3046450223702'}
+        N134010.519: {name: Senegal Yellow, barcode: '3046450223719'}
+        N134010.871: {name: Yellowish Green, barcode: '3046450223863'}
+        N134010.641: {name: Orange, barcode: '3046450223726'}
+        N134010.667: {name: Purple, barcode: '3046450223788'}
+        N134010.270: {name: Sanguine, barcode: '3046450430230'}
+        N134010.674: {name: Vermilion, barcode: '3046450223764'}
+        N134010.681: {name: Scarlet, barcode: '3046450223757'}
+        N134010.635: {name: Carmine, barcode: '3046450223771'}
+        N134010.901: {name: Violet, barcode: '3046450223894'}
+        N134010.303: {name: Cobalt Blue, barcode: '3046450223627'}
+        N134010.315: {name: Ultramarine Blue, barcode: '3046450223634'}
+        N134010.318: {name: Prussian Blue, barcode: '3046450223641'}
+        N134010.308: {name: Indigo, barcode: '3046450223665'}
+        N134010.341: {name: Turquoise Blue, barcode: '3046450223658'}
+        N134010.803: {name: Deep Green, barcode: '3046450223856'}
+        N134010.873: {name: Spring Green, barcode: '3046450223887'}
+        N134010.813: {name: Olive Green, barcode: '3046450223870'}
+        N134010.223: {name: Raw Sienna, barcode: '3046450223825'}
+        N134010.405: {name: Red Brown, barcode: '3046450223801'}
+        N134010.449: {name: Bistre, barcode: '3046450430247'}
+        N134010.211: {name: Burnt Sienna, barcode: '3046450223832'}
+        N134010.438: {name: Sepia, barcode: '3046450223818'}
+        N134010.453: {name: Walnut Stain, barcode: '3046450223795'}
+        N134010.701: {name: Grey, barcode: '3046450223689'}
+        N134010.931: {name: Neutral Tint, barcode: '3046450223672'}
+        N134010.02: {name: Silver, barcode: '3046450223924', finish: Metallic}
+        N134010.03: {name: Gold, barcode: '3046450223931', finish: Metallic}
+        N134010.020: {name: Thinner, barcode: '3046450223900', type: Technical}
+    - set: Mediums
+      statedBy: shop
+      url: https://mes.net.au/collections/sennelier
+      paints:
+        - {name: Abstract Gesso, volumeMl: 120}
+        - {name: Abstract Acrylic Binding Medium, volumeMl: 120}
+        - {name: Abstract Gloss Gel Medium, finish: Gloss, volumeMl: 120}
+        - {name: Abstract Gloss Varnish, finish: Gloss, volumeMl: 120}
+        - {name: Abstract Modelling Paste, volumeMl: 120}
+        - {name: Acrylic Binding Medium, volumeMl: 200}
+        - {name: Universal Gloss Varnish, barcode: '3046450074397', finish: Gloss, volumeMl: 400, container: spray}
+        - {name: Universal Matt Varnish, barcode: '3046450074380', finish: Matte, volumeMl: 400, container: spray}
+        - {name: Universal Satin Varnish, barcode: '3046450074403', finish: Satin, volumeMl: 400, container: spray}

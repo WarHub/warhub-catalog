@@ -1428,3 +1428,9 @@ manufacturers:
     # Australian maker of acrylics for artists, decorative painters and schools. The codes are those of Jo Sonja's American shop.
     codePattern: 'JJ[0-9]{3,4}'
     vendorNames: [Chroma, Jo Sonja, Chromacryl]
+
+  - slug: sennelier
+    name: Sennelier
+    # French maker of artists' colours. A code is N, six digits for range and size, a point and the number of the colour.
+    codePattern: 'N[0-9]{6}\.[0-9]{2,3}'
+    vendorNames: [Sennelier]
