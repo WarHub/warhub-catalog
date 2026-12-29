@@ -44,6 +44,7 @@ internal sealed class TestFolder : IDisposable
         Write("catalog/taxonomy/settings.yaml", "settings: []");
         Write("catalog/taxonomy/game-systems.yaml", "gameSystems: []");
         Write("catalog/taxonomy/factions.yaml", "factions: []");
+        Write("catalog/taxonomy/languages.yaml", "languages: []");
         Write("catalog/taxonomy/categories.yaml", "{schemaVersion: 1, categories: [], packaging: [], roles: []}");
         Write("catalog/taxonomy/category-lexicon.yaml", "{reason: none, entries: []}");
         Directory.CreateDirectory(Path.Combine(folder.FullName, "catalog/taxonomy/category-rules"));

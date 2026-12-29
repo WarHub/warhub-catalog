@@ -42,6 +42,11 @@ public sealed record PublishedProduct
     public DateOnly? LastListed { get; init; }
     public DateOnly? WithdrawnDate { get; init; }
     public DateOnly? PriceDate { get; init; }
+    public string? ShortCode { get; init; }
+    /// <summary>In the maker's words. That of a paint is another thing: its set.</summary>
+    public string? Range { get; init; }
+    public string? Language { get; init; }
+    public string? VariantOf { get; init; }
 }
 
 public sealed record PublishedPaint

@@ -3,6 +3,7 @@ products:
   - id: acme/A1
     name: Knight "Éclair" & Squire's <Set> +1
     productCode: A1
+    shortCode: 10-01
     ean: '2000000000015'
     eanConfidence: confirmed
     additionalEans:
@@ -12,6 +13,9 @@ products:
       - A1-US
     supersedes:
       - acme/A0
+    variantOf: acme/A0
+    language: en
+    range: Knights of the Far Future
     gameSystems:
       - far-skirmish
       - far-future

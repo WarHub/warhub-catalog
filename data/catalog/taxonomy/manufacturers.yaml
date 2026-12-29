@@ -14,6 +14,20 @@ manufacturers:
     # has for a single code, and a barcode GW assigns, 2,343 have the barcode of that code (measured
     # 2026-12-23): two gave a wrong number, and five are older boxes whose own code GW's sheets lack.
     shortCode: '\d{2,3}-\d{2,3}'
+    # 992 numbers have more than one edition. Where our rows name the language too, it is this one in all but a few.
+    # 56 and 99 are the paints for Japan, the USA and Canada (`JUC`) and those for the rest of the world (`ROW`).
+    editions:
+      '60': {language: en}
+      '01': {language: fr, of: '60'}
+      '02': {language: it, of: '60'}
+      '03': {language: es, of: '60'}
+      '04': {language: de, of: '60'}
+      '14': {language: ja, of: '60'}
+      '15': {language: zh, of: '60'}
+      '56': {of: '99'}
+      '99': {}
+    # Black Library's translations. `01100181397` is Le Fils Vengeur, `60100181397` Storm of Damocles.
+    numberedApart: '\d{6}81\d{3}'
     gs1Prefixes: ['5011921']
     # Of the 765 declared GW links with both barcodes here, 753 rise; the other 12
     # are regional editions and paint sets (measured 2026-12-23).

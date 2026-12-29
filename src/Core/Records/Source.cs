@@ -35,6 +35,8 @@ public sealed record Source : IJsonOnDeserialized
     public bool ManufacturerIsShelf { get; init; }
     /// <summary>The makers this shop speaks for. For what others make it is one more retailer. Empty: all it lists is its own.</summary>
     public IReadOnlyList<string> Makes { get; init; } = [];
+    /// <summary>Where the maker's shop says which of its ranges a product is in.</summary>
+    public RangeRule? Range { get; init; }
     /// <summary>Patterns of what the shop adds to a product's name, at the end, or at the start with <c>^</c>.</summary>
     public IReadOnlyList<string> TitleAdds { get; init; } = [];
     public bool NamesInCapitals { get; init; }
@@ -81,6 +83,26 @@ public sealed record Source : IJsonOnDeserialized
     }
 
     private static bool IsAboutContents(string name) => name.StartsWith("contents", StringComparison.Ordinal);
+}
+
+/// <summary>Which shelves of a maker's shop are its ranges.</summary>
+public sealed record RangeRule
+{
+    /// <summary>The hint that holds the shelves.</summary>
+    public required string Hint { get; init; }
+    /// <summary>Shelves that say what a thing is, or that it is new or cheap.</summary>
+    public IReadOnlyList<string> Not { get; init; } = [];
+    /// <summary>The name of the range, where the shelf has another.</summary>
+    public IReadOnlyDictionary<string, string> Names { get; init; } = ReadOnlyDictionary<string, string>.Empty;
+    /// <summary>Only the shelves in <see cref="Names"/> are ranges. Of several, the one that stands there first counts.</summary>
+    public bool OnlyNamed { get; init; }
+
+    public string? Of(Observation row)
+    {
+        var shelves = row.Hints[Hint].Texts;
+        return OnlyNamed ? Names.Where(name => shelves.Contains(name.Key, StringComparer.Ordinal)).Select(name => name.Value).FirstOrDefault()
+            : shelves.Where(shelf => shelf.Length > 0 && !Not.Contains(shelf, StringComparer.Ordinal)).Select(shelf => Names.GetValueOrDefault(shelf, shelf)).FirstOrDefault();
+    }
 }
 
 public sealed record Politeness

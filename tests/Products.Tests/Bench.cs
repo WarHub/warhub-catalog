@@ -21,7 +21,7 @@ internal sealed class Bench
     public string Overrides { get; init; } = "{}";
     public List<Listing> Rows { get; init; } = [];
 
-    public Taxonomy Taxonomy => new(new Dictionary<string, Maker>(StringComparer.Ordinal) { ["iron"] = Read<Maker>("{slug: iron, name: Iron, codePattern: '[0-9]{4}', vendorNames: []}") })
+    public Taxonomy Taxonomy => new(new Dictionary<string, Maker>(StringComparer.Ordinal) { ["iron"] = Read<Maker>("{slug: iron, name: Iron, codePattern: '[0-9]{4}', editions: {'60': {language: en}, '04': {language: de, of: '60'}, '56': {of: '99'}, '99': {}}, numberedApart: '[0-9]{2}8[0-9]', vendorNames: []}") })
     {
         Games = Read<GamesFile>("""
             gameSystems:
@@ -32,6 +32,7 @@ internal sealed class Bench
               - {slug: other, label: Other Games, catchAll: true}
             """).GameSystems.ToDictionary(game => game.Slug, StringComparer.Ordinal),
         Factions = Labels.ToDictionary(StringComparer.Ordinal),
+        Languages = Read<LanguagesFile>("languages: [{slug: en, label: English, words: [English, ENG]}, {slug: de, label: German, words: [German, Deutsch, DEU]}]").Languages.ToDictionary(language => language.Slug, StringComparer.Ordinal),
         Words = new() { SchemaVersion = 1, Categories = [], Roles = [], Packaging = Read<Word[]>("[{slug: single, label: Single, status: frozen, definition: x}, {slug: old-box, label: Box, status: frozen, mapsTo: set, definition: x}, {slug: box, label: Box, status: frozen, definition: x}]") },
         Lexicon = new("", Read<LexiconEntry[]>(Lexicon)),
         Tables = Tables.Select(table => Read<RuleTable>($"reason: x\n{table}")).ToDictionary(table => table.About, StringComparer.Ordinal),

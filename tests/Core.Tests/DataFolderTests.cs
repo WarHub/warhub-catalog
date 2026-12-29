@@ -38,6 +38,8 @@ public sealed class DataFolderTests : IDisposable
     [InlineData("game-systems.yaml", "gameSystems: [{slug: g, label: G, catchAll: true}, {slug: g, label: G, catchAll: true}]", "game-systems.yaml: 'g' stands twice")]
     [InlineData("category-rules/a.yaml", "source: b\nreason: r\nclauses: [{nameMatches: x, category: c}]", "category-rules/a.yaml: the table is about 'b', not what the file's name says")]
     [InlineData("category-rules/a.yaml", "source: a\nreason: r\nclauses: [{nameMatches: x, gameSystems: [g]}]", "category-rules/a.yaml: name~x: game-systems.yaml has no 'g'")]
+    [InlineData("manufacturers.yaml", "manufacturers: [{slug: m, name: M, vendorNames: [], editions: {'1': {language: xx}}}]", "manufacturers.yaml: m: edition 1 names a language that languages.yaml has not, or an edition that is none")]
+    [InlineData("manufacturers.yaml", "manufacturers: [{slug: m, name: M, vendorNames: [], editions: {'1': {of: '2'}}}]", "manufacturers.yaml: m: edition 1 names a language that languages.yaml has not, or an edition that is none")]
     [InlineData("armies/a.yaml", "manufacturer: b\ntree: ~\nsources: {}\ncodes: {range: x, games: {}, armies: {}}", "armies/a.yaml: the armies are those of 'b', not what the file's name says")]
     [InlineData("armies/a.yaml", "manufacturer: a\ntree: {b: [c]}\nsources: {}\ncodes: {range: x, games: {}, armies: {}}", "armies/a.yaml: factions.yaml has no 'c'")]
     public void The_files_of_the_taxonomy_agree_with_each_other_and_with_their_names(string file, string text, string fault)
@@ -46,6 +48,7 @@ public sealed class DataFolderTests : IDisposable
         Write("catalog/taxonomy/settings.yaml", "settings: []");
         Write("catalog/taxonomy/game-systems.yaml", "gameSystems: []");
         Write("catalog/taxonomy/factions.yaml", "factions: [{slug: b, label: B}]");
+        Write("catalog/taxonomy/languages.yaml", "languages: []");
         Write($"catalog/taxonomy/{file}", text);
         Assert.Equal($"data/catalog/taxonomy/{fault}", Assert.Throws<DataException>(() => new DataFolder(root).Taxonomy).Message);
     }

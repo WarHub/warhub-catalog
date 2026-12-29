@@ -17,6 +17,8 @@ public sealed record Product
     public required string Id { get; init; }
     public required string Name { get; init; }
     public string? ProductCode { get; init; }
+    /// <summary>The maker's second, shorter number. Several products may have the same.</summary>
+    public string? ShortCode { get; init; }
     /// <summary>The number a shop sells it under, where no source states the maker's code.</summary>
     public string? Sku { get; init; }
     public string? Ean { get; init; }
@@ -26,6 +28,12 @@ public sealed record Product
     public IReadOnlyList<string> Supersedes { get; init; } = [];
     public string? SupersededBy { get; init; }
     public string? BundleOf { get; init; }
+    /// <summary>The same product in English, or for the rest of the world. It has the same number but for the first digits, or the same name but for the language.</summary>
+    public string? VariantOf { get; init; }
+    /// <summary>Two letters, where one language is printed on or in it.</summary>
+    public string? Language { get; init; }
+    /// <summary>The maker's range it belongs to, in the maker's words.</summary>
+    public string? Range { get; init; }
     public IReadOnlyList<string> GameSystems { get; init; } = [];
     public string? Faction { get; init; }
     /// <summary>Without a basis, a product has the settings of its games: <see cref="Taxonomy.SettingsOf(Product)"/>.</summary>

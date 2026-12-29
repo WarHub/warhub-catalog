@@ -27,8 +27,10 @@ internal sealed partial record StatedRecord(Product Product, Remark? BarcodeDoub
         {
             Id = entity.Id, Name = name, ProductCode = code, Sku = sku,
             Ean = barcodes.Primary, EanConfidence = barcodes.Confidence, AdditionalEans = barcodes.Others,
+            ShortCode = rows.First("shortCode", row => taxonomy.Codes.ShortCode(row.Maker!, row.Stated.Hints["sscCode"].Text ?? row.Stated.Sku, row.Name)),
             AdditionalCodes = Join.Sorted(entity.Members.Select(row => row.OtherCode).OfType<string>()),
             GameSystems = games, GameSystemsBasis = gamesBasis,
+            Range = rows.First("range", row => row.Source.IsMakersOwn(row.Maker) ? row.Source.Range?.Of(row.Stated) : null),
             Faction = rows.First("faction", row => taxonomy.KnownFaction(Statements.HintOf(row, "faction").Text)),
             Category = category, CategoryBasis = category is null ? Basis.Unknown : Basis.Stated,
             Role = role is null ? null : Json.ReadWord<Role>(role), RoleBasis = role is null ? null : Basis.Stated,
