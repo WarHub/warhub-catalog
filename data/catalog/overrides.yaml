@@ -174,8 +174,20 @@ products:
   reaper/09808: { contentsFrom: stated, contents: [{code: '09658'}, {code: '09689'}, {code: '09693'}] }
   # Slips in the titles of Reaper's old pages.
   reaper/09797: { name: IMEF Colors }
-  reaper/09890: { name: ReaperCon 2022 SwagBox Triad }
-  reaper/09891: { name: ReaperCon 2022 VIP Triad }
+  reaper/09890:
+    name: ReaperCon 2022 SwagBox Triad
+    contentsFrom: stated
+    contents:
+    - {code: '29155', name: Barrowgate Copper}
+    - {code: '29156', name: Westbarrow Slate}
+    - {code: '29157', name: Rotstump Mud}
+  reaper/09891:
+    name: ReaperCon 2022 VIP Triad
+    contentsFrom: stated
+    contents:
+    - {code: '29152', name: Key Slime Pie}
+    - {code: '29153', name: Platypus Teal}
+    - {code: '29154', name: Amaryllis Pink}
   # Reaper links only six of the twelve paints of this box to it; its text names them all.
   reaper/09917:
     contentsFrom: stated
@@ -3200,10 +3212,11 @@ products:
     - {name: Deep Black}
     - {name: Snow White}
   # Scale75's boxes (scale75.com, read 2026-12-27). Its Warfront pages list codes and names; for the others the names
-  # are those on the bottles, the labels or the colour card in the page's pictures. Where a page's list and its picture
-  # differ (SSE-034, 035, 047, 067, 068, 070, 072), the list repeats another box's and the picture counts. Not stated:
-  # the Paint Retarder of SSE-056 and SSAR-016 and the Chipping Soft of SSE-057, which the shop does not sell. Without
-  # contents: SBA-001 (18 paints, 6 shown), SSE-108 (24 paints without a name), SPGPACK-001 (text and picture differ).
+  # are those on the bottles, the labels or the colour card in the page's pictures. Where a page's list and its
+  # picture differ (SSE-034, 035, 047, 067, 068, 070, 072), the list repeats another box's and the picture counts. Not
+  # stated: the Paint Retarder of SSE-056 and SSAR-016 and the Chipping Soft of SSE-057, which the shop does not sell.
+  # Without contents: SBA-001 (18 paints, 6 shown), SPGPACK-001 (text and picture differ). SSE-108 shows 25 bottles
+  # without their names, which are from two lists of hobbyists (data/paints/lists/scale75.yaml).
   scale75/SFLOW-001:
     contentsFrom: stated
     contents: [
@@ -3921,6 +3934,34 @@ products:
       {code: SPE-09, name: Golden Coral}, {code: SPE-10, name: Copper Fire}, {code: SPE-11, name: Purple Quasar},
       {code: SPE-12, name: Solar Sand}, {code: SPE-13, name: Silver Sun}, {code: SPE-14, name: Violet Sunset},
       {code: SPE-15, name: Metallic Rose}, {code: SPE-16, name: Sulfur Ore}]
+  scale75/SSE-108:
+    contentsFrom: stated
+    contents:
+    - {code: SMC-01, name: Virgo White}
+    - {code: SMC-02, name: Black Hole}
+    - {code: SMC-03, name: Solar Yellow}
+    - {code: SMC-04, name: Juno Green}
+    - {code: SMC-05, name: Taurus Emerald}
+    - {code: SMC-06, name: Gemini Blue}
+    - {code: SMC-07, name: Aquarius Azure}
+    - {code: SMC-08, name: Scorpio Ultramarine}
+    - {code: SMC-09, name: Aries Red}
+    - {code: SMC-10, name: Crater Orange}
+    - {code: SMC-11, name: Sagittarius Fuchsia}
+    - {code: SMC-12, name: Jupiter Brown}
+    - {code: SMC-13, name: Ophiuchus}
+    - {code: SMC-14, name: Capricorn Brown}
+    - {code: SMC-15, name: Ceres Olive}
+    - {code: SMC-16, name: Libra Sand}
+    - {code: SMC-17, name: Comet Graphite}
+    - {code: SMC-18, name: Silver Moon}
+    - {code: SMC-19, name: Leo Gold}
+    - {code: SMC-20, name: Astral Magenta}
+    - {code: SMC-21, name: Cancer Turquoise}
+    - {code: SMC-22, name: Meteor Orange}
+    - {code: SMC-23, name: Pisces Cyan}
+    - {code: SMC-24, name: Vesta Coral}
+    - {code: SMC-25, name: Asteroid Fire}
   scale75/SSE-082:
     contentsFrom: stated
     contents: [
@@ -14145,3 +14186,391 @@ products:
     - {code: PNT194, name: Blue Wash}
     - {code: PNT347, name: Teal Wash}
     - {code: PNT195, name: Green Wash}
+  # The sets of Villainy Ink, from the maker's shop, whose pages list the colours; SprayGunner lists those of the
+  # Trench Crusade Set.
+  grimdark-compendium/VI-008:
+    contentsFrom: stated
+    contents:
+    - {code: VI-001, name: 'Goon''s Grime'}
+    - {code: VI-002, name: Sector Rust}
+    - {code: VI-003, name: Coelia Green}
+    - {code: VI-004, name: Carrion Crimson}
+    - {code: VI-005, name: Ichor of the Damned}
+    - {code: VI-006, name: Decay of Death}
+    - {code: VI-007, name: Dystopian Brown}
+  grimdark-compendium/VI-016:
+    contentsFrom: stated
+    contents:
+    - {code: VI-009, name: Decrepit Filth}
+    - {code: VI-010, name: Umbral Nightshade}
+    - {code: VI-011, name: Caput Mortuum}
+    - {code: VI-012, name: Vile Tinge Green}
+    - {code: VI-013, name: Blighted Bone Ochre}
+    - {code: VI-014, name: All is Dust}
+    - {code: VI-015, name: Ex-Machina}
+  grimdark-compendium/VI-017:
+    contentsFrom: stated
+    contents:
+    - {code: VI-001, name: 'Goon''s Grime'}
+    - {code: VI-002, name: Sector Rust}
+    - {code: VI-003, name: Coelia Green}
+    - {code: VI-004, name: Carrion Crimson}
+    - {code: VI-005, name: Ichor of the Damned}
+    - {code: VI-006, name: Decay of Death}
+    - {code: VI-007, name: Dystopian Brown}
+    - {code: VI-009, name: Decrepit Filth}
+    - {code: VI-010, name: Umbral Nightshade}
+    - {code: VI-011, name: Caput Mortuum}
+    - {code: VI-012, name: Vile Tinge Green}
+    - {code: VI-013, name: Blighted Bone Ochre}
+    - {code: VI-014, name: All is Dust}
+    - {code: VI-015, name: Ex-Machina}
+  grimdark-compendium/VI-018:
+    contentsFrom: stated
+    contents:
+    - {code: VI-011, name: Caput Mortuum}
+    - {code: VI-004, name: Carrion Crimson}
+    - {code: VI-010, name: Umbral Nightshade}
+    - {code: VI-007, name: Dystopian Brown}
+  grimdark-compendium/VI-019:
+    contentsFrom: stated
+    contents:
+    - {code: VI-005, name: Ichor of the Damned}
+    - {code: VI-006, name: Decay of Death}
+    - {code: VI-003, name: Coelia Green}
+    - {code: VI-013, name: Blighted Bone Ochre}
+  grimdark-compendium/VI-020:
+    contentsFrom: stated
+    contents:
+    - {code: VI-001, name: 'Goon''s Grime'}
+    - {code: VI-002, name: Sector Rust}
+    - {code: VI-009, name: Decrepit Filth}
+    - {code: VI-006, name: Decay of Death}
+  grimdark-compendium/VI-021:
+    contentsFrom: stated
+    contents:
+    - {code: VI-012, name: Vile Tinge Green}
+    - {code: VI-005, name: Ichor of the Damned}
+    - {code: VI-015, name: Ex-Machina}
+    - {code: VI-014, name: All is Dust}
+  grimdark-compendium/VI-024:
+    contentsFrom: stated
+    contents:
+    - {code: VI-009, name: Decrepit Filth}
+    - {code: VI-022, name: Trench Grime}
+    - {code: VI-023, name: Ill Omen Vermillion}
+    - {code: VI-001, name: 'Goon''s Grime'}
+    - {code: VI-002, name: Sector Rust}
+    - {code: VI-013, name: Blighted Bone Ochre}
+    - {code: VI-006, name: Decay of Death}
+  grimdark-compendium/VI-TC-DUO:
+    contentsFrom: stated
+    contents:
+    - {code: VI-022, name: Trench Grime}
+    - {code: VI-023, name: Ill Omen Vermillion}
+  # A set that the Duncan Rhodes Painting Academy packs and sells itself; its page names the 12 paints.
+  trans-atlantis-games/DRPA055:
+    contentsFrom: stated
+    contents:
+    - {name: Sanguine Scarlet}
+    - {name: Skulker Yellow}
+    - {name: Marine Blue}
+    - {name: Fanatic Orange}
+    - {name: Emerald Green}
+    - {name: Amethyst Rayne}
+    - {name: Doom Death Black}
+    - {name: White Star}
+    - {name: Scorched Earth}
+    - {name: Sir Coates Silver}
+    - {name: 'Dragon''s Gold'}
+    - {name: Battle Mud Wash}
+  # AK's sets of weathering pencils, from page 81 of its catalogue of 2026.
+  ak-interactive/AK10039:
+    contentsFrom: stated
+    contents:
+    - {code: AK10001, name: Black}
+    - {code: AK10002, name: Rubber}
+    - {code: AK10003, name: Smoke}
+    - {code: AK10004, name: White}
+    - {code: AK10005, name: Dirty White}
+  ak-interactive/AK10040:
+    contentsFrom: stated
+    contents:
+    - {code: AK10006, name: Olive Green}
+    - {code: AK10007, name: Light Green}
+    - {code: AK10008, name: Dark Green}
+    - {code: AK10009, name: Sand}
+    - {code: AK10010, name: Sepia}
+  ak-interactive/AK10041:
+    contentsFrom: stated
+    contents:
+    - {code: AK10011, name: Light Rust}
+    - {code: AK10012, name: Medium Rust}
+    - {code: AK10013, name: Dark Rust}
+    - {code: AK10014, name: Strong Ocher}
+    - {code: AK10015, name: Vivid Orange}
+  ak-interactive/AK10042:
+    contentsFrom: stated
+    contents:
+    - {code: AK10016, name: Light Chipping for Wood}
+    - {code: AK10017, name: Dark Chipping for Wood}
+    - {code: AK10018, name: Gun Metal (Graphite)}
+    - {code: AK10019, name: Chipping Color}
+    - {code: AK10020, name: Red Primer}
+  ak-interactive/AK10043:
+    contentsFrom: stated
+    contents:
+    - {code: AK10021, name: Green Blue}
+    - {code: AK10022, name: Dark Blue}
+    - {code: AK10023, name: Light Blue}
+    - {code: AK10024, name: Dark Grey}
+    - {code: AK10025, name: Neutral Grey}
+  ak-interactive/AK10044:
+    contentsFrom: stated
+    contents:
+    - {code: AK10026, name: Dust / Rainmarks}
+    - {code: AK10027, name: Concrete Marks}
+    - {code: AK10028, name: Earth Brown}
+    - {code: AK10029, name: Buff}
+    - {code: AK10030, name: Streaking Dirt}
+  ak-interactive/AK10045:
+    contentsFrom: stated
+    contents:
+    - {code: AK10007, name: Light Green}
+    - {code: AK10023, name: Light Blue}
+    - {code: AK10031, name: Red}
+    - {code: AK10032, name: Yellow}
+    - {code: AK10033, name: Aluminum}
+  ak-interactive/AK10046:
+    contentsFrom: stated
+    contents:
+    - {code: AK10033, name: Aluminum}
+    - {code: AK10034, name: Gold}
+    - {code: AK10035, name: Dark Aluminum}
+    - {code: AK10036, name: Bronze}
+    - {code: AK10037, name: Copper}
+  # The bottles of the terrain kits, and those of the two BattleTech boxes, as the pictures of them name them.
+  army-painter/GM4001:
+    contentsFrom: stated
+    contents:
+    - {code: GM3005P, name: Desert & Arid Wastes}
+    - {name: Desert Base}
+    - {name: Metal Decay}
+    - {name: Desert Effects}
+    - {name: Desert Highlights}
+    - {name: Waste Wash}
+  army-painter/GM4002:
+    contentsFrom: stated
+    contents:
+    - {code: GM3004P, name: Snow & Tundra}
+    - {name: Tundra Base}
+    - {name: Glacier Turquoise}
+    - {name: Tundra Effects}
+    - {name: Cryo Wash}
+    - {name: Ice Wash}
+  army-painter/GM4003:
+    contentsFrom: stated
+    contents:
+    - {code: GM3003P, name: Wilderness & Woodlands}
+    - {name: Wilderness Base}
+    - {name: Wilderness Effects}
+    - {name: Wilderness Highlights}
+    - {name: Swamp Ooze}
+    - {name: Woodland Wash}
+  army-painter/GM4004:
+    contentsFrom: stated
+    contents:
+    - {code: GM3002P, name: Ruins & Cliffs}
+    - {name: Ruin Base}
+    - {name: Ruin Effects}
+    - {name: Mortal Remains}
+    - {name: Ruin Highlights}
+    - {name: Wreck Wash}
+  catalyst-game-labs/CAT35PS1:
+    contentsFrom: stated
+    contents:
+    - {name: Kurita Red}
+    - {name: Steiner Blue}
+    - {name: Davion Green}
+    - {name: Marik Purple}
+    - {name: Liao Green}
+    - {name: Hazard Yellow}
+    - {name: Battlefield Brown}
+    - {name: PPC Blue}
+    - {name: Factory Primer}
+    - {name: Actuator Metal}
+  catalyst-game-labs/CAT35PS2:
+    contentsFrom: stated
+    contents:
+    - {name: Revenant Bone}
+    - {name: Rolling Thunder Tan}
+    - {name: Fire Horse Orange}
+    - {name: Donegal Blue}
+    - {name: Avalon Gray}
+    - {name: Gray Death}
+    - {name: Death Commando}
+    - {name: Ricol Red}
+    - {name: Muster Yellow}
+    - {name: St. Ives Green}
+    - {name: Bounty Hunter Green}
+    - {name: Wolf Gray}
+    - {name: Widow Black}
+    - {name: Periphery Brown}
+    - {name: Ryuken Gray}
+    - {name: War Grime}
+    - {name: Arkab Tan}
+    - {name: Parade Chrome}
+    - {name: Combat Wash}
+    - {name: Factory Primer Gray}
+  # The sets of MindWork Games, from its shop: each page lists its tubes.
+  mindwork-games/MSCM001:
+    contentsFrom: stated
+    contents:
+    - {code: MSCS009, name: Quinacridone Magenta}
+    - {code: MSCS010, name: Primary Yellow}
+    - {code: MSCS011, name: Phthalocyanine Blue}
+    - {code: MSCS012, name: Carbon Black}
+    - {code: MSCS013, name: Titanium White}
+  mindwork-games/MSCM002:
+    contentsFrom: stated
+    contents:
+    - {code: MSCS001, name: Radiant Turquoise}
+    - {code: MSCS002, name: Turquoise Blue}
+    - {code: MSCS003, name: Phthalocyanine Green}
+    - {code: MSCS004, name: Transparent Raw Umber}
+    - {code: MSCS005, name: Dioxazine Purple}
+    - {code: MSCS006, name: Radiant Magenta}
+    - {code: MSCS007, name: Yellow Oxide}
+    - {code: MSCS008, name: Pyrrole Red}
+  mindwork-games/MSCM003:
+    contentsFrom: stated
+    contents:
+    - {name: Alizarine Crimson}
+    - {name: Olive Green}
+    - {name: Indian Yellow}
+    - {name: Perylene Violet}
+    - {name: Ultramarine Blue}
+    - {name: Manganese Blue}
+    - {name: Burnt Umber}
+    - {name: Cadmium Orange}
+  # The set of Nocturna Models: its box shows eight colours without names, which are NA09 to NA16 in this order.
+  nocturna-models/NAS02:
+    contentsFrom: stated
+    contents:
+    - {code: NA09, name: Purple Black}
+    - {code: NA10, name: Slate Grey}
+    - {code: NA11, name: Darkness Grey}
+    - {code: NA12, name: Blue Mountain}
+    - {code: NA13, name: Pilgrim Grey}
+    - {code: NA14, name: Granite Stone}
+    - {code: NA15, name: Sand Grey}
+    - {code: NA16, name: Sky Grey}
+  # Reaper's newest triads and its sets for ReaperCon, by the pages of shops (2026-12-28); the Pride set is by
+  # Reaper's own page.
+  reaper/09817:
+    contentsFrom: stated
+    contents:
+    - {code: '09403', name: Monster Maw}
+    - {code: '09487', name: Yellow Mold}
+    - {name: Heartbreaker Purple}
+  reaper/09818:
+    contentsFrom: stated
+    contents:
+    - {code: '09415', name: Dungeon Slime}
+    - {code: '09480', name: Blue Flame}
+    - {name: Candy White}
+  reaper/09819:
+    contentsFrom: stated
+    contents:
+    - {code: '29216', name: Tinted Red Gloss}
+    - {code: '29217', name: Tinted Golden Gloss}
+    - {code: '29218', name: Tinted Green Gloss}
+  reaper/09820:
+    contentsFrom: stated
+    contents:
+    - {code: '29219', name: Tinted Blue Gloss}
+    - {code: '29220', name: Tinted Purple Gloss}
+    - {code: '29221', name: Tinted Black Gloss}
+  reaper/09821:
+    contentsFrom: stated
+    contents:
+    - {name: Beachcomber}
+    - {name: Tanning Lotion}
+    - {name: Third Degree}
+  reaper/09822:
+    contentsFrom: stated
+    contents:
+    - {name: Olympus Blue}
+    - {name: Medusa Green}
+    - {name: Golden Fleece}
+  reaper/09827:
+    contentsFrom: stated
+    contents:
+    - {name: Cavern Shadow}
+    - {name: Darkreach Glow}
+    - {name: Violet Fungus}
+  reaper/09828:
+    contentsFrom: stated
+    contents:
+    - {name: Ketchup Red}
+    - {name: Creamy Mayo}
+    - {name: Mustard Yellow}
+  reaper/09892:
+    contentsFrom: stated
+    contents:
+    - {code: '29149', name: Brinewind Brass}
+    - {code: '29150', name: Rusted Anchor}
+    - {code: '29151', name: Black Pearl}
+  reaper/09893:
+    contentsFrom: stated
+    contents:
+    - {code: '29146', name: Dragonfolk Red}
+    - {code: '29147', name: Hellborn Red}
+    - {code: '29148', name: Wildfolk Grey}
+  reaper/09908:
+    contentsFrom: stated
+    contents:
+    - {code: '29116', name: Arkos Green}
+    - {code: '29117', name: Roogtarki Red}
+    - {code: '29118', name: Cyberist Orange}
+    - {code: '29119', name: Mercury Fliers Blue}
+    - {code: '29120', name: Grimm Grey}
+    - {code: '29121', name: Regulators Scarlet}
+  reaper/09919:
+    contentsFrom: stated
+    contents:
+    - {code: '29204', name: Dancing Queen}
+    - {code: '29205', name: Friends of Dorothy}
+    - {code: '29206', name: Betty White}
+    - {code: '29207', name: Ace of Spades}
+    - {code: '29208', name: Divine Love}
+    - {code: '29209', name: Tea and Shade}
+    - {code: '29210', name: Green Carnation}
+    - {code: '29211', name: Lavish Lavender}
+    - {code: '29212', name: Loud and Proud}
+    - {code: '29213', name: Sapphic Sunset}
+    - {code: '29214', name: Stage Lights}
+    - {code: '29215', name: Coming Out}
+  reaper/09982:
+    contentsFrom: stated
+    contents:
+    - {code: '09601', name: Ashen Rose}
+    - {code: '09653', name: Dead Rose}
+    - {code: '09663', name: Big Top Red}
+    - {code: '09665', name: Clockwork Brass}
+    - {code: '09666', name: Desert Sky}
+    - {code: '09667', name: Rattlesnake Leather}
+    - {code: '09669', name: Reptilian Green}
+    - {code: '09672', name: Briar Rose}
+    - {code: '09678', name: Aquamarine Blue}
+    - {code: '09684', name: Ghostly Moss}
+    - {code: '09685', name: Corporeal Shadow}
+    - {code: '09686', name: Gothic Crimson}
+  # The set of a painter who works with MindTaker Miniatures: four paints and brushes, by its page of September 2023.
+  mindtaker-miniatures/S3DPS1:
+    contentsFrom: stated
+    contents:
+    - {code: P1068, name: August Grass Yellow}
+    - {code: P1013, name: Rat Brown}
+    - {code: P1026, name: Dungeon Grey}
+    - {code: P1072, name: Oil Shade}

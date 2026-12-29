@@ -1,7 +1,7 @@
 # What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
 name: Army Painter
 maker: army-painter
-boxesOf: [army-painter, mantic-games, warlord-games]
+boxesOf: [army-painter, mantic-games, warlord-games, catalyst-game-labs]
 arcturus: Army_Painter
 arcturusSets: # the paints as they were first sold, in four boxes
   John Blanche Masterclass Vol. 1: John Blanche Masterclass
@@ -26,6 +26,8 @@ ranges:
   D&D Nolzur's Marvelous Pigments Primer: {type: Primer, role: primer, volumeMl: 12, container: dropper}
   GameMaster: {type: Spray, role: primer, volumeMl: 300, container: spray}
   GameMaster Paint Set: {type: Standard, volumeMl: 18, container: dropper}
+  # The box says how many bottles it has, not how large they are.
+  BattleTech Paint Set: {type: Standard, container: dropper}
   Warpaints Primer: {type: Spray, role: primer, volumeMl: 400, container: spray}
   D&D Nolzur's Marvelous Pigments Wash: {type: Wash, volumeMl: 12, container: dropper}
   Quickshade Dip: {type: Wash, volumeMl: 250, container: tin, finish: Gloss}

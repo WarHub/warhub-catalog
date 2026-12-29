@@ -918,6 +918,10 @@ aliases:
     'Metallic Colors|Gunmetal Grey|1860|#AEB0AE': 'Metallic Colors|Metallic Gun metal grey paint|1860|#AEB0AE'
     'Primer|Matt Black Primer 240ml|4689|#1A1A1A': 'Primer|Matt Black Primer 240ml - Black|4689|'
     'Dipping Inks|Nightshade Purple Dip|3498|#472D5A': 'Dipping Inks|Nightsahde Purple Dip||#472D5A'
+
+    # The shop's titles begin with "Maxx Darth", the name of the range, which was cut off as if it were the maker's.
+    'Blackest Black|Maxx Darth Black Paint 17 ml|11947|#0D0D0D': 'Blackest Black|Black Paint 17 ml|11947|#0D0D0D'
+    'Blackest Black|Maxx Darth Paint 60 ml|12020|#191919': 'Blackest Black|Paint 60 ml|12020|#191919'
   vallejo:
     # Marked `colourless: true` in this brand's section below, which takes the stand-in hex away.
     Game Air|Bone White|76.034|#D4C9A9: Game Air|Bone White|76.034|#BEA374
@@ -2263,6 +2267,13 @@ green-stuff-world:
   Nightsahde Purple Dip|Dipping Inks:
     name: Nightshade Purple Dip
     productCode: '3498'
+  # The colours are those of data/paints/swatches/, where the two stand under the names without "Maxx Darth".
+  Black Paint 17 ml|Blackest Black:
+    name: Maxx Darth Black Paint 17 ml
+    hex: '#0D0D0D'
+  Paint 60 ml|Blackest Black:
+    name: Maxx Darth Paint 60 ml
+    hex: '#191919'
   # The colours of the pots added at the top of this file.
   Acid Green Dip 17 ml|Dipping Inks:
     hex: '#455C0E'

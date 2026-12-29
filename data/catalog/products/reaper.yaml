@@ -2887,6 +2887,11 @@ products:
     priceUsd: 11.49
     url: https://www.reapermini.com/paints/master-series-paints-triads
     imageUrl: https://images.reapermini.com/4/09817_w_2.jpg
+    contents:
+      - {code: '09403', name: Monster Maw}
+      - {code: '09487', name: Yellow Mold}
+      - {name: Heartbreaker Purple}
+    contentsFrom: stated
     evidence: [mfr-reaper:09817]
   - id: reaper/09818
     name: 'Heartbreaker Triad #2'
@@ -2900,6 +2905,11 @@ products:
     priceUsd: 11.49
     url: https://www.reapermini.com/paints/master-series-paints-triads
     imageUrl: https://images.reapermini.com/4/09818_w_2.jpg
+    contents:
+      - {code: '09415', name: Dungeon Slime}
+      - {code: '09480', name: Blue Flame}
+      - {name: Candy White}
+    contentsFrom: stated
     evidence: [mfr-reaper:09818]
   - id: reaper/09819
     name: 'Tinted Glosses Triad #1'
@@ -2913,6 +2923,11 @@ products:
     priceUsd: 11.49
     url: https://www.reapermini.com/paints/master-series-paints-triads
     imageUrl: https://images.reapermini.com/4/09819_w_1.jpg
+    contents:
+      - {code: '29216', name: Tinted Red Gloss}
+      - {code: '29217', name: Tinted Golden Gloss}
+      - {code: '29218', name: Tinted Green Gloss}
+    contentsFrom: stated
     evidence: [mfr-reaper:09819]
   - id: reaper/09820
     name: 'Tinted Glosses Triad #2'
@@ -2926,10 +2941,17 @@ products:
     priceUsd: 11.49
     url: https://www.reapermini.com/paints/master-series-paints-triads
     imageUrl: https://images.reapermini.com/4/09820_w_1.jpg
+    contents:
+      - {code: '29219', name: Tinted Blue Gloss}
+      - {code: '29220', name: Tinted Purple Gloss}
+      - {code: '29221', name: Tinted Black Gloss}
+    contentsFrom: stated
     evidence: [mfr-reaper:09820]
   - id: reaper/09821
     name: Sunkissed Triad
     productCode: '09821'
+    ean: '0762486098215'
+    eanConfidence: confirmed
     category: paint-set
     basis: {gameSystems: not-applicable, category: stated}
     packaging: set
@@ -2937,12 +2959,19 @@ products:
     availability: in_stock
     firstSeen: '2026-07-24'
     priceUsd: 11.49
-    url: https://www.reapermini.com/paints/master-series-paints-triads
+    url: https://www.mightylancergames.co.uk/products/reaper-msp-sunkissed-triad
     imageUrl: https://images.reapermini.com/4/09821_w_1.jpg
-    evidence: [mfr-reaper:09821]
+    contents:
+      - {name: Beachcomber}
+      - {name: Tanning Lotion}
+      - {name: Third Degree}
+    contentsFrom: stated
+    evidence: [mfr-reaper:09821, seed-curated:reaper/09821]
   - id: reaper/09822
     name: The Triliad
     productCode: '09822'
+    ean: '0762486098222'
+    eanConfidence: confirmed
     category: paint-set
     basis: {gameSystems: not-applicable, category: stated}
     packaging: set
@@ -2950,12 +2979,19 @@ products:
     availability: in_stock
     firstSeen: '2026-07-24'
     priceUsd: 11.49
-    url: https://www.reapermini.com/paints/master-series-paints-triads
+    url: https://www.mightylancergames.co.uk/products/the-triliad-reaper-msp-triad
     imageUrl: https://images.reapermini.com/4/09822_w_1.jpg
-    evidence: [mfr-reaper:09822]
+    contents:
+      - {name: Olympus Blue}
+      - {name: Medusa Green}
+      - {name: Golden Fleece}
+    contentsFrom: stated
+    evidence: [mfr-reaper:09822, seed-curated:reaper/09822]
   - id: reaper/09827
     name: Darkreaches Triad
     productCode: '09827'
+    ean: '0762486098277'
+    eanConfidence: confirmed
     category: paint-set
     basis: {gameSystems: not-applicable, category: stated}
     packaging: set
@@ -2963,9 +2999,31 @@ products:
     availability: in_stock
     firstSeen: '2026-12-23'
     priceUsd: 11.49
-    url: https://www.reapermini.com/paints/master-series-paints-triads
+    url: https://www.mightylancergames.co.uk/products/darkreaches-triad-reaper-msp-triad
     imageUrl: https://images.reapermini.com/4/09827_w_2.jpg
-    evidence: [mfr-reaper:09827]
+    contents:
+      - {name: Cavern Shadow}
+      - {name: Darkreach Glow}
+      - {name: Violet Fungus}
+    contentsFrom: stated
+    evidence: [mfr-reaper:09827, seed-curated:reaper/09827]
+  - id: reaper/09828
+    name: Condiment Triad
+    productCode: '09828'
+    ean: '0762486098284'
+    eanConfidence: confirmed
+    category: paint-set
+    basis: {gameSystems: not-applicable, category: stated}
+    packaging: set
+    status: current
+    firstSeen: '2026-12-28'
+    url: https://www.fantization.com/MSPT9828.aspx
+    contents:
+      - {name: Ketchup Red}
+      - {name: Creamy Mayo}
+      - {name: Mustard Yellow}
+    contentsFrom: stated
+    evidence: [seed-curated:reaper/09828]
   - id: reaper/09887
     name: ReaperCon 2024 Hall of Fame Triad
     productCode: '09887'
@@ -2982,25 +3040,69 @@ products:
   - id: reaper/09890
     name: ReaperCon 2022 SwagBox Triad
     productCode: '09890'
+    ean: '0762486098901'
+    eanConfidence: confirmed
     category: paint-set
     basis: {gameSystems: not-applicable, category: stated}
     packaging: set
-    status: discontinued
+    status: current
     firstSeen: '2026-12-27'
-    priceUsd: 10.99
-    url: https://web.archive.org/web/20230122171736/https://www.reapermini.com/paints/master-series-paints-triads
-    evidence: [arc-reaper:09890]
+    url: https://store.aetherworks.com.au/product_info.php?products_id=100152
+    contents:
+      - {code: '29155', name: Barrowgate Copper}
+      - {code: '29156', name: Westbarrow Slate}
+      - {code: '29157', name: Rotstump Mud}
+    contentsFrom: stated
+    evidence: [arc-reaper:09890, seed-curated:reaper/09890]
   - id: reaper/09891
     name: ReaperCon 2022 VIP Triad
     productCode: '09891'
+    ean: '0762486098918'
+    eanConfidence: confirmed
     category: paint-set
     basis: {gameSystems: not-applicable, category: stated}
     packaging: set
-    status: discontinued
+    status: current
     firstSeen: '2026-12-27'
-    priceUsd: 10.99
-    url: https://web.archive.org/web/20230122171736/https://www.reapermini.com/paints/master-series-paints-triads
-    evidence: [arc-reaper:09891]
+    url: https://store.aetherworks.com.au/product_info.php?products_id=100153
+    contents:
+      - {code: '29152', name: Key Slime Pie}
+      - {code: '29153', name: Platypus Teal}
+      - {code: '29154', name: Amaryllis Pink}
+    contentsFrom: stated
+    evidence: [arc-reaper:09891, seed-curated:reaper/09891]
+  - id: reaper/09892
+    name: ReaperCon 2021 SwagBag Triad
+    productCode: '09892'
+    ean: '0762486098925'
+    eanConfidence: confirmed
+    category: paint-set
+    basis: {gameSystems: not-applicable, category: stated}
+    packaging: set
+    status: current
+    firstSeen: '2026-12-28'
+    url: https://store.aetherworks.com.au/product_info.php?products_id=93222
+    contents:
+      - {code: '29149', name: Brinewind Brass}
+      - {code: '29150', name: Rusted Anchor}
+      - {code: '29151', name: Black Pearl}
+    contentsFrom: stated
+    evidence: [seed-curated:reaper/09892]
+  - id: reaper/09893
+    name: ReaperCon 2021 VIP Triad
+    productCode: '09893'
+    category: paint-set
+    basis: {gameSystems: not-applicable, category: stated}
+    packaging: set
+    status: current
+    firstSeen: '2026-12-28'
+    url: https://www.pippd.com/products/reapercon-2021-vip-triad-09893-msp-3-pack-5oz-paint
+    contents:
+      - {code: '29146', name: Dragonfolk Red}
+      - {code: '29147', name: Hellborn Red}
+      - {code: '29148', name: Wildfolk Grey}
+    contentsFrom: stated
+    evidence: [seed-curated:reaper/09893]
   - id: reaper/09896
     name: ReaperCon 2019 MSP Core Colors Triad - Clear Brights and Pthalo Colors
     productCode: '09896'
@@ -3012,6 +3114,18 @@ products:
     priceUsd: 10.99
     url: https://web.archive.org/web/20191115175348/https://www.reapermini.com/paints/master-series-paints-triads
     evidence: [arc-reaper:09896]
+  - id: reaper/09897
+    name: ReaperLive Triad
+    productCode: '09897'
+    ean: '0762486098970'
+    eanConfidence: confirmed
+    category: paint-set
+    basis: {gameSystems: not-applicable, category: stated}
+    packaging: set
+    status: current
+    firstSeen: '2026-12-28'
+    url: https://store.aetherworks.com.au/product_info.php?products_id=70592
+    evidence: [seed-curated:reaper/09897]
   - id: reaper/09901
     name: 'Reaper Fast Palette: Flesh of the Damned - Undead Skin'
     productCode: '09901'
@@ -3159,6 +3273,26 @@ products:
       - {code: '09443'}
     contentsFrom: stated
     evidence: [arc-reaper:09907, mfr-reaper:09907]
+  - id: reaper/09908
+    name: 'Reaper Fast Palette: Cyber Gangs'
+    productCode: '09908'
+    ean: '0762486099083'
+    eanConfidence: confirmed
+    category: paint-set
+    basis: {gameSystems: not-applicable, category: stated}
+    packaging: set
+    status: current
+    firstSeen: '2026-12-28'
+    url: https://store.aetherworks.com.au/product_info.php?products_id=98144
+    contents:
+      - {code: '29116', name: Arkos Green}
+      - {code: '29117', name: Roogtarki Red}
+      - {code: '29118', name: Cyberist Orange}
+      - {code: '29119', name: Mercury Fliers Blue}
+      - {code: '29120', name: Grimm Grey}
+      - {code: '29121', name: Regulators Scarlet}
+    contentsFrom: stated
+    evidence: [seed-curated:reaper/09908]
   - id: reaper/09911
     name: 'Reaper Fast Palette: Darkreach Colors'
     productCode: '09911'
@@ -3342,6 +3476,20 @@ products:
     priceUsd: 39.99
     url: https://www.reapermini.com/paints/paint-sets
     imageUrl: https://images.reapermini.com/4/09919_w_1.jpg
+    contents:
+      - {code: '29204', name: Dancing Queen}
+      - {code: '29205', name: Friends of Dorothy}
+      - {code: '29206', name: Betty White}
+      - {code: '29207', name: Ace of Spades}
+      - {code: '29208', name: Divine Love}
+      - {code: '29209', name: Tea and Shade}
+      - {code: '29210', name: Green Carnation}
+      - {code: '29211', name: Lavish Lavender}
+      - {code: '29212', name: Loud and Proud}
+      - {code: '29213', name: Sapphic Sunset}
+      - {code: '29214', name: Stage Lights}
+      - {code: '29215', name: Coming Out}
+    contentsFrom: stated
     evidence: [mfr-reaper:09919]
   - id: reaper/09948
     name: Reaper Paint & Take Home Survival Kit
@@ -4388,6 +4536,32 @@ products:
       - {code: '09496'}
     contentsFrom: stated
     evidence: [arc-reaper:09981, mfr-reaper:09981]
+  - id: reaper/09982
+    name: 'ReaperCon Commemorative Colors Set #1'
+    productCode: '09982'
+    ean: '0762486099823'
+    eanConfidence: confirmed
+    category: paint-set
+    basis: {gameSystems: not-applicable, category: stated}
+    packaging: set
+    status: current
+    firstSeen: '2026-12-28'
+    url: https://store.aetherworks.com.au/product_info.php?products_id=70530
+    contents:
+      - {code: '09601', name: Ashen Rose}
+      - {code: '09653', name: Dead Rose}
+      - {code: '09663', name: Big Top Red}
+      - {code: '09665', name: Clockwork Brass}
+      - {code: '09666', name: Desert Sky}
+      - {code: '09667', name: Rattlesnake Leather}
+      - {code: '09669', name: Reptilian Green}
+      - {code: '09672', name: Briar Rose}
+      - {code: '09678', name: Aquamarine Blue}
+      - {code: '09684', name: Ghostly Moss}
+      - {code: '09685', name: Corporeal Shadow}
+      - {code: '09686', name: Gothic Crimson}
+    contentsFrom: stated
+    evidence: [seed-curated:reaper/09982]
   - id: reaper/09983
     name: 'ReaperCon Commemorative Colors Set #2'
     productCode: '09983'

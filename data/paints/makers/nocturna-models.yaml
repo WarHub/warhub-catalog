@@ -1,0 +1,12 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Nocturna Models
+maker: nocturna-models
+boxesOf: [nocturna-models]
+ranges:
+  N-Paint: {type: Standard, volumeMl: 18, container: pot}
+names:
+# "8 matt acrylic colors", says the box of the Grey Set.
+- {finish: Matte, code: '^(NA(0[1-9]|[123][0-9]|4[0-8])|AUX)'}
+- {role: medium, type: Technical, name: 'Solution$'}
+harvest:
+  isOnlySource: true

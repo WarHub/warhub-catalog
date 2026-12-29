@@ -21,11 +21,12 @@ ranges:
   Mystic Colors: {type: Standard, volumeMl: 17, container: dropper}
   Primers: {type: Primer, role: primer, volumeMl: 60, container: bottle}
   Spray Primers: {type: Spray, role: primer, volumeMl: 150, container: spray}
-  Acrylic Pastes: {type: Technical, role: texture}
+  Acrylic Pastes: {type: Technical, role: texture, volumeMl: 100}
   Soil Works: {type: Technical, volumeMl: 30, container: bottle}
   Soil Works Pigments: {type: Technical, role: pigment, volumeMl: 35, container: jar}
   Auxiliaries: {type: Technical, role: medium, container: bottle}
 names:
+- {role: texture, range: Soil Works, name: '^Water and Puddles$'}
 - {role: pigment, range: Soil Works, name: '(dust|sand|mud|moss|earth)$|^dust\b'}
 harvest:
   onlySourceOf: [Drop & Paint, Scalecolor Floww, Scalecolor Games, Soil Works Pigments]

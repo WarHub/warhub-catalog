@@ -1,4 +1,5 @@
-# The eight paints that Bear Cavalry sells only together, in one box. Its shop has the others (the source mfr-bear-cavalry).
+# The eight paints that Bear Cavalry sells only together, in one box, and two that its shop does not list. The shop
+# has the others (the source mfr-bear-cavalry).
 #
 # Read by `warhub paints`.
 bear-cavalry:
@@ -8,6 +9,12 @@ bear-cavalry:
       url: https://bearcavalrypaints.com/products/chroma-alchemy-lyla-mev-signature-set-copy
       page: https://bearcavalrypaints.com/pages/chroma-alchemy-lya-mev
       read: '2026-12-27'
+    - title: Bear Cavalry, Crimson Thunder (Noble Knight)
+      url: https://www.nobleknight.com/P/2148295899/Crimson-Thunder-20ml
+      read: '2026-12-28'
+    - title: Bear Cavalry Paints (Fortress Miniatures & Games)
+      url: https://fortress-miniatures-and-games.myshopify.com/collections/bear-cavalry-paints
+      read: '2026-12-28'
   ranges:
     - set: Chroma Alchemy
       soldSeparately: false
@@ -20,3 +27,18 @@ bear-cavalry:
         - {name: Scylla}
         - {name: Sicken}
         - {name: Zombie}
+    # Its own shop does not list these two. Fortress Miniatures sells both since 2025-03-20 and shows the maker's
+    # pictures of them, which are numbered 13 and 14. Noble Knight states the maker's number of the first; no page
+    # read states that of the second.
+    - set: Acrylic Paint
+      url: 'https://fortress-miniatures-and-games.myshopify.com/collections/bear-cavalry-paints'
+      statedBy: shop
+      status: suspected-discontinued
+      paints:
+        BC010113: {name: Crimson Thunder}
+    - set: Acrylic Paint
+      url: 'https://fortress-miniatures-and-games.myshopify.com/collections/bear-cavalry-paints'
+      statedBy: shop
+      status: suspected-discontinued
+      paints:
+        - {name: Molten Fury}

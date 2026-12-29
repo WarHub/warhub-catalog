@@ -6,6 +6,10 @@ finish: Matte
 ranges:
   Acrylic: {type: Standard, volumeMl: 15, container: dropper}
   Dark Arts: {type: Standard, volumeMl: 15, container: dropper}
+  # Blood, gore, rust and verdigris, and a medium that thins the paints.
+  Effects: {type: Technical, typeIsFixed: true, volumeMl: 15, container: dropper}
+names:
+- {role: medium, range: Effects, name: '^Spirit Medium$'}
 harvest:
   isOnlySource: true
   ranges:

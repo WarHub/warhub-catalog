@@ -255,6 +255,8 @@ army-painter:
   # and the varnish/primer bottles would false-fill near-black -- a missing colour beats a wrong
   # one.
   charts:
+    # The hexagons of the terrain kits and of the BattleTech boxes, measured once and written into the list.
+    - { id: colour-list, type: stated, source: mfr-armypainter }
     # The picture of the Mega Set shows each marker as a cube with its name. The top face is read, above the name.
     # Left out are the metallics, whose faces run from dark to light.
     - id: speedpaint-marker-cubes-of-eight
@@ -2248,6 +2250,8 @@ reaper:
   # Its own sites, images.reapermini.com too, ask such readers as us to stay away (robots.txt), so only the archive is asked.
   rps: 0.15
   charts:
+    # What Reaper's page of MSP Remastered and Talon Games' of the CAV Ultra-Colors show as flat swatches.
+    - {id: colour-list, type: stated, source: reaper-archived-site}
     # A white square is a white paint. A metallic or pearly one runs from light to dark, so those paints get no colour.
     - {id: squares-hd, type: item-image, urlPrefix: 'https://web.archive.org/', set: Master Series Paints High Density, rejectBackdrop: false,
        regions: &strips [{x0: 0.1, y0: 0.86, x1: 0.9, y1: 0.95}, {x0: 0.1, y0: 0.05, x1: 0.9, y1: 0.12}]}
@@ -3403,3 +3407,9 @@ kaizo:
   # The flat chip on the picture of each paint of Mizu, measured in the middle: data/paints/lists/kaizo.yaml.
   charts:
     - {id: colour-list, type: stated, source: kaizo-shop}
+mindwork-games:
+  charts:
+    - { id: colour-list, type: stated, source: mindwork-games-shop }
+nocturna-models:
+  charts:
+    - { id: colour-list, type: stated, source: paintmyminis }

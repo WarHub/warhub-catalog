@@ -42,6 +42,24 @@ army-painter:
     - title: 'GameMaster: Dungeons & Cavern Core Set (its contents, and the pictures GM1001P_2 and GM1001P_5)'
       url: https://thearmypainter.com/products/gamemaster-gamemaster-dungeons-cavern-core-set-gm1001p
       read: '2026-12-27'
+    - title: 'GameMaster: Desert & Arid Wastes Terrain Kit (the picture of its contents)'
+      url: https://thearmypainter.com/products/gamemaster-gamemaster-terrain-kit-desert-arid-wastes-gm4001p
+      read: '2026-12-28'
+    - title: 'GameMaster: Snow & Tundra Terrain Kit (the picture of its contents)'
+      url: https://thearmypainter.com/products/gamemaster-gamemaster-terrain-kit-snow-tundra-gm4002p
+      read: '2026-12-28'
+    - title: 'GameMaster: Wilderness & Woodlands Terrain Kit (the picture of its contents)'
+      url: https://thearmypainter.com/products/gamemaster-gamemaster-terrain-kit-wilderness-woodlands-gm4003p
+      read: '2026-12-28'
+    - title: 'GameMaster: Ruins & Cliffs Terrain Kit (the picture of its contents)'
+      url: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/GM4004P_1.jpg
+      read: '2026-12-28'
+    - title: 'BattleTech: Paint Starter (the back of the box)'
+      url: https://store.catalystgamelabs.com/products/battletech-paint-starter
+      read: '2026-12-28'
+    - title: 'BattleTech: Mercenaries Paint Set (the back of the box)'
+      url: https://store.catalystgamelabs.com/products/battletech-mercenaries-paint-set
+      read: '2026-12-28'
   ranges:
     - set: GameMaster Paint Set
       url: https://thearmypainter.com/products/gamemaster-gamemaster-adventure-starter-role-playing-paint-set-gm1008p
@@ -168,6 +186,91 @@ army-painter:
         SM1064: {name: Pastel Lavender}
         SM1065: {name: Pastel Indigo}
         SM1066: {name: Pastel Seafoam}
+    # One bottle of 50 ml and four of 18 ml in each kit. A picture of the kit shows each as a flat hexagon in its
+    # colour, measured on 2026-12-28, and says which Warpaint the colour is like (Desert Base is Troll Claws). The
+    # label has only the name below. A grey edge marks an effect paint, a red one a wash.
+    - set: GameMaster Paint Set
+      url: 'https://thearmypainter.com/products/gamemaster-gamemaster-terrain-kit-desert-arid-wastes-gm4001p'
+      soldSeparately: false
+      paints:
+        - {name: Desert Base, hex: '#DCAC6E', volumeMl: 50}
+        - {name: Metal Decay, hex: '#B95D29', type: Technical}
+        - {name: Desert Effects, hex: '#F3F2E2'}
+        - {name: Desert Highlights, hex: '#EFD1AF'}
+        - {name: Waste Wash, hex: '#935810', type: Wash}
+    - set: GameMaster Paint Set
+      url: 'https://thearmypainter.com/products/gamemaster-gamemaster-terrain-kit-snow-tundra-gm4002p'
+      soldSeparately: false
+      paints:
+        - {name: Tundra Base, hex: '#FFFFFF', volumeMl: 50}
+        - {name: Glacier Turquoise, hex: '#008493'}
+        - {name: Tundra Effects, metallic: true}
+        - {name: Cryo Wash, hex: '#173012', type: Wash}
+        - {name: Ice Wash, hex: '#0F2A47', type: Wash}
+    - set: GameMaster Paint Set
+      url: 'https://thearmypainter.com/products/gamemaster-gamemaster-terrain-kit-wilderness-woodlands-gm4003p'
+      soldSeparately: false
+      paints:
+        - {name: Wilderness Base, hex: '#00672A', volumeMl: 50}
+        - {name: Wilderness Effects, hex: '#B9C28D'}
+        - {name: Wilderness Highlights, hex: '#41912A'}
+        - {name: Swamp Ooze, hex: '#915D35', type: Technical}
+        - {name: Woodland Wash, hex: '#3A2B12', type: Wash}
+    # The maker's page of the fourth kit is gone; its picture is still there.
+    - set: GameMaster Paint Set
+      url: 'https://cdn.shopify.com/s/files/1/0781/9850/5747/files/GM4004P_1.jpg'
+      status: suspected-discontinued
+      soldSeparately: false
+      paints:
+        - {name: Ruin Base, hex: '#7E817C', volumeMl: 50}
+        - {name: Ruin Effects, hex: '#D5CB9A'}
+        - {name: Mortal Remains, hex: '#BC1916', type: Technical}
+        - {name: Ruin Highlights, hex: '#989A99'}
+        - {name: Wreck Wash, hex: '#040500', type: Wash}
+    # Two boxes that Catalyst Game Labs sells, full of The Army Painter's paints with names of BattleTech. The back of
+    # each box names them and shows them in their colours, measured on 2026-12-28: a flat hexagon for an acrylic
+    # paint, a cube for a Speedpaint, whose top face is read, as for the markers. The metallics, the wash and the
+    # primers have none.
+    - set: BattleTech Paint Set
+      url: 'https://store.catalystgamelabs.com/products/battletech-paint-starter'
+      statedBy: maker-print
+      soldSeparately: false
+      paints:
+        - {name: Kurita Red, hex: '#F50F13', type: Contrast}
+        - {name: Steiner Blue, hex: '#005B8C', type: Contrast}
+        - {name: Davion Green, hex: '#4E7938', type: Contrast}
+        - {name: Marik Purple, hex: '#D04175', type: Contrast}
+        - {name: Liao Green, hex: '#026C28', type: Contrast}
+        - {name: Hazard Yellow, hex: '#FEE201'}
+        - {name: Battlefield Brown, hex: '#91510B'}
+        - {name: PPC Blue, hex: '#02A8E4'}
+        - {name: Factory Primer, type: Primer}
+        - {name: Actuator Metal, metallic: true}
+    - set: BattleTech Paint Set
+      url: 'https://store.catalystgamelabs.com/products/battletech-mercenaries-paint-set'
+      statedBy: maker-print
+      soldSeparately: false
+      paints:
+        - {name: Revenant Bone, hex: '#FFFBDD'}
+        - {name: Rolling Thunder Tan, hex: '#CD9F93'}
+        - {name: Fire Horse Orange, hex: '#FF6738'}
+        - {name: Donegal Blue, hex: '#79A5CA'}
+        - {name: Avalon Gray, hex: '#F5F7F9'}
+        - {name: Gray Death, hex: '#8C8F97'}
+        - {name: Death Commando, hex: '#494F63'}
+        - {name: Ricol Red, hex: '#ED171B'}
+        - {name: Muster Yellow, hex: '#FFEB5E'}
+        - {name: St. Ives Green, hex: '#58784E'}
+        - {name: Bounty Hunter Green, hex: '#5FD442', type: Contrast}
+        - {name: Wolf Gray, hex: '#BCCEDD', type: Contrast}
+        - {name: Widow Black, hex: '#0A0A0C', type: Contrast}
+        - {name: Periphery Brown, hex: '#AB4A28', type: Contrast}
+        - {name: Ryuken Gray, hex: '#313D59', type: Contrast}
+        - {name: War Grime, hex: '#706B36', type: Contrast}
+        - {name: Arkab Tan, hex: '#C49774', type: Contrast}
+        - {name: Parade Chrome, metallic: true}
+        - {name: Combat Wash, type: Wash}
+        - {name: Factory Primer Gray, type: Primer}
   withdrawn:
     Warpaints: Warpaints Fanatic
     Warpaints Tone: Warpaints Fanatic Wash

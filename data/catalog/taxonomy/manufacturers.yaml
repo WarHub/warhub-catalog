@@ -866,8 +866,9 @@ manufacturers:
     vendorNames: [Tamiya]
   - slug: trans-atlantis-games
     name: Trans Atlantis Games
-    # Its product guide numbers a bottle 10001, and shops number the Dark Arts set 35001.
-    codePattern: '\d{5}'
+    # Its product guide numbers a bottle 10001, and shops number the Dark Arts set 35001. The set that the academy packs
+    # is DRPA055.
+    codePattern: '\d{5}|DRPA\d{3}'
     codeStrip: [TRA]
     gs1Prefixes: ['506095192']
     vendorNames: [Trans Atlantis Games, Two Thin Coats]
@@ -1298,3 +1299,39 @@ manufacturers:
     # The paints and tools for models of the American shop Robot Kai. The letters tell the range (KCP-01, KMC-01).
     codePattern: '[A-Z]{1,3}-?\d{2}'
     vendorNames: [Kaizo, Kaizo Mizu]
+  - slug: grimdark-compendium
+    name: Grimdark Compendium
+    # Teaches to paint miniatures in a dark style and makes enamel washes for it, called Villainy Ink.
+    codePattern: 'VI-(?:\d{3}|AD|TC-DUO)'
+    vendorNames: [Grimdark Compendium, The Grimdark Compendium, Villainy Ink]
+
+  - slug: gamescraft
+    name: Gamescraft
+    # British maker of the Miniature Paints that several shops sell under the numbers MP000 to MP302.
+    codePattern: 'MP\d{3}'
+    vendorNames: [Gamescraft, Miniature Paints]
+
+  - slug: catalyst-game-labs
+    name: Catalyst Game Labs
+    # The publisher of BattleTech. The catalog has its two boxes of The Army Painter's paints, CAT35PS1 and CAT35PS2.
+    codePattern: 'CAT35[0-9A-Z]{3,6}'
+    vendorNames: [Catalyst Game Labs]
+
+  - slug: mindwork-games
+    name: MindWork Games
+    # Italian maker of busts and miniatures, with acrylics in tubes that it makes with painters of fantasy.
+    codePattern: 'MSC[MS]\d{3}'
+    vendorNames: [MindWork Games, Mindwork Games, Mindwork]
+
+  - slug: nocturna-models
+    name: Nocturna Models
+    # Spanish maker of fantasy figures and, since a Kickstarter of 2019, of the paint N-Paint. Vallejo's sets with its
+    # name are Vallejo's.
+    codePattern: 'NAS\d{2}'
+    vendorNames: [Nocturna Models, Nocturna]
+
+  - slug: mindtaker-miniatures
+    name: MindTaker Miniatures
+    # Shop in Vancouver, Washington, with a paint and with bases of its own. What it sells of others is the others'.
+    codePattern: '(?:P[12]\d{3}|S3DPS\d)'
+    vendorNames: [MindTaker Miniatures, Mindtaker Miniatures]

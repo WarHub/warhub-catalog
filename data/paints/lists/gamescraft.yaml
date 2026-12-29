@@ -1,0 +1,127 @@
+# Gamescraft's "Miniature Paints", or MP, a British range in 30 ml. The maker has no site of its own that we found, so
+# three shops state it, each by itself and with the same numbers and names: Wargames Emporium, Bristol Independent
+# Gaming and Seb-Games, whose page has palettes of 2019.
+#
+# The palette of the inks has eleven. Of these the shops sell only Black and Chestnut Brown today, and the other nine
+# stand here as probably discontinued. It prints MP209 twice, for Mid Green and for Dark Green, and MP210 for Chestnut
+# Brown, which both shops sell as MP211: so Dark Green is MP210.
+#
+# No colour: the palette of Seb-Games is wrong in places (White is black in it, and Mustard, Citrus Orange and Golden
+# Yellow are the same), and the shops show bottles. No barcode either: what the shops give as one is a number of the
+# shop system. Black Primer is sold in 90 ml too, which is no paint of its own.
+gamescraft:
+  source: gamescraft-shops
+  lists:
+    - title: 'Miniature Paints, a shelf of Wargames Emporium'
+      url: https://www.wargamesemporium.co.uk/collections/miniature-paints
+      read: '2026-12-28'
+    - title: 'Miniature Paints, a page of Bristol Independent Gaming'
+      url: https://www.bristolindependentgaming.co.uk/products/miniature-paints
+      read: '2026-12-28'
+    - title: 'Miniature Paints, with palettes of the colours, metallics and inks, a page of Seb-Games'
+      url: https://www.seb-games.com/partners/miniature-paints/
+      read: '2026-12-28'
+  ranges:
+    - set: Miniature Paints
+      url: 'https://www.wargamesemporium.co.uk/collections/miniature-paints'
+      statedBy: shop
+      paints:
+        MP000: {name: Black Primer}
+        MP001: {name: White Primer}
+        MP002: {name: Gloss Varnish}
+        MP003: {name: Matt Varnish}
+        MP004: {name: Black}
+        MP005: {name: White}
+        MP006: {name: Mid Grey}
+        MP007: {name: Dark Grey}
+        MP008: {name: Blue Grey}
+        MP009: {name: Stone Green}
+        MP010: {name: Lime Green}
+        MP011: {name: Sea Green}
+        MP012: {name: Dark Green}
+        MP013: {name: Deep Bronze Green}
+        MP014: {name: Bright Green}
+        MP015: {name: Grass Green}
+        MP016: {name: Deep Turquoise}
+        MP017: {name: Aquamarine}
+        MP018: {name: Bottle Green}
+        MP019: {name: Olive Green}
+        MP020: {name: Light Turquoise}
+        MP021: {name: Arctic Blue}
+        MP022: {name: Mid Blue}
+        MP023: {name: Royal Blue}
+        MP024: {name: Navy Blue}
+        MP025: {name: Porcelain Blue}
+        MP026: {name: Ocean Blue}
+        MP027: {name: Cyan}
+        MP028: {name: Indigo}
+        MP029: {name: Lupin}
+        MP030: {name: Lilac}
+        MP031: {name: Violet}
+        MP032: {name: Heather}
+        MP033: {name: Royal Purple}
+        MP034: {name: Purple}
+        MP040: {name: Scarlet}
+        MP041: {name: Bright Red}
+        MP042: {name: Deep Red}
+        MP043: {name: Plum Red}
+        MP044: {name: Burgundy}
+        MP050: {name: Citrus Orange}
+        MP051: {name: Orange}
+        MP052: {name: Pink}
+        MP053: {name: Magenta}
+        MP054: {name: Coral}
+        MP055: {name: Apricot}
+        MP056: {name: Cream}
+        MP060: {name: Golden Yellow}
+        MP061: {name: Canary Yellow}
+        MP062: {name: Sand}
+        MP063: {name: Mustard}
+        MP064: {name: Lemon Yellow}
+        MP071: {name: Pale Flesh}
+        MP072: {name: Tanned Flesh}
+        MP080: {name: Coffee}
+        MP081: {name: Leather Brown}
+        MP082: {name: Earth Brown}
+        MP083: {name: Chocolate Brown}
+        MP084: {name: Chestnut Brown}
+        MP085: {name: Terracotta}
+        MP086: {name: Umber}
+        MP087: {name: Khaki}
+        MP088: {name: Golden Brown}
+        MP089: {name: Rust}
+        MP301: {name: Powder Blue}
+        MP302: {name: Leaf Green}
+    - set: Miniature Paints Metallics
+      url: 'https://www.wargamesemporium.co.uk/collections/miniature-paints'
+      statedBy: shop
+      paints:
+        MP090: {name: Old Gold}
+        MP091: {name: Bright Gold}
+        MP092: {name: Silver}
+        MP093: {name: Bronze}
+        MP094: {name: Blue Steel}
+        MP095: {name: Copper}
+        MP096: {name: Chain Mail}
+        MP097: {name: Metallic Red}
+        MP098: {name: Metallic Green}
+    - set: Miniature Paints Inks
+      url: 'https://www.wargamesemporium.co.uk/collections/miniature-paints'
+      statedBy: shop
+      paints:
+        MP201: {name: Black Ink}
+        MP211: {name: Chestnut Brown Ink}
+    - set: Miniature Paints Inks
+      url: 'https://www.seb-games.com/partners/miniature-paints/'
+      statedBy: shop
+      status: suspected-discontinued
+      paints:
+        MP202: {name: Yellow Ink}
+        MP203: {name: Orange Ink}
+        MP204: {name: Red Ink}
+        MP205: {name: Purple Ink}
+        MP206: {name: Mid Blue Ink}
+        MP207: {name: Dark Blue Ink}
+        MP208: {name: Deep Turquoise Ink}
+        MP209: {name: Mid Green Ink}
+        MP210: {name: Dark Green Ink}
