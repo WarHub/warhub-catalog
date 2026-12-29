@@ -32,8 +32,8 @@ internal static partial class Kinds
         var hints = maker.Names.Where(hint => Fits(hint, paint)).ToList();
         var role = decided ?? hints.FirstOrDefault(hint => hint.Role is not null)?.Role ?? RoleOfName(paint.Name) ?? range.Role;
         var isMetallic = stated.IsMetallic ?? IsMetallic(paint, range, role);
-        // A medium has no colour. A varnish for which a source shows one is a question for a person, and a check asks it.
-        var colourless = paint.Colourless ?? (IsColourless(role) && paint.Details.Hex.Length == 0 ? true : null);
+        // A medium or a varnish leaves no colour. What a source shows for one is the paper, the bottle or a stand-in.
+        var colourless = paint.Colourless ?? (IsColourless(role) ? true : null);
         var details = colourless == true ? paint.Details.WithoutColour() : paint.Details;
         var finish = stated.Finish ?? (isMetallic ? Metallic : null) ?? range.Finish ?? hints.FirstOrDefault(hint => hint.Finish is not null)?.Finish
             ?? FinishOfName(paint) ?? maker.Finish;
@@ -58,7 +58,7 @@ internal static partial class Kinds
     /// <summary>What is wrong with the role, or null.</summary>
     public static string? Fault(Paint paint) => (IsColourless(paint.Role), paint.Colourless == true) switch
     {
-        (true, false) => $"{paint.Id} is a {Lower(paint.Role)} and has a colour: say `colourless: true` in overrides.yaml, or mend the rule that took it for one",
+        (true, false) => $"{paint.Id} is `colourless: false` and its role is {Lower(paint.Role)}: give it the role colour in overrides.yaml, or take the flag back",
         (false, true) when paint.Role == Role.Colour => $"{paint.Id} is `colourless: true` and its role is colour: give it another in overrides.yaml, or take the flag back",
         _ => null,
     };

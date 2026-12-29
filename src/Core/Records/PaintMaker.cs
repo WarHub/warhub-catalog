@@ -21,6 +21,8 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     public string? Arcturus { get; init; }
     /// <summary>The sets that this list calls otherwise than we do, and our name of each. Decisions on their paints go by ours.</summary>
     public IReadOnlyDictionary<string, string> ArcturusSets { get; init; } = ReadOnlyDictionary<string, string>.Empty;
+    /// <summary>The sets of this list that are no range of the maker: each paint in them stands in another set too. They are left out.</summary>
+    public IReadOnlyList<string> ArcturusRepeats { get; init; } = [];
     /// <summary>
     /// The charts of the maker, by their ids in <c>swatch-sources.yaml</c>, that count before the colour of that list: for a paint
     /// that covers. A metal, a wash or an ink looks in print as it does nowhere else, so there the list stays.

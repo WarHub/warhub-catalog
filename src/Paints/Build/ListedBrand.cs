@@ -37,6 +37,7 @@ internal static class ListedBrand
         if (brand.UpstreamList is null && brand.Maker.Arcturus is { } name) brand.Fault($"its maker's file names the list '{name}', and data/{DataFolder.ArcturusFolder} has no {name}.md");
         var (sets, rows) = (brand.Maker.ArcturusSets, UpstreamList.Read(brand.UpstreamList ?? "", brand.Note).ToList());
         foreach (var set in sets.Keys.Except(rows.Select(row => row.Details.Set), StringComparer.Ordinal)) brand.Note($"data/paints/makers/{brand.Slug}.yaml: arcturusSets: the list has no set '{set}'");
+        rows = WithoutRepeats(brand, rows);
         // One that people took back is written as the list has it, or as it was published.
         var drafts = rows.Where(row => !brand.IsRetracted(row)).Select(row => row with { Details = row.Details with { Set = sets.GetValueOrDefault(row.Details.Set, row.Details.Set) } })
             .Select(brand.Decisions.OnListed).Where(draft => !brand.IsRetracted(draft.Paint));
@@ -46,6 +47,21 @@ internal static class ListedBrand
         foreach (var set in isForeign[true].Select(draft => draft.Paint).GroupBy(paint => paint.Details.Set, StringComparer.Ordinal))
             brand.Note($"'{set.Key}' is closed. The list has {set.Count()} there that we do not, left out: {Names(set)}");
         return [.. isForeign[false]];
+    }
+
+    /// <summary>Without the sets that only list paints again. One that stands nowhere else stays, and is told.</summary>
+    private static List<Paint> WithoutRepeats(Brand brand, List<Paint> rows)
+    {
+        foreach (var set in brand.Maker.ArcturusRepeats.Except(rows.Select(row => row.Details.Set), StringComparer.Ordinal)) brand.Note($"data/paints/makers/{brand.Slug}.yaml: arcturusRepeats: the list has no set '{set}'");
+        var isRepeat = rows.ToLookup(row => brand.Maker.ArcturusRepeats.Contains(row.Details.Set, StringComparer.Ordinal));
+        var known = isRepeat[false].Select(MarkOf).ToHashSet(StringComparer.Ordinal);
+        var onlyThere = isRepeat[true].Where(row => !known.Contains(MarkOf(row))).ToList();
+        foreach (var set in onlyThere.GroupBy(row => row.Details.Set, StringComparer.Ordinal))
+            brand.Note($"data/paints/makers/{brand.Slug}.yaml: arcturusRepeats: '{set.Key}' has {set.Count()} that stand in no other set: {Names(set)}");
+        return [.. isRepeat[false], .. onlyThere];
+
+        // By its code, or by its name where the list gives none.
+        static string MarkOf(Paint paint) => paint.ProductCode is { } code ? $"code {NameKey.Letters(code)}" : $"name {NameKey.Letters(paint.Name)}";
     }
 
     /// <summary>

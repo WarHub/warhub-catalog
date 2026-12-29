@@ -1,13 +1,29 @@
+using System.Text.RegularExpressions;
 using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Paints;
 
-/// <summary>
-/// Games Workshop sells one paint under two labels and in several sizes, and its colour is often known of one of them alone.
-/// The others take it from there.
-/// </summary>
-internal static class SharedColours
+/// <summary>One paint is sold in several sizes, and at Games Workshop under two labels. Its colour is often known of one of them alone, and the others take it from there.</summary>
+internal static partial class SharedColours
 {
+    /// <summary>
+    /// "Black 200 ml" holds the paint of "Black", so it has the colour of that when it has none of its own. A colour that a
+    /// person once gave and gives no more is none. Where two sizes show two colours, nobody knows which a third has.
+    /// </summary>
+    public static IReadOnlyList<Draft> BetweenSizes(IReadOnlyList<Draft> drafts)
+    {
+        var pots = drafts.Where(draft => draft.Paint.Colourless != true).ToLookup(Pot);
+        return [.. drafts.Select(draft => draft.Paint.Colourless != true && LacksColour(draft) && OfOtherSizes(draft) is [var only] ? draft with { Paint = draft.Paint with { Details = draft.Paint.Details.Coloured(only.Hex, only.HexBasis) } } : draft)];
+
+        List<PaintDetails> OfOtherSizes(Draft draft) =>
+            [.. pots[Pot(draft)].Where(other => !LacksColour(other) && SizeIn(other) != SizeIn(draft)).Select(other => other.Paint.Details).DistinctBy(details => details.Hex, StringComparer.OrdinalIgnoreCase)];
+
+        static bool LacksColour(Draft draft) => draft.Paint.Details.Hex.Length == 0 || (draft.Paint.Details.HexBasis == HexBasis.Override && draft.Decision?.Hex is null);
+        static (string Set, string Name) Pot(Draft draft) => (draft.Paint.Details.Set, NameKey.Identity(Size().Replace(draft.Paint.Name, "")));
+        static string SizeIn(Draft draft) => Size().Match(draft.Paint.Name).Groups[1].Value;
+    }
+
+    /// <summary>The same for Games Workshop, whose roster says which paints are one.</summary>
     public static IReadOnlyList<BrandFile> Share(IReadOnlyList<BrandFile> brands)
     {
         var paints = brands.SelectMany(brand => brand.Paints.Select(paint => (Brand: brand.BrandSlug, Paint: paint)))
@@ -42,4 +58,6 @@ internal static class SharedColours
             return true;
         }
     }
+
+    [GeneratedRegex(@"[\s-]*\(?([0-9]+)\s?ml\)?\z", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)] private static partial Regex Size();
 }

@@ -157,14 +157,18 @@ public class KindsTests
     }
 
     [Fact]
-    public void A_medium_has_no_colour_and_one_with_a_colour_is_a_question()
+    public void A_medium_has_no_colour_whatever_a_source_shows_and_the_first_time_it_is_told()
     {
         foreach (var name in (string[])["Gloss Medium", "Gloss Varnish", "Brush Cleaner"]) Assert.True(new Small { Overrides = $"{{additions: {{acme: [{{name: {name}, set: Base}}]}}}}" }.Paint.Colourless);
-        var doubtful = new Small { Upstream = ["Gloss Medium|A1|Base|#FFFFFF"] };
-        Assert.StartsWith("acme/gloss-medium is a medium and has a colour: ", Assert.Single(doubtful.Faults), StringComparison.Ordinal);
-        var settled = new Small { Upstream = doubtful.Upstream, Overrides = "{acme: {Gloss Medium|Base: {colourless: true}}}" };
-        Assert.Equal((true, ""), (settled.Paint.Colourless, settled.Paint.Details.Hex));
-        Assert.Empty(settled.Faults);
+        var first = new Small { Upstream = ["Gloss Medium|A1|Base|#FFFFFF"] };
+        Assert.Equal((true, ""), (first.Paint.Colourless, first.Paint.Details.Hex));
+        Assert.Empty(first.Faults);
+        Assert.StartsWith("'Gloss Medium' is a medium, so the colour #FFFFFF that a source shows is left out. ", Assert.Single(first.Notices), StringComparison.Ordinal);
+        Assert.Empty(new Small { Upstream = first.Upstream, Published = [.. first.Paints] }.Notices);
+        // A person knows that it is a tinted paint.
+        var tinted = new Small { Upstream = first.Upstream, Overrides = "{acme: {Gloss Medium|Base: {role: colour}}}" };
+        Assert.Equal((null, "#FFFFFF"), (tinted.Paint.Colourless, tinted.Paint.Details.Hex));
+        Assert.StartsWith("acme/gloss-medium is `colourless: false` and its role is medium: ", Assert.Single(new Small { Upstream = first.Upstream, Overrides = "{acme: {Gloss Medium|Base: {colourless: false}}}" }.Faults), StringComparison.Ordinal);
         Assert.StartsWith("acme/red is `colourless: true` and its role is colour: ", Assert.Single(new Small { Upstream = ["Red|A1|Base|#FF0000"], Overrides = "{acme: {Red|Base: {colourless: true}}}" }.Faults), StringComparison.Ordinal);
     }
 }
