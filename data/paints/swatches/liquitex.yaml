@@ -5,6 +5,19 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 liquitex:
+  Acid|Substance|:
+    hex: '#012298'
+    method: item-image
+    chart: substance
+    source: catalog imageUrl
+    confidence: high
+  Alizarin Crimson Hue Permanent|Basics Acrylic Fluid|116:
+    hex: '#A10121'
+    code: '116'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Alizarin Crimson Hue Permanent|Basics Acrylic|116:
     hex: '#A80331'
     code: '094376975062'
@@ -12,6 +25,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Alizarin Crimson Hue Permanent|Bio-Based Heavy Acrylic|116:
+    hex: '#770318'
+    code: '116'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: medium
   Alizarin Crimson Hue Permanent|Professional Heavy Body Acrylic|116:
     hex: '#A80331'
     code: '094376921397'
@@ -31,6 +51,12 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Attack|Substance|:
+    hex: '#000000'
+    method: item-image
+    chart: substance
+    source: catalog imageUrl
     confidence: high
   Bismuth Yellow|Professional Acrylic Ink|155:
     hex: '#FCF36D'
@@ -58,12 +84,32 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Brat|Substance|:
+    hex: '#63AA01'
+    method: item-image
+    chart: substance
+    source: catalog imageUrl
+    confidence: high
+  Bright Aqua Green|Basics Acrylic Fluid|660:
+    hex: '#00B489'
+    code: '660'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Bright Aqua Green|Basics Acrylic|660:
     hex: '#11B9A1'
     code: '094376975079'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Bright Aqua Green|Bio-Based Heavy Acrylic|660:
+    hex: '#01C0A6'
+    code: '660'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Bright Aqua Green|Professional Acrylic Gouache|660:
     hex: '#00B8AF'
@@ -119,6 +165,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Brilliant Blue|Bio-Based Heavy Acrylic|570:
+    hex: '#0192BD'
+    code: '570'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: high
   Brilliant Blue|Professional Acrylic Marker|570:
     hex: '#009DDC'
     code: '4620570'
@@ -147,6 +200,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Brilliant Purple|Basics Acrylic Fluid|590:
+    hex: '#A271AF'
+    code: '590'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: medium
   Brilliant Purple|Basics Acrylic|590:
     hex: '#6D5EA9'
     code: '094376975086'
@@ -252,6 +312,27 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Bronze|Basics Acrylic|054:
+    hex: '#AC846B'
+    code: '054'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6D463E'
+        - pos: 0.3
+          hex: '#98705B'
+        - pos: 0.5
+          hex: '#AC846B'
+        - pos: 0.7
+          hex: '#BB967C'
+        - pos: 0.9
+          hex: '#CEB09C'
   Brown|Liquitex Marker|:
     hex: '#C16C29'
     method: stated
@@ -272,12 +353,26 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Burnt Sienna|Basics Acrylic Fluid|127:
+    hex: '#5C1409'
+    code: '127'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Burnt Sienna|Basics Acrylic|127:
     hex: '#701308'
     code: '094376975123'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Burnt Sienna|Bio-Based Heavy Acrylic|127:
+    hex: '#65120E'
+    code: '127'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Burnt Sienna|Professional Acrylic Gouache|127:
     hex: '#85291F'
@@ -328,12 +423,26 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Burnt Umber|Basics Acrylic Fluid|128:
+    hex: '#31140C'
+    code: '128'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Burnt Umber|Basics Acrylic|128:
     hex: '#410200'
     code: '094376975130'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Burnt Umber|Bio-Based Heavy Acrylic|128:
+    hex: '#3B1910'
+    code: '128'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Burnt Umber|Professional Acrylic Gouache|128:
     hex: '#130C0C'
@@ -390,6 +499,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Cadmium Orange Hue|Basics Acrylic Fluid|720:
+    hex: '#FF5313'
+    code: '720'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Cadmium Orange Hue|Basics Acrylic|720:
     hex: '#F7951D'
     code: '094376975147'
@@ -438,6 +554,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Cadmium Red Deep Hue|Basics Acrylic Fluid|311:
+    hex: '#9A1215'
+    code: '311'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
     confidence: high
   Cadmium Red Deep Hue|Basics Acrylic|311:
     hex: '#7C0A2C'
@@ -530,6 +653,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Cadmium Red Medium Hue|Basics Acrylic Fluid|151:
+    hex: '#E00C23'
+    code: '151'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Cadmium Red Medium Hue|Basics Acrylic|151:
     hex: '#EE2F41'
     code: '094376975178'
@@ -579,6 +709,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Cadmium Yellow Deep Hue|Basics Acrylic Fluid|163:
+    hex: '#FFB506'
+    code: '163'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Cadmium Yellow Deep Hue|Basics Acrylic|163:
     hex: '#FDBE56'
     code: '094376975185'
@@ -620,6 +757,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Cadmium Yellow Light Hue|Basics Acrylic Fluid|159:
+    hex: '#F2E14A'
+    code: '159'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
     confidence: high
   Cadmium Yellow Light Hue|Basics Acrylic|159:
     hex: '#FFF101'
@@ -677,6 +821,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Cadmium Yellow Medium Hue|Basics Acrylic Fluid|830:
+    hex: '#F8C400'
+    code: '830'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Cadmium Yellow Medium Hue|Basics Acrylic|830:
     hex: '#FED41D'
     code: '094376975208'
@@ -704,6 +855,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Cadmium-Free Orange|Bio-Based Heavy Acrylic|892:
+    hex: '#EF5D10'
+    code: '892'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Cadmium-Free Orange|Professional Acrylic Gouache|892:
     hex: '#F6934D'
@@ -747,6 +905,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Cadmium-Free Red Light|Bio-Based Heavy Acrylic|893:
+    hex: '#DE3322'
+    code: '893'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: high
   Cadmium-Free Red Light|Professional Acrylic Gouache|893:
     hex: '#F0523E'
     code: '2059893'
@@ -767,6 +932,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Cadmium-Free Red Medium|Bio-Based Heavy Acrylic|894:
+    hex: '#BB0A13'
+    code: '894'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Cadmium-Free Red Medium|Professional Acrylic Gouache|894:
     hex: '#EE2A2B'
@@ -810,6 +982,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Cadmium-Free Yellow Light|Bio-Based Heavy Acrylic|889:
+    hex: '#F5DC36'
+    code: '889'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: high
   Cadmium-Free Yellow Light|Professional Acrylic Gouache|889:
     hex: '#FFF116'
     code: '2059889'
@@ -830,6 +1009,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Cadmium-Free Yellow Medium|Bio-Based Heavy Acrylic|890:
+    hex: '#FBCF32'
+    code: '890'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Cadmium-Free Yellow Medium|Professional Acrylic Gouache|890:
     hex: '#FFD80A'
@@ -880,12 +1066,26 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Cerulean Blue Hue|Basics Acrylic Fluid|470:
+    hex: '#096394'
+    code: '470'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Cerulean Blue Hue|Basics Acrylic|470:
     hex: '#126DB7'
     code: '094376975215'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Cerulean Blue Hue|Bio-Based Heavy Acrylic|470:
+    hex: '#016A9F'
+    code: '470'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Cerulean Blue Hue|Professional Acrylic Gouache|470:
     hex: '#006FB9'
@@ -949,6 +1149,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Chromium Oxide Green|Bio-Based Heavy Acrylic|166:
+    hex: '#245F23'
+    code: '166'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Chromium Oxide Green|Professional Heavy Body Acrylic|166:
     hex: '#046C2F'
@@ -1083,6 +1290,27 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Copper|Basics Acrylic|053:
+    hex: '#DDBA99'
+    code: '053'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#BF8E6B'
+        - pos: 0.3
+          hex: '#D3AA88'
+        - pos: 0.5
+          hex: '#DDBA99'
+        - pos: 0.7
+          hex: '#E5C5A6'
+        - pos: 0.9
+          hex: '#F0D1B2'
   Coral|Liquitex Marker|:
     hex: '#FFA779'
     method: stated
@@ -1143,6 +1371,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Dioxazine Purple|Basics Acrylic Fluid|186:
+    hex: '#361B36'
+    code: '186'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Dioxazine Purple|Basics Acrylic|186:
     hex: '#1F0351'
     code: '094376975260'
@@ -1150,6 +1385,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Dioxazine Purple|Bio-Based Heavy Acrylic|186:
+    hex: '#201424'
+    code: '186'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: medium
   Dioxazine Purple|Professional Acrylic Gouache|186:
     hex: '#2A0C54'
     code: '2059186'
@@ -1198,6 +1440,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Emerald Green|Bio-Based Heavy Acrylic|450:
+    hex: '#016D3C'
+    code: '450'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: high
   Emerald Green|Professional Acrylic Gouache|450:
     hex: '#008044'
     code: '2059450'
@@ -1233,12 +1482,389 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Fluorescent Blue|Basics Acrylic Fluid|984:
+    hex: '#1D85D8'
+    code: '984'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Blue|Basics Acrylic|984:
+    hex: '#016DB8'
+    code: '984'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Blue|Professional Acrylic Ink|984:
+    hex: '#34C4FE'
+    code: '984'
+    method: item-image
+    chart: ink
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Blue|Professional Acrylic Marker|984:
+    hex: '#0080EB'
+    code: '984'
+    method: item-image
+    chart: acrylic-marker
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Blue|Professional Heavy Body Acrylic|984:
+    hex: '#017BD4'
+    code: '984'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Blue|Professional Soft Body Acrylic|984:
+    hex: '#0094E2'
+    code: '984'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: medium
+  Fluorescent Blue|Professional Spray Paint|0984:
+    hex: '#01AED9'
+    code: '0984'
+    method: item-image
+    chart: spray
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Green|Basics Acrylic Fluid|985:
+    hex: '#0FB51B'
+    code: '985'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: medium
+  Fluorescent Green|Basics Acrylic|985:
+    hex: '#00B04D'
+    code: '985'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Green|Professional Acrylic Gouache|985:
+    hex: '#1EEC32'
+    code: '985'
+    method: item-image
+    chart: gouache
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Green|Professional Acrylic Ink|985:
+    hex: '#02E24F'
+    code: '985'
+    method: item-image
+    chart: ink
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Green|Professional Acrylic Marker|985:
+    hex: '#2ED174'
+    code: '985'
+    method: item-image
+    chart: acrylic-marker
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Green|Professional Heavy Body Acrylic|985:
+    hex: '#01C43C'
+    code: '985'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Green|Professional Soft Body Acrylic|985:
+    hex: '#29D25B'
+    code: '985'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: medium
+  Fluorescent Green|Professional Spray Paint|0985:
+    hex: '#54DB40'
+    code: '0985'
+    method: item-image
+    chart: spray
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Opera Pink|Professional Acrylic Gouache|987:
+    hex: '#F72A5C'
+    code: '987'
+    method: item-image
+    chart: gouache
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Orange|Basics Acrylic Fluid|982:
+    hex: '#FF601D'
+    code: '982'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Orange|Basics Acrylic|982:
+    hex: '#F25F24'
+    code: '982'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Orange|Professional Acrylic Gouache|982:
+    hex: '#FE710E'
+    code: '982'
+    method: item-image
+    chart: gouache
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Orange|Professional Acrylic Ink|982:
+    hex: '#FE9354'
+    code: '982'
+    method: item-image
+    chart: ink
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Orange|Professional Acrylic Marker|982:
+    hex: '#FF6801'
+    code: '982'
+    method: item-image
+    chart: acrylic-marker
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Orange|Professional Heavy Body Acrylic|982:
+    hex: '#FF6201'
+    code: '982'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: medium
+  Fluorescent Orange|Professional Soft Body Acrylic|982:
+    hex: '#FF7440'
+    code: '982'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Orange|Professional Spray Paint|0982:
+    hex: '#FF993A'
+    code: '0982'
+    method: item-image
+    chart: spray
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Pink|Basics Acrylic Fluid|987:
+    hex: '#DD0037'
+    code: '987'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Pink|Basics Acrylic|987:
+    hex: '#ED255E'
+    code: '987'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Pink|Professional Acrylic Ink|987:
+    hex: '#FE6CA0'
+    code: '987'
+    method: item-image
+    chart: ink
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Pink|Professional Acrylic Marker|987:
+    hex: '#FF516A'
+    code: '987'
+    method: item-image
+    chart: acrylic-marker
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Pink|Professional Heavy Body Acrylic|987:
+    hex: '#F70058'
+    code: '987'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Pink|Professional Soft Body Acrylic|987:
+    hex: '#FD1375'
+    code: '987'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: medium
+  Fluorescent Red|Basics Acrylic Fluid|983:
+    hex: '#EA1B1C'
+    code: '983'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Red|Basics Acrylic|983:
+    hex: '#EB202A'
+    code: '983'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Red|Professional Acrylic Gouache|983:
+    hex: '#EC0000'
+    code: '983'
+    method: item-image
+    chart: gouache
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Red|Professional Acrylic Ink|983:
+    hex: '#FD3A31'
+    code: '983'
+    method: item-image
+    chart: ink
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Red|Professional Acrylic Marker|983:
+    hex: '#FF4822'
+    code: '983'
+    method: item-image
+    chart: acrylic-marker
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Red|Professional Heavy Body Acrylic|983:
+    hex: '#FE3C32'
+    code: '983'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: medium
+  Fluorescent Red|Professional Soft Body Acrylic|983:
+    hex: '#FC303F'
+    code: '983'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: medium
+  Fluorescent Red|Professional Spray Paint|0983:
+    hex: '#FE535C'
+    code: '0983'
+    method: item-image
+    chart: spray
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Violet|Professional Acrylic Gouache|986:
+    hex: '#970386'
+    code: '986'
+    method: item-image
+    chart: gouache
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Yellow|Basics Acrylic Fluid|981:
+    hex: '#E9E308'
+    code: '981'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Yellow|Basics Acrylic|981:
+    hex: '#D7D625'
+    code: '981'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Yellow|Professional Acrylic Gouache|981:
+    hex: '#FBFE3F'
+    code: '981'
+    method: item-image
+    chart: gouache
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Yellow|Professional Acrylic Ink|981:
+    hex: '#F1FD3E'
+    code: '981'
+    method: item-image
+    chart: ink
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Yellow|Professional Acrylic Marker|981:
+    hex: '#FEFB4E'
+    code: '981'
+    method: item-image
+    chart: acrylic-marker
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Yellow|Professional Heavy Body Acrylic|981:
+    hex: '#DEEB02'
+    code: '981'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: medium
+  Fluorescent Yellow|Professional Soft Body Acrylic|981:
+    hex: '#FCF93D'
+    code: '981'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: high
+  Fluorescent Yellow|Professional Spray Paint|0981:
+    hex: '#E3E100'
+    code: '0981'
+    method: item-image
+    chart: spray
+    source: catalog imageUrl
+    confidence: high
   Fuchsia|Liquitex Marker|:
     hex: '#E775A6'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Ghost|Substance|:
+    hex: '#E4DAE8'
+    method: item-image
+    chart: substance
+    source: catalog imageUrl
+    confidence: high
+  Gold|Basics Acrylic Fluid|051:
+    hex: '#D9A843'
+    code: '051'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#BF8931'
+        - pos: 0.3
+          hex: '#CE9C3B'
+        - pos: 0.5
+          hex: '#D9A843'
+        - pos: 0.7
+          hex: '#E4B54E'
+        - pos: 0.9
+          hex: '#F1C75F'
+  Gold|Basics Acrylic|051:
+    hex: '#D1A357'
+    code: '051'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#BB8A48'
+        - pos: 0.3
+          hex: '#CB9C51'
+        - pos: 0.5
+          hex: '#D1A357'
+        - pos: 0.7
+          hex: '#D8A95C'
+        - pos: 0.9
+          hex: '#E1B464'
   Grape|Liquitex Marker|:
     hex: '#7B387B'
     method: stated
@@ -1312,6 +1938,12 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Grot|Substance|:
+    hex: '#015015'
+    method: item-image
+    chart: substance
+    source: catalog imageUrl
+    confidence: high
   Hooker's Green Deep Hue Permanent|Professional Heavy Body Acrylic|225:
     hex: '#001E0D'
     code: '4045225'
@@ -1326,12 +1958,26 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Hooker's Green Hue Permanent|Basics Acrylic Fluid|224:
+    hex: '#003B20'
+    code: '224'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Hooker's Green Hue Permanent|Basics Acrylic|224:
     hex: '#00301B'
     code: '094376975284'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Hooker's Green Hue Permanent|Bio-Based Heavy Acrylic|224:
+    hex: '#1F3C04'
+    code: '224'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Hooker's Green Hue Permanent|Professional Acrylic Gouache|224:
     hex: '#003226'
@@ -1410,6 +2056,671 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Iridescent Antique Gold|Professional Acrylic Marker|237:
+    hex: '#C7A84E'
+    code: '237'
+    method: item-image
+    chart: acrylic-marker
+    source: catalog imageUrl
+    confidence: high
+  Iridescent Antique Gold|Professional Heavy Body Acrylic|237:
+    hex: '#AC8D40'
+    code: '237'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#91783B'
+        - pos: 0.3
+          hex: '#A6893F'
+        - pos: 0.5
+          hex: '#AC8D40'
+        - pos: 0.7
+          hex: '#B09042'
+        - pos: 0.9
+          hex: '#B79647'
+  Iridescent Antique Gold|Professional Soft Body Acrylic|237:
+    hex: '#B59447'
+    code: '237'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#836938'
+        - pos: 0.3
+          hex: '#A58541'
+        - pos: 0.5
+          hex: '#B59447'
+        - pos: 0.7
+          hex: '#C2A04F'
+        - pos: 0.9
+          hex: '#DBC677'
+  Iridescent Antique Gold|Professional Spray Paint|0237:
+    hex: '#917B4C'
+    code: '0237'
+    method: item-image
+    chart: spray
+    source: catalog imageUrl
+    confidence: high
+  Iridescent Black|Professional Heavy Body Acrylic|338:
+    hex: '#333438'
+    code: '338'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#28282C'
+        - pos: 0.3
+          hex: '#303034'
+        - pos: 0.5
+          hex: '#333438'
+        - pos: 0.7
+          hex: '#37373B'
+        - pos: 0.9
+          hex: '#3C3D40'
+  Iridescent Bright Gold|Bio-Based Heavy Acrylic|234:
+    hex: '#C09137'
+    code: '234'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#B3832E'
+        - pos: 0.3
+          hex: '#BC8E36'
+        - pos: 0.5
+          hex: '#C09137'
+        - pos: 0.7
+          hex: '#C39438'
+        - pos: 0.9
+          hex: '#C8993A'
+  Iridescent Bright Gold|Professional Acrylic Gouache|234:
+    hex: '#CF923B'
+    code: '234'
+    method: item-image
+    chart: gouache
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#C4852D'
+        - pos: 0.3
+          hex: '#CB8D35'
+        - pos: 0.5
+          hex: '#CF923B'
+        - pos: 0.7
+          hex: '#D29740'
+        - pos: 0.9
+          hex: '#D79E48'
+  Iridescent Bright Gold|Professional Acrylic Ink|234:
+    hex: '#ECB351'
+    code: '234'
+    method: item-image
+    chart: ink
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#D79C3C'
+        - pos: 0.3
+          hex: '#E3A948'
+        - pos: 0.5
+          hex: '#ECB351'
+        - pos: 0.7
+          hex: '#F3BE5B'
+        - pos: 0.9
+          hex: '#FECD6B'
+  Iridescent Bright Gold|Professional Heavy Body Acrylic|234:
+    hex: '#DEA836'
+    code: '234'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#A4701A'
+        - pos: 0.3
+          hex: '#CD992E'
+        - pos: 0.5
+          hex: '#DEA836'
+        - pos: 0.7
+          hex: '#E2AC3A'
+        - pos: 0.9
+          hex: '#E7B03D'
+  Iridescent Bright Gold|Professional Soft Body Acrylic|234:
+    hex: '#F2C85F'
+    code: '234'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#D7A84A'
+        - pos: 0.3
+          hex: '#ECC059'
+        - pos: 0.5
+          hex: '#F2C85F'
+        - pos: 0.7
+          hex: '#F6CF67'
+        - pos: 0.9
+          hex: '#FADD84'
+  Iridescent Bright Silver|Bio-Based Heavy Acrylic|236:
+    hex: '#AFB5B5'
+    code: '236'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#98A1A1'
+        - pos: 0.3
+          hex: '#A4ABAB'
+        - pos: 0.5
+          hex: '#AFB5B5'
+        - pos: 0.7
+          hex: '#B8BDBD'
+        - pos: 0.9
+          hex: '#CBCFCF'
+  Iridescent Bright Silver|Professional Acrylic Gouache|236:
+    hex: '#A09A90'
+    code: '236'
+    method: item-image
+    chart: gouache
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#8A847A'
+        - pos: 0.3
+          hex: '#969086'
+        - pos: 0.5
+          hex: '#A09A90'
+        - pos: 0.7
+          hex: '#ABA69C'
+        - pos: 0.9
+          hex: '#BEB9B0'
+  Iridescent Bright Silver|Professional Acrylic Ink|236:
+    hex: '#96917E'
+    code: '236'
+    method: item-image
+    chart: ink
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7C7664'
+        - pos: 0.3
+          hex: '#8A8572'
+        - pos: 0.5
+          hex: '#96917E'
+        - pos: 0.7
+          hex: '#A39E8B'
+        - pos: 0.9
+          hex: '#B8B3A0'
+  Iridescent Bright Silver|Professional Soft Body Acrylic|236:
+    hex: '#BCBBB6'
+    code: '236'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#85837A'
+        - pos: 0.3
+          hex: '#A19F98'
+        - pos: 0.5
+          hex: '#BCBBB6'
+        - pos: 0.7
+          hex: '#C6C6C1'
+        - pos: 0.9
+          hex: '#DBDBD8'
+  Iridescent Graphite|Basics Acrylic Fluid|049:
+    hex: '#262728'
+    code: '049'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#1D1D1F'
+        - pos: 0.3
+          hex: '#222224'
+        - pos: 0.5
+          hex: '#262728'
+        - pos: 0.7
+          hex: '#2B2C2E'
+        - pos: 0.9
+          hex: '#3F4140'
+  Iridescent Graphite|Basics Acrylic|049:
+    hex: '#35353B'
+    code: '049'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#28282E'
+        - pos: 0.3
+          hex: '#2F2F35'
+        - pos: 0.5
+          hex: '#35353B'
+        - pos: 0.7
+          hex: '#3C3C42'
+        - pos: 0.9
+          hex: '#4C4D52'
+  Iridescent Rich Bronze|Professional Acrylic Ink|229:
+    hex: '#864E23'
+    code: '229'
+    method: item-image
+    chart: ink
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6E3911'
+        - pos: 0.3
+          hex: '#7B451A'
+        - pos: 0.5
+          hex: '#864E23'
+        - pos: 0.7
+          hex: '#915A2D'
+        - pos: 0.9
+          hex: '#A66E41'
+  Iridescent Rich Bronze|Professional Heavy Body Acrylic|229:
+    hex: '#6C3B17'
+    code: '229'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#502B12'
+        - pos: 0.3
+          hex: '#663714'
+        - pos: 0.5
+          hex: '#6C3B17'
+        - pos: 0.7
+          hex: '#713F19'
+        - pos: 0.9
+          hex: '#78451E'
+  Iridescent Rich Bronze|Professional Soft Body Acrylic|229:
+    hex: '#89462B'
+    code: '229'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#5B281C'
+        - pos: 0.3
+          hex: '#7D3D25'
+        - pos: 0.5
+          hex: '#89462B'
+        - pos: 0.7
+          hex: '#985232'
+        - pos: 0.9
+          hex: '#B06A44'
+  Iridescent Rich Copper|Professional Acrylic Ink|230:
+    hex: '#A23F21'
+    code: '230'
+    method: item-image
+    chart: ink
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#822308'
+        - pos: 0.3
+          hex: '#943215'
+        - pos: 0.5
+          hex: '#A23F21'
+        - pos: 0.7
+          hex: '#B35031'
+        - pos: 0.9
+          hex: '#D07050'
+  Iridescent Rich Copper|Professional Heavy Body Acrylic|230:
+    hex: '#AF4925'
+    code: '230'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#953517'
+        - pos: 0.3
+          hex: '#A54120'
+        - pos: 0.5
+          hex: '#AF4925'
+        - pos: 0.7
+          hex: '#BA512B'
+        - pos: 0.9
+          hex: '#C85E36'
+  Iridescent Rich Copper|Professional Soft Body Acrylic|230:
+    hex: '#A43727'
+    code: '230'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6F1A16'
+        - pos: 0.3
+          hex: '#922B20'
+        - pos: 0.5
+          hex: '#A43727'
+        - pos: 0.7
+          hex: '#B2422E'
+        - pos: 0.9
+          hex: '#C5563C'
+  Iridescent Rich Gold|Professional Heavy Body Acrylic|235:
+    hex: '#DBA546'
+    code: '235'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#C28D40'
+        - pos: 0.3
+          hex: '#D59F45'
+        - pos: 0.5
+          hex: '#DBA546'
+        - pos: 0.7
+          hex: '#E0A948'
+        - pos: 0.9
+          hex: '#E4AE4B'
+  Iridescent Rich Gold|Professional Soft Body Acrylic|235:
+    hex: '#E2B060'
+    code: '235'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#B3793E'
+        - pos: 0.3
+          hex: '#D8A358'
+        - pos: 0.5
+          hex: '#E2B060'
+        - pos: 0.7
+          hex: '#E9BA67'
+        - pos: 0.9
+          hex: '#F4D280'
+  Iridescent Rich Silver|Professional Acrylic Marker|239:
+    hex: '#B9BEC4'
+    code: '239'
+    method: item-image
+    chart: acrylic-marker
+    source: catalog imageUrl
+    confidence: high
+  Iridescent Rich Silver|Professional Heavy Body Acrylic|239:
+    hex: '#959696'
+    code: '239'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#696869'
+        - pos: 0.3
+          hex: '#909190'
+        - pos: 0.5
+          hex: '#959696'
+        - pos: 0.7
+          hex: '#9B9D9B'
+        - pos: 0.9
+          hex: '#A8A7A5'
+  Iridescent Rich Silver|Professional Soft Body Acrylic|239:
+    hex: '#A7A7AA'
+    code: '239'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#727276'
+        - pos: 0.3
+          hex: '#9F9EA1'
+        - pos: 0.5
+          hex: '#A7A7AA'
+        - pos: 0.7
+          hex: '#B0B0B2'
+        - pos: 0.9
+          hex: '#CACACB'
+  Iridescent Rich Silver|Professional Spray Paint|0239:
+    hex: '#83888B'
+    code: '0239'
+    method: item-image
+    chart: spray
+    source: catalog imageUrl
+    confidence: high
+  Iridescent Rose Gold|Professional Acrylic Ink|227:
+    hex: '#C96552'
+    code: '227'
+    method: item-image
+    chart: ink
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#A94635'
+        - pos: 0.3
+          hex: '#BC5746'
+        - pos: 0.5
+          hex: '#C96552'
+        - pos: 0.7
+          hex: '#D77360'
+        - pos: 0.9
+          hex: '#EB8975'
+  Iridescent Rose Gold|Professional Heavy Body Acrylic|227:
+    hex: '#B4413A'
+    code: '227'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#95322E'
+        - pos: 0.3
+          hex: '#AE3C36'
+        - pos: 0.5
+          hex: '#B4413A'
+        - pos: 0.7
+          hex: '#BC463E'
+        - pos: 0.9
+          hex: '#D55A4C'
+  Iridescent White|Basics Acrylic Fluid|238:
+    hex: '#E1DDD6'
+    code: '238'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#D2CDC7'
+        - pos: 0.3
+          hex: '#DBD7D0'
+        - pos: 0.5
+          hex: '#E1DDD6'
+        - pos: 0.7
+          hex: '#E7E4DC'
+        - pos: 0.9
+          hex: '#F6F3ED'
+  Iridescent White|Basics Acrylic|238:
+    hex: '#DBD9DC'
+    code: '238'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#BAB5B4'
+        - pos: 0.3
+          hex: '#D6D3D4'
+        - pos: 0.5
+          hex: '#DBD9DC'
+        - pos: 0.7
+          hex: '#E0DEE1'
+        - pos: 0.9
+          hex: '#E5E3E6'
+  Iridescent White|Professional Heavy Body Acrylic|238:
+    hex: '#D0CDC4'
+    code: '238'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#BCB6AB'
+        - pos: 0.3
+          hex: '#CDC9C1'
+        - pos: 0.5
+          hex: '#D0CDC4'
+        - pos: 0.7
+          hex: '#D4D0C7'
+        - pos: 0.9
+          hex: '#D8D3CA'
+  Iridescent White|Professional Soft Body Acrylic|238:
+    hex: '#DED8D6'
+    code: '238'
+    method: item-image
+    chart: soft-body
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#C0BAB7'
+        - pos: 0.3
+          hex: '#D8D2D0'
+        - pos: 0.5
+          hex: '#DED8D6'
+        - pos: 0.7
+          hex: '#E3DFDC'
+        - pos: 0.9
+          hex: '#EDEAE8'
+  Ivory Black|Basics Acrylic Fluid|244:
+    hex: '#131111'
+    code: '244'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: high
   Ivory Black|Basics Acrylic|244:
     hex: '#181C1A'
     code: '094376975291'
@@ -1444,11 +2755,25 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Lamp Black|Bio-Based Heavy Acrylic|336:
+    hex: '#141417'
+    code: '336'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: high
   Lavender|Liquitex Marker|:
     hex: '#B986BE'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Light Bismuth Yellow|Bio-Based Heavy Acrylic|156:
+    hex: '#EFEEA0'
+    code: '156'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Light Bismuth Yellow|Professional Heavy Body Acrylic|156:
     hex: '#F6F39F'
@@ -1457,12 +2782,26 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Light Blue Permanent|Basics Acrylic Fluid|770:
+    hex: '#42BED5'
+    code: '770'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Light Blue Permanent|Basics Acrylic|770:
     hex: '#61CBE6'
     code: '094376975307'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Light Blue Permanent|Bio-Based Heavy Acrylic|770:
+    hex: '#4BCAD1'
+    code: '770'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Light Blue Permanent|Professional Acrylic Gouache|770:
     hex: '#63CDF3'
@@ -1491,6 +2830,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Light Blue Violet|Basics Acrylic Fluid|680:
+    hex: '#7B8EC3'
+    code: '680'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
     confidence: high
   Light Blue Violet|Basics Acrylic|680:
     hex: '#537ABE'
@@ -1532,6 +2878,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Light Green Permanent|Basics Acrylic Fluid|312:
+    hex: '#01A22F'
+    code: '312'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
     confidence: high
   Light Green Permanent|Basics Acrylic|312:
     hex: '#08AE5F'
@@ -1580,12 +2933,33 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Light Phthalocyanine Green|Professional Heavy Body Acrylic|313:
+    hex: '#60E1A9'
+    code: '313'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: medium
+  Light Pink|Basics Acrylic Fluid|810:
+    hex: '#FAAE9F'
+    code: '810'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Light Pink|Basics Acrylic|810:
     hex: '#FCD4C3'
     code: '094376975338'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Light Pink|Bio-Based Heavy Acrylic|810:
+    hex: '#E49B8E'
+    code: '810'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Light Pink|Professional Acrylic Gouache|810:
     hex: '#FABEAD'
@@ -1629,6 +3003,12 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Lilac|Liquitex Marker|:
+    hex: '#513975'
+    method: item-image
+    chart: marker
+    source: catalog imageUrl
+    confidence: high
   Lime Green|Basics Acrylic|222:
     hex: '#6DBF5D'
     code: '887452030805'
@@ -1643,12 +3023,26 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Mars Black|Basics Acrylic Fluid|276:
+    hex: '#25221D'
+    code: '276'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Mars Black|Basics Acrylic|276:
     hex: '#363327'
     code: '094376975345'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Mars Black|Bio-Based Heavy Acrylic|276:
+    hex: '#171518'
+    code: '276'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Mars Black|Professional Acrylic Gouache|276:
     hex: '#00000B'
@@ -1671,12 +3065,26 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Medium Magenta|Basics Acrylic Fluid|500:
+    hex: '#CE437F'
+    code: '500'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Medium Magenta|Basics Acrylic|500:
     hex: '#C12892'
     code: '094376975352'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Medium Magenta|Bio-Based Heavy Acrylic|500:
+    hex: '#CC3872'
+    code: '500'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Medium Magenta|Professional Acrylic Gouache|500:
     hex: '#CD4F9D'
@@ -1713,18 +3121,81 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Metallic Aqua Green|Basics Acrylic|339:
+    hex: '#0A9D8D'
+    code: '339'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#04756A'
+        - pos: 0.3
+          hex: '#078F82'
+        - pos: 0.5
+          hex: '#0A9D8D'
+        - pos: 0.7
+          hex: '#10AC97'
+        - pos: 0.9
+          hex: '#1EC0A5'
   Metallic Aqua|Liquitex Marker|:
     hex: '#088563'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Metallic Blue|Basics Acrylic|341:
+    hex: '#096FB0'
+    code: '341'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#045FA0'
+        - pos: 0.3
+          hex: '#0769AA'
+        - pos: 0.5
+          hex: '#096FB0'
+        - pos: 0.7
+          hex: '#0B76B5'
+        - pos: 0.9
+          hex: '#0C84C0'
   Metallic Blue|Liquitex Marker|:
     hex: '#38628C'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Metallic Burnt Orange|Basics Acrylic|344:
+    hex: '#D77C30'
+    code: '344'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#9A3D06'
+        - pos: 0.3
+          hex: '#CB6D24'
+        - pos: 0.5
+          hex: '#D77C30'
+        - pos: 0.7
+          hex: '#DF8639'
+        - pos: 0.9
+          hex: '#E89548'
   Metallic Burnt Orange|Liquitex Marker|:
     hex: '#CD6B2E'
     method: stated
@@ -1749,18 +3220,120 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Metallic Green|Basics Acrylic|346:
+    hex: '#53B321'
+    code: '346'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#277C07'
+        - pos: 0.3
+          hex: '#4BAC1A'
+        - pos: 0.5
+          hex: '#53B321'
+        - pos: 0.7
+          hex: '#5BB927'
+        - pos: 0.9
+          hex: '#6CC638'
+  Metallic Green|Liquitex Marker|:
+    hex: '#008546'
+    method: item-image
+    chart: marker
+    source: catalog imageUrl
+    confidence: high
   Metallic Indigo|Liquitex Marker|:
     hex: '#433D79'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Metallic Light Green|Liquitex Marker|:
+    hex: '#699F41'
+    method: item-image
+    chart: marker
+    source: catalog imageUrl
+    confidence: high
+  Metallic Magenta|Basics Acrylic|342:
+    hex: '#BE1A5A'
+    code: '342'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#98082C'
+        - pos: 0.3
+          hex: '#B71552'
+        - pos: 0.5
+          hex: '#BE1A5A'
+        - pos: 0.7
+          hex: '#C21E60'
+        - pos: 0.9
+          hex: '#C92668'
   Metallic Mauve|Liquitex Marker|:
     hex: '#AB4D68'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Metallic Purple|Basics Acrylic|340:
+    hex: '#7835A7'
+    code: '340'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#441052'
+        - pos: 0.3
+          hex: '#632589'
+        - pos: 0.5
+          hex: '#7835A7'
+        - pos: 0.7
+          hex: '#8540B5'
+        - pos: 0.9
+          hex: '#9853C8'
+  Metallic Purple|Liquitex Marker|:
+    hex: '#5E356F'
+    method: item-image
+    chart: marker
+    source: catalog imageUrl
+    confidence: high
+  Metallic Red|Basics Acrylic|345:
+    hex: '#BD191E'
+    code: '345'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#970506'
+        - pos: 0.3
+          hex: '#B81318'
+        - pos: 0.5
+          hex: '#BD191E'
+        - pos: 0.7
+          hex: '#C11E24'
+        - pos: 0.9
+          hex: '#CB3037'
   Metallic Rose|Liquitex Marker|:
     hex: '#AC5249'
     method: stated
@@ -1779,6 +3352,33 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Metallic Yellow Gold|Basics Acrylic|343:
+    hex: '#C5AE0A'
+    code: '343'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#867803'
+        - pos: 0.3
+          hex: '#BBA405'
+        - pos: 0.5
+          hex: '#C5AE0A'
+        - pos: 0.7
+          hex: '#CFB60C'
+        - pos: 0.9
+          hex: '#DAC011'
+  Miller|Substance|:
+    hex: '#540101'
+    method: item-image
+    chart: substance
+    source: catalog imageUrl
+    confidence: medium
   Mint|Liquitex Marker|:
     hex: '#55D28E'
     method: stated
@@ -1896,12 +3496,26 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Naphthol Crimson|Basics Acrylic Fluid|292:
+    hex: '#C00D19'
+    code: '292'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Naphthol Crimson|Basics Acrylic|292:
     hex: '#E5234A'
     code: '094376975369'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Naphthol Crimson|Bio-Based Heavy Acrylic|292:
+    hex: '#B00112'
+    code: '292'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Naphthol Crimson|Professional Acrylic Ink|292:
     hex: '#E5234A'
@@ -1952,6 +3566,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Naples Yellow Hue|Bio-Based Heavy Acrylic|601:
+    hex: '#E0A74F'
+    code: '601'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: high
   Naples Yellow Hue|Professional Acrylic Marker|601:
     hex: '#EDAC64'
     code: '4620601'
@@ -1987,6 +3608,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Neutral Gray 5|Basics Acrylic Fluid|599:
+    hex: '#796F63'
+    code: '599'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: medium
   Neutral Gray 5|Basics Acrylic|599:
     hex: '#7A7C7F'
     code: '094376975383'
@@ -2112,6 +3740,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Payne's Gray|Basics Acrylic Fluid|310:
+    hex: '#1E1920'
+    code: '310'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Payne's Gray|Basics Acrylic|310:
     hex: '#001120'
     code: '887452030843'
@@ -2119,6 +3754,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Payne's Gray|Bio-Based Heavy Acrylic|310:
+    hex: '#16151B'
+    code: '310'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: medium
   Payne's Gray|Professional Heavy Body Acrylic|310:
     hex: '#001120'
     code: '4045310'
@@ -2174,6 +3816,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Phthalocyanine Blue Green Shade|Bio-Based Heavy Acrylic|316:
+    hex: '#111345'
+    code: '316'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: medium
   Phthalocyanine Blue Green Shade|Professional Acrylic Gouache|316:
     hex: '#11367E'
     code: '2059316'
@@ -2237,6 +3886,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Phthalocyanine Blue|Basics Acrylic Fluid|316:
+    hex: '#133051'
+    code: '316'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Phthalocyanine Blue|Basics Acrylic|316:
     hex: '#003B71'
     code: '094376975390'
@@ -2263,6 +3919,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Phthalocyanine Green Blue Shade|Bio-Based Heavy Acrylic|317:
+    hex: '#022D38'
+    code: '317'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Phthalocyanine Green Blue Shade|Professional Acrylic Ink|317:
     hex: '#003B25'
@@ -2320,6 +3983,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Phthalocyanine Green|Basics Acrylic Fluid|317:
+    hex: '#03513D'
+    code: '317'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Phthalocyanine Green|Basics Acrylic|317:
     hex: '#003B25'
     code: '094376975406'
@@ -2332,6 +4002,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Primary Blue|Basics Acrylic Fluid|420:
+    hex: '#142F73'
+    code: '420'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
     confidence: high
   Primary Blue|Basics Acrylic|420:
     hex: '#0B5595'
@@ -2347,6 +4024,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Primary Red|Basics Acrylic Fluid|415:
+    hex: '#D80E2A'
+    code: '415'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Primary Red|Basics Acrylic|415:
     hex: '#DA1D41'
     code: '094376975420'
@@ -2360,6 +4044,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Primary Yellow|Basics Acrylic Fluid|410:
+    hex: '#EECF03'
+    code: '410'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
     confidence: high
   Primary Yellow|Basics Acrylic|410:
     hex: '#F5E609'
@@ -2438,6 +4129,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Prussian Blue Hue|Bio-Based Heavy Acrylic|320:
+    hex: '#161226'
+    code: '320'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: medium
   Prussian Blue Hue|Professional Acrylic Gouache|320:
     hex: '#121761'
     code: '2059320'
@@ -2514,6 +4212,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Pyrrole Orange|Bio-Based Heavy Acrylic|323:
+    hex: '#F03813'
+    code: '323'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: high
   Pyrrole Orange|Professional Heavy Body Acrylic|323:
     hex: '#F4793E'
     code: '4045323'
@@ -2577,6 +4282,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Quinacridone Crimson|Bio-Based Heavy Acrylic|110:
+    hex: '#8A0115'
+    code: '110'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: high
   Quinacridone Crimson|Professional Acrylic Marker|110:
     hex: '#C80B3E'
     code: '4620110'
@@ -2611,6 +4323,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Quinacridone Magenta|Basics Acrylic Fluid|114:
+    hex: '#800320'
+    code: '114'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
     confidence: high
   Quinacridone Magenta|Basics Acrylic|114:
     hex: '#9B1555'
@@ -2696,12 +4415,26 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Raw Sienna|Basics Acrylic Fluid|330:
+    hex: '#A85213'
+    code: '330'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Raw Sienna|Basics Acrylic|330:
     hex: '#964D11'
     code: '094376975468'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Raw Sienna|Bio-Based Heavy Acrylic|330:
+    hex: '#9F4718'
+    code: '330'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Raw Sienna|Professional Acrylic Gouache|330:
     hex: '#98471D'
@@ -2752,12 +4485,26 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Raw Umber|Basics Acrylic Fluid|331:
+    hex: '#1D1511'
+    code: '331'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Raw Umber|Basics Acrylic|331:
     hex: '#4D2200'
     code: '094376975475'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Raw Umber|Bio-Based Heavy Acrylic|331:
+    hex: '#35241C'
+    code: '331'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Raw Umber|Professional Acrylic Gouache|331:
     hex: '#4A341A'
@@ -2834,6 +4581,18 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Riot|Substance|:
+    hex: '#900101'
+    method: item-image
+    chart: substance
+    source: catalog imageUrl
+    confidence: high
+  Rogue|Substance|:
+    hex: '#EFD301'
+    method: item-image
+    chart: substance
+    source: catalog imageUrl
     confidence: high
   Rose Pink|Basics Acrylic|048:
     hex: '#F38CAA'
@@ -2915,6 +4674,48 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Silver|Basics Acrylic Fluid|052:
+    hex: '#C0BDB3'
+    code: '052'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#AFAFA7'
+        - pos: 0.3
+          hex: '#B9B7AE'
+        - pos: 0.5
+          hex: '#C0BDB3'
+        - pos: 0.7
+          hex: '#C9C5BA'
+        - pos: 0.9
+          hex: '#E1DED1'
+  Silver|Basics Acrylic|052:
+    hex: '#C5C4CD'
+    code: '052'
+    method: item-image
+    chart: basics
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#696D77'
+        - pos: 0.3
+          hex: '#B3B2B8'
+        - pos: 0.5
+          hex: '#C5C4CD'
+        - pos: 0.7
+          hex: '#CDCCD5'
+        - pos: 0.9
+          hex: '#D9D8DF'
   Sky Blue|Liquitex Marker|:
     hex: '#2E90CF'
     method: stated
@@ -2934,11 +4735,29 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Stash|Substance|:
+    hex: '#F068CC'
+    method: item-image
+    chart: substance
+    source: catalog imageUrl
+    confidence: high
   Stone Gray|Liquitex Marker|:
     hex: '#636051'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Surge|Substance|:
+    hex: '#6D36AB'
+    method: item-image
+    chart: substance
+    source: catalog imageUrl
+    confidence: high
+  Tan|Liquitex Marker|:
+    hex: '#FFCA8C'
+    method: item-image
+    chart: marker
+    source: catalog imageUrl
     confidence: high
   Taupe|Liquitex Marker|:
     hex: '#B9A479'
@@ -2958,12 +4777,26 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Titanium White|Basics Acrylic Fluid|432:
+    hex: '#EBE5DF'
+    code: '432'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: high
   Titanium White|Basics Acrylic|432:
     hex: '#FFFFFF'
     code: '094376975505'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Titanium White|Bio-Based Heavy Acrylic|432:
+    hex: '#E1E3E2'
+    code: '432'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Titanium White|Professional Acrylic Gouache|432:
     hex: '#FFFFFF'
@@ -3012,6 +4845,12 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Tonic|Substance|:
+    hex: '#C20102'
+    method: item-image
+    chart: substance
+    source: catalog imageUrl
     confidence: high
   Transparent Black|Professional Spray Paint|0260:
     hex: '#231F20'
@@ -3062,12 +4901,26 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Transparent Mixing White|Basics Acrylic Fluid|430:
+    hex: '#EBE8E1'
+    code: '430'
+    method: item-image
+    chart: fluid-poured
+    source: catalog imageUrl
+    confidence: high
   Transparent Mixing White|Basics Acrylic|430:
     hex: '#FFFFFF'
     code: '887452030768'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Transparent Mixing White|Bio-Based Heavy Acrylic|430:
+    hex: '#E5E7E7'
+    code: '430'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Transparent Mixing White|Professional Heavy Body Acrylic|430:
     hex: '#FFFFFF'
@@ -3090,6 +4943,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Transparent Orange|Professional Heavy Body Acrylic|035:
+    hex: '#DE260B'
+    code: '035'
+    method: item-image
+    chart: heavy-body
+    source: catalog imageUrl
+    confidence: medium
   Transparent Raw Sienna|Professional Acrylic Ink|332:
     hex: '#A2734F'
     code: '4260332'
@@ -3174,6 +5034,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Turquoise Blue|Basics Acrylic Fluid|046:
+    hex: '#017788'
+    code: '046'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Turquoise Blue|Basics Acrylic|046:
     hex: '#008B9E'
     code: '887452030911'
@@ -3236,6 +5103,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Ultramarine Blue Red Shade|Bio-Based Heavy Acrylic|382:
+    hex: '#27197A'
+    code: '382'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
+    confidence: medium
   Ultramarine Blue Red Shade|Professional Acrylic Gouache|382:
     hex: '#2F3795'
     code: '2059382'
@@ -3257,6 +5131,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Ultramarine Blue|Basics Acrylic Fluid|380:
+    hex: '#232986'
+    code: '380'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Ultramarine Blue|Basics Acrylic|380:
     hex: '#233E98'
     code: '094376975512'
@@ -3264,12 +5145,26 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Unbleached Titanium|Basics Acrylic Fluid|434:
+    hex: '#DDC78D'
+    code: '434'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Unbleached Titanium|Basics Acrylic|434:
     hex: '#F9DBBB'
     code: '094376975529'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Unbleached Titanium|Bio-Based Heavy Acrylic|434:
+    hex: '#D3C398'
+    code: '434'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Unbleached Titanium|Professional Acrylic Gouache|434:
     hex: '#FEDFAE'
@@ -3403,6 +5298,13 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Vivid Red Orange|Basics Acrylic Fluid|620:
+    hex: '#FF5814'
+    code: '620'
+    method: item-image
+    chart: fluid-drawdowns
+    source: catalog imageUrl
+    confidence: high
   Vivid Red Orange|Basics Acrylic|620:
     hex: '#F8A159'
     code: '887452030942'
@@ -3437,12 +5339,25 @@ liquitex:
     chart: colour-list
     source: https://www.liquitex.com/products.json
     confidence: high
+  Wild|Substance|:
+    hex: '#FB8602'
+    method: item-image
+    chart: substance
+    source: catalog imageUrl
+    confidence: high
   Yellow Deep|Professional Acrylic Ink|295:
     hex: '#FAAD19'
     code: '4260295'
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Yellow Light Hansa|Bio-Based Heavy Acrylic|411:
+    hex: '#EEE25A'
+    code: '411'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Yellow Light Hansa|Professional Heavy Body Acrylic|411:
     hex: '#FFF101'
@@ -3457,6 +5372,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Yellow Medium Azo|Bio-Based Heavy Acrylic|412:
+    hex: '#ECC321'
+    code: '412'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Yellow Medium Azo|Professional Acrylic Ink|412:
     hex: '#FFF101'
@@ -3527,6 +5449,13 @@ liquitex:
     method: stated
     chart: colour-list
     source: https://www.liquitex.com/products.json
+    confidence: high
+  Yellow Oxide|Bio-Based Heavy Acrylic|416:
+    hex: '#C68A32'
+    code: '416'
+    method: item-image
+    chart: bio-based
+    source: catalog imageUrl
     confidence: high
   Yellow Oxide|Professional Acrylic Gouache|416:
     hex: '#EAA837'

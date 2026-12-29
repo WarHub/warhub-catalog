@@ -3725,9 +3725,99 @@ golden:
       maxSpread: 15
       rejectBackdrop: false
 liquitex:
-  # The colours of the flat chips in the maker's leaflets, as data/paints/lists/liquitex.yaml says.
+  # The colours of the flat chips in the maker's leaflets, as data/paints/lists/liquitex.yaml says. The other charts are the pictures
+  # of the maker's shop: paint that is poured, squeezed out or brushed, the same way within a range. They give what the leaflets
+  # cannot print or do not show: metals, pearls, fluorescent colours, and all of Basics Fluid, Bio-Based and Substance.
+  rps: 0.5
   charts:
     - { id: colour-list, type: stated, source: liquitex-shop }
+    # A drawdown half on black and half on white, the paint alone at the left: read on white. The paints named here have none.
+    - id: fluid-drawdowns
+      type: item-image
+      set: Basics Acrylic Fluid
+      regions: [{ x0: 0.24, y0: 0.55, x1: 0.44, y1: 0.85 }]
+      maxSpread: 30
+      rejectBackdrop: false
+      skipCodes: ['049', '051', '052', '238', '244', '430', '432', '590', '599', '981', '982', '983', '984', '985', '987']
+    # It reads the paints of the drawdowns too, which keep the colour they have from there.
+    - id: fluid-poured
+      type: item-image
+      set: Basics Acrylic Fluid
+      regions: [{ x0: 0.28, y0: 0.50, x1: 0.68, y1: 0.74 }]
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+    - id: basics
+      type: item-image
+      set: Basics Acrylic
+      regions: [{ x0: 0.22, y0: 0.42, x1: 0.70, y1: 0.60 }]
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+    - id: bio-based
+      type: item-image
+      set: Bio-Based Heavy Acrylic
+      regions: [{ x0: 0.32, y0: 0.30, x1: 0.66, y1: 0.60 }]
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+    - id: heavy-body
+      type: item-image
+      set: Professional Heavy Body Acrylic
+      regions: [{ x0: 0.26, y0: 0.48, x1: 0.56, y1: 0.64 }]
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+    - id: soft-body
+      type: item-image
+      set: Professional Soft Body Acrylic
+      regions: [{ x0: 0.22, y0: 0.42, x1: 0.52, y1: 0.64 }]
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+    # Above the middle, for the inks run thin at the lower edge.
+    - id: ink
+      type: item-image
+      set: Professional Acrylic Ink
+      regions: [{ x0: 0.30, y0: 0.30, x1: 0.65, y1: 0.55 }]
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+    - id: gouache
+      type: item-image
+      set: Professional Acrylic Gouache
+      regions: [{ x0: 0.10, y0: 0.40, x1: 0.70, y1: 0.70 }]
+      rejectBackdrop: false
+      showsSheen: true
+    # An even field for every colour, the metallic ones too.
+    - id: acrylic-marker
+      type: item-image
+      set: Professional Acrylic Marker
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: marker
+      type: item-image
+      set: Liquitex Marker
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    - id: spray
+      type: item-image
+      set: Professional Spray Paint
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      maxSpread: 15
+      rejectBackdrop: false
+    # Paint in the lid of its jar: the first of three places that is even.
+    - id: substance
+      type: item-image
+      set: Substance
+      regions:
+        - { x0: 0.47, y0: 0.47, x1: 0.53, y1: 0.53 }
+        - { x0: 0.50, y0: 0.55, x1: 0.54, y1: 0.60 }
+        - { x0: 0.54, y0: 0.46, x1: 0.58, y1: 0.50 }
+      maxSpread: 24
+      rejectBackdrop: false
 jumpwind:
   # The flat chips on the maker's cards, measured in the middle: data/paints/lists/jumpwind.yaml.
   charts:

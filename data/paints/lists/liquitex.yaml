@@ -9,10 +9,11 @@
 # The catalogue of 2005 heads each column with the number of a size, 1045 for a tube of 59 ml of Heavy Body, and each line with
 # that of the colour. The article is the two together, 1045432, as it still is in every range on the trade site.
 #
-# Colours: the leaflets, one for each range, print a flat chip above each number, and its colour is in the file. The charts of
-# Basics Fluid and of the Bio-Based paint show poured paint instead, so those have no colour here. Neither have the iridescent,
-# metallic and fluorescent paints, which four printing inks cannot show. Of the Liquitex Marker the shop has flat pictures. The
-# chips of the catalogue of 2005 are not used: Burnt Umber is purple there, and Quinacridone Burnt Orange has the chip of
+# Colours: the leaflets, one for each range, print a flat chip above each number, and its colour is in the file. The iridescent,
+# metallic and fluorescent paints, which four printing inks cannot show, and all of Basics Fluid, Bio-Based and Substance have the
+# picture of the shop instead, paint that is poured or brushed: `imageUrl`, which data/paints/swatch-sources.yaml reads. Iridescent
+# Bright Silver of Heavy Body has none, since the shop shows Rich Silver for it. Of the Liquitex Marker the shop has flat pictures.
+# The chips of the catalogue of 2005 are not used: Burnt Umber is purple there, and Quinacridone Burnt Orange has the chip of
 # Quinacridone Magenta.
 #
 # Basics had other numbers in 2005 and 2007 for seven of today's paints, 170 for Cobalt Blue Hue and 234 for Gold. Nothing of it
@@ -103,22 +104,22 @@ liquitex:
       volumeMl: 59
       container: tube
       paints:
-        '887452054900': {name: Transparent Orange, number: '035', barcode: '0887452054900'}
+        '887452054900': {name: Transparent Orange, number: '035', barcode: '0887452054900', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICTRANSPARENTORANGE_SWATCH.jpg?v=1762458541&width=600}
         '4045109': {name: Quinacridone Red-Orange, number: '109', hex: '#C01432', barcode: '0094376921342'}
         '4045110': {name: Quinacridone Crimson, number: '110', hex: '#C80B3E', barcode: '0094376921359'}
         '4045112': {name: Quinacridone Red, number: '112', hex: '#ED2A4F', barcode: '0094376921366'}
         '4045114': {name: Quinacridone Magenta, number: '114', hex: '#9B1555', barcode: '0094376921373'}
         '4045115': {name: Deep Violet, number: '115', hex: '#510961', barcode: '0094376921380'}
-        '094376921397': {name: Alizarin Crimson Hue Permanent, number: '116', hex: '#A80331', barcode: '0094376921397'}
+        '094376921397': {name: Alizarin Crimson Hue Permanent, number: '116', hex: '#A80331', barcode: '0094376921397', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICALIZARINCRIMSONHUEPERMANENT_SWATCH.jpg?v=1762458265&width=600}
         '4045118': {name: Quinacridone Blue Violet, number: '118', hex: '#470D63', barcode: '0094376921410'}
         '4045127': {name: Burnt Sienna, number: '127', hex: '#701308', barcode: '0094376921427'}
         '094376921434': {name: Burnt Umber, number: '128', hex: '#410200', barcode: '0094376921434'}
-        '4045129': {name: Transparent Burnt Sienna, number: '129', hex: '#E76831', barcode: '0094376943382'}
+        '4045129': {name: Transparent Burnt Sienna, number: '129', hex: '#E76831', barcode: '0094376943382', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICTRANSPARENTBURNTSIENNA_SWATCH.jpg?v=1762458291&width=600}
         '4045130': {name: Transparent Burnt Umber, number: '130', hex: '#5B2700', barcode: '0094376943399'}
         '094376921441': {name: Cadmium Orange, number: '150', hex: '#F7951D', barcode: '0094376921441'}
         '094376921465': {name: Cadmium Red Light, number: '152', hex: '#EF5045', barcode: '0094376921465'}
         '094376921472': {name: Cadmium Red Medium, number: '154', hex: '#EE2F41', barcode: '0094376921472'}
-        '887452050384': {name: Light Bismuth Yellow, number: '156', hex: '#F6F39F', barcode: '0887452050384'}
+        '887452050384': {name: Light Bismuth Yellow, number: '156', hex: '#F6F39F', barcode: '0887452050384', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICLIGHTBISMUTHYELLOW_SWATCH.jpg?v=1762458705&width=600}
         '094376921496': {name: Cadmium Yellow Light, number: '160', hex: '#FFF101', barcode: '0094376921496'}
         '094376921502': {name: Cadmium Yellow Medium, number: '161', hex: '#FED41D', barcode: '0094376921502'}
         '4045164': {name: Cerulean Blue, number: '164', hex: '#126DB7', barcode: '0094376921526'}
@@ -126,20 +127,20 @@ liquitex:
         '094376921540': {name: Cobalt Turquoise, number: '169', hex: '#007B77', barcode: '0094376921540'}
         '094376921557': {name: Cobalt Blue, number: '170', hex: '#335CAA', barcode: '0094376921557'}
         '094376921564': {name: Cobalt Green, number: '171', hex: '#004E3E', barcode: '0094376921564'}
-        '094376921571': {name: Cobalt Teal, number: '172', hex: '#00B7B1', barcode: '0094376921571'}
+        '094376921571': {name: Cobalt Teal, number: '172', hex: '#00B7B1', barcode: '0094376921571', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICCOBALTTEAL_SWATCH.jpg?v=1762458730&width=600}
         '4045186': {name: Dioxazine Purple, number: '186', hex: '#1F0351', barcode: '0094376921588'}
         '887452050391': {name: Indigo, number: '208', hex: '#002542', barcode: '0887452050391'}
         '4045224': {name: 'Hooker''s Green Hue Permanent', number: '224', hex: '#00301B', barcode: '0094376921595'}
         '4045225': {name: 'Hooker''s Green Deep Hue Permanent', number: '225', hex: '#001E0D', barcode: '0094376921601'}
-        '1045227': {name: Iridescent Rose Gold, number: '227', barcode: '0887452048855', metallic: true}
-        '4045229': {name: Iridescent Rich Bronze, number: '229', barcode: '0094376921625', metallic: true}
-        '4045230': {name: Iridescent Rich Copper, number: '230', barcode: '0094376921632', metallic: true}
-        '4045234': {name: Iridescent Bright Gold, number: '234', barcode: '0094376921670', metallic: true}
-        '4045235': {name: Iridescent Rich Gold, number: '235', barcode: '0094376921687', metallic: true}
+        '1045227': {name: Iridescent Rose Gold, number: '227', barcode: '0887452048855', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICIRIDESCENTROSEGOLD_SWATCH.jpg?v=1762458534&width=600}
+        '4045229': {name: Iridescent Rich Bronze, number: '229', barcode: '0094376921625', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICIRIDESCENTRICHBRONZE_SWATCH.jpg?v=1762458209&width=600}
+        '4045230': {name: Iridescent Rich Copper, number: '230', barcode: '0094376921632', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICIRIDESCENTRICHCOPPER_SWATCH.jpg?v=1762458210&width=600}
+        '4045234': {name: Iridescent Bright Gold, number: '234', barcode: '0094376921670', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICIRIDESCENTBRIGHTGOLD_SWATCH.jpg?v=1762458211&width=600}
+        '4045235': {name: Iridescent Rich Gold, number: '235', barcode: '0094376921687', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICIRIDESCENTRICHGOLD_SWATCH.jpg?v=1762458211&width=600}
         '4045236': {name: Iridescent Bright Silver, number: '236', barcode: '0094376921694', metallic: true}
-        '4045237': {name: Iridescent Antique Gold, number: '237', barcode: '0094376921700', metallic: true}
-        '4045238': {name: Iridescent White, number: '238', barcode: '0094376921717', metallic: true}
-        '4045239': {name: Iridescent Rich Silver, number: '239', barcode: '0094376921724', metallic: true}
+        '4045237': {name: Iridescent Antique Gold, number: '237', barcode: '0094376921700', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICIRIDESCENTANTIQUEGOLD_SWATCH.jpg?v=1762458212&width=600}
+        '4045238': {name: Iridescent White, number: '238', barcode: '0094376921717', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICIRIDESCENTWHITE_SWATCH.jpg?v=1762458214&width=600}
+        '4045239': {name: Iridescent Rich Silver, number: '239', barcode: '0094376921724', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICIRIDESCENTRICHSILVER_SWATCH_2c113930-dff5-4890-b64c-694eef0c2bca.jpg?v=1762458214&width=600}
         '4045244': {name: Ivory Black, number: '244', hex: '#181C1A', barcode: '0094376921755'}
         '4045275': {name: Manganese Blue Hue, number: '275', hex: '#0164AD', barcode: '0094376921762'}
         '4045276': {name: Mars Black, number: '276', hex: '#363327', barcode: '0094376921779'}
@@ -148,7 +149,7 @@ liquitex:
         '4045300': {name: Deep Magenta, number: '300', hex: '#870151', barcode: '0094376921809'}
         '4045310': {name: 'Payne''s Gray', number: '310', hex: '#001120', barcode: '0094376921816'}
         '4045312': {name: Light Green Permanent, number: '312', hex: '#08AE5F', barcode: '0094376921830'}
-        '887452054894': {name: Light Phthalocyanine Green, number: '313', barcode: '0887452054894'}
+        '887452054894': {name: Light Phthalocyanine Green, number: '313', barcode: '0887452054894', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICLIGHTPHTHALOCYANINEGREEN_SWATCH.jpg?v=1762458541&width=600}
         '4045314': {name: Phthalocyanine Blue Red Shade, number: '314', hex: '#08357C', barcode: '0094376943405'}
         '4045315': {name: Sap Green Permanent, number: '315', hex: '#00461A', barcode: '0094376921847'}
         '4045316': {name: Phthalocyanine Blue Green Shade, number: '316', hex: '#003B71', barcode: '0094376921854'}
@@ -160,14 +161,14 @@ liquitex:
         '4045323': {name: Pyrrole Orange, number: '323', hex: '#F4793E', barcode: '0094376943436'}
         '4045324': {name: Indian Yellow, number: '324', hex: '#FDBE56', barcode: '0094376943443'}
         '4045325': {name: Green Gold, number: '325', hex: '#AB8B02', barcode: '0094376943450', metallic: false}
-        '4045326': {name: Pyrrole Crimson, number: '326', hex: '#A50134', barcode: '0094376943467'}
+        '4045326': {name: Pyrrole Crimson, number: '326', hex: '#A50134', barcode: '0094376943467', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICPYRROLECRIMSON_SWATCH.jpg?v=1762458297&width=600}
         '4045327': {name: Transparent Viridian Hue, number: '327', hex: '#00AD8E', barcode: '0094376943474'}
         '4045330': {name: Raw Sienna, number: '330', hex: '#964D11', barcode: '0094376921892'}
         '094376921908': {name: Raw Umber, number: '331', hex: '#4D2200', barcode: '0094376921908'}
         '4045332': {name: Transparent Raw Sienna, number: '332', hex: '#FAAD19', barcode: '0094376943481'}
         '4045333': {name: Transparent Raw Umber, number: '333', hex: '#693A00', barcode: '0094376943498'}
         '4045335': {name: Red Oxide, number: '335', hex: '#99311B', barcode: '0094376921915'}
-        '1045338': {name: Iridescent Black, number: '338', barcode: '0887452048862', metallic: true}
+        '1045338': {name: Iridescent Black, number: '338', barcode: '0887452048862', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICIRIDESCENTBLACK_SWATCH.jpg?v=1762458535&width=600}
         '4045350': {name: Green Deep Permanent, number: '350', hex: '#005431', barcode: '0094376921922'}
         '4045380': {name: Ultramarine Blue Green Shade, number: '380', hex: '#233E98', barcode: '0094376921939'}
         '094376921946': {name: Cobalt Blue Hue, number: '381', hex: '#335CAA', barcode: '0094376921946'}
@@ -187,7 +188,7 @@ liquitex:
         '4045470': {name: Cerulean Blue Hue, number: '470', hex: '#126DB7', barcode: '0094376922080'}
         '4045500': {name: Medium Magenta, number: '500', hex: '#C12892', barcode: '0094376922097'}
         '1040501': {name: Muted Green, number: '501', hex: '#226754', barcode: '0887452995616'}
-        '1040502': {name: Muted Violet, number: '502', hex: '#6B3754', barcode: '0887452995609'}
+        '1040502': {name: Muted Violet, number: '502', hex: '#6B3754', barcode: '0887452995609', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICMUTEDVIOLET_SWATCH.jpg?v=1762458588&width=600}
         '1040503': {name: Muted Turquoise, number: '503', hex: '#176075', barcode: '0887452995647'}
         '1040504': {name: Muted Pink, number: '504', hex: '#9F3E4D', barcode: '0887452995623'}
         '1040505': {name: Muted Grey, number: '505', hex: '#504E54', barcode: '0887452995630'}
@@ -202,23 +203,23 @@ liquitex:
         '4045660': {name: Bright Aqua Green, number: '660', hex: '#11B9A1', barcode: '0094376922202'}
         '4045680': {name: Light Blue Violet, number: '680', hex: '#537ABE', barcode: '0094376922219'}
         '4045730': {name: 'Turner''s Yellow', number: '730', hex: '#FAAB1A', barcode: '0094376922233'}
-        '4045740': {name: Vivid Lime Green, number: '740', hex: '#6DBF5D', barcode: '0094376922240'}
+        '4045740': {name: Vivid Lime Green, number: '740', hex: '#6DBF5D', barcode: '0094376922240', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICVIVIDLIMEGREEN_SWATCH.jpg?v=1762458245&width=600}
         '4045770': {name: Light Blue Permanent, number: '770', hex: '#61CBE6', barcode: '0094376922257'}
         '4045810': {name: Light Pink, number: '810', hex: '#FCD4C3', barcode: '0094376922264'}
         '4045840': {name: Brilliant Yellow Green, number: '840', hex: '#ACD58D', barcode: '0094376922288'}
         '1045889': {name: Cadmium-Free Yellow Light, number: '889', hex: '#FFF101', barcode: '0887452997207'}
         '1045890': {name: Cadmium-Free Yellow Medium, number: '890', hex: '#FED41D', barcode: '0887452997214'}
         '1045891': {name: Cadmium-Free Yellow Deep, number: '891', hex: '#FDBE56', barcode: '0887452997221'}
-        '1045892': {name: Cadmium-Free Orange, number: '892', hex: '#F7951D', barcode: '0887452997238'}
+        '1045892': {name: Cadmium-Free Orange, number: '892', hex: '#F7951D', barcode: '0887452997238', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICCADMIUM-FREEORANGE_SWATCH.jpg?v=1762458488&width=600}
         '1045893': {name: Cadmium-Free Red Light, number: '893', hex: '#EF5045', barcode: '0887452997245'}
         '1045894': {name: Cadmium-Free Red Medium, number: '894', hex: '#EE2F41', barcode: '0887452997252'}
         '1045895': {name: Cadmium-Free Red Deep, number: '895', hex: '#7C0A2C', barcode: '0887452997269'}
-        '887452050476': {name: Fluorescent Yellow, number: '981', barcode: '0887452050476'}
-        '887452050483': {name: Fluorescent Orange, number: '982', barcode: '0887452050483'}
-        '887452050490': {name: Fluorescent Red, number: '983', barcode: '0887452050490'}
-        '887452050513': {name: Fluorescent Blue, number: '984', barcode: '0887452050513'}
-        '887452050520': {name: Fluorescent Green, number: '985', barcode: '0887452050520'}
-        '887452050506': {name: Fluorescent Pink, number: '987', barcode: '0887452050506'}
+        '887452050476': {name: Fluorescent Yellow, number: '981', barcode: '0887452050476', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICFLUORESCENTYELLOW_SWATCH.jpg?v=1762458536&width=600}
+        '887452050483': {name: Fluorescent Orange, number: '982', barcode: '0887452050483', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICFLUORESCENTORANGE_SWATCH.jpg?v=1762458538&width=600}
+        '887452050490': {name: Fluorescent Red, number: '983', barcode: '0887452050490', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICFLUORESCENTRED_SWATCH.jpg?v=1762458538&width=600}
+        '887452050513': {name: Fluorescent Blue, number: '984', barcode: '0887452050513', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICFLUORESCENTBLUE_SWATCH.jpg?v=1762458539&width=600}
+        '887452050520': {name: Fluorescent Green, number: '985', barcode: '0887452050520', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICFLUORESCENTGREEN_SWATCH.jpg?v=1762458539&width=600}
+        '887452050506': {name: Fluorescent Pink, number: '987', barcode: '0887452050506', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXHEAVYBODYACRYLICFLUORESCENTPINK_SWATCH.jpg?v=1762458539&width=600}
     - set: Professional Soft Body Acrylic
       volumeMl: 59
       container: bottle
@@ -227,7 +228,7 @@ liquitex:
         '1959110': {name: Quinacridone Crimson, number: '110', hex: '#C80B3E', barcode: '0887452998358'}
         '1959112': {name: Quinacridone Red, number: '112', hex: '#ED2A4F', barcode: '0887452998372'}
         '1959114': {name: Quinacridone Magenta, number: '114', hex: '#9B1555', barcode: '0887452998365'}
-        '887452997665': {name: Alizarin Crimson Hue Permanent, number: '116', hex: '#A80331', barcode: '0887452997665'}
+        '887452997665': {name: Alizarin Crimson Hue Permanent, number: '116', hex: '#A80331', barcode: '0887452997665', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYALIZARINCRIMSONHUEPERMANENT_SWATCH.png?v=1763132699&width=600}
         '1959118': {name: Quinacridone Blue Violet, number: '118', hex: '#470D63', barcode: '0887452998334'}
         '1959127': {name: Burnt Sienna, number: '127', hex: '#701308', barcode: '0887452997726'}
         '887452997733': {name: Burnt Umber, number: '128', hex: '#410200', barcode: '0887452997733'}
@@ -235,20 +236,20 @@ liquitex:
         '1959130': {name: Transparent Burnt Umber, number: '130', hex: '#5B2700', barcode: '0887452998457'}
         '1959164': {name: Cerulean Blue, number: '164', hex: '#126DB7', barcode: '0887452997818'}
         '1959166': {name: Chromium Oxide Green, number: '166', hex: '#046C2F', barcode: '0887452997832'}
-        '887452997870': {name: Cobalt Turquoise, number: '169', hex: '#007B77', barcode: '0887452997870'}
-        '887452997849': {name: Cobalt Blue, number: '170', hex: '#335CAA', barcode: '0887452997849'}
-        '887452997863': {name: Cobalt Teal, number: '172', hex: '#00B7B1', barcode: '0887452997863'}
+        '887452997870': {name: Cobalt Turquoise, number: '169', hex: '#007B77', barcode: '0887452997870', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYCOBALTTURQUOISE_SWATCH.png?v=1763132685&width=600}
+        '887452997849': {name: Cobalt Blue, number: '170', hex: '#335CAA', barcode: '0887452997849', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYCOBALTBLUE_SWATCH_1fa4c194-ff0f-4263-8fc2-8ec4a7d5ccaa.png?v=1763132696&width=600}
+        '887452997863': {name: Cobalt Teal, number: '172', hex: '#00B7B1', barcode: '0887452997863', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYCOBALTTEAL_SWATCH.png?v=1763132685&width=600}
         '1959186': {name: Dioxazine Purple, number: '186', hex: '#1F0351', barcode: '0887452997900'}
         '1959224': {name: 'Hooker''s Green Hue Permanent', number: '224', hex: '#00301B', barcode: '0887452998006'}
         '1959225': {name: 'Hooker''s Green Deep Hue Permanent', number: '225', hex: '#001E0D', barcode: '0887452997993'}
-        '1959229': {name: Iridescent Rich Bronze, number: '229', barcode: '0887452998068', metallic: true}
-        '1959230': {name: Iridescent Rich Copper, number: '230', barcode: '0887452998075', metallic: true}
-        '1959234': {name: Iridescent Bright Gold, number: '234', barcode: '0887452998044', metallic: true}
-        '1959235': {name: Iridescent Rich Gold, number: '235', barcode: '0887452998082', metallic: true}
-        '1959236': {name: Iridescent Bright Silver, number: '236', barcode: '0887452998051', metallic: true}
-        '1959237': {name: Iridescent Antique Gold, number: '237', barcode: '0887452998037', metallic: true}
-        '1959238': {name: Iridescent White, number: '238', barcode: '0887452998105', metallic: true}
-        '1959239': {name: Iridescent Rich Silver, number: '239', barcode: '0887452998099', metallic: true}
+        '1959229': {name: Iridescent Rich Bronze, number: '229', barcode: '0887452998068', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYIRIDESCENTRICHBRONZE_SWATCH.png?v=1763132693&width=600}
+        '1959230': {name: Iridescent Rich Copper, number: '230', barcode: '0887452998075', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYIRIDESCENTRICHCOPPER_SWATCH.png?v=1763132693&width=600}
+        '1959234': {name: Iridescent Bright Gold, number: '234', barcode: '0887452998044', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYIRIDESCENTBRIGHTGOLD_SWATCH.png?v=1763132694&width=600}
+        '1959235': {name: Iridescent Rich Gold, number: '235', barcode: '0887452998082', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYIRIDESCENTRICHGOLD_SWATCH.png?v=1763132693&width=600}
+        '1959236': {name: Iridescent Bright Silver, number: '236', barcode: '0887452998051', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYIRIDESCENTBRIGHTSILVER_SWATCH.png?v=1763132694&width=600}
+        '1959237': {name: Iridescent Antique Gold, number: '237', barcode: '0887452998037', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYIRIDESCENTANTIQUEGOLD_SWATCH.png?v=1763132694&width=600}
+        '1959238': {name: Iridescent White, number: '238', barcode: '0887452998105', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYIRIDESCENTWHITE_SWATCH.png?v=1763132692&width=600}
+        '1959239': {name: Iridescent Rich Silver, number: '239', barcode: '0887452998099', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYIRIDESCENTRICHSILVER_SWATCH.png?v=1763132693&width=600}
         '1959244': {name: Ivory Black, number: '244', hex: '#181C1A', barcode: '0887452998112'}
         '1959276': {name: Mars Black, number: '276', hex: '#363327', barcode: '0887452998167'}
         '1959292': {name: Naphthol Crimson, number: '292', hex: '#E5234A', barcode: '0887452998181'}
@@ -284,7 +285,7 @@ liquitex:
         '1959412': {name: Yellow Medium Azo, number: '412', hex: '#FFF101', barcode: '0887452998587'}
         '1959414': {name: Yellow Orange Azo, number: '414', hex: '#FBB131', barcode: '0887452998594'}
         '1959416': {name: Yellow Oxide, number: '416', hex: '#DB8D15', barcode: '0887452998600'}
-        '887452998464': {name: Transparent Mixing White, number: '430', hex: '#FFFFFF', barcode: '0887452998464'}
+        '887452998464': {name: Transparent Mixing White, number: '430', hex: '#FFFFFF', barcode: '0887452998464', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYTRANSPARENTMIXINGWHITE_SWATCH.png?v=1763132687&width=600}
         '1959432': {name: Titanium White, number: '432', hex: '#FFFFFF', barcode: '0887452998433', metallic: false}
         '1959434': {name: Unbleached Titanium, number: '434', hex: '#F9DBBB', barcode: '0887452998532', metallic: false}
         '1959436': {name: Parchment, number: '436', hex: '#D5DCB9', barcode: '0887452998228'}
@@ -316,12 +317,12 @@ liquitex:
         '1959893': {name: Cadmium-Free Red Light, number: '893', hex: '#EF5045', barcode: '0887452997788'}
         '1959894': {name: Cadmium-Free Red Medium, number: '894', hex: '#EE2F41', barcode: '0887452997795'}
         '1959895': {name: Cadmium-Free Red Deep, number: '895', hex: '#7C0A2C', barcode: '0887452997801'}
-        '1959981': {name: Fluorescent Yellow, number: '981', barcode: '0887452997979'}
-        '1959982': {name: Fluorescent Orange, number: '982', barcode: '0887452997948'}
-        '1959983': {name: Fluorescent Red, number: '983', barcode: '0887452997962'}
-        '1959984': {name: Fluorescent Blue, number: '984', barcode: '0887452997924'}
-        '1959985': {name: Fluorescent Green, number: '985', barcode: '0887452997931'}
-        '1959987': {name: Fluorescent Pink, number: '987', barcode: '0887452997955'}
+        '1959981': {name: Fluorescent Yellow, number: '981', barcode: '0887452997979', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYFLUORESCENTYELLOW_SWATCH.png?v=1763132695&width=600}
+        '1959982': {name: Fluorescent Orange, number: '982', barcode: '0887452997948', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYFLUORESCENTORANGE_SWATCH_560ab35c-4180-4b26-9572-359e1d406d9e.png?v=1763132695&width=600}
+        '1959983': {name: Fluorescent Red, number: '983', barcode: '0887452997962', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYFLUORESCENTRED_SWATCH_e23ccc75-43cc-43c3-8661-c34be9794a58.png?v=1763132695&width=600}
+        '1959984': {name: Fluorescent Blue, number: '984', barcode: '0887452997924', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYFLUORESCENTBLUE_SWATCH_a816c2e2-362c-4f4d-ad52-553cdddc5861.png?v=1763132695&width=600}
+        '1959985': {name: Fluorescent Green, number: '985', barcode: '0887452997931', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYFLUORESCENTGREEN_SWATCH_7799828b-4a2a-4159-8512-711769a2fe88.png?v=1763132695&width=600}
+        '1959987': {name: Fluorescent Pink, number: '987', barcode: '0887452997955', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXSOFTBODYFLUORESCENTPINK_SWATCH_78989751-0998-4949-81d6-a6739763ef77.png?v=1763132695&width=600}
     - set: Basics Acrylic
       volumeMl: 22
       container: tube
@@ -330,16 +331,16 @@ liquitex:
         '887452030911': {name: Turquoise Blue, number: '046', hex: '#008B9E', barcode: '0887452030911'}
         '887452030775': {name: Transparent Red, number: '047', hex: '#F05661', barcode: '0887452030775'}
         '887452030959': {name: Rose Pink, number: '048', hex: '#F38CAA', barcode: '0887452030959'}
-        '887452030935': {name: Iridescent Graphite, number: '049', barcode: '0887452030935', metallic: true}
-        '094376975277': {name: Gold, number: '051', barcode: '0094376975277', metallic: true}
-        '094376975499': {name: Silver, number: '052', barcode: '0094376975499', metallic: true}
-        '094376975239': {name: Copper, number: '053', barcode: '0094376975239', metallic: true}
-        '094376975109': {name: Bronze, number: '054', barcode: '0094376975109', metallic: true}
+        '887452030935': {name: Iridescent Graphite, number: '049', barcode: '0887452030935', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140841.jpg?v=1762458497&width=600}
+        '094376975277': {name: Gold, number: '051', barcode: '0094376975277', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140837_784bcb0b-92b4-4d0e-aa18-8f90c389e088.jpg?v=1762458252&width=600}
+        '094376975499': {name: Silver, number: '052', barcode: '0094376975499', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140871_ebc74398-1977-4a7f-af9a-f6c8d480468a.jpg?v=1762458254&width=600}
+        '094376975239': {name: Copper, number: '053', barcode: '0094376975239', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140828.jpg?v=1762458318&width=600}
+        '094376975109': {name: Bronze, number: '054', barcode: '0094376975109', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140815.jpg?v=1762458319&width=600}
         '094376975451': {name: Quinacridone Magenta, number: '114', hex: '#9B1555', barcode: '0094376975451'}
         '094376975253': {name: Deep Violet, number: '115', hex: '#510961', barcode: '0094376975253'}
-        '094376975062': {name: Alizarin Crimson Hue Permanent, number: '116', hex: '#A80331', barcode: '0094376975062'}
+        '094376975062': {name: Alizarin Crimson Hue Permanent, number: '116', hex: '#A80331', barcode: '0094376975062', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140809.jpg?v=1762458249&width=600}
         '094376975123': {name: Burnt Sienna, number: '127', hex: '#701308', barcode: '0094376975123'}
-        '094376975130': {name: Burnt Umber, number: '128', hex: '#410200', barcode: '0094376975130'}
+        '094376975130': {name: Burnt Umber, number: '128', hex: '#410200', barcode: '0094376975130', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140818.jpg?v=1762458291&width=600}
         '887452030980': {name: Blue Gray, number: '142', hex: '#64B1C4', barcode: '0887452030980'}
         '094376975178': {name: Cadmium Red Medium Hue, number: '151', hex: '#EE2F41', barcode: '0094376975178'}
         '094376975192': {name: Cadmium Yellow Light Hue, number: '159', hex: '#FFF101', barcode: '0094376975192'}
@@ -349,11 +350,11 @@ liquitex:
         '887452030812': {name: Light Olive Green, number: '218', hex: '#ABC02A', barcode: '0887452030812'}
         '887452030805': {name: Lime Green, number: '222', hex: '#6DBF5D', barcode: '0887452030805'}
         '094376975284': {name: 'Hooker''s Green Hue Permanent', number: '224', hex: '#00301B', barcode: '0094376975284'}
-        '887452030928': {name: Iridescent White, number: '238', barcode: '0887452030928', metallic: true}
+        '887452030928': {name: Iridescent White, number: '238', barcode: '0887452030928', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140842.jpg?v=1762458742&width=600}
         '094376975291': {name: Ivory Black, number: '244', hex: '#181C1A', barcode: '0094376975291'}
         '887452030973': {name: Purple Gray, number: '263', hex: '#8353A1', barcode: '0887452030973'}
         '094376975345': {name: Mars Black, number: '276', hex: '#363327', barcode: '0094376975345'}
-        '094376975369': {name: Naphthol Crimson, number: '292', hex: '#E5234A', barcode: '0094376975369'}
+        '094376975369': {name: Naphthol Crimson, number: '292', hex: '#E5234A', barcode: '0094376975369', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140852.jpg?v=1762458731&width=600}
         '887452030843': {name: 'Payne''s Gray', number: '310', hex: '#001120', barcode: '0887452030843'}
         '094376975154': {name: Cadmium Red Deep Hue, number: '311', hex: '#7C0A2C', barcode: '0094376975154'}
         '094376975321': {name: Light Green Permanent, number: '312', hex: '#08AE5F', barcode: '0094376975321'}
@@ -362,29 +363,29 @@ liquitex:
         '887452030836': {name: Prussian Blue Hue, number: '320', hex: '#052B6C', barcode: '0887452030836'}
         '887452030782': {name: Pyrrole Red, number: '321', hex: '#ED2A4F', barcode: '0887452030782'}
         '094376975468': {name: Raw Sienna, number: '330', hex: '#964D11', barcode: '0094376975468'}
-        '094376975475': {name: Raw Umber, number: '331', hex: '#4D2200', barcode: '0094376975475'}
+        '094376975475': {name: Raw Umber, number: '331', hex: '#4D2200', barcode: '0094376975475', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140868.jpg?v=1762458289&width=600}
         '094376975482': {name: Red Oxide, number: '335', hex: '#99311B', barcode: '0094376975482'}
-        '887452064626': {name: Metallic Aqua Green, number: '339', barcode: '0887452064626', metallic: true}
-        '887452064602': {name: Metallic Purple, number: '340', barcode: '0887452064602', metallic: true}
-        '887452064619': {name: Metallic Blue, number: '341', barcode: '0887452064619', metallic: true}
-        '887452064596': {name: Metallic Magenta, number: '342', barcode: '0887452064596', metallic: true}
-        '887452064565': {name: Metallic Yellow Gold, number: '343', barcode: '0887452064565', metallic: true}
-        '887452064572': {name: Metallic Burnt Orange, number: '344', barcode: '0887452064572', metallic: true}
-        '887452064589': {name: Metallic Red, number: '345', barcode: '0887452064589', metallic: true}
-        '887452064633': {name: Metallic Green, number: '346', barcode: '0887452064633', metallic: true}
+        '887452064626': {name: Metallic Aqua Green, number: '339', barcode: '0887452064626', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/887452064541-LQX_BASICS_ACRYLIC_METALLIC_AQUA_GREEN_SWATCH_1.jpg?v=1753126684&width=600}
+        '887452064602': {name: Metallic Purple, number: '340', barcode: '0887452064602', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/887452064527-LQX_BASICS_ACRYLIC_METALLIC_PURPLE_SWATCH_1.jpg?v=1753126709&width=600}
+        '887452064619': {name: Metallic Blue, number: '341', barcode: '0887452064619', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/887452064534-LQX_BASICS_ACRYLIC_METALLIC_BLUE_SWATCH_1.jpg?v=1753126696&width=600}
+        '887452064596': {name: Metallic Magenta, number: '342', barcode: '0887452064596', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/887452064510-LQX_BASICS_ACRYLIC_METALLIC_MAGENTA_SWATCH_2.jpg?v=1753126721&width=600}
+        '887452064565': {name: Metallic Yellow Gold, number: '343', barcode: '0887452064565', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/887452064480-LQX_BASICS_ACRYLIC_METALLIC_YELLOW_GOLD_SWATCH_2.jpg?v=1753126757&width=600}
+        '887452064572': {name: Metallic Burnt Orange, number: '344', barcode: '0887452064572', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/887452064497-LQX_BASICS_ACRYLIC_METALLIC_BURNT_ORANGE_SWATCH_1.jpg?v=1753126767&width=600}
+        '887452064589': {name: Metallic Red, number: '345', barcode: '0887452064589', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/887452064503-LQX_BASICS_ACRYLIC_METALLIC_RED_SWATCH_1.jpg?v=1753126747&width=600}
+        '887452064633': {name: Metallic Green, number: '346', barcode: '0887452064633', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/887452064558-LQX_BASICS_ACRYLIC_METALLIC_GREEN_SWATCH_2.jpg?v=1753126667&width=600}
         '094376975246': {name: Green Deep Permanent, number: '350', hex: '#005431', barcode: '0094376975246'}
-        '094376975512': {name: Ultramarine Blue, number: '380', hex: '#233E98', barcode: '0094376975512'}
+        '094376975512': {name: Ultramarine Blue, number: '380', hex: '#233E98', barcode: '0094376975512', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140877.jpg?v=1762458259&width=600}
         '094376975222': {name: Cobalt Blue Hue, number: '381', hex: '#335CAA', barcode: '0094376975222'}
         '094376975444': {name: Prism Violet, number: '391', hex: '#412279', barcode: '0094376975444'}
         '094376975437': {name: Primary Yellow, number: '410', hex: '#F5E609', barcode: '0094376975437'}
-        '094376975420': {name: Primary Red, number: '415', hex: '#DA1D41', barcode: '0094376975420'}
+        '094376975420': {name: Primary Red, number: '415', hex: '#DA1D41', barcode: '0094376975420', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140860_e4023c84-42a3-4bd7-aaac-c23c27334004.jpg?v=1762458282&width=600}
         '094376975536': {name: Yellow Oxide, number: '416', hex: '#DB8D15', barcode: '0094376975536'}
         '094376975413': {name: Primary Blue, number: '420', hex: '#0B5595', barcode: '0094376975413'}
         '887452030768': {name: Transparent Mixing White, number: '430', hex: '#FFFFFF', barcode: '0887452030768'}
         '094376975505': {name: Titanium White, number: '432', hex: '#FFFFFF', barcode: '0094376975505', metallic: false}
         '094376975529': {name: Unbleached Titanium, number: '434', hex: '#F9DBBB', barcode: '0094376975529', metallic: false}
         '887452030751': {name: Parchment, number: '436', hex: '#D5DCB9', barcode: '0887452030751'}
-        '094376975215': {name: Cerulean Blue Hue, number: '470', hex: '#126DB7', barcode: '0094376975215'}
+        '094376975215': {name: Cerulean Blue Hue, number: '470', hex: '#126DB7', barcode: '0094376975215', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140826.jpg?v=1762458262&width=600}
         '094376975352': {name: Medium Magenta, number: '500', hex: '#C12892', barcode: '0094376975352'}
         '094376975161': {name: Cadmium Red Light Hue, number: '510', hex: '#EF5045', barcode: '0094376975161'}
         '094376975116': {name: Bronze Yellow, number: '530', hex: '#80671F', barcode: '0094376975116', metallic: false}
@@ -396,95 +397,95 @@ liquitex:
         '094376975079': {name: Bright Aqua Green, number: '660', hex: '#11B9A1', barcode: '0094376975079'}
         '094376975314': {name: Light Blue Violet, number: '680', hex: '#537ABE', barcode: '0094376975314'}
         '094376975147': {name: Cadmium Orange Hue, number: '720', hex: '#F7951D', barcode: '0094376975147'}
-        '094376975307': {name: Light Blue Permanent, number: '770', hex: '#61CBE6', barcode: '0094376975307'}
+        '094376975307': {name: Light Blue Permanent, number: '770', hex: '#61CBE6', barcode: '0094376975307', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140844_76b31bb6-ca25-4fe3-ae15-ed69756f9505.jpg?v=1762458316&width=600}
         '094376975338': {name: Light Pink, number: '810', hex: '#FCD4C3', barcode: '0094376975338'}
         '094376975208': {name: Cadmium Yellow Medium Hue, number: '830', hex: '#FED41D', barcode: '0094376975208'}
         '094376975093': {name: Brilliant Yellow Green, number: '840', hex: '#ACD58D', barcode: '0094376975093'}
-        '887452030904': {name: Fluorescent Yellow, number: '981', barcode: '0887452030904'}
-        '887452030874': {name: Fluorescent Orange, number: '982', barcode: '0887452030874'}
-        '887452030898': {name: Fluorescent Red, number: '983', barcode: '0887452030898'}
-        '887452030850': {name: Fluorescent Blue, number: '984', barcode: '0887452030850'}
-        '887452030867': {name: Fluorescent Green, number: '985', barcode: '0887452030867'}
-        '887452030881': {name: Fluorescent Pink, number: '987', barcode: '0887452030881'}
+        '887452030904': {name: Fluorescent Yellow, number: '981', barcode: '0887452030904', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140836.jpg?v=1762458496&width=600}
+        '887452030874': {name: Fluorescent Orange, number: '982', barcode: '0887452030874', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140833.jpg?v=1762458495&width=600}
+        '887452030898': {name: Fluorescent Red, number: '983', barcode: '0887452030898', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140835.jpg?v=1762458741&width=600}
+        '887452030850': {name: Fluorescent Blue, number: '984', barcode: '0887452030850', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140831.jpg?v=1762458494&width=600}
+        '887452030867': {name: Fluorescent Green, number: '985', barcode: '0887452030867', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/140832.jpg?v=1762458740&width=600}
+        '887452030881': {name: Fluorescent Pink, number: '987', barcode: '0887452030881', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/887452031239-LQXBASICSACRYLICFLUORESCENTPINK_SWATCH_ForPresentations.jpg?v=1762458741&width=600}
     - set: Basics Acrylic Fluid
       volumeMl: 118
       container: bottle
       paints:
-        '887452056027': {name: Turquoise Blue, number: '046', barcode: '0887452056027'}
-        '887452056195': {name: Iridescent Graphite, number: '049', barcode: '0887452056195', metallic: true}
-        '887452056218': {name: Gold, number: '051', barcode: '0887452056218', metallic: true}
-        '887452056201': {name: Silver, number: '052', barcode: '0887452056201', metallic: true}
-        '887452055938': {name: Quinacridone Magenta, number: '114', barcode: '0887452055938'}
-        '887452055891': {name: Alizarin Crimson Hue Permanent, number: '116', barcode: '0887452055891'}
-        '887452056089': {name: Burnt Sienna, number: '127', barcode: '0887452056089'}
-        '887452056102': {name: Burnt Umber, number: '128', barcode: '0887452056102'}
-        '887452055860': {name: Cadmium Red Medium Hue, number: '151', barcode: '0887452055860'}
-        '887452055808': {name: Cadmium Yellow Light Hue, number: '159', barcode: '0887452055808'}
-        '887452055839': {name: Cadmium Yellow Deep Hue, number: '163', barcode: '0887452055839'}
-        '887452055952': {name: Dioxazine Purple, number: '186', barcode: '0887452055952'}
-        '887452056058': {name: 'Hooker''s Green Hue Permanent', number: '224', barcode: '0887452056058'}
-        '887452056188': {name: Iridescent White, number: '238', barcode: '0887452056188', metallic: true}
-        '887452056164': {name: Ivory Black, number: '244', barcode: '0887452056164'}
-        '887452056171': {name: Mars Black, number: '276', barcode: '0887452056171'}
-        '887452055877': {name: Naphthol Crimson, number: '292', barcode: '0887452055877'}
-        '887452056157': {name: 'Payne''s Gray', number: '310', barcode: '0887452056157'}
-        '887452055884': {name: Cadmium Red Deep Hue, number: '311', barcode: '0887452055884'}
-        '887452056065': {name: Light Green Permanent, number: '312', barcode: '0887452056065'}
-        '887452055983': {name: Phthalocyanine Blue, number: '316', barcode: '0887452055983'}
-        '887452056041': {name: Phthalocyanine Green, number: '317', barcode: '0887452056041'}
-        '887452056072': {name: Raw Sienna, number: '330', barcode: '0887452056072'}
-        '887452056096': {name: Raw Umber, number: '331', barcode: '0887452056096'}
-        '887452055976': {name: Ultramarine Blue, number: '380', barcode: '0887452055976'}
-        '887452055815': {name: Primary Yellow, number: '410', barcode: '0887452055815'}
-        '887452055907': {name: Primary Red, number: '415', barcode: '0887452055907'}
-        '887452055990': {name: Primary Blue, number: '420', barcode: '0887452055990'}
-        '887452056126': {name: Transparent Mixing White, number: '430', barcode: '0887452056126'}
-        '887452056133': {name: Titanium White, number: '432', barcode: '0887452056133', metallic: false}
-        '887452056119': {name: Unbleached Titanium, number: '434', barcode: '0887452056119', metallic: false}
-        '887452056003': {name: Cerulean Blue Hue, number: '470', barcode: '0887452056003'}
-        '887452055921': {name: Medium Magenta, number: '500', barcode: '0887452055921'}
-        '887452055945': {name: Brilliant Purple, number: '590', barcode: '0887452055945'}
-        '887452056140': {name: Neutral Gray 5, number: '599', barcode: '0887452056140'}
-        '887452055846': {name: Vivid Red Orange, number: '620', barcode: '0887452055846'}
-        '887452056034': {name: Bright Aqua Green, number: '660', barcode: '0887452056034'}
-        '887452055969': {name: Light Blue Violet, number: '680', barcode: '0887452055969'}
-        '887452055853': {name: Cadmium Orange Hue, number: '720', barcode: '0887452055853'}
-        '887452056010': {name: Light Blue Permanent, number: '770', barcode: '0887452056010'}
-        '887452055914': {name: Light Pink, number: '810', barcode: '0887452055914'}
-        '887452055822': {name: Cadmium Yellow Medium Hue, number: '830', barcode: '0887452055822'}
-        '887452056225': {name: Fluorescent Yellow, number: '981', barcode: '0887452056225'}
-        '887452056232': {name: Fluorescent Orange, number: '982', barcode: '0887452056232'}
-        '887452056249': {name: Fluorescent Red, number: '983', barcode: '0887452056249'}
-        '887452056263': {name: Fluorescent Blue, number: '984', barcode: '0887452056263'}
-        '887452056270': {name: Fluorescent Green, number: '985', barcode: '0887452056270'}
-        '887452056256': {name: Fluorescent Pink, number: '987', barcode: '0887452056256'}
+        '887452056027': {name: Turquoise Blue, number: '046', barcode: '0887452056027', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDTURQUOISEDEEP_DRAWDOWN.jpg?v=1763406099&width=600}
+        '887452056195': {name: Iridescent Graphite, number: '049', barcode: '0887452056195', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDIRIDESCENTGRAPHITE_SWATCH.png?v=1763127791&width=600}
+        '887452056218': {name: Gold, number: '051', barcode: '0887452056218', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDGOLD_SWATCH.png?v=1763127791&width=600}
+        '887452056201': {name: Silver, number: '052', barcode: '0887452056201', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDSILVER_SWATCH.png?v=1763127791&width=600}
+        '887452055938': {name: Quinacridone Magenta, number: '114', barcode: '0887452055938', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDQUINACRIDONEMAGENTA_DRAWDOWN.jpg?v=1763406101&width=600}
+        '887452055891': {name: Alizarin Crimson Hue Permanent, number: '116', barcode: '0887452055891', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDALIZARINCRIMSONHUEPERMANENT_DRAWDOWN.jpg?v=1763406101&width=600}
+        '887452056089': {name: Burnt Sienna, number: '127', barcode: '0887452056089', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDBURNTSIENNA_DRAWDOWN.jpg?v=1763406098&width=600}
+        '887452056102': {name: Burnt Umber, number: '128', barcode: '0887452056102', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDBURNTUMBER_DRAWDOWN.jpg?v=1763406097&width=600}
+        '887452055860': {name: Cadmium Red Medium Hue, number: '151', barcode: '0887452055860', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDCADMIUMREDMEDIUMHUE_DRAWDOWN.jpg?v=1763406101&width=600}
+        '887452055808': {name: Cadmium Yellow Light Hue, number: '159', barcode: '0887452055808', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDCADMIUMYELLOWLIGHT_DRAWDOWN.jpg?v=1763406103&width=600}
+        '887452055839': {name: Cadmium Yellow Deep Hue, number: '163', barcode: '0887452055839', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDCADMIUMYELLOWDEEPHUE_DRAWDOWN.jpg?v=1763406102&width=600}
+        '887452055952': {name: Dioxazine Purple, number: '186', barcode: '0887452055952', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDDIOXAZINEPURPLE_DRAWDOWN.jpg?v=1763406100&width=600}
+        '887452056058': {name: 'Hooker''s Green Hue Permanent', number: '224', barcode: '0887452056058', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDHOOKERSGREENHUEPERMANENT_DRAWDOWN.jpg?v=1763406099&width=600}
+        '887452056188': {name: Iridescent White, number: '238', barcode: '0887452056188', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDIRIDESCENTWHITE_SWATCH.png?v=1763127791&width=600}
+        '887452056164': {name: Ivory Black, number: '244', barcode: '0887452056164', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDIVORYBLACK_SWATCH.png?v=1763127791&width=600}
+        '887452056171': {name: Mars Black, number: '276', barcode: '0887452056171', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDMARSBLACK_DRAWDOWN.jpg?v=1763406097&width=600}
+        '887452055877': {name: Naphthol Crimson, number: '292', barcode: '0887452055877', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDNAPHTHOLCRIMSON_DRAWDOWN.jpg?v=1763406101&width=600}
+        '887452056157': {name: 'Payne''s Gray', number: '310', barcode: '0887452056157', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDPAYNESGRAY_DRAWDOWN.jpg?v=1763406097&width=600}
+        '887452055884': {name: Cadmium Red Deep Hue, number: '311', barcode: '0887452055884', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDCADMIUMREDDEEPHUE_DRAWDOWN.jpg?v=1763406101&width=600}
+        '887452056065': {name: Light Green Permanent, number: '312', barcode: '0887452056065', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDLIGHTGREENPERMANENT_DRAWDOWN.jpg?v=1763406098&width=600}
+        '887452055983': {name: Phthalocyanine Blue, number: '316', barcode: '0887452055983', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDPHTHALOCYANINEBLUE_DRAWDOWN.jpg?v=1763406099&width=600}
+        '887452056041': {name: Phthalocyanine Green, number: '317', barcode: '0887452056041', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDPHTHALOCYANINEGREEN_DRAWDOWN.jpg?v=1763406099&width=600}
+        '887452056072': {name: Raw Sienna, number: '330', barcode: '0887452056072', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDRAWSIENNA_DRAWDOWN.jpg?v=1763406098&width=600}
+        '887452056096': {name: Raw Umber, number: '331', barcode: '0887452056096', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDRAWUMBER_DRAWDOWN.jpg?v=1763406098&width=600}
+        '887452055976': {name: Ultramarine Blue, number: '380', barcode: '0887452055976', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDULTRAMARINEBLUE_DRAWDOWN.jpg?v=1763406100&width=600}
+        '887452055815': {name: Primary Yellow, number: '410', barcode: '0887452055815', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDPRIMARYYELLOW_DRAWDOWN.jpg?v=1763406103&width=600}
+        '887452055907': {name: Primary Red, number: '415', barcode: '0887452055907', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDPRIMARYRED_DRAWDOWN.jpg?v=1763406101&width=600}
+        '887452055990': {name: Primary Blue, number: '420', barcode: '0887452055990', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDPRIMARYBLUE_DRAWDOWN.jpg?v=1763406099&width=600}
+        '887452056126': {name: Transparent Mixing White, number: '430', barcode: '0887452056126', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDTRANSPARENTWHITE_SWATCH.png?v=1763127792&width=600}
+        '887452056133': {name: Titanium White, number: '432', barcode: '0887452056133', metallic: false, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDTITANIUMWHITE_SWATCH.png?v=1763127792&width=600}
+        '887452056119': {name: Unbleached Titanium, number: '434', barcode: '0887452056119', metallic: false, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDUNBLEACHEDTITANIUM_DRAWDOWN.jpg?v=1763406097&width=600}
+        '887452056003': {name: Cerulean Blue Hue, number: '470', barcode: '0887452056003', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDCERULEANBLUEHUE_DRAWDOWN.jpg?v=1763406099&width=600}
+        '887452055921': {name: Medium Magenta, number: '500', barcode: '0887452055921', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDMEDIUMMAGENTA_DRAWDOWN.jpg?v=1763406101&width=600}
+        '887452055945': {name: Brilliant Purple, number: '590', barcode: '0887452055945', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDBRILLIANTPURPLE_SWATCH.png?v=1763127795&width=600}
+        '887452056140': {name: Neutral Gray 5, number: '599', barcode: '0887452056140', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDNEUTRALGRAY5_SWATCH.png?v=1763127792&width=600}
+        '887452055846': {name: Vivid Red Orange, number: '620', barcode: '0887452055846', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDVIVIDREDORANGE_DRAWDOWN.jpg?v=1763406102&width=600}
+        '887452056034': {name: Bright Aqua Green, number: '660', barcode: '0887452056034', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDBRIGHTAQUAGREEN_DRAWDOWN.jpg?v=1763406099&width=600}
+        '887452055969': {name: Light Blue Violet, number: '680', barcode: '0887452055969', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDLIGHTBLUEVIOLET_DRAWDOWN.jpg?v=1763406100&width=600}
+        '887452055853': {name: Cadmium Orange Hue, number: '720', barcode: '0887452055853', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDCADMIUMORANGEHUE_DRAWDOWN.jpg?v=1763406102&width=600}
+        '887452056010': {name: Light Blue Permanent, number: '770', barcode: '0887452056010', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDLIGHTBLUEPERMANENT_DRAWDOWN.jpg?v=1763406099&width=600}
+        '887452055914': {name: Light Pink, number: '810', barcode: '0887452055914', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDLIGHTPINK_DRAWDOWN.jpg?v=1763406101&width=600}
+        '887452055822': {name: Cadmium Yellow Medium Hue, number: '830', barcode: '0887452055822', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDCADMIUMYELLOWMEDIUM_DRAWDOWN.jpg?v=1763406102&width=600}
+        '887452056225': {name: Fluorescent Yellow, number: '981', barcode: '0887452056225', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDFLUORESCENTYELLOW_SWATCH.png?v=1763127791&width=600}
+        '887452056232': {name: Fluorescent Orange, number: '982', barcode: '0887452056232', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDFLUORESCENTORANGE_SWATCH.png?v=1763127791&width=600}
+        '887452056249': {name: Fluorescent Red, number: '983', barcode: '0887452056249', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDFLUORESCENTRED_SWATCH.png?v=1763127790&width=600}
+        '887452056263': {name: Fluorescent Blue, number: '984', barcode: '0887452056263', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDFLUORESCENTBLUE_SWATCH.png?v=1763127790&width=600}
+        '887452056270': {name: Fluorescent Green, number: '985', barcode: '0887452056270', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDFLUORESCENTGREEN_SWATCH_026f78a5-03e8-44f2-bb53-55557145c121.png?v=1763127790&width=600}
+        '887452056256': {name: Fluorescent Pink, number: '987', barcode: '0887452056256', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXBASICSACRYLICFLUIDFLUORESCENTPINK_SWATCH.png?v=1763127790&width=600}
     - set: Professional Acrylic Ink
       volumeMl: 30
       container: bottle
       paints:
         '4260015': {name: Purple, number: '015', hex: '#8D4B9D', barcode: '0887452047698'}
-        '4260114': {name: Quinacridone Magenta, number: '114', hex: '#9B1555', barcode: '0094376975772'}
+        '4260114': {name: Quinacridone Magenta, number: '114', hex: '#9B1555', barcode: '0094376975772', imageUrl: https://cdn.shopify.com/s/files/1/0673/2182/3449/files/LQXACRYLICINKQUINACRIDONEMAGENTA_SWATCH.jpg?v=1737383651&width=600}
         '4260115': {name: Deep Violet, number: '115', hex: '#510961', barcode: '0094376975789'}
-        '4260129': {name: Transparent Burnt Sienna, number: '129', hex: '#7C3A21', barcode: '0094376975796'}
+        '4260129': {name: Transparent Burnt Sienna, number: '129', hex: '#7C3A21', barcode: '0094376975796', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKTRANSPARENTBURNTSIENNA_SWATCH.jpg?v=1762458325&width=600}
         '4260130': {name: Transparent Burnt Umber, number: '130', hex: '#301E0D', barcode: '0094376975802'}
-        '4260155': {name: Bismuth Yellow, number: '155', hex: '#FCF36D', barcode: '0887452047681'}
+        '4260155': {name: Bismuth Yellow, number: '155', hex: '#FCF36D', barcode: '0887452047681', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKBISMUTHYELLOW_SWATCH.jpg?v=1762458520&width=600}
         '4260159': {name: Cadmium Yellow Light Hue, number: '159', hex: '#FFF101', barcode: '0094376975819'}
-        '4260186': {name: Dioxazine Purple, number: '186', hex: '#1F0351', barcode: '0094376975826'}
+        '4260186': {name: Dioxazine Purple, number: '186', hex: '#1F0351', barcode: '0094376975826', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKDIOXAZINEPURPLE_SWATCH.jpg?v=1762458328&width=600}
         '4260224': {name: 'Hooker''s Green Hue Permanent', number: '224', hex: '#0C4129', barcode: '0887452047643'}
-        '4260227': {name: Iridescent Rose Gold, number: '227', barcode: '0887452048251', metallic: true}
-        '4260229': {name: Iridescent Rich Bronze, number: '229', barcode: '0094376975833', metallic: true}
-        '4260230': {name: Iridescent Rich Copper, number: '230', barcode: '0094376975840', metallic: true}
-        '4260234': {name: Iridescent Bright Gold, number: '234', barcode: '0094376975857', metallic: true}
-        '4260236': {name: Iridescent Bright Silver, number: '236', barcode: '0094376975864', metallic: true}
+        '4260227': {name: Iridescent Rose Gold, number: '227', barcode: '0887452048251', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKIRIDESCENTROSEGOLD_SWATCH.jpg?v=1762458523&width=600}
+        '4260229': {name: Iridescent Rich Bronze, number: '229', barcode: '0094376975833', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKIRIDESCENTRICHBRONZE_SWATCH.jpg?v=1762458328&width=600}
+        '4260230': {name: Iridescent Rich Copper, number: '230', barcode: '0094376975840', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKIRIDESCENTRICHCOPPER_SWATCH.jpg?v=1762458330&width=600}
+        '4260234': {name: Iridescent Bright Gold, number: '234', barcode: '0094376975857', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKIRIDESCENTBRIGHTGOLD_SWATCH.jpg?v=1762458330&width=600}
+        '4260236': {name: Iridescent Bright Silver, number: '236', barcode: '0094376975864', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKIRIDESCENTBRIGHTSILVER_SWATCH.jpg?v=1762458330&width=600}
         '4260287': {name: Turquoise, number: '287', hex: '#007088', barcode: '0887452047629'}
-        '4260292': {name: Naphthol Crimson, number: '292', hex: '#E5234A', barcode: '0094376975871'}
+        '4260292': {name: Naphthol Crimson, number: '292', hex: '#E5234A', barcode: '0094376975871', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKNAPHTHOLCRIMSON_SWATCH.jpg?v=1762458331&width=600}
         '4260294': {name: Naphthol Red Light, number: '294', hex: '#EF4635', barcode: '0887452048244'}
         '4260295': {name: Yellow Deep, number: '295', hex: '#FAAD19', barcode: '0887452047735'}
         '4260298': {name: Yellow Orange, number: '298', hex: '#F68C1F', barcode: '0887452047728'}
         '4260314': {name: Phthalocyanine Blue Red Shade, number: '314', hex: '#0D034E', barcode: '0887452047636'}
         '4260315': {name: Sap Green Permanent, number: '315', hex: '#00461A', barcode: '0094376975888'}
         '4260316': {name: Phthalocyanine Blue Green Shade, number: '316', hex: '#003B71', barcode: '0094376975895'}
-        '4260317': {name: Phthalocyanine Green Blue Shade, number: '317', hex: '#003B25', barcode: '0094376975901'}
+        '4260317': {name: Phthalocyanine Green Blue Shade, number: '317', hex: '#003B25', barcode: '0094376975901', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKPHTHALOCYANINEGREENBLUESHADE_SWATCH.jpg?v=1762458334&width=600}
         '4260319': {name: Phthalocyanine Green Yellow Shade, number: '319', hex: '#005F36', barcode: '0094376975918'}
         '4260320': {name: Prussian Blue Hue, number: '320', hex: '#052B6C', barcode: '0094376975925'}
         '4260321': {name: Pyrrole Red, number: '321', hex: '#ED2A4F', barcode: '0094376975932'}
@@ -496,7 +497,7 @@ liquitex:
         '4260391': {name: Prism Violet, number: '391', hex: '#5D2D91', barcode: '0887452047612'}
         '4260412': {name: Yellow Medium Azo, number: '412', hex: '#FFF101', barcode: '0094376975970'}
         '4260414': {name: Yellow Orange Azo, number: '414', hex: '#FBB131', barcode: '0094376975987'}
-        '4260416': {name: Yellow Oxide, number: '416', hex: '#C3A119', barcode: '0094376975994'}
+        '4260416': {name: Yellow Oxide, number: '416', hex: '#C3A119', barcode: '0094376975994', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKYELLOWOXIDE_SWATCH.jpg?v=1762458340&width=600}
         '4260432': {name: Titanium White, number: '432', hex: '#FFFFFF', barcode: '0094376976007', metallic: false}
         '4260470': {name: Cerulean Blue Hue, number: '470', hex: '#0066A5', barcode: '0094376976014'}
         '4260501': {name: Muted Green, number: '501', hex: '#226754', barcode: '0887452995517'}
@@ -510,13 +511,13 @@ liquitex:
         '4260609': {name: Sepia, number: '609', hex: '#6F2818', barcode: '0887452047704'}
         '4260620': {name: Vivid Red Orange, number: '620', hex: '#F26021', barcode: '0094376976045'}
         '4260720': {name: Bright Orange, number: '720', hex: '#F37328', barcode: '0887452047650'}
-        '4260740': {name: Vivid Lime Green, number: '740', hex: '#6DBF5D', barcode: '0094376976052'}
-        '4260981': {name: Fluorescent Yellow, number: '981', barcode: '0887452048534'}
-        '4260982': {name: Fluorescent Orange, number: '982', barcode: '0887452048527'}
-        '4260983': {name: Fluorescent Red, number: '983', barcode: '0887452048503'}
-        '4260984': {name: Fluorescent Blue, number: '984', barcode: '0887452048589'}
-        '4260985': {name: Fluorescent Green, number: '985', barcode: '0887452048596'}
-        '4260987': {name: Fluorescent Pink, number: '987', barcode: '0887452048510'}
+        '4260740': {name: Vivid Lime Green, number: '740', hex: '#6DBF5D', barcode: '0094376976052', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKVIVIDLIMEGREEN_SWATCH.jpg?v=1762458343&width=600}
+        '4260981': {name: Fluorescent Yellow, number: '981', barcode: '0887452048534', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKFLUORESCENTYELLOW_SWATCH.jpg?v=1762458529&width=600}
+        '4260982': {name: Fluorescent Orange, number: '982', barcode: '0887452048527', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKFLUORESCENTORANGE_SWATCH.jpg?v=1762458763&width=600}
+        '4260983': {name: Fluorescent Red, number: '983', barcode: '0887452048503', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKFLUORESCENTRED_SWATCH.jpg?v=1762458528&width=600}
+        '4260984': {name: Fluorescent Blue, number: '984', barcode: '0887452048589', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKFLUORESCENTBLUE_SWATCH.jpg?v=1762458764&width=600}
+        '4260985': {name: Fluorescent Green, number: '985', barcode: '0887452048596', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKFLUORESCENTGREEN_SWATCH.jpg?v=1762458532&width=600}
+        '4260987': {name: Fluorescent Pink, number: '987', barcode: '0887452048510', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICINKFLUORESCENTPINK_SWATCH.jpg?v=1762458529&width=600}
     - set: Professional Acrylic Ink
       container: bottle
       paints:
@@ -528,17 +529,17 @@ liquitex:
         '2059114': {name: Quinacridone Magenta, number: '114', hex: '#9F015A', barcode: '0887452999546'}
         '2059127': {name: Burnt Sienna, number: '127', hex: '#85291F', barcode: '0887452999744'}
         '887452999775': {name: Burnt Umber, number: '128', hex: '#130C0C', barcode: '0887452999775'}
-        '2059186': {name: Dioxazine Purple, number: '186', hex: '#2A0C54', barcode: '0887452999591'}
+        '2059186': {name: Dioxazine Purple, number: '186', hex: '#2A0C54', barcode: '0887452999591', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHEDIOXAZINEPURPLE.png?v=1763129716&width=600}
         '2059224': {name: 'Hooker''s Green Hue Permanent', number: '224', hex: '#003226', barcode: '0887452999737'}
-        '2059234': {name: Iridescent Bright Gold, number: '234', barcode: '0887452999881', metallic: true}
-        '2059236': {name: Iridescent Bright Silver, number: '236', barcode: '0887452999898', metallic: true}
+        '2059234': {name: Iridescent Bright Gold, number: '234', barcode: '0887452999881', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHEIRIDESCENTBRIGHTGOLD.png?v=1763129712&width=600}
+        '2059236': {name: Iridescent Bright Silver, number: '236', barcode: '0887452999898', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHEIRIDESCENTBRIGHTSILVER.png?v=1763129712&width=600}
         '2059244': {name: Ivory Black, number: '244', hex: '#181719', barcode: '0887452999416'}
         '2059259': {name: Peach, number: '259', hex: '#F7A17A', barcode: '0887452999485'}
-        '2059276': {name: Mars Black, number: '276', hex: '#00000B', barcode: '0887452030614'}
+        '2059276': {name: Mars Black, number: '276', hex: '#00000B', barcode: '0887452030614', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHEMARSBLACK.png?v=1763129719&width=600}
         '2059279': {name: Sky Blue, number: '279', hex: '#007DB5', barcode: '0887452999614'}
         '2059316': {name: Phthalocyanine Blue Green Shade, number: '316', hex: '#11367E', barcode: '0887452999645'}
         '2059320': {name: Prussian Blue Hue, number: '320', hex: '#121761', barcode: '0887452999652'}
-        '2059330': {name: Raw Sienna, number: '330', hex: '#98471D', barcode: '0887452999782'}
+        '2059330': {name: Raw Sienna, number: '330', hex: '#98471D', barcode: '0887452999782', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHERAWSIENNA.png?v=1763129713&width=600}
         '887452999768': {name: Raw Umber, number: '331', hex: '#4A341A', barcode: '0887452999768'}
         '2059335': {name: Red Oxide, number: '335', hex: '#B14735', barcode: '0887452999799'}
         '2059382': {name: Ultramarine Blue Red Shade, number: '382', hex: '#2F3795', barcode: '0887452999621'}
@@ -547,17 +548,17 @@ liquitex:
         '2059410': {name: Primary Yellow, number: '410', hex: '#FFDF01', barcode: '0887452999478'}
         '2059415': {name: Primary Red, number: '415', hex: '#EA1B34', barcode: '0887452999577'}
         '2059416': {name: Yellow Oxide, number: '416', hex: '#EAA837', barcode: '0887452999751'}
-        '2059420': {name: Primary Blue, number: '420', hex: '#0076BE', barcode: '0887452999676'}
+        '2059420': {name: Primary Blue, number: '420', hex: '#0076BE', barcode: '0887452999676', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHEPRIMARYBLUE.png?v=1763129715&width=600}
         '2059432': {name: Titanium White, number: '432', hex: '#FFFFFF', barcode: '0887452999409', metallic: false}
         '887452999423': {name: Unbleached Titanium, number: '434', hex: '#FEDFAE', barcode: '0887452999423', metallic: false}
         '2059450': {name: Emerald Green, number: '450', hex: '#008044', barcode: '0887452999690'}
         '2059470': {name: Cerulean Blue Hue, number: '470', hex: '#006FB9', barcode: '0887452999669'}
         '2059500': {name: Medium Magenta, number: '500', hex: '#CD4F9D', barcode: '0887452999539'}
-        '2059561': {name: Turquoise Deep, number: '561', hex: '#004650', barcode: '0887452999720'}
+        '2059561': {name: Turquoise Deep, number: '561', hex: '#004650', barcode: '0887452999720', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHETURQUOISEDEEP.png?v=1763129715&width=600}
         '2059590': {name: Brilliant Purple, number: '590', hex: '#6556A4', barcode: '0887452999607'}
         '2059599': {name: Neutral Gray 5, number: '599', hex: '#5E6367', barcode: '0887452999867'}
         '2059600': {name: Neutral Gray 7, number: '600', hex: '#ABAFAE', barcode: '0887452999874'}
-        '2059660': {name: Bright Aqua Green, number: '660', hex: '#00B8AF', barcode: '0887452999713'}
+        '2059660': {name: Bright Aqua Green, number: '660', hex: '#00B8AF', barcode: '0887452999713', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHEBRIGHTAQUAGREEN.png?v=1763129715&width=600}
         '2059740': {name: Vivid Lime Green, number: '740', hex: '#98CE77', barcode: '0887452999683'}
         '2059770': {name: Light Blue Permanent, number: '770', hex: '#63CDF3', barcode: '0887452999638'}
         '2059810': {name: Light Pink, number: '810', hex: '#FABEAD', barcode: '0887452999522'}
@@ -565,16 +566,16 @@ liquitex:
         '2059890': {name: Cadmium-Free Yellow Medium, number: '890', hex: '#FFD80A', barcode: '0887452999461'}
         '2059891': {name: Cadmium-Free Yellow Deep, number: '891', hex: '#F9A31B', barcode: '0887452999447'}
         '2059892': {name: Cadmium-Free Orange, number: '892', hex: '#F6934D', barcode: '0887452999492'}
-        '2059893': {name: Cadmium-Free Red Light, number: '893', hex: '#F0523E', barcode: '0887452999553'}
+        '2059893': {name: Cadmium-Free Red Light, number: '893', hex: '#F0523E', barcode: '0887452999553', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHECADMIUMFREEREDLIGHT.png?v=1763129717&width=600}
         '2059894': {name: Cadmium-Free Red Medium, number: '894', hex: '#EE2A2B', barcode: '0887452999508'}
         '2059895': {name: Cadmium-Free Red Deep, number: '895', hex: '#CD123D', barcode: '0887452999560'}
         '2059905': {name: Scarlet, number: '905', hex: '#EF4639', barcode: '0887452999515'}
-        '2059981': {name: Fluorescent Yellow, number: '981', barcode: '0887452999812'}
-        '2059982': {name: Fluorescent Orange, number: '982', barcode: '0887452999836'}
-        '2059983': {name: Fluorescent Red, number: '983', barcode: '0887452999843'}
-        '2059985': {name: Fluorescent Green, number: '985', barcode: '0887452999829'}
-        '2059986': {name: Fluorescent Violet, number: '986', barcode: '0887452999850'}
-        '2059987': {name: Fluorescent Opera Pink, number: '987', barcode: '0887452999805'}
+        '2059981': {name: Fluorescent Yellow, number: '981', barcode: '0887452999812', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHEFLUORESCENTYELLOW.png?v=1763129713&width=600}
+        '2059982': {name: Fluorescent Orange, number: '982', barcode: '0887452999836', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHEFLUORESCENTORANGE.png?v=1763129713&width=600}
+        '2059983': {name: Fluorescent Red, number: '983', barcode: '0887452999843', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHEFLUORESCENTRED_246432f2-b697-4458-97c5-6ad46192969c.png?v=1763129796&width=600}
+        '2059985': {name: Fluorescent Green, number: '985', barcode: '0887452999829', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHEFLUORESCENTGREEN.png?v=1763129713&width=600}
+        '2059986': {name: Fluorescent Violet, number: '986', barcode: '0887452999850', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHEFLUORESCENTVIOLET.png?v=1763129713&width=600}
+        '2059987': {name: Fluorescent Opera Pink, number: '987', barcode: '0887452999805', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/LQXACRYLICGOUACHEFLUORESCENTOPERAPINK.png?v=1763129713&width=600}
     - set: Professional Acrylic Marker
       container: marker
       paints:
@@ -587,23 +588,23 @@ liquitex:
         '4620169': {name: Cobalt Turquoise Hue, number: '169', hex: '#008084', barcode: '0887452000808'}
         '4620186': {name: Dioxazine Purple, number: '186', hex: '#1F0351', barcode: '0887452000693'}
         '4620224': {name: 'Hooker''s Green Hue Permanent', number: '224', hex: '#00301B', barcode: '0887452000853'}
-        '4620237': {name: Iridescent Antique Gold, number: '237', barcode: '0887452001027', metallic: true}
-        '4620239': {name: Iridescent Rich Silver, number: '239', barcode: '0887452001010', metallic: true}
+        '4620237': {name: Iridescent Antique Gold, number: '237', barcode: '0887452001027', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71635.jpg?v=1762458469&width=600}
+        '4620239': {name: Iridescent Rich Silver, number: '239', barcode: '0887452001010', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71612.jpg?v=1762458469&width=600}
         '4620311': {name: Cadmium Red Deep Hue, number: '311', hex: '#7C0A2C', barcode: '0887452000655'}
         '4620312': {name: Light Green Permanent, number: '312', hex: '#08AE5F', barcode: '0887452000839'}
         '4620316': {name: Phthalocyanine Blue Green Shade, number: '316', hex: '#003B71', barcode: '0887452000778'}
         '4620317': {name: Phthalocyanine Green Blue Shade, number: '317', hex: '#003B25', barcode: '0887452000815'}
         '4620320': {name: Prussian Blue Hue, number: '320', hex: '#052B6C', barcode: '0887452000785'}
         '4620330': {name: Raw Sienna, number: '330', hex: '#964D11', barcode: '0887452000907'}
-        '4620331': {name: Raw Umber, number: '331', hex: '#4D2200', barcode: '0887452000938'}
+        '4620331': {name: Raw Umber, number: '331', hex: '#4D2200', barcode: '0887452000938', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71640.jpg?v=1762458463&width=600}
         '4620337': {name: Carbon Black, number: '337', hex: '#231F20', barcode: '0887452001003'}
         '4620381': {name: Cobalt Blue Hue, number: '381', hex: '#335CAA', barcode: '0887452000730'}
         '4620412': {name: Yellow Medium Azo, number: '412', hex: '#FFF101', barcode: '0887452000600'}
         '4620416': {name: Yellow Oxide, number: '416', hex: '#DB8D15', barcode: '0887452000884'}
         '4620432': {name: Titanium White, number: '432', hex: '#FFFFFF', barcode: '0887452000990', metallic: false}
         '4620434': {name: Unbleached Titanium, number: '434', hex: '#F9DBBB', barcode: '0887452000976', metallic: false}
-        '4620436': {name: Parchment, number: '436', hex: '#D5DCB9', barcode: '0887452000983'}
-        '4620450': {name: Emerald Green, number: '450', hex: '#008942', barcode: '0887452000822'}
+        '4620436': {name: Parchment, number: '436', hex: '#D5DCB9', barcode: '0887452000983', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71638.jpg?v=1762458466&width=600}
+        '4620450': {name: Emerald Green, number: '450', hex: '#008942', barcode: '0887452000822', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71606.jpg?v=1762458456&width=600}
         '4620470': {name: Cerulean Blue Hue, number: '470', hex: '#126DB7', barcode: '0887452000747'}
         '4620500': {name: Medium Magenta, number: '500', hex: '#C12892', barcode: '0887452000686'}
         '4620510': {name: Cadmium Red Light Hue, number: '510', hex: '#EF5045', barcode: '0887452000631'}
@@ -612,22 +613,22 @@ liquitex:
         '4620570': {name: Brilliant Blue, number: '570', hex: '#009DDC', barcode: '0887452000754'}
         '4620590': {name: Brilliant Purple, number: '590', hex: '#6D5EA9', barcode: '0887452000709'}
         '4620601': {name: Naples Yellow Hue, number: '601', hex: '#EDAC64', barcode: '0887452000877'}
-        '4620660': {name: Bright Aqua Green, number: '660', hex: '#11B9A1', barcode: '0887452000792'}
+        '4620660': {name: Bright Aqua Green, number: '660', hex: '#11B9A1', barcode: '0887452000792', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71594.jpg?v=1762458453&width=600}
         '4620680': {name: Light Blue Violet, number: '680', hex: '#537ABE', barcode: '0887452000723'}
-        '4620720': {name: Cadmium Orange Hue, number: '720', hex: '#F7951D', barcode: '0887452000624'}
+        '4620720': {name: Cadmium Orange Hue, number: '720', hex: '#F7951D', barcode: '0887452000624', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71598.jpg?v=1762458441&width=600}
         '4620740': {name: Vivid Lime Green, number: '740', hex: '#6DBF5D', barcode: '0887452000846'}
         '4627599': {name: Neutral Gray 7, number: '7599', hex: '#C5CED3', barcode: '0887452000952'}
         '4620770': {name: Light Blue Permanent, number: '770', hex: '#61CBE6', barcode: '0887452000761'}
-        '4620790': {name: Light Violet, number: '790', hex: '#9B8FC4', barcode: '0887452000716'}
+        '4620790': {name: Light Violet, number: '790', hex: '#9B8FC4', barcode: '0887452000716', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71637.jpg?v=1762458447&width=600}
         '4620810': {name: Light Pink, number: '810', hex: '#FCD4C3', barcode: '0887452000679'}
-        '4620830': {name: Cadmium Yellow Medium Hue, number: '830', hex: '#FED41D', barcode: '0887452000594'}
+        '4620830': {name: Cadmium Yellow Medium Hue, number: '830', hex: '#FED41D', barcode: '0887452000594', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71602.jpg?v=1762458438&width=600}
         '4628599': {name: Neutral Gray 8, number: '8599', hex: '#D9DFDF', barcode: '0887452000969'}
-        '4620981': {name: Fluorescent Yellow, number: '981', barcode: '0887452001034'}
-        '4620982': {name: Fluorescent Orange, number: '982', barcode: '0887452001041'}
-        '4620983': {name: Fluorescent Red, number: '983', barcode: '0887452001058'}
-        '4620984': {name: Fluorescent Blue, number: '984', barcode: '0887452001089'}
-        '4620985': {name: Fluorescent Green, number: '985', barcode: '0887452001072'}
-        '4620987': {name: Fluorescent Pink, number: '987', barcode: '0887452001065'}
+        '4620981': {name: Fluorescent Yellow, number: '981', barcode: '0887452001034', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71610.jpg?v=1762458470&width=600}
+        '4620982': {name: Fluorescent Orange, number: '982', barcode: '0887452001041', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71608.jpg?v=1762458470&width=600}
+        '4620983': {name: Fluorescent Red, number: '983', barcode: '0887452001058', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71634.jpg?v=1762458472&width=600}
+        '4620984': {name: Fluorescent Blue, number: '984', barcode: '0887452001089', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71607.jpg?v=1762458473&width=600}
+        '4620985': {name: Fluorescent Green, number: '985', barcode: '0887452001072', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71633.jpg?v=1762458473&width=600}
+        '4620987': {name: Fluorescent Pink, number: '987', barcode: '0887452001065', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/71609.jpg?v=1762458472&width=600}
     - set: Professional Spray Paint
       volumeMl: 400
       container: spray
@@ -636,24 +637,24 @@ liquitex:
         '4450127': {name: Burnt Sienna, number: '0127', hex: '#701308', barcode: '0884955024454'}
         '4450128': {name: Burnt Umber, number: '0128', hex: '#410200', barcode: '0884955024485'}
         '4450151': {name: Cadmium Red Medium Hue, number: '0151', hex: '#EE2F41', barcode: '0884955023921'}
-        '4450159': {name: Cadmium Yellow Light Hue, number: '0159', hex: '#FFF101', barcode: '0884955023716'}
+        '4450159': {name: Cadmium Yellow Light Hue, number: '0159', hex: '#FFF101', barcode: '0884955023716', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/887452993346-LQX_SPRAY_PAINT_SWATCHES_-_159_-_CADMIUM_YELLOW_LIGHT_HUE.jpg?v=1762458365&width=600}
         '4450163': {name: Cadmium Yellow Deep Hue, number: '0163', hex: '#FDBE56', barcode: '0884955023808'}
         '4450166': {name: Chromium Oxide Green, number: '0166', hex: '#046C2F', barcode: '0884955024348'}
         '4450176': {name: Turquoise, number: '0176', hex: '#00657C', barcode: '0884955024201'}
         '4450186': {name: Dioxazine Purple, number: '0186', hex: '#1F0351', barcode: '0884955024041'}
         '4450224': {name: 'Hooker''s Green Hue Permanent', number: '0224', hex: '#00301B', barcode: '0884955024324'}
-        '4450237': {name: Iridescent Antique Gold, number: '0237', barcode: '0884955024638', metallic: true}
-        '4450239': {name: Iridescent Rich Silver, number: '0239', barcode: '0884955024621', metallic: true}
-        '4450260': {name: Transparent Black, number: '0260', hex: '#231F20', barcode: '0884955024690'}
+        '4450237': {name: Iridescent Antique Gold, number: '0237', barcode: '0884955024638', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/884955024638-LQX_SPRAY_PAINT_SWATCHES_-_237_-_IRIDESCENT_ANTIQUE_GOLD.jpg?v=1762458430&width=600}
+        '4450239': {name: Iridescent Rich Silver, number: '0239', barcode: '0884955024621', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/884955024621-LQX_SPRAY_PAINT_SWATCHES_-_239_-_IRIDESCENT_RICH_SILVER.jpg?v=1762458430&width=600}
+        '4450260': {name: Transparent Black, number: '0260', hex: '#231F20', barcode: '0884955024690', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/72431.jpg?v=1762458434&width=600}
         '4450311': {name: Cadmium Red Deep Hue, number: '0311', hex: '#7C0A2C', barcode: '0884955023969'}
         '4450316': {name: Phthalocyanine Blue Green Shade, number: '0316', hex: '#003B71', barcode: '0884955024164'}
-        '4450320': {name: Prussian Blue Hue, number: '0320', hex: '#052B6C', barcode: '0884955024157'}
+        '4450320': {name: Prussian Blue Hue, number: '0320', hex: '#052B6C', barcode: '0884955024157', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/884955024157-LQX_SPRAY_PAINT_SWATCHES_-_320_-_PRUSSIAN_BLUE_HUE.jpg?v=1762458395&width=600}
         '4450330': {name: Raw Sienna, number: '0330', hex: '#9D5F2C', barcode: '0884955024423'}
         '4450331': {name: Raw Umber, number: '0331', hex: '#4D2200', barcode: '0884955024515'}
         '4450337': {name: Carbon Black, number: '0337', hex: '#231F20', barcode: '0884955024546'}
-        '4450381': {name: Cobalt Blue Hue, number: '0381', hex: '#335CAA', barcode: '0884955024089'}
+        '4450381': {name: Cobalt Blue Hue, number: '0381', hex: '#335CAA', barcode: '0884955024089', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/884955024089-LQX_SPRAY_PAINT_SWATCHES_-_381_-_COBALT_BLUE_HUE.jpg?v=1762458390&width=600}
         '4450412': {name: Yellow Medium Azo, number: '0412', hex: '#FFF101', barcode: '0884955023754'}
-        '4450416': {name: Yellow Oxide, number: '0416', hex: '#DB8D15', barcode: '0884955024409'}
+        '4450416': {name: Yellow Oxide, number: '0416', hex: '#DB8D15', barcode: '0884955024409', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/884955024409-LQX_SPRAY_PAINT_SWATCHES_-_416_-_YELLOW_OXIDE.jpg?v=1762458414&width=600}
         '4450430': {name: Transparent Mixing White, number: '0430', hex: '#FFFFFF', barcode: '0884955024706'}
         '4450432': {name: Titanium White, number: '0432', hex: '#FFFFFF', barcode: '0884955024591', metallic: false}
         '4450434': {name: Unbleached Titanium, number: '0434', hex: '#DAC192', barcode: '0884955024614', metallic: false}
@@ -662,21 +663,21 @@ liquitex:
         '4450470': {name: Cerulean Blue Hue, number: '0470', hex: '#126DB7', barcode: '0884955024225'}
         '4450500': {name: Medium Magenta, number: '0500', hex: '#C12892', barcode: '0884955024034'}
         '4450510': {name: Cadmium Red Light Hue, number: '0510', hex: '#EF5045', barcode: '0884955023884'}
-        '4450570': {name: Brilliant Blue, number: '0570', hex: '#009DDC', barcode: '0884955024232'}
+        '4450570': {name: Brilliant Blue, number: '0570', hex: '#009DDC', barcode: '0884955024232', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/884955024232-LQX_SPRAY_PAINT_SWATCHES_-_570_-_BRILLIANT_BLUE.jpg?v=1762458400&width=600}
         '4450590': {name: Brilliant Purple, number: '0590', hex: '#6D5EA9', barcode: '0884955024065'}
-        '4450720': {name: Cadmium Orange Hue, number: '0720', hex: '#F7951D', barcode: '0884955023846'}
+        '4450720': {name: Cadmium Orange Hue, number: '0720', hex: '#F7951D', barcode: '0884955023846', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/884955023846-LQX_SPRAY_PAINT_SWATCHES_-_720_-_CADMIUM_ORANGE_HUE.jpg?v=1762458374&width=600}
         '4450740': {name: Vivid Lime Green, number: '0740', hex: '#6DBF5D', barcode: '0884955024300'}
         '4450830': {name: Cadmium Yellow Medium Hue, number: '0830', hex: '#FED41D', barcode: '0884955023761'}
         '4450840': {name: Brilliant Yellow Green, number: '0840', hex: '#ACD58D', barcode: '0884955024317'}
-        '4450981': {name: Fluorescent Yellow, number: '0981', barcode: '0884955024669'}
-        '4450982': {name: Fluorescent Orange, number: '0982', barcode: '0884955024652'}
-        '4450983': {name: Fluorescent Red, number: '0983', barcode: '0884955024645'}
-        '4450984': {name: Fluorescent Blue, number: '0984', barcode: '0884955024683'}
-        '4450985': {name: Fluorescent Green, number: '0985', barcode: '0884955024676'}
+        '4450981': {name: Fluorescent Yellow, number: '0981', barcode: '0884955024669', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/884955024669-LQX_SPRAY_PAINT_SWATCHES_-_981_-_FLUORESCENT_YELLOW.jpg?v=1762458432&width=600}
+        '4450982': {name: Fluorescent Orange, number: '0982', barcode: '0884955024652', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/884955024652-LQX_SPRAY_PAINT_SWATCHES_-_982_-_FLUORESCENT_ORANGE.jpg?v=1762458431&width=600}
+        '4450983': {name: Fluorescent Red, number: '0983', barcode: '0884955024645', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/884955024645-LQX_SPRAY_PAINT_SWATCHES_-_983_-_FLUORESCENT_RED.jpg?v=1762458431&width=600}
+        '4450984': {name: Fluorescent Blue, number: '0984', barcode: '0884955024683', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/884955024683-LQX_SPRAY_PAINT_SWATCHES_-_984_-_FLUORESCENT_BLUE.jpg?v=1762458434&width=600}
+        '4450985': {name: Fluorescent Green, number: '0985', barcode: '0884955024676', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/884955024676-LQX_SPRAY_PAINT_SWATCHES_-_985_-_FLUORESCENT_GREEN.jpg?v=1762458433&width=600}
         '884955023822': {name: Cadmium Yellow Deep Hue 1, number: '1163', hex: '#866514', barcode: '0884955023822'}
         '4452720': {name: Cadmium Orange Hue 2, number: '2720', hex: '#EC6A20', barcode: '0884955023853'}
         '4453599': {name: Neutral Gray 3, number: '3599', hex: '#323640', barcode: '0884955024553'}
-        '4455599': {name: Neutral Gray 5, number: '5599', hex: '#7A7C7F', barcode: '0884955024560'}
+        '4455599': {name: Neutral Gray 5, number: '5599', hex: '#7A7C7F', barcode: '0884955024560', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/884955024560-LQX_SPRAY_PAINT_SWATCHES_-_599_-_NEUTRAL_GREY_5.jpg?v=1762458425&width=600}
         '4456114': {name: Quinacridone Magenta 6, number: '6114', hex: '#E69AC3', barcode: '0884955024003'}
         '4456470': {name: Cerulean Blue Hue 6, number: '6470', hex: '#26BFF0', barcode: '0884955024218'}
         '4457317': {name: Phthalocyanine Green 7 Blue Shade, number: '7317', hex: '#7BCBBE', barcode: '0884955024256'}
@@ -690,104 +691,104 @@ liquitex:
       volumeMl: 75
       container: tube
       paints:
-        '887452060420': {name: Quinacridone Crimson, number: '110', barcode: '0887452060420'}
-        '887452060116': {name: Alizarin Crimson Hue Permanent, number: '116', barcode: '0887452060116'}
-        '887452060147': {name: Burnt Sienna, number: '127', barcode: '0887452060147'}
-        '887452060154': {name: Burnt Umber, number: '128', barcode: '0887452060154'}
-        '887452060307': {name: Light Bismuth Yellow, number: '156', barcode: '0887452060307'}
-        '887452060239': {name: Chromium Oxide Green, number: '166', barcode: '0887452060239'}
-        '887452060246': {name: Dioxazine Purple, number: '186', barcode: '0887452060246'}
-        '887452060260': {name: 'Hooker''s Green Hue Permanent', number: '224', barcode: '0887452060260'}
-        '887452060277': {name: Iridescent Bright Gold, number: '234', barcode: '0887452060277', metallic: true}
-        '887452060284': {name: Iridescent Bright Silver, number: '236', barcode: '0887452060284', metallic: true}
-        '887452060338': {name: Mars Black, number: '276', barcode: '0887452060338'}
-        '887452060352': {name: Naphthol Crimson, number: '292', barcode: '0887452060352'}
-        '887452060376': {name: 'Payne''s Gray', number: '310', barcode: '0887452060376'}
-        '887452060383': {name: Phthalocyanine Blue Green Shade, number: '316', barcode: '0887452060383'}
-        '887452060390': {name: Phthalocyanine Green Blue Shade, number: '317', barcode: '0887452060390'}
-        '887452060406': {name: Prussian Blue Hue, number: '320', barcode: '0887452060406'}
-        '887452060413': {name: Pyrrole Orange, number: '323', barcode: '0887452060413'}
-        '887452060437': {name: Raw Sienna, number: '330', barcode: '0887452060437'}
-        '887452060444': {name: Raw Umber, number: '331', barcode: '0887452060444'}
-        '887452060291': {name: Lamp Black, number: '336', barcode: '0887452060291'}
-        '887452060482': {name: Ultramarine Blue Red Shade, number: '382', barcode: '0887452060482'}
-        '887452060505': {name: Yellow Light Hansa, number: '411', barcode: '0887452060505'}
-        '887452060512': {name: Yellow Medium Azo, number: '412', barcode: '0887452060512'}
-        '887452060529': {name: Yellow Oxide, number: '416', barcode: '0887452060529'}
-        '887452060475': {name: Transparent Mixing White, number: '430', barcode: '0887452060475'}
-        '887452060468': {name: Titanium White, number: '432', barcode: '0887452060468', metallic: false}
-        '887452060499': {name: Unbleached Titanium, number: '434', barcode: '0887452060499', metallic: false}
-        '887452060253': {name: Emerald Green, number: '450', barcode: '0887452060253'}
-        '887452060222': {name: Cerulean Blue Hue, number: '470', barcode: '0887452060222'}
-        '887452060345': {name: Medium Magenta, number: '500', barcode: '0887452060345'}
-        '887452060130': {name: Brilliant Blue, number: '570', barcode: '0887452060130'}
-        '887452060369': {name: Naples Yellow Hue, number: '601', barcode: '0887452060369'}
-        '887452060123': {name: Bright Aqua Green, number: '660', barcode: '0887452060123'}
-        '887452060314': {name: Light Blue Permanent, number: '770', barcode: '0887452060314'}
-        '887452060321': {name: Light Pink, number: '810', barcode: '0887452060321'}
-        '887452060208': {name: Cadmium-Free Yellow Light, number: '889', barcode: '0887452060208'}
-        '887452060215': {name: Cadmium-Free Yellow Medium, number: '890', barcode: '0887452060215'}
-        '887452060178': {name: Cadmium-Free Orange, number: '892', barcode: '0887452060178'}
-        '887452060185': {name: Cadmium-Free Red Light, number: '893', barcode: '0887452060185'}
-        '887452060192': {name: Cadmium-Free Red Medium, number: '894', barcode: '0887452060192'}
+        '887452060420': {name: Quinacridone Crimson, number: '110', barcode: '0887452060420', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135785.jpg?v=1762459047&width=600}
+        '887452060116': {name: Alizarin Crimson Hue Permanent, number: '116', barcode: '0887452060116', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135760.jpg?v=1762459025&width=600}
+        '887452060147': {name: Burnt Sienna, number: '127', barcode: '0887452060147', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135763.jpg?v=1762459028&width=600}
+        '887452060154': {name: Burnt Umber, number: '128', barcode: '0887452060154', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135764.jpg?v=1762459028&width=600}
+        '887452060307': {name: Light Bismuth Yellow, number: '156', barcode: '0887452060307', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135773.jpg?v=1762459038&width=600}
+        '887452060239': {name: Chromium Oxide Green, number: '166', barcode: '0887452060239', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135766.jpg?v=1762459034&width=600}
+        '887452060246': {name: Dioxazine Purple, number: '186', barcode: '0887452060246', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135767.jpg?v=1762459034&width=600}
+        '887452060260': {name: 'Hooker''s Green Hue Permanent', number: '224', barcode: '0887452060260', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135769.jpg?v=1762459036&width=600}
+        '887452060277': {name: Iridescent Bright Gold, number: '234', barcode: '0887452060277', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135770.jpg?v=1762459037&width=600}
+        '887452060284': {name: Iridescent Bright Silver, number: '236', barcode: '0887452060284', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135771.jpg?v=1762459037&width=600}
+        '887452060338': {name: Mars Black, number: '276', barcode: '0887452060338', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135776.jpg?v=1762459041&width=600}
+        '887452060352': {name: Naphthol Crimson, number: '292', barcode: '0887452060352', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135778.jpg?v=1762459043&width=600}
+        '887452060376': {name: 'Payne''s Gray', number: '310', barcode: '0887452060376', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135780.jpg?v=1762459044&width=600}
+        '887452060383': {name: Phthalocyanine Blue Green Shade, number: '316', barcode: '0887452060383', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135781.jpg?v=1762459044&width=600}
+        '887452060390': {name: Phthalocyanine Green Blue Shade, number: '317', barcode: '0887452060390', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135782.jpg?v=1762459046&width=600}
+        '887452060406': {name: Prussian Blue Hue, number: '320', barcode: '0887452060406', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135783.jpg?v=1762459046&width=600}
+        '887452060413': {name: Pyrrole Orange, number: '323', barcode: '0887452060413', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135784.jpg?v=1762459047&width=600}
+        '887452060437': {name: Raw Sienna, number: '330', barcode: '0887452060437', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135786.jpg?v=1762459048&width=600}
+        '887452060444': {name: Raw Umber, number: '331', barcode: '0887452060444', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135787.jpg?v=1762459048&width=600}
+        '887452060291': {name: Lamp Black, number: '336', barcode: '0887452060291', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135772.jpg?v=1762459039&width=600}
+        '887452060482': {name: Ultramarine Blue Red Shade, number: '382', barcode: '0887452060482', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135790.jpg?v=1762459051&width=600}
+        '887452060505': {name: Yellow Light Hansa, number: '411', barcode: '0887452060505', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135792.jpg?v=1762459053&width=600}
+        '887452060512': {name: Yellow Medium Azo, number: '412', barcode: '0887452060512', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135793.jpg?v=1762459053&width=600}
+        '887452060529': {name: Yellow Oxide, number: '416', barcode: '0887452060529', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135794.jpg?v=1762459054&width=600}
+        '887452060475': {name: Transparent Mixing White, number: '430', barcode: '0887452060475', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135789.jpg?v=1762459050&width=600}
+        '887452060468': {name: Titanium White, number: '432', barcode: '0887452060468', metallic: false, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135788.jpg?v=1762459050&width=600}
+        '887452060499': {name: Unbleached Titanium, number: '434', barcode: '0887452060499', metallic: false, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135791.jpg?v=1762459051&width=600}
+        '887452060253': {name: Emerald Green, number: '450', barcode: '0887452060253', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135768.jpg?v=1762459036&width=600}
+        '887452060222': {name: Cerulean Blue Hue, number: '470', barcode: '0887452060222', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135765.jpg?v=1762459033&width=600}
+        '887452060345': {name: Medium Magenta, number: '500', barcode: '0887452060345', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135777.jpg?v=1762459041&width=600}
+        '887452060130': {name: Brilliant Blue, number: '570', barcode: '0887452060130', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135762.jpg?v=1762459026&width=600}
+        '887452060369': {name: Naples Yellow Hue, number: '601', barcode: '0887452060369', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135779.jpg?v=1762459043&width=600}
+        '887452060123': {name: Bright Aqua Green, number: '660', barcode: '0887452060123', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135761.jpg?v=1762459026&width=600}
+        '887452060314': {name: Light Blue Permanent, number: '770', barcode: '0887452060314', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135774.jpg?v=1762459040&width=600}
+        '887452060321': {name: Light Pink, number: '810', barcode: '0887452060321', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135775.jpg?v=1762459040&width=600}
+        '887452060208': {name: Cadmium-Free Yellow Light, number: '889', barcode: '0887452060208', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135798.jpg?v=1762459031&width=600}
+        '887452060215': {name: Cadmium-Free Yellow Medium, number: '890', barcode: '0887452060215', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135799.jpg?v=1762459033&width=600}
+        '887452060178': {name: Cadmium-Free Orange, number: '892', barcode: '0887452060178', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135795.jpg?v=1762459029&width=600}
+        '887452060185': {name: Cadmium-Free Red Light, number: '893', barcode: '0887452060185', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135796.jpg?v=1762459029&width=600}
+        '887452060192': {name: Cadmium-Free Red Medium, number: '894', barcode: '0887452060192', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/135797.jpg?v=1762459031&width=600}
     - set: Liquitex Marker
       container: marker
       paints:
-      - {name: Aqua, hex: '#00B485', barcode: '0887452065111'}
+      - {name: Aqua, hex: '#00B485', barcode: '0887452065111', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/152880.jpg?v=1773142826&width=600}
       - {name: Black, hex: '#343434', barcode: '0887452065418'}
       - {name: Blue Gray, hex: '#497170', barcode: '0887452065135'}
       - {name: Bright Pink, hex: '#FF6192', barcode: '0887452065470'}
       - {name: Bright Yellow, hex: '#FFD401', barcode: '0887452065463'}
       - {name: Brown, hex: '#C16C29', barcode: '0887452065531'}
       - {name: Coral, hex: '#FFA779', barcode: '0887452065364'}
-      - {name: Dark Blue, hex: '#394A82', barcode: '0887452065036'}
+      - {name: Dark Blue, hex: '#394A82', barcode: '0887452065036', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/152887_5069af66-6489-4bd8-96dd-f520ddba1a48.jpg?v=1773142109&width=600}
       - {name: Dark Olive, hex: '#52883D', barcode: '0887452065067'}
       - {name: Dusty Rose, hex: '#FEB4A7', barcode: '0887452065357'}
       - {name: Fuchsia, hex: '#E775A6', barcode: '0887452065326'}
       - {name: Grape, hex: '#7B387B', barcode: '0887452065401'}
       - {name: Grass Green, hex: '#88D14B', barcode: '0887452065098'}
       - {name: Gray, hex: '#97A1A0', barcode: '0887452065296'}
-      - {name: Green, hex: '#06A64E', barcode: '0887452065050'}
+      - {name: Green, hex: '#06A64E', barcode: '0887452065050', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/152877.jpg?v=1773141447&width=600}
       - {name: Khaki, hex: '#FBC751', barcode: '0887452065456'}
       - {name: Lavender, hex: '#B986BE', barcode: '0887452065371'}
       - {name: Light Blue, hex: '#7ECEF3', barcode: '0887452065012'}
       - {name: Light Green, hex: '#7BD36D', barcode: '0887452065081'}
       - {name: Light Orange, hex: '#FF8546', barcode: '0887452065487'}
-      - {name: Lilac, barcode: '0887452065388'}
+      - {name: Lilac, barcode: '0887452065388', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/152888.jpg?v=1773143696&width=600}
       - {name: Metallic Aqua, hex: '#088563', barcode: '0887452065241', metallic: true}
-      - {name: Metallic Blue, hex: '#38628C', barcode: '0887452065197', metallic: true}
+      - {name: Metallic Blue, hex: '#38628C', barcode: '0887452065197', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/152852.jpg?v=1773143185&width=600}
       - {name: Metallic Burnt Orange, hex: '#CD6B2E', barcode: '0887452065227', metallic: true}
       - {name: Metallic Champagne Gold, hex: '#B99E57', barcode: '0887452065166', metallic: true}
       - {name: Metallic Copper, hex: '#AC6E49', barcode: '0887452065173', metallic: true}
       - {name: Metallic Gold, hex: '#CDAD32', barcode: '0887452065159', metallic: true}
-      - {name: Metallic Green, barcode: '0887452065258', metallic: true}
+      - {name: Metallic Green, barcode: '0887452065258', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/152849.jpg?v=1773150450&width=600}
       - {name: Metallic Indigo, hex: '#433D79', barcode: '0887452065203', metallic: true}
-      - {name: Metallic Light Green, barcode: '0887452065265', metallic: true}
+      - {name: Metallic Light Green, barcode: '0887452065265', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/152848.jpg?v=1773151145&width=600}
       - {name: Metallic Mauve, hex: '#AB4D68', barcode: '0887452065272', metallic: true}
-      - {name: Metallic Purple, barcode: '0887452065234', metallic: true}
-      - {name: Metallic Rose, hex: '#AC5249', barcode: '0887452065180', metallic: true}
+      - {name: Metallic Purple, barcode: '0887452065234', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/152854.jpg?v=1773142085&width=600}
+      - {name: Metallic Rose, hex: '#AC5249', barcode: '0887452065180', metallic: true, imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/152856.jpg?v=1773143163&width=600}
       - {name: Metallic Silver, hex: '#B3AFAE', barcode: '0887452065210', metallic: true}
       - {name: Metallic Teal, hex: '#017783', barcode: '0887452065289', metallic: true}
       - {name: Mint, hex: '#55D28E', barcode: '0887452065128'}
       - {name: Mocha, hex: '#7C5F4F', barcode: '0887452065524'}
       - {name: Orange, hex: '#FE8127', barcode: '0887452065494'}
       - {name: Peach, hex: '#FEA78C', barcode: '0887452065500'}
-      - {name: Pink, hex: '#FC869E', barcode: '0887452065333'}
+      - {name: Pink, hex: '#FC869E', barcode: '0887452065333', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/152896.jpg?v=1773142683&width=600}
       - {name: Purple, hex: '#795696', barcode: '0887452065395'}
       - {name: Red, hex: '#ED4224', barcode: '0887452065302'}
       - {name: Rose Red, hex: '#95506D', barcode: '0887452065340'}
       - {name: Royal Blue, hex: '#2D7CC1', barcode: '0887452064985'}
       - {name: Sapphire, hex: '#1D57A0', barcode: '0887452065029'}
       - {name: Scarlet, hex: '#E13447', barcode: '0887452065319'}
-      - {name: Sky Blue, hex: '#2E90CF', barcode: '0887452065005'}
+      - {name: Sky Blue, hex: '#2E90CF', barcode: '0887452065005', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/152884.jpg?v=1773144037&width=600}
       - {name: Slate Gray, hex: '#485B61', barcode: '0887452065142'}
       - {name: Stone Gray, hex: '#636051', barcode: '0887452065043'}
-      - {name: Tan, barcode: '0887452065432'}
+      - {name: Tan, barcode: '0887452065432', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/152873_3e34b6ba-ce77-4ef4-ab10-6eddd53962b5.jpg?v=1772806866&width=600}
       - {name: Taupe, hex: '#B9A479', barcode: '0887452065555'}
       - {name: Teal, hex: '#1C8870', barcode: '0887452065074'}
       - {name: Terracotta, hex: '#E4956C', barcode: '0887452065548'}
       - {name: Toffee, hex: '#99553E', barcode: '0887452065517'}
-      - {name: Turquoise, hex: '#007994', barcode: '0887452064992'}
+      - {name: Turquoise, hex: '#007994', barcode: '0887452064992', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/152882.jpg?v=1773142423&width=600}
       - {name: Vivid Green, hex: '#B4DF51', barcode: '0887452065104'}
       - {name: White, hex: '#FFFFFF', barcode: '0887452065425'}
       - {name: Yellow, hex: '#FFE700', barcode: '0887452065449'}
@@ -795,18 +796,18 @@ liquitex:
       volumeMl: 59
       container: tube
       paints:
-      - {name: Acid, barcode: '0887452065746'}
-      - {name: Attack, barcode: '0887452065760'}
-      - {name: Brat, barcode: '0887452065807'}
-      - {name: Ghost, barcode: '0887452065784'}
-      - {name: Grot, barcode: '0887452065753'}
-      - {name: Miller, barcode: '0887452065692'}
-      - {name: Riot, barcode: '0887452065739'}
-      - {name: Rogue, barcode: '0887452065708'}
-      - {name: Stash, barcode: '0887452065777'}
-      - {name: Surge, barcode: '0887452065791'}
-      - {name: Tonic, barcode: '0887452065722'}
-      - {name: Wild, barcode: '0887452065715'}
+      - {name: Acid, barcode: '0887452065746', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/149078.jpg?v=1762461508&width=600}
+      - {name: Attack, barcode: '0887452065760', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/149081.jpg?v=1762461510&width=600}
+      - {name: Brat, barcode: '0887452065807', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/149084.jpg?v=1762461513&width=600}
+      - {name: Ghost, barcode: '0887452065784', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/149087.jpg?v=1762461511&width=600}
+      - {name: Grot, barcode: '0887452065753', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/149090.jpg?v=1762461509&width=600}
+      - {name: Miller, barcode: '0887452065692', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/149093.jpg?v=1762461504&width=600}
+      - {name: Riot, barcode: '0887452065739', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/149096.jpg?v=1762461507&width=600}
+      - {name: Rogue, barcode: '0887452065708', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/149110.jpg?v=1762461506&width=600}
+      - {name: Stash, barcode: '0887452065777', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/149113.jpg?v=1762461510&width=600}
+      - {name: Surge, barcode: '0887452065791', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/149117.jpg?v=1762461512&width=600}
+      - {name: Tonic, barcode: '0887452065722', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/149121.jpg?v=1762461507&width=600}
+      - {name: Wild, barcode: '0887452065715', imageUrl: https://cdn.shopify.com/s/files/1/0787/6971/7523/files/149127.jpg?v=1762461506&width=600}
     - set: Professional Gesso
       volumeMl: 237
       container: jar
