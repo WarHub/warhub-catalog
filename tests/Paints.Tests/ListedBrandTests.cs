@@ -583,6 +583,19 @@ public class ListedBrandTests
     }
 
     [Fact]
+    public void The_paints_of_a_range_that_comes_in_boxes_are_not_sold_alone()
+    {
+        var small = new Small
+        {
+            Maker = "barcodeBlock: '9900000'\nbarcodeCodes: '.*'", Upstream = ["Red|1001|Boxed|#FF0000", "Pink|1003|Base|#FF00FF"],
+            Additions = "[{name: Blue, set: Boxed, productCode: '1002', soldSeparately: true, source: mfr-acme, sourceUrl: https://a}]",
+        };
+        Assert.Equal((false, null), (small["acme/red"].SoldSeparately, small["acme/red"].Ean));
+        Assert.Equal((true, "9900000010027"), (small["acme/blue"].SoldSeparately, small["acme/blue"].Ean)); // the maker says more of this one
+        Assert.Equal((null, "9900000010034"), (small["acme/pink"].SoldSeparately, small["acme/pink"].Ean));
+    }
+
+    [Fact]
     public void A_colour_from_a_chart_fills_what_is_empty()
     {
         const string Rest = "chart: c, source: s, confidence: high";

@@ -122,7 +122,8 @@ internal static class ListedBrand
         var paint = draft.Paint;
         var range = Kinds.RangeOf(brand.Maker, paint);
         // A paint that is only sold in a box has no barcode, and one that got another label left its number to that.
-        var hasOwn = paint.SoldSeparately != false && draft.Decision?.SupersededBy is null;
+        var soldSeparately = paint.SoldSeparately ?? (range?.OnlyInBoxes == true ? false : null);
+        var hasOwn = soldSeparately != false && draft.Decision?.SupersededBy is null;
         var ean = (hasOwn ? brand.Maker.UnstatedBarcodeOf(paint.ProductCode) : null) ?? paint.Ean ?? entry?.Ean;
         // One date is true of all prices, so they come from one place.
         var priced = paint.PriceDate is null ? entry : null;
@@ -142,6 +143,7 @@ internal static class ListedBrand
             PriceUsd = paint.PriceUsd ?? priced?.PriceUsd,
             PriceEur = paint.PriceEur ?? priced?.PriceEur,
             PriceDate = paint.PriceDate ?? priced?.PriceDate,
+            SoldSeparately = soldSeparately,
             SupersededBy = paint.SupersededBy ?? entry?.SupersededBy,
             Details = paint.Details.Holding(contents),
         });
