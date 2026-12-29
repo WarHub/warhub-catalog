@@ -39,7 +39,6 @@ internal sealed class Brand
     public IReadOnlyDictionary<PaintKey, PaintOverride> Overrides => Of(inputs.Overrides.Brands, ReadOnlyDictionary<PaintKey, PaintOverride>.Empty);
     public Renames Aliases => Of(inputs.Overrides.Aliases, new([]));
     public IReadOnlySet<RecordKey> Retracted => Of(inputs.Overrides.Retract, ReadOnlySet<RecordKey>.Empty);
-    public IReadOnlyList<PaintAddition> Additions => Of(inputs.Overrides.Additions, []);
     public IReadOnlyDictionary<PaintName, string> Adoptions => Of(inputs.Overrides.Adopt, ReadOnlyDictionary<PaintName, string>.Empty);
     public IReadOnlyDictionary<string, string?> FormerIds => inputs.Overrides.FormerIds.GetValueOrDefault(Slug) ?? new(StringComparer.Ordinal);
 

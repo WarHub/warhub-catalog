@@ -29,6 +29,5 @@ public static class CalculatedBarcodes
 
     /// <summary>Who writes an <c>ean</c> there has read it. The <c>additionalEans</c> are kept because they were published, which confirms nothing.</summary>
     private static IEnumerable<string> OfPeople(PaintOverrides decided) =>
-        decided.Brands.Values.SelectMany(brand => brand.Values).Select(paint => paint.Ean)
-            .Concat(decided.Additions.Values.SelectMany(paints => paints).Select(paint => paint.Ean)).OfType<string>();
+        decided.Brands.Values.SelectMany(brand => brand.Values).Select(paint => paint.Ean).OfType<string>();
 }

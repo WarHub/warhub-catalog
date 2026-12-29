@@ -229,12 +229,12 @@ public class RosterBrandTests
         var small = new Small
         {
             New = [Release("n1/12ml", "Red") with { StatusDate = Yesterday }, Release("n2/12ml", "Blue", code: "99100000002") with { Status = Status.Discontinued }],
-            Overrides = "{new: {Red|Base: {isDiscontinued: true}, Blue|Base: {isDiscontinued: true}, Gone|Base: {}}, additions: {new: [{name: Pink, set: Base}]}}",
+            Overrides = "{new: {Red|Base: {isDiscontinued: true}, Blue|Base: {isDiscontinued: true}, Gone|Base: {}}}",
         };
         Assert.Equal((Status.Discontinued, StatusBasis.Override, null), (small["new/red"].Status, small["new/red"].StatusBasis, small["new/red"].StatusDate));
         Assert.Equal(
         [
-            "overrides.yaml adds 'Pink|Base', but only the roster adds paints to this brand", "overrides.yaml: 'Gone|Base' names no paint, by its name or one it had",
+            "overrides.yaml: 'Gone|Base' names no paint, by its name or one it had",
             "overrides.yaml: 'Red|Base' says isDiscontinued: true against GwStorefront, and wins",
         ], small.Notices);
     }

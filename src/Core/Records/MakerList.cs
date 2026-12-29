@@ -63,6 +63,8 @@ public sealed record PrintedRange
     public int? VolumeMl { get; init; }
     public Container? Container { get; init; }
     public bool? SoldSeparately { get; init; }
+    /// <summary>The maker gave the numbers of these paints to new ones, so a number means one of these only together with its name.</summary>
+    public bool NumbersReused { get; init; }
     [JsonConverter(typeof(ByCode))]
     public required IReadOnlyList<PrintedPaint> Paints { get; init; }
 
@@ -94,6 +96,8 @@ public sealed record PrintedPaint
     public string? NameJa { get; init; }
     /// <summary>As a price list prints it. One with a wrong check digit counts for nothing.</summary>
     public string? Barcode { get; init; }
+    /// <summary>Those of earlier or later issues of the same paint.</summary>
+    public IReadOnlyList<string> OtherBarcodes { get; init; } = [];
     public string? NameZh { get; init; }
     public int? VolumeMl { get; init; }
     public Container? Container { get; init; }

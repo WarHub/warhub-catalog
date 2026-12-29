@@ -171,7 +171,8 @@ Hand-authored files hold the decisions: `data/catalog/matches.yaml`, `overrides.
 `data/catalog/sources/`, `taxonomy/` and `mappings/`; and `data/paints/overrides.yaml`,
 `brand-order.yaml`, `swatch-sources.yaml`, `store-sources.yaml`, `confirmed-barcodes.yaml` (barcodes made of a
 paint's number that a page states too), `makers/`, `charts/` and `lists/` (a maker's printed colour list, read by
-hand; the harvest turns it into paints, finishes, and what the maker withdrew or replaced).
+hand, with the paints that only others state; the harvest turns it into paints, finishes, and what the maker withdrew or
+replaced).
 
 `data/catalog/classifications/products.yaml` holds guesses of a language model about games and
 armies. `warhub products` takes one only where no evidence says anything. Nothing writes the file

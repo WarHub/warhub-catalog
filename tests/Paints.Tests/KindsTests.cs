@@ -63,7 +63,7 @@ public class KindsTests
     public void Names_say_what_a_paint_is(string name, string set, string expected)
     {
         // Without a code and colour, so that a medium is no question.
-        var paint = new Small { Overrides = $"{{additions: {{acme: [{{name: {name}, set: {set}}}]}}}}" }.Paint;
+        var paint = new Small { Added = [$"{name}|{set}"] }.Paint;
         Assert.Equal(expected, $"{paint.Role} {paint.Details.Type} {paint.Details.Finish}".TrimEnd());
     }
 
@@ -117,19 +117,8 @@ public class KindsTests
                   - {range: Base, code: '^a9', role: texture}
                   - {name: '^blood', role: medium, finish: Satin}
                 """,
-            Overrides = """
-                additions:
-                  acme:
-                    - {name: Blood, set: Base (discontinued), productCode: A99}
-                    - {name: Blood Varnish, set: Base, productCode: A97}
-                    - {name: Bloody, set: Base Two, productCode: A98}
-                    - {name: Blood Red, set: Base}
-                    - {name: Blood Matt, set: Base}
-                    - {name: Blood Spray, set: Sprays}
-                    - {name: Satin Red, set: Base}
-                    - {name: Red, set: Base}
-                acme: {Blood Red|Base: {role: primer}}
-                """,
+            Added = ["Blood|Base (discontinued)|A99", "Blood Varnish|Base|A97", "Bloody|Base Two|A98", "Blood Red|Base", "Blood Matt|Base", "Blood Spray|Sprays", "Satin Red|Base", "Red|Base"],
+            Overrides = "acme: {Blood Red|Base: {role: primer}}",
         };
         foreach (var id in (string[])["acme/blood", "acme/blood-varnish"]) Assert.Equal((Role.Texture, "Gloss"), (small[id].Role, small[id].Details.Finish));
         Assert.Equal((Role.Medium, "Gloss"), (small["acme/bloody"].Role, small["acme/bloody"].Details.Finish));
@@ -159,7 +148,7 @@ public class KindsTests
     [Fact]
     public void A_medium_has_no_colour_whatever_a_source_shows_and_the_first_time_it_is_told()
     {
-        foreach (var name in (string[])["Gloss Medium", "Gloss Varnish", "Brush Cleaner"]) Assert.True(new Small { Overrides = $"{{additions: {{acme: [{{name: {name}, set: Base}}]}}}}" }.Paint.Colourless);
+        foreach (var name in (string[])["Gloss Medium", "Gloss Varnish", "Brush Cleaner"]) Assert.True(new Small { Added = [$"{name}|Base"] }.Paint.Colourless);
         var first = new Small { Upstream = ["Gloss Medium|A1|Base|#FFFFFF"] };
         Assert.Equal((true, ""), (first.Paint.Colourless, first.Paint.Details.Hex));
         Assert.Empty(first.Faults);

@@ -11,8 +11,6 @@ namespace WarHub.Catalog.Core;
 [JsonConverter(typeof(Converter))]
 public sealed record PaintOverrides
 {
-    /// <summary>By brand, paints that no source lists.</summary>
-    public IReadOnlyDictionary<string, IReadOnlyList<PaintAddition>> Additions { get; init; } = ReadOnlyDictionary<string, IReadOnlyList<PaintAddition>>.Empty;
     /// <summary>By brand, the paints that were archived under another name.</summary>
     public IReadOnlyDictionary<string, Renames> Aliases { get; init; } = ReadOnlyDictionary<string, Renames>.Empty;
     /// <summary>By brand, the keys of records that were never a paint.</summary>
@@ -37,7 +35,6 @@ public sealed record PaintOverrides
             while (keys.Next(ref reader) is { } name)
                 switch (name)
                 {
-                    case "additions": result = result with { Additions = Json.Part<IReadOnlyDictionary<string, IReadOnlyList<PaintAddition>>>(ref reader, name) }; break;
                     case "aliases": result = result with { Aliases = Json.Part<IReadOnlyDictionary<string, Renames>>(ref reader, name) }; break;
                     case "retract": result = result with { Retract = Json.Part<IReadOnlyDictionary<string, IReadOnlySet<RecordKey>>>(ref reader, name) }; break;
                     case "formerIds": result = result with { FormerIds = Json.Part<IReadOnlyDictionary<string, Dictionary<string, string?>>>(ref reader, name) }; break;
@@ -72,20 +69,6 @@ public sealed record Renames(IReadOnlyList<(RecordKey Now, RecordKey Was)> All)
 
         public override void Write(Utf8JsonWriter writer, Renames value, JsonSerializerOptions options) => throw new NotSupportedException("people write this file");
     }
-}
-
-public sealed record PaintAddition
-{
-    public required string Name { get; init; }
-    public required string Set { get; init; }
-    public string? ProductCode { get; init; }
-    public bool? SoldSeparately { get; init; }
-    public string? Ean { get; init; }
-    /// <summary>For people: where it is stated.</summary>
-    public string? Source { get; init; }
-    public Status? Status { get; init; }
-    public int? VolumeMl { get; init; }
-    public Container? Packaging { get; init; }
 }
 
 public sealed record PaintOverride : IJsonOnDeserialized

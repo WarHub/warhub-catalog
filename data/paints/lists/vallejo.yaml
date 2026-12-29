@@ -348,6 +348,67 @@ vallejo:
       container: bottle
       paints:
         '26.657': {name: Gloss Metal Varnish 60 ml, type: Varnish}
+    # The bottles that Vallejo's shop does not list. Goblin Gaming and Radaddel do, by Vallejo's own code and barcode, and the shop's
+    # text on every primer confirms the 60 ml size. 26.232 is 'Sandy Paste Hail Caesar' to Goblin Gaming; Grim Dice, Mierce
+    # Miniatures and Squadron give it Vallejo's name, Grey Sand.
+    - set: Auxiliaries
+      url: https://www.goblingaming.co.uk/products/vallejo-model-air-airbrush-flow-improver-32ml
+      statedBy: shop
+      paints:
+        '71.362': {name: Airbrush Flow Improver 32 ml, barcode: '8429551713627', volumeMl: 32, container: bottle}
+        '71.462': {name: Airbrush Flow Improver 60 ml, barcode: '8429551714624', volumeMl: 60, container: bottle}
+        '71.061': {name: Airbrush Thinner 32 ml, volumeMl: 32, container: bottle}
+        '76.550': {name: Chipping Medium 35 ml, barcode: '8429551765503', volumeMl: 35, container: bottle}
+        '73.470': {name: Gloss Medium 60 ml, barcode: '8429551734707', volumeMl: 60, container: bottle}
+        '26.650': {name: Gloss Polyurethane Varnish 60 ml, barcode: '8429551266505', volumeMl: 60, container: bottle}
+        '28.851': {name: Liquid Mask 32 ml, barcode: '8429551288514', volumeMl: 32, container: bottle}
+        '73.540': {name: Matt Medium 60 ml, barcode: '8429551735407', volumeMl: 60, container: bottle}
+        '26.651': {name: Matt Polyurethane Varnish 60 ml, barcode: '8429551266512', volumeMl: 60, container: bottle}
+        '73.597': {name: Retarder Medium 60 ml, barcode: '8429551735971', volumeMl: 60, container: bottle}
+        '26.652': {name: Satin Polyurethane Varnish 60 ml, barcode: '8429551266529', volumeMl: 60, container: bottle}
+        '73.524': {name: Thinner Medium 60 ml, barcode: '8429551735247', volumeMl: 60, container: bottle}
+        '72.653': {name: Ultra Matt Polyurethane Varnish, barcode: '8429551726535', volumeMl: 18, container: dropper}
+    - set: Diorama FX
+      url: https://www.goblingaming.co.uk/products/vallejo-still-water-30ml
+      statedBy: shop
+      volumeMl: 35
+      container: bottle
+      paints:
+        '26.232': {name: Grey Sand 35 ml, barcode: '8429551262323'}
+        '26.235': {name: Still Water 35 ml, barcode: '8429551262354'}
+    - set: Surface Primer
+      url: https://www.goblingaming.co.uk/products/vallejo-acrylic-polyurethane-primer-black-60ml
+      statedBy: shop
+      status: suspected-discontinued
+      volumeMl: 60
+      container: bottle
+      paints:
+        '73.602': {name: Black 60 ml, barcode: '8429551736022'}
+        '73.613': {name: Desert Tan 60 ml, barcode: '8429551736138'}
+        '73.611': {name: Earth Green (Early) 60 ml, barcode: '8429551736114'}
+        '73.604': {name: German Dark Yellow 60 ml, barcode: '8429551736046'}
+        '73.606': {name: German Green Brown 60 ml, barcode: '8429551736060'}
+        '73.603': {name: German Panzer Grey 60 ml, barcode: '8429551736039'}
+        '73.605': {name: German Red Brown 60 ml, barcode: '8429551736053'}
+        '73.660': {name: Gloss Black 60 ml, barcode: '8429551736602'}
+        '73.601': {name: Grey 60 ml, barcode: '8429551736015'}
+        '73.614': {name: IDF Israeli Sand Grey (61-73) 60 ml, barcode: '8429551736145'}
+        '73.612': {name: NATO Green 60 ml, barcode: '8429551736121'}
+        '73.610': {name: Parched Grass (Late) 60 ml, barcode: '8429551736107'}
+        '73.609': {name: Russian Green 4BO 60 ml, barcode: '8429551736091'}
+        '73.607': {name: UK Bronze Green 60 ml, barcode: '8429551736077'}
+        '73.608': {name: USA Olive Drab 60 ml, barcode: '8429551736084'}
+        '73.615': {name: USN Light Ghost Grey 60 ml, barcode: '8429551736152'}
+        '73.600': {name: White 60 ml, barcode: '8429551736008'}
+    # In the sets 71.617 and 71.618, which Vallejo's catalogue of 2026 no longer has. Scale Model Shop, Everything Airbrush and
+    # Oakridge list it there by code and name.
+    - set: Model Air
+      statedBy: shop
+      status: suspected-discontinued
+      volumeMl: 17
+      container: dropper
+      paints:
+        '71.421': {name: Pinkish White}
   # New Game Air paint: the old one it took over from. Vallejo's Game Color chart (CC266,
   # old.acrylicosvallejo.com/wp-content/uploads/2024/02/CC266-Game_Color-NewIC.pdf) prints the old Game
   # Air's number beside each Game Color, 72.728 beside 72.028 Dark Green, under the name the colour has
@@ -419,9 +480,4 @@ vallejo:
         '70.853', '70.854', '70.855', '70.857', '70.900', '70.903', '70.904', '70.910', '70.912', '70.934',
         '70.935', '70.936', '70.937', '70.938', '70.942', '70.973',
       ]
-    Surface Primer:
-      [
-        '70.624', '70.626', '70.627', '70.628', '73.600', '73.601', '73.602', '73.603', '73.604', '73.605',
-        '73.606', '73.607', '73.608', '73.609', '73.610', '73.611', '73.612', '73.613', '73.614', '73.615',
-        '73.660',
-      ]
+    Surface Primer: ['70.624', '70.626', '70.627', '70.628']

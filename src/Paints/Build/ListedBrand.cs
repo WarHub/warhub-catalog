@@ -14,7 +14,6 @@ internal static class ListedBrand
         var listed = Upstream(brand);
         FillCodes(brand, listed);
         Add(brand, listed, brand.Harvest.Additions.Select(ToPaint));
-        Add(brand, listed, brand.Additions.Select(ToPaint));
         var facts = new StatedFacts(brand, listed);
         var fresh = listed.Select(draft => draft with { IsSeen = true, Paint = Complete(brand, draft, facts.EntryOf(draft.Paint)) }).ToList();
 
@@ -193,13 +192,6 @@ internal static class ListedBrand
         PriceDate = addition.PriceDate,
         SupersededBy = addition.SupersededBy,
         StatedBy = addition.StatedBy,
-    };
-
-    private static Paint ToPaint(PaintAddition addition) => Draft.Blank(addition.Name, addition.Set, addition.ProductCode, new(addition.VolumeMl, null, addition.Packaging)) with
-    {
-        Status = addition.Status ?? Status.Current,
-        SoldSeparately = addition.SoldSeparately,
-        Ean = addition.Ean,
     };
 
     /// <summary>A printed list is a document and no page of the paint, and what a shop says of a barcode is not the maker's word.</summary>

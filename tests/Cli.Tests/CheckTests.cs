@@ -172,16 +172,15 @@ public sealed class CheckTests : IDisposable
     [Theory]
     [InlineData("acme: {Red|Base: {name: Rot}}\n")]
     [InlineData("acme: {Red|Base|A1: {name: Rot}}\n")]
-    [InlineData("aliases: {acme: {'Base|Rot|A1|': 'Base|Red|A1|#FF0000'}}\n")]
+    [InlineData("aliases: {acme: {'Base|Rot|A1|#FF0000': 'Base|Red|A1|#FF0000'}}\n")]
     public void A_renamed_paint_that_was_published_under_both_names_must_be_taken_back_under_the_old_one(string decision)
     {
-        const string Both = "additions: {acme: [{name: Rot, set: Base, productCode: A1}]}\n";
-        repository.Write(PaintDecisions, Both);
+        repository.Write(List, repository.Read(List) + "|Rot|A1|Base|255|0|0|`#FF0000`|\n");
         Assert.Equal(0, repository.Warhub("paints").Code);
-        repository.Write(PaintDecisions, Both + decision);
+        repository.Write(PaintDecisions, decision);
         Assert.Contains("data/paints/brands/acme.yaml: acme/red and acme/rot are one paint", string.Join('\n', Report().Problems), StringComparison.Ordinal);
 
-        repository.Write(PaintDecisions, Both + decision + "retract: {acme: ['Base|Red|A1|#FF0000']}\nformerIds: {acme: {acme/red: acme/rot}}\n");
+        repository.Write(PaintDecisions, decision + "retract: {acme: ['Base|Red|A1|#FF0000']}\nformerIds: {acme: {acme/red: acme/rot}}\n");
         Assert.Equal(0, repository.Warhub("paints").Code);
         Assert.Empty(Report().Problems);
     }

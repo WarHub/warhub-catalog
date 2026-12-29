@@ -19,8 +19,8 @@
 # picture of each names all 15. Seven names are those of Warpaints Fanatic paints, and those are the same paint
 # (data/catalog/overrides.yaml, `contents`). The other names the maker uses for no single bottle, and says of none
 # which Fanatic colour it is, so each is a paint of these boxes. The cap tells the kind, as the label says: white
-# acrylic, black metallic, red wash, green effect. Rosy Skin of the Adventure Starter is in data/paints/overrides.yaml,
-# `additions`: without a code it would be taken for the Rosy Skin that the shop sells (Warpaints Historical, WP4035P).
+# acrylic, black metallic, red wash, green effect. Rosy Skin of the Adventure Starter is not the Rosy Skin that the
+# shop sells (Warpaints Historical, WP4035P).
 army-painter:
   source: mfr-armypainter
   lists:
@@ -76,6 +76,7 @@ army-painter:
         - {name: Elven Green}
         - {name: Angelic Yellow}
         - {name: Dwarf Gold, metallic: true}
+        - {name: Rosy Skin}
     - set: GameMaster Paint Set
       url: https://thearmypainter.com/products/gamemaster-gamemaster-wandering-monsters-role-playing-paint-set-gm1009p
       soldSeparately: false

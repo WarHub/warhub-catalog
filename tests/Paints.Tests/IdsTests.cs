@@ -18,9 +18,8 @@ public class IdsTests
                 acme:
                   White|Base: {name: Bright White, productCode: W2, hex: '#FEFEFE'}
                   Gold|Metals: {ean: '9900000000035', supersededBy: Red|Base Two}
-                additions:
-                  acme: [{name: Varnish, set: Base}]
                 """,
+            Added = ["Varnish|Base"],
             New = [Release("n1/12ml", "Green", ean: "9900000000042"), Release("n1/18ml", "Green", code: "99100000002") with { NameSource = NameSource.Trade }],
             Old = [Release("n1/12ml", "Grass Green", code: "99100000003") with { StatusBasis = StatusBasis.GwRegister, SupersededBy = new("new", "n1/12ml", Succession.Relabel) }],
         };
@@ -28,7 +27,7 @@ public class IdsTests
         Assert.Equal(11, first.Paints.Count);
         var second = new Small
         {
-            Maker = first.Maker, Upstream = first.Upstream, Enrich = first.Enrich, Additions = first.Additions, Overrides = first.Overrides, New = first.New, Old = first.Old,
+            Maker = first.Maker, Upstream = first.Upstream, Enrich = first.Enrich, Additions = first.Additions, Added = first.Added, Overrides = first.Overrides, New = first.New, Old = first.Old,
             Published = [.. first.Paints.Select(paint => paint with { FirstSeen = paint.FirstSeen.AddDays(-1) })],
         };
         Assert.Empty(second.Faults);

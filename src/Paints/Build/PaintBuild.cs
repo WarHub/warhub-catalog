@@ -26,7 +26,7 @@ public static class PaintBuild
     private static IEnumerable<Problem> StrayBrands(PaintInputs inputs)
     {
         var (makers, o) = (inputs.Makers.Keys, inputs.Overrides);
-        var decided = o.Brands.Keys.Concat(o.Additions.Keys).Concat(o.Aliases.Keys).Concat(o.Retract.Keys).Concat(o.FormerIds.Keys).Concat(o.Adopt.Keys);
+        var decided = o.Brands.Keys.Concat(o.Aliases.Keys).Concat(o.Retract.Keys).Concat(o.FormerIds.Keys).Concat(o.Adopt.Keys);
         return makers.Except(inputs.BrandOrder, StringComparer.Ordinal).Select(slug => new Problem("data/paints/brand-order.yaml", null, $"the brand {slug} has no place in it"))
             .Concat(inputs.BrandOrder.Except(makers, StringComparer.Ordinal).Select(slug => new Problem("data/paints/brand-order.yaml", null, $"'{slug}' has no file in data/paints/makers")))
             .Concat(decided.Except(makers, StringComparer.Ordinal).Select(slug => new Problem("data/paints/overrides.yaml", null, $"'{slug}' has no file in data/paints/makers")));
