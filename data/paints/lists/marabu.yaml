@@ -1555,6 +1555,23 @@ marabu:
         '17800005255': {name: Aquamarine, barcode: '4007751412881'}
         '17800005282': {name: Leaf Green, barcode: '4007751412973'}
         '17800005291': {name: Arctic, barcode: '4007751412874'}
+    # Outlines for silk. The former site had them, by a search engine, but no page of it was read. The shop creaktivo has them
+    # with article number and barcode; Hindustan Trading, a shop in India, has the gold with Marabu's number of the colour.
+    - set: Contours & Effects
+      url: https://www.creaktivo.de/Farben-Stifte/Seide/Marabu-Contours-Effects-Liner-25ml-schwarz::1110.html
+      statedBy: shop
+      paints:
+        '17820009045': {name: Dark Brown, barcode: '4007751413932'}
+        '17820009073': {name: Black, barcode: '4007751413949'}
+        '17820009539': {name: Glitter-Amethyst, barcode: '4007751414052', metallic: true}
+        '17820009579': {name: Glitter-Graphite, barcode: '4007751414076', metallic: true}
+        '17820009746': {name: Metallic-Brown, barcode: '4007751415042', metallic: true}
+        '17820009782': {name: Metallic-Silver, barcode: '4007751414014', metallic: true}
+    - set: Contours & Effects
+      url: https://www.htconline.in/marabu-contours-effects-25ml-metallic-gold-784
+      statedBy: shop
+      paints:
+        - {name: Metallic-Gold, number: '784', metallic: true}
     - set: Easy Color
       url: https://web.archive.org/web/20230208104412/https://www.marabu-creative.com/en/products/fabric-gift-packaging-with-marabu-textil-print/marabu-easy-color-yellow-020-25-g-17350022020/
       status: suspected-discontinued

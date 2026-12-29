@@ -17,6 +17,12 @@ jacquard:
     - title: Shop of Jacquard Products
       url: https://store.jacquardproducts.com/
       read: '2026-12-28'
+    - title: 'Airbrush Color Data Chart 04.26.16 of Jacquard Products, kept by the shop EverythingAirbrush'
+      url: https://www.everythingairbrush.com/wp-content/uploads/2020/02/Jacquard-Airbrush-Color-Data-Chart.pdf
+      read: '2026-12-29'
+    - title: 'Barcodes of older airbrush colours, shop SprayGunner'
+      url: https://spraygunner.com/products/jacquard-airbrush-color-iridescent-green-4-oz
+      read: '2026-12-29'
   ranges:
     - set: Lumiere
       url: https://store.jacquardproducts.com/products/lumiere
@@ -141,6 +147,32 @@ jacquard:
         JAB2500: {name: Bright Yellow, number: '500', barcode: '0743772022169', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1787678647171-6ZLSMK9OAYHXT0N1X4L3/JAB500_Bright-yellow.jpg"}
         JAB2505: {name: Bright Orange, number: '505', barcode: '0743772022213', imageUrl: "https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527719015931-MJUUL452ZF4YFN9HRDB0/JA_JAB505_Bright-Orange.jpg"}
         JAB2000: {name: Clear Varnish, barcode: '0743772200062', imageUrl: "https://cdn.shopify.com/s/files/1/0053/5540/5423/files/JAB2000_Airbrush_Clear_Varnish_4floz_3D.png"}
+    # On the maker's chart of April 2016, and gone from its site and shop. The chart shortens "Iridescent". Item numbers and barcodes
+    # are those of the shop SprayGunner, which has no Bright Red and no Iridescent Violet; those two have the number of the chart.
+    - set: Airbrush Color
+      url: https://www.everythingairbrush.com/wp-content/uploads/2020/02/Jacquard-Airbrush-Color-Data-Chart.pdf
+      statedBy: maker-print
+      status: discontinued
+      paints:
+        JAB2502: {name: Bright Blue, number: '502', barcode: '0743772022183'}
+        JAB2503: {name: Bright Green, number: '503', barcode: '0743772022190'}
+        JAB2504: {name: Bright Purple, number: '504', barcode: '0743772022206'}
+        JAB2506: {name: Bright Lavender, number: '506', barcode: '0743772022220'}
+        JAB2507: {name: Bright Turquoise, number: '507', barcode: '0743772022237'}
+        JAB2600: {name: Iridescent Yellow, number: '600', barcode: '0743772022244', metallic: true}
+        JAB2601: {name: Iridescent Red, number: '601', barcode: '0743772022251', metallic: true}
+        JAB2602: {name: Iridescent Electric Blue, number: '602', barcode: '0743772022268', metallic: true}
+        JAB2603: {name: Iridescent Green, number: '603', barcode: '0743772022275', metallic: true}
+        JAB2605: {name: Iridescent Teal, number: '605', barcode: '0743772022299', metallic: true}
+        JAB2606: {name: Iridescent Scarlet, number: '606', barcode: '0743772022305', metallic: true}
+        JAB2607: {name: Iridescent Candy Apple Red, number: '607', barcode: '0743772022312', metallic: true}
+    - set: Airbrush Color
+      url: https://www.everythingairbrush.com/wp-content/uploads/2020/02/Jacquard-Airbrush-Color-Data-Chart.pdf
+      statedBy: maker-print
+      status: discontinued
+      paints:
+        - {name: Bright Red, number: '501'}
+        - {name: Iridescent Violet, number: '604', metallic: true}
     - set: Pearl Ex Powdered Pigments
       url: https://store.jacquardproducts.com/products/pearl-ex-powdered-pigments
       container: jar
