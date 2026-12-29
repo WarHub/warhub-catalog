@@ -3372,6 +3372,132 @@ viva-decor:
   # The swatches of the maker's catalogue. Hexes only where it shows flat colour.
   charts:
     - { id: colour-list, type: stated, source: viva-decor-site }
+    # What the shop shows of each paint: the painted field, stroke or drop on its picture. In each range one paint has a picture of
+    # the whole range, and stands in skipCodes.
+    - id: inka-gold
+      type: item-image
+      set: Inka-Gold
+      region: { x0: 0.15, y0: 0.2, x1: 0.85, y1: 0.45 }
+      rejectBackdrop: false
+      showsSheen: true
+      skipCodes: ['120490136']
+    - id: inka-gold-premium
+      type: item-image
+      set: Inka-Gold Premium
+      region: { x0: 0.3, y0: 0.08, x1: 0.72, y1: 0.26 }
+      showsSheen: true
+    # The painted half of a feather of plaster.
+    - id: maya-gold
+      type: item-image
+      set: Maya Gold
+      region: { x0: 0.2, y0: 0.08, x1: 0.42, y1: 0.18 }
+      maxSpread: 90
+      showsSheen: true
+      skipCodes: ['123270434']
+    # The rim of the jar. The field above it is strewn with drawn stars.
+    - id: stamp-paint
+      type: item-image
+      set: 3D Stamp- and Paperpaint
+      region: { x0: 0.25, y0: 0.875, x1: 0.75, y1: 0.92 }
+      showsSheen: true
+      skipCodes: ['119300036', '119391736']
+    - id: blob-paint-metallic
+      type: item-image
+      set: Blob Paint Metallic
+      region: { x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }
+      showsSheen: true
+      skipCodes: ['131990210']
+    - id: blob-paint-glitter
+      type: item-image
+      set: Blob Paint Glitter
+      region: { x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }
+      maxSpread: 90
+      skipCodes: ['131992010']
+    - id: blob-paint
+      type: item-image
+      set: Blob Paint
+      region: { x0: 0.15, y0: 0.35, x1: 0.35, y1: 0.55 }
+      skipCodes: ['131910010']
+    - id: metallic-acrylic-paint
+      type: item-image
+      set: Metallic Acrylic Paint
+      region: { x0: 0.42, y0: 0.29, x1: 0.62, y1: 0.43 }
+      showsSheen: true
+      skipCodes: ['128090309']
+    # The bottle stands higher on this one.
+    - id: metallic-acrylic-gold
+      type: item-image
+      set: Metallic Acrylic Paint
+      urlTemplate: '{name}'
+      region: { x0: 0.42, y0: 0.22, x1: 0.62, y1: 0.33 }
+      showsSheen: true
+      spellings:
+        Gold: https://www.viva-decor.com/media/image/42/23/cf/VD_Metallic-Acrylfarbe_Produkt-farbkreise.jpg
+    # Its cracks let the dark ground through, so it is no picture of a sheen.
+    - id: crackling-color
+      type: item-image
+      set: Crackling-Color
+      region: { x0: 0.25, y0: 0.1, x1: 0.7, y1: 0.36 }
+      rejectBackdrop: false
+    - id: modeling-cream
+      type: item-image
+      set: Modeling-Cream
+      region: { x0: 0.3, y0: 0.08, x1: 0.7, y1: 0.3 }
+      showsSheen: true
+      skipCodes: ['117010150']
+    - id: pearl-pen
+      type: item-image
+      set: Pearl-Pen
+      region: { x0: 0.712, y0: 0.414, x1: 0.765, y1: 0.466 }
+      showsSheen: true
+    - id: zen-pen
+      type: item-image
+      set: ZEN Pen
+      region: { x0: 0.842, y0: 0.42, x1: 0.878, y1: 0.456 }
+      showsSheen: true
+    - id: pouring
+      type: item-image
+      set: Pouring All in One
+      region: { x0: 0.12, y0: 0.4, x1: 0.28, y1: 0.6 }
+    # The stroke lies elsewhere on each picture, so the first place counts that it fills.
+    - id: candle-wax-pen
+      type: item-image
+      set: Candle Wax Pen
+      regions:
+        - { x0: 0.704, y0: 0.435, x1: 0.72, y1: 0.451 }
+        - { x0: 0.69, y0: 0.37, x1: 0.706, y1: 0.386 }
+        - { x0: 0.6, y0: 0.43, x1: 0.616, y1: 0.446 }
+        - { x0: 0.64, y0: 0.43, x1: 0.656, y1: 0.446 }
+        - { x0: 0.67, y0: 0.41, x1: 0.686, y1: 0.426 }
+        - { x0: 0.54, y0: 0.44, x1: 0.556, y1: 0.456 }
+      maxSpread: 12
+      skipCodes: ['318010001']
+    # Where the stroke crosses the black card, which is not in one place. The paint called Hologram has no colour of its own.
+    - id: german-glitter
+      type: item-image
+      set: German Glitter
+      region: { x0: 0.72, y0: 0.22, x1: 0.75, y1: 0.25 }
+      skipCodes: ['122850001', '122860201', '122870201', '122890301', '122890401']
+    - id: german-glitter-2
+      type: item-image
+      set: German Glitter
+      region: { x0: 0.65, y0: 0.08, x1: 0.68, y1: 0.11 }
+      skipCodes: ['122840101', '122850101', '122860201', '122870101', '122890101', '122890201', '122890301']
+    - id: window-color
+      type: item-image
+      set: Window Color
+      region: { x0: 0.12, y0: 0.35, x1: 0.3, y1: 0.6 }
+    - id: window-color-outline
+      type: item-image
+      set: Window Color Outline Paint
+      region: { x0: 0.44, y0: 0.375, x1: 0.56, y1: 0.4 }
+      rejectBackdrop: false
+    - id: abs-sock-stop
+      type: item-image
+      set: ABS Sock-Stop
+      region: { x0: 0.38, y0: 0.932, x1: 0.44, y1: 0.945 }
+      rejectBackdrop: false
+      skipCodes: ['121800010']
 decoart:
   # The swatches of the maker's colour charts and catalogue. Only the flat ones: a picture of a metallic or a glitter gives no colour.
   charts:
