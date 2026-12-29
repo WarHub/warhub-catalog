@@ -10,18 +10,38 @@ internal static partial class SharedColours
     /// "Black 200 ml" holds the paint of "Black", so it has the colour of that when it has none of its own. A colour that a
     /// person once gave and gives no more is none. Where two sizes show two colours, nobody knows which a third has.
     /// </summary>
-    public static IReadOnlyList<Draft> BetweenSizes(IReadOnlyList<Draft> drafts)
+    /// <param name="archive">The paints as they were published.</param>
+    public static IReadOnlyList<Draft> BetweenSizes(IReadOnlyList<Paint> archive, IReadOnlyList<Draft> drafts)
     {
-        var pots = drafts.Where(draft => draft.Paint.Colourless != true).ToLookup(Pot);
-        return [.. drafts.Select(draft => draft.Paint.Colourless != true && LacksColour(draft) && OfOtherSizes(draft) is [var only] ? draft with { Paint = draft.Paint with { Details = draft.Paint.Details.Coloured(only.Hex, only.HexBasis) } } : draft)];
-
-        List<PaintDetails> OfOtherSizes(Draft draft) =>
-            [.. pots[Pot(draft)].Where(other => !LacksColour(other) && SizeIn(other) != SizeIn(draft)).Select(other => other.Paint.Details).DistinctBy(details => details.Hex, StringComparer.OrdinalIgnoreCase)];
+        drafts = WithCorrected(archive, drafts);
+        var pots = drafts.Where(draft => draft.Paint.Colourless != true && !LacksColour(draft)).ToLookup(Pot);
+        return [.. drafts.Select(draft => draft.Paint.Colourless != true && LacksColour(draft) ? ColouredByOnly(draft, pots[Pot(draft)]) : draft)];
 
         static bool LacksColour(Draft draft) => draft.Paint.Details.Hex.Length == 0 || (draft.Paint.Details.HexBasis == HexBasis.Override && draft.Decision?.Hex is null);
-        static (string Set, string Name) Pot(Draft draft) => (draft.Paint.Details.Set, NameKey.Identity(Size().Replace(draft.Paint.Name, "")));
-        static string SizeIn(Draft draft) => Size().Match(draft.Paint.Name).Groups[1].Value;
     }
+
+    /// <summary>
+    /// Two sizes that were published in one colour stay alike: when a source or a person changes that of one, or calls it wrong,
+    /// the other goes with it, unless something says its own.
+    /// </summary>
+    private static IReadOnlyList<Draft> WithCorrected(IReadOnlyList<Paint> archive, IReadOnlyList<Draft> drafts)
+    {
+        var published = archive.Where(paint => paint.Details.Hex.Length > 0).ToDictionary(paint => paint.Id, paint => paint.Details.Hex, StringComparer.Ordinal);
+        var known = drafts.Where(draft => draft.Paint.Colourless != true && (IsStated(draft) || draft.Decision?.WrongHex is not null)).ToLookup(draft => (Pot(draft), Was(draft)));
+        return [.. drafts.Select(draft => draft.Paint.Colourless != true && !IsStated(draft) && Was(draft) is { } was && known[(Pot(draft), was)] is var others && others.Any(other => other.Paint.Details.Hex != was) ? ColouredByOnly(draft, others) : draft)];
+
+        string? Was(Draft draft) => published.GetValueOrDefault(draft.Paint.Id);
+        static bool IsStated(Draft draft) => draft.IsShown || draft.Decision?.Hex is not null;
+    }
+
+    /// <summary>In the colour that the other sizes have, if that is one, and not one that a person calls wrong here.</summary>
+    private static Draft ColouredByOnly(Draft draft, IEnumerable<Draft> others) =>
+        others.Where(other => SizeIn(other) != SizeIn(draft)).Select(other => other.Paint.Details).DistinctBy(details => details.Hex, StringComparer.OrdinalIgnoreCase).ToList() is [var only]
+            && !(only.Hex.Length > 0 && only.Hex.Equals(draft.Decision?.WrongHex, StringComparison.OrdinalIgnoreCase)) ? draft with { Paint = draft.Paint with { Details = draft.Paint.Details.Coloured(only.Hex, only.HexBasis) } } : draft;
+
+    private static (string Set, string Name) Pot(Draft draft) => (draft.Paint.Details.Set, NameKey.Identity(Size().Replace(draft.Paint.Name, "")));
+
+    private static string SizeIn(Draft draft) => Size().Match(draft.Paint.Name).Groups[1].Value;
 
     /// <summary>The same for Games Workshop, whose roster says which paints are one.</summary>
     public static IReadOnlyList<BrandFile> Share(IReadOnlyList<BrandFile> brands)

@@ -90,6 +90,7 @@ internal static partial class MakerFacts
         WeightG = paint.WeightG ?? other.WeightG,
         Container = paint.Container ?? other.Container,
         Ean = paint.Ean ?? other.Ean,
+        AdditionalEans = other.AdditionalEans.Count == 0 ? paint.AdditionalEans : Merge.Others(paint.Ean ?? other.Ean, [other.Ean, .. paint.AdditionalEans, .. other.AdditionalEans]),
         ItemNumber = paint.ItemNumber ?? other.ItemNumber,
         Type = paint.Type ?? other.Type,
         Finish = paint.Finish ?? other.Finish,

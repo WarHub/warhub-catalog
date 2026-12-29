@@ -29,7 +29,7 @@ public static class Join
         rows = Corrections.SecondCodes(rows, matches.Current(matches.CodeAliases));
         rows = Corrections.Usable(rows, matches, review);
         rows = Corrections.ComponentsBarcodes(rows, bundles, review);
-        var supersessions = Releases.AddTo(declared, rows, taxonomy, review);
+        var supersessions = Releases.AddTo(declared, [.. matches.RejectSupersessions.Select(matches.Current)], rows, taxonomy, review);
         rows = Corrections.OutdatedCodes(rows, supersessions, review);
 
         var groups = new Groups(rows, supersessions, bundles, matches);

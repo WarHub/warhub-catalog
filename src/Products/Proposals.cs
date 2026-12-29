@@ -8,12 +8,12 @@ namespace WarHub.Catalog.Products;
 /// </summary>
 public static class Proposals
 {
-    private const string Taken = "taken", Merged = "merged-with-survivor", Conflicting = "conflicting", Stale = "stale-register-row",
+    private const string Taken = "taken", Merged = "merged-with-survivor", Rejected = "rejected", Conflicting = "conflicting", Stale = "stale-register-row",
         Contradicts = "contradicts-declared", OtherEdition = "other-edition", RetiredElsewhere = "retired-already-declared", Unobserved = "unobserved-retired-code",
         Regional = "regional-variant", SameCode = "same-code", Declared = "already-declared", NoSurvivor = "surviving-entity-unresolved";
 
     // In the order of the file.
-    private static readonly string[] Buckets = [Taken, Merged, Conflicting, Stale, Contradicts, OtherEdition, RetiredElsewhere, Unobserved, Regional, SameCode, Declared, NoSurvivor];
+    private static readonly string[] Buckets = [Taken, Merged, Rejected, Conflicting, Stale, Contradicts, OtherEdition, RetiredElsewhere, Unobserved, Regional, SameCode, Declared, NoSurvivor];
 
     /// <summary>An entry of the hint <c>supersedes</c>.</summary>
     private sealed record OldCode(string ProductCode, string? Ean = null, string? Ssc = null, string? ChangedOn = null);
@@ -27,12 +27,12 @@ public static class Proposals
     }
 
     /// <param name="listings">All of them, also those that no product has: what they say of codes counts.</param>
-    /// <param name="supersessions">By the id of a product, the one that took its place, as people declared it.</param>
-    public static ProposalsFile Of(IReadOnlyList<Product> products, IReadOnlyList<Listing> listings, IReadOnlyDictionary<string, string> supersessions, MakerCodes codes)
+    public static ProposalsFile Of(IReadOnlyList<Product> products, IReadOnlyList<Listing> listings, Matches matches, MakerCodes codes)
     {
         // What a shop shows counts as well, but only between two products.
         var declared = products.Where(product => product.SupersededBy is not null).ToDictionary(product => product.Id, product => product.SupersededBy!, StringComparer.Ordinal);
-        foreach (var (retired, survivor) in supersessions) declared[retired] = survivor;
+        foreach (var (retired, survivor) in matches.Current(matches.Supersessions)) declared[retired] = survivor;
+        var rejected = matches.RejectSupersessions.Select(matches.Current).ToHashSet(StringComparer.Ordinal);
 
         var productOf = products.SelectMany(product => product.Evidence, (product, key) => (Key: key, Product: product)).ToDictionary(row => row.Key, row => row.Product, StringComparer.Ordinal);
         var claims = listings.Where(row => row.Maker is not null).SelectMany(ClaimsOf).DistinctBy(claim => (claim.Maker, claim.Code, claim.Survivor?.Id)).ToList();
@@ -51,6 +51,7 @@ public static class Proposals
             var code = (claim.Maker, (string?)claim.Code);
             var retired = withCode[code].FirstOrDefault() ?? withRow[code].Where(id => id != claim.Survivor?.Id).Order(StringComparer.Ordinal).FirstOrDefault();
             var bucket = Bucket(claim, retired, SuccessorOf(claim, [.. rivals[(claim.Maker, claim.Code)]]), declared, withRow[code]);
+            if (bucket == Taken && rejected.Contains(retired!)) bucket = Rejected;
             if (bucket == Taken && !IsOneEdition(byId[retired!], claim.Survivor!)) bucket = OtherEdition;
             proposals.Add(new()
             {
@@ -69,7 +70,7 @@ public static class Proposals
                 AssertedBy = claim.By.Stated.Key,
             });
         }
-        return File(WithoutCircles(proposals, declared));
+        return File(WithoutCircles(Sorted(proposals), declared));
 
         IEnumerable<Claim> ClaimsOf(Listing row) => (row.Stated.Hints["supersedes"].As<List<OldCode>>() ?? []).Select(old => new Claim(
             row.Maker!, codes.Normalize(row.Maker!, old.ProductCode) ?? old.ProductCode, codes.Normalize(row.Maker!, row.Stated.Sku), old, row, productOf.GetValueOrDefault(row.Stated.Key)));
@@ -126,10 +127,10 @@ public static class Proposals
     private static HashSet<string> NumbersIn(Product product) => Slug.Product(product.Name).Split('-').Where(word => word.All(char.IsAsciiDigit)).ToHashSet(StringComparer.Ordinal);
 
     /// <summary>A link that would close a circle is not taken.</summary>
-    private static List<Proposal> WithoutCircles(List<Proposal> proposals, IReadOnlyDictionary<string, string> declared)
+    private static List<Proposal> WithoutCircles(IReadOnlyList<Proposal> proposals, IReadOnlyDictionary<string, string> declared)
     {
         var next = new Dictionary<string, string>(declared, StringComparer.Ordinal);
-        foreach (var proposal in proposals.Where(proposal => proposal.Bucket == Taken)) next.TryAdd(proposal.RetiredEntity!, proposal.SurvivingEntity!);
+        foreach (var (retired, survivor) in Links(proposals)) next.Add(retired, survivor);
         return [.. proposals.Select(proposal => proposal.Bucket == Taken && ComesBack(proposal.RetiredEntity!, next) ? proposal with { Bucket = Conflicting } : proposal)];
     }
 
@@ -144,16 +145,21 @@ public static class Proposals
         return false;
     }
 
-    private static ProposalsFile File(List<Proposal> proposals)
+    private static IReadOnlyList<Proposal> Sorted(IEnumerable<Proposal> proposals) =>
+        [.. proposals.OrderBy(proposal => proposal.Manufacturer, StringComparer.Ordinal).ThenBy(proposal => proposal.RetiredCode, StringComparer.Ordinal).ThenBy(proposal => proposal.SurvivingEntity ?? "", StringComparer.Ordinal)];
+
+    /// <summary>By the id of a product, the one that took its place. Of two for one product, which had two codes, the last counts.</summary>
+    private static Dictionary<string, string> Links(IEnumerable<Proposal> sorted) =>
+        sorted.Where(proposal => proposal.Bucket == Taken).GroupBy(proposal => proposal.RetiredEntity!, StringComparer.Ordinal).OrderBy(retired => retired.Key, StringComparer.Ordinal)
+            .ToDictionary(retired => retired.Key, retired => retired.Last().SurvivingEntity!, StringComparer.Ordinal);
+
+    private static ProposalsFile File(IReadOnlyList<Proposal> sorted)
     {
-        var sorted = proposals.OrderBy(proposal => Array.IndexOf(Buckets, proposal.Bucket)).ThenBy(proposal => proposal.Manufacturer, StringComparer.Ordinal)
-            .ThenBy(proposal => proposal.RetiredCode, StringComparer.Ordinal).ThenBy(proposal => proposal.SurvivingEntity ?? "", StringComparer.Ordinal).ToList();
         return new()
         {
             Summary = Buckets.ToDictionary(bucket => bucket, bucket => sorted.Count(proposal => proposal.Bucket == bucket), StringComparer.Ordinal),
-            Taken = sorted.Where(proposal => proposal.Bucket == Taken).GroupBy(proposal => proposal.RetiredEntity!, StringComparer.Ordinal).OrderBy(retired => retired.Key, StringComparer.Ordinal)
-                .ToDictionary(retired => retired.Key, retired => retired.Last().SurvivingEntity!, StringComparer.Ordinal),
-            Proposals = sorted,
+            Taken = Links(sorted),
+            Proposals = [.. sorted.OrderBy(proposal => Array.IndexOf(Buckets, proposal.Bucket))],
         };
     }
 }

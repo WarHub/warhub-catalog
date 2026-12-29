@@ -76,7 +76,7 @@ public static partial class BoxedSets
 
         public Lookup ByCode(string code) => new(WithCode(code), null,
             $"no paint in brand(s) '{Brands}' carries this product code -- either it has not been acquired yet (fix the source), "
-            + "or the manufacturer makes it only for this set and lists it nowhere, in which case mint it in data/paints/overrides.yaml `additions:` with `soldSeparately: false` rather than leaving it refused forever");
+            + "or the manufacturer makes it only for this set and lists it nowhere, in which case it belongs into the brand's file under data/paints/lists/, with `soldSeparately: false`");
 
         /// <param name="set">The only range where it can be, if the box says that.</param>
         public Lookup ByName(string? name, string? set, RangeOrder? ranges, bool isRepeated) => new(

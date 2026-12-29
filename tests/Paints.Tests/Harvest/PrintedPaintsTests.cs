@@ -41,6 +41,11 @@ public class PrintedPaintsTests
         var paint = Assert.Single(Read("ranges: [{set: Colors, paints: {A1: {name: Black, barcode: '5011921000005', otherBarcodes: ['036000291452', '5011921000006']}}}]").Additions);
         // As in a shop, one of 12 digits gets its zero, and one with a wrong check digit counts for nothing.
         Assert.Equal(("5011921000005", "0036000291452"), (paint.Ean, Assert.Single(paint.AdditionalEans)));
+
+        // The shop's page may have one of them, and the other stays.
+        paint = Assert.Single(Read("ranges: [{set: Colors, paints: {A1: {name: Black, barcode: '5011921000005', otherBarcodes: ['036000291452']}}}]",
+            "rows: {mfr-andrea: [{name: BLACK, sku: A1, ean: '0036000291452'}]}").Additions);
+        Assert.Equal(["0036000291452", "5011921000005"], paint.AdditionalEans.Append(paint.Ean).Order(StringComparer.Ordinal).ToList());
     }
 
     [Fact]
@@ -67,12 +72,24 @@ public class PrintedPaintsTests
     [Theory]
     [InlineData("WHITE", "numbersReused: true, ", "Black of the-list, WHITE of mfr-andrea")]
     [InlineData("WHITE", "numbersReused: true, ", "Black of the-list, WHITE of mfr-andrea", "archive: [{name: Black, set: Colors, code: A1}]")]
+    [InlineData("WHITE", "numbersReused: true, ", "Black of the-list", "archive: [{name: White, set: Colors, code: A1}]")] // the new one is known already, and the old one only now
+    [InlineData("WHITE", "numbersReused: true, ", "Black of the-list, WHITE of mfr-andrea", "last: {additions: [{name: Black, set: Colors, productCode: A1, source: mfr-andrea, sourceUrl: 'https://a'}]}")]
     [InlineData("BLACK", "numbersReused: true, ", "Black of mfr-andrea")]
     [InlineData("SCHWARZ", "", "Black of mfr-andrea")] // the shop just calls it otherwise
     public void Where_a_maker_gave_the_numbers_to_new_paints_the_name_must_agree_too(string page, string says, string paints, string archive = "")
     {
         var harvest = Read($"ranges: [{{set: Colors, status: discontinued, {says}paints: {{A1: {{name: Black}}}}}}]", $"rows: {{mfr-andrea: [{{name: {page}, sku: A1}}]}}\n{archive}");
         Assert.Equal(paints, string.Join(", ", harvest.Additions.Select(paint => $"{paint.Name} of {paint.Source}")));
+    }
+
+    [Theory]
+    [InlineData("suspected-discontinued", 0, null)]
+    [InlineData("suspected-discontinued", 1, Status.SuspectedDiscontinued)]
+    [InlineData("discontinued", 0, Status.Discontinued)] // the maker said so, and the shop sells what is left
+    public void A_page_that_the_shop_has_disproves_what_the_list_only_suspects(string listed, int misses, Status? status)
+    {
+        var harvest = Read($"ranges: [{{set: Colors, status: {listed}, paints: {{A1: {{name: Black}}}}}}]", $"rows: {{mfr-andrea: [{{name: BLACK, sku: A1, missStreak: {misses}}}]}}");
+        Assert.Equal(status, Assert.Single(harvest.Additions).Status);
     }
 
     [Fact]

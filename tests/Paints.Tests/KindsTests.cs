@@ -154,6 +154,8 @@ public class KindsTests
         Assert.Empty(first.Faults);
         Assert.StartsWith("'Gloss Medium' is a medium, so the colour #FFFFFF that a source shows is left out. ", Assert.Single(first.Notices), StringComparison.Ordinal);
         Assert.Empty(new Small { Upstream = first.Upstream, Published = [.. first.Paints] }.Notices);
+        // Also after it was published without one, and no source names it any more.
+        Assert.Empty(new Small { Published = [.. first.Paints], Overrides = "{acme: {Gloss Medium|Base: {role: colour, hex: '#FFFFFF'}}}" }.Faults);
         // A person knows that it is a tinted paint.
         var tinted = new Small { Upstream = first.Upstream, Overrides = "{acme: {Gloss Medium|Base: {role: colour}}}" };
         Assert.Equal((null, "#FFFFFF"), (tinted.Paint.Colourless, tinted.Paint.Details.Hex));

@@ -15,7 +15,8 @@ internal static class ListedBrand
         FillCodes(brand, listed);
         Add(brand, listed, brand.Harvest.Additions.Select(ToPaint));
         var facts = new StatedFacts(brand, listed);
-        var fresh = listed.Select(draft => draft with { IsSeen = true, Paint = Complete(brand, draft, facts.EntryOf(draft.Paint)) }).ToList();
+        var fresh = listed.Select(draft => (Draft: draft, Paint: Complete(brand, draft, facts.EntryOf(draft.Paint))))
+            .Select(made => made.Draft with { IsSeen = true, IsShown = made.Paint.Details.Hex.Length > 0, Paint = made.Paint }).ToList();
 
         var pairs = Pairing.Pair(fresh, brand.Decisions.Named(brand.Archive), Ways);
         NoteLikelyDoubles(brand, [.. fresh.Where(draft => !pairs.Of.ContainsKey(draft)).Select(draft => draft.Paint)]);

@@ -11,7 +11,7 @@ namespace WarHub.Catalog.Products;
 internal static class Releases
 {
     /// <summary>The declared supersessions with those of the pages. What a person declared stands, and no circle arises.</summary>
-    public static IReadOnlyDictionary<string, string> AddTo(IReadOnlyDictionary<string, string> declared, IReadOnlyList<Listing> rows, Taxonomy taxonomy, Review review)
+    public static IReadOnlyDictionary<string, string> AddTo(IReadOnlyDictionary<string, string> declared, IReadOnlyList<string> rejected, IReadOnlyList<Listing> rows, Taxonomy taxonomy, Review review)
     {
         var supersessions = new Dictionary<string, string>(declared, StringComparer.Ordinal);
         var barcodesOf = rows.Where(row => row.Code is not null && row.Barcode is not null).ToLookup(row => row.CodeId, StringComparer.Ordinal);
@@ -33,7 +33,7 @@ internal static class Releases
                 continue;
             }
             foreach (var (old, successor) in ordered.Zip(ordered.Skip(1)))
-                if (!supersessions.ContainsKey(old.Id) && Join.Newest(successor.Id, supersessions) != old.Id) supersessions.Add(old.Id, successor.Id);
+                if (!rejected.Contains(old.Id, StringComparer.Ordinal) && !supersessions.ContainsKey(old.Id) && Join.Newest(successor.Id, supersessions) != old.Id) supersessions.Add(old.Id, successor.Id);
         }
         return supersessions;
 

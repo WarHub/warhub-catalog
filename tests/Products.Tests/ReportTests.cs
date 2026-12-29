@@ -169,7 +169,7 @@ public class ReportTests
     public void All_stages_together_make_a_product_from_its_rows_the_most_believed_first()
     {
         var bench = new Bench { Tables = ["source: old\nclauses: [{hintEquals: {is: book}, category: terrain}]", "source: shop\nclauses: [{hintEquals: {is: book}, category: book}]"] };
-        var made = Made(bench, "aliases: {}, supersessions: {}", ("1001", Row("old", "{is: book}")), ("1001", Row("shop", "{is: book}")));
+        var made = Made(bench, "aliases: {}, supersessions: {}, rejectSupersessions: []", ("1001", Row("old", "{is: book}")), ("1001", Row("shop", "{is: book}")));
         var product = Assert.Single(made.Products);
         Assert.Equal(("iron/1001", Barcode, "book", Basis.Mapped), (product.Id, product.Ean, product.Category, product.CategoryBasis));
         Assert.Equal(1, made.Categories.Summary.Products);
@@ -180,7 +180,7 @@ public class ReportTests
     public void A_product_does_not_say_what_follows_from_its_other_fields()
     {
         var bench = new Bench { Tables = ["source: shop\nclauses: [{hintEquals: {is: war}, gameSystems: [arena]}, {hintEquals: {is: space}, settings: [future]}]"] };
-        Product Made(string hints) => Assert.Single(ReportTests.Made(bench, "aliases: {}, supersessions: {}", ("1001", Row("shop", hints))).Products);
+        Product Made(string hints) => Assert.Single(ReportTests.Made(bench, "aliases: {}, supersessions: {}, rejectSupersessions: []", ("1001", Row("shop", hints))).Products);
         Assert.Equal((null, "arena", 0, null), (Made("{is: war, packaging: single}").Packaging, Made("{is: war}").GameSystems[0], Made("{is: war}").Settings.Count, Made("{is: war}").SettingsBasis));
         Assert.Equal(("box", "future", Basis.Mapped), (Made("{is: space, packaging: box}").Packaging, Made("{is: space}").Settings[0], Made("{is: space}").SettingsBasis));
         Assert.Null(Made("{}").SettingsBasis);
@@ -191,9 +191,9 @@ public class ReportTests
     [Fact]
     public void What_a_register_says_of_two_products_links_them_unless_people_say_otherwise()
     {
-        string[] Links(string supersessions, out string bucket)
+        string[] Links(string supersessions, out string bucket, string rejected = "")
         {
-            var made = Made(new Bench(), $"aliases: {{}}, supersessions: {supersessions}", ("1001", Row("shop")), ("1002", Row("maker", Register)));
+            var made = Made(new Bench(), $"aliases: {{}}, supersessions: {supersessions}, rejectSupersessions: [{rejected}]", ("1001", Row("shop")), ("1002", Row("maker", Register)));
             bucket = Assert.Single(made.Proposals.Proposals).Bucket;
             return [.. made.Products.Select(product => $"{product.ProductCode} > {product.SupersededBy ?? "none"} < {string.Join(' ', product.Supersedes)}")];
         }
@@ -201,12 +201,14 @@ public class ReportTests
         Assert.Equal("taken", bucket);
         Assert.Equal(["1001 > none < iron/1002", "1002 > iron/1001 < "], Links("{iron/1002: iron/1001}", out bucket)); // the register has it the wrong way round
         Assert.Equal("contradicts-declared", bucket);
+        Assert.Equal(["1001 > none < ", "1002 > none < "], Links("{}", out bucket, "iron/1001")); // the two do not hold the same
+        Assert.Equal("rejected", bucket);
     }
 
     [Fact]
     public void A_link_that_people_declared_under_an_old_id_counts()
     {
-        var made = Made(new Bench(), "aliases: {iron/1000: iron/1001}, supersessions: {iron/1000: iron/gone}", ("1001", Row("shop")), ("1002", Row("maker", Register)));
+        var made = Made(new Bench(), "aliases: {iron/1000: iron/1001}, supersessions: {iron/1000: iron/gone}, rejectSupersessions: []", ("1001", Row("shop")), ("1002", Row("maker", Register)));
         Assert.Equal("retired-already-declared", Assert.Single(made.Proposals.Proposals).Bucket);
     }
 

@@ -32,8 +32,9 @@ public class CalculatedBarcodesTests
         Assert.Equal(Second, Run(brands, harvest: $"enrich: {{Red|Base: {{ean: '{First}'}}}}"));
         Assert.Equal(First, Run(brands, harvest: $"enrich: {{Red|Base: {{additionalEans: ['{Second}']}}}}"));
         Assert.Equal(First, Run(brands, harvest: $"additions: [{{name: Blue, set: Base, source: s, sourceUrl: https://a, ean: '{Second}'}}]"));
-        Assert.Equal(Second, Run(brands, list: First));
-        Assert.Equal($"{First} {Second}", Run(brands, list: "9900000010011")); // a wrong check digit
+        Assert.Equal(Second, Run(brands, list: $"barcode: '{First}'"));
+        Assert.Equal(First, Run(brands, list: $"otherBarcodes: ['{Second}']"));
+        Assert.Equal($"{First} {Second}", Run(brands, list: "barcode: '9900000010011'")); // a wrong check digit
         Assert.Equal(Second, Run(brands, shop: new("1001", First, "Red", "https://a", "shop")));
         Assert.Equal(First, Run(brands, page: Second));
         Assert.Equal(Second, Run(brands, decided: $"ruled: {{Red|Base: {{ean: '{First}'}}}}"));
@@ -42,7 +43,7 @@ public class CalculatedBarcodesTests
 
     private static string Run(IReadOnlyList<BrandFile> brands, IReadOnlyList<Product>? products = null, string? harvest = null, string? list = null, StoreItem? shop = null, string? page = null, string decided = "{}") =>
         string.Join(' ', CalculatedBarcodes.Run(brands, Makers, products ?? [], harvest is null ? [] : [Yaml.Parse<HarvestFile>(harvest, "harvest")],
-            list is null ? [] : [Yaml.Parse<MakerList>($"{{source: s, lists: [], ranges: [{{set: Base, paints: {{'1001': {{name: Red, barcode: '{list}'}}}}}}]}}", "list")],
+            list is null ? [] : [Yaml.Parse<MakerList>($"{{source: s, lists: [], ranges: [{{set: Base, paints: {{'1001': {{name: Red, {list}}}}}}}]}}", "list")],
             shop is null ? [] : [new() { Stores = new Dictionary<string, StoreSnapshot>(StringComparer.Ordinal), Items = [shop] }],
             page is null ? [] : [new() { Title = "A page", Url = "https://a", Read = Small.Today, Barcodes = [page] }], Yaml.Parse<PaintOverrides>(decided, "overrides.yaml")).Order(StringComparer.Ordinal));
 

@@ -11,7 +11,7 @@ internal sealed class Small
 {
     private static readonly string[] EmptyMatches =
     [
-        "joins: {}", "reassignManufacturer: {}", "rejectEans: {}", "rejectEansByCode: {}", "aliases: {}", "supersessions: {}", "reassignCodes: {}", "preferEans: {}", "bundles: {}", "rejectCodes: []",
+        "joins: {}", "reassignManufacturer: {}", "rejectEans: {}", "rejectEansByCode: {}", "aliases: {}", "supersessions: {}", "rejectSupersessions: []", "reassignCodes: {}", "preferEans: {}", "bundles: {}", "rejectCodes: []",
         "codeAliases: {}",
     ];
 

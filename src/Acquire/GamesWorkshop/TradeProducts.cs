@@ -64,14 +64,15 @@ public static class TradeProducts
 
     /// <summary>
     /// With the old codes that only the stored rows still name: a workbook leaves the site, and the change that it told of stays
-    /// true. A code that a file gives to another product now is not kept.
+    /// true. A code that a file gives to another product now is not kept, nor one that a file now has the other way round.
     /// </summary>
     public static IReadOnlyList<Row> WithFormerCodes(IReadOnlyList<Row> products, IReadOnlyList<Observation> stored)
     {
-        var named = products.SelectMany(product => OldCodes(product.Hints)).Select(old => old.ProductCode).ToHashSet(StringComparer.Ordinal);
+        var changes = products.SelectMany(product => OldCodes(product.Hints), (product, old) => (Old: old.ProductCode, New: product.Id)).ToHashSet();
+        var named = changes.Select(change => change.Old).ToHashSet(StringComparer.Ordinal);
         var known = stored.ToDictionary(row => row.ItemId, row => row.Hints, StringComparer.Ordinal);
         foreach (var product in products)
-            if (known.TryGetValue(product.Id, out var hints) && OldCodes(hints).Where(old => !named.Contains(old.ProductCode)).ToList() is { Count: > 0 } former)
+            if (known.TryGetValue(product.Id, out var hints) && OldCodes(hints).Where(old => !named.Contains(old.ProductCode) && !changes.Contains((product.Id, old.ProductCode))).ToList() is { Count: > 0 } former)
                 product.Hints["supersedes"] = Hint.Of(OldCodes(product.Hints).Concat(former).OrderBy(old => old.ProductCode, StringComparer.Ordinal).ToList());
         return products;
     }

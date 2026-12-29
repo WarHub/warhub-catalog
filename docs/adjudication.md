@@ -54,8 +54,9 @@ the shop of today uses, the picture is named after the old code, or the descript
 
 What Games Workshop's own register says of two products links them without an entry. They stand under `taken` in
 `data/review/supersession-proposals.yaml`, and the rows that link nothing after them, each with the reason. An entry
-here comes first: where the register has a pair the wrong way round, write the right one. Those under `other-edition`
-are one box in two languages: no entry, see the next heading.
+here comes first: where the register has a pair the wrong way round, write the right one, and where the two do not hold
+the same, the id of the old one into `rejectSupersessions`. Those under `other-edition` are one box in two languages: no
+entry, see the next heading.
 
 ### A box in another language is not linked to the English one
 
@@ -276,7 +277,8 @@ A size in the name does not make another paint: `Black 60 ml` without a colour t
 colour to one of them.
 
 Where the published colour is a mistake, write that colour as `wrongHex`. The paint then takes the one that its chart or its
-list has now, or none where nobody shows it.
+list has now, or none where nobody shows it. Its other sizes follow, but for those of which a source or an entry says a
+colour: where that is the same mistake, each needs its own `wrongHex`.
 
 ### A paint is missing
 

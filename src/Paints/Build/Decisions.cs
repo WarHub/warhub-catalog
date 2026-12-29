@@ -31,8 +31,11 @@ internal sealed class Decisions
         return new(Without(decided, Called(paint, NameOf(PaintKey.Of(paint))))) { Decision = decided };
     }
 
-    /// <summary>A paint of the archive, which <see cref="Named"/> has given its name.</summary>
-    public Draft OnArchived(Paint paint) => new(paint) { Decision = OnGiven(paint) };
+    /// <summary>
+    /// A paint of the archive, which <see cref="Named"/> has given its name. That it leaves no colour follows from its role or from a
+    /// decision, and either may be another one today.
+    /// </summary>
+    public Draft OnArchived(Paint paint) => new(paint with { Colourless = null }) { Decision = OnGiven(paint) };
 
     /// <summary>
     /// The archive under the names, sets and codes that people have decided on since it was written, so that every step calls
