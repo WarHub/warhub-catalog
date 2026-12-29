@@ -29,8 +29,8 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     /// </summary>
     public string? BarcodeBlock { get; init; }
     /// <summary>
-    /// A pattern for the whole codes of which a shop has confirmed that rule. A barcode is never taken back, so a paint with
-    /// another code has one only when somebody states it. Left out: every code.
+    /// A pattern for the whole codes of the ranges in which a source confirms that rule and none contradicts it. A barcode is
+    /// never taken back, so a paint with another code gets one only when somebody states it. Left out: no code.
     /// </summary>
     public string? BarcodeCodes { get; init; }
     /// <summary>
@@ -65,7 +65,7 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
             ? digits + parts.Groups[2].Value : null;
 
     /// <summary>The barcode of a paint for which nobody states one.</summary>
-    public string? UnstatedBarcodeOf(string? code) => BarcodeCodes is null || (code is not null && DataPattern.Whole(BarcodeCodes).IsMatch(code)) ? BarcodeOf(code) : null;
+    public string? UnstatedBarcodeOf(string? code) => BarcodeCodes is not null && code is not null && DataPattern.Whole(BarcodeCodes).IsMatch(code) ? BarcodeOf(code) : null;
 
     void IJsonOnDeserialized.OnDeserialized() => DataPattern.Check(BarcodeCodes);
 

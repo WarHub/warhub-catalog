@@ -1,0 +1,46 @@
+using WarHub.Catalog.Core;
+
+namespace WarHub.Catalog.Paints.Tests;
+
+public class CalculatedBarcodesTests
+{
+    private const string First = "9900000010010", Second = "9900000010027";
+
+    private static readonly Dictionary<string, PaintMaker> Makers = new(StringComparer.Ordinal)
+    {
+        ["ruled"] = new() { Name = "Ruled", Maker = "ruled", BarcodeBlock = "9900000" },
+        ["plain"] = new() { Name = "Plain", Maker = "plain" },
+    };
+
+    [Fact]
+    public void A_barcode_that_nobody_states_is_calculated_be_it_the_first_of_its_paint_or_another() =>
+        Assert.Equal($"{First} {Second}", Run([Brand("ruled", First, Second)]));
+
+    [Fact]
+    public void A_maker_who_does_not_number_its_barcodes_so_has_none() =>
+        Assert.Empty(Run([Brand("plain", First)]));
+
+    [Fact]
+    public void A_product_a_harvest_a_shop_or_a_page_that_states_it_is_a_witness()
+    {
+        IReadOnlyList<BrandFile> brands = [Brand("ruled", First, Second)];
+        Assert.Equal(Second, Run(brands, products: [new() { Id = "ruled/1", Name = "Red", Status = Status.Current, Evidence = [], Ean = First }]));
+        Assert.Equal(Second, Run(brands, harvest: $"enrich: {{Red|Base: {{ean: '{First}'}}}}"));
+        Assert.Equal(First, Run(brands, harvest: $"enrich: {{Red|Base: {{additionalEans: ['{Second}']}}}}"));
+        Assert.Equal(First, Run(brands, harvest: $"additions: [{{name: Blue, set: Base, source: s, sourceUrl: https://a, ean: '{Second}'}}]"));
+        Assert.Equal(Second, Run(brands, shop: new("1001", First, "Red", "https://a", "shop")));
+        Assert.Equal(First, Run(brands, page: Second));
+        Assert.Equal(Second, Run(brands, decided: $"ruled: {{Red|Base: {{ean: '{First}'}}}}"));
+        Assert.Equal(First, Run(brands, decided: $"additions: {{ruled: [{{name: Blue, set: Base, ean: '{Second}'}}]}}"));
+    }
+
+    private static string Run(IReadOnlyList<BrandFile> brands, IReadOnlyList<Product>? products = null, string? harvest = null, StoreItem? shop = null, string? page = null, string decided = "{}") =>
+        string.Join(' ', CalculatedBarcodes.Run(brands, Makers, products ?? [], harvest is null ? [] : [Yaml.Parse<HarvestFile>(harvest, "harvest")],
+            shop is null ? [] : [new() { Stores = new Dictionary<string, StoreSnapshot>(StringComparer.Ordinal), Items = [shop] }],
+            page is null ? [] : [new() { Title = "A page", Url = "https://a", Read = Small.Today, Barcodes = [page] }], Yaml.Parse<PaintOverrides>(decided, "overrides.yaml")).Order(StringComparer.Ordinal));
+
+    private static BrandFile Brand(string slug, string first, params string[] others) => new()
+    {
+        Brand = slug, BrandSlug = slug, Source = "", License = "", Paints = [Small.Was($"{slug}/red", "Red", code: "1001", ean: first) with { AdditionalEans = others }],
+    };
+}

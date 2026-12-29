@@ -23,6 +23,7 @@ internal static class Sample
             new("brightone/ash-grey", "vale/zinc", 2, Tier.Close), new("brightone/ash-grey", "vale/viking-grey-greys-v-3-c0c0c1", 2, Tier.Close), new("brightone/ash-grey", "vale/moss", 2.63, Tier.Substitute),
             new("vale/zinc", "brightone/ash-grey", 2, Tier.Close), new("vale/zinc", "oldtone/ash", 4.25, Tier.Substitute),
         ],
+        new HashSet<string>(StringComparer.Ordinal) { "2000000000060" },
         Data.Taxonomy);
 
     public static Provenance Provenance { get; } = new()

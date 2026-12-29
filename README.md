@@ -37,6 +37,8 @@ published that does not pass them. A few things are worth knowing before you sta
 - The two halves overlap on purpose. A pot of paint is a product and a paint. They share the barcode, and
   each names the other (`paintIds`, `productIds`).
 - A barcode has 13 digits, or 8 on very small packs. A UPC-A of 12 digits is written with a zero in front.
+- A barcode that a paint has under `calculatedEans` too was made from the maker's number, and nobody states it. Most are
+  right and some are not, so do not take one as confirmed.
 - A field that is absent means that nobody stated it. A paint without `hex` has a colour that we do not know,
   unless it is `colourless`, like a varnish.
 - `status` says whether something is still made, and a product's `statusBasis` who tells it: its maker, a shop, or
@@ -253,8 +255,9 @@ with a small page made up for it.
    could not place, and why. A brand of which the list says it all has no such file.
 
 If the maker states no barcodes, `data/paints/store-sources.yaml` names shops that do, the most trusted
-first, and `warhub stores <brand>` reads them. If the barcodes are made of the maker's codes, `barcodeBlock` in
-the maker's file is enough, with `barcodeLetters` where the letters of a code are digits in the barcode.
+first, and `warhub stores <brand>` reads them. If the barcodes are made of the maker's codes, write `barcodeBlock` into
+the maker's file, with `barcodeLetters` where the letters of a code are digits in the barcode, and under `barcodeCodes` the
+codes of the ranges in which a source confirms it. The barcodes that nobody states are published as `calculatedEans`.
 
 ### Add a colour chart
 

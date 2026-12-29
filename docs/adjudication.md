@@ -326,6 +326,15 @@ unless dated reports say that the range was withdrawn; then `isDiscontinued: tru
 the role `colour`. Write `colourless: true` for a product that leaves no colour, or the right `role`. The
 maker's own description must say what it is.
 
+### A barcode in `calculatedEans` is right, or wrong
+
+Nobody states it: we made it of the paint's number. If a page or the pot shows it beside the number or the name, add
+it to `data/paints/confirmed-barcodes.yaml`, and the next release calls it calculated no more.
+
+If they show another barcode, write that one as `barcode` in the brand's file under `data/paints/lists/`, or as `ean` in
+`overrides.yaml`. Then take the codes of that range out of `barcodeCodes` in the maker's file, because the rule does not
+hold there. The old barcode was published, so it stays beside the right one.
+
 ### A paint has the barcode of another pot
 
 `shopBarcodes` in the roster names the shop that said so. Write the shop's row under `rejectEans` in

@@ -64,3 +64,15 @@ public sealed record StoreSnapshot(string BaseUrl, DateOnly Snapshot, int Scanne
 
 /// <param name="VolumeMl">Null where the shop's entry does not say how to read it, or the page states none.</param>
 public sealed record StoreItem(string Sku, string Ean, string Name, string Url, string Store, int? VolumeMl = null);
+
+/// <summary>
+/// One place in <c>paints/confirmed-barcodes.yaml</c> where a person or a script read barcodes that we had made of the maker's
+/// numbers, each beside the number or the name of its paint.
+/// </summary>
+public sealed record BarcodePage
+{
+    public required string Title { get; init; }
+    public required string Url { get; init; }
+    public required DateOnly Read { get; init; }
+    public required IReadOnlyList<string> Barcodes { get; init; }
+}

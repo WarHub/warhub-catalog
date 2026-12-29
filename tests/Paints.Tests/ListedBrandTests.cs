@@ -500,7 +500,7 @@ public class ListedBrandTests
     [InlineData("100010", null)]
     public void Where_barcodes_are_made_of_codes_a_paint_has_its_own_before_any_that_a_shop_states(string code, string? barcode)
     {
-        var small = new Small { Maker = "barcodeBlock: '9900000'", Upstream = [$"Red|{code}|Base|#FF0000"] };
+        var small = new Small { Maker = "barcodeBlock: '9900000'\nbarcodeCodes: '.*'", Upstream = [$"Red|{code}|Base|#FF0000"] };
         Assert.Equal(barcode, small.Paint.Ean);
         Assert.Null(new Small { Upstream = small.Upstream }.Paint.Ean);
         Assert.Equal(barcode ?? "9900000000028", new Small { Maker = small.Maker, Upstream = small.Upstream, Enrich = $"{{Red|Base: {{ean: '9900000000028', source: mfr-acme, sourceUrl: https://a}}}}" }.Paint.Ean);
@@ -514,10 +514,10 @@ public class ListedBrandTests
     [InlineData("Z-1001", null)]
     [InlineData("AMIG1001", "9900000010010")]
     public void The_letters_of_a_code_can_be_digits_in_its_barcode(string code, string? barcode) =>
-        Assert.Equal(barcode, new Small { Maker = "barcodeBlock: '9900000'\nbarcodeLetters: {X: '9', YY: '80'}", Upstream = [$"Red|{code}|Base|#FF0000"] }.Paint.Ean);
+        Assert.Equal(barcode, new Small { Maker = "barcodeBlock: '9900000'\nbarcodeCodes: '.*'\nbarcodeLetters: {X: '9', YY: '80'}", Upstream = [$"Red|{code}|Base|#FF0000"] }.Paint.Ean);
 
     [Fact]
-    public void Where_no_shop_confirms_the_rule_a_paint_has_only_a_barcode_that_somebody_states()
+    public void Where_no_source_confirms_the_rule_a_paint_has_only_a_barcode_that_somebody_states()
     {
         var small = new Small
         {
@@ -532,7 +532,7 @@ public class ListedBrandTests
     {
         var small = new Small
         {
-            Maker = "barcodeBlock: '9900000'", Upstream = ["Red|1001|Base|#FF0000", "Old Red|1001|Base|#FF0000"], Overrides = "{acme: {Old Red|Base: {supersededBy: acme/red}}}",
+            Maker = "barcodeBlock: '9900000'\nbarcodeCodes: '.*'", Upstream = ["Red|1001|Base|#FF0000", "Old Red|1001|Base|#FF0000"], Overrides = "{acme: {Old Red|Base: {supersededBy: acme/red}}}",
             Additions = "[{name: Gold, set: Metals, productCode: '10.002', soldSeparately: false, source: mfr-acme, sourceUrl: https://a}]",
         };
         Assert.Equal((null, null, "9900000010010"), (small["acme/gold"].Ean, small["acme/old-red"].Ean, small["acme/red"].Ean));

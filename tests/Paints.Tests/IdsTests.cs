@@ -10,7 +10,7 @@ public class IdsTests
     {
         var first = new Small
         {
-            Maker = "barcodeBlock: '9900000'",
+            Maker = "barcodeBlock: '9900000'\nbarcodeCodes: '.*'",
             Upstream = ["Red|10.001|Base|#FF0000", "Red||Base Two|#FE0000", "Red|10.003|Base|#FD0000", "Blue|null|Base (discontinued)|#0000FF", " \"Black  Ink\" |B1|Inks|#000000", "White|W1|Base|#FFFFFF"],
             Enrich = "{Blue|Base (discontinued): {sku: B9, source: mfr-acme, sourceUrl: https://a, ean: '9900000000028', volumeMl: 20}}",
             Additions = "[{name: Gold, set: Metals, productCode: G1, source: mfr-acme, sourceUrl: https://a, weightG: 30, finish: Gloss}]",

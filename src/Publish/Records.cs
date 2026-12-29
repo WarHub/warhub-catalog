@@ -82,6 +82,7 @@ public sealed record PublishedPaint
     public string? ProductCode { get; init; }
     public string? Ean { get; init; }
     public IReadOnlyList<string> AdditionalEans { get; init; } = [];
+    public IReadOnlyList<string> CalculatedEans { get; init; } = [];
     public IReadOnlyList<Sku> Skus { get; init; } = [];
     public string? ImageUrl { get; init; }
     public decimal? PriceGbp { get; init; }
