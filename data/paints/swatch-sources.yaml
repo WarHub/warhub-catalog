@@ -756,7 +756,7 @@ green-stuff-world:
   - id: chip-effects
     type: item-image
     set: Effects
-    skipCodes: ['2100']  # conductive paint: a picture of a circuit
+    skipCodes: ['2100', '2117']  # conductive paint: a picture of a circuit; frost: clear crystals on a blue ground
     regions:
     - x0: 0.5  # the bloods are poured out below their bottle, where the other pictures are white
       y0: 0.57
@@ -882,14 +882,13 @@ green-stuff-world:
       y0: 0.32
       x1: 0.8
       y1: 0.44
+  # The hues lie in stripes from corner to corner of the cloud beside the can.
   - id: spray-chameleon
     type: item-image
     set: Chameleon Spray
-    regions:
-    - x0: 0.66
-      y0: 0.42
-      x1: 0.86
-      y1: 0.6
+    gradientStops: 5
+    maxSpread: 255
+    region: { x0: 0.66, y0: 0.4, x1: 0.8, y1: 0.61 }
   - id: spray-primer
     type: item-image
     set: Spray Primer
@@ -939,6 +938,15 @@ green-stuff-world:
       y0: 0.32
       x1: 0.48
       y1: 0.44
+  # A ball in the light: a strip from its top down goes from the hue of the light to that of the shade. Those of skipCodes are
+  # the filters of the next chart, and 1673.
+  - id: ball-chameleon
+    type: item-image
+    set: Chameleon Colorshift Metallic
+    gradientStops: 5
+    maxSpread: 255
+    skipCodes: ['1673', '2582', '2583', '2584', '2585', '2586', '2587']
+    region: { x0: 0.645, y0: 0.31, x1: 0.7, y1: 0.415 }
   # An interference filter's tile is one hue with a sheen across it. 1673 shows every colour at once.
   - id: chip-filters
     type: item-image
