@@ -1369,3 +1369,50 @@ manufacturers:
     name: Alpha 6 Corporation
     # American maker of enamels and acrylics for sign writers and pinstripers, in Detroit.
     vendorNames: [Alpha 6, Alpha6, Alpha 6 Corporation]
+  - slug: schmincke
+    name: Schmincke
+    # German maker of artists' colours: H. Schmincke & Co., Erkrath. Eight digits are the article with its size.
+    codePattern: '\d{5}(?:\d{3})?'
+    vendorNames: [Schmincke, Schmincke Horadam]
+
+  - slug: kreul
+    name: Kreul
+    # German maker of artists' and craft paints: C. Kreul GmbH & Co. KG, Hallerndorf.
+    codePattern: '\d{4,6}'
+    vendorNames: [Kreul, C. Kreul, KREUL, Solo Goya, Javana, MUCKI]
+
+  - slug: kreatima
+    name: Kreatima
+    # Swedish artists' shop of Panduro, with artists' materials under its own name.
+    codePattern: '\d{6}'
+    vendorNames: [Kreatima]
+
+  - slug: marabu
+    name: Marabu
+    # German maker of printing inks and of paints for artists and craft (Tamm).
+    codePattern: '\d{11}'
+    vendorNames: [Marabu]
+
+  - slug: darwi
+    name: Darwi
+    # Modelling clays and craft paints, a brand of the group Clairefontaine Rhodia.
+    codePattern: '(DF\d{10}C|\d{3})'
+    vendorNames: [Darwi]
+
+  - slug: holbein
+    name: Holbein
+    # Holbein Art Materials, Osaka: artists' colours. Barcodes begin with 4900669, then the item number.
+    codePattern: '(A[CFIMU]?|D|EP|H[MT]|M|WM)\d{3}'
+    vendorNames: [Holbein, Holbein Art Materials]
+
+  - slug: avante-art
+    name: Avante Art
+    # The own brand of the shop Scale 75 USA: paints, pigments, brushes and figures.
+    codePattern: 'A(?:F?C\d{2}(?:SS)?|VAPG\d{2})'
+    vendorNames: [Avante Art, Avante-Art]
+
+  - slug: pebeo
+    name: Pébéo
+    # Artists' and craft paints: Origin, Studio and Artist Acrylics, Deco, Vitrail, Vitrea, Setacolor, Colorex; Gédéo.
+    codePattern: '\d{6}'
+    vendorNames: [Pébéo, Pebeo, PEBEO, PÉBÉO]

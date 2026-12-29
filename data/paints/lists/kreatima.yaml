@@ -1,0 +1,88 @@
+# Kreatima is the artists' shop of Panduro, Malmö, and the name of the artists' materials that it has made for it. The
+# acrylics are 50 colours in tubes of 120 ml, some also of 250 and 500 ml; a paint has the number of its smallest tube.
+# The range page names 41 of them with their numbers, and Panduro's list of its articles all 50, with the mediums and
+# the metallic paints. The pigments behind the colour names are left off.
+# The pictures show brush strokes, so there are no colours, and neither site states barcodes. Left out: watercolours,
+# fixative for drawings and sets.
+#
+# Read by `warhub paints`.
+kreatima:
+  source: kreatima-shop
+  lists:
+    - title: 'Kreatima Acrylic, range page'
+      url: https://kreatima.com/sv-se/produkter/farg-malarmedier/akrylfarg/kreatima-acrylic
+      read: '2026-12-28'
+    - title: 'Panduro, list of its articles'
+      url: https://panduro.com/sitemaps/articles-se.xml
+      read: '2026-12-28'
+  ranges:
+    - set: Acrylic
+      url: https://kreatima.com/sv-se/produkter/farg-malarmedier/akrylfarg/kreatima-acrylic
+      paints:
+        '667001': {name: Titanium White}
+        '667002': {name: Carbon Black}
+        '667003': {name: Primary Yellow}
+        '667004': {name: Ultramarine Blue}
+        '667005': {name: Burnt Umber}
+        '667006': {name: Primary Cyan}
+        '667007': {name: Yellow Ochre}
+        '667008': {name: Primary Magenta}
+        '667009': {name: Phthalo Blue}
+        '667010': {name: Cerulean Blue Hue}
+        '667011': {name: Crimson}
+        '667012': {name: Raw Sienna}
+        '667013': {name: Cobalt Blue Hue}
+        '667014': {name: "Hooker's Green"}
+        '667015': {name: Red Oxide Tint}
+        '667016': {name: Chromium Oxide Green}
+        '667017': {name: Unbleached Titanium}
+        '667018': {name: Turquoise}
+        '667019': {name: Phthalo Green}
+        '667020': {name: Raw Umber}
+        '667021': {name: Iridescent Silver, metallic: true}
+        '667022': {name: Red Oxide}
+        '667023': {name: Mars Black}
+        '667024': {name: Zinc Mixing White}
+        '667025': {name: Fluorescent Magenta}
+        '667026': {name: Cadmium Red Medium Hue}
+        '667027': {name: Iridescent Gold, metallic: true}
+        '667028': {name: Naphthol Red}
+        '667029': {name: Fluorescent Orange}
+        '667030': {name: Fluorescent Yellow}
+        '667031': {name: Cadmium Yellow Medium Hue}
+        '667032': {name: Burnt Sienna}
+        '667033': {name: Cadmium Yellow Light Hue}
+        '667034': {name: Cadmium Yellow Deep Hue}
+        '667035': {name: Neutral Grey}
+        '667036': {name: Violet}
+        '667037': {name: Quinacridone Violet}
+        '667038': {name: "Payne's Grey"}
+        '667039': {name: Prussian Blue Hue}
+        '667040': {name: Cadmium Orange Hue}
+        '667041': {name: Phosphorescent}
+        '667042': {name: Olive Green}
+        '667043': {name: Fluorescent Green}
+        '667044': {name: Iridescent Pearl, metallic: true}
+        '667045': {name: Naples Yellow Hue}
+        '667046': {name: Van Dyke Brown}
+        '667047': {name: Iridescent Copper, metallic: true}
+        '667048': {name: Bright Green}
+        '667049': {name: Fuchsia}
+        '667050': {name: Lemon Yellow}
+    - set: Acrylic Mediums
+      url: https://panduro.com/sitemaps/articles-se.xml
+      paints:
+        '667090': {name: Modeling Paste}
+        '667091': {name: Gloss Gel Medium, finish: Gloss}
+        '667092': {name: Matte Gel Medium, finish: Matte}
+        '667093': {name: Gesso, type: Primer}
+        '667094': {name: Retarder Medium}
+        '180088': {name: Gloss Varnish Spray, type: Varnish, finish: Gloss, container: spray}
+        '180089': {name: Matte Varnish Spray, type: Varnish, finish: Matte, container: spray}
+    - set: Liquid Metallic
+      url: https://panduro.com/sitemaps/articles-se.xml
+      paints:
+        '553412': {name: Rose Gold, metallic: true}
+        '553413': {name: Silver, metallic: true}
+        '553414': {name: Champagne, metallic: true}
+        '553415': {name: Pearl, metallic: true}

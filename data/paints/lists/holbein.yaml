@@ -1,0 +1,576 @@
+# The acrylics of Holbein Art Materials, Osaka, as its own shop sells them. A paint has the number of its label, and
+# size and barcode of the tube or pot that bears this number.
+# The shop shows Japanese names. The English ones are those of the maker's charts for America, which bear the same
+# numbers (its heavy body numbers are 400 higher, those of inks 200 lower). Where no chart has a name (Hobbyt, Easy
+# Paint, mediums, and the few paints that came later) the Japanese one, which is the English word in katakana, is read
+# back.
+# Barcodes: 4900669, the item number of the shop in five digits, and the check digit. The shop's page of each paint
+# states both, and all the barcodes here are those it states.
+# Colours are measured on the maker's charts, where a bar or chip is even. Heavy body and fluid colours are bars that
+# thin out to the right, so their left half counts. Pearl, metallic and luminous paints and inks have none, nor have the
+# dark ones that the charts show almost black or in another hue.
+# Left out: sets, the small tubes that come only with a palette, empty bottles and markers, oils and watercolours.
+#
+# Read by `warhub paints`.
+holbein:
+  source: holbein-shop
+  lists:
+    - title: 'ホルベイン オンラインショップ, アクリル絵具 (Holbein, its shop)'
+      url: https://shop.holbein.co.jp/collections/all
+      read: '2026-12-28'
+    - title: 'Holbein Artist Materials, acrylic colour charts, 2018'
+      url: https://www.holbeinartistmaterials.com/
+      read: '2026-12-28'
+  ranges:
+    - set: Acrylic Heavy Body
+      url: https://shop.holbein.co.jp/products/au001
+      paints:
+        AU001: {name: Quinacridone Crimson, nameJa: 'キナクリドン クリムソン', volumeMl: 20, barcode: '4900669160014'}
+        AU002: {name: Quinacridone Red, nameJa: 'キナクリドン レッド', volumeMl: 20, barcode: '4900669160021'}
+        AU005: {name: Perylene Maroon, nameJa: 'ペリレン マルーン', volumeMl: 20, barcode: '4900669160052'}
+        AU006: {name: Anthraquinone Red, nameJa: 'アントラキノン レッド', volumeMl: 20, barcode: '4900669160069'}
+        AU008: {name: Naphthol Red Deep, nameJa: 'ナフトール レッド ディープ', volumeMl: 20, barcode: '4900669160083'}
+        AU009: {name: Naphthol Red, nameJa: 'ナフトール レッド', volumeMl: 20, barcode: '4900669160090'}
+        AU010: {name: Naphthol Red Light, nameJa: 'ナフトール レッド ライト', hex: '#E51025', volumeMl: 20, barcode: '4900669160106'}
+        AU013: {name: Pyrrole Rubin, nameJa: 'ピロール ルビン', volumeMl: 20, barcode: '4900669160137'}
+        AU014: {name: Pyrrole Red, nameJa: 'ピロール レッド', hex: '#E40D1A', volumeMl: 20, barcode: '4900669160144'}
+        AU015: {name: Pyrrole Red Light, nameJa: 'ピロール レッド ライト', hex: '#E61319', volumeMl: 20, barcode: '4900669160151'}
+        AU016: {name: Pyrrole Orange, nameJa: 'ピロール オレンジ', hex: '#E94E15', volumeMl: 20, barcode: '4900669160168'}
+        AU019: {name: Imidazolone Orange, nameJa: 'イミダゾロン オレンジ', volumeMl: 20, barcode: '4900669160199'}
+        AU021: {name: Cadmium Red Purple, nameJa: 'カドミウム レッド パープル', volumeMl: 20, barcode: '4900669160212'}
+        AU022: {name: Cadmium Red, nameJa: 'カドミウム レッド', volumeMl: 20, barcode: '4900669160229'}
+        AU023: {name: Cadmium Red Light, nameJa: 'カドミウム レッド ライト', hex: '#E83B31', volumeMl: 20, barcode: '4900669160236'}
+        AU024: {name: Cadmium Orange, nameJa: 'カドミウム オレンジ', hex: '#EC6916', volumeMl: 20, barcode: '4900669160243'}
+        AU027: {name: Brilliant Pink, nameJa: 'ブリリアント ピンク', hex: '#F095A4', volumeMl: 20, barcode: '4900669160274'}
+        AU028: {name: Shell Pink, nameJa: 'シェル ピンク', hex: '#F4ABA3', volumeMl: 20, barcode: '4900669160281'}
+        AU029: {name: Jaune Brillant, nameJa: 'ジョーン ブリヤン', hex: '#F6B481', volumeMl: 20, barcode: '4900669160298'}
+        AU031: {name: Isoindolinone Yellow, nameJa: 'イソインドリノン イエロー', volumeMl: 20, barcode: '4900669160311'}
+        AU032: {name: Marigold, nameJa: 'マリゴールド', volumeMl: 20, barcode: '4900669160328'}
+        AU034: {name: Imidazolone Yellow, nameJa: 'イミダゾロン イエロー', hex: '#FFE00B', volumeMl: 20, barcode: '4900669160342'}
+        AU035: {name: Imidazolone Lemon, nameJa: 'イミダゾロン レモン', volumeMl: 20, barcode: '4900669160359'}
+        AU037: {name: Hansa Yellow, nameJa: 'ハンザ イエロー', volumeMl: 20, barcode: '4900669160373'}
+        AU038: {name: Hansa Yellow Light, nameJa: 'ハンザ イエロー ライト', hex: '#FFF121', volumeMl: 20, barcode: '4900669160380'}
+        AU039: {name: Hansa Yellow Lemon, nameJa: 'ハンザ イエロー レモン', volumeMl: 20, barcode: '4900669160397'}
+        AU041: {name: Nickel Azo Yellow, nameJa: 'ニッケル アゾ イエロー', volumeMl: 20, barcode: '4900669160410'}
+        AU042: {name: Greenish Yellow, nameJa: 'グリニッシュ イエロー', volumeMl: 20, barcode: '4900669160427'}
+        AU043: {name: Yellow Ochre, nameJa: 'イエロー オーカー', volumeMl: 20, barcode: '4900669160434'}
+        AU045: {name: Cadmium Yellow Deep, nameJa: 'カドミウム イエロー ディープ', hex: '#F6AB00', volumeMl: 20, barcode: '4900669160458'}
+        AU046: {name: Cadmium Yellow, nameJa: 'カドミウム イエロー', hex: '#FED410', volumeMl: 20, barcode: '4900669160465'}
+        AU047: {name: Cadmium Yellow Light, nameJa: 'カドミウム イエロー ライト', hex: '#FEEF00', volumeMl: 20, barcode: '4900669160472'}
+        AU048: {name: Bismuth Yellow, nameJa: 'ビスマス イエロー', hex: '#FFEF30', volumeMl: 20, barcode: '4900669160489'}
+        AU049: {name: Naples Yellow, nameJa: 'ネイプルス イエロー', hex: '#FCCA50', volumeMl: 20, barcode: '4900669160496'}
+        AU051: {name: Phthalo Green, nameJa: 'フタロ グリーン', volumeMl: 20, barcode: '4900669160519'}
+        AU052: {name: Viridian Hue, nameJa: 'ビリジャン ヒュー', volumeMl: 20, barcode: '4900669160526'}
+        AU053: {name: Shadow Green, nameJa: 'シャドー グリーン', volumeMl: 20, barcode: '4900669160533'}
+        AU054: {name: "Hooker's Green", nameJa: 'フーカス グリーン', volumeMl: 20, barcode: '4900669160540'}
+        AU055: {name: Sap Green, nameJa: 'サップ グリーン', volumeMl: 20, barcode: '4900669160557'}
+        AU056: {name: Light Green, nameJa: 'ライト グリーン', hex: '#7ABD32', volumeMl: 20, barcode: '4900669160564'}
+        AU057: {name: Middle Green, nameJa: 'ミドル グリーン', volumeMl: 20, barcode: '4900669160571'}
+        AU058: {name: Bamboo Green, nameJa: 'バンブー グリーン', volumeMl: 20, barcode: '4900669160588'}
+        AU060: {name: Cadmium Green Light, nameJa: 'カドミウム グリーン ライト', hex: '#6DBA4B', volumeMl: 20, barcode: '4900669160601'}
+        AU061: {name: Cadmium Green, nameJa: 'カドミウム グリーン', volumeMl: 20, barcode: '4900669160618'}
+        AU062: {name: Cadmium Green Deep, nameJa: 'カドミウム グリーン ディープ', hex: '#003B27', volumeMl: 20, barcode: '4900669160625'}
+        AU065: {name: Oxide of Chromium, nameJa: 'オキサイド オブ クロミウム', hex: '#486E49', volumeMl: 20, barcode: '4900669160656'}
+        AU066: {name: Cobalt Green, nameJa: 'コバルト グリーン', volumeMl: 20, barcode: '4900669160663'}
+        AU067: {name: Cyprus Green, nameJa: 'キプロス グリーン', volumeMl: 20, barcode: '4900669160670'}
+        AU068: {name: Compose Green, nameJa: 'コンポーズ グリーン', volumeMl: 20, barcode: '4900669160687'}
+        AU071: {name: Phthalo Turquoise, nameJa: 'フタロ ターコイズ', volumeMl: 20, barcode: '4900669160717'}
+        AU072: {name: Phthalo Blue, nameJa: 'フタロ ブルー', volumeMl: 20, barcode: '4900669160724'}
+        AU073: {name: Phthalo Blue Red Shade, nameJa: 'フタロ ブルー レッドシェード', volumeMl: 20, barcode: '4900669160731'}
+        AU075: {name: Indanthrene Blue, nameJa: 'インダンスレン ブルー', volumeMl: 20, barcode: '4900669160755'}
+        AU076: {name: Cobalt Blue Hue, nameJa: 'コバルト ブルー ヒュー', hex: '#192D8C', volumeMl: 20, barcode: '4900669160762'}
+        AU077: {name: Manganese Blue Nova, nameJa: 'マンガニーズ ブルー ノーバ', volumeMl: 20, barcode: '4900669160779'}
+        AU078: {name: Cerulean Blue, nameJa: 'セルリアン ブルー', volumeMl: 20, barcode: '4900669160786'}
+        AU079: {name: Cobalt Blue, nameJa: 'コバルト ブルー', hex: '#00499E', volumeMl: 20, barcode: '4900669160793'}
+        AU081: {name: Ultramarine Blue, nameJa: 'ウルトラマリン ブルー', volumeMl: 20, barcode: '4900669160816'}
+        AU082: {name: Ultramarine Deep, nameJa: 'ウルトラマリン ディープ', hex: '#1B298B', volumeMl: 20, barcode: '4900669160823'}
+        AU084: {name: Aqua Blue, nameJa: 'アクア ブルー', hex: '#80BCE8', volumeMl: 20, barcode: '4900669160847'}
+        AU086: {name: Compose Blue No.1, nameJa: 'コンポーズ ブルー No.1', hex: '#006E8F', volumeMl: 20, barcode: '4900669160861'}
+        AU087: {name: Compose Blue No.2, nameJa: 'コンポーズ ブルー No.2', hex: '#0068B4', volumeMl: 20, barcode: '4900669160878'}
+        AU091: {name: Dioxazine Violet, nameJa: 'ジオキサジン バイオレット', volumeMl: 20, barcode: '4900669160915'}
+        AU092: {name: Mauve, nameJa: 'モーブ', volumeMl: 20, barcode: '4900669160922'}
+        AU095: {name: Quinacridone Violet, nameJa: 'キナクリドン バイオレット', volumeMl: 20, barcode: '4900669160953'}
+        AU096: {name: Quinacridone Magenta, nameJa: 'キナクリドン マゼンタ', volumeMl: 20, barcode: '4900669160960'}
+        AU098: {name: Blue Violet, nameJa: 'ブルー バイオレット', volumeMl: 20, barcode: '4900669160984'}
+        AU099: {name: Cobalt Violet, nameJa: 'コバルト バイオレット', volumeMl: 20, barcode: '4900669160991'}
+        AU100: {name: Amethyst, nameJa: 'アメジスト', hex: '#3A2C47', volumeMl: 20, barcode: '4900669161004'}
+        AU103: {name: Compose Violet, nameJa: 'コンポーズ バイオレット', hex: '#654E9E', volumeMl: 20, barcode: '4900669161035'}
+        AU104: {name: Compose Rose, nameJa: 'コンポーズ ローズ', hex: '#C31C59', volumeMl: 20, barcode: '4900669161042'}
+        AU107: {name: Mars Violet, nameJa: 'マース バイオレット', hex: '#4E211C', volumeMl: 20, barcode: '4900669161073'}
+        AU111: {name: Burnt Sienna, nameJa: 'バーント シェンナ', hex: '#543128', volumeMl: 20, barcode: '4900669161110'}
+        AU112: {name: Burnt Umber, nameJa: 'バーント アンバー', hex: '#2A2420', volumeMl: 20, barcode: '4900669161127'}
+        AU114: {name: Raw Sienna, nameJa: 'ロー シェンナ', hex: '#69462D', volumeMl: 20, barcode: '4900669161141'}
+        AU115: {name: Raw Umber, nameJa: 'ロー アンバー', hex: '#323326', volumeMl: 20, barcode: '4900669161158'}
+        AU117: {name: Red Ochre, nameJa: 'レッド オーカー', volumeMl: 20, barcode: '4900669161172'}
+        AU118: {name: Azo Brown, nameJa: 'アゾ ブラウン', volumeMl: 20, barcode: '4900669161189'}
+        AU119: {name: Imidazolone Brown, nameJa: 'イミダゾロン ブラウン', volumeMl: 20, barcode: '4900669161196'}
+        AU120: {name: Quinacridone Gold, nameJa: 'キナクリドン ゴールド', metallic: false, volumeMl: 20, barcode: '4900669161202'}
+        AU121: {name: Sepia, nameJa: 'セピア', hex: '#1D211D', volumeMl: 20, barcode: '4900669161219'}
+        AU131: {name: Ivory Black, nameJa: 'アイボリ ブラック', hex: '#141113', volumeMl: 20, barcode: '4900669161318'}
+        AU132: {name: Mars Black, nameJa: 'マース ブラック', hex: '#141D1C', volumeMl: 20, barcode: '4900669161325'}
+        AU133: {name: Lamp Black, nameJa: 'ランプ ブラック', hex: '#100A0A', volumeMl: 20, barcode: '4900669161332'}
+        AU135: {name: "Payne's Grey", nameJa: 'ペインズ グレイ', hex: '#0D0E12', volumeMl: 20, barcode: '4900669161356'}
+        AU136: {name: Grey V-3, nameJa: 'グレイ V-3', hex: '#282C2F', volumeMl: 20, barcode: '4900669161363'}
+        AU137: {name: Grey V-5, nameJa: 'グレイ V-5', hex: '#565C5A', volumeMl: 20, barcode: '4900669161370'}
+        AU138: {name: Grey V-7, nameJa: 'グレイ V-7', hex: '#B6B6B0', volumeMl: 20, barcode: '4900669161387'}
+        AU139: {name: Grey V-8, nameJa: 'グレイ V-8', hex: '#DBDCD4', volumeMl: 20, barcode: '4900669161394'}
+        AU141: {name: Titanium White, nameJa: 'チタニウム ホワイト', volumeMl: 20, barcode: '4900669161417'}
+        AU142: {name: Zinc White, nameJa: 'ジンク ホワイト', volumeMl: 20, barcode: '4900669161424'}
+        AU151: {name: Primary Magenta, nameJa: 'プライマリー マゼンタ', volumeMl: 20, barcode: '4900669161516'}
+        AU152: {name: Primary Yellow, nameJa: 'プライマリー イエロー', volumeMl: 20, barcode: '4900669161523'}
+        AU153: {name: Primary Cyan, nameJa: 'プライマリー シアン', volumeMl: 20, barcode: '4900669161530'}
+        AU154: {name: Primary Black, nameJa: 'プライマリー ブラック', hex: '#100B0F', volumeMl: 20, barcode: '4900669161547'}
+        AU155: {name: Primary White, nameJa: 'プライマリー ホワイト', volumeMl: 20, barcode: '4900669161554'}
+        AU161: {name: Pearl White, nameJa: 'パール ホワイト', metallic: true, volumeMl: 20, barcode: '4900669161615'}
+        AU162: {name: Pearl Gold, nameJa: 'パール ゴールド', metallic: true, volumeMl: 20, barcode: '4900669161622'}
+        AU163: {name: Pearl Silver, nameJa: 'パール シルバー', metallic: true, volumeMl: 20, barcode: '4900669161639'}
+        AU164: {name: Pearl Copper, nameJa: 'パール コパー', metallic: true, volumeMl: 20, barcode: '4900669161646'}
+        AU165: {name: Pearl Sparkle, nameJa: 'パール スパークル', metallic: true, volumeMl: 20, barcode: '4900669161653'}
+        AU166: {name: Pearl Pink, nameJa: 'パール ピンク', metallic: true, volumeMl: 20, barcode: '4900669161660'}
+        AU167: {name: Pearl Red, nameJa: 'パール レッド', metallic: true, volumeMl: 20, barcode: '4900669161677'}
+        AU168: {name: Pearl Yellow, nameJa: 'パール イエロー', metallic: true, volumeMl: 20, barcode: '4900669161684'}
+        AU169: {name: Pearl Green, nameJa: 'パール グリーン', metallic: true, volumeMl: 20, barcode: '4900669161691'}
+        AU170: {name: Pearl Blue, nameJa: 'パール ブルー', metallic: true, volumeMl: 20, barcode: '4900669161707'}
+        AU181: {name: Luminous Violet, nameJa: 'ルミナス バイオレット', volumeMl: 20, barcode: '4900669161813'}
+        AU182: {name: Luminous Rose, nameJa: 'ルミナス ローズ', volumeMl: 20, barcode: '4900669161820'}
+        AU183: {name: Luminous Opera, nameJa: 'ルミナス オペラ', volumeMl: 20, barcode: '4900669161837'}
+        AU184: {name: Luminous Red, nameJa: 'ルミナス レッド', volumeMl: 20, barcode: '4900669161844'}
+        AU185: {name: Luminous Orange, nameJa: 'ルミナス オレンジ', volumeMl: 20, barcode: '4900669161851'}
+        AU186: {name: Luminous Yellow, nameJa: 'ルミナス イエロー', volumeMl: 20, barcode: '4900669161868'}
+        AU187: {name: Luminous Lemon, nameJa: 'ルミナス レモン', volumeMl: 20, barcode: '4900669161875'}
+        AU188: {name: Luminous Green, nameJa: 'ルミナス グリーン', volumeMl: 20, barcode: '4900669161882'}
+        AU189: {name: Luminous Blue, nameJa: 'ルミナス ブルー', volumeMl: 20, barcode: '4900669161899'}
+    - set: Acrylic Fluid
+      url: https://shop.holbein.co.jp/products/af001
+      paints:
+        AF001: {name: Quinacridone Crimson, nameJa: 'キナクリドン クリムソン', volumeMl: 35, barcode: '4900669150015'}
+        AF002: {name: Quinacridone Red, nameJa: 'キナクリドン レッド', volumeMl: 35, barcode: '4900669150022'}
+        AF005: {name: Perylene Maroon, nameJa: 'ペリレン マルーン', volumeMl: 35, barcode: '4900669150053'}
+        AF008: {name: Naphthol Red Deep, nameJa: 'ナフトール レッド ディープ', volumeMl: 35, barcode: '4900669150084'}
+        AF009: {name: Naphthol Red, nameJa: 'ナフトール レッド', volumeMl: 35, barcode: '4900669150091'}
+        AF010: {name: Naphthol Red Light, nameJa: 'ナフトール レッド ライト', hex: '#E61126', volumeMl: 35, barcode: '4900669150107'}
+        AF013: {name: Pyrrole Rubin, nameJa: 'ピロール ルビン', volumeMl: 35, barcode: '4900669150138'}
+        AF014: {name: Pyrrole Red, nameJa: 'ピロール レッド', hex: '#E40E1B', volumeMl: 35, barcode: '4900669150145'}
+        AF016: {name: Pyrrole Orange, nameJa: 'ピロール オレンジ', hex: '#EA4E15', volumeMl: 35, barcode: '4900669150169'}
+        AF019: {name: Imidazolone Orange, nameJa: 'イミダゾロン オレンジ', volumeMl: 35, barcode: '4900669150190'}
+        AF028: {name: Shell Pink, nameJa: 'シェル ピンク', hex: '#F4ABA4', volumeMl: 35, barcode: '4900669150282'}
+        AF031: {name: Isoindolinone Yellow, nameJa: 'イソインドリノン イエロー', volumeMl: 35, barcode: '4900669150312'}
+        AF032: {name: Marigold, nameJa: 'マリゴールド', volumeMl: 35, barcode: '4900669150329'}
+        AF034: {name: Imidazolone Yellow, nameJa: 'イミダゾロン イエロー', hex: '#FFE00B', volumeMl: 35, barcode: '4900669150343'}
+        AF037: {name: Hansa Yellow, nameJa: 'ハンザ イエロー', volumeMl: 35, barcode: '4900669150374'}
+        AF039: {name: Hansa Yellow Lemon, nameJa: 'ハンザ イエロー レモン', volumeMl: 35, barcode: '4900669150398'}
+        AF041: {name: Nickel Azo Yellow, nameJa: 'ニッケル アゾ イエロー', volumeMl: 35, barcode: '4900669150411'}
+        AF042: {name: Greenish Yellow, nameJa: 'グリニッシュ イエロー', volumeMl: 35, barcode: '4900669150428'}
+        AF043: {name: Yellow Ochre, nameJa: 'イエロー オーカー', volumeMl: 35, barcode: '4900669150435'}
+        AF049: {name: Naples Yellow, nameJa: 'ネイプルス イエロー', hex: '#FCCA50', volumeMl: 35, barcode: '4900669150497'}
+        AF051: {name: Phthalo Green, nameJa: 'フタロ グリーン', volumeMl: 35, barcode: '4900669150510'}
+        AF052: {name: Viridian Hue, nameJa: 'ビリジャン ヒュー', volumeMl: 35, barcode: '4900669150527'}
+        AF053: {name: Shadow Green, nameJa: 'シャドー グリーン', volumeMl: 35, barcode: '4900669150534'}
+        AF054: {name: "Hooker's Green", nameJa: 'フーカス グリーン', volumeMl: 35, barcode: '4900669150541'}
+        AF055: {name: Sap Green, nameJa: 'サップ グリーン', volumeMl: 35, barcode: '4900669150558'}
+        AF058: {name: Bamboo Green, nameJa: 'バンブー グリーン', volumeMl: 35, barcode: '4900669150589'}
+        AF065: {name: Oxide of Chromium, nameJa: 'オキサイド オブ クロミウム', hex: '#486E49', volumeMl: 35, barcode: '4900669150657'}
+        AF071: {name: Phthalo Turquoise, nameJa: 'フタロ ターコイズ', volumeMl: 35, barcode: '4900669150718'}
+        AF072: {name: Phthalo Blue, nameJa: 'フタロ ブルー', volumeMl: 35, barcode: '4900669150725'}
+        AF075: {name: Indanthrene Blue, nameJa: 'インダンスレン ブルー', volumeMl: 35, barcode: '4900669150756'}
+        AF077: {name: Manganese Blue Nova, nameJa: 'マンガニーズ ブルー ノーバ', volumeMl: 35, barcode: '4900669150770'}
+        AF078: {name: Cerulean Blue, nameJa: 'セルリアン ブルー', volumeMl: 35, barcode: '4900669150787'}
+        AF079: {name: Cobalt Blue, nameJa: 'コバルト ブルー', hex: '#00499E', volumeMl: 35, barcode: '4900669150794'}
+        AF081: {name: Ultramarine Blue, nameJa: 'ウルトラマリン ブルー', volumeMl: 35, barcode: '4900669150817'}
+        AF084: {name: Aqua Blue, nameJa: 'アクア ブルー', hex: '#80BCE8', volumeMl: 35, barcode: '4900669150848'}
+        AF091: {name: Dioxazine Violet, nameJa: 'ジオキサジン バイオレット', volumeMl: 35, barcode: '4900669150916'}
+        AF092: {name: Mauve, nameJa: 'モーブ', volumeMl: 35, barcode: '4900669150923'}
+        AF095: {name: Quinacridone Violet, nameJa: 'キナクリドン バイオレット', volumeMl: 35, barcode: '4900669150954'}
+        AF096: {name: Quinacridone Magenta, nameJa: 'キナクリドン マゼンタ', volumeMl: 35, barcode: '4900669150961'}
+        AF111: {name: Burnt Sienna, nameJa: 'バーント シェンナ', hex: '#553229', volumeMl: 35, barcode: '4900669151111'}
+        AF112: {name: Burnt Umber, nameJa: 'バーント アンバー', hex: '#2A2420', volumeMl: 35, barcode: '4900669151128'}
+        AF114: {name: Raw Sienna, nameJa: 'ロー シェンナ', hex: '#6A462E', volumeMl: 35, barcode: '4900669151142'}
+        AF115: {name: Raw Umber, nameJa: 'ロー アンバー', hex: '#333326', volumeMl: 35, barcode: '4900669151159'}
+        AF119: {name: Imidazolone Brown, nameJa: 'イミダゾロン ブラウン', volumeMl: 35, barcode: '4900669151197'}
+        AF120: {name: Quinacridone Gold, nameJa: 'キナクリドン ゴールド', metallic: false, volumeMl: 35, barcode: '4900669151203'}
+        AF121: {name: Sepia, nameJa: 'セピア', hex: '#1D211D', volumeMl: 35, barcode: '4900669151210'}
+        AF133: {name: Lamp Black, nameJa: 'ランプ ブラック', hex: '#100A0A', volumeMl: 35, barcode: '4900669151333'}
+        AF135: {name: "Payne's Grey", nameJa: 'ペインズ グレイ', hex: '#0D0D12', volumeMl: 35, barcode: '4900669151357'}
+        AF141: {name: Titanium White, nameJa: 'チタニウム ホワイト', volumeMl: 35, barcode: '4900669151418'}
+        AF142: {name: Zinc White, nameJa: 'ジンク ホワイト', volumeMl: 35, barcode: '4900669151425'}
+        AF151: {name: Primary Magenta, nameJa: 'プライマリー マゼンタ', volumeMl: 35, barcode: '4900669151517'}
+        AF152: {name: Primary Yellow, nameJa: 'プライマリー イエロー', volumeMl: 35, barcode: '4900669151524'}
+        AF153: {name: Primary Cyan, nameJa: 'プライマリー シアン', volumeMl: 35, barcode: '4900669151531'}
+        AF154: {name: Primary Black, nameJa: 'プライマリー ブラック', hex: '#100B0F', volumeMl: 35, barcode: '4900669151548'}
+        AF155: {name: Primary White, nameJa: 'プライマリー ホワイト', volumeMl: 35, barcode: '4900669151555'}
+        AF161: {name: Pearl White, nameJa: 'パール ホワイト', metallic: true, volumeMl: 35, barcode: '4900669151616'}
+        AF162: {name: Pearl Gold, nameJa: 'パール ゴールド', metallic: true, volumeMl: 35, barcode: '4900669151623'}
+        AF163: {name: Pearl Silver, nameJa: 'パール シルバー', metallic: true, volumeMl: 35, barcode: '4900669151630'}
+        AF183: {name: Luminous Opera, nameJa: 'ルミナス オペラ', volumeMl: 35, barcode: '4900669151838'}
+        AF187: {name: Luminous Lemon, nameJa: 'ルミナス レモン', volumeMl: 35, barcode: '4900669151876'}
+    - set: Acrylic Ink
+      url: https://shop.holbein.co.jp/products/ai801
+      paints:
+        AI800: {name: Colorless, nameJa: 'カラーレス', volumeMl: 100, barcode: '4900669158004', type: Technical}
+        AI801: {name: Quinacridone Crimson, nameJa: 'キナクリドン クリムソン', volumeMl: 100, barcode: '4900669158011'}
+        AI802: {name: Quinacridone Red, nameJa: 'キナクリドン レッド', volumeMl: 100, barcode: '4900669158028'}
+        AI808: {name: Naphthol Red Deep, nameJa: 'ナフトール レッド ディープ', volumeMl: 100, barcode: '4900669158080'}
+        AI810: {name: Naphthol Red Light, nameJa: 'ナフトール レッド ライト', volumeMl: 100, barcode: '4900669158103'}
+        AI814: {name: Pyrrole Red, nameJa: 'ピロール レッド', volumeMl: 100, barcode: '4900669158141'}
+        AI816: {name: Pyrrole Orange, nameJa: 'ピロール オレンジ', volumeMl: 100, barcode: '4900669158165'}
+        AI831: {name: Isoindolinone Yellow, nameJa: 'イソインドリノン イエロー', volumeMl: 100, barcode: '4900669158318'}
+        AI834: {name: Imidazolone Yellow, nameJa: 'イミダゾロン イエロー', volumeMl: 100, barcode: '4900669158349'}
+        AI837: {name: Hansa Yellow, nameJa: 'ハンザ イエロー', volumeMl: 100, barcode: '4900669158370'}
+        AI839: {name: Hansa Yellow Lemon, nameJa: 'ハンザ イエロー レモン', volumeMl: 100, barcode: '4900669158394'}
+        AI841: {name: Nickel Azo Yellow, nameJa: 'ニッケル アゾ イエロー', volumeMl: 100, barcode: '4900669158417'}
+        AI842: {name: Greenish Yellow, nameJa: 'グリニッシュ イエロー', volumeMl: 100, barcode: '4900669158424'}
+        AI843: {name: Yellow Ochre, nameJa: 'イエロー オーカー', volumeMl: 100, barcode: '4900669158431'}
+        AI851: {name: Phthalo Green, nameJa: 'フタロ グリーン', volumeMl: 100, barcode: '4900669158516'}
+        AI852: {name: Viridian Hue, nameJa: 'ビリジャン ヒュー', volumeMl: 100, barcode: '4900669158523'}
+        AI853: {name: Shadow Green, nameJa: 'シャドー グリーン', volumeMl: 100, barcode: '4900669158530'}
+        AI854: {name: "Hooker's Green", nameJa: 'フーカス グリーン', volumeMl: 100, barcode: '4900669158547'}
+        AI855: {name: Sap Green, nameJa: 'サップ グリーン', volumeMl: 100, barcode: '4900669158554'}
+        AI858: {name: Bamboo Green, nameJa: 'バンブー グリーン', volumeMl: 100, barcode: '4900669158585'}
+        AI865: {name: Oxide of Chromium, nameJa: 'オキサイド オブ クロミウム', volumeMl: 100, barcode: '4900669158653'}
+        AI871: {name: Phthalo Turquoise, nameJa: 'フタロ ターコイズ', volumeMl: 100, barcode: '4900669158714'}
+        AI872: {name: Phthalo Blue, nameJa: 'フタロ ブルー', volumeMl: 100, barcode: '4900669158721'}
+        AI875: {name: Indanthrene Blue, nameJa: 'インダンスレン ブルー', volumeMl: 100, barcode: '4900669158752'}
+        AI879: {name: Cobalt Blue, nameJa: 'コバルト ブルー', volumeMl: 100, barcode: '4900669158790'}
+        AI881: {name: Ultramarine Blue, nameJa: 'ウルトラマリン ブルー', volumeMl: 100, barcode: '4900669158813'}
+        AI891: {name: Dioxazine Violet, nameJa: 'ジオキサジン バイオレット', volumeMl: 100, barcode: '4900669158912'}
+        AI892: {name: Mauve, nameJa: 'モーブ', volumeMl: 100, barcode: '4900669158929'}
+        AI896: {name: Quinacridone Magenta, nameJa: 'キナクリドン マゼンタ', volumeMl: 100, barcode: '4900669158967'}
+        AI911: {name: Burnt Sienna, nameJa: 'バーント シェンナ', volumeMl: 100, barcode: '4900669159117'}
+        AI912: {name: Burnt Umber, nameJa: 'バーント アンバー', volumeMl: 100, barcode: '4900669159124'}
+        AI914: {name: Raw Sienna, nameJa: 'ロー シェンナ', volumeMl: 100, barcode: '4900669159148'}
+        AI915: {name: Raw Umber, nameJa: 'ロー アンバー', volumeMl: 100, barcode: '4900669159155'}
+        AI919: {name: Imidazolone Brown, nameJa: 'イミダゾロン ブラウン', volumeMl: 100, barcode: '4900669159193'}
+        AI920: {name: Quinacridone Gold, nameJa: 'キナクリドン ゴールド', metallic: false, volumeMl: 100, barcode: '4900669159209'}
+        AI921: {name: Sepia, nameJa: 'セピア', volumeMl: 100, barcode: '4900669159216'}
+        AI933: {name: Lamp Black, nameJa: 'ランプ ブラック', volumeMl: 100, barcode: '4900669159339'}
+        AI934: {name: Super Opaque Black, nameJa: 'スーパー オペーク ブラック', volumeMl: 100, barcode: '4900669159346'}
+        AI941: {name: Titanium White, nameJa: 'チタニウム ホワイト', volumeMl: 100, barcode: '4900669159414'}
+        AI943: {name: Super Opaque White, nameJa: 'スーパー オペーク ホワイト', volumeMl: 100, barcode: '4900669159438'}
+        AI951: {name: Primary Magenta, nameJa: 'プライマリー マゼンタ', volumeMl: 100, barcode: '4900669159513'}
+        AI952: {name: Primary Yellow, nameJa: 'プライマリー イエロー', volumeMl: 100, barcode: '4900669159520'}
+        AI953: {name: Primary Cyan, nameJa: 'プライマリー シアン', volumeMl: 100, barcode: '4900669159537'}
+        AI954: {name: Primary Black, nameJa: 'プライマリー ブラック', volumeMl: 100, barcode: '4900669159544'}
+        AI955: {name: Primary White, nameJa: 'プライマリー ホワイト', volumeMl: 100, barcode: '4900669159551'}
+        AI961: {name: Pearl White, nameJa: 'パール ホワイト', metallic: true, volumeMl: 100, barcode: '4900669159612'}
+        AI962: {name: Pearl Gold, nameJa: 'パール ゴールド', metallic: true, volumeMl: 100, barcode: '4900669159629'}
+        AI963: {name: Pearl Silver, nameJa: 'パール シルバー', metallic: true, volumeMl: 100, barcode: '4900669159636'}
+        AI983: {name: Luminous Opera, nameJa: 'ルミナス オペラ', volumeMl: 100, barcode: '4900669159834'}
+        AI987: {name: Luminous Lemon, nameJa: 'ルミナス レモン', volumeMl: 100, barcode: '4900669159872'}
+        AI990: {name: Opaque Medium, nameJa: 'オペーク メディウム', volumeMl: 100, barcode: '4900669159902', type: Technical}
+    - set: Chromashine
+      url: https://shop.holbein.co.jp/products/ac871
+      paints:
+        AC871: {name: Red, nameJa: 'レッド', metallic: true, volumeMl: 5, barcode: '4900669148715'}
+        AC872: {name: Orange, nameJa: 'オレンジ', metallic: true, volumeMl: 5, barcode: '4900669148722'}
+        AC873: {name: Yellow, nameJa: 'イエロー', metallic: true, volumeMl: 5, barcode: '4900669148739'}
+        AC874: {name: Green, nameJa: 'グリーン', metallic: true, volumeMl: 5, barcode: '4900669148746'}
+        AC875: {name: Blue, nameJa: 'ブルー', metallic: true, volumeMl: 5, barcode: '4900669148753'}
+        AC876: {name: Violet, nameJa: 'バイオレット', metallic: true, volumeMl: 5, barcode: '4900669148760'}
+        AC877: {name: Pink, nameJa: 'ピンク', metallic: true, volumeMl: 5, barcode: '4900669148777'}
+        AC879: {name: Azure, nameJa: 'アジュール', metallic: true, volumeMl: 5, barcode: '4900669148791'}
+    - set: Chroma Pearl
+      url: https://shop.holbein.co.jp/products/ac881
+      paints:
+        AC881: {name: Red, nameJa: 'レッド', metallic: true, volumeMl: 5, barcode: '4900669148814'}
+        AC883: {name: Yellow, nameJa: 'イエロー', metallic: true, volumeMl: 5, barcode: '4900669148838'}
+        AC884: {name: Green, nameJa: 'グリーン', metallic: true, volumeMl: 5, barcode: '4900669148845'}
+        AC885: {name: Blue, nameJa: 'ブルー', metallic: true, volumeMl: 5, barcode: '4900669148852'}
+        AC886: {name: Violet, nameJa: 'バイオレット', metallic: true, volumeMl: 5, barcode: '4900669148869'}
+        AC887: {name: Pink, nameJa: 'ピンク', metallic: true, volumeMl: 5, barcode: '4900669148876'}
+        AC888: {name: Lime, nameJa: 'ライム', metallic: true, volumeMl: 5, barcode: '4900669148883'}
+        AC889: {name: Azure, nameJa: 'アジュール', metallic: true, volumeMl: 5, barcode: '4900669148890'}
+    - set: Acrylic Gouache
+      url: https://shop.holbein.co.jp/products/d001
+      paints:
+        D001: {name: Crimson, nameJa: 'クリムソン', hex: '#9D1B41', volumeMl: 20, barcode: '4900669070016'}
+        D002: {name: Carmine, nameJa: 'カーマイン', hex: '#C42035', volumeMl: 20, barcode: '4900669070023'}
+        D003: {name: Scarlet, nameJa: 'スカーレット', hex: '#DC1F2A', volumeMl: 20, barcode: '4900669070030'}
+        D004: {name: Opera, nameJa: 'オペラ', volumeMl: 20, barcode: '4900669070047'}
+        D005: {name: Pink, nameJa: 'ピンク', hex: '#E4A1C1', volumeMl: 20, barcode: '4900669070054'}
+        D006: {name: Rose, nameJa: 'ローズ', hex: '#DF1862', volumeMl: 20, barcode: '4900669070061'}
+        D007: {name: Wine Red, nameJa: 'ワイン レッド', hex: '#81142A', volumeMl: 20, barcode: '4900669070078'}
+        D008: {name: Cosmos Pink, nameJa: 'コスモス ピンク', hex: '#E15993', volumeMl: 20, barcode: '4900669070085'}
+        D009: {name: Pure Red, nameJa: 'ピュア レッド', hex: '#D51F2E', volumeMl: 20, barcode: '4900669070092'}
+        D010: {name: Coral Red, nameJa: 'コーラル レッド', hex: '#EF8B5D', volumeMl: 20, barcode: '4900669070108'}
+        D011: {name: Shell Pink, nameJa: 'シェル ピンク', hex: '#F9D6CD', volumeMl: 20, barcode: '4900669070115'}
+        D012: {name: Vermilion, nameJa: 'バーミリオン', hex: '#E12B26', volumeMl: 20, barcode: '4900669070122'}
+        D013: {name: Pale Pink, nameJa: 'ペール ピンク', hex: '#F8E1E7', volumeMl: 20, barcode: '4900669070139'}
+        D014: {name: Pale Peach, nameJa: 'ペール ピーチ', hex: '#F9F2E2', volumeMl: 20, barcode: '4900669070146'}
+        D031: {name: Yellow, nameJa: 'イエロー', hex: '#F5EA02', volumeMl: 20, barcode: '4900669070313'}
+        D032: {name: Light Yellow, nameJa: 'ライトイエロー', hex: '#F8E700', volumeMl: 20, barcode: '4900669070320'}
+        D033: {name: Deep Yellow, nameJa: 'ディープ イエロー', hex: '#F5D90A', volumeMl: 20, barcode: '4900669070337'}
+        D034: {name: Lemon Yellow, nameJa: 'レモン イエロー', hex: '#FAEB54', volumeMl: 20, barcode: '4900669070344'}
+        D035: {name: Orange, nameJa: 'オレンジ', hex: '#E66424', volumeMl: 20, barcode: '4900669070351'}
+        D036: {name: Orange Yellow, nameJa: 'オレンジ イエロー', hex: '#EEA120', volumeMl: 20, barcode: '4900669070368'}
+        D037: {name: Cream Yellow, nameJa: 'クリーム イエロー', hex: '#FBF29D', volumeMl: 20, barcode: '4900669070375'}
+        D038: {name: Jaune Brillant, nameJa: 'ジョーン ブリヤン', hex: '#F6C16E', volumeMl: 20, barcode: '4900669070382'}
+        D039: {name: Yellow Ochre, nameJa: 'イエロー オーカー', hex: '#C39F2E', volumeMl: 20, barcode: '4900669070399'}
+        D040: {name: Naples Yellow, nameJa: 'ネイプルス イエロー', hex: '#FBEB8E', volumeMl: 20, barcode: '4900669070405'}
+        D041: {name: Light Apricot, nameJa: 'ライト アプリコット', hex: '#FADEAC', volumeMl: 20, barcode: '4900669070412'}
+        D042: {name: Ivory White, nameJa: 'アイボリ ホワイト', hex: '#F9F7EA', volumeMl: 20, barcode: '4900669070429'}
+        D043: {name: Beige, nameJa: 'ベージュ', hex: '#F8F2C5', volumeMl: 20, barcode: '4900669070436'}
+        D044: {name: Mustard, nameJa: 'マスタード', hex: '#E8E613', volumeMl: 20, barcode: '4900669070443'}
+        D061: {name: Green, nameJa: 'グリーン', hex: '#00653C', volumeMl: 20, barcode: '4900669070610'}
+        D062: {name: Light Green, nameJa: 'ライト グリーン', hex: '#41B549', volumeMl: 20, barcode: '4900669070627'}
+        D063: {name: Deep Green, nameJa: 'ディープ グリーン', hex: '#04582D', volumeMl: 20, barcode: '4900669070634'}
+        D064: {name: Viridian, nameJa: 'ビリジャン', hex: '#122E35', volumeMl: 20, barcode: '4900669070641'}
+        D065: {name: Olive, nameJa: 'オリーブ', hex: '#93A33A', volumeMl: 20, barcode: '4900669070658'}
+        D066: {name: Sap Green, nameJa: 'サップ グリーン', hex: '#03592E', volumeMl: 20, barcode: '4900669070665'}
+        D067: {name: Emerald Green, nameJa: 'エメラルド グリーン', hex: '#00AF6F', volumeMl: 20, barcode: '4900669070672'}
+        D068: {name: Cobalt Green, nameJa: 'コバルト グリーン', hex: '#019653', volumeMl: 20, barcode: '4900669070689'}
+        D069: {name: Ice Green, nameJa: 'アイス グリーン', hex: '#AFD9D1', volumeMl: 20, barcode: '4900669070696'}
+        D070: {name: Leaf Green, nameJa: 'リーフ グリーン', hex: '#D7E159', volumeMl: 20, barcode: '4900669070702'}
+        D071: {name: Grass Green, nameJa: 'グラス グリーン', hex: '#007454', volumeMl: 20, barcode: '4900669070719'}
+        D072: {name: Blue Green, nameJa: 'ブルー グリーン', hex: '#025D5E', volumeMl: 20, barcode: '4900669070726'}
+        D073: {name: Mint Green, nameJa: 'ミント グリーン', hex: '#C4E1BC', volumeMl: 20, barcode: '4900669070733'}
+        D074: {name: Misty Green, nameJa: 'ミスティー グリーン', hex: '#CCDDC1', volumeMl: 20, barcode: '4900669070740'}
+        D075: {name: Pale Lime, nameJa: 'ペール ライム', hex: '#FAF7C8', volumeMl: 20, barcode: '4900669070757'}
+        D076: {name: Pale Mint, nameJa: 'ペール ミント', hex: '#ECF5F2', volumeMl: 20, barcode: '4900669070764'}
+        D091: {name: Ultramarine Blue, nameJa: 'ウルトラマリン ブルー', hex: '#333F93', volumeMl: 20, barcode: '4900669070917'}
+        D092: {name: Ultramarine Deep, nameJa: 'ウルトラマリン ディープ', hex: '#402A76', volumeMl: 20, barcode: '4900669070924'}
+        D093: {name: Cobalt Blue, nameJa: 'コバルト ブルー', hex: '#2C4D99', volumeMl: 20, barcode: '4900669070931'}
+        D094: {name: Cerulean Blue, nameJa: 'セルリアン ブルー', hex: '#0374B3', volumeMl: 20, barcode: '4900669070948'}
+        D095: {name: Turquoise Blue, nameJa: 'ターコイズ ブルー', hex: '#00577D', volumeMl: 20, barcode: '4900669070955'}
+        D096: {name: Peacock Blue, nameJa: 'ピーコック ブルー', hex: '#014D66', volumeMl: 20, barcode: '4900669070962'}
+        D097: {name: Sky Blue, nameJa: 'スカイ ブルー', hex: '#0A5D96', volumeMl: 20, barcode: '4900669070979'}
+        D098: {name: Navy Blue, nameJa: 'ネイビー ブルー', hex: '#231A4A', volumeMl: 20, barcode: '4900669070986'}
+        D099: {name: Aqua Blue, nameJa: 'アクア ブルー', hex: '#70C0E9', volumeMl: 20, barcode: '4900669070993'}
+        D100: {name: Light Blue, nameJa: 'ライト ブルー', hex: '#78AEDC', volumeMl: 20, barcode: '4900669071006'}
+        D101: {name: Misty Blue, nameJa: 'ミスティ ブルー', hex: '#D8E1F0', volumeMl: 20, barcode: '4900669071013'}
+        D102: {name: Horizon Blue, nameJa: 'ホリゾン ブルー', hex: '#8BCDE9', volumeMl: 20, barcode: '4900669071020'}
+        D103: {name: Smalt Blue, nameJa: 'スマルト ブルー', hex: '#676FAF', volumeMl: 20, barcode: '4900669071037'}
+        D104: {name: Pale Aqua, nameJa: 'ペール アクア', hex: '#C2E1E5', volumeMl: 20, barcode: '4900669071044'}
+        D105: {name: Prussian Blue, nameJa: 'プルシャン ブルー', volumeMl: 20, barcode: '4900669071051'}
+        D111: {name: Violet, nameJa: 'バイオレット', hex: '#642979', volumeMl: 20, barcode: '4900669071112'}
+        D112: {name: Deep Violet, nameJa: 'ディープ バイオレット', hex: '#2F1936', volumeMl: 20, barcode: '4900669071129'}
+        D113: {name: Red Violet, nameJa: 'レッド バイオレット', hex: '#84267A', volumeMl: 20, barcode: '4900669071136'}
+        D114: {name: Blue Violet, nameJa: 'ブルー バイオレット', hex: '#452A77', volumeMl: 20, barcode: '4900669071143'}
+        D115: {name: Magenta, nameJa: 'マゼンタ', hex: '#C7197C', volumeMl: 20, barcode: '4900669071150'}
+        D116: {name: Light Magenta, nameJa: 'ライト マゼンタ', hex: '#F6A0B5', volumeMl: 20, barcode: '4900669071167'}
+        D117: {name: Deep Magenta, nameJa: 'ディープ マゼンタ', hex: '#5F0833', volumeMl: 20, barcode: '4900669071174'}
+        D118: {name: Lilac, nameJa: 'ライラック', hex: '#B49BC4', volumeMl: 20, barcode: '4900669071181'}
+        D119: {name: Rose Violet, nameJa: 'ローズ バイオレット', hex: '#AE1F5F', volumeMl: 20, barcode: '4900669071198'}
+        D120: {name: Pale Lavender, nameJa: 'ペール ラベンダー', hex: '#D0D5EB', volumeMl: 20, barcode: '4900669071204'}
+        D121: {name: Pale Lilac, nameJa: 'ペール ライラック', hex: '#E3D1E3', volumeMl: 20, barcode: '4900669071211'}
+        D131: {name: Burnt Sienna, nameJa: 'バーント シェンナ', hex: '#963A21', volumeMl: 20, barcode: '4900669071310'}
+        D132: {name: Raw Umber, nameJa: 'ロー アンバー', hex: '#443F29', volumeMl: 20, barcode: '4900669071327'}
+        D133: {name: Burnt Umber, nameJa: 'バーント アンバー', hex: '#33251D', volumeMl: 20, barcode: '4900669071334'}
+        D134: {name: Light Red Bright, nameJa: 'ライト レッド ブライト', hex: '#CB3328', volumeMl: 20, barcode: '4900669071341'}
+        D135: {name: Sepia, nameJa: 'セピア', hex: '#161917', volumeMl: 20, barcode: '4900669071358'}
+        D136: {name: Jet Black, nameJa: 'ジェット ブラック', hex: '#0A0B0B', volumeMl: 20, barcode: '4900669071365'}
+        D137: {name: Lamp Black, nameJa: 'ランプ ブラック', hex: '#111313', volumeMl: 20, barcode: '4900669071372'}
+        D138: {name: Raw Sienna, nameJa: 'ロー シェンナ', hex: '#B4802C', volumeMl: 20, barcode: '4900669071389'}
+        D139: {name: Super Opaque Black, nameJa: 'スーパー オペーク ブラック', volumeMl: 20, barcode: '4900669071396'}
+        D151: {name: Titanium White, nameJa: 'チタニウム ホワイト', hex: '#FFFFFF', volumeMl: 20, barcode: '4900669071518'}
+        D152: {name: Chinese White, nameJa: 'チャイニーズ ホワイト', hex: '#FFFFFF', volumeMl: 20, barcode: '4900669071525'}
+        D153: {name: Super Opaque White, nameJa: 'スーパー オペーク ホワイト', volumeMl: 20, barcode: '4900669071532'}
+        D155: {name: Ash Rose, nameJa: 'アッシュ ローズ', hex: '#9F796C', volumeMl: 20, barcode: '4900669071556'}
+        D156: {name: Ash Yellow, nameJa: 'アッシュ イエロー', hex: '#9B9759', volumeMl: 20, barcode: '4900669071563'}
+        D157: {name: Ash Green, nameJa: 'アッシュ グリーン', hex: '#5D9479', volumeMl: 20, barcode: '4900669071570'}
+        D158: {name: Ash Blue, nameJa: 'アッシュ ブルー', hex: '#4D5D74', volumeMl: 20, barcode: '4900669071587'}
+        D161: {name: Neutral Grey No.1, nameJa: 'ニュートラル グレイ No.1', hex: '#F1F3F4', volumeMl: 20, barcode: '4900669071617'}
+        D162: {name: Neutral Grey No.2, nameJa: 'ニュートラル グレイ No.2', hex: '#C6D4D1', volumeMl: 20, barcode: '4900669071624'}
+        D163: {name: Neutral Grey No.3, nameJa: 'ニュートラル グレイ No.3', hex: '#768580', volumeMl: 20, barcode: '4900669071631'}
+        D164: {name: Neutral Grey No.4, nameJa: 'ニュートラル グレイ No.4', hex: '#44534F', volumeMl: 20, barcode: '4900669071648'}
+        D171: {name: Gold, nameJa: 'ゴールド', metallic: true, volumeMl: 20, barcode: '4900669071716'}
+        D172: {name: Silver, nameJa: 'シルバー', metallic: true, volumeMl: 20, barcode: '4900669071723'}
+        D173: {name: Bronze, nameJa: 'ブロンズ', metallic: true, volumeMl: 20, barcode: '4900669071730'}
+        D181: {name: Pale Gold, nameJa: 'ペール ゴールド', metallic: true, volumeMl: 20, barcode: '4900669071815'}
+        D182: {name: Metallic Red, nameJa: 'メタリック レッド', metallic: true, volumeMl: 20, barcode: '4900669071822'}
+        D183: {name: Metallic Yellow, nameJa: 'メタリック イエロー', metallic: true, volumeMl: 20, barcode: '4900669071839'}
+        D184: {name: Metallic Green, nameJa: 'メタリック グリーン', metallic: true, volumeMl: 20, barcode: '4900669071846'}
+        D185: {name: Metallic Blue, nameJa: 'メタリック ブルー', metallic: true, volumeMl: 20, barcode: '4900669071853'}
+        D186: {name: Metallic Violet, nameJa: 'メタリック バイオレット', metallic: true, volumeMl: 20, barcode: '4900669071860'}
+        D187: {name: Metallic White, nameJa: 'メタリック ホワイト', metallic: true, volumeMl: 20, barcode: '4900669071877'}
+        D190: {name: Primary Magenta, nameJa: 'プライマリー マゼンタ', volumeMl: 20, barcode: '4900669071907'}
+        D191: {name: Primary Yellow, nameJa: 'プライマリー イエロー', hex: '#FCDF00', volumeMl: 20, barcode: '4900669071914'}
+        D192: {name: Primary Cyan, nameJa: 'プライマリー シアン', hex: '#3B58A7', volumeMl: 20, barcode: '4900669071921'}
+        D193: {name: Primary Black, nameJa: 'プライマリー ブラック', hex: '#20151E', volumeMl: 20, barcode: '4900669071938'}
+        D194: {name: Primary White, nameJa: 'プライマリー ホワイト', hex: '#FFFFFF', volumeMl: 20, barcode: '4900669071945'}
+        D195: {name: Luminous Red, nameJa: 'ルミナス レッド', volumeMl: 20, barcode: '4900669071952'}
+        D196: {name: Luminous Orange, nameJa: 'ルミナス オレンジ', volumeMl: 20, barcode: '4900669071969'}
+        D197: {name: Luminous Lemon, nameJa: 'ルミナス レモン', volumeMl: 20, barcode: '4900669071976'}
+        D198: {name: Luminous Green, nameJa: 'ルミナス グリーン', volumeMl: 20, barcode: '4900669071983'}
+    - set: Mat Acrylic
+      url: https://shop.holbein.co.jp/products/m001
+      paints:
+        M001: {name: Carmine, nameJa: 'カーマイン', hex: '#C23127', volumeMl: 120, barcode: '4900669140016'}
+        M002: {name: Wine Red, nameJa: 'ワイン レッド', hex: '#51241F', volumeMl: 120, barcode: '4900669140023'}
+        M003: {name: Vermilion Hue, nameJa: 'バーミリオン ヒュー', hex: '#DA3E27', volumeMl: 120, barcode: '4900669140030'}
+        M004: {name: Shell Pink, nameJa: 'シェルピンク', hex: '#FACCB8', volumeMl: 120, barcode: '4900669140047'}
+        M005: {name: Brilliant Pink, nameJa: 'ブリリアント ピンク', hex: '#EF8187', volumeMl: 120, barcode: '4900669140054'}
+        M011: {name: Lemon Yellow, nameJa: 'レモン イエロー', hex: '#F6E410', volumeMl: 120, barcode: '4900669140115'}
+        M012: {name: Yellow, nameJa: 'イエロー', hex: '#F7E410', volumeMl: 120, barcode: '4900669140122'}
+        M013: {name: Deep Yellow, nameJa: 'ディープ イエロー', hex: '#F3C118', volumeMl: 120, barcode: '4900669140139'}
+        M014: {name: Orange, nameJa: 'オレンジ', hex: '#E66525', volumeMl: 120, barcode: '4900669140146'}
+        M015: {name: Jaune Brillant, nameJa: 'ジョーン ブリヤン', hex: '#F3AA58', volumeMl: 120, barcode: '4900669140153'}
+        M016: {name: Beige, nameJa: 'ベージュ', hex: '#F8EDB4', volumeMl: 120, barcode: '4900669140160'}
+        M017: {name: Yellow Ochre, nameJa: 'イエロー オーカー', hex: '#986D29', volumeMl: 120, barcode: '4900669140177'}
+        M021: {name: Light Green, nameJa: 'ライト グリーン', hex: '#3EB54A', volumeMl: 120, barcode: '4900669140214'}
+        M022: {name: Green, nameJa: 'グリーン', volumeMl: 120, barcode: '4900669140221'}
+        M023: {name: Deep Green, nameJa: 'ディープ グリーン', volumeMl: 120, barcode: '4900669140238'}
+        M024: {name: Viridian Hue, nameJa: 'ビリジャン ヒュー', volumeMl: 120, barcode: '4900669140245'}
+        M025: {name: Terre Verte, nameJa: 'テール ベルト', volumeMl: 120, barcode: '4900669140252'}
+        M026: {name: Olive, nameJa: 'オリーブ', hex: '#627834', volumeMl: 120, barcode: '4900669140269'}
+        M031: {name: Aqua Blue, nameJa: 'アクア ブルー', hex: '#6CACDE', volumeMl: 120, barcode: '4900669140313'}
+        M032: {name: Cobalt Blue Hue, nameJa: 'コバルトブルー ヒュー', volumeMl: 120, barcode: '4900669140320'}
+        M033: {name: Cerulean Blue Hue, nameJa: 'セルリアン ブルー ヒュー', hex: '#2C4A93', volumeMl: 120, barcode: '4900669140337'}
+        M034: {name: Ultramarine Deep, nameJa: 'ウルトラマリン ディープ', volumeMl: 120, barcode: '4900669140344'}
+        M035: {name: Prussian Blue Hue, nameJa: 'プルシャン ブルー ヒュー', volumeMl: 120, barcode: '4900669140351'}
+        M041: {name: Violet, nameJa: 'バイオレット', volumeMl: 120, barcode: '4900669140412'}
+        M042: {name: Rose Violet, nameJa: 'ローズ バイオレット', hex: '#7F1327', volumeMl: 120, barcode: '4900669140429'}
+        M043: {name: Lilac, nameJa: 'ライラック', hex: '#A88BBB', volumeMl: 120, barcode: '4900669140436'}
+        M051: {name: Red Ochre, nameJa: 'レッド オーカー', volumeMl: 120, barcode: '4900669140511'}
+        M052: {name: Raw Umber, nameJa: 'ロー アンバー', volumeMl: 120, barcode: '4900669140528'}
+        M053: {name: Burnt Umber, nameJa: 'バーント アンバー', volumeMl: 120, barcode: '4900669140535'}
+        M054: {name: Burnt Sienna, nameJa: 'バーント シェンナ', hex: '#702818', volumeMl: 120, barcode: '4900669140542'}
+        M061: {name: Black, nameJa: 'ブラック', volumeMl: 120, barcode: '4900669140610'}
+        M062: {name: White, nameJa: 'ホワイト', volumeMl: 120, barcode: '4900669140627'}
+        M063: {name: Grey V-7, nameJa: 'グレイ V-7', hex: '#A4AFA3', volumeMl: 120, barcode: '4900669140634'}
+        M071: {name: Gold, nameJa: 'ゴールド', metallic: true, volumeMl: 120, barcode: '4900669140719'}
+        M072: {name: Silver, nameJa: 'シルバー', metallic: true, volumeMl: 120, barcode: '4900669140726'}
+        M073: {name: Fine Gold, nameJa: 'ファイン ゴールド', metallic: true, volumeMl: 120, barcode: '4900669140733'}
+    - set: Color Gesso
+      url: https://shop.holbein.co.jp/products/a651
+      paints:
+        A651: {name: Carmine, nameJa: 'カーマイン', hex: '#D20001', volumeMl: 300, barcode: '4900669046516'}
+        A652: {name: Orange, nameJa: 'オレンジ', hex: '#FE5807', volumeMl: 300, barcode: '4900669046523'}
+        A653: {name: Jaune Brillant, nameJa: 'ジョーン ブリヤン', hex: '#FE9B72', volumeMl: 300, barcode: '4900669046530'}
+        A654: {name: Yellow, nameJa: 'イエロー', hex: '#FFED2B', volumeMl: 300, barcode: '4900669046547'}
+        A655: {name: Yellow Ochre, nameJa: 'イエロー オーカー', hex: '#9C690D', volumeMl: 300, barcode: '4900669046554'}
+        A656: {name: Lemon Yellow, nameJa: 'レモン イエロー', hex: '#FBEF45', volumeMl: 300, barcode: '4900669046561'}
+        A657: {name: Light Green, nameJa: 'ライト グリーン', hex: '#3AA344', volumeMl: 300, barcode: '4900669046578'}
+        A658: {name: Green, nameJa: 'グリーン', hex: '#053E30', volumeMl: 300, barcode: '4900669046585'}
+        A659: {name: Terre Verte, nameJa: 'テール ベルト', hex: '#374D1E', volumeMl: 300, barcode: '4900669046592'}
+        A661: {name: Navy Blue, nameJa: 'ネイビー ブルー', hex: '#02095C', volumeMl: 300, barcode: '4900669046615'}
+        A662: {name: Cobalt Blue Hue, nameJa: 'コバルト ブルー ヒュー', hex: '#00198F', volumeMl: 300, barcode: '4900669046622'}
+        A663: {name: Cerulean Blue Hue, nameJa: 'セルリアン ブルー ヒュー', hex: '#0950C4', volumeMl: 300, barcode: '4900669046639'}
+        A664: {name: Violet, nameJa: 'バイオレット', hex: '#290046', volumeMl: 300, barcode: '4900669046646'}
+        A665: {name: Raw Umber, nameJa: 'ロー アンバー', hex: '#3F2912', volumeMl: 300, barcode: '4900669046653'}
+        A666: {name: Red Ochre, nameJa: 'レッド オーカー', hex: '#751308', volumeMl: 300, barcode: '4900669046660'}
+        A667: {name: Burnt Umber, nameJa: 'バーント アンバー', volumeMl: 300, barcode: '4900669046677'}
+        A668: {name: Grey V-5, nameJa: 'グレイ V-5', hex: '#5E5C67', volumeMl: 300, barcode: '4900669046684'}
+        A669: {name: Grey V-7, nameJa: 'グレイ V-7', hex: '#A6A4AF', volumeMl: 300, barcode: '4900669046691'}
+        A673: {name: Bronze, nameJa: 'ブロンズ', metallic: true, volumeMl: 300, barcode: '4900669046738'}
+        A674: {name: Silver, nameJa: 'シルバー', metallic: true, volumeMl: 300, barcode: '4900669046745'}
+        A675: {name: Gold, nameJa: 'ゴールド', metallic: true, volumeMl: 300, barcode: '4900669046752'}
+        AM436: {name: Black, nameJa: 'ブラック', volumeMl: 300, barcode: '4900669144366'}
+    - set: Acrylic Mediums
+      url: https://shop.holbein.co.jp/products/am451
+      paints:
+        AM414: {name: Retarder, nameJa: 'リターダー', volumeMl: 35, barcode: '4900669144144'}
+        AM431: {name: Gesso S, nameJa: 'ジェッソ S', volumeMl: 300, barcode: '4900669144311', type: Primer}
+        AM432: {name: Gesso M, nameJa: 'ジェッソ M', volumeMl: 300, barcode: '4900669144328', type: Primer}
+        AM433: {name: Gesso L, nameJa: 'ジェッソ L', volumeMl: 300, barcode: '4900669144335', type: Primer}
+        AM434: {name: Gesso XL, nameJa: 'ジェッソ XL', volumeMl: 300, barcode: '4900669144342', type: Primer}
+        AM437: {name: Clear Gesso L, nameJa: 'クリア ジェッソ L', volumeMl: 300, barcode: '4900669144373', type: Primer}
+        AM438: {name: Clear Gesso M, nameJa: 'クリア ジェッソ M', volumeMl: 300, barcode: '4900669144380', type: Primer}
+        AM441: {name: Modeling Paste, nameJa: 'モデリング ペースト', volumeMl: 300, barcode: '4900669144410'}
+        AM442: {name: Modeling Paste High Solid, nameJa: 'モデリング ペースト ハイソリッド', volumeMl: 300, barcode: '4900669144427'}
+        AM443: {name: Modeling Paste Light, nameJa: 'モデリング ペースト ライト', volumeMl: 300, barcode: '4900669144434'}
+        AM444: {name: Modeling Paste Pumice, nameJa: 'モデリング ペースト パミス', volumeMl: 300, barcode: '4900669144441'}
+        AM451: {name: Gel Medium, nameJa: 'ジェル メディウム', volumeMl: 300, barcode: '4900669144519'}
+        AM452: {name: Gel Medium Hard, nameJa: 'ジェル メディウム ハード', volumeMl: 300, barcode: '4900669144526'}
+        AM453: {name: Gel Medium Matte, nameJa: 'ジェル メディウム マット', volumeMl: 300, barcode: '4900669144533'}
+        AM454: {name: Gel Medium High Solid, nameJa: 'ジェル メディウム ハイソリッド', volumeMl: 300, barcode: '4900669144540'}
+        AM455: {name: Gel Medium Soft Body, nameJa: 'ジェル メディウム ソフトボディ', volumeMl: 300, barcode: '4900669144557'}
+        AM456: {name: Gel Medium Heavy Body, nameJa: 'ジェル メディウム ヘビーボディ', volumeMl: 300, barcode: '4900669144564'}
+        AM457: {name: Crystal Gel Medium, nameJa: 'クリスタル ジェル メディウム', volumeMl: 300, barcode: '4900669144571'}
+        AM492: {name: Outdoor Top Coat, nameJa: '屋外用トップコート', volumeMl: 200, barcode: '4900669144922', type: Varnish}
+        AM496: {name: Opaque Medium, nameJa: 'オペーク メディウム', volumeMl: 300, barcode: '4900669144960'}
+        AM571: {name: Gloss Medium, nameJa: 'グロス メディウム', volumeMl: 200, barcode: '4900669145714', finish: Gloss}
+        AM572: {name: Matte Medium, nameJa: 'マット メディウム', volumeMl: 200, barcode: '4900669145721', finish: Matte}
+        AM573: {name: Crystal Varnish, nameJa: 'クリスタル バーニッシュ', volumeMl: 200, barcode: '4900669145738', type: Varnish, finish: Gloss}
+        AM574: {name: Retarding Medium, nameJa: 'リターディング メディウム', volumeMl: 180, barcode: '4900669145745'}
+        AM575: {name: Painting Medium, nameJa: 'ペンチング メディウム', volumeMl: 200, barcode: '4900669145752'}
+        AM577: {name: Matte Varnish, nameJa: 'マット バーニッシュ', volumeMl: 200, barcode: '4900669145776', type: Varnish, finish: Matte}
+        AM581: {name: Remover WS, nameJa: 'リムーバーWS', volumeMl: 200, barcode: '4900669145813'}
+        AM582: {name: Painting Solvent, nameJa: 'ペンチング ソルベント', volumeMl: 200, barcode: '4900669145820'}
+        AM583: {name: Strong Cleaner, nameJa: 'ストロング クリーナー', volumeMl: 200, barcode: '4900669145837'}
+        AM589: {name: Palette Cleaner, nameJa: 'パレットクリーナー', volumeMl: 12, barcode: '4900669145899'}
+        AM591: {name: Gloss Varnish Spray, nameJa: 'グロス バーニッシュ', volumeMl: 220, barcode: '4900669145912', type: Varnish, finish: Gloss, container: spray}
+        AM592: {name: Matte Varnish Spray, nameJa: 'マット バーニッシュ', volumeMl: 220, barcode: '4900669145929', type: Varnish, finish: Matte, container: spray}
+        AM593: {name: Satin Varnish Spray, nameJa: 'サテン バーニッシュ', volumeMl: 220, barcode: '4900669145936', type: Varnish, finish: Satin, container: spray}
+        AM595: {name: Resin Stop Sealer, nameJa: 'ヤニ止めシーラー', volumeMl: 200, barcode: '4900669145950', type: Primer}
+        AM597: {name: Primer for Metal and Glass, nameJa: '金属・ガラス用プライマー', metallic: false, volumeMl: 200, barcode: '4900669145974', type: Primer}
+        AM598: {name: Primer for Absorbent Materials, nameJa: '吸収性素材用プライマー', volumeMl: 200, barcode: '4900669145981', type: Primer}
+        WM201: {name: Paper Texture Paste, nameJa: '紙肌ペースト（半吸水性・白色紙質下地材）', volumeMl: 100, barcode: '4900669132011'}
+    - set: Hobbyt
+      url: https://shop.holbein.co.jp/products/ht201
+      paints:
+        HT201: {name: Burgundy, nameJa: 'バーガンディ', volumeMl: 35, barcode: '4900669802013'}
+        HT202: {name: Maroon, nameJa: 'マルーン', volumeMl: 35, barcode: '4900669802020'}
+        HT203: {name: Naphthol Red Deep, nameJa: 'ナフトール レッド ディープ', volumeMl: 35, barcode: '4900669802037'}
+        HT205: {name: Naphthol Red Light, nameJa: 'ナフトール レッド ライト', volumeMl: 35, barcode: '4900669802051'}
+        HT206: {name: Imidazolone Orange, nameJa: 'イミダゾロン オレンジ', volumeMl: 35, barcode: '4900669802068'}
+        HT207: {name: Coral, nameJa: 'コーラル', volumeMl: 35, barcode: '4900669802075'}
+        HT208: {name: Antique Rose, nameJa: 'アンティーク ローズ', volumeMl: 35, barcode: '4900669802082'}
+        HT209: {name: Misty Rose, nameJa: 'ミスティ ローズ', volumeMl: 35, barcode: '4900669802099'}
+        HT210: {name: Coral Pink, nameJa: 'コーラル ピンク', volumeMl: 35, barcode: '4900669802105'}
+        HT221: {name: Marigold, nameJa: 'マリゴールド', volumeMl: 35, barcode: '4900669802211'}
+        HT225: {name: Ivory, nameJa: 'アイボリ', volumeMl: 35, barcode: '4900669802259'}
+        HT226: {name: Sandstone, nameJa: 'サンド ストーン', volumeMl: 35, barcode: '4900669802266'}
+        HT231: {name: Olive Green, nameJa: 'オリーブ グリーン', volumeMl: 35, barcode: '4900669802310'}
+        HT232: {name: Brilliant Green, nameJa: 'ブリリアント グリーン', volumeMl: 35, barcode: '4900669802327'}
+        HT234: {name: Oxide of Chromium, nameJa: 'オキサイド オブ クロミウム', volumeMl: 35, barcode: '4900669802341'}
+        HT235: {name: Forest Green, nameJa: 'フォレスト グリーン', volumeMl: 35, barcode: '4900669802358'}
+        HT236: {name: Dark Green, nameJa: 'ダーク グリーン', volumeMl: 35, barcode: '4900669802365'}
+        HT237: {name: Shadow Green, nameJa: 'シャドー グリーン', volumeMl: 35, barcode: '4900669802372'}
+        HT238: {name: Misty Green, nameJa: 'ミスティー グリーン', volumeMl: 35, barcode: '4900669802389'}
+        HT239: {name: Cactus Green, nameJa: 'カクタス グリーン', volumeMl: 35, barcode: '4900669802396'}
+        HT241: {name: Phthalo Turquoise, nameJa: 'フタロ ターコイズ', volumeMl: 35, barcode: '4900669802419'}
+        HT242: {name: Phthalo Blue, nameJa: 'フタロ ブルー', volumeMl: 35, barcode: '4900669802426'}
+        HT243: {name: Ultramarine Blue, nameJa: 'ウルトラマリン ブルー', volumeMl: 35, barcode: '4900669802433'}
+        HT244: {name: Sapphire Blue, nameJa: 'サファイア ブルー', volumeMl: 35, barcode: '4900669802440'}
+        HT245: {name: Misty Blue, nameJa: 'ミスティ ブルー', volumeMl: 35, barcode: '4900669802457'}
+        HT251: {name: Dioxazine Violet, nameJa: 'ジオキサジン バイオレット', volumeMl: 35, barcode: '4900669802518'}
+        HT252: {name: Quinacridone Magenta, nameJa: 'キナクリドン マゼンタ', volumeMl: 35, barcode: '4900669802525'}
+        HT253: {name: Lavender, nameJa: 'ラベンダー', volumeMl: 35, barcode: '4900669802532'}
+        HT261: {name: Red Ochre, nameJa: 'レッド オーカー', volumeMl: 35, barcode: '4900669802617'}
+        HT262: {name: Terracotta, nameJa: 'テラコッタ', volumeMl: 35, barcode: '4900669802624'}
+        HT263: {name: Raw Sienna, nameJa: 'ロー シェンナ', volumeMl: 35, barcode: '4900669802631'}
+        HT264: {name: Burnt Sienna, nameJa: 'バーント シェンナ', volumeMl: 35, barcode: '4900669802648'}
+        HT265: {name: Burnt Umber, nameJa: 'バーント アンバー', volumeMl: 35, barcode: '4900669802655'}
+        HT271: {name: Lamp Black, nameJa: 'ランプ ブラック', volumeMl: 35, barcode: '4900669802716'}
+        HT272: {name: "Payne's Grey", nameJa: 'ペインズ グレイ', volumeMl: 35, barcode: '4900669802723'}
+        HT273: {name: Violet Grey, nameJa: 'バイオレット グレイ', volumeMl: 35, barcode: '4900669802730'}
+        HT274: {name: Grey V-5, nameJa: 'グレイ V-5', volumeMl: 35, barcode: '4900669802747'}
+        HT275: {name: Grey V-8, nameJa: 'グレイ V-8', volumeMl: 35, barcode: '4900669802754'}
+        HT281: {name: Gold, nameJa: 'ゴールド', metallic: true, volumeMl: 35, barcode: '4900669802815'}
+        HT282: {name: Silver, nameJa: 'シルバー', metallic: true, volumeMl: 35, barcode: '4900669802822'}
+    - set: Hobbyt Mediums
+      url: https://shop.holbein.co.jp/products/hm293
+      paints:
+        HM293: {name: Top Coat Matte, nameJa: 'トップコート マット', volumeMl: 60, barcode: '4900669802938', type: Varnish, finish: Matte}
+        HM295: {name: Fabric Medium, nameJa: 'ファブリック メディウム', volumeMl: 60, barcode: '4900669802952'}
+        HM299: {name: Retarder, nameJa: 'リターダー', volumeMl: 60, barcode: '4900669802990'}
+        HM391: {name: Top Coat Gloss, nameJa: 'トップコート グロス', volumeMl: 200, barcode: '4900669803911', type: Varnish, finish: Gloss}
+        HM397: {name: Sealer, nameJa: 'シーラー（多目的用）', volumeMl: 200, barcode: '4900669803973', type: Primer}
+    - set: Easy Paint
+      url: https://shop.holbein.co.jp/products/ep001
+      paints:
+        EP001: {name: Red, nameJa: 'レッド', volumeMl: 500, barcode: '4900669120018'}
+        EP002: {name: Scarlet, nameJa: 'スカーレット', volumeMl: 500, barcode: '4900669120025'}
+        EP003: {name: Orange, nameJa: 'オレンジ', volumeMl: 500, barcode: '4900669120032'}
+        EP011: {name: Jaune Brillant, nameJa: 'ジョーン ブリヤン', volumeMl: 500, barcode: '4900669120117'}
+        EP012: {name: Yellow, nameJa: 'イエロー', volumeMl: 500, barcode: '4900669120124'}
+        EP013: {name: Light Yellow, nameJa: 'ライト イエロー', volumeMl: 500, barcode: '4900669120131'}
+        EP014: {name: Lemon Yellow, nameJa: 'レモン イエロー', volumeMl: 500, barcode: '4900669120148'}
+        EP021: {name: Light Green, nameJa: 'ライト グリーン', volumeMl: 500, barcode: '4900669120216'}
+        EP022: {name: Green, nameJa: 'グリーン', volumeMl: 500, barcode: '4900669120223'}
+        EP023: {name: Viridian, nameJa: 'ビリジャン', volumeMl: 500, barcode: '4900669120230'}
+        EP031: {name: Blue, nameJa: 'ブルー', volumeMl: 500, barcode: '4900669120315'}
+        EP032: {name: Ultramarine Blue, nameJa: 'ウルトラマリン ブルー', volumeMl: 500, barcode: '4900669120322'}
+        EP033: {name: Light Blue, nameJa: 'ライト ブルー', volumeMl: 500, barcode: '4900669120339'}
+        EP041: {name: Violet, nameJa: 'バイオレット', volumeMl: 500, barcode: '4900669120414'}
+        EP042: {name: Magenta, nameJa: 'マゼンタ', volumeMl: 500, barcode: '4900669120421'}
+        EP043: {name: Pink, nameJa: 'ピンク', volumeMl: 500, barcode: '4900669120438'}
+        EP051: {name: Yellow Ochre, nameJa: 'イエロー オーカー', volumeMl: 500, barcode: '4900669120513'}
+        EP052: {name: Brown, nameJa: 'ブラウン', volumeMl: 500, barcode: '4900669120520'}
+        EP053: {name: Umber, nameJa: 'アンバー', volumeMl: 500, barcode: '4900669120537'}
+        EP061: {name: Black, nameJa: 'ブラック', volumeMl: 500, barcode: '4900669120612'}
+        EP062: {name: White, nameJa: 'ホワイト', volumeMl: 500, barcode: '4900669120629'}
+        EP071: {name: Gold, nameJa: 'ゴールド', metallic: true, volumeMl: 500, barcode: '4900669120711'}
+        EP072: {name: Silver, nameJa: 'シルバー', metallic: true, volumeMl: 500, barcode: '4900669120728'}
+        EP081: {name: Luminous Lemon, nameJa: 'ルミナス レモン', volumeMl: 500, barcode: '4900669120810'}
+        EP082: {name: Luminous Opera, nameJa: 'ルミナス オペラ', volumeMl: 500, barcode: '4900669120827'}

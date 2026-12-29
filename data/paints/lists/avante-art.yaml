@@ -1,0 +1,114 @@
+# The paints of Avante Art, the own brand of the shop Scale 75 USA, as it sells them. The brand's own site says no more
+# than that it opens soon, and leads there.
+# A colour is the bar below the bottle in the shop's picture, which bears the name of the paint. Huron Blue shows the
+# picture of Pugent Blue, and Violet Frost a bottle that is not of the colour of its bar: these two have none.
+# AC59 is "Ash Grey" in the title, as AC04 is, and "Smoked Fossil" on its picture, whose number is AC59: the picture
+# counts.
+# Left out: the same colours in 60 ml ("Studio Series"), sets, plants and brushes. Of the Flesh Series only what is sold
+# by itself is here: five colours in 60 ml. The shop states no barcodes.
+#
+# Read by `warhub paints`.
+avante-art:
+  source: avante-art-shop
+  lists:
+    - title: 'Scale 75 USA, products of Avante Art'
+      url: https://scale75usa.com/products.json
+      read: '2026-12-28'
+  ranges:
+    - set: Essentials
+      url: https://scale75usa.com/products.json
+      volumeMl: 20
+      container: bottle
+      paints:
+        AC00: {name: Ivory Black, hex: '#231F20'}
+        AC01: {name: Ivory White, hex: '#FFFFFF'}
+        AC02: {name: Oyster Grey, hex: '#C6CEC1'}
+        AC03: {name: Lead, hex: '#808682'}
+        AC04: {name: Ash Grey, hex: '#575A61'}
+        AC05: {name: Northern Blue, hex: '#A2C0C8'}
+        AC06: {name: Pugent Blue, hex: '#4F8390'}
+        AC07: {name: Huron Blue}
+        AC08: {name: Night Blue, hex: '#353C44'}
+        AC09: {name: Cream White, hex: '#F4F1DE'}
+        AC10: {name: Desert Yellow, hex: '#EFC66C'}
+        AC11: {name: Mohave Yellow, hex: '#B38530'}
+        AC12: {name: Boise Brown, hex: '#615138'}
+        AC13: {name: Yosemite Brown, hex: '#583718'}
+        AC14: {name: Texas Orange, hex: '#B95438'}
+        AC15: {name: Bahamas Blue, hex: '#00B0BD'}
+        AC16: {name: Shroud Grey, hex: '#2B2F32'}
+        AC17: {name: Pale Skin, hex: '#FAD4C9'}
+        AC18: {name: Light Skin, hex: '#EAB488'}
+        AC19: {name: Golden Skin, hex: '#FCC195'}
+        AC20: {name: Tan Flesh, hex: '#D19E83'}
+        AC21: {name: Salmon Flesh, hex: '#E08F8B'}
+        AC22: {name: Light Shadow, hex: '#7B6333'}
+        AC23: {name: Medium Shadow, hex: '#6C3940'}
+        AC24: {name: Dark Shadow, hex: '#553E46'}
+        AC25: {name: Papyrus, hex: '#EEDBBB'}
+        AC26: {name: Ash Wood, hex: '#B7AC90'}
+        AC27: {name: Oak, hex: '#B88945'}
+        AC28: {name: Mandarine Leather, hex: '#A75B29'}
+        AC29: {name: Hickory, hex: '#7D5E4C'}
+        AC30: {name: Crimson Leather, hex: '#612F32'}
+        AC31: {name: Amber Leather, hex: '#42130B'}
+        AC32: {name: Dark Leather, hex: '#362223'}
+        AC33: {name: Purple, hex: '#692C56'}
+        AC34: {name: Fuchsia, hex: '#C1316F'}
+        AC35: {name: Canyon Red, hex: '#7D131D'}
+        AC36: {name: Hemo Red, hex: '#AB242A'}
+        AC37: {name: Tawny Red, hex: '#E7282D'}
+        AC38: {name: Amber Red, hex: '#E33C29'}
+        AC39: {name: Copper Orange, hex: '#C86A34'}
+        AC40: {name: Golden Yellow, hex: '#F6CD13'}
+        AC41: {name: Dark Green, hex: '#004030'}
+        AC42: {name: Opal Green, hex: '#00605E'}
+        AC43: {name: Emerald Green, hex: '#00934C'}
+        AC44: {name: Moss Green, hex: '#768740'}
+        AC45: {name: Forest Green, hex: '#496043'}
+        AC46: {name: Sage Green, hex: '#5B6E68'}
+        AC47: {name: Shamrock Green, hex: '#5FBD5C'}
+        AC48: {name: Fall Green, hex: '#C2D267'}
+        AC49: {name: Turquoise Blue, hex: '#3ABEB1'}
+        AC50: {name: Sky Blue, hex: '#00A0D0'}
+        AC51: {name: Ocean Blue, hex: '#0173BC'}
+        AC52: {name: Violet Blue, hex: '#3356A7'}
+        AC53: {name: Teal Blue, hex: '#005071'}
+        AC54: {name: Navy Blue, hex: '#1B3A69'}
+        AC55: {name: Midnight Blue, hex: '#1E2B57'}
+        AC56: {name: Violet, hex: '#644A77'}
+        AC57: {name: Shadow Grey, hex: '#4A5161'}
+        AC58: {name: Charcoal Grey, hex: '#374047'}
+        AC59: {name: Smoked Fossil, hex: '#776C6A'}
+        AC60: {name: Fossil Grey, hex: '#847F7C'}
+        AC61: {name: Chestnut, hex: '#AC9978'}
+        AC62: {name: Earth White, hex: '#CDC5AE'}
+    # Those of its colours that Essentials does not have.
+    - set: Studio Series
+      url: https://scale75usa.com/products.json
+      volumeMl: 60
+      container: bottle
+      paints:
+        AFC19SS: {name: Tribal Blush, hex: '#E77C72'}
+        AFC48SS: {name: Blood Orchid, hex: '#9B1C49'}
+        AFC49SS: {name: Bloodwine, hex: '#8B5650'}
+        AFC50SS: {name: Moonveil Skin, hex: '#C59AAB'}
+        AFC51SS: {name: Violet Frost}
+    # Dry pigments.
+    - set: Soil FX
+      url: https://scale75usa.com/products.json
+      volumeMl: 35
+      container: jar
+      paints:
+        AVAPG01: {name: Natural Soil}
+        AVAPG02: {name: Medium Soil}
+        AVAPG03: {name: Deep Mud}
+        AVAPG04: {name: Red Dirt}
+        AVAPG05: {name: Red Iron Oxide, metallic: false}
+        AVAPG06: {name: Natural Moss}
+        AVAPG07: {name: Black Iron, metallic: false}
+        AVAPG08: {name: Slate}
+        AVAPG09: {name: Desert Sand}
+        AVAPG10: {name: Deep Earth}
+        AVAPG11: {name: Aurora Pink}
+        AVAPG12: {name: Nebula Horizon}

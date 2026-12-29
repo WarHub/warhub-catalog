@@ -4266,3 +4266,28 @@ alpha-6:
         Rustique, Brick Red, Burgundy, Goldenrod, Electroshock Orange, Electroshock Magenta, Electroshock Pink,
         Electroshock Red, Electroshock Yellow, Electroshock Green, Electroshock Blue ]
     sample: {x0: 0.05, y0: 0.05, x1: 0.92, y1: 0.12}
+schmincke:
+  # Flat coats on the maker's site and its chart of 12/2020, measured in data/paints/lists/schmincke.yaml.
+  charts: [{id: colour-list, type: stated, source: schmincke-colour-charts}]
+
+kreul:
+  # The flat bars of the maker's printed charts, measured in data/paints/lists/kreul.yaml.
+  charts: [{id: colour-list, type: stated, source: kreul-site}]
+
+marabu:
+  charts:
+    - {id: colour-list, type: stated, source: marabu-site}
+
+darwi:
+  charts:
+    - {id: colour-list, type: stated, source: darwi-site}
+
+holbein:
+  charts:
+    - {id: colour-list, type: stated, source: holbein-shop}
+avante-art:
+  # The bar with the name below each bottle in the shop's pictures, measured in data/paints/lists/avante-art.yaml.
+  charts: [{id: colour-list, type: stated, source: avante-art-shop}]
+pebeo:
+  # The flat colours of the charts in Pébéo's catalogue of 2025, stated in data/paints/lists/pebeo.yaml.
+  charts: [{id: colour-list, type: stated, source: pebeo-catalogue-2025}]

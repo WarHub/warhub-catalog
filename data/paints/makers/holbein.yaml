@@ -1,0 +1,27 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Maker of artists' colours in Osaka. Its older acrylics are named "Acryla".
+name: Holbein
+maker: holbein
+madeFor: art
+ranges:
+  Acrylic Heavy Body: {type: Standard, container: tube, finish: Gloss}
+  Acrylic Fluid: {type: Standard, finish: Gloss}
+  Acrylic Ink: {type: Ink, container: bottle}
+  Chromashine: {type: Metallic}
+  Chroma Pearl: {type: Metallic}
+  Acrylic Gouache: {type: Standard, container: tube, finish: Matte}
+  Mat Acrylic: {type: Standard, container: tube, finish: Matte}
+  Color Gesso: {type: Primer, role: primer}
+  Acrylic Mediums: {type: Technical}
+  Hobbyt: {type: Standard, madeFor: craft}
+  Hobbyt Mediums: {type: Technical, madeFor: craft}
+  Easy Paint: {type: Standard, madeFor: craft}
+names:
+- {role: varnish, name: '\b(varnish|top coat)\b'}
+- {role: primer, name: '\b(gesso|primer|sealer)\b'}
+- {role: cleaner, name: '\b(remover|cleaner)\b'}
+- {role: texture, name: '\bpaste\b'}
+- {role: medium, name: '\b(medium|retarder|solvent|colorless)\b'}
+harvest:
+  isOnlySource: true
