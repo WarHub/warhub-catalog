@@ -17,13 +17,12 @@ internal static class AcquireCommand
     private static readonly Option<int?> Budget = new("--budget") { Description = "how many products' pages to read per source, in place of the scheduled number" };
     private static readonly Option<int?> TimeLimit = new("--time-limit") { Description = "minutes after which nothing more is asked for; what was read until then is kept" };
     private static readonly Option<DirectoryInfo?> Artifact = new("--artifact") { Description = "copy the evidence and the health file of the sources there, as `integrate` wants them, also when one failed" };
-    private static readonly Option<bool> FromSnapshot = new("--from-snapshot") { Description = "read Games Workshop's trade files from the committed extract" };
     private static readonly Option<DirectoryInfo?> Record = new("--record") { Description = "keep every request and answer in this folder, by source" };
     private static readonly Option<DirectoryInfo> Replay = new Option<DirectoryInfo>("--replay") { Description = "take the answers from such a folder and ask nobody" }.AcceptExistingOnly();
 
     public static Command Create(Option<DirectoryInfo> data, Option<DateOnly> today, HttpMessageHandler? browser)
     {
-        var command = new Command("acquire", "reads what shops and makers list, and stores what they say as evidence") { Source, Group, Mode, Only, Budget, TimeLimit, Artifact, FromSnapshot, Record, Replay };
+        var command = new Command("acquire", "reads what shops and makers list, and stores what they say as evidence") { Source, Group, Mode, Only, Budget, TimeLimit, Artifact, Record, Replay };
         command.Validators.Add(CheckCombination);
         command.SetAction((result, stop) => Run(result, new DataFolder(result.GetRequiredValue(data).FullName), result.GetValue(today), browser, stop));
         return command;
@@ -54,7 +53,6 @@ internal static class AcquireCommand
         var settings = new RunSettings(today, errand => Recording.Around(() => errand.Reader.Browser ? browser! : SiteClient.Web(), errand.Source.Id, record, replay))
         {
             TimeLimit = options.GetValue(TimeLimit) is { } minutes ? TimeSpan.FromMinutes(minutes) : null,
-            FromSnapshot = options.GetValue(FromSnapshot),
             Waits = replay is null,
         };
         try

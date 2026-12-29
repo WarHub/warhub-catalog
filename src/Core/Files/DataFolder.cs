@@ -132,9 +132,6 @@ public sealed class DataFolder(string root)
     /// <summary>What became of each trade file in the last reading.</summary>
     public IReadOnlyList<InventoryLine> GwInventory => field ??= ReadOr(EvidencePath(GwTrade, "inventory.yaml"), Read<IReadOnlyList<InventoryLine>>, []);
 
-    /// <summary>The committed rows of the trade files, for a reading without the network.</summary>
-    public IReadOnlyList<ExtractLine> GwExtract => field ??= Lines<ExtractLine>($"snapshots/{GwTrade}/sheets.jsonl");
-
     public HealthFile SourceHealth => field ??= Read<HealthFile>(SourceHealthFile);
 
     public LivenessFile PaintLiveness => field ??= Read<LivenessFile>(PaintLivenessFile);

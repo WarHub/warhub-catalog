@@ -175,8 +175,7 @@ hand; the harvest turns it into paints, finishes, and what the maker withdrew or
 
 `data/catalog/classifications/products.yaml` holds guesses of a language model about games and
 armies. `warhub products` takes one only where no evidence says anything. Nothing writes the file
-any more; delete an entry that is wrong. Nothing writes `data/snapshots/` any more either: it is what
-`warhub acquire --from-snapshot` reads.
+any more; delete an entry that is wrong.
 
 ## Running things by hand
 
@@ -202,9 +201,6 @@ any more; delete an entry that is wrong. Nothing writes `data/snapshots/` any mo
   products page by page needs a budget, from its descriptor or from `--budget`.
 - A contract that a source no longer meets is a question about the world: the shop split, renamed a
   vendor, or lost a range. Find out which, and never lower `minCount` only to pass.
-- Without the network, `warhub acquire --source mfr-gw-trade --from-snapshot` reads GW's trade files
-  from the committed extract. It is older than the evidence: use it to try the reader, and do not commit
-  what it writes.
 - CMON answers only a real browser: `dotnet run --project src/Cmon -- acquire --source mfr-cmon`, on
   a machine with a screen. Once per machine, install the browser first: `dotnet build src/Cmon`, then
   `pwsh src/Cmon/bin/Debug/net11.0/<platform>/playwright.ps1 install chromium`.

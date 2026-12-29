@@ -12,7 +12,6 @@ public sealed class AcquireTests : IDisposable
         repository.Write("catalog/sources/net.yaml", "{id: net, kind: retailer, strategy: shopify, baseUrl: 'https://shop.test', scope: {currency: gbp}, schedule: {group: R, budget: 0}}");
         repository.Write("catalog/sources/mfr-gw-trade.yaml", "{id: mfr-gw-trade, kind: manufacturer, strategy: gw-trade-sheets, baseUrl: 'https://trade.test', scope: {manufacturer: Iron, resourcesPath: /, countries: [1]}, politeness: {ignoreRobots: true}}");
         repository.Write("catalog/sources/once-a-week.yaml", "{id: once-a-week, kind: retailer, strategy: shopify, baseUrl: 'https://shop.test', scope: {currency: gbp}, schedule: {group: R, budget: 0, weeklyOnly: true}}");
-        repository.Write("snapshots/mfr-gw-trade/sheets.jsonl", """{"row":{"Product Code":"99100000001","Description":"TANK","Date":"2026-01-01"},"sheet":"Insertions","workbook":"a.xlsx"}""" + "\n");
         repository.Write("../tape/mfr-gw-trade/exchanges.jsonl", "");
         repository.Write("../tape/net/exchanges.jsonl", """
             {"method":"GET","url":"https://shop.test/robots.txt","status":404,"headers":[],"body":"none"}
@@ -77,7 +76,6 @@ public sealed class AcquireTests : IDisposable
     [InlineData("--group R --budget 1", 1)]
     [InlineData("--source net --time-limit 0", 3)]
     [InlineData("--source mfr-gw-trade", 1)]
-    [InlineData("--source mfr-gw-trade --from-snapshot", 0)]
     public void What_a_run_is_told_reaches_the_reader(string options, int exit) => Assert.Equal(exit, repository.Warhub($"acquire {options} --replay @tape").Code);
 
     /// <summary>What a broken source had before is handed on with the news that it broke.</summary>
