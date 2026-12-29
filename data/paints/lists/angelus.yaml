@@ -1,8 +1,8 @@
 # The leather paints and dyes of Angelus (Angelus Shoe Polish Company, Santa Fe Springs), from its own shop, which states for each the item
 # number, the size and the barcode. An item number is the range, the size in ounces and the colour (720-01-184: Acrylic Leather Paint,
 # 1 oz, 184). A colour in several sizes stands once, as the smallest bottle for which the shop states an item number.
-# Blue Jean of the Leather Dye stands on the shop's page of colours alone. The antique finish has one item number for Brown and Dark
-# Brown, so Dark Brown stands without it.
+# Blue Jean of the Leather Dye stands on the shop's page of colours alone, so its barcode is from the shop Artemiranda.
+# The antique finish has one item number for Brown and Dark Brown, so Dark Brown stands without it.
 # Left out: shoe wax polishes and creams, leather care, sole enamels and edge dressings for shoes, kits, brushes and tools.
 #
 # Read by `warhub paints`.
@@ -12,6 +12,9 @@ angelus:
     - title: 'Angelus, its shop'
       url: https://angelusbrand.com/collections/all
       read: '2026-12-28'
+    - title: 'Barcode of Blue Jean, shop Artemiranda'
+      url: https://www.artemiranda.com/gb/angelus_310
+      read: '2026-12-29'
   ranges:
     - set: Acrylic Leather Paint
       url: https://angelusbrand.com/products/angelus-black-paint-standard
@@ -272,7 +275,7 @@ angelus:
         '500-03-041': {name: Light Blue, number: '041', barcode: '0086366500415', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-LightBlue.jpg?width=400"}
         '500-03-042': {name: Navy Blue, number: '042', barcode: '0086366500422', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-NavyBlue.jpg?width=400"}
         '500-03-043': {name: Turquoise, number: '043', barcode: '0086366500439', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-Turqouise.jpg?width=400"}
-        '500-03-044': {name: Blue Jean, number: '044', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-BlueJean.jpg"}
+        '500-03-044': {name: Blue Jean, number: '044', barcode: '086366500446', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-BlueJean.jpg"}
         '500-03-047': {name: Purple, number: '047', barcode: '0086366500477', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-Purple.jpg?width=400"}
         '500-03-050': {name: Green, number: '050', barcode: '0086366500507', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-Green.jpg?width=400"}
         '500-03-051': {name: Kelly Green, number: '051', barcode: '0086366500514', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-KellyGreen.jpg?width=400"}

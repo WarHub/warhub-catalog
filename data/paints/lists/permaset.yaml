@@ -3,7 +3,8 @@
 # Its shop states the item number of each size and the colour of each button; four printed colour cards show the same colours,
 # which the buttons were held against. The code is the item number of the 300 ml jar, the smallest that has every colour (some come in
 # 100 ml too); what is not sold in it has the next size. Digital Blue has no item
-# number of its own in the shop. The barcodes are those that two Australian shops state for the 300 ml jar.
+# number of its own in the shop. The barcodes are those that three Australian shops and Fred Aldous of Manchester state for
+# the 300 ml jar. The last has the glowing colours of Supercover, and calls Glow Magenta just Magenta.
 # "Glow" is a fluorescent colour with this maker, not one that shines in the dark; that is Phosphorescent Green alone.
 # Without a colour stay metallics, pastes, extenders and varnishes, and Digital Blue and Digital Green, whose buttons are pure screen colours.
 # Opaque White is listed under Premium and under Aquatone with one item number, so it stands once.
@@ -37,6 +38,12 @@ permaset:
     - title: 'Barcodes of the 300 ml jars, Art Store Online'
       url: https://artstoreonline.com.au/products/permaset-aqua-glow-inks-300ml.js
       read: '2026-12-29'
+    - title: 'Barcodes of the 300 ml jars, Fred Aldous'
+      url: https://www.fredaldous.co.uk/products/permaset-aqua-super-cover
+      read: '2026-12-29'
+    - title: 'Barcodes of the 300 ml jars, Art Shed Brisbane'
+      url: https://www.artshedbrisbane.com.au/collections/permaset
+      read: '2026-12-29'
   ranges:
     - set: Permaset Aqua
       url: https://permaset.com.au/product/permaset-aqua-standard-colours/
@@ -46,7 +53,7 @@ permaset:
       paints:
         CM002507: {name: Turquoise, barcode: '9326602006594', hex: '#005C6B', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-PERMASET-Turquoise-scaled.jpg"}
         CM000707: {name: Mid Green, barcode: '9326602016685', hex: '#289639', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-PERMASET-Mid-Green-web.png"}
-        CM002907: {name: Venetian Red, hex: '#693832', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-PERMASET-Venetian-Red-web.png"}
+        CM002907: {name: Venetian Red, barcode: '9326602009342', hex: '#693832', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-PERMASET-Venetian-Red-web.png"}
         CM002107: {name: White, barcode: '9326602019877', hex: '#F3F2EC', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-PERMASET-standard-white-v2-web.png"}
         CM002307: {name: Bright Red, barcode: '9326602008697', hex: '#B01D30', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-PERMASET-Bright-Red-web.png"}
         CM000407: {name: Green B, barcode: '9326602016531', hex: '#009568', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-PERMASET-green-b-v2-web.png"}
@@ -81,7 +88,7 @@ permaset:
         CM001707: {name: Metallic Pearl White, barcode: '9326602017194', metallic: true, imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-PERMASET-Pearl-White-web.png"}
         CM002007: {name: Phosphorescent Green, barcode: '9326602019259', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-PERMASET-Phosphorescent-Green-web.png"}
         CM008007: {name: Puff Paste, barcode: '9326602019938', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-PERMASET-Puff-Paste-web.png"}
-        CM001107: {name: Print Paste, imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-PERMASET-Print-Paste-web.png"}
+        CM001107: {name: Print Paste, barcode: '9326602016876', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-PERMASET-Print-Paste-web.png"}
     - set: Permaset Supercover
       url: https://permaset.com.au/product/permaset-supercover-standard-colours/
       volumeMl: 300
@@ -103,14 +110,14 @@ permaset:
         CM007207: {name: Bright Red, barcode: '9326602024390', hex: '#B01D30', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Bright-Red-web.png"}
         CM005207: {name: Blue B, barcode: '9326602019075', hex: '#0077B6', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Blue-B-web.png"}
         CM004307: {name: Black, barcode: '9326602018627', hex: '#222222', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Black-web.png"}
-        CM029607: {name: Glow Yellow, hex: '#EAFF18', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Yellow-web.png"}
-        CM030007: {name: Glow Violet, hex: '#A43AB5', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Violet-web.png"}
-        CM029507: {name: Glow Red, hex: '#FF5866', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Red-web.png"}
-        CM029407: {name: Glow Pink, hex: '#FF58BF', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Pink-web.png"}
-        CM029307: {name: Glow Orange, hex: '#FF8259', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Orange-web.png"}
-        CM029907: {name: Glow Magenta, hex: '#F435AE', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Magenta-web.png"}
-        CM029207: {name: Glow Green, hex: '#88F44B', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Green-web.png"}
-        CM029107: {name: Glow Blue, hex: '#0096CF', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Blue-web.png"}
+        CM029607: {name: Glow Yellow, barcode: '9326602018221', hex: '#EAFF18', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Yellow-web.png"}
+        CM030007: {name: Glow Violet, barcode: '9326602018504', hex: '#A43AB5', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Violet-web.png"}
+        CM029507: {name: Glow Red, barcode: '9326602018306', hex: '#FF5866', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Red-web.png"}
+        CM029407: {name: Glow Pink, barcode: '9326602018344', hex: '#FF58BF', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Pink-web.png"}
+        CM029307: {name: Glow Orange, barcode: '9326602018269', hex: '#FF8259', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Orange-web.png"}
+        CM029907: {name: Glow Magenta, barcode: '9326602018467', hex: '#F435AE', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Magenta-web.png"}
+        CM029207: {name: Glow Green, barcode: '9326602018429', hex: '#88F44B', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Green-web.png"}
+        CM029107: {name: Glow Blue, barcode: '9326602018382', hex: '#0096CF', imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/300mL-SUPERCOVER-Glow-Blue-web.png"}
         CM001905: {name: First Down White, volumeMl: 1000, imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/1-L-SUPERCOVER-First-Down-White-web.png"}
         CM004205: {name: Print Paste, volumeMl: 1000, imageUrl: "https://permaset.com.au/wp-content/uploads/2021/11/1L-PERMASET-SUPERCOVER-Print-Paste-web.png"}
     - set: Permatone

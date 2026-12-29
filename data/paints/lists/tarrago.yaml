@@ -5,6 +5,9 @@
 # both 317 and 318 Dark Pink SNK; its dealers call 317 Pink SNK, and so does this list.
 # Left out: the shoe creams, polishes and waxes, the colourless sprays and care, the cans for factories (Therapie Industrial),
 # and the professional sizes of the suede and the penetrating dye.
+# The site states no barcodes. Those here are from the shop Sneakerscare, which states them with the item number. It writes TNF
+# for TNC in most of Standard and Mixing. Where it has one barcode for many colours (all of Suede Nubuck Dye, much of Self
+# Shine), none of them has it.
 #
 # Read by `warhub paints`.
 tarrago:
@@ -13,136 +16,139 @@ tarrago:
     - title: 'Tarrago, its products by range'
       url: https://www.tarrago.com/product-category/sneakers-paint/
       read: '2026-12-28'
+    - title: 'Barcodes, shop Sneakerscare'
+      url: https://sneakerscare.eu/en/standard-colors/sneaker-paint-colores-standard-25ml.html
+      read: '2026-12-29'
   ranges:
     - set: Sneakers Paint Standard
       url: https://www.tarrago.com/product/sneakers-paint-standard-color/
       volumeMl: 25
       container: bottle
       paints:
-        TNF010010025A: {name: White, number: '01', hex: '#FFFFFF'}
-        TNF010060025A: {name: Dark Brown, number: '06', hex: '#3F2021'}
-        TNC010110025A: {name: Bordeaux, number: '11', hex: '#782F40'}
-        TNF010170025A: {name: Navy, number: '17', hex: '#041C2C'}
-        TNF010180025A: {name: Black, number: '18', hex: '#2D2926'}
-        TNF010290025A: {name: Light Brown, number: '29', hex: '#A45248'}
-        TNF010390025A: {name: Medium Brown, number: '39', hex: '#623B2A'}
-        TNC013000025A: {name: White Cream, number: '300', hex: '#FAEDBC'}
-        TNC013010025A: {name: Make-Up, number: '301', hex: '#D5A286'}
-        TNC013020025A: {name: Vachetta, number: '302', hex: '#C58B68'}
-        TNC013030025A: {name: Hot Chocolate, number: '303', hex: '#8A614B'}
-        TNC013040025A: {name: Lime, number: '304', hex: '#97A926'}
-        TNC013050025A: {name: Light Green SNK, number: '305', hex: '#4A7729'}
-        TNC013060025A: {name: Green SNK, number: '306', hex: '#009A44'}
-        TNC013070025A: {name: Deep Green SNK, number: '307', hex: '#1D3C34'}
-        TNC013080025A: {name: Dark Green SNK, number: '308', hex: '#183029'}
-        TNC013090025A: {name: Dark Red AJ, number: '309', hex: '#9B2743'}
-        TNC013100025A: {name: Mist, number: '310', hex: '#AEB8C0'}
-        TNC013110025A: {name: Light Grey SNK, number: '311', hex: '#BBC7D6'}
-        TNC013120025A: {name: Grey SNK, number: '312', hex: '#78838E'}
-        TNC013130025A: {name: Deep Grey SNK, number: '313', hex: '#51545D'}
-        TNC013140025A: {name: Light Blue, number: '314', hex: '#4CB4E7'}
-        TNC013150025A: {name: Deep Blue, number: '315', hex: '#00263E'}
-        TNC013160025A: {name: Light Pink SNK, number: '316', hex: '#F4C1E1'}
-        TNC013170025A: {name: Pink SNK, number: '317', hex: '#E782A9'}
-        TNC013180025A: {name: Dark Pink SNK, number: '318', hex: '#D1517A'}
-        TNC013190025A: {name: Yellow Chick, number: '319', hex: '#FEDB00'}
+        TNF010010025A: {name: White, number: '01', barcode: '8427457142015', hex: '#FFFFFF'}
+        TNF010060025A: {name: Dark Brown, number: '06', barcode: '8427457142060', hex: '#3F2021'}
+        TNC010110025A: {name: Bordeaux, number: '11', barcode: '8427457575110', hex: '#782F40'}
+        TNF010170025A: {name: Navy, number: '17', barcode: '8427457142176', hex: '#041C2C'}
+        TNF010180025A: {name: Black, number: '18', barcode: '8427457142183', hex: '#2D2926'}
+        TNF010290025A: {name: Light Brown, number: '29', barcode: '8427457142299', hex: '#A45248'}
+        TNF010390025A: {name: Medium Brown, number: '39', barcode: '8427457142398', hex: '#623B2A'}
+        TNC013000025A: {name: White Cream, number: '300', barcode: '8427457575707', hex: '#FAEDBC'}
+        TNC013010025A: {name: Make-Up, number: '301', barcode: '8427457575615', hex: '#D5A286'}
+        TNC013020025A: {name: Vachetta, number: '302', barcode: '8427457575028', hex: '#C58B68'}
+        TNC013030025A: {name: Hot Chocolate, number: '303', barcode: '8427457575035', hex: '#8A614B'}
+        TNC013040025A: {name: Lime, number: '304', barcode: '8427457575042', hex: '#97A926'}
+        TNC013050025A: {name: Light Green SNK, number: '305', barcode: '8427457575059', hex: '#4A7729'}
+        TNC013060025A: {name: Green SNK, number: '306', barcode: '8427457575691', hex: '#009A44'}
+        TNC013070025A: {name: Deep Green SNK, number: '307', barcode: '8427457575073', hex: '#1D3C34'}
+        TNC013080025A: {name: Dark Green SNK, number: '308', barcode: '8427457575080', hex: '#183029'}
+        TNC013090025A: {name: Dark Red AJ, number: '309', barcode: '8427457575097', hex: '#9B2743'}
+        TNC013100025A: {name: Mist, number: '310', barcode: '8427457575103', hex: '#AEB8C0'}
+        TNC013110025A: {name: Light Grey SNK, number: '311', barcode: '8427457575684', hex: '#BBC7D6'}
+        TNC013120025A: {name: Grey SNK, number: '312', barcode: '8427457575127', hex: '#78838E'}
+        TNC013130025A: {name: Deep Grey SNK, number: '313', barcode: '8427457575134', hex: '#51545D'}
+        TNC013140025A: {name: Light Blue, number: '314', barcode: '8427457575141', hex: '#4CB4E7'}
+        TNC013150025A: {name: Deep Blue, number: '315', barcode: '8427457575158', hex: '#00263E'}
+        TNC013160025A: {name: Light Pink SNK, number: '316', barcode: '8427457575165', hex: '#F4C1E1'}
+        TNC013170025A: {name: Pink SNK, number: '317', barcode: '8427457575677', hex: '#E782A9'}
+        TNC013180025A: {name: Dark Pink SNK, number: '318', barcode: '8427457575660', hex: '#D1517A'}
+        TNC013190025A: {name: Yellow Chick, number: '319', barcode: '8427457575196', hex: '#FEDB00'}
     - set: Sneakers Paint Metallic
       url: https://www.tarrago.com/product/sneakers-paint-metallic-colors/
       volumeMl: 25
       container: bottle
       type: Metallic
       paints:
-        TNC025020025A: {name: Antique Silver, number: '502', hex: '#A7A7A7', metallic: true}
-        TNC025030025A: {name: Gold, number: '503', hex: '#C79346', metallic: true}
-        TNC025080025A: {name: Pink Gold, number: '508', hex: '#C39779', metallic: true}
-        TNC025090025A: {name: Aluminium, number: '509', hex: '#889CA7', metallic: true}
+        TNC025020025A: {name: Antique Silver, number: '502', barcode: '8427457575981', hex: '#A7A7A7', metallic: true}
+        TNC025030025A: {name: Gold, number: '503', barcode: '8427457575974', hex: '#C79346', metallic: true}
+        TNC025080025A: {name: Pink Gold, number: '508', barcode: '8427457575998', hex: '#C39779', metallic: true}
+        TNC025090025A: {name: Aluminium, number: '509', barcode: '8427457575769', hex: '#889CA7', metallic: true}
     - set: Sneakers Paint Mixing
       url: https://www.tarrago.com/product/sneakers-paint-mixing-colors/
       volumeMl: 25
       container: bottle
       paints:
-        TNF034500025A: {name: Yellow Base, number: '450', hex: '#F6E501'}
-        TNF034510025A: {name: Cyan Base, number: '451', hex: '#009FE0'}
-        TNC034520025A: {name: Magenta Base, number: '452', hex: '#D8017A'}
-        TNF034530025A: {name: Jade Green, number: '453', hex: '#00AA83'}
-        TNF034540025A: {name: Intense Blue, number: '454', hex: '#10059F'}
-        TNF034550025A: {name: Intense Orange, number: '455', hex: '#FF4F01'}
-        TNF034560025A: {name: Strawberry Red, number: '456', hex: '#EF3341'}
-        TNF034570025A: {name: Intense Violet, number: '457', hex: '#460099'}
-        TNF034580025A: {name: Vivid Purple, number: '458', hex: '#BB29BA'}
+        TNF034500025A: {name: Yellow Base, number: '450', barcode: '8427457142770', hex: '#F6E501'}
+        TNF034510025A: {name: Cyan Base, number: '451', barcode: '8427457142787', hex: '#009FE0'}
+        TNC034520025A: {name: Magenta Base, number: '452', barcode: '8427457142794', hex: '#D8017A'}
+        TNF034530025A: {name: Jade Green, number: '453', barcode: '8427457142800', hex: '#00AA83'}
+        TNF034540025A: {name: Intense Blue, number: '454', barcode: '8427457142817', hex: '#10059F'}
+        TNF034550025A: {name: Intense Orange, number: '455', barcode: '8427457142824', hex: '#FF4F01'}
+        TNF034560025A: {name: Strawberry Red, number: '456', barcode: '8427457142831', hex: '#EF3341'}
+        TNF034570025A: {name: Intense Violet, number: '457', barcode: '8427457142848', hex: '#460099'}
+        TNF034580025A: {name: Vivid Purple, number: '458', barcode: '8427457142855', hex: '#BB29BA'}
         TNC034590125A: {name: Shining Blue, number: '459', hex: '#0085CA', volumeMl: 125}
     - set: Sneakers Paint Pastel
       url: https://www.tarrago.com/product/sneakers-paint-pastel-colors/
       volumeMl: 25
       container: bottle
       paints:
-        TNC041140025A: {name: Soft Yellow, number: '114', hex: '#F9F29D'}
-        TNC046240025A: {name: Pale Pink, number: '624', hex: '#EAD3E2'}
-        TNC047500025A: {name: Pastel Orange, number: '750', hex: '#FCC79B'}
-        TNC047510025A: {name: Serenity Blue, number: '751', hex: '#89ACE2'}
-        TNC047520025A: {name: Pastel Violet, number: '752', hex: '#D7C6E8'}
-        TNC047530025A: {name: Pastel Green, number: '753', hex: '#B7E396'}
-        TNC047540025A: {name: Pale Blue, number: '754', hex: '#9BCBEB'}
+        TNC041140025A: {name: Soft Yellow, number: '114', barcode: '8427457575875', hex: '#F9F29D'}
+        TNC046240025A: {name: Pale Pink, number: '624', barcode: '8427457575882', hex: '#EAD3E2'}
+        TNC047500025A: {name: Pastel Orange, number: '750', barcode: '8427457575899', hex: '#FCC79B'}
+        TNC047510025A: {name: Serenity Blue, number: '751', barcode: '8427457575905', hex: '#89ACE2'}
+        TNC047520025A: {name: Pastel Violet, number: '752', barcode: '8427457575912', hex: '#D7C6E8'}
+        TNC047530025A: {name: Pastel Green, number: '753', barcode: '8427457575929', hex: '#B7E396'}
+        TNC047540025A: {name: Pale Blue, number: '754', barcode: '8427457575653', hex: '#9BCBEB'}
     - set: Sneakers Paint Fluor
       url: https://www.tarrago.com/product/sneakers-paint-fluor-colors/
       volumeMl: 25
       container: bottle
       paints:
-        TNC084760025A: {name: Fluor Orange, number: '476', hex: '#FFAA4D'}
-        TNC084770025A: {name: Fluor Fuchsia, number: '477', hex: '#FF3EB5'}
-        TNC084780025A: {name: Fluor Green, number: '478', hex: '#46D52D'}
-        TNC084790025A: {name: Fluor Blue, number: '479', hex: '#009CCD'}
-        TNC084800025A: {name: Fluor Yellow, number: '480', hex: '#FFE916'}
+        TNC084760025A: {name: Fluor Orange, number: '476', barcode: '8427457575936', hex: '#FFAA4D'}
+        TNC084770025A: {name: Fluor Fuchsia, number: '477', barcode: '8427457575943', hex: '#FF3EB5'}
+        TNC084780025A: {name: Fluor Green, number: '478', barcode: '8427457575950', hex: '#46D52D'}
+        TNC084790025A: {name: Fluor Blue, number: '479', barcode: '8427457575646', hex: '#009CCD'}
+        TNC084800025A: {name: Fluor Yellow, number: '480', barcode: '8427457575639', hex: '#FFE916'}
     - set: Sneakers Paint Collector
       url: https://www.tarrago.com/product/sneakers-paint-collector-colors/
       volumeMl: 25
       container: bottle
       paints:
-        TNC091020025A: {name: Bright Red, number: '102', hex: '#CB333B'}
-        TNC098000025A: {name: Camouflage Green, number: '800', hex: '#787123'}
-        TNC098010025A: {name: Teal, number: '801', hex: '#01D3D4'}
+        TNC091020025A: {name: Bright Red, number: '102', barcode: '8427457575622', hex: '#CB333B'}
+        TNC098000025A: {name: Camouflage Green, number: '800', barcode: '8427457575967', hex: '#787123'}
+        TNC098010025A: {name: Teal, number: '801', barcode: '8427457575738', hex: '#01D3D4'}
     # The shop repeats another item number for these, so their key is the number of the colour.
     - set: Sneakers Paint Collector
       url: https://www.tarrago.com/product/sneakers-paint-collector-colors/
       volumeMl: 25
       container: bottle
       paints:
-        '802': {name: Infrared, hex: '#BF0D3E'}
-        '803': {name: Infrapink, hex: '#FC3051'}
-        '804': {name: Mint, hex: '#8ED8AC'}
-        '805': {name: Yeezy, hex: '#71DBD4'}
+        '802': {name: Infrared, barcode: '8427457575592', hex: '#BF0D3E'}
+        '803': {name: Infrapink, barcode: '8427457575585', hex: '#FC3051'}
+        '804': {name: Mint, barcode: '8427457575578', hex: '#8ED8AC'}
+        '805': {name: Yeezy, barcode: '8427457575561', hex: '#71DBD4'}
     - set: Sneakers Paint Glitter
       url: https://www.tarrago.com/product/sneakers-paint-glitter-colors/
       volumeMl: 25
       container: bottle
       type: Metallic
       paints:
-        TNC075500025A: {name: Glitter Gold, number: '550', hex: '#C79346', metallic: true}
-        TNC075510025A: {name: Glitter Silver, number: '551', hex: '#A7A7A7', metallic: true}
+        TNC075500025A: {name: Glitter Gold, number: '550', barcode: '8427457575752', hex: '#C79346', metallic: true}
+        TNC075510025A: {name: Glitter Silver, number: '551', barcode: '8427457575745', hex: '#A7A7A7', metallic: true}
     - set: Sneakers Paint Special Effects
       url: https://www.tarrago.com/product/sneakers-paint-special-effects/
       volumeMl: 25
       container: bottle
       paints:
-        TNC119500025A: {name: Photochromic Yellow, number: '950', hex: '#FCFC49'}
-        TNC119510025A: {name: Photochromic Violet, number: '951', hex: '#B050B2'}
-        TNC119520025A: {name: Cool Iridescent, number: '952', hex: '#BA97C6', metallic: true}
-        TNC119530025A: {name: Warm Iridescent, number: '953', hex: '#F9BA78', metallic: true}
+        TNC119500025A: {name: Photochromic Yellow, number: '950', barcode: '8427457575721', hex: '#FCFC49'}
+        TNC119510025A: {name: Photochromic Violet, number: '951', barcode: '8427457575714', hex: '#B050B2'}
+        TNC119520025A: {name: Cool Iridescent, number: '952', barcode: '8427457575523', hex: '#BA97C6', metallic: true}
+        TNC119530025A: {name: Warm Iridescent, number: '953', barcode: '8427457575530', hex: '#F9BA78', metallic: true}
     - set: Sneakers Paint Special Effects
       url: https://www.tarrago.com/product/glow-in-the-dark-sneakers-paint/
       volumeMl: 25
       container: bottle
       paints:
-        TNC109000025A: {name: Glow in the Dark}
+        TNC109000025A: {name: Glow in the Dark, barcode: '8427457575608'}
     - set: Sneakers Paint Additives
       url: https://www.tarrago.com/product/sneakers-paint-neutral-base/
       container: bottle
       paints:
         TNC010000025A: {name: Neutral Base, volumeMl: 25}
-        TNF300000025A: {name: Soft Maker, volumeMl: 25}
-        TNF040000125A: {name: Matt Maker, volumeMl: 125}
-        TNF050000125A: {name: Gloss Maker, volumeMl: 125}
-        TNF120000025A: {name: Sneakers Deglazer, volumeMl: 25}
+        TNF300000025A: {name: Soft Maker, barcode: '8427457567269', volumeMl: 25}
+        TNF040000125A: {name: Matt Maker, barcode: '8427457567016', volumeMl: 125}
+        TNF050000125A: {name: Gloss Maker, barcode: '8427457567023', volumeMl: 125}
+        TNF120000025A: {name: Sneakers Deglazer, barcode: '8427457148000', volumeMl: 25}
     - set: Sneakers Spray Paint
       url: https://www.tarrago.com/product/sneakers-spray-paint/
       volumeMl: 150
@@ -158,7 +164,7 @@ tarrago:
       container: bottle
       paints:
         TNA290000075A: {name: Total White}
-        TNA010180075A: {name: Total Black}
+        TNA010180075A: {name: Total Black, barcode: '8427457061002'}
     - set: Leather Edge Paint
       url: https://www.tarrago.com/product/leather-edge-paint-2/
       volumeMl: 25
@@ -187,68 +193,68 @@ tarrago:
       type: Dye
       paints:
         TDC010010025A: {name: White, number: '01', hex: '#FFFFFF'}
-        TDC010020025A: {name: Sponge, number: '02', hex: '#A69F88'}
-        TDC010030025A: {name: Antelope, number: '03', hex: '#B0AA7E'}
-        TDC010040025A: {name: Doe, number: '04', hex: '#C1A67F'}
-        TDC010050025A: {name: Mustang, number: '05', hex: '#653819'}
-        TDC010060025A: {name: Dark Brown, number: '06', hex: '#3F2021'}
-        TDC010070025A: {name: Yellow, number: '07', hex: '#FFC72C'}
-        TDC010080025A: {name: Ochre, number: '08', hex: '#CC8A00'}
-        TDC010090025A: {name: Amber Brown, number: '09', hex: '#8B4720'}
-        TDC010100025A: {name: Russet Brown, number: '10', hex: '#7C2529'}
-        TDC010110025A: {name: Bordeaux, number: '11', hex: '#782F40'}
-        TDC010120025A: {name: Red, number: '12', hex: '#A4343A'}
-        TDC010130025A: {name: Pineneedle, number: '13', hex: '#154734'}
-        TDC010140025A: {name: Steel Gray, number: '14', hex: '#88898A', metallic: false}
-        TDC010150025A: {name: Dark Gray, number: '15', hex: '#5F625F'}
-        TDC010160025A: {name: Midnight, number: '16', hex: '#0C2340'}
-        TDC010170025A: {name: Navy, number: '17', hex: '#041C2C'}
-        TDC010180025A: {name: Black, number: '18', hex: '#2D2926'}
-        TDC010190025A: {name: Pelican, number: '19', hex: '#A2ACAB'}
-        TDC010200025A: {name: Brown Sugar, number: '20', hex: '#926844'}
-        TDC010210025A: {name: Sky Blue, number: '21', hex: '#69B3E7'}
-        TDC010220025A: {name: Daphne, number: '22', hex: '#0078BF'}
-        TDC010230025A: {name: Purple, number: '23', hex: '#5D4777'}
-        TDC010240025A: {name: Rose, number: '24', hex: '#F8AAB6'}
+        TDC010020025A: {name: Sponge, number: '02', barcode: '8427457038028', hex: '#A69F88'}
+        TDC010030025A: {name: Antelope, number: '03', barcode: '8427457038035', hex: '#B0AA7E'}
+        TDC010040025A: {name: Doe, number: '04', barcode: '8427457038042', hex: '#C1A67F'}
+        TDC010050025A: {name: Mustang, number: '05', barcode: '8427457038059', hex: '#653819'}
+        TDC010060025A: {name: Dark Brown, number: '06', barcode: '8427457038066', hex: '#3F2021'}
+        TDC010070025A: {name: Yellow, number: '07', barcode: '8427457038073', hex: '#FFC72C'}
+        TDC010080025A: {name: Ochre, number: '08', barcode: '8427457038080', hex: '#CC8A00'}
+        TDC010090025A: {name: Amber Brown, number: '09', barcode: '8427457038097', hex: '#8B4720'}
+        TDC010100025A: {name: Russet Brown, number: '10', barcode: '8427457038103', hex: '#7C2529'}
+        TDC010110025A: {name: Bordeaux, number: '11', barcode: '8427457038110', hex: '#782F40'}
+        TDC010120025A: {name: Red, number: '12', barcode: '8427457038127', hex: '#A4343A'}
+        TDC010130025A: {name: Pineneedle, number: '13', barcode: '8427457038134', hex: '#154734'}
+        TDC010140025A: {name: Steel Gray, number: '14', barcode: '8427457038141', hex: '#88898A', metallic: false}
+        TDC010150025A: {name: Dark Gray, number: '15', barcode: '8427457038158', hex: '#5F625F'}
+        TDC010160025A: {name: Midnight, number: '16', barcode: '8427457038165', hex: '#0C2340'}
+        TDC010170025A: {name: Navy, number: '17', barcode: '8427457038172', hex: '#041C2C'}
+        TDC010180025A: {name: Black, number: '18', barcode: '8427457038189', hex: '#2D2926'}
+        TDC010190025A: {name: Pelican, number: '19', barcode: '8427457038196', hex: '#A2ACAB'}
+        TDC010200025A: {name: Brown Sugar, number: '20', barcode: '8427457038202', hex: '#926844'}
+        TDC010210025A: {name: Sky Blue, number: '21', barcode: '8427457038219', hex: '#69B3E7'}
+        TDC010220025A: {name: Daphne, number: '22', barcode: '8427457038226', hex: '#0078BF'}
+        TDC010230025A: {name: Purple, number: '23', barcode: '8427457038233', hex: '#5D4777'}
+        TDC010240025A: {name: Rose, number: '24', barcode: '8427457038240', hex: '#F8AAB6'}
         TDC010250025A: {name: Fuchsia, number: '25', hex: '#AF4879'}
         TDC010260025A: {name: Dark Burgundy, number: '26', hex: '#572932'}
         TDC010270025A: {name: Mango, number: '27', hex: '#A9431E'}
         TDC010280025A: {name: Red Orange, number: '28', hex: '#E03C31'}
-        TDC010290025A: {name: Light Brown, number: '29', hex: '#A45248'}
-        TDC010300025A: {name: Beige, number: '30', hex: '#D2BA92'}
-        TDC010310025A: {name: Lemon, number: '31', hex: '#FEDD00'}
+        TDC010290025A: {name: Light Brown, number: '29', barcode: '8427457038295', hex: '#A45248'}
+        TDC010300025A: {name: Beige, number: '30', barcode: '8427457038301', hex: '#D2BA92'}
+        TDC010310025A: {name: Lemon, number: '31', barcode: '8427457038318', hex: '#FEDD00'}
         TDC010320025A: {name: Spinach Green, number: '32', hex: '#97A926'}
-        TDC010330025A: {name: Dark Green, number: '33', hex: '#034638'}
+        TDC010330025A: {name: Dark Green, number: '33', barcode: '8427457038332', hex: '#034638'}
         TDC010340025A: {name: Olive, number: '34', hex: '#837B4A'}
-        TDC010350025A: {name: Khaki, number: '35', hex: '#9E8139'}
+        TDC010350025A: {name: Khaki, number: '35', barcode: '8427457038356', hex: '#9E8139'}
         TDC010360025A: {name: Ivory, number: '36', hex: '#DECBA5'}
-        TDC010370025A: {name: Cream, number: '37', hex: '#F3DA9A'}
-        TDC010380025A: {name: Buckskin, number: '38', hex: '#AA8066'}
+        TDC010370025A: {name: Cream, number: '37', barcode: '8427457038370', hex: '#F3DA9A'}
+        TDC010380025A: {name: Buckskin, number: '38', barcode: '8427457038387', hex: '#AA8066'}
         TDC010390025A: {name: Medium Brown, number: '39', hex: '#623B2A'}
         TDC010400025A: {name: Bone, number: '40', hex: '#CFC7C0'}
         TDC010410025A: {name: Otter, number: '41', hex: '#887566'}
         TDC010420025A: {name: Mink, number: '42', hex: '#6E645C'}
-        TDC010430025A: {name: Pale Mauve, number: '43', hex: '#E9C0C5'}
+        TDC010430025A: {name: Pale Mauve, number: '43', barcode: '8427457038431', hex: '#E9C0C5'}
         TDC010440025A: {name: Tourmaline, number: '44', hex: '#8DB9CA'}
         TDC010450025A: {name: Blue Moon, number: '45', hex: '#0078A7'}
         TDC010460025A: {name: Taupe Gray, number: '46', hex: '#7D7773'}
         TDC010470025A: {name: Dark Taupe Gray, number: '47', hex: '#5B5D62'}
         TDC010480025A: {name: Willow Green, number: '48', hex: '#BBC592'}
-        TDC010490025A: {name: Cognac, number: '49', hex: '#9C5B4B'}
-        TDC010500025A: {name: Mahogany, number: '50', hex: '#512F2E'}
-        TDC010510025A: {name: Natural, number: '51', hex: '#E1B87F'}
+        TDC010490025A: {name: Cognac, number: '49', barcode: '8427457038493', hex: '#9C5B4B'}
+        TDC010500025A: {name: Mahogany, number: '50', barcode: '8427457038509', hex: '#512F2E'}
+        TDC010510025A: {name: Natural, number: '51', barcode: '8427457038516', hex: '#E1B87F'}
         TDC010520025A: {name: Nevada, number: '52', hex: '#774212'}
         TDC010530025A: {name: Shell, number: '53', hex: '#D9D9D6'}
         TDC010540025A: {name: Aubergine, number: '54', hex: '#66435A'}
-        TDC010550025A: {name: Lilac, number: '55', hex: '#DCC6EA'}
+        TDC010550025A: {name: Lilac, number: '55', barcode: '8427457038554', hex: '#DCC6EA'}
         TDC010560025A: {name: Morello Cherry, number: '56', hex: '#7C2529'}
-        TDC010570025A: {name: Leather, number: '57', hex: '#8B4720'}
+        TDC010570025A: {name: Leather, number: '57', barcode: '8427457038578', hex: '#8B4720'}
         TDC010580025A: {name: Airforce Blue, number: '58', hex: '#003B5C'}
         TDC010590025A: {name: Raisin, number: '59', hex: '#33000A'}
-        TDC011000025A: {name: Pink, number: '100', hex: '#E2758F'}
-        TDC011010025A: {name: Magenta, number: '101', hex: '#AC145A'}
-        TDC011020025A: {name: Bright Red, number: '102', hex: '#CB333B'}
-        TDC011030025A: {name: Pale Orange, number: '103', hex: '#D86018'}
+        TDC011000025A: {name: Pink, number: '100', barcode: '8427457038608', hex: '#E2758F'}
+        TDC011010025A: {name: Magenta, number: '101', barcode: '8427457038615', hex: '#AC145A'}
+        TDC011020025A: {name: Bright Red, number: '102', barcode: '8427457038622', hex: '#CB333B'}
+        TDC011030025A: {name: Pale Orange, number: '103', barcode: '8427457038639', hex: '#D86018'}
         TDC011040025A: {name: Pastel Blue, number: '104', hex: '#8DB9CA'}
         TDC011050025A: {name: Turquoise, number: '105', hex: '#00ABC2'}
         TDC021060025A: {name: High Silver, number: '106', hex: '#9C8E8A', metallic: true}
@@ -256,8 +262,8 @@ tarrago:
         TDC011080025A: {name: Camel, number: '108', hex: '#946E43'}
         TDC011090025A: {name: Dark Beige, number: '109', hex: '#B0946F'}
         TDC011100025A: {name: Whiskey, number: '110', hex: '#946037'}
-        TDC011110025A: {name: Old Leather, number: '111', hex: '#653024'}
-        TDC011120025A: {name: Sand, number: '112', hex: '#926844'}
+        TDC011110025A: {name: Old Leather, number: '111', barcode: '8427457038691', hex: '#653024'}
+        TDC011120025A: {name: Sand, number: '112', barcode: '8427457038707', hex: '#926844'}
         TDC011130025A: {name: Brandy, number: '113', hex: '#833921'}
         TDC011140025A: {name: Soft Yellow, number: '114', hex: '#F9F29D'}
         TDC011150025A: {name: Nile Green, number: '115', hex: '#D4EB8E'}
@@ -484,26 +490,26 @@ tarrago:
       container: spray
       type: Dye
       paints:
-        TCS190060250A: {name: Dark Brown, number: '06', hex: '#3F2021'}
+        TCS190060250A: {name: Dark Brown, number: '06', barcode: '8427457010062', hex: '#3F2021'}
         TCS190080250A: {name: Ochre, number: '08', hex: '#CC8A00'}
-        TCS190110250A: {name: Bordeaux, number: '11', hex: '#782F40'}
-        TCS190120250A: {name: Red, number: '12', hex: '#A4343A'}
+        TCS190110250A: {name: Bordeaux, number: '11', barcode: '8427457010116', hex: '#782F40'}
+        TCS190120250A: {name: Red, number: '12', barcode: '8427457010123', hex: '#A4343A'}
         TCS190140250A: {name: Steel Gray, number: '14', hex: '#88898A', metallic: false}
-        TCS190150250A: {name: Dark Gray, number: '15', hex: '#5F625F'}
-        TCS190170250A: {name: Navy, number: '17', hex: '#041C2C'}
-        TCS190180250A: {name: Black, number: '18', hex: '#2D2926'}
-        TCS190200250A: {name: Brown Sugar, number: '20', hex: '#926844'}
+        TCS190150250A: {name: Dark Gray, number: '15', barcode: '8427457010154', hex: '#5F625F'}
+        TCS190170250A: {name: Navy, number: '17', barcode: '8427457010178', hex: '#041C2C'}
+        TCS190180250A: {name: Black, number: '18', barcode: '8427457010185', hex: '#2D2926'}
+        TCS190200250A: {name: Brown Sugar, number: '20', barcode: '8427457010208', hex: '#926844'}
         TCS190290250A: {name: Light Brown, number: '29', hex: '#A45248'}
-        TCS190300250A: {name: Beige, number: '30', hex: '#D2BA92'}
-        TCS190330250A: {name: Dark Green, number: '33', hex: '#034638'}
-        TCS190360250A: {name: Ivory, number: '36', hex: '#DECBA5'}
-        TCS190390250A: {name: Medium Brown, number: '39', hex: '#623B2A'}
+        TCS190300250A: {name: Beige, number: '30', barcode: '8427457010307', hex: '#D2BA92'}
+        TCS190330250A: {name: Dark Green, number: '33', barcode: '8427457010338', hex: '#034638'}
+        TCS190360250A: {name: Ivory, number: '36', barcode: '8427457010369', hex: '#DECBA5'}
+        TCS190390250A: {name: Medium Brown, number: '39', barcode: '8427457010390', hex: '#623B2A'}
         TCS190570250A: {name: Leather, number: '57', hex: '#8B4720'}
-        TCS190580250A: {name: Airforce Blue, number: '58', hex: '#003B5C'}
-        TCS191010250A: {name: Magenta, number: '101', hex: '#AC145A'}
-        TCS191020250A: {name: Bright Red, number: '102', hex: '#CB333B'}
-        TCS191050250A: {name: Turquoise, number: '105', hex: '#00ABC2'}
-        TCS191170250A: {name: Fawn, number: '117', hex: '#73381D'}
+        TCS190580250A: {name: Airforce Blue, number: '58', barcode: '8427457010581', hex: '#003B5C'}
+        TCS191010250A: {name: Magenta, number: '101', barcode: '8427457010444', hex: '#AC145A'}
+        TCS191020250A: {name: Bright Red, number: '102', barcode: '8427457010451', hex: '#CB333B'}
+        TCS191050250A: {name: Turquoise, number: '105', barcode: '8427457010468', hex: '#00ABC2'}
+        TCS191170250A: {name: Fawn, number: '117', barcode: '8427457010475', hex: '#73381D'}
         TCS191180250A: {name: Pine, number: '118', hex: '#C7AF87'}
     - set: Nubuck Suede Renovator Spray PFAS Free
       url: https://www.tarrago.com/product/nubuck-suede-renovator-spray-2/
@@ -530,7 +536,7 @@ tarrago:
       type: Dye
       paints:
         TSA010180075A: {name: Super Black}
-        TCA290000075A: {name: Super White}
+        TCA290000075A: {name: Super White, barcode: '8427457014008'}
     - set: Universal Acrylic Dye
       url: https://www.tarrago.com/product/universal-acrylic-dye/
       volumeMl: 125

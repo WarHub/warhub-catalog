@@ -6,8 +6,11 @@
 # Colours: the renewed line has a flat coat of each colour, half on black and half on white; the white half is measured.
 # The old line is measured on its chart, without the 16 whose strip is too streaky. Metals have none. The cards of AERO
 # COLOR show a varnished shape, those of AKADEMIE a stroke on canvas and those of College a thick stroke: no colours.
-# Left out: brush cleaners and fixatives for drawings; oils, watercolours, gouache and pigments. The site states no
-# barcodes.
+# Left out: brush cleaners and fixatives for drawings; oils, watercolours, gouache and pigments.
+# The site states no barcodes. They are those that two shops give for the article of the same size: Artemiranda for AERO COLOR
+# and mediums, Modulor for all; where both have one they agree. GreatArt has the whole renewed PRIMAcryl and AKADEMIE Acryl color
+# Ink; its own article ends in the last three digits of the number, and it says that it sells the renewed line. The line before
+# 2025 has none, as no shop states those of its tubes as such.
 #
 # Read by `warhub paints`.
 schmincke:
@@ -31,6 +34,18 @@ schmincke:
     - title: 'Mediums for acrylics, and the page of each'
       url: https://www.schmincke.de/en/products/mediums/acrylic-mediums
       read: '2026-12-28'
+    - title: 'Barcodes, shop Artemiranda'
+      url: https://www.artemiranda.com/gb/schmincke_66
+      read: '2026-12-29'
+    - title: 'Barcodes, shop Modulor, a page for each range'
+      url: https://www.modulor.de/en/schmincke-aero-color-professional-acrylic-ink.html
+      read: '2026-12-29'
+    - title: 'Barcodes of PRIMAcryl Professional, shop GreatArt'
+      url: https://www.greatart.co.uk/schmincke-primacryl-professional-heavy-body-acrylic-individual-tubes.html
+      read: '2026-12-29'
+    - title: 'Barcodes of AKADEMIE Acryl color Ink, shop GreatArt'
+      url: https://www.greatart.co.uk/schmincke-akademie-acryl-color-ink.html
+      read: '2026-12-29'
   ranges:
     # 28022 to 28072 are its "Candy Colours", 28821 to 28869 its "Total Cover" and 28900 to 28917 its effect colours.
     - set: AERO COLOR Professional
@@ -38,224 +53,224 @@ schmincke:
       volumeMl: 28
       container: dropper
       paints:
-        '28022': {name: Sunflower Yellow, type: Transparent}
-        '28024': {name: Sunbeam Yellow, type: Transparent}
-        '28026': {name: Yellow-Gold, type: Transparent}
-        '28030': {name: Poppy Red, type: Transparent}
-        '28033': {name: Flame Red, type: Transparent}
-        '28036': {name: Wine Red, type: Transparent}
-        '28041': {name: Sky Blue, type: Transparent}
-        '28064': {name: Teak Brown, type: Transparent}
-        '28072': {name: Smoke Black, type: Transparent}
-        '28100': {name: Transparent White}
-        '28101': {name: Supra White Opaque, opacity: opaque}
-        '28200': {name: Titanium Yellow Green Shade, opacity: opaque}
-        '28201': {name: Lemon Yellow, opacity: opaque}
-        '28202': {name: Primary Yellow, opacity: opaque}
-        '28203': {name: Indian Yellow, opacity: transparent}
-        '28204': {name: Cadmium Orange Hue, opacity: transparent}
-        '28205': {name: Red Orange, opacity: opaque}
-        '28300': {name: Scarlet, opacity: opaque}
-        '28301': {name: Red Madder Dark, opacity: transparent}
-        '28302': {name: Carmine, opacity: opaque}
-        '28304': {name: Primary Magenta, opacity: transparent}
-        '28305': {name: Violet, opacity: transparent}
-        '28306': {name: Brilliant Red, opacity: opaque}
-        '28400': {name: Indigo, opacity: transparent}
-        '28401': {name: Prussian Blue, opacity: transparent}
-        '28402': {name: Ultramarine, opacity: transparent}
-        '28403': {name: Sapphire Blue, opacity: transparent}
-        '28404': {name: Cobalt Blue, opacity: transparent}
-        '28405': {name: Primary Blue Cyan, opacity: transparent}
-        '28406': {name: Turquoise Blue, opacity: transparent}
-        '28500': {name: Phthalo Green, opacity: transparent}
-        '28501': {name: Brilliant Green, opacity: transparent}
-        '28502': {name: Permanent Green, opacity: opaque}
-        '28503': {name: Olive Green, opacity: opaque}
-        '28504': {name: Chromium Oxide Green Brilliant, opacity: transparent}
-        '28600': {name: Gold Ochre, opacity: transparent}
-        '28601': {name: Sienna, opacity: opaque}
-        '28602': {name: Brown Brazil, opacity: transparent}
-        '28603': {name: Sepia, opacity: opaque}
-        '28604': {name: Burnt Sienna, opacity: transparent}
-        '28605': {name: Terra Rossa Light, opacity: opaque}
-        '28606': {name: Dark Brown, opacity: transparent}
-        '28700': {name: Pale Grey, opacity: opaque}
-        '28701': {name: Neutral Grey, opacity: transparent}
-        '28702': {name: Black, opacity: opaque}
-        '28821': {name: Brilliant Yellow, opacity: opaque}
-        '28826': {name: Naphtol Orange, opacity: opaque}
-        '28831': {name: Cadmium Red Hue, opacity: opaque}
-        '28833': {name: Ruby Red, opacity: opaque}
-        '28838': {name: Dioxazine Violet, opacity: opaque}
-        '28841': {name: Phthalo Blue, opacity: opaque}
-        '28843': {name: Dark Blue, opacity: opaque}
-        '28847': {name: Phthalo Turquoise, opacity: opaque}
-        '28851': {name: Phthalo Green Yellow Shade, opacity: opaque}
-        '28858': {name: Chromium Oxide Green, opacity: opaque}
-        '28867': {name: English Red, opacity: opaque}
-        '28869': {name: Vandyke Brown, opacity: opaque}
-        '28900': {name: Aero Shine Silver, metallic: true}
-        '28901': {name: Aero Shine Gold, metallic: true}
-        '28903': {name: Aero Metallic Red, metallic: true}
-        '28904': {name: Aero Metallic Blue, metallic: true}
-        '28905': {name: Aero Metallic Green, metallic: true}
-        '28906': {name: Aero Metallic Brilliant Silver, metallic: true}
-        '28909': {name: Aero Vision Silver-Violet, type: Colorshift, metallic: true}
-        '28910': {name: Aero Vision Gold-Red, type: Colorshift, metallic: true}
-        '28911': {name: Aero Vision Space, type: Colorshift, metallic: true}
-        '28915': {name: Aero Metallic Brilliant Gold, metallic: true}
-        '28916': {name: Aero Metallic Brilliant Bronze, metallic: true}
-        '28917': {name: Aero Metallic Bright Maroon, metallic: true}
+        '28022': {name: Sunflower Yellow, barcode: '4012380208873', type: Transparent}
+        '28024': {name: Sunbeam Yellow, barcode: '4012380208880', type: Transparent}
+        '28026': {name: Yellow-Gold, barcode: '4012380208897', type: Transparent}
+        '28030': {name: Poppy Red, barcode: '4012380208903', type: Transparent}
+        '28033': {name: Flame Red, barcode: '4012380208910', type: Transparent}
+        '28036': {name: Wine Red, barcode: '4012380208927', type: Transparent}
+        '28041': {name: Sky Blue, barcode: '4012380208934', type: Transparent}
+        '28064': {name: Teak Brown, barcode: '4012380208941', type: Transparent}
+        '28072': {name: Smoke Black, barcode: '4012380208958', type: Transparent}
+        '28100': {name: Transparent White, barcode: '4012380074508'}
+        '28101': {name: Supra White Opaque, barcode: '4012380074515', opacity: opaque}
+        '28200': {name: Titanium Yellow Green Shade, barcode: '4012380074522', opacity: opaque}
+        '28201': {name: Lemon Yellow, barcode: '4012380074539', opacity: opaque}
+        '28202': {name: Primary Yellow, barcode: '4012380074546', opacity: opaque}
+        '28203': {name: Indian Yellow, barcode: '4012380074553', opacity: transparent}
+        '28204': {name: Cadmium Orange Hue, barcode: '4012380074560', opacity: transparent}
+        '28205': {name: Red Orange, barcode: '4012380074577', opacity: opaque}
+        '28300': {name: Scarlet, barcode: '4012380074584', opacity: opaque}
+        '28301': {name: Red Madder Dark, barcode: '4012380074591', opacity: transparent}
+        '28302': {name: Carmine, barcode: '4012380074607', opacity: opaque}
+        '28304': {name: Primary Magenta, barcode: '4012380074621', opacity: transparent}
+        '28305': {name: Violet, barcode: '4012380074638', opacity: transparent}
+        '28306': {name: Brilliant Red, barcode: '4012380171061', opacity: opaque}
+        '28400': {name: Indigo, barcode: '4012380074645', opacity: transparent}
+        '28401': {name: Prussian Blue, barcode: '4012380074652', opacity: transparent}
+        '28402': {name: Ultramarine, barcode: '4012380074669', opacity: transparent}
+        '28403': {name: Sapphire Blue, barcode: '4012380074676', opacity: transparent}
+        '28404': {name: Cobalt Blue, barcode: '4012380074683', opacity: transparent}
+        '28405': {name: Primary Blue Cyan, barcode: '4012380074690', opacity: transparent}
+        '28406': {name: Turquoise Blue, barcode: '4012380074706', opacity: transparent}
+        '28500': {name: Phthalo Green, barcode: '4012380074713', opacity: transparent}
+        '28501': {name: Brilliant Green, barcode: '4012380074720', opacity: transparent}
+        '28502': {name: Permanent Green, barcode: '4012380074737', opacity: opaque}
+        '28503': {name: Olive Green, barcode: '4012380074744', opacity: opaque}
+        '28504': {name: Chromium Oxide Green Brilliant, barcode: '4012380074751', opacity: transparent}
+        '28600': {name: Gold Ochre, barcode: '4012380074775', opacity: transparent}
+        '28601': {name: Sienna, barcode: '4012380074782', opacity: opaque}
+        '28602': {name: Brown Brazil, barcode: '4012380074799', opacity: transparent}
+        '28603': {name: Sepia, barcode: '4012380074805', opacity: opaque}
+        '28604': {name: Burnt Sienna, barcode: '4012380074812', opacity: transparent}
+        '28605': {name: Terra Rossa Light, barcode: '4012380074829', opacity: opaque}
+        '28606': {name: Dark Brown, barcode: '4012380202017', opacity: transparent}
+        '28700': {name: Pale Grey, barcode: '4012380074850', opacity: opaque}
+        '28701': {name: Neutral Grey, barcode: '4012380074836', opacity: transparent}
+        '28702': {name: Black, barcode: '4012380074843', opacity: opaque}
+        '28821': {name: Brilliant Yellow, barcode: '4012380201904', opacity: opaque}
+        '28826': {name: Naphtol Orange, barcode: '4012380201911', opacity: opaque}
+        '28831': {name: Cadmium Red Hue, barcode: '4012380202024', opacity: opaque}
+        '28833': {name: Ruby Red, barcode: '4012380201928', opacity: opaque}
+        '28838': {name: Dioxazine Violet, barcode: '4012380201935', opacity: opaque}
+        '28841': {name: Phthalo Blue, barcode: '4012380201942', opacity: opaque}
+        '28843': {name: Dark Blue, barcode: '4012380201959', opacity: opaque}
+        '28847': {name: Phthalo Turquoise, barcode: '4012380201966', opacity: opaque}
+        '28851': {name: Phthalo Green Yellow Shade, barcode: '4012380201973', opacity: opaque}
+        '28858': {name: Chromium Oxide Green, barcode: '4012380201980', opacity: opaque}
+        '28867': {name: English Red, barcode: '4012380201997', opacity: opaque}
+        '28869': {name: Vandyke Brown, barcode: '4012380202000', opacity: opaque}
+        '28900': {name: Aero Shine Silver, barcode: '4012380027382', metallic: true}
+        '28901': {name: Aero Shine Gold, barcode: '4012380075055', metallic: true}
+        '28903': {name: Aero Metallic Red, barcode: '4012380075079', metallic: true}
+        '28904': {name: Aero Metallic Blue, barcode: '4012380075086', metallic: true}
+        '28905': {name: Aero Metallic Green, barcode: '4012380075093', metallic: true}
+        '28906': {name: Aero Metallic Brilliant Silver, barcode: '4012380075109', metallic: true}
+        '28909': {name: Aero Vision Silver-Violet, barcode: '4012380075130', type: Colorshift, metallic: true}
+        '28910': {name: Aero Vision Gold-Red, barcode: '4012380075147', type: Colorshift, metallic: true}
+        '28911': {name: Aero Vision Space, barcode: '4012380075154', type: Colorshift, metallic: true}
+        '28915': {name: Aero Metallic Brilliant Gold, barcode: '4012380169563', metallic: true}
+        '28916': {name: Aero Metallic Brilliant Bronze, barcode: '4012380169570', metallic: true}
+        '28917': {name: Aero Metallic Bright Maroon, barcode: '4012380169587', metallic: true}
     # 65 of the 90 come in 35 ml, the others from 60 ml.
     - set: PRIMAcryl Professional
       url: https://www.schmincke.de/en/products/acryl/primacryl
       volumeMl: 35
       container: tube
       paints:
-        '13100': {name: Zinc White, hex: '#F7F5F6', opacity: semi-opaque}
-        '13101': {name: Titanium White, hex: '#F8F7F5', opacity: opaque}
-        '13104': {name: Zircon Mixing White, hex: '#F0EDE5', volumeMl: 60, opacity: semi-transparent}
-        '13106': {name: Buff Titanium, hex: '#D7C59B', volumeMl: 60, opacity: opaque}
-        '13202': {name: Ivory, hex: '#E1C88F', opacity: opaque}
-        '13203': {name: Medieval Yellow, hex: '#F0EEA3', volumeMl: 60, opacity: opaque}
-        '13205': {name: Hansa Yellow Lemon, hex: '#FFEB00', opacity: semi-opaque}
-        '13206': {name: Bismuth Yellow, hex: '#FFEB00', volumeMl: 60, opacity: opaque}
-        '13207': {name: Cadmium Yellow Light, hex: '#FFE500', opacity: opaque}
-        '13233': {name: Cadmium Yellow Light Hue, hex: '#FFDF00', volumeMl: 60, opacity: opaque}
-        '13209': {name: Brilliant Yellow, hex: '#FECE00', volumeMl: 60, opacity: semi-opaque}
-        '13211': {name: Cadmium Yellow Medium, hex: '#FEC800', opacity: opaque}
-        '13234': {name: Cadmium Yellow Medium Hue, hex: '#FEC900', volumeMl: 60, opacity: opaque}
-        '13212': {name: Indian Yellow, hex: '#F69E00', opacity: semi-transparent}
-        '13213': {name: Cadmium Yellow Deep, hex: '#F48F00', opacity: opaque}
-        '13237': {name: Cadmium Yellow Deep Hue, hex: '#F8AA07', volumeMl: 60, opacity: opaque}
-        '13235': {name: Titanium Gold Yellow, hex: '#FABA37', volumeMl: 60, opacity: opaque}
-        '13214': {name: Cadmium Orange, hex: '#EF6C01', opacity: opaque}
-        '13238': {name: Cadmium Orange Hue, hex: '#F17A00', volumeMl: 60, opacity: opaque}
-        '13215': {name: Brilliant Orange, hex: '#EC5100', opacity: opaque}
-        '13216': {name: Pyrrole Orange, hex: '#EA4104', volumeMl: 60, opacity: transparent}
-        '13317': {name: Cadmium Red Light, hex: '#E82A0A', opacity: opaque}
-        '13343': {name: Cadmium Red Light Hue, hex: '#E5230B', volumeMl: 60, opacity: opaque}
-        '13318': {name: Vermilion Red, hex: '#E4000D', opacity: opaque}
-        '13319': {name: Quinacridone Red Orange, hex: '#CC1D2A', volumeMl: 60, opacity: semi-transparent}
-        '13320': {name: Cadmium Red Medium, hex: '#D41D33', opacity: opaque}
-        '13344': {name: Cadmium Red Medium Hue, hex: '#D60213', volumeMl: 60, opacity: opaque}
-        '13322': {name: Cadmium Red Deep, hex: '#AE0A12', opacity: opaque}
-        '13346': {name: Cadmium Red Deep Hue, hex: '#BC1E2D', volumeMl: 60, opacity: opaque}
-        '13345': {name: Pyrrole Red, hex: '#D4252C', volumeMl: 60, opacity: opaque}
-        '13323': {name: Pyrrole Red Dark, hex: '#B11D2B', opacity: opaque}
-        '13324': {name: Alizarine Crimson Hue, hex: '#7A0715', opacity: transparent}
-        '13325': {name: Quinacridone Red, hex: '#B50328', opacity: semi-transparent}
-        '13326': {name: Quinacridone Magenta, hex: '#A8003B', opacity: transparent}
-        '13328': {name: Quinacridone Violet, hex: '#820528', opacity: transparent}
-        '13327': {name: Magenta, hex: '#CE4B93', opacity: opaque}
-        '13329': {name: Blue Violet, hex: '#38246C', opacity: opaque}
-        '13334': {name: Manganese Violet Hue, hex: '#672263', volumeMl: 60, opacity: semi-transparent}
-        '13335': {name: Violet Deep, hex: '#363145', volumeMl: 60, opacity: opaque}
-        '13431': {name: Indigo, hex: '#101941', opacity: semi-transparent}
-        '13432': {name: Anthraquinone Blue, hex: '#141542', volumeMl: 60, opacity: transparent}
-        '13433': {name: Ultramarine Blue, hex: '#23358C', opacity: transparent}
-        '13434': {name: Cobalt Blue Deep, hex: '#242673', volumeMl: 60, opacity: semi-transparent}
-        '13435': {name: Cobalt Blue Light, hex: '#0054A2', opacity: semi-opaque}
-        '13436': {name: Royal Blue, hex: '#5B9ED3', opacity: opaque}
-        '13437': {name: Oriental Blue, hex: '#1B317C', opacity: opaque}
-        '13439': {name: Phthalo Blue Cyan, hex: '#0F3B85', opacity: transparent}
-        '13440': {name: Prussian Blue, hex: '#0F162B', opacity: semi-transparent}
-        '13453': {name: Manganese Cerulean Blue, hex: '#0059A1', opacity: semi-transparent}
-        '13454': {name: Cerulean Blue, hex: '#0085BD', opacity: opaque}
-        '13455': {name: Phthalo Turquoise, hex: '#004A5E', volumeMl: 60, opacity: transparent}
-        '13456': {name: Cobalt Teal, hex: '#00A2B8', opacity: opaque}
-        '13457': {name: Aquamarine, hex: '#004B51', opacity: semi-transparent}
-        '13561': {name: Cobalt Green Deep, hex: '#004D38', opacity: opaque}
-        '13562': {name: Chromium Oxide Green Brilliant, hex: '#006D52', opacity: semi-transparent}
-        '13563': {name: Phthalo Green Blue, hex: '#003C2A', opacity: transparent}
-        '13564': {name: Phthalo Green Yellow, hex: '#006737', volumeMl: 60, opacity: transparent}
-        '13565': {name: Cobalt Green Light, hex: '#00844D', opacity: opaque}
-        '13566': {name: Olive Green, hex: '#55883B', opacity: opaque}
-        '13567': {name: Permanent Green, hex: '#00A044', opacity: opaque}
-        '13568': {name: Vanadium Green, hex: '#4DA338', opacity: opaque}
-        '13569': {name: Yellow Green, hex: '#C8B000', opacity: opaque}
-        '13570': {name: Sap Green, hex: '#013210', opacity: transparent}
-        '13571': {name: Natural Green Earth, hex: '#B19237', opacity: semi-transparent}
-        '13573': {name: Chromium Oxide Green, hex: '#3E7639', volumeMl: 60, opacity: opaque}
-        '13574': {name: May Green, hex: '#BBD02F', volumeMl: 60, opacity: semi-opaque}
-        '13659': {name: Burnt Ochre Light, hex: '#E1A37A', opacity: opaque}
-        '13672': {name: Naples Yellow, hex: '#FBD361', opacity: semi-opaque}
-        '13673': {name: Titanium Gold Ochre, hex: '#F8A500', volumeMl: 60, opacity: opaque}
-        '13674': {name: Nickel Azo Yellow, hex: '#E8A600', volumeMl: 60, opacity: transparent}
-        '13675': {name: Yellow Ochre, hex: '#C57600', opacity: semi-opaque}
-        '13677': {name: Raw Umber, hex: '#AA6000', opacity: semi-transparent}
-        '13678': {name: Sienna, hex: '#8F4E00', opacity: semi-opaque}
-        '13679': {name: Burnt Sienna, hex: '#982700', opacity: semi-opaque}
-        '13682': {name: Transparent Brown Oxide, hex: '#5C2100', volumeMl: 60}
-        '13683': {name: Mars Brown, hex: '#693300', opacity: opaque}
-        '13684': {name: Natural Burnt Umber, hex: '#4F2A01', opacity: semi-opaque}
-        '13685': {name: Vandyke Brown, hex: '#391E02', opacity: semi-transparent}
-        '13788': {name: Light Grey, hex: '#9D9182', opacity: opaque}
-        '13789': {name: Neutral Grey, hex: '#3E3628', volumeMl: 60, opacity: opaque}
-        '13790': {name: "Schmincke Payne's Grey", hex: '#111E15', opacity: semi-opaque}
-        '13791': {name: Perylene Black Green, hex: '#151304', volumeMl: 60, opacity: semi-transparent}
-        '13792': {name: Ivory Black, hex: '#061400', volumeMl: 60, opacity: opaque}
-        '13796': {name: Mars Black, hex: '#000C00', opacity: opaque}
-        '13797': {name: Carbon Black, hex: '#020F01', opacity: opaque}
-        '13895': {name: Silver, metallic: true, opacity: semi-opaque}
-        '13896': {name: Classic Gold, metallic: true, opacity: semi-opaque}
-        '13897': {name: Antique Gold, metallic: true, opacity: opaque}
-        '13898': {name: Renaissance Gold, metallic: true, opacity: semi-opaque}
-        '13899': {name: Rose Gold, metallic: true, opacity: opaque}
+        '13100': {name: Zinc White, barcode: '4012380065247', hex: '#F7F5F6', opacity: semi-opaque}
+        '13101': {name: Titanium White, barcode: '4012380065254', hex: '#F8F7F5', opacity: opaque}
+        '13104': {name: Zircon Mixing White, barcode: '4012380257291', hex: '#F0EDE5', volumeMl: 60, opacity: semi-transparent}
+        '13106': {name: Buff Titanium, barcode: '4012380257307', hex: '#D7C59B', volumeMl: 60, opacity: opaque}
+        '13202': {name: Ivory, barcode: '4012380257987', hex: '#E1C88F', opacity: opaque}
+        '13203': {name: Medieval Yellow, barcode: '4012380154392', hex: '#F0EEA3', volumeMl: 60, opacity: opaque}
+        '13205': {name: Hansa Yellow Lemon, barcode: '4012380065292', hex: '#FFEB00', opacity: semi-opaque}
+        '13206': {name: Bismuth Yellow, barcode: '4012380154422', hex: '#FFEB00', volumeMl: 60, opacity: opaque}
+        '13207': {name: Cadmium Yellow Light, barcode: '4012380065315', hex: '#FFE500', opacity: opaque}
+        '13233': {name: Cadmium Yellow Light Hue, barcode: '4012380257321', hex: '#FFDF00', volumeMl: 60, opacity: opaque}
+        '13209': {name: Brilliant Yellow, barcode: '4012380154453', hex: '#FECE00', volumeMl: 60, opacity: semi-opaque}
+        '13211': {name: Cadmium Yellow Medium, barcode: '4012380065353', hex: '#FEC800', opacity: opaque}
+        '13234': {name: Cadmium Yellow Medium Hue, barcode: '4012380257338', hex: '#FEC900', volumeMl: 60, opacity: opaque}
+        '13212': {name: Indian Yellow, barcode: '4012380065360', hex: '#F69E00', opacity: semi-transparent}
+        '13213': {name: Cadmium Yellow Deep, barcode: '4012380065377', hex: '#F48F00', opacity: opaque}
+        '13237': {name: Cadmium Yellow Deep Hue, barcode: '4012380257352', hex: '#F8AA07', volumeMl: 60, opacity: opaque}
+        '13235': {name: Titanium Gold Yellow, barcode: '4012380257345', hex: '#FABA37', volumeMl: 60, opacity: opaque}
+        '13214': {name: Cadmium Orange, barcode: '4012380065384', hex: '#EF6C01', opacity: opaque}
+        '13238': {name: Cadmium Orange Hue, barcode: '4012380257369', hex: '#F17A00', volumeMl: 60, opacity: opaque}
+        '13215': {name: Brilliant Orange, barcode: '4012380065391', hex: '#EC5100', opacity: opaque}
+        '13216': {name: Pyrrole Orange, barcode: '4012380154521', hex: '#EA4104', volumeMl: 60, opacity: transparent}
+        '13317': {name: Cadmium Red Light, barcode: '4012380065414', hex: '#E82A0A', opacity: opaque}
+        '13343': {name: Cadmium Red Light Hue, barcode: '4012380257376', hex: '#E5230B', volumeMl: 60, opacity: opaque}
+        '13318': {name: Vermilion Red, barcode: '4012380065421', hex: '#E4000D', opacity: opaque}
+        '13319': {name: Quinacridone Red Orange, barcode: '4012380154552', hex: '#CC1D2A', volumeMl: 60, opacity: semi-transparent}
+        '13320': {name: Cadmium Red Medium, barcode: '4012380065445', hex: '#D41D33', opacity: opaque}
+        '13344': {name: Cadmium Red Medium Hue, barcode: '4012380257383', hex: '#D60213', volumeMl: 60, opacity: opaque}
+        '13322': {name: Cadmium Red Deep, barcode: '4012380065469', hex: '#AE0A12', opacity: opaque}
+        '13346': {name: Cadmium Red Deep Hue, barcode: '4012380257406', hex: '#BC1E2D', volumeMl: 60, opacity: opaque}
+        '13345': {name: Pyrrole Red, barcode: '4012380257390', hex: '#D4252C', volumeMl: 60, opacity: opaque}
+        '13323': {name: Pyrrole Red Dark, barcode: '4012380065476', hex: '#B11D2B', opacity: opaque}
+        '13324': {name: Alizarine Crimson Hue, barcode: '4012380065483', hex: '#7A0715', opacity: transparent}
+        '13325': {name: Quinacridone Red, barcode: '4012380065490', hex: '#B50328', opacity: semi-transparent}
+        '13326': {name: Quinacridone Magenta, barcode: '4012380065506', hex: '#A8003B', opacity: transparent}
+        '13328': {name: Quinacridone Violet, barcode: '4012380065520', hex: '#820528', opacity: transparent}
+        '13327': {name: Magenta, barcode: '4012380065513', hex: '#CE4B93', opacity: opaque}
+        '13329': {name: Blue Violet, barcode: '4012380065537', hex: '#38246C', opacity: opaque}
+        '13334': {name: Manganese Violet Hue, barcode: '4012380257413', hex: '#672263', volumeMl: 60, opacity: semi-transparent}
+        '13335': {name: Violet Deep, barcode: '4012380257420', hex: '#363145', volumeMl: 60, opacity: opaque}
+        '13431': {name: Indigo, barcode: '4012380065551', hex: '#101941', opacity: semi-transparent}
+        '13432': {name: Anthraquinone Blue, barcode: '4012380154682', hex: '#141542', volumeMl: 60, opacity: transparent}
+        '13433': {name: Ultramarine Blue, barcode: '4012380065575', hex: '#23358C', opacity: transparent}
+        '13434': {name: Cobalt Blue Deep, barcode: '4012380154705', hex: '#242673', volumeMl: 60, opacity: semi-transparent}
+        '13435': {name: Cobalt Blue Light, barcode: '4012380065599', hex: '#0054A2', opacity: semi-opaque}
+        '13436': {name: Royal Blue, barcode: '4012380065605', hex: '#5B9ED3', opacity: opaque}
+        '13437': {name: Oriental Blue, barcode: '4012380065612', hex: '#1B317C', opacity: opaque}
+        '13439': {name: Phthalo Blue Cyan, barcode: '4012380065636', hex: '#0F3B85', opacity: transparent}
+        '13440': {name: Prussian Blue, barcode: '4012380065643', hex: '#0F162B', opacity: semi-transparent}
+        '13453': {name: Manganese Cerulean Blue, barcode: '4012380065650', hex: '#0059A1', opacity: semi-transparent}
+        '13454': {name: Cerulean Blue, barcode: '4012380065667', hex: '#0085BD', opacity: opaque}
+        '13455': {name: Phthalo Turquoise, barcode: '4012380154798', hex: '#004A5E', volumeMl: 60, opacity: transparent}
+        '13456': {name: Cobalt Teal, barcode: '4012380065681', hex: '#00A2B8', opacity: opaque}
+        '13457': {name: Aquamarine, barcode: '4012380065698', hex: '#004B51', opacity: semi-transparent}
+        '13561': {name: Cobalt Green Deep, barcode: '4012380065704', hex: '#004D38', opacity: opaque}
+        '13562': {name: Chromium Oxide Green Brilliant, barcode: '4012380065711', hex: '#006D52', opacity: semi-transparent}
+        '13563': {name: Phthalo Green Blue, barcode: '4012380065728', hex: '#003C2A', opacity: transparent}
+        '13564': {name: Phthalo Green Yellow, barcode: '4012380154859', hex: '#006737', volumeMl: 60, opacity: transparent}
+        '13565': {name: Cobalt Green Light, barcode: '4012380065742', hex: '#00844D', opacity: opaque}
+        '13566': {name: Olive Green, barcode: '4012380065759', hex: '#55883B', opacity: opaque}
+        '13567': {name: Permanent Green, barcode: '4012380065766', hex: '#00A044', opacity: opaque}
+        '13568': {name: Vanadium Green, barcode: '4012380065773', hex: '#4DA338', opacity: opaque}
+        '13569': {name: Yellow Green, barcode: '4012380065780', hex: '#C8B000', opacity: opaque}
+        '13570': {name: Sap Green, barcode: '4012380065797', hex: '#013210', opacity: transparent}
+        '13571': {name: Natural Green Earth, barcode: '4012380065803', hex: '#B19237', opacity: semi-transparent}
+        '13573': {name: Chromium Oxide Green, barcode: '4012380257437', hex: '#3E7639', volumeMl: 60, opacity: opaque}
+        '13574': {name: May Green, barcode: '4012380257444', hex: '#BBD02F', volumeMl: 60, opacity: semi-opaque}
+        '13659': {name: Burnt Ochre Light, barcode: '4012380257994', hex: '#E1A37A', opacity: opaque}
+        '13672': {name: Naples Yellow, barcode: '4012380065810', hex: '#FBD361', opacity: semi-opaque}
+        '13673': {name: Titanium Gold Ochre, barcode: '4012380154941', hex: '#F8A500', volumeMl: 60, opacity: opaque}
+        '13674': {name: Nickel Azo Yellow, barcode: '4012380154958', hex: '#E8A600', volumeMl: 60, opacity: transparent}
+        '13675': {name: Yellow Ochre, barcode: '4012380065841', hex: '#C57600', opacity: semi-opaque}
+        '13677': {name: Raw Umber, barcode: '4012380065865', hex: '#AA6000', opacity: semi-transparent}
+        '13678': {name: Sienna, barcode: '4012380065872', hex: '#8F4E00', opacity: semi-opaque}
+        '13679': {name: Burnt Sienna, barcode: '4012380065889', hex: '#982700', opacity: semi-opaque}
+        '13682': {name: Transparent Brown Oxide, barcode: '4012380155030', hex: '#5C2100', volumeMl: 60}
+        '13683': {name: Mars Brown, barcode: '4012380065926', hex: '#693300', opacity: opaque}
+        '13684': {name: Natural Burnt Umber, barcode: '4012380065933', hex: '#4F2A01', opacity: semi-opaque}
+        '13685': {name: Vandyke Brown, barcode: '4012380065940', hex: '#391E02', opacity: semi-transparent}
+        '13788': {name: Light Grey, barcode: '4012380065971', hex: '#9D9182', opacity: opaque}
+        '13789': {name: Neutral Grey, barcode: '4012380155108', hex: '#3E3628', volumeMl: 60, opacity: opaque}
+        '13790': {name: "Schmincke Payne's Grey", barcode: '4012380065995', hex: '#111E15', opacity: semi-opaque}
+        '13791': {name: Perylene Black Green, barcode: '4012380155122', hex: '#151304', volumeMl: 60, opacity: semi-transparent}
+        '13792': {name: Ivory Black, barcode: '4012380155139', hex: '#061400', volumeMl: 60, opacity: opaque}
+        '13796': {name: Mars Black, barcode: '4012380258007', hex: '#000C00', opacity: opaque}
+        '13797': {name: Carbon Black, barcode: '4012380258014', hex: '#020F01', opacity: opaque}
+        '13895': {name: Silver, barcode: '4012380066039', metallic: true, opacity: semi-opaque}
+        '13896': {name: Classic Gold, barcode: '4012380066046', metallic: true, opacity: semi-opaque}
+        '13897': {name: Antique Gold, barcode: '4012380066053', metallic: true, opacity: opaque}
+        '13898': {name: Renaissance Gold, barcode: '4012380066060', metallic: true, opacity: semi-opaque}
+        '13899': {name: Rose Gold, barcode: '4012380066077', metallic: true, opacity: opaque}
     - set: PRIMAcryl Professional Fluid
       url: https://www.schmincke.de/en/products/acryl/primacryl
       volumeMl: 250
       container: bottle
       paints:
-        '13100': {name: Zinc White, hex: '#F7F5F6', opacity: semi-opaque}
-        '13101': {name: Titanium White, hex: '#F8F7F5', opacity: opaque}
-        '13106': {name: Buff Titanium, hex: '#D7C59B', opacity: opaque}
-        '13202': {name: Ivory, hex: '#E1C88F', opacity: opaque}
-        '13205': {name: Hansa Yellow Lemon, hex: '#FFEB00', opacity: semi-opaque}
-        '13207': {name: Cadmium Yellow Light, hex: '#FFE500', opacity: opaque}
-        '13211': {name: Cadmium Yellow Medium, hex: '#FEC800', opacity: opaque}
-        '13212': {name: Indian Yellow, hex: '#F69E00', opacity: semi-transparent}
-        '13235': {name: Titanium Gold Yellow, hex: '#FABA37', opacity: opaque}
-        '13214': {name: Cadmium Orange, hex: '#EF6C01', opacity: opaque}
-        '13215': {name: Brilliant Orange, hex: '#EC5100', opacity: opaque}
-        '13317': {name: Cadmium Red Light, hex: '#E82A0A', opacity: opaque}
-        '13318': {name: Vermilion Red, hex: '#E4000D', opacity: opaque}
-        '13320': {name: Cadmium Red Medium, hex: '#D41D33', opacity: opaque}
-        '13345': {name: Pyrrole Red, hex: '#D4252C', opacity: opaque}
-        '13324': {name: Alizarine Crimson Hue, hex: '#7A0715', opacity: transparent}
-        '13326': {name: Quinacridone Magenta, hex: '#A8003B', opacity: transparent}
-        '13327': {name: Magenta, hex: '#CE4B93', opacity: opaque}
-        '13334': {name: Manganese Violet Hue, hex: '#672263', opacity: semi-transparent}
-        '13431': {name: Indigo, hex: '#101941', opacity: semi-transparent}
-        '13433': {name: Ultramarine Blue, hex: '#23358C', opacity: transparent}
-        '13435': {name: Cobalt Blue Light, hex: '#0054A2', opacity: semi-opaque}
-        '13436': {name: Royal Blue, hex: '#5B9ED3', opacity: opaque}
-        '13439': {name: Phthalo Blue Cyan, hex: '#0F3B85', opacity: transparent}
-        '13440': {name: Prussian Blue, hex: '#0F162B', opacity: semi-transparent}
-        '13454': {name: Cerulean Blue, hex: '#0085BD', opacity: opaque}
-        '13456': {name: Cobalt Teal, hex: '#00A2B8', opacity: opaque}
-        '13457': {name: Aquamarine, hex: '#004B51', opacity: semi-transparent}
-        '13566': {name: Olive Green, hex: '#55883B', opacity: opaque}
-        '13567': {name: Permanent Green, hex: '#00A044', opacity: opaque}
-        '13568': {name: Vanadium Green, hex: '#4DA338', opacity: opaque}
-        '13570': {name: Sap Green, hex: '#013210', opacity: transparent}
-        '13574': {name: May Green, hex: '#BBD02F', opacity: semi-opaque}
-        '13659': {name: Burnt Ochre Light, hex: '#E1A37A', opacity: opaque}
-        '13672': {name: Naples Yellow, hex: '#FBD361', opacity: semi-opaque}
-        '13675': {name: Yellow Ochre, hex: '#C57600', opacity: semi-opaque}
-        '13677': {name: Raw Umber, hex: '#AA6000', opacity: semi-transparent}
-        '13679': {name: Burnt Sienna, hex: '#982700', opacity: semi-opaque}
-        '13683': {name: Mars Brown, hex: '#693300', opacity: opaque}
-        '13684': {name: Natural Burnt Umber, hex: '#4F2A01', opacity: semi-opaque}
-        '13685': {name: Vandyke Brown, hex: '#391E02', opacity: semi-transparent}
-        '13788': {name: Light Grey, hex: '#9D9182', opacity: opaque}
-        '13796': {name: Mars Black, hex: '#000C00', opacity: opaque}
-        '13797': {name: Carbon Black, hex: '#020F01', opacity: opaque}
-        '13895': {name: Silver, metallic: true, opacity: semi-opaque}
-        '13896': {name: Classic Gold, metallic: true, opacity: semi-opaque}
-        '13897': {name: Antique Gold, metallic: true, opacity: opaque}
-        '13898': {name: Renaissance Gold, metallic: true, opacity: semi-opaque}
+        '13100': {name: Zinc White, barcode: '4012380258229', hex: '#F7F5F6', opacity: semi-opaque}
+        '13101': {name: Titanium White, barcode: '4012380156051', hex: '#F8F7F5', opacity: opaque}
+        '13106': {name: Buff Titanium, barcode: '4012380258236', hex: '#D7C59B', opacity: opaque}
+        '13202': {name: Ivory, barcode: '4012380258243', hex: '#E1C88F', opacity: opaque}
+        '13205': {name: Hansa Yellow Lemon, barcode: '4012380156068', hex: '#FFEB00', opacity: semi-opaque}
+        '13207': {name: Cadmium Yellow Light, barcode: '4012380156075', hex: '#FFE500', opacity: opaque}
+        '13211': {name: Cadmium Yellow Medium, barcode: '4012380156082', hex: '#FEC800', opacity: opaque}
+        '13212': {name: Indian Yellow, barcode: '4012380156099', hex: '#F69E00', opacity: semi-transparent}
+        '13235': {name: Titanium Gold Yellow, barcode: '4012380258250', hex: '#FABA37', opacity: opaque}
+        '13214': {name: Cadmium Orange, barcode: '4012380156105', hex: '#EF6C01', opacity: opaque}
+        '13215': {name: Brilliant Orange, barcode: '4012380258267', hex: '#EC5100', opacity: opaque}
+        '13317': {name: Cadmium Red Light, barcode: '4012380156112', hex: '#E82A0A', opacity: opaque}
+        '13318': {name: Vermilion Red, barcode: '4012380156129', hex: '#E4000D', opacity: opaque}
+        '13320': {name: Cadmium Red Medium, barcode: '4012380156136', hex: '#D41D33', opacity: opaque}
+        '13345': {name: Pyrrole Red, barcode: '4012380258274', hex: '#D4252C', opacity: opaque}
+        '13324': {name: Alizarine Crimson Hue, barcode: '4012380156174', hex: '#7A0715', opacity: transparent}
+        '13326': {name: Quinacridone Magenta, barcode: '4012380156181', hex: '#A8003B', opacity: transparent}
+        '13327': {name: Magenta, barcode: '4012380258281', hex: '#CE4B93', opacity: opaque}
+        '13334': {name: Manganese Violet Hue, barcode: '4012380258298', hex: '#672263', opacity: semi-transparent}
+        '13431': {name: Indigo, barcode: '4012380156228', hex: '#101941', opacity: semi-transparent}
+        '13433': {name: Ultramarine Blue, barcode: '4012380156235', hex: '#23358C', opacity: transparent}
+        '13435': {name: Cobalt Blue Light, barcode: '4012380156242', hex: '#0054A2', opacity: semi-opaque}
+        '13436': {name: Royal Blue, barcode: '4012380156259', hex: '#5B9ED3', opacity: opaque}
+        '13439': {name: Phthalo Blue Cyan, barcode: '4012380156266', hex: '#0F3B85', opacity: transparent}
+        '13440': {name: Prussian Blue, barcode: '4012380156273', hex: '#0F162B', opacity: semi-transparent}
+        '13454': {name: Cerulean Blue, barcode: '4012380156280', hex: '#0085BD', opacity: opaque}
+        '13456': {name: Cobalt Teal, barcode: '4012380156297', hex: '#00A2B8', opacity: opaque}
+        '13457': {name: Aquamarine, barcode: '4012380156303', hex: '#004B51', opacity: semi-transparent}
+        '13566': {name: Olive Green, barcode: '4012380258304', hex: '#55883B', opacity: opaque}
+        '13567': {name: Permanent Green, barcode: '4012380156334', hex: '#00A044', opacity: opaque}
+        '13568': {name: Vanadium Green, barcode: '4012380258311', hex: '#4DA338', opacity: opaque}
+        '13570': {name: Sap Green, barcode: '4012380156358', hex: '#013210', opacity: transparent}
+        '13574': {name: May Green, barcode: '4012380258328', hex: '#BBD02F', opacity: semi-opaque}
+        '13659': {name: Burnt Ochre Light, barcode: '4012380258335', hex: '#E1A37A', opacity: opaque}
+        '13672': {name: Naples Yellow, barcode: '4012380258342', hex: '#FBD361', opacity: semi-opaque}
+        '13675': {name: Yellow Ochre, barcode: '4012380156389', hex: '#C57600', opacity: semi-opaque}
+        '13677': {name: Raw Umber, barcode: '4012380258359', hex: '#AA6000', opacity: semi-transparent}
+        '13679': {name: Burnt Sienna, barcode: '4012380156402', hex: '#982700', opacity: semi-opaque}
+        '13683': {name: Mars Brown, barcode: '4012380258366', hex: '#693300', opacity: opaque}
+        '13684': {name: Natural Burnt Umber, barcode: '4012380156419', hex: '#4F2A01', opacity: semi-opaque}
+        '13685': {name: Vandyke Brown, barcode: '4012380156426', hex: '#391E02', opacity: semi-transparent}
+        '13788': {name: Light Grey, barcode: '4012380258373', hex: '#9D9182', opacity: opaque}
+        '13796': {name: Mars Black, barcode: '4012380258380', hex: '#000C00', opacity: opaque}
+        '13797': {name: Carbon Black, barcode: '4012380258397', hex: '#020F01', opacity: opaque}
+        '13895': {name: Silver, barcode: '4012380156488', metallic: true, opacity: semi-opaque}
+        '13896': {name: Classic Gold, barcode: '4012380156495', metallic: true, opacity: semi-opaque}
+        '13897': {name: Antique Gold, barcode: '4012380258403', metallic: true, opacity: opaque}
+        '13898': {name: Renaissance Gold, barcode: '4012380258410', metallic: true, opacity: semi-opaque}
     - set: PRIMAcryl
       url: https://www.schmincke.de/en/products/acryl/primacryl/archive-primacryl
       status: discontinued
@@ -393,154 +408,154 @@ schmincke:
       volumeMl: 60
       container: tube
       paints:
-        '23111': {name: Titanium White, opacity: opaque}
-        '23113': {name: Buff Titanium Light, opacity: semi-opaque}
-        '23115': {name: Mineral White, opacity: opaque}
-        '23221': {name: Ivory, opacity: opaque}
-        '23222': {name: Lemon Yellow, opacity: semi-transparent}
-        '23223': {name: Cadmium Yellow Hue, opacity: semi-opaque}
-        '23224': {name: Primary Yellow, opacity: semi-opaque}
-        '23225': {name: Chrome Yellow Hue, opacity: semi-opaque}
-        '23226': {name: Indian Yellow, opacity: transparent}
-        '23227': {name: Cadmium Orange Hue, opacity: semi-transparent}
-        '23228': {name: Cadmium Yellow Hue Deep, opacity: semi-opaque}
-        '23230': {name: Orange, opacity: semi-opaque}
-        '23331': {name: Naples Yellow Light, opacity: opaque}
-        '23333': {name: Vermilion Red, opacity: semi-transparent}
-        '23335': {name: Cadmium Red Hue, opacity: opaque}
-        '23340': {name: Carmine Red, opacity: semi-transparent}
-        '23341': {name: Cadmium Red Hue Dark, opacity: semi-opaque}
-        '23343': {name: Alizarin Crimson Hue, opacity: transparent}
-        '23344': {name: Primary Magenta, opacity: semi-opaque}
-        '23348': {name: Lilac, opacity: opaque}
-        '23440': {name: Brilliant Violet, opacity: transparent}
-        '23441': {name: Royal Blue, opacity: opaque}
-        '23442': {name: Ultramarine Blue, opacity: semi-transparent}
-        '23443': {name: Cobalt Blue Hue Deep, opacity: opaque}
-        '23444': {name: Indigo, opacity: opaque}
-        '23446': {name: Primary Blue Cyan, opacity: semi-opaque}
-        '23447': {name: Prussian Blue, opacity: semi-transparent}
-        '23448': {name: Phthalo Blue, opacity: transparent}
-        '23449': {name: Cerulean Blue, opacity: opaque}
-        '23450': {name: Turquoise, opacity: semi-opaque}
-        '23551': {name: Phthalo Green, opacity: transparent}
-        '23552': {name: Leaf Green, opacity: semi-opaque}
-        '23553': {name: Phthalo Green Light, opacity: transparent}
-        '23554': {name: Permanent Green, opacity: opaque}
-        '23557': {name: May Green, opacity: semi-transparent}
-        '23558': {name: Olive Green, opacity: opaque}
-        '23560': {name: Sap Green, opacity: semi-transparent}
-        '23655': {name: Raw Sienna, opacity: semi-opaque}
-        '23656': {name: Raw Umber Light, opacity: opaque}
-        '23657': {name: Pebble Grey, opacity: opaque}
-        '23658': {name: "Payne's Grey", opacity: opaque}
-        '23659': {name: Naples Yellow, opacity: semi-opaque}
-        '23660': {name: Buff Titanium Deep, opacity: opaque}
-        '23661': {name: Yellow Ochre, opacity: opaque}
-        '23662': {name: Sand Reddish, opacity: opaque}
-        '23663': {name: Terracotta, opacity: opaque}
-        '23665': {name: Burnt Sienna, opacity: opaque}
-        '23667': {name: Raw Umber, opacity: opaque}
-        '23668': {name: Vandyke Brown, opacity: semi-transparent}
-        '23669': {name: Burnt Umber, opacity: semi-opaque}
-        '23770': {name: Mars Black, opacity: opaque}
-        '23771': {name: Lamp Black, opacity: opaque}
-        '23800': {name: Silver, metallic: true, opacity: opaque}
-        '23801': {name: Gold, metallic: true, opacity: semi-opaque}
-        '23802': {name: Copper, metallic: true, opacity: opaque}
-        '23806': {name: Graphite, metallic: true, opacity: opaque}
-        '23840': {name: Fluorescent White, opacity: semi-transparent}
-        '23845': {name: Neon Yellow, opacity: semi-opaque}
-        '23850': {name: Neon Orange, opacity: semi-opaque}
-        '23855': {name: Neon Pink, opacity: semi-opaque}
+        '23111': {name: Titanium White, barcode: '4012380051776', opacity: opaque}
+        '23113': {name: Buff Titanium Light, barcode: '4012380094001', opacity: semi-opaque}
+        '23115': {name: Mineral White, barcode: '4012380094025', opacity: opaque}
+        '23221': {name: Ivory, barcode: '4012380079992', opacity: opaque}
+        '23222': {name: Lemon Yellow, barcode: '4012380051806', opacity: semi-transparent}
+        '23223': {name: Cadmium Yellow Hue, barcode: '4012380051837', opacity: semi-opaque}
+        '23224': {name: Primary Yellow, barcode: '4012380080004', opacity: semi-opaque}
+        '23225': {name: Chrome Yellow Hue, barcode: '4012380051851', opacity: semi-opaque}
+        '23226': {name: Indian Yellow, barcode: '4012380051875', opacity: transparent}
+        '23227': {name: Cadmium Orange Hue, barcode: '4012380064165', opacity: semi-transparent}
+        '23228': {name: Cadmium Yellow Hue Deep, barcode: '4012380094049', opacity: semi-opaque}
+        '23230': {name: Orange, barcode: '4012380051899', opacity: semi-opaque}
+        '23331': {name: Naples Yellow Light, barcode: '4012380064172', opacity: opaque}
+        '23333': {name: Vermilion Red, barcode: '4012380051936', opacity: semi-transparent}
+        '23335': {name: Cadmium Red Hue, barcode: '4012380094063', opacity: opaque}
+        '23340': {name: Carmine Red, barcode: '4012380051950', opacity: semi-transparent}
+        '23341': {name: Cadmium Red Hue Dark, barcode: '4012380064189', opacity: semi-opaque}
+        '23343': {name: Alizarin Crimson Hue, barcode: '4012380094087', opacity: transparent}
+        '23344': {name: Primary Magenta, barcode: '4012380064196', opacity: semi-opaque}
+        '23348': {name: Lilac, barcode: '4012380080028', opacity: opaque}
+        '23440': {name: Brilliant Violet, barcode: '4012380052001', opacity: transparent}
+        '23441': {name: Royal Blue, barcode: '4012380064202', opacity: opaque}
+        '23442': {name: Ultramarine Blue, barcode: '4012380052605', opacity: semi-transparent}
+        '23443': {name: Cobalt Blue Hue Deep, barcode: '4012380052025', opacity: opaque}
+        '23444': {name: Indigo, barcode: '4012380052049', opacity: opaque}
+        '23446': {name: Primary Blue Cyan, barcode: '4012380080042', opacity: semi-opaque}
+        '23447': {name: Prussian Blue, barcode: '4012380094100', opacity: semi-transparent}
+        '23448': {name: Phthalo Blue, barcode: '4012380052063', opacity: transparent}
+        '23449': {name: Cerulean Blue, barcode: '4012380052094', opacity: opaque}
+        '23450': {name: Turquoise, barcode: '4012380052117', opacity: semi-opaque}
+        '23551': {name: Phthalo Green, barcode: '4012380052131', opacity: transparent}
+        '23552': {name: Leaf Green, barcode: '4012380052162', opacity: semi-opaque}
+        '23553': {name: Phthalo Green Light, barcode: '4012380064219', opacity: transparent}
+        '23554': {name: Permanent Green, barcode: '4012380094124', opacity: opaque}
+        '23557': {name: May Green, barcode: '4012380052186', opacity: semi-transparent}
+        '23558': {name: Olive Green, barcode: '4012380052209', opacity: opaque}
+        '23560': {name: Sap Green, barcode: '4012380094148', opacity: semi-transparent}
+        '23655': {name: Raw Sienna, barcode: '4012380184429', opacity: semi-opaque}
+        '23656': {name: Raw Umber Light, barcode: '4012380064226', opacity: opaque}
+        '23657': {name: Pebble Grey, barcode: '4012380094162', opacity: opaque}
+        '23658': {name: "Payne's Grey", barcode: '4012380184436', opacity: opaque}
+        '23659': {name: Naples Yellow, barcode: '4012380064233', opacity: semi-opaque}
+        '23660': {name: Buff Titanium Deep, barcode: '4012380064707', opacity: opaque}
+        '23661': {name: Yellow Ochre, barcode: '4012380052223', opacity: opaque}
+        '23662': {name: Sand Reddish, barcode: '4012380064714', opacity: opaque}
+        '23663': {name: Terracotta, barcode: '4012380064721', opacity: opaque}
+        '23665': {name: Burnt Sienna, barcode: '4012380064240', opacity: opaque}
+        '23667': {name: Raw Umber, barcode: '4012380094186', opacity: opaque}
+        '23668': {name: Vandyke Brown, barcode: '4012380080097', opacity: semi-transparent}
+        '23669': {name: Burnt Umber, barcode: '4012380052278', opacity: semi-opaque}
+        '23770': {name: Mars Black, barcode: '4012380064257', opacity: opaque}
+        '23771': {name: Lamp Black, barcode: '4012380052308', opacity: opaque}
+        '23800': {name: Silver, barcode: '4012380064264', metallic: true, opacity: opaque}
+        '23801': {name: Gold, barcode: '4012380064271', metallic: true, opacity: semi-opaque}
+        '23802': {name: Copper, barcode: '4012380094223', metallic: true, opacity: opaque}
+        '23806': {name: Graphite, barcode: '4012380094209', metallic: true, opacity: opaque}
+        '23840': {name: Fluorescent White, barcode: '4012380184054', opacity: semi-transparent}
+        '23845': {name: Neon Yellow, barcode: '4012380184061', opacity: semi-opaque}
+        '23850': {name: Neon Orange, barcode: '4012380184078', opacity: semi-opaque}
+        '23855': {name: Neon Pink, barcode: '4012380184085', opacity: semi-opaque}
     # The page says of each colour whether it comes as ink too.
     - set: AKADEMIE Acryl color Ink
       url: https://www.schmincke.de/en/products/acryl/akademier-acryl-color
       volumeMl: 50
       container: dropper
       paints:
-        '23111': {name: Titanium White}
-        '23113': {name: Buff Titanium Light}
-        '23221': {name: Ivory}
-        '23222': {name: Lemon Yellow}
-        '23223': {name: Cadmium Yellow Hue}
-        '23224': {name: Primary Yellow}
-        '23225': {name: Chrome Yellow Hue}
-        '23226': {name: Indian Yellow}
-        '23227': {name: Cadmium Orange Hue}
-        '23230': {name: Orange}
-        '23333': {name: Vermilion Red}
-        '23335': {name: Cadmium Red Hue}
-        '23340': {name: Carmine Red}
-        '23341': {name: Cadmium Red Hue Dark}
-        '23343': {name: Alizarin Crimson Hue}
-        '23344': {name: Primary Magenta}
-        '23440': {name: Brilliant Violet}
-        '23441': {name: Royal Blue}
-        '23442': {name: Ultramarine Blue}
-        '23443': {name: Cobalt Blue Hue Deep}
-        '23444': {name: Indigo}
-        '23446': {name: Primary Blue Cyan}
-        '23447': {name: Prussian Blue}
-        '23449': {name: Cerulean Blue}
-        '23450': {name: Turquoise}
-        '23551': {name: Phthalo Green}
-        '23552': {name: Leaf Green}
-        '23557': {name: May Green}
-        '23660': {name: Buff Titanium Deep}
-        '23661': {name: Yellow Ochre}
-        '23663': {name: Terracotta}
-        '23668': {name: Vandyke Brown}
-        '23669': {name: Burnt Umber}
-        '23771': {name: Lamp Black}
-        '23800': {name: Silver, metallic: true}
-        '23801': {name: Gold, metallic: true}
+        '23111': {name: Titanium White, barcode: '4012380213440'}
+        '23113': {name: Buff Titanium Light, barcode: '4012380213457'}
+        '23221': {name: Ivory, barcode: '4012380213464'}
+        '23222': {name: Lemon Yellow, barcode: '4012380213471'}
+        '23223': {name: Cadmium Yellow Hue, barcode: '4012380213488'}
+        '23224': {name: Primary Yellow, barcode: '4012380213495'}
+        '23225': {name: Chrome Yellow Hue, barcode: '4012380213501'}
+        '23226': {name: Indian Yellow, barcode: '4012380213518'}
+        '23227': {name: Cadmium Orange Hue, barcode: '4012380213525'}
+        '23230': {name: Orange, barcode: '4012380213532'}
+        '23333': {name: Vermilion Red, barcode: '4012380213549'}
+        '23335': {name: Cadmium Red Hue, barcode: '4012380213556'}
+        '23340': {name: Carmine Red, barcode: '4012380213563'}
+        '23341': {name: Cadmium Red Hue Dark, barcode: '4012380213570'}
+        '23343': {name: Alizarin Crimson Hue, barcode: '4012380213587'}
+        '23344': {name: Primary Magenta, barcode: '4012380213594'}
+        '23440': {name: Brilliant Violet, barcode: '4012380213600'}
+        '23441': {name: Royal Blue, barcode: '4012380213617'}
+        '23442': {name: Ultramarine Blue, barcode: '4012380213624'}
+        '23443': {name: Cobalt Blue Hue Deep, barcode: '4012380213631'}
+        '23444': {name: Indigo, barcode: '4012380213648'}
+        '23446': {name: Primary Blue Cyan, barcode: '4012380213655'}
+        '23447': {name: Prussian Blue, barcode: '4012380213662'}
+        '23449': {name: Cerulean Blue, barcode: '4012380213679'}
+        '23450': {name: Turquoise, barcode: '4012380213686'}
+        '23551': {name: Phthalo Green, barcode: '4012380213693'}
+        '23552': {name: Leaf Green, barcode: '4012380213709'}
+        '23557': {name: May Green, barcode: '4012380213716'}
+        '23660': {name: Buff Titanium Deep, barcode: '4012380213723'}
+        '23661': {name: Yellow Ochre, barcode: '4012380213730'}
+        '23663': {name: Terracotta, barcode: '4012380213747'}
+        '23668': {name: Vandyke Brown, barcode: '4012380213754'}
+        '23669': {name: Burnt Umber, barcode: '4012380213761'}
+        '23771': {name: Lamp Black, barcode: '4012380213778'}
+        '23800': {name: Silver, barcode: '4012380213785', metallic: true}
+        '23801': {name: Gold, barcode: '4012380213792', metallic: true}
     # The text of the page speaks of 36 colours, its list and its chart have 30.
     - set: College Acrylic
       url: https://www.schmincke.de/en/products/acryl/colleger-acrylic
       volumeMl: 75
       container: tube
       paints:
-        '33100': {name: White, opacity: opaque}
-        '33200': {name: Ivory, opacity: opaque}
-        '33220': {name: College Yellow, opacity: semi-opaque}
-        '33230': {name: Indian Yellow, opacity: semi-transparent}
-        '33240': {name: Orange, opacity: semi-transparent}
-        '33300': {name: Vermilion Red, opacity: semi-transparent}
-        '33310': {name: Permanent Red, opacity: semi-transparent}
-        '33320': {name: Carmine Red, opacity: semi-transparent}
-        '33340': {name: Bordeaux, opacity: semi-opaque}
-        '33350': {name: College Magenta, opacity: semi-transparent}
-        '33360': {name: Lavender, opacity: opaque}
-        '33370': {name: Violet, opacity: opaque}
-        '33400': {name: Indigo, opacity: opaque}
-        '33410': {name: Ultramarine Blue, opacity: transparent}
-        '33420': {name: Cobalt Blue Hue, opacity: semi-opaque}
-        '33430': {name: College Cyan, opacity: transparent}
-        '33440': {name: Azure Blue Light, opacity: opaque}
-        '33460': {name: Turquoise, opacity: opaque}
-        '33510': {name: May Green, opacity: semi-opaque}
-        '33515': {name: Olive Green, opacity: semi-opaque}
-        '33520': {name: Leaf Green, opacity: semi-opaque}
-        '33530': {name: Emerald Green, opacity: transparent}
-        '33600': {name: Sahara, opacity: opaque}
-        '33610': {name: Ochre, opacity: semi-opaque}
-        '33620': {name: Medium Brown, opacity: opaque}
-        '33630': {name: Deep Brown, opacity: opaque}
-        '33650': {name: Beige Reddish, opacity: opaque}
-        '33700': {name: Stone Grey, opacity: opaque}
-        '33710': {name: Black, opacity: opaque}
-        '33810': {name: Gold, metallic: true, opacity: semi-opaque}
+        '33100': {name: White, barcode: '4012380095107', opacity: opaque}
+        '33200': {name: Ivory, barcode: '4012380095114', opacity: opaque}
+        '33220': {name: College Yellow, barcode: '4012380095138', opacity: semi-opaque}
+        '33230': {name: Indian Yellow, barcode: '4012380095145', opacity: semi-transparent}
+        '33240': {name: Orange, barcode: '4012380095152', opacity: semi-transparent}
+        '33300': {name: Vermilion Red, barcode: '4012380095176', opacity: semi-transparent}
+        '33310': {name: Permanent Red, barcode: '4012380095183', opacity: semi-transparent}
+        '33320': {name: Carmine Red, barcode: '4012380095190', opacity: semi-transparent}
+        '33340': {name: Bordeaux, barcode: '4012380095206', opacity: semi-opaque}
+        '33350': {name: College Magenta, barcode: '4012380095213', opacity: semi-transparent}
+        '33360': {name: Lavender, barcode: '4012380095220', opacity: opaque}
+        '33370': {name: Violet, barcode: '4012380095237', opacity: opaque}
+        '33400': {name: Indigo, barcode: '4012380095244', opacity: opaque}
+        '33410': {name: Ultramarine Blue, barcode: '4012380095251', opacity: transparent}
+        '33420': {name: Cobalt Blue Hue, barcode: '4012380095268', opacity: semi-opaque}
+        '33430': {name: College Cyan, barcode: '4012380095275', opacity: transparent}
+        '33440': {name: Azure Blue Light, barcode: '4012380095282', opacity: opaque}
+        '33460': {name: Turquoise, barcode: '4012380095305', opacity: opaque}
+        '33510': {name: May Green, barcode: '4012380095329', opacity: semi-opaque}
+        '33515': {name: Olive Green, barcode: '4012380185228', opacity: semi-opaque}
+        '33520': {name: Leaf Green, barcode: '4012380095336', opacity: semi-opaque}
+        '33530': {name: Emerald Green, barcode: '4012380095343', opacity: transparent}
+        '33600': {name: Sahara, barcode: '4012380095350', opacity: opaque}
+        '33610': {name: Ochre, barcode: '4012380095367', opacity: semi-opaque}
+        '33620': {name: Medium Brown, barcode: '4012380095374', opacity: opaque}
+        '33630': {name: Deep Brown, barcode: '4012380095381', opacity: opaque}
+        '33650': {name: Beige Reddish, barcode: '4012380095404', opacity: opaque}
+        '33700': {name: Stone Grey, barcode: '4012380095428', opacity: opaque}
+        '33710': {name: Black, barcode: '4012380095435', opacity: opaque}
+        '33810': {name: Gold, barcode: '4012380095459', metallic: true, opacity: semi-opaque}
     - set: AERO COLOR Mediums
       url: https://www.schmincke.de/en/products/mediums/aero-mediums
       container: bottle
       paints:
-        '50601': {name: Aero Grund Primer, volumeMl: 125}
-        '50602': {name: Aero Medium Thinning Agent, volumeMl: 125}
-        '50603': {name: Aero Tex Textile Medium, volumeMl: 28}
-        '50604': {name: Aero Lack Glossy Sealing Coat, volumeMl: 125, finish: Gloss}
-        '50606': {name: Aero Clean Rapid, volumeMl: 125}
-        '50607': {name: Aero Retarder, volumeMl: 28}
+        '50601': {name: Aero Grund Primer, barcode: '4012380075239', volumeMl: 125}
+        '50602': {name: Aero Medium Thinning Agent, barcode: '4012380075215', volumeMl: 125}
+        '50603': {name: Aero Tex Textile Medium, barcode: '4012380075185', volumeMl: 28}
+        '50604': {name: Aero Lack Glossy Sealing Coat, barcode: '4012380075192', volumeMl: 125, finish: Gloss}
+        '50606': {name: Aero Clean Rapid, barcode: '4012380075260', volumeMl: 125}
+        '50607': {name: Aero Retarder, barcode: '4012380103161', volumeMl: 28}
         '50608': {name: Aero Metallic Medium, volumeMl: 28}
         '50610': {name: Aero Final Lacquer Glossy, volumeMl: 125, finish: Gloss}
         '50611': {name: Aero Final Lacquer Matt, volumeMl: 125, finish: Matte}
@@ -558,26 +573,26 @@ schmincke:
         '50523': {name: Soft Gel Glossy, volumeMl: 300}
         '50535': {name: Golden Flakes Gel, volumeMl: 60}
         '50536': {name: Wax Gel, volumeMl: 250}
-        '50538': {name: Diamond Gel, volumeMl: 250}
+        '50538': {name: Diamond Gel, barcode: '4012380259837', volumeMl: 250}
         '50541': {name: Modelling Paste Fine, volumeMl: 300}
         '50542': {name: Modelling Paste Coarse, volumeMl: 300}
         '50543': {name: Structuring Paste, volumeMl: 300}
-        '50545': {name: Crackling Paste, volumeMl: 300}
-        '50546': {name: Pouring Medium, volumeMl: 250}
-        '50547': {name: Pouring Medium S, volumeMl: 500}
-        '50550': {name: Acrylic Painting Medium, volumeMl: 60}
+        '50545': {name: Crackling Paste, barcode: '4012380195548', volumeMl: 300}
+        '50546': {name: Pouring Medium, barcode: '4012380206695', volumeMl: 250}
+        '50547': {name: Pouring Medium S, barcode: '4012380215956', volumeMl: 500}
+        '50550': {name: Acrylic Painting Medium, barcode: '4012380069153', volumeMl: 60}
         '50552': {name: Fluid Medium Glossy, volumeMl: 60}
-        '50553': {name: Fluid Medium Semi-Mat, volumeMl: 60}
+        '50553': {name: Fluid Medium Semi-Mat, barcode: '4012380069177', volumeMl: 60}
         '50555': {name: Acrylic Binder, volumeMl: 60}
-        '50556': {name: Retarder, volumeMl: 60}
-        '50557': {name: Acrylic Thickener, volumeMl: 60}
+        '50556': {name: Retarder, barcode: '4012380069122', volumeMl: 60}
+        '50557': {name: Acrylic Thickener, barcode: '4012380069139', volumeMl: 60}
         '50558': {name: Acrylic Matting Agent, volumeMl: 250}
         '50559': {name: Super Retarder, volumeMl: 60}
         '50560': {name: Special Painting Gel, volumeMl: 300}
-        '50562': {name: Screen-Printing Medium, volumeMl: 500}
-        '50565': {name: Acryl Binder, volumeMl: 250}
-        '50567': {name: Acrylic Medium, volumeMl: 250}
-        '50840': {name: Acrylic Binder Ready to Use, volumeMl: 200}
+        '50562': {name: Screen-Printing Medium, barcode: '4012380254795', volumeMl: 500}
+        '50565': {name: Acryl Binder, barcode: '4012380259813', volumeMl: 250}
+        '50567': {name: Acrylic Medium, barcode: '4012380259851', volumeMl: 250}
+        '50840': {name: Acrylic Binder Ready to Use, barcode: '4012380096630', volumeMl: 200}
         '50570': {name: Varnish Glossy Waterborne, volumeMl: 60, finish: Gloss}
         '50574': {name: Varnish Matte Waterborne, volumeMl: 60, finish: Matte}
         '50585': {name: Acrylic Varnish Glossy, volumeMl: 60, finish: Gloss}
@@ -614,51 +629,51 @@ schmincke:
       volumeMl: 35
       container: tube
       paints:
-        '19100': {name: Titanium White, hex: '#FDF9F6', opacity: opaque}
-        '19210': {name: Permanent Yellow, hex: '#FFE300', opacity: semi-transparent}
-        '19220': {name: Indian Yellow, hex: '#F28D01', opacity: semi-transparent}
-        '19320': {name: Vermilion Red, hex: '#E51A26', opacity: semi-opaque}
-        '19325': {name: Carmine Red, hex: '#BE1125', opacity: semi-transparent}
-        '19330': {name: Magenta, hex: '#9D1561', opacity: semi-opaque}
-        '19430': {name: Ultramarine, hex: '#2F358C', opacity: transparent}
-        '19435': {name: Prussian Blue, hex: '#193A80', opacity: opaque}
-        '19440': {name: Cyan, hex: '#0072BA', opacity: opaque}
-        '19520': {name: Permanent Green, hex: '#009C41', opacity: opaque}
-        '19530': {name: Chromium Oxide Green Hue, hex: '#396E40', opacity: opaque}
-        '19610': {name: Yellow Ochre, hex: '#EFB35A', opacity: opaque}
-        '19620': {name: Burnt Sienna, hex: '#873720', opacity: opaque}
-        '19630': {name: Sepia Brown, hex: '#573C31', opacity: opaque}
-        '19735': {name: Ivory Black, hex: '#1A1112', opacity: opaque}
-        '19810': {name: Silver, metallic: true, opacity: semi-opaque}
-        '19820': {name: Gold, metallic: true, opacity: semi-opaque}
-        '19830': {name: Copper, metallic: true, opacity: semi-opaque}
+        '19100': {name: Titanium White, barcode: '4012380121714', hex: '#FDF9F6', opacity: opaque}
+        '19210': {name: Permanent Yellow, barcode: '4012380121721', hex: '#FFE300', opacity: semi-transparent}
+        '19220': {name: Indian Yellow, barcode: '4012380121738', hex: '#F28D01', opacity: semi-transparent}
+        '19320': {name: Vermilion Red, barcode: '4012380121745', hex: '#E51A26', opacity: semi-opaque}
+        '19325': {name: Carmine Red, barcode: '4012380121752', hex: '#BE1125', opacity: semi-transparent}
+        '19330': {name: Magenta, barcode: '4012380121769', hex: '#9D1561', opacity: semi-opaque}
+        '19430': {name: Ultramarine, barcode: '4012380121776', hex: '#2F358C', opacity: transparent}
+        '19435': {name: Prussian Blue, barcode: '4012380121783', hex: '#193A80', opacity: opaque}
+        '19440': {name: Cyan, barcode: '4012380121790', hex: '#0072BA', opacity: opaque}
+        '19520': {name: Permanent Green, barcode: '4012380121806', hex: '#009C41', opacity: opaque}
+        '19530': {name: Chromium Oxide Green Hue, barcode: '4012380121813', hex: '#396E40', opacity: opaque}
+        '19610': {name: Yellow Ochre, barcode: '4012380121820', hex: '#EFB35A', opacity: opaque}
+        '19620': {name: Burnt Sienna, barcode: '4012380121837', hex: '#873720', opacity: opaque}
+        '19630': {name: Sepia Brown, barcode: '4012380121844', hex: '#573C31', opacity: opaque}
+        '19735': {name: Ivory Black, barcode: '4012380121851', hex: '#1A1112', opacity: opaque}
+        '19810': {name: Silver, barcode: '4012380121868', metallic: true, opacity: semi-opaque}
+        '19820': {name: Gold, barcode: '4012380121875', metallic: true, opacity: semi-opaque}
+        '19830': {name: Copper, barcode: '4012380121882', metallic: true, opacity: semi-opaque}
     - set: College Linol
       url: https://www.schmincke.de/en/products/linol-print/college-linol
       volumeMl: 75
       container: tube
       paints:
-        '39100': {name: White, hex: '#F7F7F7', opacity: opaque}
-        '39200': {name: Light Yellow, hex: '#FFF700', opacity: semi-opaque}
+        '39100': {name: White, barcode: '4012380214232', hex: '#F7F7F7', opacity: opaque}
+        '39200': {name: Light Yellow, barcode: '4012380214249', hex: '#FFF700', opacity: semi-opaque}
         '39220': {name: College Yellow, hex: '#FFEB00', opacity: semi-opaque}
-        '39250': {name: Yellow Orange, hex: '#F8AC00', opacity: semi-opaque}
-        '39300': {name: Red, hex: '#E52E13', opacity: semi-opaque}
-        '39350': {name: Dark Red, hex: '#D60E34', opacity: semi-opaque}
+        '39250': {name: Yellow Orange, barcode: '4012380214256', hex: '#F8AC00', opacity: semi-opaque}
+        '39300': {name: Red, barcode: '4012380214263', hex: '#E52E13', opacity: semi-opaque}
+        '39350': {name: Dark Red, barcode: '4012380214270', hex: '#D60E34', opacity: semi-opaque}
         '39380': {name: College Magenta, hex: '#CD017A', opacity: semi-opaque}
-        '39400': {name: Blue, opacity: transparent}
-        '39450': {name: Dark Blue, hex: '#213A6A', opacity: opaque}
+        '39400': {name: Blue, barcode: '4012380214287', opacity: transparent}
+        '39450': {name: Dark Blue, barcode: '4012380214294', hex: '#213A6A', opacity: opaque}
         '39480': {name: College Cyan, hex: '#0075BC'}
         '39520': {name: Deep Green, hex: '#008162'}
-        '39550': {name: Green, hex: '#1DA63D', opacity: opaque}
-        '39700': {name: Black, hex: '#272725', opacity: opaque}
-        '39840': {name: Neon Yellow, opacity: transparent}
-        '39850': {name: Neon Orange, opacity: transparent}
-        '39870': {name: Neon Magenta, opacity: transparent}
+        '39550': {name: Green, barcode: '4012380214300', hex: '#1DA63D', opacity: opaque}
+        '39700': {name: Black, barcode: '4012380191670', hex: '#272725', opacity: opaque}
+        '39840': {name: Neon Yellow, barcode: '4012380214317', opacity: transparent}
+        '39850': {name: Neon Orange, barcode: '4012380214324', opacity: transparent}
+        '39870': {name: Neon Magenta, barcode: '4012380214331', opacity: transparent}
     - set: Linoprint Mediums
       url: https://www.schmincke.de/en/products/mediums/linoprint-mediums
       paints:
-        '50850': {name: Linoprint Binder Ready to Use, volumeMl: 120}
-        '50900': {name: Lino Pearl, volumeMl: 35, metallic: false}
-        '50901': {name: Lino Gloss, volumeMl: 35}
-        '50902': {name: Lino Glaze, volumeMl: 35}
+        '50850': {name: Linoprint Binder Ready to Use, barcode: '4012380175748', volumeMl: 120}
+        '50900': {name: Lino Pearl, barcode: '4012380121899', volumeMl: 35, metallic: false}
+        '50901': {name: Lino Gloss, barcode: '4012380121905', volumeMl: 35}
+        '50902': {name: Lino Glaze, barcode: '4012380121912', volumeMl: 35}
         '50903': {name: Lino Clean, volumeMl: 125}
         '50906': {name: Lino Retarder, volumeMl: 120}

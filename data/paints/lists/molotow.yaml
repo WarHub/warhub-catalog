@@ -1,6 +1,9 @@
 # The spray cans, acrylic paints and markers of Molotow (Feuerstein GmbH, Lahr). Its shop has a page for each range and states for
 # each colour the article number, the number and name that the label has, and the colour as a number. The key here is the
-# article number. It states no barcode; those are from the dealer Overkill, who has them under the same colour numbers.
+# article number. It states no barcode; those are from dealers: Overkill (ONE4ALL and PREMIUM), Cowan's (FLAME Blue) and Paco Art
+# Center (FLAME ORANGE and Blue), who have them under the same colour numbers, and Modulor, who states the article number. GreatArt
+# has those of COVERSALL WATER-BASED; its own article ends in the last three digits of Molotow's. For eight colours of FLAME
+# Blue Cowan's states the barcode of another can, mostly that of FLAME ORANGE; these are from Paco.
 # A colour in several sizes or tips stands once: ONE4ALL as the refill of 30 ml (also 180 ml) and as the marker with the 2 mm
 # tip (also 1, 1.5, 4, 4-8 and 15 mm), BURNER as the smallest can, PERMANENT PAINT as the marker with the 2 mm tip, or 15 mm
 # where there is no other. FLAME ORANGE comes in 600 ml too, with fewer colours.
@@ -24,6 +27,18 @@ molotow:
     - title: 'Overkill shop, Molotow with barcodes'
       url: https://www.overkillshop.com/collections/molotow
       read: '2026-12-28'
+    - title: 'Barcodes, shop Modulor'
+      url: https://www.modulor.de/en/molotow-coversall-water-based-acrylic-spraypaint.html
+      read: '2026-12-29'
+    - title: 'Barcodes, shop Cowan''s Art Supplies, FLAME Blue'
+      url: https://cowans.org/products/molotow-flame-blue-spray-paint
+      read: '2026-12-29'
+    - title: 'Barcodes, shop Paco Art Center, FLAME ORANGE and FLAME Blue'
+      url: https://www.pacoartcenter.gr/en/cosmos-lac-flame-orange-spray-cans.html
+      read: '2026-12-29'
+    - title: 'Barcodes of COVERSALL WATER-BASED, shop GreatArt'
+      url: https://www.greatart.co.uk/molotow-coversall-waterbased-paint-400-ml.html
+      read: '2026-12-29'
   ranges:
     - set: ONE4ALL
       url: https://shop.molotow.com/en/product/one4all-refill-2/
@@ -495,10 +510,10 @@ molotow:
         '337308': {name: Copper Effect, number: '418', metallic: true}
         '337309': {name: Metallic Gold, number: '419', metallic: true}
         '337310': {name: Metallic Silver, number: '420', metallic: true}
-        '337311': {name: UV-Varnish Gloss, number: '421', finish: Gloss, type: Varnish}
+        '337311': {name: UV-Varnish Gloss, number: '421', barcode: '4250397685656', finish: Gloss, type: Varnish}
         '337328': {name: UV-Varnish Satin, number: '421-1', finish: Satin, type: Varnish}
-        '337312': {name: UV-Varnish Matt, number: '422', finish: Matte, type: Varnish}
-        '337320': {name: Styrofoam Primer White, finish: Matte, type: Primer}
+        '337312': {name: UV-Varnish Matt, number: '422', barcode: '4250397685670', finish: Matte, type: Varnish}
+        '337320': {name: Styrofoam Primer White, barcode: '4015962890671', finish: Matte, type: Primer}
         '337329': {name: Special Primer White, type: Primer}
         '337321': {name: Filler Grey, type: Primer}
     - set: COVERSALL WATER-BASED
@@ -507,70 +522,70 @@ molotow:
       container: spray
       type: Spray
       paints:
-        '358001': {name: Jasmin Yellow, hex: '#FDF4A6'}
-        '358006': {name: Zinc Yellow, hex: '#FFE655'}
-        '358082': {name: Cadmium Yellow, hex: '#FFD900'}
-        '358165': {name: Signal Yellow, hex: '#FFCC00'}
-        '358084': {name: SLIDER Light Orange, hex: '#F18D00'}
-        '358085': {name: DARE Orange, hex: '#E15C0F'}
-        '358013': {name: Traffic Red, hex: '#D4021E'}
-        '358098': {name: Tornado Red, hex: '#C2002D'}
-        '358086': {name: Burgundy, hex: '#71181F'}
+        '358001': {name: Jasmin Yellow, barcode: '4015962969469', hex: '#FDF4A6'}
+        '358006': {name: Zinc Yellow, barcode: '4015962969001', hex: '#FFE655'}
+        '358082': {name: Cadmium Yellow, barcode: '4015962969018', hex: '#FFD900'}
+        '358165': {name: Signal Yellow, barcode: '4015962969025', hex: '#FFCC00'}
+        '358084': {name: SLIDER Light Orange, barcode: '4015962969049', hex: '#F18D00'}
+        '358085': {name: DARE Orange, barcode: '4015962969063', hex: '#E15C0F'}
+        '358013': {name: Traffic Red, barcode: '4015962969070', hex: '#D4021E'}
+        '358098': {name: Tornado Red, barcode: '4015962969087', hex: '#C2002D'}
+        '358086': {name: Burgundy, barcode: '4015962969094', hex: '#71181F'}
         '358046': {name: "LOOMIT's Aubergine", hex: '#3A2119'}
-        '358188': {name: MAD C Cherry Red, hex: '#D80028'}
-        '358014': {name: Signal Red, hex: '#C00417'}
-        '358012': {name: Piglet Pink, hex: '#F0A2B9'}
-        '358136': {name: Fuchsia Pink, hex: '#D36AA2'}
-        '358164': {name: Telemagenta, hex: '#B71D5A'}
+        '358188': {name: MAD C Cherry Red, barcode: '4015962969100', hex: '#D80028'}
+        '358014': {name: Signal Red, barcode: '4015962969117', hex: '#C00417'}
+        '358012': {name: Piglet Pink, barcode: '4015962969490', hex: '#F0A2B9'}
+        '358136': {name: Fuchsia Pink, barcode: '4015962969124', hex: '#D36AA2'}
+        '358164': {name: Telemagenta, barcode: '4015962969148', hex: '#B71D5A'}
         '358153': {name: MACrew Purple, hex: '#68184B'}
-        '358138': {name: Purple Violet, hex: '#3E1F30'}
-        '358201': {name: Lilac, hex: '#A77EA9'}
-        '358203': {name: Blackberry, hex: '#673C7C'}
-        '358042': {name: Currant, hex: '#4C2561'}
-        '358045': {name: Black Violet, hex: '#271739'}
-        '358212': {name: Azure Blue, hex: '#B9DCEC'}
-        '358161': {name: Shock Blue Middle, hex: '#59A8CD'}
-        '358032': {name: Shock Blue, hex: '#0082BA'}
-        '358213': {name: Tulip Blue Light, hex: '#3683BD'}
-        '358214': {name: Tulip Blue Middle, hex: '#0067A3'}
-        '358033': {name: Tulip Blue, hex: '#004A83'}
-        '358024': {name: Ultramarine Blue, hex: '#002C5C'}
-        '358105': {name: ECB Prussian Blue Dark, hex: '#00243B'}
-        '358021': {name: Olympia Blue, hex: '#489AA1'}
+        '358138': {name: Purple Violet, barcode: '4015962969537', hex: '#3E1F30'}
+        '358201': {name: Lilac, barcode: '4015962969551', hex: '#A77EA9'}
+        '358203': {name: Blackberry, barcode: '4015962969155', hex: '#673C7C'}
+        '358042': {name: Currant, barcode: '4015962969162', hex: '#4C2561'}
+        '358045': {name: Black Violet, barcode: '4015962969568', hex: '#271739'}
+        '358212': {name: Azure Blue, barcode: '4015962969186', hex: '#B9DCEC'}
+        '358161': {name: Shock Blue Middle, barcode: '4015962969193', hex: '#59A8CD'}
+        '358032': {name: Shock Blue, barcode: '4015962969209', hex: '#0082BA'}
+        '358213': {name: Tulip Blue Light, barcode: '4015962969582', hex: '#3683BD'}
+        '358214': {name: Tulip Blue Middle, barcode: '4015962969216', hex: '#0067A3'}
+        '358033': {name: Tulip Blue, barcode: '4015962969223', hex: '#004A83'}
+        '358024': {name: Ultramarine Blue, barcode: '4015962969230', hex: '#002C5C'}
+        '358105': {name: ECB Prussian Blue Dark, barcode: '4015962969605', hex: '#00243B'}
+        '358021': {name: Olympia Blue, barcode: '4015962969629', hex: '#489AA1'}
         '358026': {name: Alga, hex: '#005362'}
         '358216': {name: Riviera Pastel, hex: '#A8D5C4'}
-        '358217': {name: Riviera Middle, hex: '#44B39B'}
-        '358074': {name: Lagoon Blue, hex: '#00857C'}
+        '358217': {name: Riviera Middle, barcode: '4015962969247', hex: '#44B39B'}
+        '358074': {name: Lagoon Blue, barcode: '4015962969254', hex: '#00857C'}
         '358155': {name: MARTHA Marine, hex: '#00605B'}
-        '358119': {name: Kiwi Light, hex: '#BBCE3C'}
-        '358118': {name: Kiwi, hex: '#96B922'}
-        '358064': {name: Grasshopper, hex: '#88BB3C'}
-        '358223': {name: Clover Green, hex: '#2DA43F'}
-        '358066': {name: Juice Green, hex: '#00A053'}
-        '358143': {name: Leaf Green, hex: '#1F5A2E'}
+        '358119': {name: Kiwi Light, barcode: '4015962969261', hex: '#BBCE3C'}
+        '358118': {name: Kiwi, barcode: '4015962969278', hex: '#96B922'}
+        '358064': {name: Grasshopper, barcode: '4015962969285', hex: '#88BB3C'}
+        '358223': {name: Clover Green, barcode: '4015962969292', hex: '#2DA43F'}
+        '358066': {name: Juice Green, barcode: '4015962969308', hex: '#00A053'}
+        '358143': {name: Leaf Green, barcode: '4015962969704', hex: '#1F5A2E'}
         '358144': {name: Chromium Oxide Green, hex: '#2C4025'}
-        '358049': {name: Mustard, hex: '#D3BA58'}
+        '358049': {name: Mustard, barcode: '4015962969766', hex: '#D3BA58'}
         '358262': {name: Mustard Yellow, hex: '#D79A00'}
-        '358263': {name: Khaki Green, hex: '#A37622'}
-        '358078': {name: Khaki, hex: '#AC8C34'}
-        '358079': {name: Nature White, hex: '#FAF4E3'}
-        '358075': {name: Milk Coffee, hex: '#D5B172'}
+        '358263': {name: Khaki Green, barcode: '4015962969780', hex: '#A37622'}
+        '358078': {name: Khaki, barcode: '4015962969797', hex: '#AC8C34'}
+        '358079': {name: Nature White, barcode: '4015962969032', hex: '#FAF4E3'}
+        '358075': {name: Milk Coffee, barcode: '4015962969322', hex: '#D5B172'}
         '358091': {name: Caramel, hex: '#A76745'}
-        '358092': {name: Hazelnut, hex: '#5E3121'}
-        '358152': {name: Chocolate Brown, hex: '#4B301E'}
-        '358176': {name: Stone Grey Dark, hex: '#5D5947'}
-        '358175': {name: Stone Grey Middle, hex: '#848169'}
+        '358092': {name: Hazelnut, barcode: '4015962969346', hex: '#5E3121'}
+        '358152': {name: Chocolate Brown, barcode: '4015962969353', hex: '#4B301E'}
+        '358176': {name: Stone Grey Dark, barcode: '4015962969841', hex: '#5D5947'}
+        '358175': {name: Stone Grey Middle, barcode: '4015962969858', hex: '#848169'}
         '358174': {name: Stone Grey Light, hex: '#C4C1AB'}
-        '358180': {name: TOAST Signal Black, hex: '#051115'}
-        '358102': {name: Dark Grey Neutral, hex: '#5F5F5C'}
-        '358101': {name: CAPARSO Middle Grey Neutral, hex: '#989892'}
-        '358148': {name: Anthracite Grey, hex: '#3C4144'}
+        '358180': {name: TOAST Signal Black, barcode: '4015962969360', hex: '#051115'}
+        '358102': {name: Dark Grey Neutral, barcode: '4015962969377', hex: '#5F5F5C'}
+        '358101': {name: CAPARSO Middle Grey Neutral, barcode: '4015962969384', hex: '#989892'}
+        '358148': {name: Anthracite Grey, barcode: '4015962969414', hex: '#3C4144'}
         '358178': {name: Grey Blue Middle, hex: '#9C9E9E'}
-        '358177': {name: Grey Blue Light, hex: '#BDBCBB'}
+        '358177': {name: Grey Blue Light, barcode: '4015962969896', hex: '#BDBCBB'}
         '358237': {name: Rock Grey, hex: '#ADAEAC'}
-        '358239': {name: Marble, hex: '#DAD8D8'}
-        '358160': {name: Signal White, hex: '#FFFFFF'}
-        '358403': {name: Pure Black, hex: '#000000'}
+        '358239': {name: Marble, barcode: '4015962969438', hex: '#DAD8D8'}
+        '358160': {name: Signal White, barcode: '4015962969445', hex: '#FFFFFF'}
+        '358403': {name: Pure Black, barcode: '4015962969452', hex: '#000000'}
     - set: COVERSALL COLOR
       url: https://shop.molotow.com/en/product/coversall-color-2/
       volumeMl: 400
@@ -594,120 +609,120 @@ molotow:
       container: spray
       type: Spray
       paints:
-        '557001': {name: Vanilla, number: 'FB-100', hex: '#F0DF82'}
-        '557002': {name: Zinc Yellow, number: 'FB-102', hex: '#FEDD3B'}
-        '557003': {name: Cadmium Yellow, number: 'FB-104', hex: '#FAD920'}
-        '557004': {name: Signal Yellow, number: 'FB-106', hex: '#F5CD04'}
-        '557006': {name: Melon Yellow, number: 'FB-110', hex: '#F6BD00'}
-        '557007': {name: Saffron, number: 'FB-112', hex: '#FBBE5C'}
-        '557008': {name: Dahlia, number: 'FB-114', hex: '#FBBD41'}
-        '557022': {name: Apricot, number: 'FB-210', hex: '#F28749'}
-        '557019': {name: Light Orange, number: 'FB-204', hex: '#E97500'}
-        '557023': {name: Orange, number: 'FB-212', hex: '#D65527'}
-        '557024': {name: Red Orange, number: 'FB-214', hex: '#D3451E'}
-        '557027': {name: Signal Red, number: 'FB-304', hex: '#D83431'}
-        '557031': {name: Fire Red, number: 'FB-312', hex: '#C03331'}
-        '557028': {name: Ruby Red, number: 'FB-306', hex: '#C40A35'}
-        '557035': {name: Burgundy, number: 'FB-320', hex: '#AA0028'}
-        '557036': {name: Aubergine, number: 'FB-322', hex: '#471F35'}
-        '557021': {name: Cold Peach, number: 'FB-208', hex: '#F1D6B6'}
-        '557017': {name: Peach, number: 'FB-200', hex: '#FCB476'}
-        '557018': {name: Pastel Orange, number: 'FB-202', hex: '#FA9127'}
-        '557029': {name: Piglet Pink Light, number: 'FB-308', hex: '#ED9CAE'}
-        '557030': {name: Piglet Pink, number: 'FB-310', hex: '#E64461'}
-        '557032': {name: Crazy Cherry, number: 'FB-311', hex: '#BB2037'}
-        '557033': {name: Cherry Dark, number: 'FB-313', hex: '#9C052D'}
-        '557052': {name: Erica Pastel, number: 'FB-401', hex: '#E1BDCC'}
-        '557048': {name: Erica Light, number: 'FB-399', hex: '#D79FCA'}
-        '557037': {name: Erica Violet, number: 'FB-400', hex: '#DD6A9C'}
-        '557038': {name: Telemagenta, number: 'FB-402', hex: '#D8326C'}
-        '557039': {name: Traffic Purple, number: 'FB-404', hex: '#8A1478'}
-        '557034': {name: Traffic Purple Dark, number: 'FB-318', hex: '#3C043B'}
-        '557040': {name: Lavender, number: 'FB-406', hex: '#CBD2EB'}
-        '557041': {name: Grape, number: 'FB-408', hex: '#9466A2'}
-        '557042': {name: Blackberry, number: 'FB-410', hex: '#6C427C'}
-        '557043': {name: Currant, number: 'FB-412', hex: '#4F3159'}
-        '557044': {name: Viola Pastel, number: 'FB-414', hex: '#C6CEE6'}
-        '557045': {name: Viola Light, number: 'FB-416', hex: '#B9B6E9'}
-        '557046': {name: Viola, number: 'FB-418', hex: '#6167A2'}
-        '557047': {name: Viola Dark, number: 'FB-420', hex: '#243B81'}
-        '557049': {name: Cosmos Blue Light, number: 'FB-424', hex: '#6F7ACF'}
-        '557050': {name: Cosmos Blue, number: 'FB-426', hex: '#374A9C'}
-        '557051': {name: Cosmos Blue Dark, number: 'FB-428', hex: '#001E60'}
-        '557053': {name: Lightning Blue, number: 'FB-502', hex: '#B9D9EC'}
-        '557054': {name: Light Blue Light, number: 'FB-504', hex: '#92C4E4'}
-        '557056': {name: Light Blue, number: 'FB-508', hex: '#4496D1'}
-        '557057': {name: Sky Blue, number: 'FB-510', hex: '#006BB3'}
-        '557058': {name: Signal Blue, number: 'FB-512', hex: '#075095'}
-        '557059': {name: True Blue, number: 'FB-514', hex: '#1B4988'}
-        '557063': {name: Sapphire Blue, number: 'FB-522', hex: '#0B2C59'}
-        '557064': {name: Denim Blue Pastel, number: 'FB-524', hex: '#B5D0EE'}
-        '557065': {name: Denim Blue Light, number: 'FB-526', hex: '#93C3E1'}
-        '557066': {name: Denim Blue, number: 'FB-528', hex: '#5088AE'}
-        '557067': {name: Denim Blue Dark, number: 'FB-530', hex: '#3D586E'}
-        '557060': {name: Cream Blue Light, number: 'FB-516', hex: '#7FA8C5'}
-        '557061': {name: Cream Blue, number: 'FB-518', hex: '#2086C5'}
-        '557062': {name: Cream Blue Dark, number: 'FB-520', hex: '#075A8E'}
-        '557083': {name: Aqua Pastel, number: 'FB-614', hex: '#8DDECC'}
-        '557084': {name: Aqua Light, number: 'FB-616', hex: '#3397B6'}
-        '557085': {name: Aqua, number: 'FB-618', hex: '#004E5A'}
-        '557086': {name: Aqua Dark, number: 'FB-620', hex: '#004C46'}
-        '557076': {name: Riviera Light, number: 'FB-600', hex: '#B0E3E4'}
-        '557077': {name: Riviera, number: 'FB-602', hex: '#5CC9BA'}
-        '557078': {name: Lagoon Blue, number: 'FB-604', hex: '#00A390'}
-        '557079': {name: Ocean Blue, number: 'FB-606', hex: '#007375'}
+        '557001': {name: Vanilla, number: 'FB-100', barcode: '4250397612362', hex: '#F0DF82'}
+        '557002': {name: Zinc Yellow, number: 'FB-102', barcode: '4250397612379', hex: '#FEDD3B'}
+        '557003': {name: Cadmium Yellow, number: 'FB-104', barcode: '4250397612386', hex: '#FAD920'}
+        '557004': {name: Signal Yellow, number: 'FB-106', barcode: '4250397614984', hex: '#F5CD04'}
+        '557006': {name: Melon Yellow, number: 'FB-110', barcode: '4250397612393', hex: '#F6BD00'}
+        '557007': {name: Saffron, number: 'FB-112', barcode: '4250397620084', hex: '#FBBE5C'}
+        '557008': {name: Dahlia, number: 'FB-114', barcode: '4250397620091', hex: '#FBBD41'}
+        '557022': {name: Apricot, number: 'FB-210', barcode: '4250397612430', hex: '#F28749'}
+        '557019': {name: Light Orange, number: 'FB-204', barcode: '4250397614991', hex: '#E97500'}
+        '557023': {name: Orange, number: 'FB-212', barcode: '4250397612447', hex: '#D65527'}
+        '557024': {name: Red Orange, number: 'FB-214', barcode: '4250397615004', hex: '#D3451E'}
+        '557027': {name: Signal Red, number: 'FB-304', barcode: '4250397615011', hex: '#D83431'}
+        '557031': {name: Fire Red, number: 'FB-312', barcode: '4250397612461', hex: '#C03331'}
+        '557028': {name: Ruby Red, number: 'FB-306', barcode: '4250397612454', hex: '#C40A35'}
+        '557035': {name: Burgundy, number: 'FB-320', barcode: '4250397612478', hex: '#AA0028'}
+        '557036': {name: Aubergine, number: 'FB-322', barcode: '4250397612485', hex: '#471F35'}
+        '557021': {name: Cold Peach, number: 'FB-208', barcode: '4250397612423', hex: '#F1D6B6'}
+        '557017': {name: Peach, number: 'FB-200', barcode: '4250397612409', hex: '#FCB476'}
+        '557018': {name: Pastel Orange, number: 'FB-202', barcode: '4250397612416', hex: '#FA9127'}
+        '557029': {name: Piglet Pink Light, number: 'FB-308', barcode: '4250397615028', hex: '#ED9CAE'}
+        '557030': {name: Piglet Pink, number: 'FB-310', barcode: '4250397615035', hex: '#E64461'}
+        '557032': {name: Crazy Cherry, number: 'FB-311', barcode: '4250397642260', hex: '#BB2037'}
+        '557033': {name: Cherry Dark, number: 'FB-313', barcode: '4250397642277', hex: '#9C052D'}
+        '557052': {name: Erica Pastel, number: 'FB-401', barcode: '4250397642284', hex: '#E1BDCC'}
+        '557048': {name: Erica Light, number: 'FB-399', barcode: '4250397642291', hex: '#D79FCA'}
+        '557037': {name: Erica Violet, number: 'FB-400', barcode: '4250397612492', hex: '#DD6A9C'}
+        '557038': {name: Telemagenta, number: 'FB-402', barcode: '4250397612508', hex: '#D8326C'}
+        '557039': {name: Traffic Purple, number: 'FB-404', barcode: '4250397612515', hex: '#8A1478'}
+        '557034': {name: Traffic Purple Dark, number: 'FB-318', barcode: '4250397620107', hex: '#3C043B'}
+        '557040': {name: Lavender, number: 'FB-406', barcode: '4250397615042', hex: '#CBD2EB'}
+        '557041': {name: Grape, number: 'FB-408', barcode: '4250397612522', hex: '#9466A2'}
+        '557042': {name: Blackberry, number: 'FB-410', barcode: '4250397612539', hex: '#6C427C'}
+        '557043': {name: Currant, number: 'FB-412', barcode: '4250397612546', hex: '#4F3159'}
+        '557044': {name: Viola Pastel, number: 'FB-414', barcode: '4250397615059', hex: '#C6CEE6'}
+        '557045': {name: Viola Light, number: 'FB-416', barcode: '4250397615066', hex: '#B9B6E9'}
+        '557046': {name: Viola, number: 'FB-418', barcode: '4250397615073', hex: '#6167A2'}
+        '557047': {name: Viola Dark, number: 'FB-420', barcode: '4250397615080', hex: '#243B81'}
+        '557049': {name: Cosmos Blue Light, number: 'FB-424', barcode: '4250397615110', hex: '#6F7ACF'}
+        '557050': {name: Cosmos Blue, number: 'FB-426', barcode: '4250397615127', hex: '#374A9C'}
+        '557051': {name: Cosmos Blue Dark, number: 'FB-428', barcode: '4250397615134', hex: '#001E60'}
+        '557053': {name: Lightning Blue, number: 'FB-502', barcode: '4250397615097', hex: '#B9D9EC'}
+        '557054': {name: Light Blue Light, number: 'FB-504', barcode: '4250397612553', hex: '#92C4E4'}
+        '557056': {name: Light Blue, number: 'FB-508', barcode: '4250397612560', hex: '#4496D1'}
+        '557057': {name: Sky Blue, number: 'FB-510', barcode: '4250397612577', hex: '#006BB3'}
+        '557058': {name: Signal Blue, number: 'FB-512', barcode: '4250397612584', hex: '#075095'}
+        '557059': {name: True Blue, number: 'FB-514', barcode: '4250397612591', hex: '#1B4988'}
+        '557063': {name: Sapphire Blue, number: 'FB-522', barcode: '4250397615103', hex: '#0B2C59'}
+        '557064': {name: Denim Blue Pastel, number: 'FB-524', barcode: '4250397615141', hex: '#B5D0EE'}
+        '557065': {name: Denim Blue Light, number: 'FB-526', barcode: '4250397615158', hex: '#93C3E1'}
+        '557066': {name: Denim Blue, number: 'FB-528', barcode: '4250397615165', hex: '#5088AE'}
+        '557067': {name: Denim Blue Dark, number: 'FB-530', barcode: '4250397615172', hex: '#3D586E'}
+        '557060': {name: Cream Blue Light, number: 'FB-516', barcode: '4250397612607', hex: '#7FA8C5'}
+        '557061': {name: Cream Blue, number: 'FB-518', barcode: '4250397612614', hex: '#2086C5'}
+        '557062': {name: Cream Blue Dark, number: 'FB-520', barcode: '4250397612621', hex: '#075A8E'}
+        '557083': {name: Aqua Pastel, number: 'FB-614', barcode: '4250397615196', hex: '#8DDECC'}
+        '557084': {name: Aqua Light, number: 'FB-616', barcode: '4250397615202', hex: '#3397B6'}
+        '557085': {name: Aqua, number: 'FB-618', barcode: '4250397615219', hex: '#004E5A'}
+        '557086': {name: Aqua Dark, number: 'FB-620', barcode: '4250397615226', hex: '#004C46'}
+        '557076': {name: Riviera Light, number: 'FB-600', barcode: '4250397615189', hex: '#B0E3E4'}
+        '557077': {name: Riviera, number: 'FB-602', barcode: '4250397612638', hex: '#5CC9BA'}
+        '557078': {name: Lagoon Blue, number: 'FB-604', barcode: '4250397612645', hex: '#00A390'}
+        '557079': {name: Ocean Blue, number: 'FB-606', barcode: '4250397612652', hex: '#007375'}
         '557103': {name: Primavera Green, number: 'FB-654', hex: '#C2E089'}
-        '557104': {name: Tarzan Green, number: 'FB-656', hex: '#93B379'}
-        '557105': {name: Camo Green, number: 'FB-658', hex: '#71744F'}
-        '557106': {name: Olive, number: 'FB-660', hex: '#21372C'}
-        '557107': {name: Menthol Pastel, number: 'FB-662', hex: '#C2DEBA'}
-        '557108': {name: Menthol Light, number: 'FB-664', hex: '#8BE1B2'}
-        '557109': {name: Menthol, number: 'FB-666', hex: '#6DCB99'}
-        '557110': {name: Menthol Dark, number: 'FB-668', hex: '#004538'}
-        '557111': {name: Turquoise Light, number: 'FB-670', hex: '#23A37D'}
-        '557112': {name: Turquoise, number: 'FB-672', hex: '#008B5A'}
-        '557113': {name: Turquoise Dark, number: 'FB-674', hex: '#216144'}
-        '557088': {name: Pistachio Light, number: 'FB-624', hex: '#D7D43F'}
-        '557089': {name: Pistachio, number: 'FB-626', hex: '#BAC33D'}
-        '557090': {name: Grass Green, number: 'FB-628', hex: '#89A945'}
-        '557091': {name: Fern Green, number: 'FB-630', hex: '#699848'}
-        '557092': {name: Leaf Green, number: 'FB-632', hex: '#4D8746'}
-        '557093': {name: Moss Green, number: 'FB-634', hex: '#2E7043'}
-        '557094': {name: Fir Green, number: 'FB-636', hex: '#245C4E'}
-        '557095': {name: Kiwi Pastel, number: 'FB-638', hex: '#ECE819'}
-        '557096': {name: Kiwi Light, number: 'FB-640', hex: '#BAD64A'}
-        '557097': {name: Kiwi, number: 'FB-642', hex: '#7BBD2A'}
-        '557098': {name: Kiwi Dark, number: 'FB-644', hex: '#649116'}
-        '557116': {name: Ivory Light, number: 'FB-702', hex: '#EDDFB6'}
-        '557117': {name: Beige Brown, number: 'FB-704', hex: '#BF9B5C'}
-        '557118': {name: Ocher, number: 'FB-706', hex: '#9D682F'}
-        '557119': {name: Nut, number: 'FB-708', hex: '#4C2900'}
-        '557120': {name: Chocolate, number: 'FB-710', hex: '#2B1104'}
-        '557123': {name: Cookie Dough Pastel, number: 'FB-716', hex: '#F5E4D3'}
-        '557125': {name: Cookie Dough, number: 'FB-717', hex: '#D6CAA0'}
-        '557126': {name: Macadamia Pastel, number: 'FB-718', hex: '#E6C3AC'}
-        '557127': {name: Macadamia, number: 'FB-719', hex: '#A58876'}
-        '557131': {name: Grey Beige Light, number: 'FB-732', hex: '#B4A485'}
-        '557132': {name: Grey Beige, number: 'FB-734', hex: '#A18B62'}
-        '557133': {name: Khaki Grey, number: 'FB-736', hex: '#6F5B39'}
+        '557104': {name: Tarzan Green, number: 'FB-656', barcode: '4250397616124', hex: '#93B379'}
+        '557105': {name: Camo Green, number: 'FB-658', barcode: '4250397616131', hex: '#71744F'}
+        '557106': {name: Olive, number: 'FB-660', barcode: '4250397616148', hex: '#21372C'}
+        '557107': {name: Menthol Pastel, number: 'FB-662', barcode: '4250397615257', hex: '#C2DEBA'}
+        '557108': {name: Menthol Light, number: 'FB-664', barcode: '4250397615264', hex: '#8BE1B2'}
+        '557109': {name: Menthol, number: 'FB-666', barcode: '4250397615271', hex: '#6DCB99'}
+        '557110': {name: Menthol Dark, number: 'FB-668', barcode: '4250397615288', hex: '#004538'}
+        '557111': {name: Turquoise Light, number: 'FB-670', barcode: '4250397612751', hex: '#23A37D'}
+        '557112': {name: Turquoise, number: 'FB-672', barcode: '4250397612768', hex: '#008B5A'}
+        '557113': {name: Turquoise Dark, number: 'FB-674', barcode: '4250397612775', hex: '#216144'}
+        '557088': {name: Pistachio Light, number: 'FB-624', barcode: '4250397612669', hex: '#D7D43F'}
+        '557089': {name: Pistachio, number: 'FB-626', barcode: '4250397612676', hex: '#BAC33D'}
+        '557090': {name: Grass Green, number: 'FB-628', barcode: '4250397612683', hex: '#89A945'}
+        '557091': {name: Fern Green, number: 'FB-630', barcode: '4250397612690', hex: '#699848'}
+        '557092': {name: Leaf Green, number: 'FB-632', barcode: '4250397612706', hex: '#4D8746'}
+        '557093': {name: Moss Green, number: 'FB-634', barcode: '4250397612713', hex: '#2E7043'}
+        '557094': {name: Fir Green, number: 'FB-636', barcode: '4250397615233', hex: '#245C4E'}
+        '557095': {name: Kiwi Pastel, number: 'FB-638', barcode: '4250397615240', hex: '#ECE819'}
+        '557096': {name: Kiwi Light, number: 'FB-640', barcode: '4250397612720', hex: '#BAD64A'}
+        '557097': {name: Kiwi, number: 'FB-642', barcode: '4250397612737', hex: '#7BBD2A'}
+        '557098': {name: Kiwi Dark, number: 'FB-644', barcode: '4250397612744', hex: '#649116'}
+        '557116': {name: Ivory Light, number: 'FB-702', barcode: '4250397620114', hex: '#EDDFB6'}
+        '557117': {name: Beige Brown, number: 'FB-704', barcode: '4250397620121', hex: '#BF9B5C'}
+        '557118': {name: Ocher, number: 'FB-706', barcode: '4250397620138', hex: '#9D682F'}
+        '557119': {name: Nut, number: 'FB-708', barcode: '4250397620145', hex: '#4C2900'}
+        '557120': {name: Chocolate, number: 'FB-710', barcode: '4250397620152', hex: '#2B1104'}
+        '557123': {name: Cookie Dough Pastel, number: 'FB-716', barcode: '4250397612782', hex: '#F5E4D3'}
+        '557125': {name: Cookie Dough, number: 'FB-717', barcode: '4250397642307', hex: '#D6CAA0'}
+        '557126': {name: Macadamia Pastel, number: 'FB-718', barcode: '4250397642314', hex: '#E6C3AC'}
+        '557127': {name: Macadamia, number: 'FB-719', barcode: '4250397642321', hex: '#A58876'}
+        '557131': {name: Grey Beige Light, number: 'FB-732', barcode: '4250397612799', hex: '#B4A485'}
+        '557132': {name: Grey Beige, number: 'FB-734', barcode: '4250397612805', hex: '#A18B62'}
+        '557133': {name: Khaki Grey, number: 'FB-736', barcode: '4250397612812', hex: '#6F5B39'}
         '557134': {name: Dark Brown, number: 'FB-738', hex: '#3B3024'}
-        '557139': {name: Terracotta Grey Pastel, number: 'FB-808', hex: '#C8B8B4'}
-        '557140': {name: Terracotta Grey Light, number: 'FB-810', hex: '#A68A8A'}
-        '557141': {name: Terracotta Grey, number: 'FB-812', hex: '#816A6B'}
-        '557145': {name: Violet Grey Middle, number: 'FB-820', hex: '#695D6C'}
-        '557146': {name: Violet Grey, number: 'FB-822', hex: '#56495A'}
-        '557152': {name: Light Grey Neutral, number: 'FB-834', hex: '#DAD3CC'}
-        '557153': {name: Middle Grey Neutral, number: 'FB-836', hex: '#B0ADAC'}
-        '557154': {name: Grey Neutral, number: 'FB-838', hex: '#808080'}
-        '557155': {name: Dark Grey Neutral, number: 'FB-840', hex: '#84807F'}
-        '557156': {name: Anthracite Grey Middle, number: 'FB-842', hex: '#515250'}
-        '557157': {name: Anthracite Grey, number: 'FB-844', hex: '#4A4B4E'}
-        '557158': {name: Anthracite Grey Dark, number: 'FB-846', hex: '#363636'}
-        '557161': {name: Deep Black, number: 'FB-904', hex: '#000000'}
-        '557159': {name: Pure White, number: 'FB-900', hex: '#FFFFFF'}
-        '557160': {name: Ultra Chrome, number: 'FB-902', metallic: true}
-        '557162': {name: Gold, number: 'FB-906', metallic: true}
-        '557163': {name: Copper, number: 'FB-908', metallic: true}
+        '557139': {name: Terracotta Grey Pastel, number: 'FB-808', barcode: '4250397612836', hex: '#C8B8B4'}
+        '557140': {name: Terracotta Grey Light, number: 'FB-810', barcode: '4250397612843', hex: '#A68A8A'}
+        '557141': {name: Terracotta Grey, number: 'FB-812', barcode: '4250397612850', hex: '#816A6B'}
+        '557145': {name: Violet Grey Middle, number: 'FB-820', barcode: '4250397612867', hex: '#695D6C'}
+        '557146': {name: Violet Grey, number: 'FB-822', barcode: '4250397612874', hex: '#56495A'}
+        '557152': {name: Light Grey Neutral, number: 'FB-834', barcode: '4250397612881', hex: '#DAD3CC'}
+        '557153': {name: Middle Grey Neutral, number: 'FB-836', barcode: '4250397612898', hex: '#B0ADAC'}
+        '557154': {name: Grey Neutral, number: 'FB-838', barcode: '4250397642338', hex: '#808080'}
+        '557155': {name: Dark Grey Neutral, number: 'FB-840', barcode: '4250397612904', hex: '#84807F'}
+        '557156': {name: Anthracite Grey Middle, number: 'FB-842', barcode: '4250397642345', hex: '#515250'}
+        '557157': {name: Anthracite Grey, number: 'FB-844', barcode: '4250397612911', hex: '#4A4B4E'}
+        '557158': {name: Anthracite Grey Dark, number: 'FB-846', barcode: '4250397642352', hex: '#363636'}
+        '557161': {name: Deep Black, number: 'FB-904', barcode: '4250397612942', hex: '#000000'}
+        '557159': {name: Pure White, number: 'FB-900', barcode: '4250397612928', hex: '#FFFFFF'}
+        '557160': {name: Ultra Chrome, number: 'FB-902', barcode: '4250397612935', metallic: true}
+        '557162': {name: Gold, number: 'FB-906', barcode: '4250397620169', metallic: true}
+        '557163': {name: Copper, number: 'FB-908', barcode: '4250397620176', metallic: true}
         '557174': {name: Transparent Black, number: 'FB-3004', type: Transparent}
         '557170': {name: Transparent White, number: 'FB-3000', type: Transparent}
         '557165': {name: Fluo Yellow, number: 'FB-1000', hex: '#F6E600'}
@@ -720,140 +735,140 @@ molotow:
       container: spray
       type: Spray
       paints:
-        '558001': {name: Vanilla, number: 'FO-100', hex: '#F0DF82'}
-        '558002': {name: Zinc Yellow, number: 'FO-102', hex: '#FEDD3B'}
-        '558003': {name: Cadmium Yellow, number: 'FO-104', hex: '#FAD920'}
-        '558004': {name: Signal Yellow, number: 'FO-106', hex: '#F5CD04'}
-        '558006': {name: Melon Yellow, number: 'FO-110', hex: '#F6BD00'}
-        '558010': {name: Melon Light, number: 'FO-107', hex: '#F9B60C'}
-        '558005': {name: Melon Dark, number: 'FO-111', hex: '#F7AD00'}
-        '558009': {name: Curry, number: 'FO-113', hex: '#F69C15'}
-        '558018': {name: Pastel Orange, number: 'FO-202', hex: '#FA9127'}
-        '558022': {name: Apricot, number: 'FO-210', hex: '#F28749'}
-        '558019': {name: Light Orange, number: 'FO-204', hex: '#E97500'}
-        '558023': {name: Orange, number: 'FO-212', hex: '#D65527'}
-        '558024': {name: Red Orange, number: 'FO-214', hex: '#D3451E'}
-        '558027': {name: Signal Red, number: 'FO-304', hex: '#D83431'}
-        '558087': {name: Red Pastel, number: 'FO-303', hex: '#E73C41'}
-        '558031': {name: Fire Red, number: 'FO-312', hex: '#C03331'}
-        '558028': {name: Ruby Red, number: 'FO-306', hex: '#C40A35'}
-        '558015': {name: Burgundy, number: 'FO-320', hex: '#AA0028'}
-        '558036': {name: Aubergine, number: 'FO-322', hex: '#471F35'}
-        '558016': {name: Aubergine Dark, number: 'FO-323', hex: '#2D2927'}
-        '558021': {name: Cold Peach, number: 'FO-208', hex: '#F1D6B6'}
-        '558073': {name: Peach Middle, number: 'FO-198', hex: '#FFC093'}
-        '558017': {name: Peach, number: 'FO-200', hex: '#FCB476'}
-        '558013': {name: Coral, number: 'FO-307', hex: '#E76966'}
-        '558099': {name: Coral Red, number: 'FO-305', hex: '#E04D3D'}
-        '558029': {name: Piglet Pink Light, number: 'FO-308', hex: '#ED9CAE'}
-        '558011': {name: Piglet Pink Middle, number: 'FO-309', hex: '#E3647D'}
-        '558030': {name: Piglet Pink, number: 'FO-310', hex: '#E64461'}
-        '558014': {name: Piglet Pink Dark, number: 'FO-314', hex: '#C40A35'}
-        '558032': {name: Crazy Cherry, number: 'FO-311', hex: '#BB2037'}
-        '558033': {name: Cherry Dark, number: 'FO-313', hex: '#9C052D'}
-        '558020': {name: Violet, number: 'FO-396', hex: '#9F5D9C'}
-        '558025': {name: Crazy Violet, number: 'FO-397', hex: '#81487C'}
-        '558026': {name: Deep Violet, number: 'FO-398', hex: '#684679'}
-        '558074': {name: Deep Violet Dark, number: 'FO-403', hex: '#4A284E'}
-        '558052': {name: Erica Pastel, number: 'FO-401', hex: '#E1BDCC'}
-        '558065': {name: Erica Pastel Middle, number: 'FO-405', hex: '#CA94AC'}
-        '558100': {name: Erica Pink, number: 'FO-409', hex: '#DFACC2'}
-        '558035': {name: Erica Violet Light, number: 'FO-399', hex: '#DCA7C8'}
-        '558007': {name: Erica Violet Middle, number: 'FO-407', hex: '#BE628F'}
-        '558037': {name: Erica Violet, number: 'FO-400', hex: '#DD6A9C'}
-        '558038': {name: Telemagenta, number: 'FO-402', hex: '#D8326C'}
-        '558039': {name: Traffic Purple, number: 'FO-404', hex: '#8A1478'}
-        '558034': {name: Traffic Purple Dark, number: 'FO-318', hex: '#47233C'}
-        '558041': {name: Grape, number: 'FO-408', hex: '#9466A2'}
-        '558042': {name: Blackberry, number: 'FO-410', hex: '#6C427C'}
-        '558043': {name: Currant, number: 'FO-412', hex: '#4F3159'}
-        '558186': {name: Crocus, number: 'FO-415', hex: '#B4A5DC'}
-        '558045': {name: Viola Light, number: 'FO-416', hex: '#B9B6E9'}
-        '558046': {name: Viola, number: 'FO-418', hex: '#6167A2'}
-        '558047': {name: Viola Dark, number: 'FO-420', hex: '#243B81'}
-        '558101': {name: Cosmos Blue Pastel, number: 'FO-422', hex: '#9DA8DE'}
-        '558049': {name: Cosmos Blue Light, number: 'FO-424', hex: '#6F7ACF'}
-        '558050': {name: Cosmos Blue, number: 'FO-426', hex: '#374A9C'}
-        '558051': {name: Cosmos Blue Dark, number: 'FO-428', hex: '#001E60'}
-        '558053': {name: Lightning Blue, number: 'FO-502', hex: '#70C7E7'}
-        '558054': {name: Light Blue Light, number: 'FO-504', hex: '#92C4E4'}
-        '558056': {name: Light Blue, number: 'FO-508', hex: '#4496D1'}
-        '558057': {name: Sky Blue, number: 'FO-510', hex: '#006BB3'}
-        '558070': {name: Crazy Blue, number: 'FO-511', hex: '#0089BF'}
-        '558058': {name: Signal Blue, number: 'FO-512', hex: '#075095'}
-        '558059': {name: True Blue, number: 'FO-514', hex: '#1B4988'}
-        '558055': {name: Ultramarine Blue, number: 'FO-515', hex: '#002C5C'}
-        '558063': {name: Sapphire Blue, number: 'FO-522', hex: '#0B2C59'}
-        '558072': {name: Sapphire Blue Dark, number: 'FO-523', hex: '#232A3C'}
-        '558068': {name: Verdigris Light, number: 'FO-531', hex: '#8CB9B7'}
-        '558069': {name: Verdigris Middle, number: 'FO-532', hex: '#7CA6A5'}
-        '558071': {name: Verdigris, number: 'FO-533', hex: '#668E8E'}
-        '558060': {name: Cream Blue Light, number: 'FO-516', hex: '#7FA8C5'}
-        '558061': {name: Cream Blue, number: 'FO-518', hex: '#2086C5'}
-        '558062': {name: Cream Blue Dark, number: 'FO-520', hex: '#075A8E'}
-        '558086': {name: Aqua Pastel Light, number: 'FO-613', hex: '#B7E8DE'}
-        '558187': {name: Crazy Aqua, number: 'FO-615', hex: '#0BB5CB'}
-        '558083': {name: Aqua Pastel, number: 'FO-614', hex: '#8DDECC'}
-        '558084': {name: Aqua Light, number: 'FO-616', hex: '#3397B6'}
-        '558085': {name: Aqua, number: 'FO-618', hex: '#004E5A'}
-        '558077': {name: Riviera, number: 'FO-602', hex: '#5CC9BA'}
-        '558075': {name: Crazy Riviera, number: 'FO-601', hex: '#48B79D'}
-        '558078': {name: Lagoon Blue, number: 'FO-604', hex: '#00A390'}
-        '558102': {name: Lagoon Blue Dark, number: 'FO-605', hex: '#009C8F'}
-        '558079': {name: Ocean Blue, number: 'FO-606', hex: '#007375'}
-        '558080': {name: Sage Middle, number: 'FO-608', hex: '#98ACA1'}
-        '558081': {name: Sage, number: 'FO-609', hex: '#7DA48F'}
-        '558082': {name: Sage Dark, number: 'FO-610', hex: '#517765'}
-        '558108': {name: Menthol Light, number: 'FO-664', hex: '#8BE1B2'}
-        '558109': {name: Menthol, number: 'FO-666', hex: '#6DCB99'}
-        '558142': {name: Mint, number: 'FO-663', hex: '#97DDA8'}
-        '558114': {name: Crazy Menthol, number: 'FO-667', hex: '#6BB66C'}
-        '558111': {name: Turquoise Light, number: 'FO-670', hex: '#23A37D'}
-        '558112': {name: Turquoise, number: 'FO-672', hex: '#008B5A'}
-        '558185': {name: Emerald Green, number: 'FO-675', hex: '#005F3C'}
-        '558122': {name: Mustard Light, number: 'FO-622', hex: '#F0BC01'}
-        '558143': {name: Mustard Middle, number: 'FO-621', hex: '#EABB00'}
-        '558124': {name: Mustard, number: 'FO-625', hex: '#C7A322'}
-        '558128': {name: Mustard Dark, number: 'FO-631', hex: '#A37F13'}
-        '558129': {name: Khaki Green, number: 'FO-633', hex: '#836829'}
-        '558130': {name: Pear Light, number: 'FO-637', hex: '#C0A927'}
-        '558138': {name: Pear, number: 'FO-639', hex: '#9F8C13'}
-        '558144': {name: Pear Dark, number: 'FO-641', hex: '#786522'}
-        '558115': {name: Crazy Green, number: 'FO-623', hex: '#DEDE2E'}
-        '558088': {name: Pistachio Light, number: 'FO-624', hex: '#D7D43F'}
-        '558121': {name: Crazy Grass, number: 'FO-627', hex: '#96B922'}
-        '558090': {name: Grass Green, number: 'FO-628', hex: '#89A945'}
-        '558629': {name: Juice Green, number: 'FO-629', hex: '#008834'}
-        '558092': {name: Leaf Green, number: 'FO-632', hex: '#4D8746'}
-        '558094': {name: Fir Green, number: 'FO-636', hex: '#245C4E'}
-        '558096': {name: Kiwi Light, number: 'FO-640', hex: '#B7D048'}
-        '558097': {name: Kiwi, number: 'FO-642', hex: '#7BBD2A'}
-        '558098': {name: Kiwi Dark, number: 'FO-644', hex: '#649116'}
-        '558135': {name: Cocoa Light, number: 'FO-697', hex: '#D17F79'}
-        '558136': {name: Cocoa, number: 'FO-698', hex: '#9D514B'}
-        '558137': {name: Brown Red, number: 'FO-699', hex: '#882626'}
-        '558116': {name: Ivory Light, number: 'FO-702', hex: '#EDDFB6'}
-        '558147': {name: Milk Coffee, number: 'FO-703', hex: '#D7B38A'}
-        '558117': {name: Beige Brown, number: 'FO-704', hex: '#BF9B5C'}
-        '558118': {name: Ocher, number: 'FO-706', hex: '#9D682F'}
+        '558001': {name: Vanilla, number: 'FO-100', barcode: '4250397637570', hex: '#F0DF82'}
+        '558002': {name: Zinc Yellow, number: 'FO-102', barcode: '4250397616155', hex: '#FEDD3B'}
+        '558003': {name: Cadmium Yellow, number: 'FO-104', barcode: '4250397637587', hex: '#FAD920'}
+        '558004': {name: Signal Yellow, number: 'FO-106', barcode: '4250397623795', hex: '#F5CD04'}
+        '558006': {name: Melon Yellow, number: 'FO-110', barcode: '4250397616162', hex: '#F6BD00'}
+        '558010': {name: Melon Light, number: 'FO-107', barcode: '4250397637594', hex: '#F9B60C'}
+        '558005': {name: Melon Dark, number: 'FO-111', barcode: '4250397632896', hex: '#F7AD00'}
+        '558009': {name: Curry, number: 'FO-113', barcode: '4250397637600', hex: '#F69C15'}
+        '558018': {name: Pastel Orange, number: 'FO-202', barcode: '4250397616179', hex: '#FA9127'}
+        '558022': {name: Apricot, number: 'FO-210', barcode: '4250397637617', hex: '#F28749'}
+        '558019': {name: Light Orange, number: 'FO-204', barcode: '4250397637624', hex: '#E97500'}
+        '558023': {name: Orange, number: 'FO-212', barcode: '4250397623801', hex: '#D65527'}
+        '558024': {name: Red Orange, number: 'FO-214', barcode: '4250397623818', hex: '#D3451E'}
+        '558027': {name: Signal Red, number: 'FO-304', barcode: '4250397616186', hex: '#D83431'}
+        '558087': {name: Red Pastel, number: 'FO-303', barcode: '4250397669984', hex: '#E73C41'}
+        '558031': {name: Fire Red, number: 'FO-312', barcode: '4250397623825', hex: '#C03331'}
+        '558028': {name: Ruby Red, number: 'FO-306', barcode: '4250397623832', hex: '#C40A35'}
+        '558015': {name: Burgundy, number: 'FO-320', barcode: '4250397647418', hex: '#AA0028'}
+        '558036': {name: Aubergine, number: 'FO-322', barcode: '4250397623849', hex: '#471F35'}
+        '558016': {name: Aubergine Dark, number: 'FO-323', barcode: '4250397647425', hex: '#2D2927'}
+        '558021': {name: Cold Peach, number: 'FO-208', barcode: '4250397637631', hex: '#F1D6B6'}
+        '558073': {name: Peach Middle, number: 'FO-198', barcode: '4250397669977', hex: '#FFC093'}
+        '558017': {name: Peach, number: 'FO-200', barcode: '4250397637648', hex: '#FCB476'}
+        '558013': {name: Coral, number: 'FO-307', barcode: '4250397642093', hex: '#E76966'}
+        '558099': {name: Coral Red, number: 'FO-305', barcode: '4250397669991', hex: '#E04D3D'}
+        '558029': {name: Piglet Pink Light, number: 'FO-308', barcode: '4250397616193', hex: '#ED9CAE'}
+        '558011': {name: Piglet Pink Middle, number: 'FO-309', barcode: '4250397647432', hex: '#E3647D'}
+        '558030': {name: Piglet Pink, number: 'FO-310', barcode: '4250397623856', hex: '#E64461'}
+        '558014': {name: Piglet Pink Dark, number: 'FO-314', barcode: '4250397647449', hex: '#C40A35'}
+        '558032': {name: Crazy Cherry, number: 'FO-311', barcode: '4250397632902', hex: '#BB2037'}
+        '558033': {name: Cherry Dark, number: 'FO-313', barcode: '4250397632919', hex: '#9C052D'}
+        '558020': {name: Violet, number: 'FO-396', barcode: '4250397637655', hex: '#9F5D9C'}
+        '558025': {name: Crazy Violet, number: 'FO-397', barcode: '4250397637662', hex: '#81487C'}
+        '558026': {name: Deep Violet, number: 'FO-398', barcode: '4250397637679', hex: '#684679'}
+        '558074': {name: Deep Violet Dark, number: 'FO-403', barcode: '4250397647456', hex: '#4A284E'}
+        '558052': {name: Erica Pastel, number: 'FO-401', barcode: '4250397642109', hex: '#E1BDCC'}
+        '558065': {name: Erica Pastel Middle, number: 'FO-405', barcode: '4250397647463', hex: '#CA94AC'}
+        '558100': {name: Erica Pink, number: 'FO-409', barcode: '4250397670003', hex: '#DFACC2'}
+        '558035': {name: Erica Violet Light, number: 'FO-399', barcode: '4250397637686', hex: '#DCA7C8'}
+        '558007': {name: Erica Violet Middle, number: 'FO-407', barcode: '4250397647470', hex: '#BE628F'}
+        '558037': {name: Erica Violet, number: 'FO-400', barcode: '4250397623863', hex: '#DD6A9C'}
+        '558038': {name: Telemagenta, number: 'FO-402', barcode: '4250397616209', hex: '#D8326C'}
+        '558039': {name: Traffic Purple, number: 'FO-404', barcode: '4250397623870', hex: '#8A1478'}
+        '558034': {name: Traffic Purple Dark, number: 'FO-318', barcode: '4250397642116', hex: '#47233C'}
+        '558041': {name: Grape, number: 'FO-408', barcode: '4250397616216', hex: '#9466A2'}
+        '558042': {name: Blackberry, number: 'FO-410', barcode: '4250397616223', hex: '#6C427C'}
+        '558043': {name: Currant, number: 'FO-412', barcode: '4250397637693', hex: '#4F3159'}
+        '558186': {name: Crocus, number: 'FO-415', barcode: '4250397670010', hex: '#B4A5DC'}
+        '558045': {name: Viola Light, number: 'FO-416', barcode: '4250397637709', hex: '#B9B6E9'}
+        '558046': {name: Viola, number: 'FO-418', barcode: '4250397616230', hex: '#6167A2'}
+        '558047': {name: Viola Dark, number: 'FO-420', barcode: '4250397616247', hex: '#243B81'}
+        '558101': {name: Cosmos Blue Pastel, number: 'FO-422', barcode: '4250397670027', hex: '#9DA8DE'}
+        '558049': {name: Cosmos Blue Light, number: 'FO-424', barcode: '4250397637716', hex: '#6F7ACF'}
+        '558050': {name: Cosmos Blue, number: 'FO-426', barcode: '4250397637723', hex: '#374A9C'}
+        '558051': {name: Cosmos Blue Dark, number: 'FO-428', barcode: '4250397637730', hex: '#001E60'}
+        '558053': {name: Lightning Blue, number: 'FO-502', barcode: '4250397642123', hex: '#70C7E7'}
+        '558054': {name: Light Blue Light, number: 'FO-504', barcode: '4250397616254', hex: '#92C4E4'}
+        '558056': {name: Light Blue, number: 'FO-508', barcode: '4250397623887', hex: '#4496D1'}
+        '558057': {name: Sky Blue, number: 'FO-510', barcode: '4250397616261', hex: '#006BB3'}
+        '558070': {name: Crazy Blue, number: 'FO-511', barcode: '4250397642130', hex: '#0089BF'}
+        '558058': {name: Signal Blue, number: 'FO-512', barcode: '4250397623894', hex: '#075095'}
+        '558059': {name: True Blue, number: 'FO-514', barcode: '4250397616278', hex: '#1B4988'}
+        '558055': {name: Ultramarine Blue, number: 'FO-515', barcode: '4250397637747', hex: '#002C5C'}
+        '558063': {name: Sapphire Blue, number: 'FO-522', barcode: '4250397623900', hex: '#0B2C59'}
+        '558072': {name: Sapphire Blue Dark, number: 'FO-523', barcode: '4250397647500', hex: '#232A3C'}
+        '558068': {name: Verdigris Light, number: 'FO-531', barcode: '4250397642147', hex: '#8CB9B7'}
+        '558069': {name: Verdigris Middle, number: 'FO-532', barcode: '4250397642154', hex: '#7CA6A5'}
+        '558071': {name: Verdigris, number: 'FO-533', barcode: '4250397642161', hex: '#668E8E'}
+        '558060': {name: Cream Blue Light, number: 'FO-516', barcode: '4250397647517', hex: '#7FA8C5'}
+        '558061': {name: Cream Blue, number: 'FO-518', barcode: '4250397647524', hex: '#2086C5'}
+        '558062': {name: Cream Blue Dark, number: 'FO-520', barcode: '4250397647531', hex: '#075A8E'}
+        '558086': {name: Aqua Pastel Light, number: 'FO-613', barcode: '4250397647548', hex: '#B7E8DE'}
+        '558187': {name: Crazy Aqua, number: 'FO-615', barcode: '4250397670034', hex: '#0BB5CB'}
+        '558083': {name: Aqua Pastel, number: 'FO-614', barcode: '4250397637754', hex: '#8DDECC'}
+        '558084': {name: Aqua Light, number: 'FO-616', barcode: '4250397616285', hex: '#3397B6'}
+        '558085': {name: Aqua, number: 'FO-618', barcode: '4250397616292', hex: '#004E5A'}
+        '558077': {name: Riviera, number: 'FO-602', barcode: '4250397616308', hex: '#5CC9BA'}
+        '558075': {name: Crazy Riviera, number: 'FO-601', barcode: '4250397637761', hex: '#48B79D'}
+        '558078': {name: Lagoon Blue, number: 'FO-604', barcode: '4250397616315', hex: '#00A390'}
+        '558102': {name: Lagoon Blue Dark, number: 'FO-605', barcode: '4250397670041', hex: '#009C8F'}
+        '558079': {name: Ocean Blue, number: 'FO-606', barcode: '4250397623917', hex: '#007375'}
+        '558080': {name: Sage Middle, number: 'FO-608', barcode: '4250397642178', hex: '#98ACA1'}
+        '558081': {name: Sage, number: 'FO-609', barcode: '4250397642185', hex: '#7DA48F'}
+        '558082': {name: Sage Dark, number: 'FO-610', barcode: '4250397642192', hex: '#517765'}
+        '558108': {name: Menthol Light, number: 'FO-664', barcode: '4250397623924', hex: '#8BE1B2'}
+        '558109': {name: Menthol, number: 'FO-666', barcode: '4250397623931', hex: '#6DCB99'}
+        '558142': {name: Mint, number: 'FO-663', barcode: '4250397670058', hex: '#97DDA8'}
+        '558114': {name: Crazy Menthol, number: 'FO-667', barcode: '4250397632926', hex: '#6BB66C'}
+        '558111': {name: Turquoise Light, number: 'FO-670', barcode: '4250397647555', hex: '#23A37D'}
+        '558112': {name: Turquoise, number: 'FO-672', barcode: '4250397623948', hex: '#008B5A'}
+        '558185': {name: Emerald Green, number: 'FO-675', barcode: '4250397670065', hex: '#005F3C'}
+        '558122': {name: Mustard Light, number: 'FO-622', barcode: '4250397637778', hex: '#F0BC01'}
+        '558143': {name: Mustard Middle, number: 'FO-621', barcode: '4250397670072', hex: '#EABB00'}
+        '558124': {name: Mustard, number: 'FO-625', barcode: '4250397642208', hex: '#C7A322'}
+        '558128': {name: Mustard Dark, number: 'FO-631', barcode: '4250397642215', hex: '#A37F13'}
+        '558129': {name: Khaki Green, number: 'FO-633', barcode: '4250397642222', hex: '#836829'}
+        '558130': {name: Pear Light, number: 'FO-637', barcode: '4250397670089', hex: '#C0A927'}
+        '558138': {name: Pear, number: 'FO-639', barcode: '4250397670096', hex: '#9F8C13'}
+        '558144': {name: Pear Dark, number: 'FO-641', barcode: '4250397670102', hex: '#786522'}
+        '558115': {name: Crazy Green, number: 'FO-623', barcode: '4250397632933', hex: '#DEDE2E'}
+        '558088': {name: Pistachio Light, number: 'FO-624', barcode: '4250397623955', hex: '#D7D43F'}
+        '558121': {name: Crazy Grass, number: 'FO-627', barcode: '4250397632940', hex: '#96B922'}
+        '558090': {name: Grass Green, number: 'FO-628', barcode: '4250397623962', hex: '#89A945'}
+        '558629': {name: Juice Green, number: 'FO-629', barcode: '4250397637785', hex: '#008834'}
+        '558092': {name: Leaf Green, number: 'FO-632', barcode: '4250397623979', hex: '#4D8746'}
+        '558094': {name: Fir Green, number: 'FO-636', barcode: '4250397623986', hex: '#245C4E'}
+        '558096': {name: Kiwi Light, number: 'FO-640', barcode: '4250397616322', hex: '#B7D048'}
+        '558097': {name: Kiwi, number: 'FO-642', barcode: '4250397616339', hex: '#7BBD2A'}
+        '558098': {name: Kiwi Dark, number: 'FO-644', barcode: '4250397623993', hex: '#649116'}
+        '558135': {name: Cocoa Light, number: 'FO-697', barcode: '4250397642239', hex: '#D17F79'}
+        '558136': {name: Cocoa, number: 'FO-698', barcode: '4250397642246', hex: '#9D514B'}
+        '558137': {name: Brown Red, number: 'FO-699', barcode: '4250397642253', hex: '#882626'}
+        '558116': {name: Ivory Light, number: 'FO-702', barcode: '4250397647562', hex: '#EDDFB6'}
+        '558147': {name: Milk Coffee, number: 'FO-703', barcode: '4250397670119', hex: '#D7B38A'}
+        '558117': {name: Beige Brown, number: 'FO-704', barcode: '4250397624006', hex: '#BF9B5C'}
+        '558118': {name: Ocher, number: 'FO-706', barcode: '4250397637792', hex: '#9D682F'}
         '558119': {name: Nut, number: 'FO-708', hex: '#4C2900'}
         '558120': {name: Chocolate, number: 'FO-710', hex: '#2B1104'}
-        '558131': {name: Grey Beige Light, number: 'FO-732', hex: '#B4A485'}
-        '558132': {name: Grey Beige, number: 'FO-734', hex: '#A18B62'}
-        '558133': {name: Khaki Grey, number: 'FO-736', hex: '#6F5B39'}
-        '558148': {name: Stone Grey Light, number: 'FO-830', hex: '#C8C8B5'}
-        '558149': {name: Stone Grey Middle, number: 'FO-831', hex: '#989887'}
-        '558150': {name: Stone Grey, number: 'FO-832', hex: '#737165'}
-        '558151': {name: Stone Grey Dark, number: 'FO-833', hex: '#403E35'}
-        '558152': {name: Light Grey Neutral, number: 'FO-834', hex: '#DAD3CC'}
-        '558153': {name: Middle Grey Neutral, number: 'FO-836', hex: '#B0ADAC'}
-        '558155': {name: Dark Grey Neutral, number: 'FO-840', hex: '#84807F'}
-        '558157': {name: Anthracite Grey, number: 'FO-844', hex: '#4C4C4F'}
-        '558161': {name: Deep Black, number: 'FO-904', hex: '#000000'}
-        '558158': {name: Thick Black, number: 'FO-901', hex: '#000000'}
-        '558159': {name: Pure White, number: 'FO-900', hex: '#FFFFFF'}
-        '558160': {name: Ultra Chrome, number: 'FO-902', metallic: true}
-        '558162': {name: Gold, number: 'FO-906', metallic: true}
+        '558131': {name: Grey Beige Light, number: 'FO-732', barcode: '4250397637808', hex: '#B4A485'}
+        '558132': {name: Grey Beige, number: 'FO-734', barcode: '4250397637815', hex: '#A18B62'}
+        '558133': {name: Khaki Grey, number: 'FO-736', barcode: '4250397637822', hex: '#6F5B39'}
+        '558148': {name: Stone Grey Light, number: 'FO-830', barcode: '4260080663496', hex: '#C8C8B5'}
+        '558149': {name: Stone Grey Middle, number: 'FO-831', barcode: '4250397647593', hex: '#989887'}
+        '558150': {name: Stone Grey, number: 'FO-832', barcode: '4250397647609', hex: '#737165'}
+        '558151': {name: Stone Grey Dark, number: 'FO-833', barcode: '4250397647616', hex: '#403E35'}
+        '558152': {name: Light Grey Neutral, number: 'FO-834', barcode: '4250397632957', hex: '#DAD3CC'}
+        '558153': {name: Middle Grey Neutral, number: 'FO-836', barcode: '4250397616346', hex: '#B0ADAC'}
+        '558155': {name: Dark Grey Neutral, number: 'FO-840', barcode: '4250397616353', hex: '#84807F'}
+        '558157': {name: Anthracite Grey, number: 'FO-844', barcode: '4250397632964', hex: '#4C4C4F'}
+        '558161': {name: Deep Black, number: 'FO-904', barcode: '4250397616377', hex: '#000000'}
+        '558158': {name: Thick Black, number: 'FO-901', barcode: '4250397637839', hex: '#000000'}
+        '558159': {name: Pure White, number: 'FO-900', barcode: '4250397616384', hex: '#FFFFFF'}
+        '558160': {name: Ultra Chrome, number: 'FO-902', barcode: '4250397616360', metallic: true}
+        '558162': {name: Gold, number: 'FO-906', barcode: '4250397624020', metallic: true}
     - set: FLAME Booster
       url: https://shop.molotow.com/en/product/flame-booster-2/
       volumeMl: 500
@@ -868,7 +883,7 @@ molotow:
       container: spray
       type: Spray
       paints:
-        '558920': {name: Thick Black, number: 'FO-901', hex: '#000000'}
+        '558920': {name: Thick Black, number: 'FO-901', barcode: '4250397667317', hex: '#000000'}
         '558921': {name: Ultra Chrome, number: 'FO-902', metallic: true}
     - set: BURNER
       url: https://shop.molotow.com/en/product/burner-spray-can/
@@ -884,50 +899,50 @@ molotow:
       container: marker
       type: Marker
       paints:
-        '640397': {name: Metallic Chrome, metallic: true}
-        '640499': {name: Metallic Gold, metallic: true}
-        '640500': {name: Metallic Copper, metallic: true}
-        '640501': {name: Black, hex: '#001117'}
-        '640502': {name: Red, hex: '#DA0A11'}
-        '640503': {name: Blue, hex: '#004D9A'}
+        '640397': {name: Metallic Chrome, barcode: '4250397602608', metallic: true}
+        '640499': {name: Metallic Gold, barcode: '4250397602615', metallic: true}
+        '640500': {name: Metallic Copper, barcode: '4250397602622', metallic: true}
+        '640501': {name: Black, barcode: '4250397602639', hex: '#001117'}
+        '640502': {name: Red, barcode: '4250397602646', hex: '#DA0A11'}
+        '640503': {name: Blue, barcode: '4250397602653', hex: '#004D9A'}
     - set: PERMANENT PAINT
       url: https://shop.molotow.com/en/product/permanent-paint-refill-2/
       volumeMl: 200
       container: bottle
       paints:
-        '862121': {name: Zinc Yellow, hex: '#F6F211'}
+        '862121': {name: Zinc Yellow, barcode: '4250397668901', hex: '#F6F211'}
         '862129': {name: Melon Yellow, hex: '#EE7103'}
-        '862122': {name: Traffic Red, hex: '#BC0026'}
+        '862122': {name: Traffic Red, barcode: '4250397668918', hex: '#BC0026'}
         '862130': {name: Fuchsia Pink, hex: '#D67CA0'}
         '862131': {name: Purple, hex: '#603783'}
-        '862123': {name: Tulip Blue, hex: '#3A4D98'}
+        '862123': {name: Tulip Blue, barcode: '4250397668925', hex: '#3A4D98'}
         '862132': {name: Shock Blue Middle, hex: '#78B9EA'}
         '862133': {name: Cream Green, hex: '#6BB242'}
-        '862125': {name: Signal Black, hex: '#000000'}
-        '862124': {name: Signal White, hex: '#FFFFFF'}
-        '862126': {name: Metallic Chrome, metallic: true}
-        '862127': {name: Metallic Gold, metallic: true}
-        '862128': {name: Metallic Copper, metallic: true}
+        '862125': {name: Signal Black, barcode: '4250397668949', hex: '#000000'}
+        '862124': {name: Signal White, barcode: '4250397668932', hex: '#FFFFFF'}
+        '862126': {name: Metallic Chrome, barcode: '4250397668956', metallic: true}
+        '862127': {name: Metallic Gold, barcode: '4250397668963', metallic: true}
+        '862128': {name: Metallic Copper, barcode: '4250397668970', metallic: true}
     - set: PERMANENT PAINT Marker
       url: https://shop.molotow.com/en/product/permanent-paint-marker-2/
       container: marker
       type: Marker
       paints:
-        '120006': {name: Zinc Yellow, hex: '#F6F211'}
-        '120007': {name: Melon Yellow, hex: '#EE7103'}
-        '120013': {name: Traffic Red, hex: '#BC0026'}
-        '120136': {name: Fuchsia Pink, hex: '#D67CA0'}
-        '120042': {name: Purple, hex: '#603783'}
-        '120033': {name: Tulip Blue, hex: '#3A4D98'}
-        '120162': {name: Shock Blue Middle, hex: '#78B9EA'}
+        '120006': {name: Zinc Yellow, barcode: '4250397666815', hex: '#F6F211'}
+        '120007': {name: Melon Yellow, barcode: '4250397666884', hex: '#EE7103'}
+        '120013': {name: Traffic Red, barcode: '4250397666822', hex: '#BC0026'}
+        '120136': {name: Fuchsia Pink, barcode: '4250397666891', hex: '#D67CA0'}
+        '120042': {name: Purple, barcode: '4250397666907', hex: '#603783'}
+        '120033': {name: Tulip Blue, barcode: '4250397666839', hex: '#3A4D98'}
+        '120162': {name: Shock Blue Middle, barcode: '4250397666914', hex: '#78B9EA'}
         '620156': {name: Turquoise Green, hex: '#005F6E'}
-        '120058': {name: Cream Green, hex: '#6BB242'}
+        '120058': {name: Cream Green, barcode: '4250397666921', hex: '#6BB242'}
         '620150': {name: Ocher Brown, hex: '#A66600'}
-        '120180': {name: Signal Black, hex: '#000000'}
-        '120160': {name: Signal White, hex: '#FFFFFF'}
-        '120400': {name: Metallic Chrome, metallic: true}
-        '120401': {name: Metallic Gold, metallic: true}
-        '120402': {name: Metallic Copper, metallic: true}
+        '120180': {name: Signal Black, barcode: '4250397666853', hex: '#000000'}
+        '120160': {name: Signal White, barcode: '4250397666846', hex: '#FFFFFF'}
+        '120400': {name: Metallic Chrome, barcode: '4250397666860', metallic: true}
+        '120401': {name: Metallic Gold, barcode: '4250397666877', metallic: true}
+        '120402': {name: Metallic Copper, barcode: '4250397666938', metallic: true}
     - set: CHALK MARKER
       url: https://shop.molotow.com/en/product/chalk-marker/
       container: marker
@@ -961,4 +976,4 @@ molotow:
       container: marker
       type: Marker
       paints:
-        '703101': {name: Liquid Chrome, metallic: true}
+        '703101': {name: Liquid Chrome, barcode: '4250397625454', metallic: true}

@@ -3,12 +3,14 @@
 # German maker of artists' and craft paints: C. Kreul GmbH & Co. KG, Hallerndorf, with the names SOLO GOYA, Triton, el
 # Greco, Javana, MUCKI and Hobby Line.
 # The barcode of a paint is the maker's 4000798, the five digits of its number and the check digit. Shops confirm that
-# for the groups of numbers below (39 listings read on 2026-12-28), and it does not hold for the chalk paint and the
-# finger paints, whose barcodes have other numbers.
+# for the groups of numbers below, and it does not hold for the chalk paint and the finger paints, whose barcodes have
+# other numbers. Nor does it for the older Javana paints: shops state 00961 for 90961, and the like for four more below
+# 90962. Of the clear glass paints 16291 to 16298 they state two, with other numbers. The paints in these two groups that no
+# shop names (90901 to 90958, 16291 to 16298) still have the barcode that this rule once made for them. It may be wrong.
 name: Kreul
 maker: kreul
 barcodeBlock: '4000798'
-barcodeCodes: '(16[234]|170|178|283|42[67]|497|752|792|841|909|919|924)[0-9]{2}'
+barcodeCodes: '(16(2[0-8]|[34][0-9])|(170|178|283|42[67]|497|752|792|841|919|924)[0-9]|909[78])[0-9]|9096[2-9]'
 madeFor: craft
 ranges:
   SOLO GOYA Acrylic: {type: Standard, volumeMl: 100, container: tube, madeFor: art}
