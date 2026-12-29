@@ -45,6 +45,8 @@ public sealed record Paint
     public string? Ean { get; init; }
     public IReadOnlyList<string> AdditionalEans { get; init; } = [];
     public IReadOnlyList<Sku> Skus { get; init; } = [];
+    /// <summary>The maker's page of the paint, or of its range where the maker has none for each paint. A shop's page is found by the barcode when the catalog is published.</summary>
+    public string? Url { get; init; }
     public string? ImageUrl { get; init; }
     /// <summary>What the maker asks for it, or asked last. A shop's price is none.</summary>
     public decimal? PriceGbp { get; init; }

@@ -106,6 +106,7 @@ public static class GwRoster
             Colourless = colour.IsColourless ? true : null,
             ColourGroup = colour.Tone?.Group,
             Tone = colour.Tone?.Tone,
+            Url = pot.Offers.Select(offer => offer.Row.Url).FirstOrDefault(page => page is not null),
             ImageUrl = pot.Offers.Select(offer => offer.Row.ImageUrl).FirstOrDefault(image => image is not null),
             Supersedes =
             [

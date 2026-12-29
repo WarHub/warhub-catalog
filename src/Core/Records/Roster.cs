@@ -32,6 +32,8 @@ public sealed record Release
     public bool? Colourless { get; init; }
     public string? ColourGroup { get; init; }
     public int? Tone { get; init; }
+    /// <summary>Its page in the maker's present shop.</summary>
+    public string? Url { get; init; }
     public string? ImageUrl { get; init; }
     public IReadOnlyList<ReleaseLink> Supersedes { get; init; } = [];
     public ReleaseLink? SupersededBy { get; init; }

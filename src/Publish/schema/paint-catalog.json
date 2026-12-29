@@ -134,6 +134,8 @@
           "items": { "type": "string" },
           "minItems": 1
         },
+        "url": { "type": "string", "description": "The manufacturer's page of this paint; where it has none for each paint, that of the range, which several paints then share. Of a paint that is no longer sold it is the last page known, and may be gone. Absent when no page of the manufacturer was read." },
+        "shopUrl": { "type": "string", "description": "A page where a shop sells this paint, found by the barcode. One shop of perhaps many, and never the one in `url`; it says nothing of stock. Absent when no shop that the catalog reads states the barcode." },
         "imageUrl": { "type": "string" },
         "priceGbp": { "type": "number", "description": "What the maker asks for it in its own shop or list, or asked last. A shop's price for another maker's paint is not given. The same holds for the other three currencies." },
         "priceUsd": { "type": "number" },

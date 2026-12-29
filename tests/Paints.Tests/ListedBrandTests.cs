@@ -148,10 +148,10 @@ public class ListedBrandTests
     public void Facts_are_taken_from_the_maker_then_from_the_archive_and_people_have_the_last_word()
     {
         const string Stated = "source: mfr-acme, sourceUrl: https://a, ean: '9900000000028', imageUrl: https://a/new.png, priceEur: 3.5, itemNumber: I-1, additionalEans: ['9900000000042']";
-        var published = Was("acme/red", "Red", code: "A1", ean: "9900000000011") with { ImageUrl = "https://a/old.png", Skus = [new() { Code = "I-0" }], SoldSeparately = false, SupersededBy = "acme/gone", AdditionalEans = ["9900000000042"] };
+        var published = Was("acme/red", "Red", code: "A1", ean: "9900000000011") with { Url = "https://a/old", ImageUrl = "https://a/old.png", Skus = [new() { Code = "I-0" }], SoldSeparately = false, SupersededBy = "acme/gone", AdditionalEans = ["9900000000042"] };
         var small = new Small { Upstream = ["Red|A1|Base|#FF0000"], Enrich = $"{{Red|Base: {{{Stated}}}}}", Published = [published] };
         var paint = small.Paint;
-        Assert.Equal(("9900000000028", "https://a/new.png", 3.5m, "I-1"), (paint.Ean, paint.ImageUrl, paint.PriceEur, Assert.Single(paint.Skus).Code));
+        Assert.Equal(("9900000000028", "https://a", "https://a/new.png", 3.5m, "I-1"), (paint.Ean, paint.Url, paint.ImageUrl, paint.PriceEur, Assert.Single(paint.Skus).Code));
         // People still scan the old pot. What people once decided goes when they take it back.
         Assert.Equal(["9900000000011", "9900000000042"], paint.AdditionalEans);
         Assert.Equal((null, null), (paint.SoldSeparately, paint.SupersededBy));
@@ -165,7 +165,7 @@ public class ListedBrandTests
         Assert.Equal(["9900000000011", "9900000000028", "9900000000042", "9900000000059"], decided.AdditionalEans);
 
         var silent = new Small { Upstream = small.Upstream, Published = small.Published }.Paint;
-        Assert.Equal(("9900000000011", "https://a/old.png", "I-0"), (silent.Ean, silent.ImageUrl, Assert.Single(silent.Skus).Code));
+        Assert.Equal(("9900000000011", "https://a/old", "https://a/old.png", "I-0"), (silent.Ean, silent.Url, silent.ImageUrl, Assert.Single(silent.Skus).Code));
     }
 
     [Theory]
@@ -385,6 +385,7 @@ public class ListedBrandTests
             additionalEans: ['9900000000028']
             skus:
               - {code: I-1}
+            url: https://a
             imageUrl: https://a/1.png
             priceGbp: 1.0
             priceUsd: 2.0
@@ -394,7 +395,7 @@ public class ListedBrandTests
 
             """, added);
         Assert.Equal(added, Text(new() { Upstream = [Red, Blue], Enrich = Enriched(Facts(Ean, "")) }));
-        var older = Was("acme/blue", "Blue", "Sized", "B1", ean: Ean) with { FirstSeen = Today, ImageUrl = "https://a/9.png", PriceGbp = 9, PriceUsd = 9, PriceEur = 9, Skus = [new() { Code = "I-9" }] };
+        var older = Was("acme/blue", "Blue", "Sized", "B1", ean: Ean) with { FirstSeen = Today, Url = "https://a/9", ImageUrl = "https://a/9.png", PriceGbp = 9, PriceUsd = 9, PriceEur = 9, Skus = [new() { Code = "I-9" }] };
         Assert.Equal(added, Text(new() { Upstream = [Red, Blue], Enrich = Enriched(Facts(Ean, "")), Published = [older] }));
         // Where both speak the addition counts, but what the pot holds and whether it is sold are what the maker says now.
         const string Other = "ean: '9900000000035', itemNumber: I-9, imageUrl: https://a/9.png, priceGbp: 9, priceUsd: 9, priceEur: 9, supersededBy: None|Base, source: store-one, sourceUrl: https://b";
@@ -408,10 +409,22 @@ public class ListedBrandTests
     {
         var published = Was("acme/red", "Red", code: "A1", ean: "9900000000011") with
         {
-            AdditionalEans = ["9900000000028"], ImageUrl = "https://a/1.png", PriceGbp = 1, PriceUsd = 2, PriceEur = 3, PriceCad = 4, Skus = [new() { Code = "I-1" }],
+            AdditionalEans = ["9900000000028"], Url = "https://a/red", ImageUrl = "https://a/1.png", PriceGbp = 1, PriceUsd = 2, PriceEur = 3, PriceCad = 4, Skus = [new() { Code = "I-1" }],
             Details = Was("", "").Details with { Hex = "#010203", HexBasis = HexBasis.Chart, WeightG = 30, Container = Container.Jar },
         };
-        Assert.Equal(Yaml.Write(published), Yaml.Write(new Small { Additions = "[{name: Red, set: Base, productCode: A1, source: mfr-acme, sourceUrl: https://a}]", Published = [published] }.Paint));
+        Assert.Equal(Yaml.Write(published), Yaml.Write(new Small { Additions = "[{name: Red, set: Base, productCode: A1, source: the-list, sourceUrl: https://a}]", Published = [published] }.Paint));
+    }
+
+    [Theory]
+    [InlineData("mfr-acme", "https://a/red")]
+    [InlineData("mfr-acme+store-one", "https://a/red")]
+    [InlineData("the-list", null)]
+    [InlineData("store-one", null)]
+    public void Only_a_page_of_the_maker_is_the_page_of_a_paint(string source, string? page)
+    {
+        var facts = $"source: {source}, sourceUrl: https://a/red";
+        Assert.Equal(page, new Small { Additions = $"[{{name: Red, set: Base, {facts}}}]" }.Paint.Url);
+        Assert.Equal(page, new Small { Upstream = ["Red|A1|Base|#FF0000"], Enrich = $"{{Red|Base: {{{facts}}}}}" }.Paint.Url);
     }
 
     [Theory]

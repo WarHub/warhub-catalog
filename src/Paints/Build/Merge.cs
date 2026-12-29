@@ -20,6 +20,7 @@ internal static class Merge
         Ean = fresh.Ean ?? published.Ean,
         AdditionalEans = Others(fresh.Ean ?? published.Ean, [published.Ean, .. fresh.AdditionalEans, .. published.AdditionalEans]),
         Skus = fresh.Skus.Count > 0 ? fresh.Skus : published.Skus,
+        Url = fresh.Url ?? published.Url,
         ImageUrl = fresh.ImageUrl ?? published.ImageUrl,
         Details = fresh.Details.ColouredBy(published.Details).Holding(NetContents.Of(fresh.Details).Over(NetContents.Of(published.Details))),
     };

@@ -62,9 +62,7 @@ internal sealed class BrandReading
         get
         {
             var file = Rules.Barcodes?.StoresOf ?? Slug;
-            var trusted = (inputs.StoreSources.GetValueOrDefault(file)?.Stores ?? []).Select(shop => shop.Id).ToList();
-            return (inputs.Stores.GetValueOrDefault(file)?.Items ?? []).OrderBy(item => trusted.Contains(item.Store) ? trusted.IndexOf(item.Store) : trusted.Count)
-                .Select(item => item with { Ean = Barcode.Canonical(item.Ean) ?? item.Ean });
+            return ShopPages.InOrder(inputs.Stores.GetValueOrDefault(file)?.Items ?? [], inputs.StoreSources.GetValueOrDefault(file)).Select(item => item with { Ean = Barcode.Canonical(item.Ean) ?? item.Ean });
         }
     }
 
