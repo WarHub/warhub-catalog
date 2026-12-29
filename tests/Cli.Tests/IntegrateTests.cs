@@ -59,7 +59,7 @@ public sealed class IntegrateTests : IDisposable
     [Fact]
     public void After_a_merge_there_is_no_branch_and_an_only_job_has_no_folder_of_its_own()
     {
-        repository.Write("evidence/products/shop/cursor.yaml", "last_run_date: '2026-01-01'\n");
+        repository.Write("evidence/products/shop/cursor.yaml", "pages: '2026-01-01'\n");
         Job(".", "shop", "");
         var night = Integrate("origin/bot");
         Assert.Contains("### Sources carried over: none", night.Body, StringComparison.Ordinal);

@@ -121,7 +121,7 @@ Such a trial does everything but push and release: it uploads what it would have
 | folder | holds |
 |---|---|
 | `src/`, `tests/` | the program and its tests; [AGENTS.md](AGENTS.md) says what each project does |
-| `data/evidence/` | what each source said when it was last read. In `observations.jsonl` the first line says when that was and how many rows it brought, and each other line is one item; a row that was not in the last reading has a `lastSeen` of its own |
+| `data/evidence/` | what each source said when it was last read. In `observations.jsonl` the first line says when that was and how many rows the last full reading brought, and each other line is one item; a row that was not in the last reading has a `lastSeen` of its own |
 | `data/snapshots/` | an extract of Games Workshop's trade files, because their old versions vanish from the web |
 | `data/catalog/sources/` | the sources: address, reader, pace, schedule |
 | `data/catalog/taxonomy/`, `mappings/` | makers, games, armies and categories, and what the shops call them |

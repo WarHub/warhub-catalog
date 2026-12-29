@@ -94,7 +94,7 @@ public class YamlTests
     public void A_dense_file_has_short_lists_and_maps_on_one_line()
     {
         const string Dense = """
-            codes: ['a, b', '1', 'x: y', http://a.b/c, '{', '-', '', it's]
+            codes: ['a, b', '1', 'x: y', http://a.b/c, '{', '-', '', it's, ':e', 'a?b']
             notes: {it's: a, 'a,b': '[', c: d}
             boxes:
               - {name: one}

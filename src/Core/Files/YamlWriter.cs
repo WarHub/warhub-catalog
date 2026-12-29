@@ -17,8 +17,8 @@ internal static partial class YamlWriter
     /// <summary>What a dense file has on one line at the most, the key not counted.</summary>
     private const int LongestLine = 120;
 
-    /// <summary>They end a plain text inside <c>[...]</c> and <c>{...}</c>.</summary>
-    private static readonly SearchValues<char> Dividers = SearchValues.Create(",[]{}");
+    /// <summary>They end a plain text inside <c>[...]</c> and <c>{...}</c>, the question mark for readers of YAML 1.1.</summary>
+    private static readonly SearchValues<char> Dividers = SearchValues.Create(",[]{}?");
 
     /// <param name="dense">A list or map that holds no other, and is short enough, stands on one line.</param>
     public static string Write(ReadOnlySpan<byte> json, bool dense = false)
@@ -146,7 +146,8 @@ internal static partial class YamlWriter
         if (value.Contains('\n', StringComparison.Ordinal) || Unprintable().IsMatch(value)) return DoubleQuoted(value);
         // YamlDotNet does not find the end of a plain key with " *" in it.
         var isMisread = isKey && value.Contains(" *", StringComparison.Ordinal);
-        var isDivider = isOnOneLine && value.AsSpan().ContainsAny(Dividers);
+        // A colon behind a quoted text makes that text a key.
+        var isDivider = isOnOneLine && (value is [':', ..] || value.AsSpan().ContainsAny(Dividers));
         if (value.Length > 0 && !isMisread && !isDivider && !NotPlain().IsMatch(value) && !NotText().IsMatch(value)) return value;
         return $"'{value.Replace("'", "''", StringComparison.Ordinal)}'";
     }

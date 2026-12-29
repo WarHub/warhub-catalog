@@ -84,10 +84,10 @@ public sealed class AcquireTests : IDisposable
     [Fact]
     public void A_failed_source_is_handed_on_too()
     {
-        repository.Write(Cursor, "last_run_date: '2026-01-01'\n");
+        repository.Write(Cursor, "pages: '2026-01-01'\n");
         repository.Delete("../tape/net/bodies/end");
         Assert.Equal(1, repository.Warhub("acquire --source net --budget 0 --replay @tape --artifact @part").Code);
-        Assert.Equal("last_run_date: '2026-01-01'\n", repository.Read($"../part/{Cursor}"));
+        Assert.Equal("pages: '2026-01-01'\n", repository.Read($"../part/{Cursor}"));
         Assert.Contains("error", repository.Read($"../part/{Health}"), StringComparison.Ordinal);
     }
 }
