@@ -7,8 +7,8 @@
 #
 # Its sheet for crackle medium names Fine Crackle Medium (51070) too. That bottle says FolkArt, so it stands there.
 #
-# A colour in several sizes is one paint, with the number of the smallest bottle. The paints are seen through, so they have no
-# colour here: what the shop shows is the paint on glass, before a light ground.
+# A colour in several sizes is one paint, with the number of the smallest bottle. The paints are seen through: their
+# colour is that over white, read from the shop's pictures of a painted pane (`imageUrl`, data/paints/swatch-sources.yaml).
 gallery-glass:
   source: gallery-glass-shop
   lists:
@@ -30,39 +30,39 @@ gallery-glass:
   ranges:
     - set: Stained Glass Effect Paint
       paints:
-        '19691': {name: Ruby Red}
-        '19692': {name: Bright White}
-        '19693': {name: Crystal Clear}
-        '19694': {name: Magenta Rose}
-        '19695': {name: Frost Root Beer}
-        '19696': {name: Holiday Berry}
-        '19697': {name: Lavender}
-        '19706': {name: Amethyst}
-        '19709': {name: Emerald Green}
-        '19710': {name: Lime Green}
-        '19711': {name: Rosy Pink}
-        '19712': {name: Amber}
-        '19713': {name: Cocoa Brown}
-        '19714': {name: Violet}
-        '19715': {name: White Pearl}
-        '19716': {name: Kelly Green}
-        '19719': {name: Royal Blue}
-        '19724': {name: Frost Clear}
-        '19729': {name: Snow White}
-        '19731': {name: Citrus Yellow}
-        '19732': {name: Turquoise}
-        '19738': {name: Pumpkin Orange}
-        '19775': {name: Black Onyx}
-        '19776': {name: Blue Diamond}
-        '19777': {name: Real Red}
-        '19778': {name: Jet Black}
-        '19779': {name: Sunny Yellow}
-        '19780': {name: Ivy Green}
-        '19781': {name: Aqua}
-        '19782': {name: Peach Tea}
-        '20032': {name: Sunflower}
-        '20042': {name: Deep Blue}
-        '20043': {name: Purple}
+        '19691': {name: Ruby Red, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19691.png}
+        '19692': {name: Bright White, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19692.png}
+        '19693': {name: Crystal Clear, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19693.png}
+        '19694': {name: Magenta Rose, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19694.png}
+        '19695': {name: Frost Root Beer, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19695.png}
+        '19696': {name: Holiday Berry, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19696.png}
+        '19697': {name: Lavender, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19697.png}
+        '19706': {name: Amethyst, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19706.png}
+        '19709': {name: Emerald Green, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19709.png}
+        '19710': {name: Lime Green, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19710.png}
+        '19711': {name: Rosy Pink, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19711.png}
+        '19712': {name: Amber, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19712.png}
+        '19713': {name: Cocoa Brown, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19713.png}
+        '19714': {name: Violet, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19714.png}
+        '19715': {name: White Pearl, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19715.png}
+        '19716': {name: Kelly Green, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19716.png}
+        '19719': {name: Royal Blue, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19719.png}
+        '19724': {name: Frost Clear, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19724.png}
+        '19729': {name: Snow White, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19729.png}
+        '19731': {name: Citrus Yellow, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19731.png}
+        '19732': {name: Turquoise, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19732.png}
+        '19738': {name: Pumpkin Orange, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19738.png}
+        '19775': {name: Black Onyx, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19775.png}
+        '19776': {name: Blue Diamond, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19776.png}
+        '19777': {name: Real Red, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19777.png}
+        '19778': {name: Jet Black, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19778.png}
+        '19779': {name: Sunny Yellow, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19779.png}
+        '19780': {name: Ivy Green, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19780.png}
+        '19781': {name: Aqua, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19781.png}
+        '19782': {name: Peach Tea, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19782.png}
+        '20032': {name: Sunflower, imageUrl: https://plaidonline.com/media/catalog/product/2/0/20032.png}
+        '20042': {name: Deep Blue, imageUrl: https://plaidonline.com/media/catalog/product/2/0/20042.png}
+        '20043': {name: Purple, imageUrl: https://plaidonline.com/media/catalog/product/2/0/20043.png}
     - set: Stained Glass Effect Paint
       status: discontinued
       paints:
@@ -79,18 +79,18 @@ gallery-glass:
         '20045': {name: Glitter Silver}
     - set: Metallic Stained Glass Effect Paint
       paints:
-        '19677': {name: Gold}
-        '19680': {name: Platinum}
+        '19677': {name: Gold, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19677.png}
+        '19680': {name: Platinum, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19680.png}
     - set: Metallic Stained Glass Effect Paint
       status: discontinued
       paints:
         '19679': {name: Rose Gold}
     - set: Shimmer Stained Glass Effect Paint
       paints:
-        '19684': {name: Aqua}
-        '19686': {name: Red}
-        '19687': {name: Hologram}
-        '19689': {name: Green}
+        '19684': {name: Aqua, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19684.png}
+        '19686': {name: Red, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19686.png}
+        '19687': {name: Hologram, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19687.png}
+        '19689': {name: Green, imageUrl: https://plaidonline.com/media/catalog/product/1/9/19689.png}
     - set: Confetti Stained Glass Effect Paint
       status: discontinued
       paints:

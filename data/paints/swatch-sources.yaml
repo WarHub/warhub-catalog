@@ -3371,21 +3371,352 @@ ranger-ink:
     - { id: colour-list, type: stated, source: ranger-ink-site }
 # Plaid's own brands. Their lists hold what was measured in the maker's flat pictures of a paint.
 apple-barrel:
+  # A flat apple in the colour of each paint, and a drawn stroke for each pen. The gold and silver pens have a drawn shine, the same
+  # on all of a kind: read where the drawing is even.
   charts:
     - {id: colour-list, type: stated, source: apple-barrel-shop}
+    - id: colors
+      type: item-image
+      set: Colors
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.4, y0: 0.4, x1: 0.6, y1: 0.6 }]
+    - id: gloss
+      type: item-image
+      set: Gloss
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.4, y0: 0.4, x1: 0.6, y1: 0.6 }]
+    - id: oil-based-paint-pen-chisel-tip
+      type: item-image
+      set: Oil-Based Paint Pen Chisel Tip
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.3, y0: 0.3, x1: 0.35, y1: 0.36 }]
+    - id: oil-based-paint-pen-medium-tip
+      type: item-image
+      set: Oil-Based Paint Pen Medium Tip
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      skipCodes: ['6077']
+      regions: [{ x0: 0.3, y0: 0.3, x1: 0.35, y1: 0.36 }]
+    - id: oil-based-paint-pen-fine-tip
+      type: item-image
+      set: Oil-Based Paint Pen Fine Tip
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.3, y0: 0.3, x1: 0.35, y1: 0.36 }]
+    - id: oil-based-paint-pen-ultra-fine-tip
+      type: item-image
+      set: Oil-Based Paint Pen Ultra Fine Tip
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.3, y0: 0.3, x1: 0.35, y1: 0.36 }]
+    - id: water-based-paint-pen-chisel-tip
+      type: item-image
+      set: Water-Based Paint Pen Chisel Tip
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.22, y0: 0.3, x1: 0.27, y1: 0.36 }]
+    - id: water-based-paint-pen-medium-tip
+      type: item-image
+      set: Water-Based Paint Pen Medium Tip
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.22, y0: 0.3, x1: 0.27, y1: 0.36 }]
+    - id: water-based-paint-pen-fine-tip
+      type: item-image
+      set: Water-Based Paint Pen Fine Tip
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.22, y0: 0.3, x1: 0.27, y1: 0.36 }]
+    - id: water-based-paint-pen-ultra-fine-tip
+      type: item-image
+      set: Water-Based Paint Pen Ultra Fine Tip
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.22, y0: 0.3, x1: 0.27, y1: 0.36 }]
 folkart:
+  # The shop has a small photograph for each paint: something that is painted with it, a brush stroke or a heap of the paint. Each
+  # range has its own object and so its own region. Of the glitters it is the middle of all their grains.
+  # Not here: Glow-in-the-Dark, Super Glow, Invisible Glow and Neon Blacklight, shown glowing in the dark; Drizzle and Terrazzo Flakes,
+  # which have several colours; the waxes, shown over a green moulding.
   charts:
     - {id: colour-list, type: stated, source: folkart-shop}
+    # Painted balls, the shine and the shadow on them.
+    - id: metallics
+      type: item-image
+      set: Metallics
+      urlPrefix: https://plaidonline.com/
+      showsSheen: true
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.2, y0: 0.2, x1: 0.8, y1: 0.8 }]
+    - id: multi-surface-metallic
+      type: item-image
+      set: Multi-Surface Metallic
+      urlPrefix: https://plaidonline.com/
+      showsSheen: true
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.2, y0: 0.4, x1: 0.65, y1: 0.7 }]
+    - id: multi-surface-pearl
+      type: item-image
+      set: Multi-Surface Pearl
+      urlPrefix: https://plaidonline.com/
+      showsSheen: true
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.2, y0: 0.4, x1: 0.65, y1: 0.7 }]
+    - id: perle
+      type: item-image
+      set: Perle
+      urlPrefix: https://plaidonline.com/
+      showsSheen: true
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.2, y0: 0.2, x1: 0.8, y1: 0.8 }]
+    # A painted dish: its flat ground and the four sides.
+    - id: radiant-metallic
+      type: item-image
+      set: Radiant Metallic
+      urlPrefix: https://plaidonline.com/
+      showsSheen: true
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.14, y0: 0.12, x1: 0.86, y1: 0.88 }]
+    - id: sugar-metallic
+      type: item-image
+      set: Sugar Metallic
+      urlPrefix: https://plaidonline.com/
+      showsSheen: true
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.28, y0: 0.45, x1: 0.72, y1: 0.88 }]
+    - id: treasure-gold
+      type: item-image
+      set: Treasure Gold
+      urlPrefix: https://plaidonline.com/
+      showsSheen: true
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.2, y0: 0.2, x1: 0.8, y1: 0.8 }]
+    # The ball from the front. The hues at its edge are not told.
+    - id: color-shift
+      type: item-image
+      set: Color Shift
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+    # The left half, in daylight.
+    - id: color-shift-blacklight
+      type: item-image
+      set: Color Shift Blacklight
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.15, y0: 0.35, x1: 0.45, y1: 0.75 }]
+    - id: dragonfly-glaze
+      type: item-image
+      set: Dragonfly Glaze
+      urlPrefix: https://plaidonline.com/
+      maxSpread: 90
+      rejectBackdrop: false
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+    - id: extreme-glitter
+      type: item-image
+      set: Extreme Glitter
+      urlPrefix: https://plaidonline.com/
+      maxSpread: 90
+      rejectBackdrop: false
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+    - id: glitter-glitz
+      type: item-image
+      set: Glitter Glitz
+      urlPrefix: https://plaidonline.com/
+      maxSpread: 110
+      rejectBackdrop: false
+      regions: [{ x0: 0.05, y0: 0.05, x1: 0.95, y1: 0.95 }]
+    - id: glitterific
+      type: item-image
+      set: Glitterific
+      urlPrefix: https://plaidonline.com/
+      maxSpread: 110
+      rejectBackdrop: false
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+    - id: glitterific-fine
+      type: item-image
+      set: Glitterific Fine
+      urlPrefix: https://plaidonline.com/
+      maxSpread: 90
+      rejectBackdrop: false
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+    - id: glitterific-pastels
+      type: item-image
+      set: Glitterific Pastels
+      urlPrefix: https://plaidonline.com/
+      maxSpread: 90
+      rejectBackdrop: false
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+    - id: glitterific-pop
+      type: item-image
+      set: Glitterific POP
+      urlPrefix: https://plaidonline.com/
+      maxSpread: 110
+      rejectBackdrop: false
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+    - id: multi-surface-glitter
+      type: item-image
+      set: Multi-Surface Glitter
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.3, y0: 0.4, x1: 0.6, y1: 0.7 }]
+    - id: multi-surface-neon-glow
+      type: item-image
+      set: Multi-Surface Neon Glow
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.3, y0: 0.45, x1: 0.55, y1: 0.65 }]
+    - id: acrylic-colors
+      type: item-image
+      set: Acrylic Colors
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.3, y0: 0.55, x1: 0.7, y1: 0.8 }]
+    - id: multi-surface-satin
+      type: item-image
+      set: Multi-Surface Satin
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.4, y0: 0.4, x1: 0.6, y1: 0.6 }]
+    - id: enamels
+      type: item-image
+      set: Enamels
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.4, y0: 0.4, x1: 0.6, y1: 0.6 }]
+    - id: glossy
+      type: item-image
+      set: Glossy
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.3, y0: 0.3, x1: 0.7, y1: 0.7 }]
+    # A moulding with worn edges: the first plain place of it.
+    - id: home-decor-chalk
+      type: item-image
+      set: Home Decor Chalk
+      urlPrefix: https://plaidonline.com/
+      maxSpread: 24
+      rejectBackdrop: false
+      regions: [{ x0: 0.03, y0: 0.36, x1: 0.17, y1: 0.5 }, { x0: 0.03, y0: 0.72, x1: 0.2, y1: 0.8 }, { x0: 0.35, y0: 0.62, x1: 0.6, y1: 0.7 }]
+    - id: flat-ultra-matte
+      type: item-image
+      set: Flat Ultra Matte
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.3, y0: 0.4, x1: 0.7, y1: 0.7 }]
+    - id: murano-glass-paint
+      type: item-image
+      set: Murano Glass Paint
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.3, y0: 0.3, x1: 0.7, y1: 0.65 }]
+    - id: one-decor
+      type: item-image
+      set: One Décor
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.4, y0: 0.4, x1: 0.6, y1: 0.6 }]
+    - id: one-decor-gloss
+      type: item-image
+      set: One Décor Gloss
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.35, y0: 0.62, x1: 0.6, y1: 0.85 }]
+    - id: outdoor-acrylic-colors
+      type: item-image
+      set: Outdoor Acrylic Colors
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.33, y0: 0.62, x1: 0.43, y1: 0.8 }]
+    - id: paint-for-plastic
+      type: item-image
+      set: Paint for Plastic
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.4, y0: 0.5, x1: 0.6, y1: 0.7 }]
+    - id: super-thick
+      type: item-image
+      set: Super Thick
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.4, y0: 0.4, x1: 0.6, y1: 0.6 }]
+    - id: terra-cotta
+      type: item-image
+      set: Terra Cotta
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.4, y0: 0.5, x1: 0.6, y1: 0.7 }]
+    - id: dots
+      type: item-image
+      set: Dots
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.4, y0: 0.4, x1: 0.6, y1: 0.6 }]
+    - id: shiny
+      type: item-image
+      set: Shiny
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.4, y0: 0.4, x1: 0.6, y1: 0.6 }]
+    # The upper edge, where most paint is.
+    - id: watercolor-gelz
+      type: item-image
+      set: Watercolor Gelz
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.25, y0: 0.1, x1: 0.75, y1: 0.25 }]
 martha-stewart:
+  # The shop shows a round field of each paint. That of the metallic and pearl paints has a drawn shine, the same on all of them.
   charts:
     - {id: colour-list, type: stated, source: martha-stewart-shop}
+    - id: multi-surface-metallic
+      type: item-image
+      set: Multi-Surface Metallic
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.2, y0: 0.4, x1: 0.65, y1: 0.7 }]
+    - id: multi-surface-pearl
+      type: item-image
+      set: Multi-Surface Pearl
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.2, y0: 0.4, x1: 0.65, y1: 0.7 }]
+    - id: multi-surface-glitter
+      type: item-image
+      set: Multi-Surface Glitter
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.3, y0: 0.4, x1: 0.6, y1: 0.7 }]
+    - id: multi-surface-satin
+      type: item-image
+      set: Multi-Surface Satin
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.4, y0: 0.4, x1: 0.6, y1: 0.6 }]
 waverly-inspirations:
   # Super Premium Semi-Gloss only: a page of Plaid's shop as a post of 2017 shows it.
   charts:
     - {id: colour-list, type: stated, source: waverly-inspirations-lists}
 fabric-creations:
+  # The metallic inks have a drawn shine: the colour is that of its middle.
   charts:
     - {id: colour-list, type: stated, source: fabric-creations-shop}
+    - id: soft-fabric-inks
+      type: item-image
+      set: Soft Fabric Inks
+      urlPrefix: https://plaidonline.com/
+      rejectBackdrop: false
+      regions: [{ x0: 0.4, y0: 0.4, x1: 0.6, y1: 0.6 }]
 delta-ceramcoat:
   charts:
     - {id: colour-list, type: stated, source: delta-ceramcoat-lists}
@@ -3498,6 +3829,14 @@ delta-ceramcoat:
                '2072', '2585', '2006', '2053', '2023', '2109', '2425', '2424', '2022', '2453',
                '2657', '2090', '2440', '2057', '2452', '2543', '2542', '2436', '2512']
       sample: *delta
+    # A flower in Plaid's shop that is painted with the glitter: the middle of all its grains.
+    - id: glitter-explosion
+      type: item-image
+      set: Glitter Explosion
+      urlPrefix: https://plaidonline.com/
+      maxSpread: 110
+      rejectBackdrop: false
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
 montana-cans:
   # The shop states the colours as numbers. WHITE, which has ended, has a bar of its colour on the maker's chart; the bar of
   # its silver is a gradient and is left out.
@@ -5816,3 +6155,28 @@ duncan:
         Rich Peach: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-183.jpg
         Light Umber: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-212.jpg
         Medium Taupe: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-192-2.jpg
+gallery-glass:
+  # A pane of each colour, on white, with the same relief in all of a range: so it gives no sheen. The leadings are shown as empty frames, so they are left out.
+  charts:
+    - {id: colour-list, type: stated, source: gallery-glass-shop}
+    - id: stained-glass-effect-paint
+      type: item-image
+      set: Stained Glass Effect Paint
+      urlPrefix: https://plaidonline.com/
+      maxSpread: 90
+      rejectBackdrop: false
+      regions: [{ x0: 0.3, y0: 0.35, x1: 0.7, y1: 0.65 }]
+    - id: shimmer-stained-glass-effect-paint
+      type: item-image
+      set: Shimmer Stained Glass Effect Paint
+      urlPrefix: https://plaidonline.com/
+      maxSpread: 90
+      rejectBackdrop: false
+      regions: [{ x0: 0.3, y0: 0.35, x1: 0.7, y1: 0.65 }]
+    - id: metallic-stained-glass-effect-paint
+      type: item-image
+      set: Metallic Stained Glass Effect Paint
+      urlPrefix: https://plaidonline.com/
+      maxSpread: 90
+      rejectBackdrop: false
+      regions: [{ x0: 0.25, y0: 0.3, x1: 0.75, y1: 0.7 }]
