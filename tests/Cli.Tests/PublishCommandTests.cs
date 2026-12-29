@@ -39,6 +39,14 @@ public sealed class PublishCommandTests : IDisposable
     }
 
     [Fact]
+    public void A_boxed_set_names_its_paints_by_their_ids()
+    {
+        Assert.Equal(0, repository.Warhub("publish --out @dist").Code);
+        var set = JsonDocument.Parse(repository.Read("../dist/set-contents.json")!).RootElement.GetProperty("sets").GetProperty("iron/1005");
+        Assert.Equal("""[{"paintId":"acme/red","ref":"A1"}]""", set.GetProperty("members").GetRawText());
+    }
+
+    [Fact]
     public void A_game_or_a_brand_that_is_gone_leaves_no_file_behind()
     {
         repository.Write("../dist/products/by-system/gone.json", "{}");
@@ -51,7 +59,7 @@ public sealed class PublishCommandTests : IDisposable
     [Fact]
     public void What_is_refused_is_not_written()
     {
-        repository.Write("catalog/set-contents/iron.yaml", repository.Read("catalog/set-contents/iron.yaml") + "other: {}\n");
+        repository.Change("paints/brands/acme.yaml", "id: acme/red", "id: acme/Red");
         Assert.Equal(1, repository.Warhub("publish --out @dist").Code);
         Assert.False(Directory.Exists(repository.Beside("dist")));
     }

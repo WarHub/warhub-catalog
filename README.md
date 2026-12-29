@@ -75,7 +75,7 @@ data/evidence/                              what each source says, unchanged
 data/catalog/products/                      the products
 data/paints/rosters/                        Games Workshop's paints, one row per release
     |  warhub paints
-data/paints/brands/, equivalences.yaml      the paints
+data/paints/brands/                         the paints
     |  warhub publish
 dist/                                       the release
 ```
@@ -96,7 +96,9 @@ and nothing decides, it guesses nothing and writes the case to `data/review/`.
 `paints` starts from the paint archive in `data/paints/brands/` and adds what is new. It never drops a paint.
 [data/paints/README.md](data/paints/README.md) says where names, colours, sizes and barcodes come from.
 
-`publish` joins both halves by barcode and writes the JSON files and the database.
+`publish` joins both halves by barcode, finds the paints of each boxed set and the paints that look alike, and
+writes the JSON files and the database. What follows from the committed files alone is made here and never
+stored.
 
 ### What runs by itself
 
@@ -125,7 +127,6 @@ Such a trial does everything but push and release: it uploads what it would have
 | `data/catalog/taxonomy/`, `mappings/` | makers, games, armies and categories, and what the shops call them |
 | `data/catalog/*.yaml` | what people decided about products |
 | `data/catalog/products/` | the products, a file per maker, or several for a big one |
-| `data/catalog/set-contents/` | the paints in each boxed set |
 | `data/paints/` | the paint half, with a [README](data/paints/README.md) of its own |
 | `data/review/` | what the commands could not decide, for people to look at |
 | `data/state/` | how the last runs went |

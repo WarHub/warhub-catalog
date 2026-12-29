@@ -169,7 +169,8 @@ read again. If no shop lists it, a new source has to: see [the README](../README
 ## Boxed sets of paints
 
 All three are parts of [data/catalog/set-refs.yaml](../data/catalog/set-refs.yaml). They mend what stands under
-`unresolved` in `data/catalog/set-contents/`. Run `warhub paints` after a change.
+`unresolved` in the published `set-contents.json`. To see it after a change, run `warhub publish` and read
+`dist/set-contents.json`.
 
 ### The maker misprinted a code or name in the list of the box
 

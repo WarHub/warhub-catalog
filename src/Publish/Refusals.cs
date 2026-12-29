@@ -19,7 +19,6 @@ public static partial class Refusals
         .. inputs.Brands.SelectMany(Ids),
         .. inputs.Brands.SelectMany(brand => brand.Paints.SelectMany(paint => FaultsOf(paint).Select(fault => Fault(brand, $"{paint.Id}: {fault}")))),
         .. Succession(inputs.Brands),
-        .. inputs.SetContents.SelectMany(file => Counts(file.Key, file.Value)),
     ];
 
     private static IEnumerable<Problem> UnknownWords(Product product, Taxonomy words) =>
@@ -84,16 +83,6 @@ public static partial class Refusals
             foreach (var old in paint.Supersedes.Where(old => !saidByOld.Contains((old, paint.Id)))) yield return Fault(brand, $"{paint.Id}: no paint {old} names it in supersededBy");
             if (paint.SupersededBy == paint.Id) yield return Fault(brand, $"{paint.Id}: it supersedes itself");
         }
-    }
-
-    /// <summary>A file that was cut short or edited by hand no longer holds what it says it holds.</summary>
-    private static IEnumerable<Problem> Counts(string maker, SetContentsFile file)
-    {
-        var members = file.Sets.Values.SelectMany(set => set.Members).ToList();
-        var unresolved = file.Sets.Values.Sum(set => set.Unresolved.Count);
-        var held = new SetCounts(file.Sets.Count, members.Count + unresolved, members.Count, unresolved, members.Count(member => member.Quantity is not null));
-        if (held != file.Counts) yield return new($"data/{DataFolder.SetContentsFolder}/{maker}.yaml", null,
-            $"its counts are not those of what it holds: {held.Sets} sets, {held.Refs} refs, {held.Members} members, {held.Unresolved} unresolved, {held.Quantified} quantified");
     }
 
     private static Problem Fault(BrandFile brand, string message) => new($"data/{DataFolder.BrandsFolder}/{brand.BrandSlug}.yaml", null, message);

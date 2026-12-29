@@ -284,9 +284,7 @@ public sealed class CheckTests : IDisposable
 
     [Theory]
     [InlineData(Brand, "name: Red", "name: Rot", true)]
-    [InlineData("paints/manifest.yaml", "Acme", "Akme", true)]
     [InlineData("paints/rosters/warhammer-colour.yaml", "name: Orange", "name: Amber", true)]
-    [InlineData("catalog/set-contents/iron.yaml", "ref: A1", "ref: A2", false)]
     [InlineData("paints/brands/warhammer-colour.yaml", "volumeMl: 12", "volumeMl: 13", false)]
     public void A_file_that_was_changed_by_hand_is_told_and_stops_only_whom_can_mend_it(string file, string old, string text, bool stops)
     {

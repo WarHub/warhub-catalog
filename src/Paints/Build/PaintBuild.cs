@@ -32,10 +32,6 @@ public static class PaintBuild
             .Concat(decided.Except(makers, StringComparer.Ordinal).Select(slug => new Problem("data/paints/overrides.yaml", null, $"'{slug}' has no file in data/paints/makers")));
     }
 
-    /// <summary>The list of the brands, for <c>paints/manifest.yaml</c>.</summary>
-    public static PaintManifest ManifestOf(IEnumerable<BrandFile> brands) => new("1.0.0.0", "Arcturus5404/miniature-paints",
-        [.. brands.Select(brand => new ManifestBrand(brand.Brand, brand.BrandSlug, brand.Paints.Any(paint => paint.ProductCode is not null)))]);
-
     /// <summary>Null for a brand that no source names and that was never published.</summary>
     private static BrandFile? Build(Brand brand, Liveness? liveness, DateOnly today)
     {

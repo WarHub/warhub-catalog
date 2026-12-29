@@ -13,7 +13,7 @@
     "gitCommit": { "type": "string" },
     "counts": {
       "type": "object",
-      "description": "sets (boxed sets published), refs (every item the sources list), members (refs resolved to a paint id), paints (distinct paints reachable through it), unresolved (refs carrying a reason instead of a paint), unresolvedAtPublish (the subset of those refused by this build rather than upstream -- normally 0; a non-zero value means the paint catalog and the relation were built from different data). members + unresolved == refs always.",
+      "description": "sets (boxed sets published), refs (every item the sources list), members (refs resolved to a paint id), paints (distinct paints reachable through it), unresolved (refs carrying a reason instead of a paint), unresolvedAtPublish (always 0: the sets are worked out from the same paint catalog that is published). members + unresolved == refs always.",
       "additionalProperties": { "type": "integer" }
     },
     "source": { "$ref": "#/$defs/source" },

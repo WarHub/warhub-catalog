@@ -14,7 +14,7 @@ internal static class PaintsCommand
             Description = "a clone of Arcturus5404/miniature-paints, from which the lists in data/paints/arcturus are taken again first",
         };
         var body = new Option<FileInfo?>("--body") { Description = "where to write what a reviewer should see, as Markdown" };
-        var command = new Command("paints", "makes the paint catalog: brands, equivalences and the paints of boxed sets") { upstream, body };
+        var command = new Command("paints", "makes the paint catalog") { upstream, body };
         command.SetAction(result => Run(
             new DataFolder(result.GetRequiredValue(data).FullName),
             result.GetValue(today),
@@ -32,20 +32,17 @@ internal static class PaintsCommand
         var review = new Review();
         var catalog = PaintBuild.Run(inputs, today, review);
         DataException.ThrowIfAny(catalog.Problems);
-        var equivalences = Equivalences.Run(catalog.Brands, inputs.Makers);
         var sets = BoxedSets.Run(data.Products, catalog.Brands, inputs.Makers, data.SetRefs, review);
 
         output.AddHarvest(harvest);
         output.AddBrands(catalog.Brands);
-        output.AddEquivalences(equivalences, catalog.Brands);
         output.Yaml(DataFolder.PaintLivenessFile, catalog.Liveness);
-        output.AddSetContents(sets);
         var changed = output.Save();
         Program.TellWorkflow("push=true");
 
         var guard = BarcodeGuard.Compare(new([], inputs.Archive), new(data.Products, catalog.Brands), data.WithdrawnEans);
-        var summary = $"{catalog.Brands.Sum(brand => brand.Paints.Count)} paints of {catalog.Brands.Count} brands, {equivalences.TotalEntries} with an equivalent, "
-            + $"{sets.Values.Sum(file => file.Counts.Members)} members of {sets.Values.Sum(file => file.Counts.Sets)} boxed sets; {changed} files changed";
+        var summary = $"{catalog.Brands.Sum(brand => brand.Paints.Count)} paints of {catalog.Brands.Count} brands; {changed} files changed; "
+            + $"{sets.Count} boxed sets hold {sets.Values.Sum(set => set.Members.Count)} of them, and {sets.Values.Sum(set => set.Unresolved.Count)} that were not found";
         foreach (var notice in review.Notices) console.WriteLine(notice);
         console.WriteLine(summary);
         console.Write(guard.ToMarkdown());

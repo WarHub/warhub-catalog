@@ -41,8 +41,7 @@ public static class Check
     /// <summary>What the stages make of it, and whether readers can have it.</summary>
     private static readonly Comparison[] Comparisons =
     [
-        CompareProducts, CompareRosters, CompareHarvest, CompareBrands, CompareEquivalences,
-        (data, _, _) => Publisher.CheckedDocuments(PublishedCatalog.Of(PublishInputs.From(data)), new() { Version = "0", GeneratedAt = "0", Repo = "WarHub/warhub-catalog" }),
+        CompareProducts, CompareRosters, CompareHarvest, CompareBrands, TryToPublish,
     ];
 
     /// <param name="today">What a paint gets that was not published yet.</param>
@@ -91,10 +90,6 @@ public static class Check
         if (others.Count > 0)
             found.Notices.Add(new($"data/{DataFolder.ProductsFolder}", null, $"{others.Count} products would get another category, role or size from the paint catalog of now, such as {others[0]}. The next `warhub products` writes them"));
         found.Notices.AddRange(Stale("products", files => files.AddCategorizeReport(made), data));
-        // Both bots write them, each from the other's catalog of the day before.
-        var boxes = new Review();
-        found.Notices.AddRange(Behind("products", files => files.AddSetContents(Paints.BoxedSets.Run(data.Products, data.Brands, data.PaintMakers, data.SetRefs, boxes)), data));
-        found.Notices.AddRange(boxes.Notices);
     }
 
     /// <summary>It reads shops whose evidence comes with the products, so it is a run behind after each of them.</summary>
@@ -115,9 +110,13 @@ public static class Check
         foreach (var fault in made.Problems) (behind.Exists(file => file.File == fault.File) ? found.Notices : found.Problems).Add(fault);
     }
 
-    /// <summary>They follow from the committed brands: made from others, they would be as late as those.</summary>
-    private static void CompareEquivalences(DataFolder data, DateOnly today, Findings found) =>
-        found.Problems.AddRange(Stale("paints", files => files.AddEquivalences(Equivalences.Run(data.Brands, data.PaintMakers), data.Brands), data));
+    private static void TryToPublish(DataFolder data, DateOnly today, Findings found)
+    {
+        var review = new Review();
+        var inputs = ReleaseInputs.Of(data, review);
+        found.Notices.AddRange(review.Notices);
+        Publisher.CheckedDocuments(PublishedCatalog.Of(inputs), new() { Version = "0", GeneratedAt = "0", Repo = "WarHub/warhub-catalog" });
+    }
 
     private static IEnumerable<Problem> Stale(string command, Action<OutputFiles> add, DataFolder data)
     {
