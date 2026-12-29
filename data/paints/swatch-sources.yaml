@@ -5302,8 +5302,15 @@ jumpwind:
       rejectBackdrop: false
       showsSheen: true
       regions: [{ x0: 0.725, y0: 0.46, x1: 0.8, y1: 0.64 }]
-    # Two balls for each pearl, over white and over black: the one over white. GC01 to GC07 are left out: they have their hue over
-    # black alone.
+    # Two balls for each pearl, over white and over black. GC01 to GC07 show nothing over white: their hex is what they are over
+    # black, between the two windows that the ball mirrors. That is no shift, because it takes another ground to see the other hue.
+    - id: glaze-color-over-black
+      type: item-image
+      set: Glaze Color
+      onlyCodes: [GC01, GC02, GC03, GC04, GC05, GC06, GC07]
+      rejectBackdrop: false
+      region: { x0: 0.785, y0: 0.8, x1: 0.815, y1: 0.85 }
+    # The others over white.
     - id: glaze-color
       type: item-image
       set: Glaze Color
