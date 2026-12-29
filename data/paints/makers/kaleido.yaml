@@ -52,3 +52,6 @@ harvest:
     KC010: {name: Clear Pink}
     KC011: {name: Clear Brown}
     KC012: {name: Clear Amber}
+  barcodes: # of one shop, whose article is the maker's code after GAA-
+    begin: '6975834'
+    article: '(?:GAA-)?(.+)'

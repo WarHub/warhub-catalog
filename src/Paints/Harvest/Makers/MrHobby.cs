@@ -32,17 +32,18 @@ internal static partial class MrHobby
         {
             var number = (item.Sku.StartsWith("GUNZE-", StringComparison.Ordinal) ? item.Sku["GUNZE-".Length..] : item.Sku).Replace("-", "", StringComparison.Ordinal);
             var code = Canonical(brand.Rules.Codes.GetValueOrDefault(number, number));
-            return (Item: item, Number: number, Code: code, Paint: InArchive(brand, code, site.ContainsKey(code)));
+            return (Item: item, Number: number, Code: code, Ean: Ours(item.Ean), Paint: InArchive(brand, code, site.ContainsKey(code)));
         }).ToList();
-        var holders = items.Where(row => row.Paint is not null).ToLookup(row => row.Item.Ean, row => row.Paint!, StringComparer.Ordinal);
-        foreach (var (item, number, code, paint) in items)
+        var holders = items.Where(row => row.Paint is not null && row.Ean is not null).ToLookup(row => row.Ean!, row => row.Paint!, StringComparer.Ordinal);
+        // Where a pot has a short barcode too, the one with the company's number stays the first.
+        foreach (var (item, number, code, ean, paint) in items.OrderBy(row => row.Ean is { Length: 8 }))
         {
             // The maker's list has some under the archive's code, and that one is theirs.
             var entry = added.GetValueOrDefault(code) ?? added.GetValueOrDefault(Canonical(paint?.ProductCode ?? ""));
             if (entry is null && paint is null) Refuse(site.ContainsKey(code) ? "manufacturer range not in catalog" : "store-only code (tool/finish, or a range the catalog lacks)");
-            else if (Barcode.Canonical(item.Ean)?.StartsWith("4973028", StringComparison.Ordinal) != true) Refuse($"rejected barcode {item.Ean}");
-            else if (paint is not null && CodeBarcodes.OtherWith(brand, item.Ean, paint, holders[item.Ean]) is { } other) Refuse($"rejected barcode {item.Ean}: {other.ProductCode} has it too");
-            else if (entry is not null) AddBarcode(entry, item.Ean);
+            else if (ean is null) Refuse($"rejected barcode {item.Ean}");
+            else if (paint is not null && CodeBarcodes.OtherWith(brand, ean, paint, holders[ean]) is { } other) Refuse($"rejected barcode {item.Ean}: {other.ProductCode} has it too");
+            else if (entry is not null) AddBarcode(entry, ean);
             else
             {
                 entry = brand.EntryOf(paint!);
@@ -53,12 +54,19 @@ internal static partial class MrHobby
                     SourceUrl = page.Url ?? item.Url ?? "",
                     Source = page.Url is null ? item.Store : $"mfr-mr-hobby+{item.Store}",
                 };
-                AddBarcode(entry, item.Ean);
+                AddBarcode(entry, ean);
             }
 
             void Refuse(string reason) => brand.Refuse(item.Name, number, item.Url, item.Store, reason);
         }
     }
+
+    /// <summary>
+    /// The barcode, if it can be the maker's: one with the company's number, or a short one of Japan, as small pots have. In
+    /// those the company has another number.
+    /// </summary>
+    private static string? Ours(string stated) =>
+        Barcode.Canonical(stated) is { } barcode && (barcode.StartsWith("4973028", StringComparison.Ordinal) || barcode is { Length: 8 } and ['4', '5' or '9', ..]) ? barcode : null;
 
     /// <summary>The codes on the site, each with the page of its series. A series with codes that nobody names as a paint is told.</summary>
     private static Dictionary<string, (string Code, string Url)> ReadSite(BrandReading brand, Dictionary<string, Entry> added)

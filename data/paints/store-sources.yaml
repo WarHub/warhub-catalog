@@ -94,6 +94,24 @@ dspiae:
       onPage: >-
         \\"name\\":\\"DSPIAE [^"\\]*-(?<sku>(?:XG|XPS|XSM|MK)-\d+) ?(?<name>[^"\\]*)\\",(?:(?!\\"name\\":).)*?\\"sku\\":\\"(?<ean>\d{13})\\"
 
+kaleido:
+  # The maker's shop states no barcode.
+  stores:
+    # Its article is `GAA-` and the maker's code, with which the address ends. The bottles of 210 ml (KP201) are left out.
+    # robots.txt (read 2026-12-29) asks for a Crawl-delay of 15 and keeps bots out of its carts and its accounts only.
+    - id: modeliukai
+      platform: pages
+      baseUrl: https://www.modeliukai.lt
+      rps: 0.066
+      sitemaps: &modeliukai
+        - /products.xml?locale=EN&offset=0&limit=2000
+        - /products.xml?locale=EN&offset=2000&limit=2000
+        - /products.xml?locale=EN&offset=4000&limit=2000
+        - /products.xml?locale=EN&offset=6000&limit=2000
+        - /products.xml?locale=EN&offset=8000&limit=2000
+        - /products.xml?locale=EN&offset=10000&limit=2000
+      inAddress: '/en/kaleido-colorworks-.*-(?<sku>k(?:[cm]?[0-9]|[ptv]1)[0-9]{2})$'
+
 gaianotes:
   # The maker's site and its catalogues state no barcode.
   stores:
@@ -212,6 +230,13 @@ tamiya:
       rps: 0.3
       sitemaps: [/sitemap.xml]
       urlMatches: '^/products/(?!.*uszkodz)Enamel-XF?-[0-9]'
+    # The mirror paint and its primer, which the shops before it lack. Its number is the maker's item number.
+    - id: modeliukai
+      platform: pages
+      baseUrl: https://www.modeliukai.lt
+      rps: 0.066
+      sitemaps: *modeliukai
+      inAddress: '/en/tamiya-.*-(?<sku>6995[01])$'
 
 colour-forge:
   # The maker's own shop states no barcode. Its number for an article is the first store's sku.
@@ -298,6 +323,23 @@ ak-interactive:
       inAddress: >-
         /products/(?!.*uszkodz|AK-?(?:7(?:12|37|5[789])|21[05]0|22(?:30|40|[789]0)|30(?:0[18]|[1-7]0|34|42|46|55|6[56]|9[0-3])|31(?:[0124-79]0|13))-)(?<sku>AK-?(?:7|2[12]|3[01])[0-9]{2}|RCM0[0-9]{2}|RC[0-5][0-9]{2})-
 
+    # The first of the Dense Acrylics. Its article is `LPG-` and the maker's code.
+    - id: ozziecollectables
+      platform: shopify
+      baseUrl: https://www.ozziecollectables.com
+      rps: 0.4
+      collections: [paint-paint-sets]
+      titleMatches: '^AK Interactive - Dense Acrylics - .+ 20ml$'
+
+    # What the shops before it lack. Its article is `AKI-` and the maker's code.
+    - id: modeliukai
+      platform: pages
+      baseUrl: https://www.modeliukai.lt
+      rps: 0.066
+      sitemaps: *modeliukai
+      inAddress: >-
+        /en/ak-interactive-.*-(?<sku>ak(?:11368|114(?:06|1[026]|2[389]|31|37)|118(?:0[179]|10|27|3[0-7]|71|9[3457])|119(?:0[013457]|1[1368])|121(?:08|11)|8262))$
+
 vallejo:
   # The maker states no barcode: `warhub paints` builds them from the codes and takes none from here.
   # This shop's pages show that it builds them rightly.
@@ -339,6 +381,13 @@ scale75:
       rps: 0.4
       collections: [scale-75-drop-paint, scalecolor-artist-series, scale-75-soilworks]
       titleMatches: ' [0-9]+ml?\b'
+    # Its article is `LPG-` and the maker's code. Its robots.txt (read 2026-12-29) is Shopify's own.
+    - id: ozziecollectables
+      platform: shopify
+      baseUrl: https://www.ozziecollectables.com
+      rps: 0.4
+      collections: [paint-paint-sets]
+      titleMatches: '^Scale 75 - (?:Scalecolor Games|Warfront - Flat Black)\b'
 
 reaper:
   # The maker's shop states no barcode. The store states the maker's number as the part number.
@@ -380,6 +429,13 @@ army-painter:
       listings: [/en/warpaints/]
       nextPage: page-{n}/
       productLink: '<a href="([^"]+)" class="name"'
+    # One marker of which the maker's shop states no barcode.
+    - id: 1001hobbies
+      platform: pages
+      baseUrl: https://www.1001hobbies.fr
+      rps: 0.3
+      sitemaps: *1001hobbies
+      inAddress: '/\d+-the-army-painter-(?<sku>sm1001)-(?<name>.*)-(?<ean>\d{8,14})\.html$'
 
 citadel-colour:
   # Games Workshop states no barcode for the pots it sold before its present trade files. This shop

@@ -104,6 +104,8 @@ public sealed record PaintRange
     public Opacity? Opacity { get; init; }
     /// <summary>The maker has ended it and we have all of it. A paint that the list puts there now belongs to another range and is left out.</summary>
     public bool IsClosed { get; init; }
+    /// <summary>None of its paints is sold alone. They come in a box, and that has the barcode.</summary>
+    public bool OnlyInBoxes { get; init; }
 }
 
 /// <summary>A pattern for names or codes, in any case, and what a paint that fits it is.</summary>
