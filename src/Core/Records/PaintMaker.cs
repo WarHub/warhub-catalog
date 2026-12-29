@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 
@@ -10,6 +11,10 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     public required string Name { get; init; }
     /// <summary>The manufacturer whose products hold the barcodes of this brand.</summary>
     public required string Maker { get; init; }
+    /// <summary>The site of the maker, or of whom it leaves the brand to. Left out for a brand that has none any more.</summary>
+    public string? Website { get; init; }
+    /// <summary>For a brand of models or miniatures: what it is sold for, the first the most.</summary>
+    public IReadOnlyList<Hobby> Hobbies { get; init; } = [];
     /// <summary>The manufacturers whose boxed sets hold paints of this brand.</summary>
     public IReadOnlyList<string> BoxesOf { get; init; } = [];
     /// <summary>The list in <c>paints/arcturus</c> that the brand is built from. Without one, what the harvest found is all of it.</summary>
@@ -67,7 +72,12 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     /// <summary>The barcode of a paint for which nobody states one.</summary>
     public string? UnstatedBarcodeOf(string? code) => BarcodeCodes is not null && code is not null && DataPattern.Whole(BarcodeCodes).IsMatch(code) ? BarcodeOf(code) : null;
 
-    void IJsonOnDeserialized.OnDeserialized() => DataPattern.Check(BarcodeCodes);
+    void IJsonOnDeserialized.OnDeserialized()
+    {
+        DataPattern.Check(BarcodeCodes);
+        if (Website is not null && !Uri.IsWellFormedUriString(Website, UriKind.Absolute)) throw new JsonException($"website: '{Website}' is no address");
+        if (MadeFor is not null && Hobbies.Count > 0) throw new JsonException("a brand has madeFor or hobbies, not both");
+    }
 
     [GeneratedRegex(@"^(?:[A-Z]*(?:([0-9]{2})\.?([0-9]{2,3})|-([0-9]{5}))|([0-9]{3}))\z", RegexOptions.CultureInvariant)] private static partial Regex NumberIn();
     [GeneratedRegex(@"^([A-Z]+)-?([0-9]+)\z", RegexOptions.CultureInvariant)] private static partial Regex LettersIn();

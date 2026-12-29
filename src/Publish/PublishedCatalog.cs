@@ -1,12 +1,14 @@
+using System.Text.RegularExpressions;
 using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Publish;
 
 /// <summary>What a release is made from. The equivalences and the boxed sets must be made of these products and brands.</summary>
 /// <param name="Sets">By the id of the product.</param>
+/// <param name="Makers">By the slug of the brand.</param>
 /// <param name="CalculatedEans">The barcodes of paints that no source states.</param>
 /// <param name="ShopPages">By barcode, the pages of shops that sell what carries it, the one to show first.</param>
-public sealed record PublishInputs(IReadOnlyList<Product> Products, IReadOnlyList<BrandFile> Brands, IReadOnlyDictionary<string, BoxedSet> Sets,
+public sealed record PublishInputs(IReadOnlyList<Product> Products, IReadOnlyList<BrandFile> Brands, IReadOnlyDictionary<string, PaintMaker> Makers, IReadOnlyDictionary<string, BoxedSet> Sets,
     IReadOnlyList<Equivalence> Equivalences, IReadOnlySet<string> CalculatedEans, ILookup<string, string> ShopPages, Taxonomy Taxonomy);
 
 public sealed record GameWithProducts(Game Game, IReadOnlyList<PublishedProduct> Products);
@@ -14,7 +16,7 @@ public sealed record GameWithProducts(Game Game, IReadOnlyList<PublishedProduct>
 public sealed record BrandWithPaints(PublishedBrand Brand, IReadOnlyList<PublishedPaint> Paints);
 
 /// <summary>All that a release says: the records of both catalogs, each knowing those of the other that it belongs to.</summary>
-public sealed record PublishedCatalog
+public sealed partial record PublishedCatalog
 {
     public required IReadOnlyList<PublishedProduct> Products { get; init; }
     /// <summary>By slug; only the games that a product is for.</summary>
@@ -39,8 +41,8 @@ public sealed record PublishedCatalog
         var games = products.SelectMany(product => product.GameSystems.Select(game => (Game: game, product.Published)))
             .GroupBy(entry => entry.Game, entry => entry.Published, StringComparer.Ordinal).OrderBy(game => game.Key, StringComparer.Ordinal);
         var lookalikes = Lookalikes(inputs);
-        var brands = inputs.Brands.OrderBy(brand => brand.BrandSlug, StringComparer.Ordinal).Select(brand => new BrandWithPaints(Publish(brand, inputs.Brands),
-            [.. brand.Paints.OrderBy(paint => paint.Id, StringComparer.Ordinal).Select(paint => Publish(paint, brand.Brand, lookalikes[paint.Id], barcodes, inputs))])).ToList();
+        var brands = inputs.Brands.OrderBy(brand => brand.BrandSlug, StringComparer.Ordinal).Select(brand => new BrandWithPaints(Publish(brand, inputs),
+            [.. brand.Paints.OrderBy(paint => paint.Id, StringComparer.Ordinal).Select(paint => Publish(paint, brand, lookalikes[paint.Id], barcodes, inputs))])).ToList();
         return new()
         {
             Products = ByName(products.Select(product => product.Published)),
@@ -112,7 +114,15 @@ public sealed record PublishedCatalog
         Scale = product.Scale,
     };
 
-    private static PublishedPaint Publish(Paint paint, string brand, IEnumerable<Equivalent> lookalikes, Barcodes barcodes, PublishInputs inputs) => new()
+    private static PublishedPaint Publish(Paint paint, BrandFile brand, IEnumerable<Equivalent> lookalikes, Barcodes barcodes, PublishInputs inputs)
+    {
+        // A page on the maker's own site is the maker's, whoever read it, and no second place to buy the paint.
+        var maker = HostOf(inputs.Makers[brand.BrandSlug].Website);
+        var pages = paint.Barcodes.SelectMany(barcode => inputs.ShopPages[barcode]).ToLookup(page => HostOf(page) == maker);
+        return Publish(paint, brand.Brand, paint.Url ?? pages[true].FirstOrDefault(), pages[false].FirstOrDefault(page => HostOf(page) != HostOf(paint.Url)), lookalikes, barcodes, inputs);
+    }
+
+    private static PublishedPaint Publish(Paint paint, string brand, string? page, string? shop, IEnumerable<Equivalent> lookalikes, Barcodes barcodes, PublishInputs inputs) => new()
     {
         Id = paint.Id,
         Brand = brand,
@@ -142,9 +152,8 @@ public sealed record PublishedCatalog
         AdditionalEans = paint.AdditionalEans,
         CalculatedEans = [.. paint.Barcodes.Where(inputs.CalculatedEans.Contains)],
         Skus = paint.Skus,
-        Url = paint.Url,
-        // The maker's own shop is no second place to buy it.
-        ShopUrl = paint.Barcodes.SelectMany(barcode => inputs.ShopPages[barcode]).FirstOrDefault(page => HostOf(page) != HostOf(paint.Url)),
+        Url = page,
+        ShopUrl = shop,
         ImageUrl = paint.ImageUrl,
         PriceGbp = paint.PriceGbp,
         PriceUsd = paint.PriceUsd,
@@ -174,18 +183,23 @@ public sealed record PublishedCatalog
         Unresolved = set.Unresolved,
     };
 
-    private static string? HostOf(string? page) => page is null ? null : new Uri(page).Host;
+    private static string? HostOf(string? page) => page is null ? null : Www().Replace(new Uri(page).Host, "");
+
+    [GeneratedRegex(@"^www\.", RegexOptions.CultureInvariant)] private static partial Regex Www();
 
     private static string Publish(string hex) => hex.ToLowerInvariant();
 
-    private static PublishedBrand Publish(BrandFile brand, IReadOnlyList<BrandFile> all) => new()
+    private static PublishedBrand Publish(BrandFile brand, PublishInputs inputs) => new()
     {
         Key = brand.BrandSlug,
         Label = brand.Brand,
+        Website = inputs.Makers[brand.BrandSlug].Website,
+        MadeFor = inputs.Makers[brand.BrandSlug].MadeFor,
+        Hobbies = inputs.Makers[brand.BrandSlug].Hobbies,
         Status = brand.Status ?? "current",
         RenamedOn = brand.RenamedOn,
         SucceededBy = brand.SucceededBy,
-        Predecessors = [.. all.Where(other => other.SucceededBy == brand.BrandSlug).Select(other => other.BrandSlug).Order(StringComparer.Ordinal)],
+        Predecessors = [.. inputs.Brands.Where(other => other.SucceededBy == brand.BrandSlug).Select(other => other.BrandSlug).Order(StringComparer.Ordinal)],
     };
 
     /// <summary>By paint, those that look like it. Each names only its nearest few, so a link counts for both of its ends.</summary>

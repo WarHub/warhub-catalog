@@ -8,6 +8,11 @@ internal static class Sample
     private static readonly DataFolder Data = new(Path.Combine(AppContext.BaseDirectory, "sample"));
 
     public static PublishInputs Inputs { get; } = new(Data.Products, Data.Brands,
+        Yaml.Parse<Dictionary<string, PaintMaker>>("""
+            brightone: {name: Brightone Colour, maker: brightone, website: https://www.brightone.example, hobbies: [scale-models, miniatures]}
+            oldtone: {name: Old Tone, maker: brightone, website: https://www.brightone.example, hobbies: [miniatures]}
+            vale: {name: Vale, maker: vale, madeFor: art}
+            """, "makers"),
         new Dictionary<string, BoxedSet>(StringComparer.Ordinal)
         {
             ["acme/SET-1"] = new()
@@ -24,7 +29,7 @@ internal static class Sample
             new("vale/zinc", "brightone/ash-grey", 2, Tier.Close), new("vale/zinc", "oldtone/ash", 4.25, Tier.Substitute),
         ],
         new HashSet<string>(StringComparer.Ordinal) { "2000000000060" },
-        // The first page of ash grey is the maker's own.
+        // The first page of ash grey is on the maker's own site.
         new[] { ("2000000000046", "https://brightone.example/shop/b-10"), ("2000000000046", "https://shop.example/ash"), ("2000000000053", "https://other-shop.example/ash") }.ToLookup(page => page.Item1, page => page.Item2, StringComparer.Ordinal),
         Data.Taxonomy);
 

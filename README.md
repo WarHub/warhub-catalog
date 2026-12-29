@@ -48,6 +48,7 @@ published that does not pass them. A few things are worth knowing before you sta
   words, `firstListed` and `lastListed` the first and last day on which someone is known to have sold it.
 - A price is the maker's own, for a product and for a paint, and `priceDate` is the first day on which we know that the
   maker asked it. What a shop asks for another maker's goods is not published.
+- A brand has the `website` of its maker, and says what it is for: `hobbies` for models and miniatures, `madeFor` for all else.
 - A paint's `url` is the maker's page, and `shopUrl` a shop that sells it, found by the barcode. A maker that has no page
   for each paint has one for the range, which several paints then share.
 - Another language or another market is a product of its own, with a code and a barcode. `variantOf` leads to the one

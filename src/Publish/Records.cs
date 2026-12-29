@@ -118,6 +118,9 @@ public sealed record PublishedBrand
 {
     public required string Key { get; init; }
     public required string Label { get; init; }
+    public string? Website { get; init; }
+    public MadeFor? MadeFor { get; init; }
+    public IReadOnlyList<Hobby> Hobbies { get; init; } = [];
     /// <summary><c>current</c> or <c>former</c>.</summary>
     public required string Status { get; init; }
     public DateOnly? RenamedOn { get; init; }

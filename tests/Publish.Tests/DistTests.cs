@@ -52,6 +52,7 @@ public sealed partial class DistTests
         var catalog = PublishedCatalog.Of(Sample.Inputs with
         {
             Brands = [second, .. Sample.Inputs.Brands],
+            Makers = Sample.Inputs.Makers.Append(new("oldtone-2", Sample.Inputs.Makers["oldtone"])).ToDictionary(StringComparer.Ordinal),
             Taxonomy = new(Sample.Inputs.Taxonomy.Makers) { Games = games, Settings = Sample.Inputs.Taxonomy.Settings, Factions = Sample.Inputs.Taxonomy.Factions },
         });
         Assert.Equal("far-future old-war", string.Join(' ', catalog.Settings.Select(setting => setting.Key)));
