@@ -10,7 +10,7 @@ ranges:
   Cover-Coat Opaque Underglazes: {type: Ceramic Glaze, volumeMl: 59, container: bottle}
   French Dimensions: {type: Ceramic Glaze, volumeMl: 37, container: bottle}
   Envision Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar}
-  Shimmer Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar}
+  Shimmer Glazes: {effects: [pearl], type: Ceramic Glaze, volumeMl: 118, container: jar}
   Crystals Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar}
   Crackles Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar}
   Satin Glazes: {type: Ceramic Glaze, volumeMl: 118, container: jar, finish: Satin}
@@ -45,6 +45,7 @@ ranges:
   Water-Based Antiquing Gels: {type: Wash}
   Spray Sealers: {type: Spray, role: varnish, container: spray}
 names:
+- {range: Water-Based Antiquing Gels, name: '^(Bronze|Copper|Metallic (Gold|Silver))$', effects: [metallic]}
 - {range: Crackles Glazes, name: '^Clear', role: varnish}
 - {range: Overglazes, name: 'Gold$', finish: Metallic}
 - {range: Accessory Products, name: '^Prep-Coat$', type: Primer, role: primer}

@@ -15,6 +15,7 @@ ranges:
   Permaset Additives: {type: Technical, role: medium, volumeMl: 500, container: bottle}
   Permacrylik: {type: Standard, madeFor: art, volumeMl: 300, container: jar, finish: Matte}
 names:
+- {name: '^Glow ', effects: [fluorescent]} # Permaset's word for fluorescent; what shines in the dark it calls phosphorescent
 - {name: 'Extender$|^Print Paste$|^Matting Agent$', role: medium}
 - {name: '^Puff Paste$', role: medium}
 - {name: '^Clear Gloss Varnish$', role: varnish, finish: Gloss}

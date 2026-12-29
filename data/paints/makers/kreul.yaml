@@ -33,7 +33,7 @@ ranges:
   Chalk Marker: {type: Marker, container: marker}
   Puffy Paint and Outliner Pen: {type: Technical, volumeMl: 29, container: bottle, role: colour}
   Metallic Pen: {type: Metallic, volumeMl: 29, container: bottle}
-  Pearl Pen: {type: Technical, volumeMl: 29, container: bottle, role: colour}
+  Pearl Pen: {effects: [pearl], type: Technical, volumeMl: 29, container: bottle, role: colour}
   Glass & Porcelain Classic: {type: Standard, volumeMl: 20, container: jar, finish: Gloss}
   Glass & Porcelain Clear: {type: Transparent, volumeMl: 20, container: jar, finish: Gloss}
   Glass & Porcelain Chalky: {type: Standard, volumeMl: 20, container: jar, finish: Matte}

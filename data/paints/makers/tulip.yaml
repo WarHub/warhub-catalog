@@ -30,6 +30,10 @@ ranges:
   Body Art Paint Pod: {type: Face Paint, madeFor: body}
   Textile Medium: {type: Technical, role: medium, volumeMl: 237}
 names:
+- {name: '\bGlow\b', effects: [glow]} # it shines in the dark
+- {range: Color Change Paint, effects: []} # "changes color in sunlight", whatever the angle
+- {range: Color Change Dye, effects: []}
+- {name: '^Crystals Sparkling\b', effects: [glitter]}
 - {range: 'Leather Paint', name: 'Topcoat$', role: varnish}
 - {range: 'Fabric Spray Paint', name: '^Snow$', role: colour}
 harvest:
