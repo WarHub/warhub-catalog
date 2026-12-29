@@ -1,0 +1,739 @@
+# The fabric paints, dyes, sprays and markers of Tulip, a brand of iLoveToCreate (Duncan Enterprises, Fresno), from the maker's own shop,
+# which states an item number and a barcode for each bottle, can or packet that it sells by itself. The key is the item number.
+# Many colours are sold in packs only. They stand here where the pack's page or the labels in its picture name them, without a number. A
+# colour in several packs or sizes stands once, and one of a pack that a bottle has too is that of the bottle. The packs of Puff Paint
+# leave out the words Shiny, Glitter, Glow, Metallic and Puffy that begin the names of the bottles; they are added here.
+# A colour of the tie-dye kits that is also a refill is that of the refill ("Lime" is Lime Green).
+# The names of the ColorShot sprays for cloth are those on the cans, where the shop says less: Neon Pink for Pink, for example.
+# The older shop (shop.ilovetocreate.com, which the archive has from 2022 on) had many bottles that today's has no more, and single
+# bottles of colours that are in packs only today. "Neon Pink" on its small Slick bottle is Fluorescent Pink on the large one. Matte Snow
+# White (1.25 oz) and Matte Snow Cap White (4 oz) may be one paint; nobody says so, so they are two here.
+# Left out: the packs and kits themselves; crayons and tempera sticks, which are no paint in a container; soda ash, dye resist, tools;
+# packs whose colours neither the page nor a picture names (the 36 fine-tip markers, the 30 Graffiti markers); the lines Create Basics and
+# #BeYou, which are brands of their own.
+#
+# Read by `warhub paints`.
+tulip:
+  source: ilovetocreate-shop
+  lists:
+    - title: 'iLoveToCreate, its shop'
+      url: https://ilovetocreate.com/pages/tulip
+      read: '2026-12-29'
+    - title: 'iLoveToCreate, its older shop as of May 2022'
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/fabric-paints
+      read: '2026-12-29'
+  ranges:
+    - set: Puff Paint
+      url: https://ilovetocreate.com/collections/multi-surface-puff-paint
+      volumeMl: 118
+      container: bottle
+      type: Fabric
+      paints:
+        '41304': {name: Glitter Blue, barcode: '0035862413040', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040188_tulip-puff-paint-glitter-blue-4-fl-oz.jpg"}
+        '16065': {name: Glitter Diamond, barcode: '0017754160652', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039792_tulip-puff-paint-glitter-diamond-4-fl-oz.jpg"}
+        '41301': {name: Glitter Gold, barcode: '0035862413019', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038603_tulip-puff-paint-glitter-gold-4-fl-oz.jpg"}
+        '41310': {name: Glitter Multi, barcode: '0035862413101', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040208_tulip-puff-paint-glitter-multi-4-fl-oz.jpg"}
+        '41302': {name: Glitter Silver, barcode: '0035862413026', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038604_tulip-puff-paint-glitter-silver-4-fl-oz.jpg"}
+        '29022': {name: Glow Blue, barcode: '0017754290229', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040134_tulip-puff-paint-glow-blue-4-oz.jpg"}
+        '16069': {name: Glow Green, barcode: '0017754160690', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040063_tulip-puff-paint-glow-green-4-fl-oz.jpg"}
+        '16067': {name: Glow Yellow, barcode: '0017754160676', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040054_tulip-puff-paint-glow-yellow-4-fl-oz.jpg"}
+        '17372': {name: Metallic Gold, barcode: '0017754173720', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038614_tulip-puff-paint-metallic-gold-4-fl-oz.jpg"}
+        '17133': {name: Puffy Green, barcode: '0017754171337', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039665_tulip-puff-paint-puffy-green-4-fl-oz.jpg"}
+        '17132': {name: Puffy Red, barcode: '0017754171320', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040073_tulip-puff-paint-puffy-red-4-fl-oz.jpg"}
+        '16070': {name: Puffy White, barcode: '0017754160706', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0043964_tulip-puff-paint-puffy-white-4-fl-oz.jpg"}
+        '17131': {name: Puffy Yellow, barcode: '0017754171313', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039393_tulip-puff-paint-puffy-yellow-4-fl-oz.jpg"}
+        '26523': {name: "Shiny 'Lectric Lime", barcode: '0017754265234', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040125_tulip-puff-paint-shiny-lectric-lime-4-fl-oz.jpg"}
+        '41401': {name: Shiny Black, barcode: '0035862414016', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038628_tulip-puff-paint-shiny-black-4-fl-oz.jpg"}
+        '26526': {name: "Shiny Blazin' Blue", barcode: '0017754265265', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039385_tulip-puff-paint-shiny-blazin-blue-4-fl-oz.jpg"}
+        '30716': {name: Shiny Bright Teal, barcode: '0017754307163', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040161_tulip-puff-paint-shiny-bright-teal-4-fl-oz.jpg"}
+        '41422': {name: Shiny Brown, barcode: '0035862414221', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038193_tulip-puff-paint-shiny-brown-4-fl-oz.jpg"}
+        '41402': {name: Shiny Deep Red, barcode: '0035862414023', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039862_tulip-puff-paint-shiny-deep-red-4-fl-oz.jpg"}
+        '41429': {name: Shiny Fluorescent Blue, barcode: '0035862414290', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040254_tulip-puff-paint-shiny-fluorescent-blue-4-fl-oz.jpg"}
+        '41412': {name: Shiny Fluorescent Green, barcode: '0035862414122', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039815_tulip-puff-paint-shiny-fluorescent-green-4-fl-oz.jpg"}
+        '41411': {name: Shiny Fluorescent Orange, barcode: '0035862414115', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038210_tulip-puff-paint-shiny-fluorescent-orange-4-fl-oz.jpg"}
+        '48169': {name: Shiny Freesia, barcode: '0017754481696', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038514_tulip-puff-paint-shiny-freesia-4-fl-oz.jpg"}
+        '41441': {name: Shiny Golden Yellow, barcode: '0035862414412', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040247_tulip-puff-paint-shiny-golden-yellow-4-fl-oz.jpg"}
+        '30714': {name: Shiny Grape, barcode: '0017754307149', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040151_tulip-puff-paint-shiny-grape-4-fl-oz.jpg"}
+        '41407': {name: Shiny Leaf Green, barcode: '0035862414078', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038638_tulip-puff-paint-shiny-leaf-green-4-fl-oz.jpg"}
+        '41425': {name: Shiny Navy Blue, barcode: '0035862414252', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040216_tulip-puff-paint-shiny-navy-blue-4-fl-oz.jpg"}
+        '41409': {name: Shiny Orange, barcode: '0035862414092', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039411_tulip-puff-paint-shiny-orange-4-fl-oz.jpg"}
+        '41413': {name: Shiny Royal Blue, barcode: '0035862414139', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0041419_tulip-puff-paint-shiny-royal-blue-4-fl-oz.jpg"}
+        '41438': {name: Shiny True Red, barcode: '0035862414382', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040204_tulip-puff-paint-shiny-true-red-4-fl-oz.jpg"}
+        '48170': {name: Shiny Wine, barcode: '0017754481702', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038523_tulip-puff-paint-shiny-wine-4-fl-oz.jpg"}
+        '41408': {name: Shiny Yellow, barcode: '0035862414085', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039831_tulip-puff-paint-shiny-yellow-4-fl-oz.jpg"}
+        '20744': {name: Sparkles Blueberry, barcode: '0017754207449', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040116_tulip-puff-paint-sparkles-blueberry-4-fl-oz.jpg"}
+        '20740': {name: Sparkles Cotton Candy, barcode: '0017754207401', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039372_tulip-puff-paint-sparkles-cotton-candy-4-fl-oz.jpg"}
+        '20741': {name: Sparkles Hawaiian Fizz, barcode: '0017754207418', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040099_tulip-puff-paint-sparkles-hawaiian-fizz-4-fl-oz.jpg"}
+        '20743': {name: Sparkles Sugarplum, barcode: '0017754207432', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039034_tulip-puff-paint-sparkles-sugarplum-4-fl-oz.jpg"}
+    # Colours that the shop sells in packs only today. The number, the size and the barcode are those of the single bottle in the older shop.
+    - set: Puff Paint
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/tulip-dimensional-paints
+      container: bottle
+      type: Fabric
+      paints:
+        '41311': {name: Glitter Black, volumeMl: 118}
+        '31115': {name: Glitter Green, volumeMl: 37}
+        '41303': {name: Glitter Red, volumeMl: 118}
+        '65114': {name: Glitter Ruby, volumeMl: 37}
+        '31117': {name: Glitter Violet, volumeMl: 37}
+        '29021': {name: Glow Gray, volumeMl: 118}
+        '65174': {name: Glow Natural, volumeMl: 37}
+        '65176': {name: Glow Orange, volumeMl: 37}
+        '29018': {name: Glow Pink, volumeMl: 37}
+        '29016': {name: Glow Purple, volumeMl: 37}
+        '29017': {name: Glow Red, volumeMl: 37}
+        '65409': {name: Metallic Black, volumeMl: 37}
+        '65407': {name: Metallic Silver, volumeMl: 37}
+        '65400': {name: Metallic White, volumeMl: 37}
+        '65039': {name: Shiny Fluorescent Pink, finish: Gloss, volumeMl: 37}
+        '65041': {name: Shiny Fluorescent Yellow, finish: Gloss, volumeMl: 37}
+        '32655': {name: Shiny Mint, finish: Gloss, volumeMl: 118}
+        '30711': {name: Shiny Neon Red, finish: Gloss, volumeMl: 118}
+        '41404': {name: Shiny Pink, finish: Gloss, volumeMl: 118}
+        '65018': {name: Shiny Purple, finish: Gloss, volumeMl: 37}
+        '65000': {name: Shiny White, finish: Gloss, volumeMl: 37}
+    # Colours that the shop sells in packs only, where they have no number of their own: 47590, 47229, 47831, 49768, 44417 and 48737, whose
+    # pages name them, and 35148, 37235, 19674, 20595, 17581, 23427, 15552 and 38294, whose pictures show the names on the bottles. The
+    # older bottles say "Slick" for Shiny.
+    - set: Puff Paint
+      url: https://ilovetocreate.com/collections/dimensional-paint-packs
+      volumeMl: 22
+      container: bottle
+      type: Fabric
+      paints:
+        - {name: Shiny Red, finish: Gloss}
+        - {name: Shiny Green, finish: Gloss}
+        - {name: Shiny Blue, finish: Gloss}
+        - {name: Shiny Butterfly Wings, finish: Gloss}
+        - {name: Shiny Cotton Candy, finish: Gloss}
+        - {name: Shiny Sunrise, finish: Gloss}
+        - {name: Shiny Limeade, finish: Gloss}
+        - {name: Shiny Mermaid, finish: Gloss}
+        - {name: Shiny Valentine, finish: Gloss}
+        - {name: Shiny Summer Fling, finish: Gloss}
+        - {name: Shiny Mellow Yellow, finish: Gloss}
+        - {name: Shiny Sea Glass, finish: Gloss}
+        - {name: "Shiny Surf's Up", finish: Gloss}
+        - {name: Shiny Red Velvet, finish: Gloss}
+        - {name: Shiny Poppy, finish: Gloss}
+        - {name: Shiny Carrot Cake, finish: Gloss}
+        - {name: Shiny Moss, finish: Gloss}
+        - {name: Shiny Pistachio, finish: Gloss}
+        - {name: Shiny Mint Chip, finish: Gloss}
+        - {name: Shiny Blue Hawaii, finish: Gloss}
+        - {name: Shiny Orchid, finish: Gloss}
+        - {name: Shiny Sand, finish: Gloss}
+        - {name: Shiny Feather, finish: Gloss}
+        - {name: Puffy Pink, volumeMl: 37}
+        - {name: Puffy Lime, volumeMl: 37}
+        - {name: Puffy Turquoise, volumeMl: 37}
+        - {name: Puffy Purple, volumeMl: 37}
+        - {name: Metallic Red, volumeMl: 37}
+        - {name: Metallic Blue, volumeMl: 37}
+        - {name: Crystals Purple, volumeMl: 37}
+        - {name: Crystals Pacific Blue, volumeMl: 37}
+        - {name: Crystals Emerald, volumeMl: 37}
+        - {name: Crystals Icicle, volumeMl: 37}
+        - {name: Crystals Sunny Yellow, volumeMl: 37}
+        - {name: Crystals Sparkling Raspberry, volumeMl: 37}
+        - {name: Iridescent Galaxy, volumeMl: 37}
+        - {name: Iridescent Unicorn, volumeMl: 37}
+        - {name: Iridescent Lovely, volumeMl: 37}
+        - {name: Iridescent Cloud, volumeMl: 37}
+        - {name: Iridescent Mermaid, volumeMl: 37}
+        - {name: Iridescent Ocean, volumeMl: 37}
+        - {name: Glitter Emerald}
+        - {name: Glitter Sapphire}
+        - {name: Glitter White}
+        - {name: Dazzling Pink Sapphire, volumeMl: 30}
+        - {name: Dazzling Violet, volumeMl: 30}
+        - {name: Dazzling Blue Zircon, volumeMl: 30}
+    # Paints that the older shop had and today's has no more. It called the range Dimensional Fabric Paint and
+    # its Shiny finish Slick, as the names here still do where the paint was gone before the change.
+    - set: Puff Paint
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/tulip-dimensional-paints
+      container: bottle
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        '40219': {name: Dazzling Aquamarine, volumeMl: 59}
+        '40226': {name: Dazzling Diamond, volumeMl: 59}
+        '40223': {name: Dazzling Gold, volumeMl: 59}
+        '40225': {name: Dazzling Onyx, volumeMl: 59}
+        '40216': {name: Dazzling Ruby, volumeMl: 59}
+        '40224': {name: Dazzling Silver, volumeMl: 59}
+        '41904': {name: Glitter Crystal Sparkles, volumeMl: 118}
+        '32659': {name: Glitter Flare, volumeMl: 118}
+        '32660': {name: Glitter Pixie Dust, volumeMl: 118}
+        '32657': {name: Glitter Snow Leopard, volumeMl: 118}
+        '32661': {name: Glitter Sparkler, volumeMl: 118}
+        '32664': {name: Glitter Sprinkles, volumeMl: 118}
+        '32665': {name: Glitter Surf, volumeMl: 118}
+        '32658': {name: Glitter Zebra, volumeMl: 118}
+        '15563': {name: Matte Basic Black, finish: Matte, volumeMl: 118}
+        '65301': {name: Matte Dandelion Yellow, finish: Matte, volumeMl: 37}
+        '15557': {name: Matte Pink Petunia, finish: Matte, volumeMl: 118}
+        '15558': {name: Matte Real Red, finish: Matte, volumeMl: 118}
+        '65311': {name: Matte Royal Purple, finish: Matte, volumeMl: 37}
+        '15554': {name: Matte Snow Cap White, barcode: '0017754155542', finish: Matte, volumeMl: 118}
+        '65300': {name: Matte Snow White, finish: Matte, volumeMl: 37}
+        '26520': {name: Metallic Pink, volumeMl: 37}
+        '65406': {name: Metallic Violet, volumeMl: 37}
+        '26527': {name: Pearl Pink, volumeMl: 118}
+        '65108': {name: Puffy Black, volumeMl: 37}
+        '65104': {name: Puffy Royal Blue, volumeMl: 37}
+        '21355': {name: Slick Crab Apple, finish: Gloss, volumeMl: 37}
+        '21840': {name: Slick Deep Turquoise, finish: Gloss, volumeMl: 37}
+        '26530': {name: Slick Light Pink, finish: Gloss, volumeMl: 37}
+        '26521': {name: Slick Lilac, finish: Gloss, volumeMl: 37}
+        '30712': {name: Slick Neon Coral, finish: Gloss, volumeMl: 118}
+        '30715': {name: Slick Neon Plum, finish: Gloss, volumeMl: 118}
+        '30713': {name: Slick Neon Sherbet, finish: Gloss, volumeMl: 118}
+        '26517': {name: "Slick Poppin' Purple", finish: Gloss, volumeMl: 37}
+        '20737': {name: Sparkles Lemondrop, volumeMl: 118}
+        '20940': {name: Sparkles Red Hot, volumeMl: 37}
+        '20738': {name: Sparkles Sour Apple, volumeMl: 118}
+    - set: Brush-On Fabric Paint
+      url: https://ilovetocreate.com/collections/fashion-fabric-paint
+      volumeMl: 79
+      type: Fabric
+      paints:
+        '49857': {name: Black, barcode: '0017754482051', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044548_tulip-brush-on-fabric-paint-black-27-fl-oz.jpg"}
+        '33950': {name: "Blazin' Blue", barcode: '0017754339508', finish: Matte, volumeMl: 118, container: bottle, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0031136_tulip-brush-on-fabric-paint-blazin-blue-matte-4-fl-oz.jpg"}
+        '21727': {name: Chocolate, barcode: '0017754217271', finish: Matte, volumeMl: 118, container: bottle, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0031059_tulip-brush-on-fabric-paint-chocolate-matte-4-fl-oz.jpg"}
+        '47939': {name: Ebony, barcode: '0017754204042', finish: Matte, volumeMl: 118, container: bottle, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0043526_tulip-brush-on-fabric-paint-ebony-matte-4-fl-oz.jpg"}
+        '20403': {name: Glacier White, barcode: '0017754204035', finish: Matte, volumeMl: 118, container: bottle, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0031045_tulip-brush-on-fabric-paint-glacier-white-matte-4-fl-oz.jpg"}
+        '20413': {name: Glitter Gold, barcode: '0017754204134', volumeMl: 118, container: bottle, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0031057_tulip-brush-on-fabric-paint-gold-glitter-4-fl-oz.jpg"}
+        '49856': {name: Green, barcode: '0017754481993', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044541_tulip-brush-on-fabric-paint-green-27-fl-oz.jpg"}
+        '26534': {name: Linen, barcode: '0017754265340', finish: Matte, volumeMl: 118, container: bottle, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0031071_tulip-brush-on-fabric-paint-linen-matte-4-fl-oz.jpg"}
+        '21730': {name: Neon Pink, barcode: '0017754217301', finish: Matte, volumeMl: 118, container: bottle, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0031063_tulip-brush-on-fabric-paint-neon-pink-matte-4-fl-oz.jpg"}
+        '49863': {name: Orange, barcode: '0017754481962', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044585_tulip-brush-on-fabric-paint-orange-27-fl-oz.jpg"}
+        '49859': {name: Pink, barcode: '0017754481948', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044557_tulip-brush-on-fabric-paint-pink-27-fl-oz.jpg"}
+        '49862': {name: Purple, barcode: '0017754482037', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044578_tulip-brush-on-fabric-paint-purple-27-fl-oz.jpg"}
+        '49855': {name: Red, barcode: '0017754481955', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044534_tulip-brush-on-fabric-paint-red-27-fl-oz.jpg"}
+        '49860': {name: Royal Blue, barcode: '0017754482020', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044564_tulip-brush-on-fabric-paint-royal-blue-27-fl-oz.jpg"}
+        '20406': {name: Sunshine Yellow, barcode: '0017754204066', finish: Matte, volumeMl: 118, container: bottle, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0031049_tulip-brush-on-fabric-paint-sunshine-yellow-matte-4-fl-oz.jpg"}
+        '49861': {name: Yellow, barcode: '0017754481979', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044571_tulip-brush-on-fabric-paint-yellow-27-fl-oz.jpg"}
+    # Colours that the shop sells in packs only today. The number, the size and the barcode are those of the single bottle in the older shop.
+    - set: Brush-On Fabric Paint
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/fabric-paints
+      container: bottle
+      type: Fabric
+      paints:
+        '30981': {name: Brown, finish: Matte, volumeMl: 59}
+        '20405': {name: Crimson Red, finish: Matte, volumeMl: 118}
+        '40196': {name: Dazzling Gold, volumeMl: 59}
+        '40197': {name: Dazzling Silver, volumeMl: 59}
+        '39952': {name: Glitter Silver, volumeMl: 59}
+        '20411': {name: Holiday Green, finish: Matte, volumeMl: 118}
+        '30969': {name: Leaf Green, finish: Matte, volumeMl: 59}
+        '39426': {name: Light Blue, finish: Matte, volumeMl: 59}
+        '39918': {name: Metallic Gold, volumeMl: 59}
+        '39919': {name: Metallic Silver, volumeMl: 59}
+        '29098': {name: Natural Glow, volumeMl: 118}
+        '30971': {name: Neon Blue, finish: Matte, volumeMl: 59}
+        '30966': {name: Neon Green, finish: Matte, volumeMl: 59}
+        '26550': {name: Neon Yellow, finish: Matte, volumeMl: 118}
+        '30957': {name: True Red, finish: Matte, volumeMl: 59}
+        '30990': {name: White, finish: Matte, volumeMl: 59}
+    # Colours that the shop sells in packs only, where they have no number of their own. Packs: 48209, 47904, 31653, 29375, 47797, 48457,
+    # 48737, 49974-1, 49975-1, 49976-1.
+    - set: Brush-On Fabric Paint
+      url: https://ilovetocreate.com/collections/fabric-paint-multi-packs
+      container: bottle
+      type: Fabric
+      paints:
+        - {name: Pink Lemonade, finish: Matte, volumeMl: 59}
+        - {name: Primrose, finish: Matte, volumeMl: 59}
+        - {name: Periwinkle, finish: Matte, volumeMl: 59}
+        - {name: Red Velvet, finish: Matte, container: pot}
+        - {name: Neon Orange, finish: Matte, container: pot}
+        - {name: Neon Teal, finish: Matte, container: pot}
+        - {name: Teal, finish: Matte, container: pot}
+        - {name: Neon Purple, finish: Matte, container: pot}
+        - {name: Grape, finish: Matte, volumeMl: 27, container: tube}
+        - {name: Pretty in Pink, finish: Matte, volumeMl: 30}
+        - {name: Flamingo, finish: Matte, volumeMl: 30}
+        - {name: Orange Creamsicle, finish: Matte, volumeMl: 30}
+        - {name: Fun in the Sun, finish: Matte, volumeMl: 30}
+        - {name: Kiwi Splash, finish: Matte, volumeMl: 30}
+        - {name: Ocean Breeze, finish: Matte, volumeMl: 30}
+        - {name: Fairy-Tale, finish: Matte, volumeMl: 30}
+        - {name: Sandcastle, finish: Matte, volumeMl: 30}
+        - {name: Stingray, finish: Matte, volumeMl: 30}
+        - {name: Cloud, finish: Matte, volumeMl: 30}
+        - {name: Blue, finish: Matte, volumeMl: 5, container: pot}
+        - {name: Glitter Disco, volumeMl: 5, container: pot}
+        - {name: Metallic Fuchsia}
+        - {name: Metallic Purple}
+        - {name: Metallic Blue}
+        - {name: Metallic Teal}
+        - {name: Metallic Black}
+        - {name: Glitter Light Pink}
+        - {name: Glitter Pink}
+        - {name: Glitter Purple}
+        - {name: Glitter Light Blue}
+        - {name: Glitter Turquoise}
+        - {name: Glitter Light Green}
+    # Paints that the older shop had and today's has no more.
+    - set: Brush-On Fabric Paint
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/fabric-paints
+      container: bottle
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        '26547': {name: Azalea, finish: Matte, volumeMl: 118}
+        '35423': {name: Black Velveteen, volumeMl: 118}
+        '40194': {name: Dazzling Amethyst, volumeMl: 59}
+        '40192': {name: Dazzling Aquamarine, volumeMl: 59}
+        '40191': {name: Dazzling Blue Zircon}
+        '40199': {name: Dazzling Diamond, volumeMl: 59}
+        '40190': {name: Dazzling Emerald, volumeMl: 59}
+        '40198': {name: Dazzling Onyx, volumeMl: 59}
+        '40189': {name: Dazzling Ruby, volumeMl: 59}
+        '40193': {name: Dazzling Sapphire, volumeMl: 59}
+        '30989': {name: Diamond Glitter, volumeMl: 59}
+        '29105': {name: Glow Blue, volumeMl: 118}
+        '29100': {name: Glow Orange, volumeMl: 118}
+        '29103': {name: Glow Pink, volumeMl: 118}
+        '29102': {name: Glow Purple, volumeMl: 118}
+        '29101': {name: Glow Yellow, volumeMl: 118}
+        '30963': {name: Golden Yellow, finish: Matte, volumeMl: 59}
+        '21733': {name: Mandarin Orange, finish: Matte, volumeMl: 118}
+        '26537': {name: Marine Blue, finish: Matte, volumeMl: 118}
+        '30958': {name: Neon Red, finish: Matte, volumeMl: 59}
+        '21729': {name: Petal Pink, finish: Matte, volumeMl: 118}
+        '30979': {name: "Poppin' Purple", finish: Matte, volumeMl: 59}
+        '35425': {name: Scarlet Pearl, volumeMl: 118}
+        '20412': {name: Sterling Glitter, volumeMl: 118}
+        '21731': {name: Turquoise, finish: Matte, volumeMl: 118}
+        '35424': {name: White Velveteen, volumeMl: 118}
+        '26545': {name: Yellow Velveteen, volumeMl: 118}
+    - set: Fabric & Upholstery Paint
+      url: https://ilovetocreate.com/collections/fabric-upholstery-paint
+      volumeMl: 500
+      container: bottle
+      type: Fabric
+      paints:
+        '50147': {name: Black, barcode: '0017754501479', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044125_tulip-fabric-upholstery-paint-black.jpg"}
+        '50145': {name: Brown, barcode: '0017754501455', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044117_tulip-fabric-upholstery-paint-brown.jpg"}
+        '50143': {name: Emerald, barcode: '0017754501431', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044109_tulip-fabric-upholstery-paint-emerald.jpg"}
+        '50146': {name: Gray, barcode: '0017754501462', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044121_tulip-fabric-upholstery-paint-gray.jpg"}
+        '50144': {name: Navy, barcode: '0017754501448', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044112_tulip-fabric-upholstery-paint-navy.jpg"}
+        '50142': {name: Red, barcode: '0017754501424', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044105_tulip-fabric-upholstery-paint-red.jpg"}
+    # The shop sells them as a pack of four (49198).
+    - set: Leather Paint
+      url: https://ilovetocreate.com/products/tulip-leather-paint-classic-4-pack
+      volumeMl: 59
+      container: bottle
+      type: Standard
+      paints:
+        - {name: Sand, finish: Matte}
+        - {name: Hazelnut, finish: Matte}
+        - {name: Black, finish: Matte}
+        - {name: Gloss Topcoat, finish: Gloss, type: Varnish}
+    # The shop sells them in packs of 3 and 8 (49765, 49766).
+    - set: Color Change Paint
+      url: https://ilovetocreate.com/collections/specialty-dimensional-paints
+      container: bottle
+      type: Fabric
+      paints:
+        - {name: Neon Pink to Magenta, volumeMl: 15}
+        - {name: Orange to Red, volumeMl: 15}
+        - {name: Yellow to Tan, volumeMl: 15}
+        - {name: Neon Yellow to Lime, volumeMl: 15}
+        - {name: Mint to Sea Green, volumeMl: 15}
+        - {name: Sky Blue to Teal, volumeMl: 15}
+        - {name: Sky Blue to Purple, volumeMl: 15}
+        - {name: Lavender to Periwinkle, volumeMl: 15}
+    - set: ColorShot Fabric Spray
+      url: https://ilovetocreate.com/collections/apparel-fabric-spray-paint
+      container: spray
+      type: Fabric
+      paints:
+        '33605': {name: Black, barcode: '0017754336057', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035263_tulip-colorshot-fabric-spray-black.jpg"}
+        '33603': {name: Blue, barcode: '0017754336033', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035258_tulip-colorshot-fabric-spray-blue.jpg"}
+        '37282': {name: Gold Glitter, barcode: '0017754372826', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035939_tulip-colorshot-fabric-spray-gold-glitter.jpg"}
+        '33607': {name: Gold Shimmer, barcode: '0017754336071', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036754_tulip-colorshot-fabric-spray-shimmer.jpg"}
+        '34967': {name: Gray, barcode: '0017754349675', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0034900_tulip-colorshot-fabric-spray-gray.jpg"}
+        '33601': {name: Green, barcode: '0017754336019', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035253_tulip-colorshot-fabric-spray-green.jpg"}
+        '33602': {name: Neon Blue, barcode: '0017754336026', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037752_tulip-colorshot-fabric-spray-blue.jpg"}
+        '33598': {name: Neon Orange, barcode: '0017754335982', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037743_tulip-colorshot-fabric-spray-orange.jpg"}
+        '33596': {name: Neon Pink, barcode: '0017754335968', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035923_tulip-colorshot-fabric-spray-pink.jpg"}
+        '33604': {name: Purple, barcode: '0017754336040', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0034907_tulip-colorshot-fabric-spray-purple.jpg"}
+        '33597': {name: Red, barcode: '0017754335975', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035240_tulip-colorshot-fabric-spray-red.jpg"}
+        '37284': {name: Silver Glitter, barcode: '0017754372840', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035951_tulip-colorshot-fabric-spray-silver-glitter.jpg"}
+        '33606': {name: Silver Shimmer, barcode: '0017754336064', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038764_tulip-colorshot-fabric-spray-silver-shimmer.jpg"}
+        '34963': {name: Teal, barcode: '0017754349637', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035273_tulip-colorshot-fabric-spray-teal.jpg"}
+        '33730': {name: White, barcode: '0017754337306', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035928_tulip-colorshot-fabric-spray-white.jpg"}
+        '33599': {name: Yellow, barcode: '0017754335999', finish: Matte, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035247_tulip-colorshot-fabric-spray-yellow.jpg"}
+    # Colours that the shop sells in packs only today. The number, the size and the barcode are those of the single bottle in the older shop.
+    - set: ColorShot Fabric Spray
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/fabric-spray-paint
+      container: spray
+      type: Fabric
+      paints:
+        '34961': {name: Mint, finish: Matte}
+    # Small cans that the shop sells in a pack only (35029). The names are those on the cans.
+    - set: ColorShot Fabric Spray
+      url: https://ilovetocreate.com/collections/apparel-fabric-spray-paint
+      container: spray
+      type: Fabric
+      paints:
+        - {name: Bubblegum Pink, finish: Matte}
+        - {name: Coral, finish: Matte}
+        - {name: Lemonade, finish: Matte}
+        - {name: Aubergine, finish: Matte}
+    # Paints that the older shop had and today's has no more.
+    - set: ColorShot Fabric Spray
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/fabric-spray-paint
+      container: spray
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        '34965': {name: Brown}
+        '40404': {name: Mermaid}
+        '35218': {name: Natural Glow}
+        '33600': {name: Neon Green}
+        '34975': {name: Rose Gold Shimmer}
+        '34969': {name: Ruby Shimmer}
+        '40405': {name: Unicorn}
+    - set: ColorShot Interior Upholstery Spray
+      url: https://ilovetocreate.com/collections/upholstery-fabric-spray-paint
+      container: spray
+      type: Fabric
+      paints:
+        '37146': {name: Black, barcode: '0017754371461', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035952_tulip-colorshot-interior-fabric-upholstery-spray-black.jpg"}
+        '37144': {name: Charcoal, barcode: '0017754371447', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039062_tulip-colorshot-interior-fabric-upholstery-spray-charcoal.jpg"}
+        '37140': {name: Coffee, barcode: '0017754371409', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037980_tulip-colorshot-interior-fabric-upholstery-spray-coffee.jpg"}
+        '37128': {name: Scarlet, barcode: '0017754371287', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038778_tulip-colorshot-interior-fabric-upholstery-spray-scarlet.jpg"}
+    # Paints that the older shop had and today's has no more.
+    - set: ColorShot Interior Upholstery Spray
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/fabric-spray-paint
+      container: spray
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        '38301': {name: Fuchsia}
+        '37134': {name: Ink}
+        '37132': {name: Ocean}
+        '37142': {name: Stone}
+        '38300': {name: Wine}
+    - set: ColorShot Outdoor Upholstery Spray
+      url: https://ilovetocreate.com/collections/upholstery-fabric-spray-paint
+      container: spray
+      type: Fabric
+      paints:
+        '37124': {name: Slate, barcode: '0017754371249', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038811_tulip-colorshot-outdoor-fabric-upholstery-spray-slate.jpg"}
+    # Colours that the shop sells in packs of four cans only today. The number and the barcode are those of the single can in the older shop.
+    - set: ColorShot Outdoor Upholstery Spray
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/fabric-spray-paint
+      container: spray
+      type: Fabric
+      paints:
+        '37118': {name: Navy}
+        '37126': {name: Onyx}
+        '37110': {name: Red}
+    # Paints that the older shop had and today's has no more.
+    - set: ColorShot Outdoor Upholstery Spray
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/fabric-spray-paint
+      container: spray
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        '37116': {name: Aqua}
+        '37122': {name: Cocoa}
+        '37112': {name: Kiwi}
+    # Bottles with a pump, which the shop sells in packs of nine (29069) and of seven neon colours (31424).
+    - set: Fabric Spray Paint
+      url: https://ilovetocreate.com/products/tulip-fabric-spray-paint-rainbow-1-9-fl-oz-9-pack
+      volumeMl: 56
+      container: bottle
+      type: Fabric
+      paints:
+        - {name: Pink}
+        - {name: Red}
+        - {name: Orange}
+        - {name: Yellow}
+        - {name: Green}
+        - {name: Blue}
+        - {name: Purple}
+        - {name: Black}
+        - {name: White}
+        - {name: Neon Pink, volumeMl: 24}
+        - {name: Neon Red, volumeMl: 24}
+        - {name: Neon Orange, volumeMl: 24}
+        - {name: Neon Yellow, volumeMl: 24}
+        - {name: Neon Green, volumeMl: 24}
+        - {name: Neon Blue, volumeMl: 24}
+        - {name: Neon Purple, volumeMl: 24}
+    # Paints that the older shop had and today's has no more.
+    - set: Fabric Spray Paint
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/fabric-spray-paint
+      container: bottle
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        '26568': {name: Asphalt, volumeMl: 118}
+        '26570': {name: Glistening Gold, volumeMl: 118}
+        '26572': {name: Glittering Diamond, volumeMl: 118}
+        '26569': {name: Snow, volumeMl: 118}
+        '26571': {name: Sparkling Star, volumeMl: 118}
+    - set: Permanent Fabric Dye
+      url: https://ilovetocreate.com/collections/shop-all-fabric-dye
+      type: Dye
+      paints:
+        '42742': {name: Aqua, barcode: '0017754289148', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036064_tulip-permanent-fabric-dye-aqua.jpg"}
+        '47942': {name: Black, barcode: '0017754265883', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0043573_tulip-permanent-fabric-dye-black.jpg"}
+        '42744': {name: Bright Pink, barcode: '0017754289162', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036071_tulip-permanent-fabric-dye-bright-pink.jpg"}
+        '42740': {name: Bright Red, barcode: '0017754265845', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036032_tulip-permanent-fabric-dye-bright-red.jpg"}
+        '42741': {name: Orange, barcode: '0017754289131', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0041222_tulip-permanent-fabric-dye-orange.jpg"}
+        '42735': {name: Purple, barcode: '0017754265852', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036040_tulip-permanent-fabric-dye-purple.jpg"}
+        '42738': {name: Royal Blue, barcode: '0017754265869', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036048_tulip-permanent-fabric-dye-royal-blue.jpg"}
+        '42737': {name: Sunshine, barcode: '0017754265104', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036024_tulip-permanent-fabric-dye-sunshine.jpg"}
+        '42734': {name: Teal, barcode: '0017754265098', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036016_tulip-permanent-fabric-dye-teal.jpg"}
+        '42733': {name: Tulip, barcode: '0017754265081', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035358_tulip-permanent-fabric-dye-tulip.jpg"}
+    # Paints that the older shop had and today's has no more.
+    - set: Permanent Fabric Dye
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/tulip-3
+      type: Dye
+      status: suspected-discontinued
+      paints:
+        '32761': {name: Denim Blue}
+        '32757': {name: Hunter Green}
+    - set: Fabric Dye Pod
+      url: https://ilovetocreate.com/collections/fabric-dye-pod
+      type: Dye
+      paints:
+        '48588': {name: Blackout (Black), barcode: '0017754485885', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0041558_tulip-fabric-dye-pod-blackout-black.jpg"}
+        '48596': {name: Color Macaron (Purple), barcode: '0017754485960', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0041567_tulip-fabric-dye-pod-color-macaron-purple.jpg"}
+        '48593': {name: Dirty Martini (Green), barcode: '0017754485939', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0041579_tulip-fabric-dye-pod-dirty-martini-green.jpg"}
+        '48591': {name: Main Squeeze (Orange), barcode: '0017754485915', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0041597_tulip-fabric-dye-pod-main-squeeze-orange.jpg"}
+        '48589': {name: Petunia (Pink), barcode: '0017754485892', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0041600_tulip-fabric-dye-pod-petunia-pink.jpg"}
+        '48597': {name: Road Trip (Gray), barcode: '0017754485977', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0041618_tulip-fabric-dye-pod-road-trip-gray.jpg"}
+        '48590': {name: Stop (Red), barcode: '0017754485908', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0041619_tulip-fabric-dye-pod-stop-red.jpg"}
+        '48594': {name: Vitamin Sea (Blue), barcode: '0017754485946', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0041654_tulip-fabric-dye-pod-vitamin-sea-blue.jpg"}
+    - set: Re-Dye Kits
+      url: https://ilovetocreate.com/collections/re-dye-kits
+      type: Dye
+      paints:
+        '48963': {name: Re-Black, barcode: '0017754489630', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0043371_tulip-re-black-fabric-dye-kit.jpg"}
+        '49021': {name: Re-Dark Denim, barcode: '0017754490216', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0041943_tulip-re-dark-denim-fabric-dye-kit.jpg"}
+    # The shop sells them in packs of two (49770, 49769).
+    - set: Color Change Dye
+      url: https://ilovetocreate.com/collections/shop-all-fabric-dye
+      volumeMl: 59
+      container: bottle
+      type: Dye
+      paints:
+        - {name: Pink to Lavender}
+        - {name: Blue to Seafoam}
+        - {name: Mint to Sky}
+        - {name: Lilac to Periwinkle}
+    - set: One-Step Tie-Dye
+      url: https://ilovetocreate.com/collections/tie-dye-refills-1
+      type: Dye
+      paints:
+        '29038': {name: Black, barcode: '0017754290380', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036999_tulip-one-step-tie-dye-refills-black.jpg"}
+        '29034': {name: Blue, barcode: '0017754290342', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036969_tulip-one-step-tie-dye-refills-blue.jpg"}
+        '47332': {name: Blush, barcode: '0017754473325', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036640_tulip-one-step-tie-dye-refills-blush.jpg"}
+        '47326': {name: Brown, barcode: '0017754473264', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036693_tulip-one-step-tie-dye-refills-brown.jpg"}
+        '47327': {name: Coral, barcode: '0017754473271', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036676_tulip-one-step-tie-dye-refills-coral.jpg"}
+        '29039': {name: Fuchsia, barcode: '0017754290397', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037015_tulip-one-step-tie-dye-refills-fuchsia.jpg"}
+        '47325': {name: Gray, barcode: '0017754473257', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036700_tulip-one-step-tie-dye-refills-gray.jpg"}
+        '29033': {name: Green, barcode: '0017754290335', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036954_tulip-one-step-tie-dye-refills-green.jpg"}
+        '47324': {name: Lavender, barcode: '0017754473240', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036708_tulip-one-step-tie-dye-refills-lavender.jpg"}
+        '47331': {name: Lilac, barcode: '0017754473318', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036647_tulip-one-step-tie-dye-refills-lilac.jpg"}
+        '47319': {name: Lime Green, barcode: '0017754473196', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036684_tulip-one-step-tie-dye-refills-lime-green.jpg"}
+        '47321': {name: Mint, barcode: '0017754473219', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036732_tulip-one-step-tie-dye-refills-mint.jpg"}
+        '29037': {name: Orange, barcode: '0017754290373', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036991_tulip-one-step-tie-dye-refills-orange.jpg"}
+        '47320': {name: Pink, barcode: '0017754473202', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036740_tulip-one-step-tie-dye-refills-pink.jpg"}
+        '29040': {name: Purple, barcode: '0017754290403', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037007_tulip-one-step-tie-dye-refills-purple.jpg"}
+        '29035': {name: Red, barcode: '0017754290359', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0025758_tulip-one-step-tie-dye-refills-red.jpg"}
+        '47328': {name: Royal Blue, barcode: '0017754473288', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036672_tulip-one-step-tie-dye-refills-royal-blue.jpg"}
+        '47323': {name: Sky, barcode: '0017754473233', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036716_tulip-one-step-tie-dye-refills-sky.jpg"}
+        '47322': {name: Teal, barcode: '0017754473226', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036724_tulip-one-step-tie-dye-refills-teal.jpg"}
+        '31783': {name: Turquoise, barcode: '0017754317834', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037023_tulip-one-step-tie-dye-refills-turquoise.jpg"}
+        '47330': {name: Violet, barcode: '0017754473301', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0036651_tulip-one-step-tie-dye-refills-violet.jpg"}
+        '47333': {name: Wine, barcode: '0017754473332', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035484_tulip-one-step-tie-dye-refills-wine.jpg"}
+        '29036': {name: Yellow, barcode: '0017754290366', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0025760_tulip-one-step-tie-dye-refills-yellow.jpg"}
+    # Colours that the shop has in its tie-dye kits only: 49771, 47894, 47890, 45082, 38664, 44269, 46982, 47100, 32714.
+    - set: One-Step Tie-Dye
+      url: https://ilovetocreate.com/collections/tie-dye-kits
+      container: bottle
+      type: Dye
+      paints:
+        - {name: Salmon}
+        - {name: Butterscotch}
+        - {name: Lemon}
+        - {name: Avocado}
+        - {name: Sage}
+        - {name: Periwinkle}
+        - {name: Orchid}
+        - {name: Tangerine}
+        - {name: Aegean Sea}
+        - {name: Indigo}
+        - {name: Cupcake}
+        - {name: Strawberry}
+        - {name: Cotton Candy}
+        - {name: Blackberry}
+        - {name: Pale Peach}
+        - {name: "Robin's Egg Blue"}
+        - {name: Neon Orange}
+        - {name: Neon Pink}
+        - {name: Neon Yellow}
+        - {name: Neon Green}
+    # "Fat Black", the only one that the shop sells by itself.
+    - set: Fabric Markers
+      url: https://ilovetocreate.com/collections/fine-tip-markers
+      container: marker
+      type: Marker
+      paints:
+        '32698': {name: Black, barcode: '0017754273840', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0043567_tulip-fabric-marker-fat-black.jpg"}
+    # Sold by itself in the older shop, in packs only today.
+    - set: Fabric Markers
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/markers
+      container: marker
+      type: Marker
+      paints:
+        '33750': {name: Brown}
+    # Sold in packs with a fine, a brush or a dual tip (28976, 31648, 31780, 31960). One colour stands once, whatever its tip.
+    - set: Fabric Markers
+      url: https://ilovetocreate.com/collections/fine-tip-markers
+      container: marker
+      type: Marker
+      paints:
+        - {name: Neon Pink}
+        - {name: Light Pink}
+        - {name: Red}
+        - {name: Light Orange}
+        - {name: Orange}
+        - {name: Neon Yellow}
+        - {name: Light Yellow}
+        - {name: Yellow}
+        - {name: Neon Green}
+        - {name: Light Green}
+        - {name: Green}
+        - {name: Light Blue}
+        - {name: Neon Blue}
+        - {name: Blue}
+        - {name: Light Purple}
+        - {name: Purple}
+        - {name: Pink}
+        - {name: Gray}
+        - {name: Neon Red}
+        - {name: Neon Coral}
+        - {name: Neon Orange}
+        - {name: Neon Teal}
+        - {name: Neon Purple}
+        - {name: Pomegranate}
+        - {name: Peach}
+        - {name: Lime}
+        - {name: Teal}
+        - {name: Dark Purple}
+    # Sold in packs (33701, 50012-1).
+    - set: Fabric Paint Markers
+      url: https://ilovetocreate.com/collections/fabric-paint-markers
+      container: marker
+      type: Marker
+      paints:
+        - {name: Pink}
+        - {name: Red}
+        - {name: Orange}
+        - {name: Peach}
+        - {name: Yellow}
+        - {name: Green}
+        - {name: Teal}
+        - {name: Blue}
+        - {name: Bright Blue}
+        - {name: Purple}
+        - {name: Brown}
+        - {name: Black}
+        - {name: White}
+        - {name: Gold}
+        - {name: Silver}
+        - {name: Glow in the Dark}
+    # Sold in packs (49923, 49767).
+    - set: Glitter Fabric Paint Markers
+      url: https://ilovetocreate.com/collections/fabric-paint-markers
+      container: marker
+      type: Marker
+      paints:
+        - {name: Pink}
+        - {name: Red}
+        - {name: Orange}
+        - {name: Yellow}
+        - {name: Green}
+        - {name: Teal}
+        - {name: Blue}
+        - {name: Bright Blue}
+        - {name: Purple}
+        - {name: Brown}
+        - {name: Black}
+        - {name: White}
+        - {name: Gold}
+        - {name: Fuchsia}
+        - {name: Light Blue}
+        - {name: Periwinkle}
+        - {name: Silver}
+    # Sold in packs (37315, 38043, 40269). The shop does not name the thirty colours of the pack 37037.
+    - set: Graffiti Fabric Markers
+      url: https://ilovetocreate.com/collections/graffiti-markers
+      container: marker
+      type: Marker
+      paints:
+        - {name: Neon Pink}
+        - {name: Neon Orange}
+        - {name: Neon Green}
+        - {name: Light Blue}
+        - {name: Neon Purple}
+        - {name: Black}
+    # Sold in packs (49184, 49185).
+    - set: Mega Fabric Markers
+      url: https://ilovetocreate.com/collections/fabric-markers-2
+      container: marker
+      type: Marker
+      paints:
+        - {name: Red}
+        - {name: Yellow}
+        - {name: Green}
+        - {name: Blue}
+        - {name: Black}
+        - {name: White}
+        - {name: Silver}
+        - {name: Gold}
+    # Paints that the older shop had and today's has no more.
+    - set: Fabric Paint Dauber
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/fabric-paints
+      container: bottle
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        '44234': {name: Black}
+        '44236': {name: Gold}
+        '44237': {name: Silver}
+        '44235': {name: White}
+    # Paints that the older shop had and today's has no more.
+    - set: Body Art Liquid Body Paint
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/face-body-paint
+      container: bottle
+      type: Face Paint
+      status: suspected-discontinued
+      paints:
+        '32687': {name: Black, volumeMl: 30}
+        '32398': {name: Glow in the Dark, volumeMl: 30}
+        '32688': {name: White, volumeMl: 30}
+    # Paints that the older shop had and today's has no more.
+    - set: Body Art Paint Pod
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/face-body-paint
+      type: Face Paint
+      status: suspected-discontinued
+      paints:
+        '32679': {name: Black}
+    # Paints that the older shop had and today's has no more.
+    - set: Textile Medium
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/acrylic-paints-and-markes
+      type: Technical
+      status: suspected-discontinued
+      paints:
+        '44884': {name: Textile Medium, volumeMl: 237}

@@ -1,0 +1,40 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# "ColorShot" is a brand of its own; the sprays for cloth and upholstery are "Tulip ColorShot". The shop states no volume for sprays, dyes
+# in packets and pods, and markers. The Brush-On Fabric Paint of 79 ml comes in a pouch, for which there is no word here.
+name: Tulip
+maker: ilovetocreate
+madeFor: fabric
+ranges:
+  Puff Paint: {type: Fabric, volumeMl: 118, container: bottle}
+  Brush-On Fabric Paint: {type: Fabric}
+  Fabric & Upholstery Paint: {type: Fabric, volumeMl: 500, container: bottle}
+  Leather Paint: {type: Standard, madeFor: leather, volumeMl: 59, container: bottle}
+  Color Change Paint: {type: Fabric, volumeMl: 15, container: bottle}
+  ColorShot Fabric Spray: {type: Fabric, container: spray}
+  ColorShot Interior Upholstery Spray: {type: Fabric, container: spray}
+  ColorShot Outdoor Upholstery Spray: {type: Fabric, container: spray}
+  Fabric Spray Paint: {type: Fabric, volumeMl: 56, container: bottle}
+  Permanent Fabric Dye: {type: Dye}
+  Fabric Dye Pod: {type: Dye}
+  Re-Dye Kits: {type: Dye}
+  Color Change Dye: {type: Dye, volumeMl: 59, container: bottle}
+  One-Step Tie-Dye: {type: Dye}
+  Fabric Markers: {type: Marker, container: marker}
+  Fabric Paint Markers: {type: Marker, container: marker}
+  Glitter Fabric Paint Markers: {type: Marker, container: marker}
+  Graffiti Fabric Markers: {type: Marker, container: marker}
+  Mega Fabric Markers: {type: Marker, container: marker}
+  Fabric Paint Dauber: {type: Fabric, container: bottle}
+  Body Art Liquid Body Paint: {type: Face Paint, madeFor: body, volumeMl: 30, container: bottle}
+  Body Art Paint Pod: {type: Face Paint, madeFor: body}
+  Textile Medium: {type: Technical, role: medium, volumeMl: 237}
+names:
+- {name: '\bGlow\b', effects: [glow]} # it shines in the dark
+- {range: Color Change Paint, effects: []} # "changes color in sunlight", whatever the angle
+- {range: Color Change Dye, effects: []}
+- {name: '^Crystals Sparkling\b', effects: [glitter]}
+- {range: 'Leather Paint', name: 'Topcoat$', role: varnish}
+- {range: 'Fabric Spray Paint', name: '^Snow$', role: colour}
+harvest:
+  isOnlySource: true

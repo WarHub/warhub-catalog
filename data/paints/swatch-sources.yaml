@@ -5278,3 +5278,177 @@ speedball:
       skipCodes: []
       maxSpread: 15
       rejectBackdrop: false
+tulip:
+  # The pictures of the shop on which the maker shows the colour as an even field: beside the bottle of a Puff Paint, behind the pouch of a
+  # Brush-On Fabric Paint. The bottles themselves, the strokes of paint and the glitter colours are not read.
+  charts:
+    - id: puff-paint
+      type: item-image
+      set: Puff Paint
+      urlTemplate: '{name}'
+      regions: [{ x0: 0.6, y0: 0.1, x1: 0.95, y1: 0.7 }]
+      maxSpread: 6
+      spellings:
+        Puffy Green: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039667_tulip-puff-paint-puffy-green-4-fl-oz.jpg
+        Puffy Red: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040076_tulip-puff-paint-puffy-red-4-fl-oz.jpg
+        Puffy Yellow: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039396_tulip-puff-paint-puffy-yellow-4-fl-oz.jpg
+        'Shiny ''Lectric Lime': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040128_tulip-puff-paint-shiny-lectric-lime-4-fl-oz.jpg
+        Shiny Black: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038630_tulip-puff-paint-shiny-black-4-fl-oz.jpg
+        'Shiny Blazin'' Blue': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039388_tulip-puff-paint-shiny-blazin-blue-4-fl-oz.jpg
+        Shiny Bright Teal: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040164_tulip-puff-paint-shiny-bright-teal-4-fl-oz.jpg
+        Shiny Brown: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038192_tulip-puff-paint-shiny-brown-4-fl-oz.jpg
+        Shiny Deep Red: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039866_tulip-puff-paint-shiny-deep-red-4-fl-oz.jpg
+        Shiny Fluorescent Blue: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0042238_tulip-puff-paint-shiny-fluorescent-blue-4-fl-oz.jpg
+        Shiny Fluorescent Green: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039819_tulip-puff-paint-shiny-fluorescent-green-4-fl-oz.jpg
+        Shiny Fluorescent Orange: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038208_tulip-puff-paint-shiny-fluorescent-orange-4-fl-oz.jpg
+        Shiny Freesia: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038517_tulip-puff-paint-shiny-freesia-4-fl-oz.jpg
+        Shiny Golden Yellow: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040241_tulip-puff-paint-shiny-golden-yellow-4-fl-oz.jpg
+        Shiny Grape: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040154_tulip-puff-paint-shiny-grape-4-fl-oz.jpg
+        Shiny Leaf Green: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038752_tulip-puff-paint-shiny-leaf-green-4-fl-oz.jpg
+        Shiny Navy Blue: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040222_tulip-puff-paint-shiny-navy-blue-4-fl-oz.jpg
+        Shiny Orange: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039412_tulip-puff-paint-shiny-orange-4-fl-oz.jpg
+        Shiny Royal Blue: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0042246_tulip-puff-paint-shiny-royal-blue-4-fl-oz.jpg
+        Shiny True Red: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040198_tulip-puff-paint-shiny-true-red-4-fl-oz.jpg
+        Shiny Wine: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0038525_tulip-puff-paint-shiny-wine-4-fl-oz.jpg
+        Shiny Yellow: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0039834_tulip-puff-paint-shiny-yellow-4-fl-oz.jpg
+    - id: brush-on-fabric-paint
+      type: item-image
+      set: Brush-On Fabric Paint
+      urlTemplate: '{name}'
+      regions: [{ x0: 0.12, y0: 0.3, x1: 0.26, y1: 0.7 }]
+      maxSpread: 10
+      spellings:
+        Green: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044542_tulip-brush-on-fabric-paint-green-27-fl-oz.jpg
+        Orange: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044586_tulip-brush-on-fabric-paint-orange-27-fl-oz.jpg
+        Pink: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044558_tulip-brush-on-fabric-paint-pink-27-fl-oz.jpg
+        Purple: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044579_tulip-brush-on-fabric-paint-purple-27-fl-oz.jpg
+        Red: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044536_tulip-brush-on-fabric-paint-red-27-fl-oz.jpg
+        Royal Blue: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044565_tulip-brush-on-fabric-paint-royal-blue-27-fl-oz.jpg
+        Yellow: https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0044572_tulip-brush-on-fabric-paint-yellow-27-fl-oz.jpg
+colorshot:
+  # The card of the shop for each colour: the can before an even field of its colour. Farmer's Daughter, Orange
+  # Slice and Summer Pedicure have two cards that differ, of which the one is read that agrees with the maker's painted samples. A white can
+  # stands before white, which may be no more than the paper, so the whites are not read, and the metallics and glitter colours are not.
+  charts:
+    - id: colour-cards
+      type: item-image
+      urlTemplate: '{name}'
+      regions: [{ x0: 0.5, y0: 0.03, x1: 0.95, y1: 0.15 }]
+      maxSpread: 6
+      spellings:
+        'Aromatherapy (Periwinkle)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040051_colorshot-gloss-spray-paint-aromatherapy-periwinkle-10-oz.jpg
+        'Brownie Points (Dark Brown)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040608_colorshot-gloss-spray-paint-brownie-points-dark-brown-10-oz.jpg
+        'Cash (Green)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040366_colorshot-gloss-spray-paint-cash-green-10-oz.jpg
+        'Center Stage (Purple)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040565_colorshot-gloss-spray-paint-center-stage-purple-10-oz.jpg
+        'Clear Skies (Light Blue)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040480_colorshot-gloss-spray-paint-clear-skies-light-blue-10-oz.jpg
+        'Cosmo (Dark Pink)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040295_colorshot-gloss-spray-paint-cosmo-dark-pink-10-oz.jpg
+        'Emoji (Yellow)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040357_colorshot-gloss-spray-paint-emoji-yellow-10-oz.jpg
+        'Farmer''s Daughter (Pink)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040288_colorshot-gloss-spray-paint-farmers-daughter-pink-10-oz.jpg
+        'Hello Handsome (Royal Blue)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040519_colorshot-gloss-spray-paint-hello-handsome-royal-blue-10-oz.jpg
+        'Island Girl (Mint)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040456_colorshot-gloss-spray-paint-island-girl-mint-10-oz.jpg
+        'Little Black Dress (Black)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040683_colorshot-gloss-spray-paint-little-black-dress-black-10-oz.jpg
+        'Orange Slice (Orange)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040335_colorshot-gloss-spray-paint-orange-slice-orange-10-oz.jpg
+        'Rainy Day (Light Gray)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040628_colorshot-gloss-spray-paint-rainy-day-light-gray-10-oz.jpg
+        'Scuba (Marine Blue)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040471_colorshot-gloss-spray-paint-scuba-marine-blue-10-oz.jpg
+        'Shark! (Dark Gray)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040646_colorshot-gloss-spray-paint-shark-dark-gray-10-oz.jpg
+        'Speeding Ticket (Dark Red)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040318_colorshot-gloss-spray-paint-speeding-ticket-dark-red-10-oz.jpg
+        'Stamped Passport (Navy Blue)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040532_colorshot-gloss-spray-paint-stamped-passport-navy-blue-10-oz.jpg
+        'Stiletto (Red)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040323_colorshot-gloss-spray-paint-stiletto-red-10-oz.jpg
+        'Summer Pedicure (Coral)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040344_colorshot-gloss-spray-paint-summer-pedicure-coral-10-oz.jpg
+        'Vintage Lace (Cream)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040733_colorshot-gloss-spray-paint-vintage-lace-cream-10-oz.jpg
+        'With a Twist (Lime)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040375_colorshot-gloss-spray-paint-with-a-twist-lime-10-oz.jpg
+        'Black Tie Affair (Black)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040708_colorshot-satin-spray-paint-black-tie-affair-black-10-oz.jpg
+        'Extra Guacamole (Olive)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040448_colorshot-satin-spray-paint-extra-guacamole-olive-10-oz.jpg
+        'Kale (Dark Green)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040406_colorshot-satin-spray-paint-kale-dark-green-10-oz.jpg
+        'Let''s Get Cozy (Light Gray)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040663_colorshot-satin-spray-paint-lets-get-cozy-light-gray-10-oz.jpg
+        'Mermaid (Teal)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040427_colorshot-satin-spray-paint-mermaid-teal-10-oz.jpg
+        'Rootbeer Float (Medium Brown)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040607_colorshot-satin-spray-paint-rootbeer-float-medium-brown-10-oz.jpg
+        'Skinny Dip (Beige)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040584_colorshot-satin-spray-paint-skinny-dip-beige-10-oz.jpg
+        'Splash (Medium Blue)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040502_colorshot-satin-spray-paint-splash-medium-blue-10-oz.jpg
+        'Wine Stain (Burgundy)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040308_colorshot-satin-spray-paint-wine-stain-burgundy-10-oz.jpg
+        'Blackout (Black)': https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0040746_colorshot-matte-spray-paint-blackout-black-10-oz.jpg
+duncan:
+  # Mayco's picture of each acrylic colour: a tile that is painted all over. It is read in the middle, away from the shine at the edges;
+  # the grain of the paint makes some of them a little uneven.
+  # The glazes are photographs of fired tiles with strokes, crystals and shades, and are not read.
+  charts:
+    - id: bisq-stain
+      type: item-image
+      set: Bisq-Stain Opaque Acrylics
+      urlTemplate: '{name}'
+      regions: [{ x0: 0.35, y0: 0.35, x1: 0.65, y1: 0.65 }]
+      maxSpread: 10
+      spellings:
+        White: https://www.maycocolors.com/wp-content/uploads/2021/06/os431.jpg
+        Ivory: https://www.maycocolors.com/wp-content/uploads/2021/06/os432.jpg
+        Pale Yellow: https://www.maycocolors.com/wp-content/uploads/2021/06/os433.jpg
+        Lemon Peel: https://www.maycocolors.com/wp-content/uploads/2021/06/os434.jpg
+        Dark Yellow: https://www.maycocolors.com/wp-content/uploads/2021/06/os435.jpg
+        Gold: https://www.maycocolors.com/wp-content/uploads/2021/06/os436.jpg
+        Orange Peel: https://www.maycocolors.com/wp-content/uploads/2021/06/os438.jpg
+        Hot Orange: https://www.maycocolors.com/wp-content/uploads/2021/06/os439.jpg
+        Burnt Orange: https://www.maycocolors.com/wp-content/uploads/2021/06/os440.jpg
+        Cargo Pants: https://www.maycocolors.com/wp-content/uploads/2021/06/os441.jpg
+        Smoked Salmon: https://www.maycocolors.com/wp-content/uploads/2021/06/os443.jpg
+        Light Pink: https://www.maycocolors.com/wp-content/uploads/2021/06/os444.jpg
+        Shocking Pink: https://www.maycocolors.com/wp-content/uploads/2021/06/os446.jpg
+        Bright Red: https://www.maycocolors.com/wp-content/uploads/2021/06/os449.jpg
+        Lilac: https://www.maycocolors.com/wp-content/uploads/2021/06/os450.jpg
+        Purple: https://www.maycocolors.com/wp-content/uploads/2021/06/os452.jpg
+        Rust: https://www.maycocolors.com/wp-content/uploads/2021/06/os454.jpg
+        Holly Red: https://www.maycocolors.com/wp-content/uploads/2021/06/os455.jpg
+        Baby Blue: https://www.maycocolors.com/wp-content/uploads/2021/06/os456.jpg
+        Medium Blue: https://www.maycocolors.com/wp-content/uploads/2021/06/os457.jpg
+        Wedgewood Blue: https://www.maycocolors.com/wp-content/uploads/2021/06/os458.jpg
+        Bright Blue: https://www.maycocolors.com/wp-content/uploads/2021/06/os459.jpg
+        Navy: https://www.maycocolors.com/wp-content/uploads/2021/06/os460.jpg
+        Medium Green: https://www.maycocolors.com/wp-content/uploads/2021/06/os463.jpg
+        Bright Green: https://www.maycocolors.com/wp-content/uploads/2021/06/os464.jpg
+        Holly Green: https://www.maycocolors.com/wp-content/uploads/2021/06/os465.jpg
+        Avocado: https://www.maycocolors.com/wp-content/uploads/2021/06/os466.jpg
+        Light Brown: https://www.maycocolors.com/wp-content/uploads/2021/06/os467.jpg
+        Deep Turquoise: https://www.maycocolors.com/wp-content/uploads/2021/06/os468.jpg
+        Light Turquoise: https://www.maycocolors.com/wp-content/uploads/2021/06/os469.jpg
+        Medium Brown: https://www.maycocolors.com/wp-content/uploads/2021/06/os471.jpg
+        Walnut: https://www.maycocolors.com/wp-content/uploads/2021/06/os472.jpg
+        Black Brown: https://www.maycocolors.com/wp-content/uploads/2021/06/os473.jpg
+        Grey: https://www.maycocolors.com/wp-content/uploads/2021/06/os474.jpg
+        Charcoal: https://www.maycocolors.com/wp-content/uploads/2021/06/os475.jpg
+        Black: https://www.maycocolors.com/wp-content/uploads/2021/06/os476.jpg
+        Garnet Red: https://www.maycocolors.com/wp-content/uploads/2021/06/os480.jpg
+        Cinnamon: https://www.maycocolors.com/wp-content/uploads/2021/06/os481.jpg
+        Real Red: https://www.maycocolors.com/wp-content/uploads/2021/06/os483.jpg
+        Persimmon: https://www.maycocolors.com/wp-content/uploads/2021/06/os484.jpg
+        French Vanilla: https://www.maycocolors.com/wp-content/uploads/2021/06/os485.jpg
+        Olive Moss: https://www.maycocolors.com/wp-content/uploads/2021/06/os487.jpg
+        Christmas Green: https://www.maycocolors.com/wp-content/uploads/2021/06/os488.jpg
+        Saddle Brown: https://www.maycocolors.com/wp-content/uploads/2021/06/os489.jpg
+        Peach Fuzz: https://www.maycocolors.com/wp-content/uploads/2021/06/os492.jpg
+        Sandalwood: https://www.maycocolors.com/wp-content/uploads/2021/06/os493.jpg
+        Snowcloud Grey: https://www.maycocolors.com/wp-content/uploads/2021/06/os500.jpg
+        Barnyard Red: https://www.maycocolors.com/wp-content/uploads/2021/06/os503.jpg
+        Rosy Tan: https://www.maycocolors.com/wp-content/uploads/2021/06/os531.jpg
+        Northern Blue: https://www.maycocolors.com/wp-content/uploads/2021/06/os541.jpg
+        Lemon Grass: https://www.maycocolors.com/wp-content/uploads/2021/06/os556.jpg
+        Miami Pink: https://www.maycocolors.com/wp-content/uploads/2021/06/os558.jpg
+        Azalea: https://www.maycocolors.com/wp-content/uploads/2021/06/os559.jpg
+        Pansy: https://www.maycocolors.com/wp-content/uploads/2021/06/os564.jpg
+        Blue Jean Blue: https://www.maycocolors.com/wp-content/uploads/2021/06/os565.jpg
+        Ash: https://www.maycocolors.com/wp-content/uploads/2021/06/os567.jpg
+        Fire Thorn: https://www.maycocolors.com/wp-content/uploads/2021/06/os568.jpg
+        Concord: https://www.maycocolors.com/wp-content/uploads/2021/06/os569.jpg
+        Curry: https://www.maycocolors.com/wp-content/uploads/2021/06/os571.jpg
+        Ultramarine: https://www.maycocolors.com/wp-content/uploads/2021/06/os586.jpg
+        Brightest Yellow: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-111.jpg
+        Golden Ochre: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-254.jpg
+        Pink: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-141.jpg
+        Royal Fuchsia: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-92.jpg
+        Dusty Violet: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-368.jpg
+        Turquoise: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-317.jpg
+        Forest Green: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-276.jpg
+        Limeburst: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-376.jpg
+        Accent Green: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-57.jpg
+        Medium Portrait: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-127.jpg
+        Rich Peach: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-183.jpg
+        Light Umber: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-212.jpg
+        Medium Taupe: https://www.maycocolors.com/wp-content/uploads/2020/09/ss-192-2.jpg

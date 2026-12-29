@@ -1,0 +1,141 @@
+# The fabric spray dyes "Designer Accents" of Simply Spray, from the maker's own shop, which states an item number for each can. The key is
+# the number of the single can; the packs of three and of six have numbers of their own (3000, 6000).
+# The older ranges have neither number nor barcode, as the archived pages of the maker's site state none.
+# The maker states the weight of a can (2.5 or 10 oz) and no volume, so the paints have no size.
+# Left out: Fake Spray Blood, a theatre blood.
+#
+# Read by `warhub paints`.
+simply-spray:
+  source: fabricspraydye-shop
+  lists:
+    - title: 'Fabric Spray Dye, the shop of Simply Spray'
+      url: https://www.fabricspraydye.com/
+      read: '2026-12-29'
+    - title: 'Simply Spray, its own site as of September 2014'
+      url: https://web.archive.org/web/20140928/http://www.simplyspray.com/products/
+      read: '2026-12-29'
+  ranges:
+    - set: Designer Accents
+      url: https://www.fabricspraydye.com/
+      container: spray
+      type: Dye
+      paints:
+        '1000': {name: Red, barcode: '0850011392003', imageUrl: "https://cdn.shopify.com/s/files/1/0261/2192/8786/products/fabric-paint-spray-dye-bright-red-3pack.jpg"}
+        '1001': {name: Burgundy, barcode: '0850011392010', imageUrl: "https://cdn.shopify.com/s/files/1/0261/2192/8786/products/fabric-paint-spray-dye-burgundy-3pack.jpg"}
+        '1003': {name: Camel, barcode: '0850011392034', imageUrl: "https://cdn.shopify.com/s/files/1/0261/2192/8786/products/fabric-paint-spray-dye-camel-brown-3pack.jpg"}
+        '1004': {name: Caribbean Blue, barcode: '0850011392041', imageUrl: "https://cdn.shopify.com/s/files/1/0261/2192/8786/products/fabric-paint-spray-dye-caribbean-blue-3pack.jpg"}
+        '1005': {name: Charcoal Grey, barcode: '0850011392058', imageUrl: "https://cdn.shopify.com/s/files/1/0261/2192/8786/products/fabric-paint-spray-dye-charcoal-grey-3pack.jpg"}
+        '1006': {name: Black, barcode: '0850011392065', imageUrl: "https://cdn.shopify.com/s/files/1/0261/2192/8786/products/fabric-paint-spray-dye-Midnight-Black-3pack.jpg"}
+        '1007': {name: Blue, barcode: '0850011392072', imageUrl: "https://cdn.shopify.com/s/files/1/0261/2192/8786/products/fabric-paint-spray-dye-navy-blue-3pack.jpg"}
+        '1008': {name: Saddle Brown, barcode: '0850011392089', imageUrl: "https://cdn.shopify.com/s/files/1/0261/2192/8786/products/fabric-paint-spray-dye-saddlebrown-3pack.jpg"}
+        '1009': {name: Safety Orange, imageUrl: "https://cdn.shopify.com/s/files/1/0261/2192/8786/products/3009FSD.jpg"}
+    # The ranges from here on are those of the maker's own site of 2014. The numbers that it prints behind some names (Blue Jay 2727, Red 185)
+    # are those of the Pantone chart and stand for more than one paint, so they are no codes and are left out.
+    - set: Soft Fabric Paint
+      url: https://web.archive.org/web/20140928/http://www.simplyspray.com/product/soft-fabric-paint-in-single-cans/
+      container: spray
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        - {name: Black}
+        - {name: Blue Jay}
+        - {name: Brite Orange}
+        - {name: Brite Pink}
+        - {name: Brite Yellow}
+        - {name: Caribbean Blue}
+        - {name: Chestnut Brown}
+        - {name: Cranberry}
+        - {name: Dark Pink}
+        - {name: Deep Purple}
+        - {name: Green Apple}
+        - {name: Hunter Green}
+        - {name: Lavender}
+        - {name: Lilac}
+        - {name: Olive Green}
+        - {name: Poppy Red}
+        - {name: Sand}
+        - {name: Sky Blue}
+        - {name: Spring Green}
+        - {name: Sunset Gold, metallic: false}
+    - set: Soft Fabric Paint
+      url: https://web.archive.org/web/20140928/http://www.simplyspray.com/product/glow-in-the-dark-soft-fabric-paint/
+      container: spray
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        - {name: Glow in the Dark}
+    - set: Upholstery Fabric Paint
+      url: https://web.archive.org/web/20140928/http://www.simplyspray.com/product/simply-spray-upholstery-fabric-paint/
+      container: spray
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        - {name: Black}
+        - {name: Bright Red}
+        - {name: Burgundy}
+        - {name: Burnt Orange}
+        - {name: Camel}
+        - {name: Caribbean Blue}
+        - {name: Charcoal Grey}
+        - {name: Coral}
+        - {name: Hot Lime}
+        - {name: Hunter Green}
+        - {name: Lavender}
+        - {name: Navy Blue}
+        - {name: Periwinkle}
+        - {name: Plum}
+        - {name: Saddle Brown}
+        - {name: Sage Green}
+    - set: Stencil Paint
+      url: https://web.archive.org/web/20140928/http://www.simplyspray.com/product/simply-spray-stencil-paint/
+      container: spray
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        - {name: Black}
+        - {name: Blue}
+        - {name: Blue Pearl}
+        - {name: Caribbean Blue}
+        - {name: Celery Pearl}
+        - {name: Copper}
+        - {name: Gold Glimmer}
+        - {name: Hot Lime}
+        - {name: Orange}
+        - {name: Pink}
+        - {name: Pink Pearl}
+        - {name: Purple}
+        - {name: Purple Pearl}
+        - {name: Red}
+        - {name: Silver Glimmer}
+        - {name: Textured White}
+    - set: Puff Paint
+      url: https://web.archive.org/web/20140928/http://www.simplyspray.com/product/simply-spray-puff-paint/
+      container: spray
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        - {name: Black}
+        - {name: White}
+    # For craft foam, poster board, fabric and wood.
+    - set: Project Paint
+      url: https://web.archive.org/web/20140928/http://www.simplyspray.com/product/simply-spray-project-paint/
+      container: spray
+      type: Spray
+      status: suspected-discontinued
+      paints:
+        - {name: Black}
+        - {name: Blue}
+        - {name: Green}
+        - {name: Orange}
+        - {name: Purple}
+        - {name: Red}
+        - {name: White}
+        - {name: Yellow}
+    # Sold in cans of 2.5 and 10 oz.
+    - set: Paint it Black
+      url: https://web.archive.org/web/20140928/http://www.simplyspray.com/product/paint-it-black-fabric-paint/
+      container: spray
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        - {name: Black}
