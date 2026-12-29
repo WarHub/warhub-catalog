@@ -72,12 +72,14 @@ internal static partial class CodeBarcodes
         foreach (var (number, paint) in numbered) byCode[Comparable(brand.Maker, number)] = paint;
         foreach (var (number, paint) in numbered) byCode[number] = paint; // 57 and 057 may be two paints
         var stated = new List<(Paint Paint, StoreItem Item)>();
-        foreach (var (item, article, code) in rows)
+        foreach (var (row, article, code) in rows)
         {
+            // A spreadsheet drops the 0 before a UPC. Most numbers of 11 digits are none, so only one of the maker's own gets it back.
+            var item = row.Ean.Length == 11 && IsOfMaker("00" + row.Ean) ? row with { Ean = "00" + row.Ean } : row;
             var barcode = item.Ean;
             // Outside the maker's own numbers two shops that say the same have read it from the bottle.
             var isConfirmed = brand.Maker.BarcodeBlock is not null ? barcode == code
-                : (rule.Begin is { } begin && DataPattern.Find($"^(?:{begin})").IsMatch(barcode)) || shops[(code, barcode)].Skip(1).Any();
+                : IsOfMaker(barcode) || shops[(code, barcode)].Skip(1).Any();
             if (!isConfirmed || Barcode.Canonical(barcode) is null) Refuse(item, $"rejected barcode {barcode}");
             else if (byCode.GetValueOrDefault(article, byCode.GetValueOrDefault(code)!) is not { } paint) Refuse(item, code.Length == 0 ? "no paint that is sold has this name alone" : "no paint of the catalog has this code");
             else if (item.VolumeMl is { } size && paint.Details.VolumeMl is { } own && size != own) Refuse(item, $"rejected barcode {barcode}: it is of {size} ml, and the paint has {own}");
@@ -90,6 +92,8 @@ internal static partial class CodeBarcodes
             var entry = State(brand, paint, [.. said.Select(row => row.Item.Ean)]);
             entry.Paint = entry.Paint.Or(new() { Name = "", Set = "", SourceUrl = first.Url, Source = first.Store });
         }
+
+        bool IsOfMaker(string barcode) => rule.Begin is { } begin && DataPattern.Find($"^(?:{begin})").IsMatch(barcode);
 
         bool IsOnlyOf(Paint paint, StoreItem item)
         {
