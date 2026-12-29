@@ -768,9 +768,10 @@ rejectEansByCode:
     games-workshop/99120201251: ['5011921173785']
 
 # `{id a release published: the id that record has now}`. Looked up for the ids in `joins`, `supersessions`,
-# `bundles` and `codeAliases`, when a record gets its id, and for the ids in withdrawn-eans.yaml. `preferEans`
-# and retained-eans.yaml need the id of now, and `warhub check` says when they have another. An entry does not
-# move anything: it records that a rename happened, so a pointer written against the old spelling still lands.
+# `rejectSupersessions`, `bundles` and `codeAliases`, when a record gets its id, and for the ids in
+# withdrawn-eans.yaml. `preferEans` and retained-eans.yaml need the id of now, and `warhub check` says when they have
+# another. An entry does not move anything: it records that a rename happened, so a pointer written against the old
+# spelling still lands.
 aliases: {}
 
 # `{retired entity id: current entity id}`. Both records are published: the retired one keeps its
@@ -2051,6 +2052,9 @@ bundles:
   # The Desert Rats bundle of the starter set A Gentleman's War. Only a listing of Radaddel has the shared barcode for
   # the set itself. Warlord's own row for it says 5060917995467.
   warlord-games/BAGWDESERTRATS: warlord-games/402610008
+
+# Products whose place no other took, whatever a register or a shop shows, because the two do not hold the same.
+rejectSupersessions: []
 
 # Listings whose number is not theirs, or cannot be told to be. Each publishes without a code, under its name.
 rejectCodes:

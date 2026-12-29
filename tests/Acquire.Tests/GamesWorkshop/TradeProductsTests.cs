@@ -135,6 +135,10 @@ public class TradeProductsTests
         var former = rows.Where(row => !row.Archived).Select(row => (row.Id, Old: row.Hints["supersedes"].As<List<OldCode>>() ?? [])).ToList();
         Assert.Equal([$"{C}: {A} {B}", $"{D}: ", "99100000005: 99100000008"], former.Select(row => $"{row.Id}: {string.Join(' ', row.Old.Select(old => old.ProductCode))}").ToList());
         Assert.Equal(Day, rows[0].Hints["supersedes"].As<List<OldCode>>()![0].ChangedOn);
+
+        // The files have a change the other way round now.
+        products = Products(Change(C, 3, D, 4), Row(UnitBarcodes, D) with { Barcode = Ean(4) });
+        Assert.Null(TradeProducts.WithFormerCodes(products, [Stored(D, C)]).Single(row => row.Id == D).Hints["supersedes"].As<List<OldCode>>());
     }
 
     [Theory]

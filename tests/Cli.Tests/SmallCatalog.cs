@@ -25,7 +25,7 @@ internal static class SmallCatalog
         ["catalog/sources/shop.yaml"] = "{id: shop, kind: retailer, strategy: none}\n",
         ["catalog/sources/mfr-gw-trade.yaml"] = "{id: mfr-gw-trade, kind: manufacturer, strategy: none}\n",
         ["catalog/sources/weekly.yaml"] = "{id: weekly, kind: retailer, strategy: none}\n",
-        ["catalog/matches.yaml"] = "joins: {}\nreassignManufacturer: {}\nrejectEans: {}\nrejectEansByCode: {}\naliases: {iron/9: iron/1001}\nsupersessions: {}\nreassignCodes: {}\npreferEans: {}\nbundles: {}\nrejectCodes: []\ncodeAliases: {}\n",
+        ["catalog/matches.yaml"] = "joins: {}\nreassignManufacturer: {}\nrejectEans: {}\nrejectEansByCode: {}\naliases: {iron/9: iron/1001}\nsupersessions: {}\nrejectSupersessions: []\nreassignCodes: {}\npreferEans: {}\nbundles: {}\nrejectCodes: []\ncodeAliases: {}\n",
         ["catalog/overrides.yaml"] = "retract: []\nproducts: {}\n",
         ["catalog/set-contents.yaml"] = "{}\n",
         ["catalog/retained-eans.yaml"] = "retained: {}\n",

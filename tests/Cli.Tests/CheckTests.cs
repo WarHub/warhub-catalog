@@ -106,6 +106,7 @@ public sealed class CheckTests : IDisposable
 
     [Theory]
     [InlineData(Matches, "rejectCodes: []", "rejectCodes: ['shop:9']", "rejectCodes: no row has the key 'shop:9'")]
+    [InlineData(Matches, "rejectSupersessions: []", "rejectSupersessions: [iron/1009]", "rejectSupersessions: there is no product iron/1009")]
     [InlineData(Matches, "joins: {}", "joins: {'shop:9': iron/1001}", "joins: no row has the key 'shop:9'")]
     [InlineData(Matches, "preferEans: {}", "preferEans: {iron/1001: '9900000000035'}", "preferEans: 9900000000035 is not the first barcode of iron/1001")]
     [InlineData("catalog/retained-eans.yaml", "retained: {}", "retained: {iron/9: ['9900000000035']}", "there is no product iron/9 to keep a barcode")]

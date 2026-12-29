@@ -58,7 +58,7 @@ internal static class PrintedPaints
     /// <summary>Whether a page with the number of a listed paint can be of that paint.</summary>
     public static bool MayBe(string name, Addition listed) => !listed.IsNumberReused || IsNamed(name, listed);
 
-    private static bool IsNamed(string name, Addition paint) => NameKey.Identity(name) == NameKey.Identity(paint.Name);
+    public static bool IsNamed(string name, Addition paint) => NameKey.Identity(name) == NameKey.Identity(paint.Name);
 
     /// <summary>
     /// Gives a status to the paints of the archive that the list calls gone and the maker's shop does not sell: replaced or

@@ -27,10 +27,11 @@ public sealed record ProductInputs
 }
 
 /// <param name="Products">By id.</param>
+/// <param name="Joined">Which rows are about which product.</param>
 /// <param name="Review">What the join and the records left to people.</param>
 /// <param name="Categories">What is known of categories and games, and what is not.</param>
 /// <param name="Proposals">Who took whose place, by the registers of changed codes.</param>
-public sealed record ProductResult(IReadOnlyList<Product> Products, Review Review, CategorizeReport Categories, ProposalsFile Proposals);
+public sealed record ProductResult(IReadOnlyList<Product> Products, JoinResult Joined, Review Review, CategorizeReport Categories, ProposalsFile Proposals);
 
 /// <summary>Makes the product catalog from everything the sources said and people decided.</summary>
 public static class ProductBuild
@@ -49,12 +50,13 @@ public static class ProductBuild
     {
         var decisions = inputs.Decisions;
         var review = new Review();
-        var (listings, joined) = JoinRows(inputs, review);
+        var listings = Listings.Of(inputs.Evidence, inputs.Sources, decisions.Matches, decisions.Taxonomy, review);
+        var joined = Join.Run(listings, decisions.Matches, decisions.Taxonomy, review);
         var records = ProductRecords.Fill(joined, decisions, review);
         var (products, categories) = Categorize.Apply(records, joined.Entities, decisions.Taxonomy, inputs.Paints, decisions.Overrides);
         products = BoxFacts.AddTo(products, joined.Entities, decisions.Taxonomy, decisions.Overrides);
-        var proposals = Proposals.Of(products, listings, decisions.Matches.Current(decisions.Matches.Supersessions), decisions.Taxonomy.Codes);
-        return new([.. products.Select(product => WithoutWhatFollows(product, decisions.Taxonomy))], review, categories, proposals);
+        var proposals = Proposals.Of(products, listings, decisions.Matches, decisions.Taxonomy.Codes);
+        return new([.. products.Select(product => WithoutWhatFollows(product, decisions.Taxonomy))], joined, review, categories, proposals);
     }
 
     /// <summary>A file says nothing twice: the settings of a game are in the taxonomy, and what is no set or pack is a single thing.</summary>
@@ -63,13 +65,5 @@ public static class ProductBuild
         if (product.SettingsBasis is Basis.Derived or Basis.NotApplicable or Basis.Unknown && product.Settings.SequenceEqual(taxonomy.SettingsOf(product.GameSystems), StringComparer.Ordinal))
             product = product with { Settings = [], SettingsBasis = null };
         return product.Packaging == "single" ? product with { Packaging = null } : product;
-    }
-
-    /// <summary>Which rows are about which product, without its record.</summary>
-    public static (IReadOnlyList<Listing> Listings, JoinResult Joined) JoinRows(ProductInputs inputs, Review review)
-    {
-        var (matches, taxonomy) = (inputs.Decisions.Matches, inputs.Decisions.Taxonomy);
-        var listings = Listings.Of(inputs.Evidence, inputs.Sources, matches, taxonomy, review);
-        return (listings, Join.Run(listings, matches, taxonomy, review));
     }
 }

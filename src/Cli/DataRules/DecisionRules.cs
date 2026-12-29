@@ -37,6 +37,8 @@ public static class DecisionRules
         foreach (var (id, barcode) in data.Matches.PreferEans)
             if (products.GetValueOrDefault(id)?.Ean != barcode)
                 yield return new($"data/{DataFolder.MatchesFile}", null, $"preferEans: {barcode} is not the first barcode of {id}. Only one that a source gives the product can be");
+        foreach (var id in data.Matches.RejectSupersessions.Where(id => !products.ContainsKey(data.Matches.Current(id))))
+            yield return new($"data/{DataFolder.MatchesFile}", null, $"rejectSupersessions: there is no product {id}");
         foreach (var id in data.RetainedEans.Retained.Keys.Where(id => !products.ContainsKey(id)))
             yield return new(Retained, null, $"there is no product {id} to keep a barcode");
         foreach (var (id, barcodes) in data.WithdrawnEans.Withdrawn)

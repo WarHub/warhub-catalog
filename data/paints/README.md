@@ -19,7 +19,7 @@ People write these:
 | `brand-order.yaml` | all brands. Of two paints that are equally close to a colour, the brand that stands first wins |
 | `swatch-sources.yaml` | the charts and pictures from which colours are read |
 | `standards.yaml` | the colours of the standards (FS 595, RAL …) whose numbers makers put into the names of paints |
-| `charts/` | charts that their maker has taken from its site, unchanged. They are the maker's work, kept as the source of what we say from them; `swatch-sources.yaml` says where each is from, and `overrides.yaml` for the two that no program reads |
+| `charts/` | charts that their maker has taken from its site, unchanged. They are the maker's work, kept as the source of what we say from them; `swatch-sources.yaml` says where each is from, and `makers/p3.yaml` for the two that no program reads |
 | `store-sources.yaml` | the shops from which barcodes are read, for brands whose maker states none, the most trusted shop first |
 | `confirmed-barcodes.yaml` | barcodes that we make of the maker's number and that a page states too, by page |
 

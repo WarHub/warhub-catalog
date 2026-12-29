@@ -15,7 +15,7 @@ internal static class MeasureCommand
         {
             var folder = new DataFolder(result.GetRequiredValue(data).FullName);
             var inputs = ProductInputs.Of(folder);
-            var (_, joined) = ProductBuild.JoinRows(inputs, new Review());
+            var joined = ProductBuild.Run(inputs).Joined;
             result.InvocationConfiguration.Output.Write(Measure.Report(result.GetValue(axis), folder.Products, joined.Entities, inputs.Decisions.Taxonomy, inputs.Paints));
             return 0;
         });

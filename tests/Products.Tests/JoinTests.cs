@@ -379,6 +379,7 @@ public class JoinTests
         ];
         Assert.Equal(["IW-001>IW-004", "IW-002>IW-003"], Links(Paged("supersessions: {iron/IW-001: iron/IW-004}", rows)));
         Assert.Equal(["IW-001>IW-002", "IW-003>IW-001"], Links(Paged("supersessions: {iron/IW-003: iron/IW-001}", rows)));
+        Assert.Equal(["IW-002>IW-003"], Links(Paged("rejectSupersessions: [iron/IW-001]", rows)));
     }
 
     [Fact]

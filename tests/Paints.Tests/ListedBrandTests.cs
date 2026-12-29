@@ -680,6 +680,30 @@ public class ListedBrandTests
         Assert.Equal((hex, basis), (small["acme/large"].Details.Hex, small["acme/large"].Details.HexBasis));
     }
 
+    [Theory]
+    [InlineData("", "Red|A1|Base|#00FF00", "#00FF00", "#00FF00")] // the list has another colour now
+    [InlineData("Red|Base: {hex: '#0000FF'}", "Red|A1|Base|#FF0000", "#0000FF", "#0000FF")]
+    [InlineData("Red|Base: {wrongHex: '#FF0000'}", "Red|A1|Base|#FF0000", "", "")]
+    [InlineData("Red 60 ml|Base: {wrongHex: '#FF0000'}", "Red|A1|Base|#00FF00", "#00FF00", "#00FF00")]
+    [InlineData("Red 60 ml|Base: {hex: '#0000FF'}", "Red|A1|Base|#00FF00", "#00FF00", "#0000FF")] // each has its own
+    [InlineData("", "Red|A1|Base|#FF0000", "#FF0000", "#FF0000")]
+    public void Two_sizes_of_one_colour_are_corrected_together(string decided, string listed, string small, string large)
+    {
+        var made = new Small
+        {
+            Upstream = [listed], Overrides = $"{{acme: {{{decided}}}}}",
+            Published = [Was("acme/red", "Red", code: "A1", hex: "#FF0000"), Was("acme/large", "Red 60 ml", code: "A2", hex: "#FF0000")],
+        };
+        Assert.Equal((small, large), (made["acme/red"].Details.Hex, made["acme/large"].Details.Hex));
+    }
+
+    [Fact]
+    public void A_size_that_was_published_in_another_colour_keeps_it_when_the_first_one_changes()
+    {
+        var made = new Small { Upstream = ["Red|A1|Base|#00FF00"], Published = [Was("acme/red", "Red", code: "A1", hex: "#FF0000"), Was("acme/large", "Red 60 ml", code: "A2", hex: "#EE0000")] };
+        Assert.Equal("#EE0000", made["acme/large"].Details.Hex);
+    }
+
     [Fact]
     public void A_varnish_takes_no_colour_from_another_size()
     {

@@ -12,7 +12,7 @@ public static class StageFiles
 {
     private const string RosterHeader = "Written by `warhub products` from what Games Workshop's files and shop, and other shops, say of its paints.\nCorrect a fact in data/paints/overrides.yaml, not here.";
     private const string RehomedHeader = "Written by `warhub products`: what stands elsewhere than its source has it. Nothing here waits for a decision.";
-    private const string ProposalsHeader = "Written by `warhub products`: what Games Workshop's registers say of changed codes.\nThe products have the links under `taken`. Where one is wrong, put the right one into `supersessions` of data/catalog/matches.yaml.";
+    private const string ProposalsHeader = "Written by `warhub products`: what Games Workshop's registers say of changed codes.\nThe products have the links under `taken`. Where one is wrong, put the right one into `supersessions` of data/catalog/matches.yaml, or the old id into `rejectSupersessions`.";
     private const string HarvestHeader = "Written by `warhub paints`: what shops and printed lists say of these paints.\n"
         + "A paint of data/paints/lists/ stands here only where more is known of it. What `candidates` lists went nowhere.";
     private const string BrandHeader = "Written by `warhub paints`. Correct a fact in data/paints/overrides.yaml, not here.";

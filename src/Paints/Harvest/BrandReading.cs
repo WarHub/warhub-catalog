@@ -137,7 +137,12 @@ internal sealed class BrandReading
                 continue;
             }
             if (facts is not null) paint = facts(row, paint);
-            if (row.MissStreak == 0 && InArchive(paint) is { } held) onSale.Add(held.Id);
+            if (row.MissStreak == 0)
+            {
+                // The list only suspects that the paint is gone, and here is its page.
+                if (paint.Status == Status.SuspectedDiscontinued) paint = paint with { Status = null };
+                if (InArchive(paint) is { } held) onSale.Add(held.Id);
+            }
             File(row, paint, unplaced);
         }
     }
@@ -226,7 +231,7 @@ internal sealed class BrandReading
     }
 
     /// <summary>What the harvest says of a paint so far: its addition, or else its entry, a new one if need be.</summary>
-    public Entry EntryOf(Paint paint) => (paint.Skus.Count > 0 ? Added.Find(entry => IsSold(entry.Paint, paint)) : AddedWith(paint.ProductCode)) ?? HeldEntryOf(paint);
+    public Entry EntryOf(Paint paint) => (paint.Skus.Count > 0 ? Added.Find(entry => IsSold(entry.Paint, paint)) : Added.Find(entry => IsNumbered(entry, paint.ProductCode) && !AreTwo(paint.ProductCode, entry.Paint.Name, paint.Name))) ?? HeldEntryOf(paint);
 
     /// <summary>Several ranges may share a code, so the item number tells more, where both have one.</summary>
     private static bool IsSold(Addition added, Paint paint) => added.ItemNumber is null ? added.ProductCode is not null && added.ProductCode == paint.ProductCode
@@ -240,7 +245,9 @@ internal sealed class BrandReading
         return entry;
     }
 
-    public Entry? AddedWith(string? code) => code is null ? null : Added.Find(entry => entry.Paint.ProductCode == code);
+    public Entry? AddedWith(string? code) => Added.Find(entry => IsNumbered(entry, code));
+
+    private static bool IsNumbered(Entry entry, string? code) => code is not null && entry.Paint.ProductCode == code;
 
     /// <summary>
     /// A paint whose page the shop lists no more may be gone. Seen only where the shop's number is the maker's code: it is
@@ -286,12 +293,12 @@ internal sealed class BrandReading
     {
         // A page has the name that the maker gives, and the archive the one that people decided on.
         var decided = decisions.NameOf(new(paint.Name, paint.Set, paint.ProductCode));
-        return Find(paint with { Name = decided.Name, Set = decided.Set, ProductCode = decided.Code }) is { } held && !LeftItsNumber(held, decided.Name) ? held : null;
+        return Find(paint with { Name = decided.Name, Set = decided.Set, ProductCode = decided.Code }) is { } held && !AreTwo(held.ProductCode, held.Name, decided.Name) ? held : null;
     }
 
-    /// <summary>Whether a paint of the archive had the number before the maker gave it to the one of this name.</summary>
-    private bool LeftItsNumber(Paint held, string name) =>
-        Listed.Any(listed => listed.IsNumberReused && listed.ProductCode == held.ProductCode && listed.Name == held.Name) && NameKey.Identity(held.Name) != NameKey.Identity(name);
+    /// <summary>Whether one of these names is the paint that had the number first, and the other the one to which the maker gave it since.</summary>
+    private bool AreTwo(string? number, string name, string other) =>
+        Listed.Any(listed => listed.IsNumberReused && listed.ProductCode == number && PrintedPaints.IsNamed(name, listed) != PrintedPaints.IsNamed(other, listed));
 
     /// <summary>
     /// Under the name that the archive has for its code and set. The files do not remember a name that was corrected in the
@@ -300,13 +307,13 @@ internal sealed class BrandReading
     public Addition AsPublished(Addition paint)
     {
         var decided = decisions.NameOf(new(paint.Name, paint.Set, paint.ProductCode));
-        return Archive.WithCode(decided.Code).Where(held => held.Details.Set == decided.Set).Take(2).ToList() is [var only] && only.Name != decided.Name && !LeftItsNumber(only, decided.Name) ? paint with { Name = only.Name } : paint;
+        return Archive.WithCode(decided.Code).Where(held => held.Details.Set == decided.Set).Take(2).ToList() is [var only] && only.Name != decided.Name && !AreTwo(only.ProductCode, only.Name, decided.Name) ? paint with { Name = only.Name } : paint;
     }
 
     /// <summary>What the last harvest has of this code in this set, and of this name where it has several.</summary>
     private Addition? Earlier(string? code, string set, string name)
     {
-        var same = earlier[code].Where(paint => paint.Set == set && PrintedPaints.MayBe(name, paint)).ToList();
+        var same = earlier[code].Where(paint => paint.Set == set && !AreTwo(code, paint.Name, name)).ToList();
         return code is not null && same is [var only] ? only : same.Find(paint => NameKey.Identity(paint.Name) == NameKey.Identity(name));
     }
 

@@ -9,6 +9,8 @@ internal sealed record Draft(Paint Paint)
     public PaintOverride? Decision { get; init; }
     /// <summary>A source names it in this run.</summary>
     public bool IsSeen { get; init; }
+    /// <summary>A source shows its colour in this run.</summary>
+    public bool IsShown { get; init; }
 
     /// <summary>A paint of which nothing else is known. Its role and type, its id and first day come at the end.</summary>
     public static Paint Blank(string name, string set, string? code, NetContents contents = default) => new()

@@ -23,6 +23,8 @@ public sealed record Matches
     public required IReadOnlyDictionary<string, string> Aliases { get; init; }
     /// <summary>By the id of a product, the one that took its place.</summary>
     public required IReadOnlyDictionary<string, string> Supersessions { get; init; }
+    /// <summary>Ids of products whose place no other took, whatever a register or a shop shows.</summary>
+    public required IReadOnlyList<string> RejectSupersessions { get; init; }
     /// <summary>By key, the code, where the row has the wrong one.</summary>
     public required IReadOnlyDictionary<string, string> ReassignCodes { get; init; }
     /// <summary>By id, which of its barcodes is the primary one.</summary>

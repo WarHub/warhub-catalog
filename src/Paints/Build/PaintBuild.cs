@@ -39,7 +39,7 @@ public static class PaintBuild
         if (drafts.Count == 0) return null;
         drafts = [.. drafts.Select(draft => draft with { Paint = Decisions.Apply(draft) })];
         drafts = WithKinds(brand, drafts.WithoutBarcodesOfOthers());
-        if (brand.Roster is null) drafts = SharedColours.BetweenSizes(drafts);
+        if (brand.Roster is null) drafts = SharedColours.BetweenSizes(brand.Archive, drafts);
         if (brand.Roster is null && liveness is not null) drafts = liveness.Count(brand, drafts);
         var (paints, retired) = Ids.Assign(brand, [.. drafts.Select(draft => draft.Paint)], today);
         foreach (var fault in paints.Select(Kinds.Fault).OfType<string>()) brand.Fault(fault);
@@ -74,7 +74,7 @@ public static class PaintBuild
     {
         var known = brand.Archive.Where(paint => paint.Colourless == true).Select(paint => paint.Id).ToHashSet(StringComparer.Ordinal);
         foreach (var (before, after) in paints.Where(pair => pair is { Before: { Colourless: null, Details.Hex.Length: > 0 }, After.Colourless: true } && !known.Contains(pair.Before.Id)))
-            brand.Note($"'{after.Name}' is a {after.Role.ToString().ToLowerInvariant()}, so the colour {before.Details.Hex} that a source shows is left out. If it leaves that colour, give it the role colour in overrides.yaml");
+            brand.Note($"'{after.Name}' is a {after.Role.ToString().ToLowerInvariant()}, so the colour {before.Details.Hex} that a source shows is left out. If it leaves that colour, give it the role colour in overrides.yaml, and the colour as `hex` if no source shows it any more");
     }
 
     private static BrandFile WithSuccessor(FormerBrand? former, BrandFile brand, IReadOnlyList<BrandFile> all) =>

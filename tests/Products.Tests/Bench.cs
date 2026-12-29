@@ -14,6 +14,8 @@ internal sealed class Bench
         CategoryBasis = Basis.Unknown, GameSystemsBasis = Basis.Unknown, SettingsBasis = Basis.Unknown,
     };
 
+    public static readonly Matches NoMatches = Read<Matches>("{joins: {}, reassignManufacturer: {}, rejectEans: {}, rejectEansByCode: {}, aliases: {}, supersessions: {}, rejectSupersessions: [], reassignCodes: {}, preferEans: {}, bundles: {}, rejectCodes: [], codeAliases: {}}");
+
     public string[] Tables { get; init; } = [];
     public string Lexicon { get; init; } = "[]";
     public ArmiesFile? Armies { get; init; }

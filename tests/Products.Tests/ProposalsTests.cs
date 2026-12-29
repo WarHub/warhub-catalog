@@ -30,7 +30,7 @@ public class ProposalsTests
 
     private static string Old(string code, string? ssc = null) => $"{{productCode: '{code}', ean: null, ssc: {ssc ?? "null"}, changedOn: '2026-01-05'}}";
 
-    private ProposalsFile Made(IReadOnlyDictionary<string, string>? links = null) => Proposals.Of(products, rows, links ?? NoLinks, new Bench().Taxonomy.Codes);
+    private ProposalsFile Made(IReadOnlyDictionary<string, string>? links = null) => Proposals.Of(products, rows, Bench.NoMatches with { Supersessions = links ?? NoLinks }, new Bench().Taxonomy.Codes);
 
     /// <summary>For each proposal <c>retired code > surviving product: bucket</c>.</summary>
     private string[] Buckets(IReadOnlyDictionary<string, string>? links = null) => [.. Made(links).Proposals.Select(proposal => $"{proposal.RetiredCode} > {proposal.SurvivingEntity}: {proposal.Bucket}")];
@@ -194,5 +194,15 @@ public class ProposalsTests
         Assert.Equal(["1004 > iron/1006: taken", "1005 > iron/1004: taken", "1001 > iron/1002: conflicting", "1002 > iron/1003: conflicting", "1003 > iron/1001: conflicting"], Buckets());
         // One of its links may be declared already.
         Assert.Equal(["1004 > iron/1006: taken", "1005 > iron/1004: taken", "1002 > iron/1003: conflicting", "1003 > iron/1001: conflicting", "1001 > iron/1002: already-declared"], Buckets(Link("1001", "1002")));
+    }
+
+    [Fact]
+    public void Of_two_links_of_one_product_the_one_that_is_taken_must_not_lead_back()
+    {
+        Add("1001", Row("1001", Old("1003")), Row("1005"));
+        Add("1002", Old("1001"));
+        Add("1003", Old("1005"));
+        Assert.Equal(["1001 > iron/1002: conflicting", "1003 > iron/1001: conflicting", "1005 > iron/1003: conflicting"], Buckets());
+        Assert.Empty(Made().Taken);
     }
 }

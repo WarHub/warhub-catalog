@@ -14,7 +14,7 @@ public static class CalculatedBarcodes
     {
         var stated = products.SelectMany(product => product.Barcodes)
             .Concat(harvests.SelectMany(OfHarvest))
-            .Concat(lists.SelectMany(list => list.Ranges).SelectMany(range => range.Paints).Select(paint => Barcode.Canonical(paint.Barcode)).OfType<string>())
+            .Concat(lists.SelectMany(list => list.Ranges).SelectMany(range => range.Paints).SelectMany(paint => paint.OtherBarcodes.Append(paint.Barcode)).Select(Barcode.Canonical).OfType<string>())
             .Concat(stores.SelectMany(store => store.Items).Select(item => Barcode.Canonical(item.Ean)).OfType<string>())
             .Concat(pages.SelectMany(page => page.Barcodes))
             .Concat(OfPeople(decided)).ToHashSet(StringComparer.Ordinal);
