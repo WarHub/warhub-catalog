@@ -5,49 +5,6 @@
 # source states it, is not enough.
 # An entry removes nothing: `rejectEans` in matches.yaml does that. The key is the id that the last release published.
 # Where the product has another id today, `aliases` in matches.yaml leads from the old one to the new one.
-
-withdrawn:
-  # Four barcodes of Atomic Mass products that only the old import gave. UPCitemdb has each as a listing of one
-  # Walmart seller from late 2022. Atomic Mass's own barcodes begin with 0841333 (670 rows from five sources,
-  # 2026-08-27), and Asmodee UK, its trade arm, confirms the one that each product keeps.
-
-  # The Dice Pack of 2025 is 841333131531 (Asmodee UK, AMGCP269). This is a listing of the Dice Pack before it, CP02 /
-  # FFGMSG02, whose real barcode is 841333108687.
-  atomic-mass-games/CP269:
-    - '0763473697909'
-  # The "Upgrades Card Pack" of 2025 is 841333131951 (Asmodee UK, AMGSWQ144). This is a listing of the "Upgrade Card
-  # Pack" of 2019, SWL51, whose real barcode is 841333109271.
-  atomic-mass-games/SWQ144:
-    - '0764538221565'
-  # Rebel Troopers, released 2025-05-16, is 841333130381 (Asmodee UK, AMGSWQ15). Two barcode databases have this one
-  # as "Star Wars Legion Rebel Troopers UPGRADE Expansion", which is SWL53, whose real barcode is 841333109516.
-  atomic-mass-games/SWQ15:
-    - '0764563147281'
-  # Din Djarin & Grogu is 841333118488 (UPCitemdb, two merchants). This one is only in a Walmart listing that has the
-  # seller's name as the brand.
-  atomic-mass-games/SWL98:
-    - '0925453755058'
-  # A piece of prepainted Normandy terrain, to which the old import gave the barcode of a Battlefields & Basing tub.
-  # All those tubs have 5060917992, and all 34 pieces of such terrain 5907652. Tistaminis gives H00133 5907652563592.
-  # The tub is 849110024, which is not in the catalog. If it ever comes in with this barcode, delete this entry.
-  warlord-games/H00133:
-    - '5060917992084'
-  # The ISSN of the magazine Wargames Illustrated, not the barcode of its issue 432. GS1 keeps 977 for periodicals,
-  # and every issue has the same thirteen digits. The two or five beside them, which differ, are in no source
-  # (2026-09-01). The issue is published by its article number, `wargames-illustrated/WI432`.
-  warlord-games/wargames-illustrated-wi432-december-2023-edition:
-    - '9770957644169'
-  # The same for White Dwarf. These two were only `provisional`, so the check does not need the entries.
-  games-workshop/white-dwarf-518-nov-25:
-    - '9772658712031'
-  games-workshop/white-dwarf-issue-516-sept-2026-space-marines-special-issue:
-    - '9772658712024'
-  # An ISBN on a box of plastic soldiers (2026-12-25). GS1 keeps 978 for books. North Star's plastic boxes do carry
-  # ISBNs, because Osprey Games, a publisher, sold them; Perry Miniatures has none, and only one shop states this.
-  perry-miniatures/WW1:
-    - '9780201379624'
-  # The barcode of the pot Insignia White, 29457, which Micro-Mark's shop gives the set too. The pots' barcodes go up
-  # with their numbers, and it stands between those of 29455 and 29459. The paint `micro-mark/insignia-white` keeps it
-  # (2026-12-29).
-  micro-mark/29475:
-    - '0850077251115'
+# Once the change that removed the barcode is on `main`, nothing asks for the entry any more: delete it then. The reason for
+# the removal stands beside the entry in matches.yaml.
+withdrawn: {}
