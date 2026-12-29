@@ -1,3 +1,4 @@
+using System.Globalization;
 using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Paints.Tests;
@@ -104,16 +105,40 @@ public class ReadingTests
             rows:
               mfr-andrea:
               - {name: Black, sku: A1, url: first}
-              - {name: Black, sku: B1, url: second, ean: '5060843100102', imageUrl: picture, priceEur: 2.5, priceGbp: 2, priceUsd: 3, hints: {collections: [inks], sizes: [15 g]}}
-              - {name: Black, sku: A1, url: third, imageUrl: another, priceEur: 4}
+              - {name: Black, sku: B1, url: second, ean: '5060843100102', imageUrl: picture, priceEur: 2.5, priceGbp: 2, priceSince: '2026-12-25', hints: {collections: [inks], sizes: [15 g]}}
+              - {name: Black, sku: A1, url: third, imageUrl: another, priceEur: 4, priceUsd: 3}
             archive: [{name: Black, set: Colors, code: A1}]
             """);
         var expected = new Enrichment
         {
-            Sku = "A1", SourceUrl = "first", Source = "mfr-andrea", Ean = "5060843100102", ImageUrl = "picture", PriceEur = 2.5m, PriceGbp = 2, PriceUsd = 3, WeightG = 15, ItemNumber = "B1",
+            Sku = "A1", SourceUrl = "first", Source = "mfr-andrea", Ean = "5060843100102", ImageUrl = "picture", PriceEur = 2.5m, PriceGbp = 2, PriceDate = new(2026, 12, 25), WeightG = 15, ItemNumber = "B1",
             Type = "Ink", Finish = "Gloss", Metallic = true,
         };
-        Assert.Equal(expected, harvest.Enrich["Black|Colors"] with { AdditionalEans = expected.AdditionalEans });
+        Assert.Equal(expected, harvest.Enrich["Black|Colors"] with { AdditionalEans = expected.AdditionalEans }); // the price of the third page has another day
+    }
+
+    [Fact]
+    public void Of_two_pages_that_are_both_gone_the_one_that_was_there_last_counts_most()
+    {
+        var paint = Assert.Single(Read("""
+            harvest: {ranges: [{set: Colors}]}
+            rows: {mfr-andrea: [{name: Black, sku: A1, url: old, priceEur: 4, missStreak: 40}, {name: Black, sku: A1, url: new, priceEur: 5, priceSince: '2026-12-25', missStreak: 1}]}
+            archive: [{name: Black, set: Colors, code: A1}]
+            """).Enrich).Value;
+        Assert.Equal(("new", 5m, new DateOnly(2026, 12, 25)), (paint.SourceUrl, paint.PriceEur, paint.PriceDate));
+    }
+
+    [Theory]
+    [InlineData("priceEur: 2.5", "2026-12-24")] // since the shop is read
+    [InlineData("priceGbp: 2.5, priceSince: '2026-12-25'", "2026-12-25")]
+    [InlineData("priceUsd: 2.5, hints: {archiveTimestamp: '20190102030405'}", "2019-01-02")]
+    [InlineData("priceUsd: 2.5, url: 'https://web.archive.org/web/20190102030405/https://shop/a'", "2019-01-02")]
+    [InlineData("priceEur: 0, priceSince: '2026-12-25'", null)]
+    [InlineData("sku: A1", null)]
+    public void A_price_has_the_first_day_on_which_the_shop_is_known_to_have_asked_it(string row, string? expected)
+    {
+        var harvest = Read($"{{harvest: {{ranges: [{{set: Colors}}]}}, rows: {{mfr-andrea: [{{name: Black, {row}}}]}}}}");
+        Assert.Equal(expected, Assert.Single(harvest.Additions).PriceDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
     }
 
     [Fact]

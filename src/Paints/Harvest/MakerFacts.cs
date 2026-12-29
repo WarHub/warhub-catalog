@@ -21,6 +21,7 @@ internal static partial class MakerFacts
         PriceEur = row.PriceEur > 0 ? row.PriceEur : null,
         PriceGbp = row.PriceGbp > 0 ? row.PriceGbp : null,
         PriceUsd = row.PriceUsd > 0 ? row.PriceUsd : null,
+        PriceDate = row.PriceEur > 0 || row.PriceGbp > 0 || row.PriceUsd > 0 ? row.PriceDate : null,
         SoldSeparately = row.Hints["onlyInBox"].IsTrue ? false : null,
     };
 
@@ -78,7 +79,7 @@ internal static partial class MakerFacts
     /// The same paint, with what <paramref name="other"/> says where this one is silent. Whether it is sold separately is not
     /// asked: a paint with a page of its own is.
     /// </summary>
-    public static Addition Or(this Addition paint, Addition other) => paint with
+    public static Addition Or(this Addition paint, Addition other) => (paint.PriceDate is null ? paint.PricedAs(other) : paint) with
     {
         ProductCode = paint.ProductCode ?? other.ProductCode,
         SourceUrl = paint.SourceUrl.Length > 0 ? paint.SourceUrl : other.SourceUrl,
@@ -88,9 +89,6 @@ internal static partial class MakerFacts
         VolumeMl = paint.VolumeMl ?? other.VolumeMl,
         WeightG = paint.WeightG ?? other.WeightG,
         Container = paint.Container ?? other.Container,
-        PriceEur = paint.PriceEur ?? other.PriceEur,
-        PriceGbp = paint.PriceGbp ?? other.PriceGbp,
-        PriceUsd = paint.PriceUsd ?? other.PriceUsd,
         Ean = paint.Ean ?? other.Ean,
         ItemNumber = paint.ItemNumber ?? other.ItemNumber,
         Type = paint.Type ?? other.Type,
@@ -99,6 +97,10 @@ internal static partial class MakerFacts
         Opacity = paint.Opacity ?? other.Opacity,
         SupersededBy = paint.SupersededBy ?? other.SupersededBy,
     };
+
+    /// <summary>At the price that <paramref name="other"/> has, and since then; at none where that is null.</summary>
+    public static Addition PricedAs(this Addition paint, Addition? other) =>
+        paint with { PriceEur = other?.PriceEur, PriceGbp = other?.PriceGbp, PriceUsd = other?.PriceUsd, PriceDate = other?.PriceDate };
 
     /// <summary>What the harvest says of a paint that the archive has.</summary>
     public static Enrichment ToEnrichment(this Addition paint) => new()
@@ -114,6 +116,7 @@ internal static partial class MakerFacts
         PriceGbp = paint.PriceGbp,
         PriceUsd = paint.PriceUsd,
         PriceEur = paint.PriceEur,
+        PriceDate = paint.PriceDate,
         Ean = paint.Ean,
         EanFrom = paint.EanFrom,
         AdditionalEans = paint.AdditionalEans,

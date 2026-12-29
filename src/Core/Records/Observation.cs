@@ -1,4 +1,6 @@
+using System.Globalization;
 using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 
 namespace WarHub.Catalog.Core;
 
@@ -6,7 +8,7 @@ namespace WarHub.Catalog.Core;
 /// What one source says about one item: a line of <c>evidence/products/&lt;source&gt;/observations.jsonl</c>, where it stands as
 /// <see cref="EvidenceFile"/> says. Values are the site's own; nothing in them is corrected.
 /// </summary>
-public sealed record Observation
+public sealed partial record Observation
 {
     /// <summary><c>&lt;source&gt;:&lt;the site's own id&gt;</c>. The file names only the id.</summary>
     [JsonPropertyName("id")]
@@ -39,7 +41,18 @@ public sealed record Observation
     [JsonIgnore]
     public string SourceId => Key[..Key.IndexOf(':', StringComparison.Ordinal)];
 
+    /// <summary>The day of the copy that an archive holds.</summary>
+    [JsonIgnore]
+    public DateOnly? CopiedOn => (Hints["archiveTimestamp"].Text ?? (InArchive().Match(Url ?? "") is { Success: true } copy ? copy.Groups[1].Value : null)) is { } moment
+        ? DateOnly.ParseExact(moment[..8], "yyyyMMdd", CultureInfo.InvariantCulture) : null;
+
+    /// <summary>The first day on which the site is known to have asked the prices that stand here.</summary>
+    [JsonIgnore]
+    public DateOnly PriceDate => CopiedOn ?? PriceSince ?? FirstSeen;
+
     /// <summary>What the site itself calls it.</summary>
     [JsonIgnore]
     public string ItemId => Key[(Key.IndexOf(':', StringComparison.Ordinal) + 1)..];
+
+    [GeneratedRegex(@"\Ahttps?://web\.archive\.org/web/([0-9]{8})", RegexOptions.CultureInvariant)] private static partial Regex InArchive();
 }

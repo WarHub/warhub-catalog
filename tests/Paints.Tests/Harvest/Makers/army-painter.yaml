@@ -32,7 +32,7 @@ stores:
 - {sku: AP-WP1103, ean: '5713799110305', name: a wrong last digit, url: 'https://other/4', store: other}
 expected:
   enrich:
-    Absolution Green|Speedpaint Set 2.0: {sku: WP2007P, ean: '5713799200784', imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/WP2007P', source: mfr-armypainter, priceUsd: 5.61}
+    Absolution Green|Speedpaint Set 2.0: {sku: WP2007P, ean: '5713799200784', imageUrl: 'https://shop/picture.jpg', sourceUrl: 'https://shop/WP2007P', source: mfr-armypainter, priceUsd: 5.61, priceDate: '2026-12-24'}
     Alien Purple|Warpaints Primer: {sku: CP3019S, sourceUrl: 'https://shop/CP3019S', source: mfr-armypainter}
     Matt White|Warpaints: {ean: '5713799110205', additionalEans: ['2561102111110']}
     White Primer|Warpaints Primer: {ean: '5713799110205', additionalEans: ['2561102111110']}

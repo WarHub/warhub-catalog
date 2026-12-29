@@ -89,6 +89,7 @@ public sealed record PublishedPaint
     public decimal? PriceUsd { get; init; }
     public decimal? PriceEur { get; init; }
     public decimal? PriceCad { get; init; }
+    public DateOnly? PriceDate { get; init; }
     public required Status Status { get; init; }
     public StatusBasis? StatusBasis { get; init; }
     public DateOnly? StatusDate { get; init; }

@@ -46,10 +46,13 @@ public sealed record Paint
     public IReadOnlyList<string> AdditionalEans { get; init; } = [];
     public IReadOnlyList<Sku> Skus { get; init; } = [];
     public string? ImageUrl { get; init; }
+    /// <summary>What the maker asks for it, or asked last. A shop's price is none.</summary>
     public decimal? PriceGbp { get; init; }
     public decimal? PriceUsd { get; init; }
     public decimal? PriceEur { get; init; }
     public decimal? PriceCad { get; init; }
+    /// <summary>The first day on which the maker is known to have asked this price.</summary>
+    public DateOnly? PriceDate { get; init; }
     public IReadOnlyList<string> Supersedes { get; init; } = [];
     public string? SupersededBy { get; init; }
     public required PaintDetails Details { get; init; }

@@ -41,6 +41,7 @@ public sealed record SmallHarvest
         public decimal? PriceEur { get; init; }
         public decimal? PriceGbp { get; init; }
         public decimal? PriceUsd { get; init; }
+        public DateOnly? PriceSince { get; init; }
         public int MissStreak { get; init; }
         /// <summary>The hint of this name, a number.</summary>
         public int? Ml { get; init; }
@@ -89,7 +90,7 @@ public sealed record SmallHarvest
         {
             Archived = false, Extractor = "", FirstSeen = Day, LastSeen = Day, Key = $"{source}:{row.Sku ?? row.Name}", MissStreak = row.MissStreak,
             Name = row.Name, Sku = row.Sku, Url = row.Url ?? $"https://shop/{row.Sku}", Ean = row.Ean, ImageUrl = row.ImageUrl,
-            PriceEur = row.PriceEur, PriceGbp = row.PriceGbp, PriceUsd = row.PriceUsd, Hints = hints,
+            PriceEur = row.PriceEur, PriceGbp = row.PriceGbp, PriceUsd = row.PriceUsd, PriceSince = row.PriceSince, Hints = hints,
         };
     }
 

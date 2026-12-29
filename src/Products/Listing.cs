@@ -1,11 +1,9 @@
-using System.Globalization;
-using System.Text.RegularExpressions;
 using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Products;
 
 /// <summary>A row on its way into the product catalog: what the source says, and beside it what we make of it.</summary>
-public sealed partial record Listing
+public sealed record Listing
 {
     /// <summary>As stored, short of what a copy or a damaged item states and that is not its own.</summary>
     public required Observation Stated { get; init; }
@@ -35,14 +33,11 @@ public sealed partial record Listing
     /// <summary>The page of the shop. Where <c>sku</c> numbers the pages, rows with one number are one page whose address changed.</summary>
     public string Page => Source.SkuIsListingId && Stated.Sku is { Length: > 0 } number ? $"{Source.Id}#{number}" : Stated.Key;
     /// <summary>The day of the copy that an archive holds.</summary>
-    public DateOnly? CopiedOn => (Stated.Hints["archiveTimestamp"].Text ?? (InArchive().Match(Stated.Url ?? "") is { Success: true } copy ? copy.Groups[1].Value : null)) is { } moment
-        ? DateOnly.ParseExact(moment[..8], "yyyyMMdd", CultureInfo.InvariantCulture) : null;
+    public DateOnly? CopiedOn => Stated.CopiedOn;
     /// <summary>The last day on which the shop is known to have shown it.</summary>
     public DateOnly LastShown => CopiedOn ?? Stated.LastSeen;
     /// <summary>Who says it. The kinds stand in the order in which they are believed.</summary>
     public SourceKind Speaker => Source.SpeaksAs(Maker);
-
-    [GeneratedRegex(@"\Ahttps?://web\.archive\.org/web/([0-9]{8})", RegexOptions.CultureInvariant)] private static partial Regex InArchive();
 }
 
 /// <summary>A product and the rows about it, the most believed first.</summary>

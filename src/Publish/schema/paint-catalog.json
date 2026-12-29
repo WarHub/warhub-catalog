@@ -135,10 +135,11 @@
           "minItems": 1
         },
         "imageUrl": { "type": "string" },
-        "priceGbp": { "type": "number" },
+        "priceGbp": { "type": "number", "description": "What the maker asks for it in its own shop or list, or asked last. A shop's price for another maker's paint is not given. The same holds for the other three currencies." },
         "priceUsd": { "type": "number" },
         "priceEur": { "type": "number" },
         "priceCad": { "type": "number" },
+        "priceDate": { "type": "string", "format": "date", "description": "The first day on which the maker is known to have asked these prices." },
         "status": {
           "enum": ["current", "upcoming", "suspected-discontinued", "discontinued"],
           "description": "`current`: on sale. `upcoming`: announced under a code nobody sells yet. `suspected-discontinued`: absent from the manufacturer's own store but never stated withdrawn. `discontinued`: withdrawn. A superseded release keeps the status its evidence gives; the link lives in `supersededBy`."

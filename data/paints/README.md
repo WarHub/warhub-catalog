@@ -64,6 +64,9 @@ Commands write these. Do not edit them:
 - `type: Ceramic Glaze` means that it is fired in a kiln. Its `hex` is the colour the maker shows, which the firing can
   change, and it stands in for no other paint. Its range gives a paint this type, never the word "glaze" in
   a name.
+- `priceGbp`, `priceUsd` and `priceEur` are what the maker asks, or asked last, and `priceDate` is the first day on which it
+  is known to have asked that: the day on which its page was first read with this price, or the day of the archived copy.
+  Both come from one page. A price that no page shows any more stays, with its day.
 - An empty `hex` means that nobody knows the colour. `colourless: true` means that there is none, as with a
   varnish.
 - `hexBasis` says how a colour was read: `chart`, `gw-tile` and `svg-fill` (Games Workshop's pictures), or

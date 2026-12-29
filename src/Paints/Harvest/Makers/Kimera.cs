@@ -23,7 +23,7 @@ internal static partial class Kimera
             string[] names = row.Name.Contains("SIGNATURE", StringComparison.Ordinal) ? [printed, printed[(printed.IndexOf(' ', StringComparison.Ordinal) + 1)..]] : [printed];
             var found = boxed.Select(paint => paint.Paint).Where(paint => paint.Set.StartsWith("Velvet", StringComparison.Ordinal) == isVelvet
                 && names.Any(name => brand.Placed(row.Page() with { Name = name }, paint.Set).Name == paint.Name)).ToList();
-            if (found is [var only]) pots[(only.Set, only.Name)] = row;
+            if (found is [var only]) pots.TryAdd((only.Set, only.Name), row);
             else brand.Refuse(row, printed.Length > 0 ? "in no box of paints" : "no paint, or several products at one price");
         }
         foreach (var (box, paint) in boxed)
@@ -37,7 +37,7 @@ internal static partial class Kimera
     /// <summary>A line is <c>PB16 – Turquoise Deep</c>. Only in the second expansion set a paint has a pigment of its own, which is its number.</summary>
     private static Addition InBox(BrandReading brand, Observation box, string line)
     {
-        var page = box.Page() with { Name = Pigments().Replace(line, ""), ProductCode = null, ImageUrl = null, PriceEur = null };
+        var page = box.Page().PricedAs(null) with { Name = Pigments().Replace(line, ""), ProductCode = null, ImageUrl = null };
         var paint = brand.Placed(box, page, box.Sku);
         return paint.Set == "Kimera Kolors Expansion Set 2" ? paint with { ProductCode = OnePigment().Match(line) is { Success: true } one ? one.Groups[1].Value : null } : paint;
     }

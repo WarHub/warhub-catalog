@@ -22,14 +22,13 @@ internal static partial class ColourForge
             if (!can.Success) return "not a can of paint";
             var name = can.Groups["name"].Value;
             var stated = shops[page.ProductCode ?? ""].Concat(shops[name]).ToList();
-            return page with
+            return page.PricedAs(row.SourceId == "mfr-colour-forge" ? page : null) with
             {
                 Name = name,
                 Set = can.Groups["series"].Success ? "Signature Series" : "Spray",
                 Ean = stated.FirstOrDefault()?.Ean,
                 ItemNumber = stated.FirstOrDefault(item => item.Sku.StartsWith("TCF-SPR-", StringComparison.Ordinal))?.Sku,
                 Metallic = false,
-                PriceGbp = row.SourceId == "mfr-colour-forge" ? page.PriceGbp : null,
             };
         });
     }
