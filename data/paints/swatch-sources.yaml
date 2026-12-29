@@ -468,8 +468,25 @@ vallejo:
       type: item-image
       set: Studio Acrylic
       rejectBackdrop: false
-      skipCodes: ['22.011', '22.041', '22.941'] # whites, which come out grey in the shade of the bottle
+      skipCodes: ['22.011', '22.041', '22.941'] # whites, grey in the shade of the bottle: the strokes below have them
       region: { x0: 0.59, y0: 0.634, x1: 0.63, y1: 0.655 } # its right half has the light on it
+    # The strokes in the corner are photographed anew for each paint, so they show how its metals and iridescents take the light.
+    # The other ranges draw one white streak over every metal in the corner, and the bottles are renders: they show no sheen.
+    - id: artist-acrylic-strokes
+      type: item-image
+      set: Artist Acrylic
+      showsSheen: true
+      rejectBackdrop: false
+      maxSpread: 100
+      skipCodes: ['17.427']
+      region: &strokes { x0: 0.0, y0: 0.2, x1: 0.24, y1: 0.62 }
+    - id: studio-acrylic-strokes
+      type: item-image
+      set: Studio Acrylic
+      showsSheen: true
+      rejectBackdrop: false
+      maxSpread: 100
+      region: *strokes
     # WizKids shows a drop of each paint beside its bottle, lit from above.
     - id: prismatic-drop
       type: item-image
