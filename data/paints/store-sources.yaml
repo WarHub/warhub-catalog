@@ -316,6 +316,13 @@ scale75:
       listings: [/en/scale-75-paints/]
       nextPage: page-{n}/
       productLink: '<a href="([^"]+)" class="name"'
+    # Its article is the maker's code. Of a set the title says no size. Its robots.txt (read 2026-12-29) is Shopify's own.
+    - id: gapgames
+      platform: shopify
+      baseUrl: https://www.gapgames.com.au
+      rps: 0.4
+      collections: [scale-75-drop-paint, scalecolor-artist-series, scale-75-soilworks]
+      titleMatches: ' [0-9]+ml?\b'
 
 reaper:
   # The maker's shop states no barcode. The store states the maker's number as the part number.
