@@ -3836,7 +3836,39 @@ delta-ceramcoat:
       urlPrefix: https://plaidonline.com/
       maxSpread: 110
       rejectBackdrop: false
-      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]    # The metals and pearls of the same charts are pictures of painted, bent paper. That of 2007 is lit more evenly, but its
+    # bronze and copper have the colour of its golds, so these two are those of 2010. Left out: Bobby Blue and Aqua Cool Pearl (2609,
+    # 2614), which are pale on the one chart and dark on the other.
+    - id: metals-2007-1
+      type: grid-image
+      url: https://web.archive.org/web/20090319221619id_/http://deltacreative.com:80/uploads/media/documents/CMC_Color_Chart_0407.pdf
+      copy: Delta-Ceramcoat-Color-Chart_2007.pdf
+      page: 1
+      set: Acrylic Paint
+      showsSheen: true
+      grid: { cellWidth: 48, cellHeight: 27 }
+      places: { '02604': { x: 36, y: 721.5 }, '02624': { x: 107.8, y: 721.5 }, '02602': { x: 179.6, y: 721.5 }, '02600': { x: 251.4, y: 721.5 }, '02603': { x: 538.6, y: 721.5 } }
+      sample: { x0: 0.16, y0: 0.11, x1: 0.84, y1: 0.85 }
+    - id: metals-2007-2
+      type: grid-image
+      url: https://web.archive.org/web/20090319221619id_/http://deltacreative.com:80/uploads/media/documents/CMC_Color_Chart_0407.pdf
+      copy: Delta-Ceramcoat-Color-Chart_2007.pdf
+      page: 2
+      set: Acrylic Paint
+      showsSheen: true
+      grid: { cellWidth: 48, cellHeight: 27 }
+      places: { '02601': { x: 27, y: 721.5 }, '02615': { x: 98.8, y: 721.5 }, '02617': { x: 170.6, y: 721.5 }, '02622': { x: 242.4, y: 721.5 }, '02612': { x: 314.2, y: 721.5 }, '02623': { x: 386, y: 721.5 } }
+      sample: { x0: 0.16, y0: 0.11, x1: 0.84, y1: 0.85 }
+    - id: metals-2010
+      type: grid-image
+      url: https://web.archive.org/web/20110904114718id_/http://www.deltacreative.com:80/uploads/media/documents/Ceramcoat_Color_Chart_0411.pdf
+      copy: Delta-Ceramcoat-Color-Chart_2010.pdf
+      page: 3
+      set: Acrylic Paint
+      showsSheen: true
+      grid: { cellWidth: 48, cellHeight: 27 }
+      places: { '02606': { x: 242.4, y: 656 }, '02607': { x: 314.2, y: 656 }, '02679': { x: 386, y: 656 }, '02682': { x: 457.8, y: 656 }, '02653': { x: 529.6, y: 656 } }
+      sample: { x0: 0.16, y0: 0.11, x1: 0.84, y1: 0.85 }
 montana-cans:
   # The shop states the colours as numbers. WHITE, which has ended, has a bar of its colour on the maker's chart; the bar of
   # its silver is a gradient and is left out.
