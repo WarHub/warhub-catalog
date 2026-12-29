@@ -1,0 +1,325 @@
+# The leather dyes, stains, antique finishes, edge paints and top finishes of Fiebing's (Milwaukee), from its own shop, which states
+# an item number for each colour and size. The key is the item number (LDYE73P004Z: the range, the colour and the size). A colour in
+# several sizes stands once, as the smallest bottle. The shop states no barcodes.
+# The shop has two item numbers for the suede dye Tan, with the same picture; the list has SDYE20P004Z, because 20 is Tan in every other
+# range.
+# Left out: shoe creams, polishes and waxes, the brand Kelly's, soaps, conditioners, cleaners and oils, glue and tools.
+#
+# Read by `warhub paints`.
+fiebings:
+  source: fiebings-shop
+  lists:
+    - title: "Fiebing's, its shop"
+      url: https://fiebing.com/shop/
+      read: '2026-12-28'
+  ranges:
+    - set: Leather Dye
+      url: https://fiebing.com/product/leather-dye/
+      volumeMl: 118
+      container: bottle
+      type: Dye
+      paints:
+        LDYE47P004Z: {name: Aqua Green, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Aqua-Green_800.jpg"}
+        LDYE16P004Z: {name: Beige, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Beige_800.jpg"}
+        LDYE01P004Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Black_800.jpg"}
+        LDYE17P004Z: {name: British Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_British-Tan_800.jpg"}
+        LDYE33P004Z: {name: Buckskin, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Buck-Skin_800.jpg"}
+        LDYE73P004Z: {name: Burgundy, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Burgundy_800.jpg"}
+        LDYE30P004Z: {name: Chocolate, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Chocolate_800.jpg"}
+        LDYE35P004Z: {name: Cordovan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Cordovan_800.jpg"}
+        LDYE28P004Z: {name: Dark Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Dark-Brown_800.jpg"}
+        LDYE72P004Z: {name: Dark Red, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Dark-Red_800.jpg"}
+        LDYE42P004Z: {name: Green, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Green_800.jpg"}
+        LDYE45P004Z: {name: Kelly Green, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Kelly-Green_800.jpg"}
+        LDYE06P004Z: {name: Light Blue, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Light-Blue_800.jpg"}
+        LDYE25P004Z: {name: Light Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Light-Brown_800.jpg"}
+        LDYE18P004Z: {name: Light Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Light-Tan_800.jpg"}
+        LDYE79P004Z: {name: Mahogany, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Mahogany_800.jpg"}
+        LDYE76P004Z: {name: Maroon, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Maroon_800.jpg"}
+        LDYE27P004Z: {name: Medium Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Medium-Brown_800.jpg"}
+        LDYE29P004Z: {name: Moccasin Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Moccasin-Brown_800-1.jpg"}
+        LDYE10P004Z: {name: Navy Blue, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Navy-Blue_800.jpg"}
+        LDYE51P004Z: {name: Orange, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Orange_800.jpg"}
+        LDYE71P004Z: {name: Oxblood, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Oxblood_800-1.jpg"}
+        LDYE60P004Z: {name: Purple, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Purple_800.jpg"}
+        LDYE68P004Z: {name: Red, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Red_800.jpg"}
+        LDYE22P004Z: {name: Russet, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Russet_800.jpg"}
+        LDYE20P004Z: {name: Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Tan_800.jpg"}
+        LDYE13P004Z: {name: Turquoise, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Turquoise_800.jpg"}
+        LDYM01P004Z: {name: USMC Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Usmc-Black_800.jpg"}
+        LDYE81P004Z: {name: Yellow, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Dye_4-oz_118-ml_Front_Yellow_800-1.jpg"}
+    - set: Pro Dye
+      url: https://fiebing.com/product/pro-dye/
+      volumeMl: 118
+      container: bottle
+      type: Dye
+      paints:
+        LDPR08P004Z: {name: Aqua Blue, imageUrl: "https://fiebing.com/wp-content/uploads/2025/10/LDPR08P004Z.jpg"}
+        LDPR44P004Z: {name: Army Green, imageUrl: "https://fiebing.com/wp-content/uploads/2025/10/Untitled-800-x-800-px-27.jpg"}
+        LDPR01P004Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Black_800.jpg"}
+        LDPR72P004Z: {name: Black Cherry, imageUrl: "https://fiebing.com/wp-content/uploads/2025/10/LDPR72P004Z.jpg"}
+        LDPR30P004Z: {name: Chocolate, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Chocolate_800.jpg"}
+        LDPR28P004Z: {name: Dark Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Dark-Brown_800.jpg"}
+        LDPR33P004Z: {name: Dark Chocolate, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Dark-Chocolate_800.jpg"}
+        LDPR16P004Z: {name: English Bridle, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_English-Bridle_800.jpg"}
+        LDPR21P004Z: {name: Golden Brown, metallic: false, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Golden-Brown_800.jpg"}
+        LDPR42P004Z: {name: Green, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Green_800.jpg"}
+        LDPR25P004Z: {name: Light Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Light-Brown-1.jpg"}
+        LDPR79P004Z: {name: Mahogany, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Mahogany_800.jpg"}
+        LDPR68P004Z: {name: Red, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Red_800.jpg"}
+        LDPR67P004Z: {name: Rose, imageUrl: "https://fiebing.com/wp-content/uploads/2025/10/LDPR67P004Z.jpg"}
+        LDPR11P004Z: {name: Royal Blue, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Royal-Blue_800.jpg"}
+        LDPR19P004Z: {name: Saddle Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Saddle_Tan_800.jpg"}
+        LDPR24P004Z: {name: Show Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Show-Brown_800.jpg"}
+        LDPR23P004Z: {name: Spanish Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Spanish-Brown_800.jpg"}
+        LDPR55P004Z: {name: Texas Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2025/10/LDPR55P004Z.jpg"}
+        LDPR32P004Z: {name: Walnut, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Black_800.jpg"}
+        LDPR81P004Z: {name: Yellow, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Dye_4-oz_118-ml_Front_Yellow_800.jpg"}
+    - set: Low VOC Leather Dye
+      url: https://fiebing.com/product/low-voc-leather-dye/
+      volumeMl: 118
+      container: bottle
+      type: Dye
+      paints:
+        LCLR01P004Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Black_800.jpg"}
+        LCLR30P004Z: {name: Chocolate, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Chocolate_800.jpg"}
+        LCLR35P004Z: {name: Cordovan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Cordovan_800.jpg"}
+        LCLR28P004Z: {name: Dark Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Dark-Brown_800.jpg"}
+        LCLR33P004Z: {name: Dark Chocolate, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Black_800.jpg"}
+        LCLR16P004Z: {name: English Bridle, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Black_800.jpg"}
+        LCLR21P004Z: {name: Golden Brown, metallic: false, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Black_800.jpg"}
+        LCLR42P004Z: {name: Green, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Green_800.jpg"}
+        LCLR25P004Z: {name: Light Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Light-Brown_800.jpg"}
+        LCLR79P004Z: {name: Mahogany, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Mahogany_800.jpg"}
+        LCLR27P004Z: {name: Medium Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Medium-Brown_800.jpg"}
+        LCLR68P004Z: {name: Red, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Red_800.jpg"}
+        LCLR11P004Z: {name: Royal Blue, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Royal-Blue_800.jpg"}
+        LCLR19P004Z: {name: Saddle Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Saddle-Tan_800.jpg"}
+        LCLR24P004Z: {name: Show Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Black_800.jpg"}
+        LCLR23P004Z: {name: Spanish Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Black_800.jpg"}
+        LCLR32P004Z: {name: Walnut, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Black_800.jpg"}
+        LCLR81P004Z: {name: Yellow, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Low-VOC-Leather-Dye_4-oz_118-ml_Front_Yellow_800.jpg"}
+    - set: LeatherColors
+      url: https://fiebing.com/product/leather-colors/
+      volumeMl: 118
+      container: bottle
+      type: Dye
+      paints:
+        LDYI47P004Z: {name: Aqua Green, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Aqua-Green.jpg"}
+        LDYI16P004Z: {name: Beige, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Beige.jpg"}
+        LDYI01P004Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/LeatherColors_4-oz_118-ml_Front_Black_800.jpg"}
+        LDYI07P004Z: {name: Blue, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/LeatherColors_4-oz_118-ml_Front_Blue_800.jpg"}
+        LDYI17P004Z: {name: British Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_British-Tan.jpg"}
+        LDYI33P004Z: {name: Buckskin, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Buckskin.jpg"}
+        LDYI73P004Z: {name: Burgundy, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Burgandy.jpg"}
+        LDYI30P004Z: {name: Chocolate, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/Leathercolors_4-oz_Front_Chocolate.jpg"}
+        LDYI35P004Z: {name: Cordovan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Cordovan.jpg"}
+        LDYI28P004Z: {name: Dark Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/LeatherColors_4-oz_118-ml_Front_Dark-Brown_800.jpg"}
+        LDYI72P004Z: {name: Dark Red, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Dark-Red.jpg"}
+        LDYI44P004Z: {name: Emerald Green, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4oz_Front_Emerald-Green.jpg"}
+        LDYI42P004Z: {name: Green, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/LeatherColors_4-oz_118-ml_Front_Green_800.jpg"}
+        LDYI45P004Z: {name: Kelly Green, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Kelly-Green.jpg"}
+        LDYI25P004Z: {name: Light Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Light-Brown.jpg"}
+        LDYI18P004Z: {name: Light Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Light-Tan.jpg"}
+        LDYI79P004Z: {name: Mahogany, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Mahogany.jpg"}
+        LDYI27P004Z: {name: Medium Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/LeatherColors_4-oz_118-ml_Front_Medium-Brown_800.jpg"}
+        LDYI29P004Z: {name: Moccasin Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Mocassin-Brown.jpg"}
+        LDYI10P004Z: {name: Navy Blue, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Navy-Blue.jpg"}
+        LDYI51P004Z: {name: Orange, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Orange.jpg"}
+        LDYI71P004Z: {name: Oxblood, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Oxblood.jpg"}
+        LDYI60P004Z: {name: Purple, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Purple.jpg"}
+        LDYI68P004Z: {name: Red, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/LeatherColors_4-oz_118-ml_Front_Red_800.jpg"}
+        LDYI22P004Z: {name: Russet, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Russet.jpg"}
+        LDYI20P004Z: {name: Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/LeatherColors_4-oz_118-ml_Front_Tan_800.jpg"}
+        LDYI13P004Z: {name: Turquoise, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Turquoise.jpg"}
+        LDYI65P004Z: {name: Violet, imageUrl: "https://fiebing.com/wp-content/uploads/2024/03/LeatherColors_4-oz_Front_Violet.jpg"}
+        LDYI81P004Z: {name: Yellow, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/LeatherColors_4-oz_118-ml_Front_Yellow_800.jpg"}
+    - set: Acrylic Dye
+      url: https://fiebing.com/product/acrylic-dye/
+      volumeMl: 59
+      container: bottle
+      paints:
+        ACRD01P002Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Acrylic-Dye-For-Leather_2-oz_59-ml_Front_Black_800.jpg"}
+        ACRD07P002Z: {name: Blue, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Acrylic-Dye-For-Leather_2-oz_59-ml_Front_Blue_800.jpg"}
+        ACRD28P002Z: {name: Dark Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Acrylic-Dye-For-Leather_2-oz_59-ml_Front_Dark-Brown_800.jpg"}
+        ACRD42P002Z: {name: Green, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Acrylic-Dye-For-Leather_2-oz_59-ml_Front_Green_800.jpg"}
+        ACRD06P002Z: {name: Light Blue, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Acrylic-Dye-For-Leather_2-oz_59-ml_Front_Light-Blue_800.jpg"}
+        ACRD27P002Z: {name: Medium Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Acrylic-Dye-For-Leather_2-oz_59-ml_Front_Medium-Brown_800.jpg"}
+        ACRD51P002Z: {name: Orange, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Acrylic-Dye-For-Leather_2-oz_59-ml_Front_Orange_800.jpg"}
+        ACRD68P002Z: {name: Red, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Acrylic-Dye-For-Leather_2-oz_59-ml_Front_Red_800.jpg"}
+        ACRD13P002Z: {name: Turquoise, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Acrylic-Dye-For-Leather_2-oz_59-ml_Front_Turquoise_800.jpg"}
+        ACRD97P002Z: {name: White, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Acrylic-Dye-For-Leather_2-oz_59-ml_Front_White_800.jpg"}
+        ACRD81P002Z: {name: Yellow, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Acrylic-Dye-For-Leather_2-oz_59-ml_Front_Yellow_800.jpg"}
+    - set: Suede Dye
+      url: https://fiebing.com/product/suede-dye/
+      volumeMl: 118
+      container: bottle
+      type: Dye
+      paints:
+        SDYE47P004Z: {name: Aqua Green, imageUrl: "https://fiebing.com/wp-content/uploads/2021/05/Suede-Dye_4-oz_Front_Aqua-Green-1.jpg"}
+        SDYE16P004Z: {name: Beige, imageUrl: "https://fiebing.com/wp-content/uploads/2019/11/Suede-Dye_4-oz_Front_Beige.jpg"}
+        SDYE01P004Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Suede-And-Roughout-Dye_4-oz_118-ml_Front_Black_800.jpg"}
+        SDYE07P004Z: {name: Blue, imageUrl: "https://fiebing.com/wp-content/uploads/2019/11/Suede-Dye_4-oz_Front_Blue.jpg"}
+        SDYE73P004Z: {name: Burgundy, imageUrl: "https://fiebing.com/wp-content/uploads/2019/11/Suede-Dye_4-oz_Front_Burgandy.jpg"}
+        SDYE28P004Z: {name: Dark Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Suede-And-Roughout-Dye_4-oz_118-ml_Front_Dark-Brown_800.jpg"}
+        SDYE42P004Z: {name: Green, imageUrl: "https://fiebing.com/wp-content/uploads/2019/11/Suede-Dye_4-oz_Front_Green.jpg"}
+        SDYE45P004Z: {name: Kelly Green, imageUrl: "https://fiebing.com/wp-content/uploads/2019/11/Suede-Dye_4-oz_Front_Kelly-Green.jpg"}
+        SDYE25P004Z: {name: Light Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2019/11/Suede-Dye_4-oz_Front_Light-Brown.jpg"}
+        SDYE79P004Z: {name: Mahogany, imageUrl: "https://fiebing.com/wp-content/uploads/2019/11/Suede-Dye_4-oz_Front_Mahogany.jpg"}
+        SDYE27P004Z: {name: Medium Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Suede-And-Roughout-Dye_4-oz_118-ml_Front_Medium-Brown_800.jpg"}
+        SDYE10P004Z: {name: Navy Blue, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Suede-And-Roughout-Dye_4-oz_118-ml_Front_Navy-Blue_800.jpg"}
+        SDYE51P004Z: {name: Orange, imageUrl: "https://fiebing.com/wp-content/uploads/2019/11/Suede-Dye_4-oz_Front_Orange.jpg"}
+        SDYE60P004Z: {name: Purple, imageUrl: "https://fiebing.com/wp-content/uploads/2019/11/Suede-Dye_4-oz_Front_Purple.jpg"}
+        SDYE68P004Z: {name: Red, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Suede-And-Roughout-Dye_4-oz_118-ml_Front_Black_800.jpg"}
+        SDYE20P004Z: {name: Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2019/11/Suede-Dye_4-oz_Front_Tan-1.jpg"}
+    - set: Leather Stain
+      url: https://fiebing.com/product/leather-stain/
+      volumeMl: 118
+      container: bottle
+      type: Dye
+      paints:
+        LEAS01P004Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Stain_4-oz_118-ml_Front_Black_800.jpg"}
+        LEAS21P004Z: {name: Golden Oak, metallic: false, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Stain_4-oz_118-ml_Front_Golden-Oak_800.jpg"}
+        LEAS25P004Z: {name: Light Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2026/07/Untitled-design.png"}
+        LEAS19P004Z: {name: Saddle Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2026/07/4-oz.-Saddle-Tan-Leather-Stain.png"}
+        LEAS32P004Z: {name: Walnut, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Stain_4-oz_118-ml_Front_Walnut_800.jpg"}
+    - set: Hi Liter
+      url: https://fiebing.com/product/hi-liter/
+      volumeMl: 118
+      container: bottle
+      type: Dye
+      paints:
+        HILI00P004Z: {name: Hi Liter, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Hi-Litter_4-oz_118-ml_Front_800.jpg"}
+    - set: Antique Finish
+      url: https://fiebing.com/product/antique-finish/
+      volumeMl: 118
+      container: jar
+      type: Dye
+      paints:
+        ANTF01P004Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Finish_4-oz_118-ml_Front_Black_800.jpg"}
+        ANTF17P004Z: {name: British Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Finish_4-oz_118-ml_Front_British-Tan_800.jpg"}
+        ANTF35P004Z: {name: Cordovan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Finish_4-oz_118-ml_Front_Cordovan_800.jpg"}
+        ANTF28P004Z: {name: Dark Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Finish_4-oz_118-ml_Front_Dark-Brown_800.jpg"}
+        ANTF25P004Z: {name: Light Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Finish_4-oz_118-ml_Front_Light-Brown_800.jpg"}
+        ANTF79P004Z: {name: Mahogany, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Finish_4-oz_118-ml_Front_Mahogany_800.jpg"}
+        ANTF27P004Z: {name: Medium Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Finish_4-oz_118-ml_Front_Medium-Brown_800.jpg"}
+        ANTF93P004Z: {name: Neutral, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Finish_4-oz_118-ml_Front_Neutral_800.jpg"}
+        ANTF29P004Z: {name: Sheridan Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Finish_4-oz_118-ml_Front_Sheridan-Brown_800.jpg"}
+        ANTF20P004Z: {name: Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Finish_4-oz_118-ml_Front_Tan_800.jpg"}
+    - set: Antique Leather Stain
+      url: https://fiebing.com/product/antique-leather-stain/
+      volumeMl: 118
+      container: bottle
+      type: Dye
+      paints:
+        ANTS01P004Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Leather-Stain_4-oz_118-ml_Front_Black_800.jpg"}
+        ANTS28P004Z: {name: Dark Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Leather-Stain_4-oz_118-ml_Front_Dark-Brown_800.jpg"}
+        ANTS79P004Z: {name: Mahogany, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Leather-Stain_4-oz_118-ml_Front_Mahogany_800.jpg"}
+        ANTS27P004Z: {name: Medium Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Leather-Stain_4-oz_118-ml_Front_Medium-Brown_800.jpg"}
+        ANTS20P004Z: {name: Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Antique-Leather-Stain_4-oz_118-ml_Front_Tan_800.jpg"}
+    - set: Vintage Gel
+      url: https://fiebing.com/product/vintage-gel/
+      volumeMl: 237
+      container: bottle
+      type: Dye
+      paints:
+        VING01P008Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Fiebing_Vintage-Gel_8-fl-oz_236-ml_Front_Black_800.jpg"}
+        VING28P008Z: {name: Dark Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Fiebing_Vintage-Gel_8-fl-oz_236-ml_Front_Dark-Brown.jpg"}
+        VING25P008Z: {name: Light Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Fiebing_Vintage-Gel_8-fl-oz_236-ml_Front_Light-Brown.jpg"}
+        VING79P008Z: {name: Mahogany, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Fiebing_Vintage-Gel_8-fl-oz_236-ml_Front_Mahogany.jpg"}
+        VING27P008Z: {name: Medium Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Fiebing_Vintage-Gel_8-fl-oz_236-ml_Front_Medium-Brown_800.jpg"}
+        VING19P008Z: {name: Saddle Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Fiebing_Vintage-Gel_8-fl-oz_236-ml_Front_Saddle-Tan_800.jpg"}
+        VING20P008Z: {name: Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Fiebing_Vintage-Gel_8-fl-oz_236-ml_Front_Tan_800.jpg"}
+    - set: Edge Kote
+      url: https://fiebing.com/product/edge-kote/
+      volumeMl: 118
+      container: bottle
+      paints:
+        EKOT01P004Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Edge-Kote_4-oz_118-ml_Front_Black_800.jpg"}
+        EKOT07P004Z: {name: Blue, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/EDGE_KOTE_-BLUE.jpg"}
+        EKOT24P004Z: {name: Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Edge-Kote_4-oz_118-ml_Front_Brown_800.jpg"}
+        EKOT28P004Z: {name: Dark Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Edge-Kote_4-oz_118-ml_Front_Dark-Brown_800.jpg"}
+        EKOT42P004Z: {name: Green, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/EDGE_KOTE_GREEN.jpg"}
+        EKOT25P004Z: {name: Light Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Edge-Kote_4-oz_118-ml_Front_Light-Brown_800.jpg"}
+        EKOT79P004Z: {name: Mahogany, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Edge-Kote_4-oz_118-ml_Front_Mahogany_800.jpg"}
+        EKOT93P004Z: {name: Neutral, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Edge-Kote_4-oz_118-ml_Front_Neutral_800.jpg"}
+        EKOT51P004Z: {name: Orange, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/EDGE_KOTE_ORANGE.jpg"}
+        EKOT66P004Z: {name: Pink, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/EDGE_KOTE_PINK.jpg"}
+        EKOT68P004Z: {name: Red, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/EDGE_KOTE_RED.jpg"}
+        EKOT20P004Z: {name: Tan, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Edge-Kote_4-oz_118-ml_Front_Tan_800.jpg"}
+        EKOT13P004Z: {name: Turquoise, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Untitled-design-1.png"}
+        EKOT97P004Z: {name: White, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/EDGE_KOTE_WHITE.jpg"}
+        EKOT81P004Z: {name: Yellow, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/EDGE_KOTE_YELLOW.jpg"}
+    - set: Dura Edge
+      url: https://fiebing.com/product/dura-edge/
+      volumeMl: 237
+      container: bottle
+      paints:
+        DURA01P008Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Dura-Edge_8-oz_236-ml_Front_Black_800.jpg"}
+        DURA24P008Z: {name: Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Dura-Edge_8-oz_236-ml_Front_Brown_800.jpg"}
+    - set: Edge Dye
+      url: https://fiebing.com/product/edge-dye-with-applicator/
+      volumeMl: 118
+      container: bottle
+      type: Dye
+      paints:
+        EDGD01P003Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Edge-Dye_4-oz_118-ml_Front_Black_800.jpg"}
+        EDGD28P003Z: {name: Dark Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Edge-Dye_4-oz_118-ml_Front_Dark-Brown_800.jpg"}
+    - set: Wax Burnishing Ink
+      url: https://fiebing.com/product/fiebings-wax-burnishing-ink/
+      volumeMl: 946
+      container: bottle
+      type: Wax
+      paints:
+        INKF01P032Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Wax-Burnishing-Ink_32-oz_Black_Front_800-3.jpg"}
+        INKF28P032Z: {name: Dark Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Reliable-Wax-Burnishing-Ink_32-oz_Dark-Brown_Front_800-1.jpg"}
+        INKF27P032Z: {name: Medium Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Reliable-Wax-Burnishing-Ink_32-oz_Medium-Brown_Front_800-1.jpg"}
+    - set: Reliable Wax Burnishing Ink
+      url: https://fiebing.com/product/reliable-wax-burnishing-ink/
+      volumeMl: 946
+      container: bottle
+      type: Wax
+      paints:
+        INKR01P032Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Wax-Burnishing-Ink_32-oz_946-ml_Black_Front_800-1.jpg"}
+        INKR28P032Z: {name: Dark Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Wax-Burnishing-Ink_1-gal_3.785-L_Black_Front_800-1.jpg"}
+        INKR27P032Z: {name: Medium Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Wax-Burnishing-Ink_1-gal_3.785-L_Black_Front_800-1.jpg"}
+    - set: Sole and Heel Edge Dressing
+      url: https://fiebing.com/product/sole-and-heel-dressing/
+      volumeMl: 118
+      container: bottle
+      type: Dye
+      paints:
+        SOLE01P004Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2019/11/Sole-Heel-Edge-Dressing_4-oz_Front_Black.jpg"}
+        SOLE24P004Z: {name: Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Sole-_-Heel-Edge-Dressing_4-oz_118-ml_Front_Brown.jpg"}
+    - set: Resolene
+      url: https://fiebing.com/product/resolene/
+      volumeMl: 118
+      container: bottle
+      type: Varnish
+      paints:
+        RESO01P004Z: {name: Black, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Resolene_4-oz_118-ml_Front_Black_800.jpg"}
+        RESO24P004Z: {name: Brown, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Resolene_4-oz_118-ml_Front_Brown_800.jpg"}
+        RESO93P004Z: {name: Neutral, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Resolene_4-oz_118-ml_Front_Neutral_800.jpg"}
+    - set: Top Finishes
+      url: https://fiebing.com/product-category/leathercraft/
+      container: bottle
+      type: Varnish
+      paints:
+        LEAT00P004Z: {name: Leather Sheen, finish: Gloss, volumeMl: 118, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Sheen_4-oz_118-ml_Front_800.jpg"}
+        LEAT00A011Z: {name: Leather Sheen Aerosol, finish: Gloss, container: spray, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Sheen_10.6-oz_300-g_Front_800.jpg"}
+        PROR00P004Z: {name: Pro Resist, volumeMl: 118, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Pro-Resist_4-oz_118-ml_Front_800.jpg"}
+        BAGK93P004Z: {name: Bag-Kote, finish: Satin, volumeMl: 118, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Bag-Kote_4-oz_118-ml_Front_800.jpg"}
+        TANK93P004Z: {name: Tan-Kote, volumeMl: 118, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Tan-Kote_4-oz_118-ml_Front_800.jpg"}
+        LBAW93P004Z: {name: Leather Balm With Atom Wax, type: Wax, volumeMl: 118, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Leather-Balm_4-oz_118-ml_Front_Neutra_800-1.jpg"}
+        SLAC00A013Z: {name: Saddle-Lac, finish: Gloss, container: spray, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Saddle-Lac_13-oz_368-g_Front_800.jpg"}
+    - set: Thinners and Preparations
+      url: https://fiebing.com/product-category/leathercraft/
+      volumeMl: 118
+      container: bottle
+      type: Technical
+      paints:
+        DYER00P004Z: {name: Dye Reducer, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Dye-Reducer_4-oz_118-ml_Front_800.jpg"}
+        LVDR00P004Z: {name: Low VOC Dye Reducer, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Untitled-design-3.jpg"}
+        DEGL00G004Z: {name: Deglazer, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Deglazer_4-oz_118-ml_Front_800.jpg"}
+        LVDE00P004Z: {name: Low VOC Deglazer, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Untitled-design-12.png"}
+        DYEP00P004Z: {name: Dye Prep, imageUrl: "https://fiebing.com/wp-content/uploads/2024/12/Dye-Prep_4-oz_118-ml_Front_800.jpg"}

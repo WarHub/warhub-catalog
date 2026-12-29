@@ -1,0 +1,28 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Glitterlites are glitter in a clear base. The Neutral paint is that base without a colour, the Neutral dye thins the dyes.
+name: Angelus
+maker: angelus
+madeFor: leather
+ranges:
+  Acrylic Leather Paint: {type: Standard, volumeMl: 30, container: bottle}
+  Neon: {type: Standard, volumeMl: 30, container: bottle}
+  Metallic: {type: Metallic, volumeMl: 30, container: bottle}
+  Pearlescent: {type: Metallic, volumeMl: 30, container: bottle}
+  Collector Edition: {type: Standard, volumeMl: 30, container: bottle}
+  Glitterlites: {type: Metallic, volumeMl: 30, container: bottle}
+  Glow in the Dark: {type: Technical, volumeMl: 30, container: bottle}
+  Bottom Coat: {type: Standard, volumeMl: 59, container: bottle}
+  Instant Midsole Color: {type: Standard, volumeMl: 98, container: bottle}
+  Finishers: {type: Varnish, role: varnish, container: bottle}
+  Paint Additives: {type: Technical, role: medium, volumeMl: 30, container: bottle}
+  Leather Dye: {type: Dye, volumeMl: 89, container: bottle}
+  Low VOC Leather Dye: {type: Dye, volumeMl: 89, container: bottle}
+  Suede Dye: {type: Dye, volumeMl: 89, container: bottle}
+  Acrylic Antique Finish: {type: Dye, volumeMl: 118, container: bottle}
+  Shine & Dye: {type: Dye, volumeMl: 89, container: bottle}
+names:
+- {name: '^Neutral$', role: medium}
+- {name: 'Deglazer$', role: cleaner}
+harvest:
+  isOnlySource: true

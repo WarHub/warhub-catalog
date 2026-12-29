@@ -1,0 +1,33 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The Acrylic Dye is a leather paint, says its page, and Edge Kote and Dura Edge are coats for the cut edge. Resolene is a top finish, clear
+# or tinted black or brown.
+name: Fiebing's
+maker: fiebings
+madeFor: leather
+ranges:
+  Leather Dye: {type: Dye, volumeMl: 118, container: bottle}
+  Pro Dye: {type: Dye, volumeMl: 118, container: bottle}
+  Low VOC Leather Dye: {type: Dye, volumeMl: 118, container: bottle}
+  LeatherColors: {type: Dye, volumeMl: 118, container: bottle}
+  Acrylic Dye: {type: Standard, volumeMl: 59, container: bottle}
+  Suede Dye: {type: Dye, volumeMl: 118, container: bottle}
+  Leather Stain: {type: Dye, volumeMl: 118, container: bottle}
+  Hi Liter: {type: Dye, volumeMl: 118, container: bottle}
+  Antique Finish: {type: Dye, volumeMl: 118, container: jar}
+  Antique Leather Stain: {type: Dye, volumeMl: 118, container: bottle}
+  Vintage Gel: {type: Dye, volumeMl: 237, container: bottle}
+  Edge Kote: {type: Standard, volumeMl: 118, container: bottle, finish: Satin}
+  Dura Edge: {type: Standard, volumeMl: 237, container: bottle, finish: Gloss}
+  Edge Dye: {type: Dye, volumeMl: 118, container: bottle}
+  Wax Burnishing Ink: {type: Wax, volumeMl: 946, container: bottle}
+  Reliable Wax Burnishing Ink: {type: Wax, volumeMl: 946, container: bottle}
+  Sole and Heel Edge Dressing: {type: Dye, volumeMl: 118, container: bottle, finish: Gloss}
+  Resolene: {type: Varnish, role: varnish, volumeMl: 118, container: bottle, finish: Gloss}
+  Top Finishes: {type: Varnish, role: varnish, container: bottle}
+  Thinners and Preparations: {type: Technical, role: medium, volumeMl: 118, container: bottle}
+names:
+- {range: 'Edge Kote', name: '^Neutral$', role: varnish}
+- {name: 'Deglazer$|^Dye Prep$', role: cleaner}
+harvest:
+  isOnlySource: true

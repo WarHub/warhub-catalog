@@ -1,0 +1,22 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Giardini
+maker: giardini
+madeFor: leather
+ranges:
+  Basic Edge Paint: {type: Standard, volumeMl: 30, container: bottle}
+  Dense Edge Paint: {type: Standard, volumeMl: 30, container: bottle}
+  Dull Edge Paint: {type: Standard, volumeMl: 30, container: bottle}
+  Fluo Edge Paint: {type: Standard, volumeMl: 30, container: bottle}
+  Metal Gloss: {type: Metallic, volumeMl: 125, container: bottle}
+  Iridescent Gloss: {type: Colorshift, volumeMl: 125, container: bottle}
+  Extra-Matte Topcoat: {type: Standard, volumeMl: 30, container: bottle, finish: Matte}
+  Basecoats and Topcoats: {type: Technical, container: bottle}
+  Leather Dye: {type: Dye, volumeMl: 125, container: bottle}
+  Exotic Leather Special Dye: {type: Dye, volumeMl: 125, container: bottle}
+  Leather Dye Finishes: {type: Technical, volumeMl: 125, container: bottle}
+names:
+- {name: '^(Colorless|Protecting Gloss|Semi Gloss|Leather Gloss Finish|Leather Dye Fixative)$', role: varnish}
+- {name: '^(Basecoat Dense|Eco Leather Basecoat)$', role: primer}
+- {name: '^(Adhesion Aid|Leather Dye Thinner)$', role: medium}
+harvest:
+  isOnlySource: true

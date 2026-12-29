@@ -1,0 +1,40 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Penetrating Dye and Leather Edge Paint dry matt, the Self Shine Color Dye glossy, say their pages. The photochromic paints
+# take their colour in the sun.
+name: Tarrago
+maker: tarrago
+madeFor: leather
+ranges:
+  Sneakers Paint Standard: {type: Standard, volumeMl: 25, container: bottle}
+  Sneakers Paint Metallic: {type: Metallic, volumeMl: 25, container: bottle}
+  Sneakers Paint Mixing: {type: Standard, volumeMl: 25, container: bottle}
+  Sneakers Paint Pastel: {type: Standard, volumeMl: 25, container: bottle}
+  Sneakers Paint Fluor: {type: Standard, volumeMl: 25, container: bottle}
+  Sneakers Paint Collector: {type: Standard, volumeMl: 25, container: bottle}
+  Sneakers Paint Glitter: {type: Metallic, volumeMl: 25, container: bottle}
+  Sneakers Paint Special Effects: {type: Technical, volumeMl: 25, container: bottle}
+  Sneakers Paint Additives: {type: Technical, container: bottle}
+  Sneakers Spray Paint: {type: Spray, volumeMl: 150, container: spray}
+  Sneakers Total: {type: Standard, volumeMl: 75, container: bottle}
+  Leather Edge Paint: {type: Standard, volumeMl: 25, container: bottle, finish: Matte}
+  Self Shine Color Dye: {type: Dye, volumeMl: 25, container: bottle, finish: Gloss}
+  Quick Color: {type: Dye, volumeMl: 25, container: bottle}
+  Suede Nubuck Dye: {type: Dye, volumeMl: 50, container: bottle}
+  Penetrating Dye: {type: Dye, volumeMl: 50, container: bottle, finish: Matte}
+  Kids Color: {type: Dye, volumeMl: 50, container: bottle}
+  Kids Nubuck Color: {type: Dye, volumeMl: 50, container: bottle}
+  Nubuck Suede Color: {type: Dye, volumeMl: 75, container: bottle}
+  Nubuck Suede Renovator Spray: {type: Dye, volumeMl: 250, container: spray}
+  Nubuck Suede Renovator Spray PFAS Free: {type: Dye, volumeMl: 250, container: spray}
+  Edge Dressing: {type: Dye, volumeMl: 35, container: bottle, finish: Gloss}
+  Super Color: {type: Dye, volumeMl: 75, container: bottle}
+  Universal Acrylic Dye: {type: Dye, volumeMl: 125, container: bottle}
+  Universal Acrylic Dye Metallized: {type: Dye, volumeMl: 125, container: bottle}
+names:
+- {name: 'Deglazer$', role: cleaner}
+- {name: '^(Neutral Base|Soft Maker|Matt Maker|Gloss Maker)$', role: medium}
+- {range: Leather Edge Paint, name: '^Base Coat', role: primer}
+- {range: Sneakers Spray Paint, name: '^Fixative', role: varnish}
+harvest:
+  isOnlySource: true
