@@ -5157,7 +5157,7 @@ products:
       - ret-radaddel:/citadel-small-base-brush
       - ret-radaddel:citadel-small-base-brush
   - id: games-workshop/99199999044
-    name: M Base
+    name: M Base Brush
     productCode: '99199999044'
     category: hobby-auxiliary
     role: applicator
@@ -5170,7 +5170,7 @@ products:
     url: https://web.archive.org/web/20150626001940/http://www.games-workshop.com/en-GB/M-Base-Brush
     evidence: [arc-gw-webstore:/en-GB/M-Base-Brush]
   - id: games-workshop/99199999045
-    name: Citadel Large Base Brush
+    name: L Base Brush
     productCode: '99199999045'
     ean: '5011921058198'
     eanConfidence: provisional
@@ -5185,16 +5185,16 @@ products:
     url: https://web.archive.org/web/20200927041338/https://www.goblingaming.co.uk/products/citadel-large-base-brush
     evidence: [arc-goblingaming:/products/citadel-large-base-brush, arc-gw-webstore:/en-GB/L-Base-Brush]
   - id: games-workshop/99199999046
-    name: 'Citadel Brush: X-Large Base'
+    name: XL Base Brush
     productCode: '99199999046'
     shortCode: 63-15
     ean: '5011921058204'
     eanConfidence: confirmed
     category: hobby-auxiliary
     role: applicator
-    status: current
+    status: suspected-discontinued
     availability: out_of_stock
-    basis: {status: retailer, category: mapped, role: mapped, gameSystems: not-applicable}
+    basis: {status: dropped, category: mapped, role: mapped, gameSystems: not-applicable}
     firstListed: '2015-05-11'
     priceGbp: 5.75
     priceDate: '2015-05-11'
@@ -5395,7 +5395,7 @@ products:
       - ret-radaddel:/citadel-artificer-layer-brush-xs
       - ret-radaddel:citadel-artificer-layer-brush-xs
   - id: games-workshop/99199999055
-    name: M Glaze
+    name: M Glaze Brush
     productCode: '99199999055'
     category: hobby-auxiliary
     role: applicator
@@ -5415,9 +5415,9 @@ products:
     eanConfidence: confirmed
     category: hobby-auxiliary
     role: applicator
-    status: current
+    status: suspected-discontinued
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: mapped, gameSystems: not-applicable}
+    basis: {status: dropped, category: mapped, role: mapped, gameSystems: not-applicable}
     firstListed: '2015-11-25'
     priceGbp: 5.0
     priceDate: '2015-11-25'
@@ -5438,9 +5438,9 @@ products:
     eanConfidence: confirmed
     category: hobby-auxiliary
     role: applicator
-    status: current
+    status: suspected-discontinued
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: mapped, gameSystems: not-applicable}
+    basis: {status: dropped, category: mapped, role: mapped, gameSystems: not-applicable}
     firstListed: '2015-05-12'
     priceGbp: 5.5
     priceDate: '2015-05-12'
@@ -5535,14 +5535,17 @@ products:
     category: hobby-auxiliary
     role: applicator
     status: discontinued
+    availability: in_stock
     basis: {status: maker, category: mapped, role: mapped, gameSystems: not-applicable}
     firstListed: '2021-05-10'
     withdrawnDate: '2026-05-22'
     url: https://www.gamenerdz.com/citadel-brush-synthetic-small-layer
+    imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_05_BSA-63-01-99199999094-BRUSHLAYER_SMALL_41a9b5cb-e84b-435a-8d0d-1c451c5df708.jpg?v=1779190589
     evidence:
       - bdb-goupc:5011921104680
       - mfr-gw-trade:99199999066
       - ret-gamenerdz:/citadel-brush-synthetic-small-layer
+      - ret-goblingaming:synthetic-layer-brush-small
       - ret-radaddel:/citadel-synthetic-layer-brush-small
   - id: games-workshop/99199999067
     name: Synthetic Layer Brush (Medium)
@@ -5670,11 +5673,12 @@ products:
     firstListed: '2021-05-10'
     withdrawnDate: '2026-05-22'
     url: https://www.gamenerdz.com/citadel-brush-synthetic-large-base
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122644-citadel-synthetic-base-brush-large-9919999910103-1.webp?v=1781199285
+    imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_05_63-07-99199999101-BRUSHBASE_LARGE___1.png?v=1779190695
     evidence:
       - bdb-goupc:5011921144778
       - mfr-gw-trade:99199999074
       - ret-gamenerdz:/citadel-brush-synthetic-large-base
+      - ret-goblingaming:synthetic-base-brush-large
       - ret-radaddel:/citadel-synthetic-base-brush-large
       - ret-radaddel:citadel-synthetic-base-brush-large
   - id: games-workshop/99199999075
@@ -5714,11 +5718,12 @@ products:
     firstListed: '2021-05-10'
     withdrawnDate: '2026-05-01'
     url: https://www.gamenerdz.com/citadel-brush-synthetic-small-dry
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122650-citadel-synthetic-drybrush-small-9919999910303-1.webp?v=1781199294
+    imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_05_BSA-63-09-99199999103-BRUSHDRY_SMALL_3b203dca-00ef-4598-9add-e89c9f6c172b.jpg?v=1779189738
     evidence:
       - bdb-goupc:5011921144792
       - mfr-gw-trade:99199999076
       - ret-gamenerdz:/citadel-brush-synthetic-small-dry
+      - ret-goblingaming:synthetic-drybrush-small
       - ret-radaddel:/citadel-synthetic-drybrush-small
       - ret-radaddel:citadel-synthetic-drybrush-small
   - id: games-workshop/99199999077

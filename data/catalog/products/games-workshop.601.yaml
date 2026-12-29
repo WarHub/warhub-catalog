@@ -1948,9 +1948,9 @@ products:
     language: en
     settings: [warhammer-40k]
     category: book
-    status: current
+    status: suspected-discontinued
     availability: in_stock
-    basis: {status: retailer, category: mapped, gameSystems: setting, settings: derived}
+    basis: {status: dropped, category: mapped, gameSystems: setting, settings: derived}
     releaseDate: '2017-12-09'
     priceGbp: 15.0
     priceDate: '2017-12-06'
@@ -3408,7 +3408,11 @@ products:
     firstListed: '2026-07-17'
     url: https://www.goblingaming.co.uk/products/the-relentless-dead-pb
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/60100181556_BLRelentlessDead2026.jpg?v=1784922100
-    evidence: [mfr-gw-trade:60100181556, ret-goblingaming:the-relentless-dead-pb, ret-tistaminis:the-relentless-dead-pb]
+    evidence:
+      - mfr-gw-trade:60100181556
+      - ret-goblingaming:the-relentless-dead-pb
+      - ret-radaddel:the-relentless-dead-pb-englisch
+      - ret-tistaminis:the-relentless-dead-pb
   - id: games-workshop/60100181557
     name: Demolisher (Paperback)
     productCode: '60100181557'
@@ -6791,9 +6795,9 @@ products:
     language: en
     settings: [age-of-sigmar]
     category: book
-    status: current
+    status: suspected-discontinued
     availability: in_stock
-    basis: {status: retailer, category: mapped, gameSystems: setting, settings: code}
+    basis: {status: dropped, category: mapped, gameSystems: setting, settings: code}
     firstListed: '2018-10-04'
     priceGbp: 15.0
     priceDate: '2018-10-04'
@@ -8272,6 +8276,7 @@ products:
     evidence:
       - mfr-gw-trade:60100281334
       - ret-goblingaming:witch-hunters-the-omnibus-paperback
+      - ret-radaddel:witch-hunters-the-omnibus-pb-englisch
       - ret-tistaminis:witch-hunters-the-omnibus-pb-pre-order
   - id: games-workshop/60100281335
     name: Starseer's Ruin (Paperback)
@@ -8693,9 +8698,9 @@ products:
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: setting, settings: code}
     firstListed: '2026-09-11'
-    url: https://tistaminis.com/products/the-sundering-pb-pre-order
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_09_60102781006_BLSundering2026.jpg?v=1789782491
-    evidence: [mfr-gw-trade:60102781006, ret-tistaminis:the-sundering-pb-pre-order]
+    url: https://radaddel.de/products/the-sundering-pb-englisch
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/the-sundering-pb-englisch-games-workshop-radaddel.webp?v=1789780902
+    evidence: [mfr-gw-trade:60102781006, ret-radaddel:the-sundering-pb-englisch, ret-tistaminis:the-sundering-pb-pre-order]
   - id: games-workshop/60109981006
     name: Inferno! Volume 1 (Paperback)
     productCode: '60109981006'

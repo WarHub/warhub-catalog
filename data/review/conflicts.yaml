@@ -44,15 +44,10 @@ conflicts:
     manufacturer: osprey-games
     codes: ['9781472869173', OSPSGV016]
     keys: [mfr-northstar:19120, mfr-osprey:9781472869173, ret-gamenerdz:/stargrave-rpg-death-vector]
-  - type: multi-code-entity
-    manufacturer: wargames-atlantic
-    codes: [WAAPW002, WAAPW003]
-    keys:
-      - mfr-northstar:19869
-      - mfr-northstar:21043
-      - ret-tistaminis:wargames-atlantic-monstrous-mutations
-      - ret-tistaminis:wargames-atlantic-sorcerers-spoils
   - {type: unresolved-forced-join, key: ret-radaddel:ogor-mawtribes-butcher, target: games-workshop/99120213044}
+  - type: unresolved-forced-join
+    key: ret-radaddel:the-lords-of-silence-hb-englisch
+    target: games-workshop/the-lords-of-silence-hb
   - type: ean-mismatch
     entity: cmon/CMNSIF107
     chosen: '0889696005625'

@@ -2327,6 +2327,8 @@ products:
   - id: games-workshop/99120599100
     name: Orlock Road Warriors
     productCode: '99120599100'
+    ean: '5011921266784'
+    eanConfidence: confirmed
     gameSystems: [necromunda]
     faction: house-orlock
     category: miniatures
@@ -2337,10 +2339,16 @@ products:
     priceDate: '2026-11-04'
     url: https://www.warhammer.com/en-GB/shop/necromunda-orlock-road-warriors-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120599100_NecromundaOrlockRoadWarriors01.jpg
-    evidence: [mfr-gw-algolia:P-264637-99120599100]
+    evidence:
+      - mfr-gw-algolia:P-264637-99120599100
+      - ret-radaddel:necromunda-orlock-road-warriors
+      - ret-tistaminis:necromunda-orlock-road-warriors-pre-order
   - id: games-workshop/99120599101
     name: Orlock Road Sergeants & Cyber-Mastiffs
     productCode: '99120599101'
+    shortCode: 301-87
+    ean: '5011921266791'
+    eanConfidence: confirmed
     gameSystems: [necromunda]
     faction: house-orlock
     category: miniatures
@@ -2351,10 +2359,16 @@ products:
     priceDate: '2026-11-04'
     url: https://www.warhammer.com/en-GB/shop/orlock-road-sergeants-and-cyber-mastiffs-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120599101_NecromundaOrlockRoadSergeantsCybermastiffs01.jpg
-    evidence: [mfr-gw-algolia:P-264638-99120599101]
+    evidence:
+      - mfr-gw-algolia:P-264638-99120599101
+      - ret-radaddel:necromunda-orlock-road-sergeants-cyber-mastiffs
+      - ret-tistaminis:necromunda-orlock-road-sergeants-cyber-mastiffs-pre-order
   - id: games-workshop/99120599102
     name: Orlock Ogryn Minders
     productCode: '99120599102'
+    shortCode: 301-88
+    ean: '5011921266807'
+    eanConfidence: confirmed
     gameSystems: [necromunda]
     faction: house-orlock
     category: miniatures
@@ -2365,7 +2379,10 @@ products:
     priceDate: '2026-11-04'
     url: https://www.warhammer.com/en-GB/shop/necromunda-orlock-ogryn-minders-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120599102_NecromundaOrlockOgrynMinders01.jpg
-    evidence: [mfr-gw-algolia:P-264636-99120599102]
+    evidence:
+      - mfr-gw-algolia:P-264636-99120599102
+      - ret-radaddel:necromunda-orlock-ogryn-minders
+      - ret-tistaminis:necromunda-orlock-ogryn-minders-pre-order
   - id: games-workshop/99120599109
     name: Palanite Enforcer Weapons & Upgrades
     productCode: '99120599109'

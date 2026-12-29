@@ -763,9 +763,9 @@ products:
     category: hobby-auxiliary
     role: build
     volumeMl: 12
-    status: current
+    status: suspected-discontinued
     availability: out_of_stock
-    basis: {status: retailer, category: mapped, role: mapped, gameSystems: not-applicable}
+    basis: {status: dropped, category: mapped, role: mapped, gameSystems: not-applicable}
     firstListed: '2015-11-16'
     priceGbp: 2.75
     priceDate: '2016-12-03'
@@ -782,16 +782,18 @@ products:
   - id: games-workshop/99219999037
     name: Plastic Glue
     productCode: '99219999037'
+    ean: '5011921072934'
+    eanConfidence: provisional
     category: hobby-auxiliary
     role: build
     status: discontinued
     basis: {status: archive, category: code, role: code, gameSystems: not-applicable}
     firstListed: '2016-03-18'
-    lastListed: '2016-03-18'
+    lastListed: '2025-06-23'
     priceGbp: 4.3
     priceDate: '2016-03-18'
     url: https://web.archive.org/web/20160318202118/https://www.games-workshop.com/en-GB/Citadel-Plastic-Glue-2016-Global
-    evidence: [arc-gw-webstore:/en-GB/Citadel-Plastic-Glue-2016-Global]
+    evidence: [arc-gw-webstore:/en-GB/Citadel-Plastic-Glue-2016-Global, arc-wargameportal:/products/citadel-plastic-glue]
   - id: games-workshop/99219999038
     name: Super Glue
     productCode: '99219999038'
@@ -1285,14 +1287,15 @@ products:
     category: game-accessory
     status: current
     availability: out_of_stock
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-10-03'
     url: https://www.gamenerdz.com/warhammer-40k-space-marines-dice-set-16ct
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_09_99220101041_SpaceMarinesDice2.jpg?v=1789782491
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/space-marines-dice-set-games-workshop-radaddel.webp?v=1789780960
     evidence:
       - mfr-gw-trade:99220101041
       - ret-gamenerdz:/warhammer-40k-space-marines-dice-set-16ct
       - ret-gamenerdz:/warhammer-40k-space-marines-dice-set-16ct-preorder
+      - ret-radaddel:space-marines-dice-set
       - ret-tistaminis:warhammer-40000-space-marines-dice-pre-order
   - id: games-workshop/99220102002
     name: Thousand Sons Dice
@@ -4212,14 +4215,15 @@ products:
     faction: sons-of-behemat
     category: game-accessory
     status: current
-    availability: out_of_stock
-    basis: {status: maker, category: code, gameSystems: mapped}
+    availability: in_stock
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-09-26'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-sons-of-behemat-dice-set-16ct-preorder
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_09_99220231001_SonsOfBehematDice02.jpg?v=1789177256
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/sons-of-behemat-dice-set-games-workshop-radaddel.webp?v=1789175342
     evidence:
       - mfr-gw-trade:99220231001
       - ret-gamenerdz:/warhammer-age-of-sigmar-sons-of-behemat-dice-set-16ct-preorder
+      - ret-radaddel:sons-of-behemat-dice-set
       - ret-tistaminis:age-of-sigmar-sons-of-behemat-dice-pre-order
   - id: games-workshop/99220299015
     name: Fortress Wall
@@ -4464,15 +4468,18 @@ products:
   - id: games-workshop/99220299071
     name: Warhammer Age of Sigmar Combat Gauge
     productCode: '99220299071'
+    shortCode: 65-10
+    ean: '5011921104550'
+    eanConfidence: provisional
     gameSystems: [age-of-sigmar]
     category: game-accessory
-    status: discontinued
-    basis: {status: archive, category: code, gameSystems: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: code}
     releaseDate: '2018-06-30'
     priceGbp: 10.0
     priceDate: '2018-06-19'
-    url: https://web.archive.org/web/20180619232601/https://www.games-workshop.com/en-GB/Age-Of-Sigmar-Combat-Gauge-2018
-    evidence: [arc-gw-webstore:/en-GB/Age-Of-Sigmar-Combat-Gauge-2018]
+    url: https://www.gamenerdz.com/warhammer-age-of-sigmar-combat-gauge
+    evidence: [arc-gw-webstore:/en-GB/Age-Of-Sigmar-Combat-Gauge-2018, ret-gamenerdz:/warhammer-age-of-sigmar-combat-gauge]
   - id: games-workshop/99220299073
     name: 'Age of Sigmar: Objective Markers'
     productCode: '99220299073'
@@ -7632,14 +7639,15 @@ products:
     faction: tomb-kings-of-khemri
     category: game-accessory
     status: current
-    availability: out_of_stock
-    basis: {status: maker, category: code, gameSystems: mapped}
+    availability: in_stock
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-11-07'
     url: https://www.gamenerdz.com/warhammer-the-old-world-tomb-kings-of-khemri-dice-set-20ct-preorder
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_10_TR-07-0799222717002TombKingsofKhemriDice.jpg?v=1793761032
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-dice-set-games-workshop-radaddel.webp?v=1792804089
     evidence:
       - mfr-gw-trade:99222717002
       - ret-gamenerdz:/warhammer-the-old-world-tomb-kings-of-khemri-dice-set-20ct-preorder
+      - ret-radaddel:tomb-kings-of-khemri-dice-set
       - ret-tistaminis:the-old-world-tomb-kings-of-khemri-dice-pre-order
   - id: games-workshop/99222720001
     name: 'The Old World: Grand Cathay Dice'
@@ -8637,15 +8645,19 @@ products:
   - id: games-workshop/99229999171
     name: Citadel Water Pot
     productCode: '99229999171'
+    ean: '5011921110896'
+    eanConfidence: provisional
     category: hobby-auxiliary
     role: tool
-    status: discontinued
-    basis: {status: archive, category: code, role: code, gameSystems: not-applicable}
+    status: suspected-discontinued
+    availability: in_stock
+    basis: {status: dropped, category: mapped, role: code, gameSystems: not-applicable}
     releaseDate: '2018-11-10'
     priceGbp: 5.0
     priceDate: '2018-11-09'
-    url: https://web.archive.org/web/20181109202730/https://www.games-workshop.com/en-GB/Citadel-Water-Pot-2018
-    evidence: [arc-gw-webstore:/en-GB/Citadel-Water-Pot-2018]
+    url: https://www.radaddel.de/citadel-water-pot
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/118947-citadel-water-pot-9922999919106-1.webp?v=1781193301
+    evidence: [arc-gw-webstore:/en-GB/Citadel-Water-Pot-2018, ret-radaddel:/citadel-water-pot, ret-radaddel:citadel-water-pot]
   - id: games-workshop/99229999176
     name: 'Citadel Colour Tufts: Mordian Corpsegrass'
     productCode: '99229999176'

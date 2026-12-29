@@ -600,15 +600,20 @@ products:
   - id: games-workshop/99120299058
     name: 'Dominion of Sigmar: Penumbral Stormvault'
     productCode: '99120299058'
+    shortCode: 64-88
+    ean: '5011921120185'
+    eanConfidence: provisional
     gameSystems: [age-of-sigmar]
     category: terrain
-    status: discontinued
-    basis: {status: archive, category: code, gameSystems: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: code}
     releaseDate: '2019-11-09'
     priceGbp: 75.0
     priceDate: '2019-11-08'
-    url: https://web.archive.org/web/20191108044000/https://www.games-workshop.com/en-GB/Dominion-Of-Sigmar-Penumbral-Stormvault-2019
-    evidence: [arc-gw-webstore:/en-GB/Dominion-Of-Sigmar-Penumbral-Stormvault-2019]
+    url: https://www.gamenerdz.com/warhammer-age-of-sigmar-dominion-of-sigmar-penumbral-stormvault
+    evidence:
+      - arc-gw-webstore:/en-GB/Dominion-Of-Sigmar-Penumbral-Stormvault-2019
+      - ret-gamenerdz:/warhammer-age-of-sigmar-dominion-of-sigmar-penumbral-stormvault
   - id: games-workshop/99120299059
     name: 'Endless Spells: Hedonites of Slaanesh'
     productCode: '99120299059'

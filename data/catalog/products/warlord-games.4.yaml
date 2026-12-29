@@ -312,7 +312,11 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: code}
     url: https://www.goblingaming.co.uk/products/invasion-amerika-konflikt-47
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/459910012_Konflikt-_47--Invasion-Amerika-_-Book-miniature.webp?v=1780317642
-    evidence: [ret-goblingaming:invasion-amerika-konflikt-47, ret-tistaminis:konflikt-47-invasion-amerika]
+    evidence:
+      - ret-goblingaming:invasion-amerika-konflikt-47
+      - ret-radaddel:/konflikt-47-invasion-amerika-englisch
+      - ret-radaddel:konflikt-47-invasion-amerika-englisch
+      - ret-tistaminis:konflikt-47-invasion-amerika
   - id: warlord-games/451010005PDF
     name: 'Digital Konflikt ''47: Invasion Amerika PDF'
     productCode: 451010005PDF
