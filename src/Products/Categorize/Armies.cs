@@ -91,12 +91,13 @@ internal sealed class Armies
     private string? Labelled(string word, string root) =>
         places.Where(army => IsIn(army.Place, root) && NameKey.Letters(labels[army.Slug]) == NameKey.Letters(word)).Select(army => army.Place).FirstOrDefault();
 
-    /// <summary>A range of codes counts only for its own games: the same number was the Wood Elves in one and is another army in the next.</summary>
-    private string PlaceOfCode(Product product) =>
-        DataPattern.Find(file.Codes.Range).Match(product.ProductCode ?? "") is { Success: true } match
-        && file.Codes.Armies.TryGetValue(match.Groups[1].Value, out var army)
-        && file.Codes.Games.GetValueOrDefault(match.Groups[1].Value[..2], []).Intersect(product.GameSystems, StringComparer.Ordinal).Any()
-            ? FirstPlace(army) : "";
+    private string PlaceOfCode(Product product)
+    {
+        if (DataPattern.Find(file.Codes.Range).Match(product.ProductCode ?? "") is not { Success: true } match) return "";
+        var army = file.Codes.Games.Where(games => games.Of.Intersect(product.GameSystems, StringComparer.Ordinal).Any())
+            .Select(games => games.Armies.GetValueOrDefault(match.Groups[1].Value)).FirstOrDefault(found => found is not null);
+        return army is null ? "" : FirstPlace(army);
+    }
 
     private string FirstPlace(string slug) => places.First(army => army.Slug == slug).Place;
 

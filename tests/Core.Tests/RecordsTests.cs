@@ -284,12 +284,18 @@ public class RecordsTests
         Assert.Equal(fault, Assert.Throws<DataException>(() => Yaml.Parse<ArmyTree>(yaml, "f")).Message);
 
     [Theory]
+    [InlineData("source: s\nclauses: [{nameMatches: a, category: b, goneBy: 2020-01-01}]", "when a product was sold is known to the maker's table")]
+    [InlineData("manufacturer: m\nclauses: [{nameMatches: a, category: b, goneBy: 2020-01-01, soldThrough: 2020-01-01}]", "a clause has one of goneBy and soldThrough")]
+    public void Only_a_makers_table_asks_for_a_day_and_only_for_one(string table, string fault) =>
+        Assert.Contains(fault, Assert.Throws<DataException>(() => Yaml.Parse<RuleTable>($"reason: r\n{table}", "f")).Message, StringComparison.Ordinal);
+
+    [Theory]
     [InlineData("under: {Now: [orks, elves]}", "{}", "elves")]
     [InlineData("as: {Now: elves}", "{}", "elves")]
     [InlineData("as: {Now: boyz}", "{'0001': elves}", "elves")]
     public void A_shelf_or_a_code_stands_for_an_army_of_the_tree(string shelves, string codes, string unknown)
     {
-        var file = $"{{manufacturer: m, tree: {{orks: [boyz]}}, sources: {{shop: {{hint: h, separator: '>', {shelves}}}}}, codes: {{range: x, games: {{}}, armies: {codes}}}}}";
+        var file = $"{{manufacturer: m, tree: {{orks: [boyz]}}, sources: {{shop: {{hint: h, separator: '>', {shelves}}}}}, codes: {{range: x, games: [{{of: [g], armies: {codes}}}]}}}}";
         Assert.Contains($"the tree has no '{unknown}'", Assert.Throws<DataException>(() => Yaml.Parse<ArmiesFile>(file, "f")).Message, StringComparison.Ordinal);
     }
 

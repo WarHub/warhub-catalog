@@ -24,7 +24,7 @@ public static partial class DataPattern
     public static Regex Words(string name) => Find($@"(?<!\w){Regex.Escape(name)}(?!\w)", ignoreCase: true);
 
     /// <summary>What a match becomes, with <c>\1</c> for its first group.</summary>
-    internal static string Replacement(string replacement) => GroupNumber().Replace(replacement.Replace("$", "$$", StringComparison.Ordinal), "$${$1}");
+    public static string Replacement(string replacement) => GroupNumber().Replace(replacement.Replace("$", "$$", StringComparison.Ordinal), "$${$1}");
 
     /// <summary>For a record that holds a pattern, when it is read: a fault is told with its line.</summary>
     public static void Check(string? pattern, string replacement = "")

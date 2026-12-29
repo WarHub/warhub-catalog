@@ -73,6 +73,16 @@ public class RecordsTests
         Assert.Equal((otherSku == "IW-001" ? otherSku : null, shown), (small.Product.ProductCode, small.Product.Sku));
     }
 
+    [Theory]
+    [InlineData("shop", null, "4006381333931", null)]
+    [InlineData("shop", "96385074", "96385074", null)] // the one that is said to be the barcode is believed
+    [InlineData("pages", null, null, null)]
+    public void A_barcode_for_a_number_is_a_barcode(string source, string? ean, string? barcode, string? sku)
+    {
+        var small = new Small { Rows = [Row($"{source}:1", "Knight", "4006381333931ES", ean)] };
+        small.Sources["pages"] = small.Sources["shop"] with { Id = "pages", SkuIsListingId = true };
+        Assert.Equal((barcode, sku), (small.Product.Ean, small.Product.Sku));
+    }
 
     [Theory]
     [InlineData("Not An Item")]
@@ -109,11 +119,22 @@ public class RecordsTests
     }
 
     [Theory]
+    [InlineData("K/T: Knights X6", "Knights", "Kill Team: Knights (6-Pack)")]
+    [InlineData("k/t: Knights (6pk)", "Knights", "Kill Team: Knights (6pk)")]
+    [InlineData("K/T: Knights of the", "K/T Knights of the Crusade", "K/T Knights of the Crusade")] // the other shop's name is not ours to change
+    public void What_a_shop_abbreviates_is_spelled_out(string name, string other, string published)
+    {
+        var small = new Small { Rows = [Row("maker:1", name, "IW-001"), Row("shop:1", other, "IW-001")] };
+        small.Sources["maker"] = small.Sources["maker"] with { NamesCutAt = 19, NameRewrite = [new(@"\bK/T\b", "Kill Team"), new(" X([0-9]+)$", @" (\1-Pack)")] };
+        Assert.Equal(published, small.Product.Name);
+    }
+
+    [Theory]
     [InlineData(false, "https://web.archive.org/web/20190102030405/https://maker/1")]
     [InlineData(true, "https://shop/1")]
     public void A_page_from_the_web_archive_is_linked_there(bool isSold, string url)
     {
-        var archived = Row("archive:1", "Knight", "IW-001", hints: "{archiveTimestamp: '20190102030405'}") with { Url = "https://maker/1" };
+        var archived = Row("archive:1", "Knight", "IW-001", hints: "{archiveTimestamp: '20190102030405'}") with { Url = "https://maker:80/1" };
         Assert.Equal(url, new Small { Rows = isSold ? [archived, Row("shop:1", "Knight", "IW-001") with { Url = "https://shop/1" }] : [archived] }.Product.Url);
     }
 
@@ -165,6 +186,9 @@ public class RecordsTests
     [InlineData("shop{listedDate: 2020-02-20} old{archiveTimestamp: '20190102030405'}", "listed 2019-01-02")]
     [InlineData("old{launchDate: 2018-12-29, archiveTimestamp: '20190102030405'}", "released 2018-12-29 last 2019-01-02")]
     [InlineData("old{launchDate: 2019-01-12, archiveTimestamp: '20190102030405'}", "released 2019-01-12")] // the copy shows a pre-order
+    [InlineData("old{launchDate: 2018-12-28, archiveTimestamp: '20190102030405'}", "listed 2018-12-28 last 2019-01-02")] // no Saturday, so the day of the page
+    [InlineData("old{launchDate: 2019-01-11, archiveTimestamp: '20190102030405'}", "released 2019-01-11")] // unless the page announces it
+    [InlineData("old{launchDate: 2015-06-01, archiveTimestamp: '20190102030405'}", "listed 2019-01-02 last 2019-01-02")] // what the software put in
     [InlineData("shop:missed{}", "last 2020-12-31")]
     [InlineData("shop:missed{} store{}", "")] // one still has it
     [InlineData("shop{pageGone: true}", "")] // the shop's list still has it, so nobody knows since when
@@ -187,7 +211,7 @@ public class RecordsTests
                     with { Url = row.Groups[2].Value switch { ":copy" => "https://web.archive.org/web/20160504000000/https://page.test", ":catalogue" => "https://web.archive.org/web/20160504000000/https://page.test/all.PDF", _ => "https://page.test" }, MissStreak = row.Groups[2].Value == ":missed" ? 3 : 0, Archived = row.Groups[2].Value == ":archived" || row.Groups[1].Value == "old" }),
             ],
         };
-        small.Sources["old"] = small.Sources["archive"] with { Id = "old", Makes = ["iron"] };
+        small.Sources["old"] = small.Sources["archive"] with { Id = "old", Makes = ["iron"], LaunchesOn = DayOfWeek.Saturday, NoLaunchDays = [new(2015, 6, 1)] };
         if (rows.Contains(":maker", StringComparison.Ordinal)) small.Sources["store"] = small.Sources["store"] with { Kind = SourceKind.Manufacturer };
         var product = small.Product;
         Assert.Equal(expected, string.Join(' ', new[] { ("released", product.ReleaseDate), ("listed", product.FirstListed), ("last", product.LastListed), ("withdrawn", product.WithdrawnDate) }

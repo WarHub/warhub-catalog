@@ -95,8 +95,8 @@ categories:
     definition: >-
       A boxed assortment of DIFFERENT paints sold as one unit.
     boundary: >-
-      Several pots of the SAME colour is a `multipack`, not a set -- a GW 6-pack of one Citadel
-      colour is (paint, multipack).
+      Several pots of the SAME colour is a `multipack`, not a set. The six pots of one colour that a
+      shop orders from GW are neither: the code, the barcode and the price are those of one pot.
     measured: 517 published, from the `crossoverToProducts` of the paint sources.
 
   - slug: terrain
@@ -221,13 +221,12 @@ packaging:
     label: Multipack
     status: new
     definition: >-
-      Several of the SAME unit in one package -- a trade case of six identical paint pots, a
-      10-pack of one base size. `quantity` carries how many where a source states it.
+      Several of the SAME unit in one package -- a 10-pack of one base size. `quantity` carries how many where a source states it.
     boundary: >-
       Same thing repeated. The moment the contents differ it is a `set`.
     measured: >-
-      1,085 name-lexicon hits (`X6`, `(6-PACK)`, `x36`). GW's trade sheets are the dense
-      population -- their paint case descriptions are explicitly `... (6-PACK)` / `... X6`.
+      1,085 name-lexicon hits (`X6`, `(6-PACK)`, `x36`). GW's trade sheets write it behind paints and
+      brushes too, where it is the case that a shop orders and no product.
 
   - slug: set
     label: Set

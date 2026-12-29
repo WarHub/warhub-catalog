@@ -14,22 +14,25 @@ internal sealed class TableReading
     private readonly SourceKind rank;
     private readonly HashSet<Question> silenced;
 
-    private TableReading(RuleTable table, SourceKind rank, string name, string? code, Hints hints)
+    /// <param name="product">Null: the table is a source's, and is asked about a row.</param>
+    private TableReading(RuleTable table, SourceKind rank, string name, string? code, Hints hints, Product? product)
     {
         (Table, this.rank) = (table, rank);
-        Fitting = [.. table.Clauses.Where(clause => clause.Matches(name, code, hints))];
-        silenced = [.. table.NoneOf.Where(clause => clause.Matches(name, code, hints)).SelectMany(clause => clause.Blocks)];
+        Fitting = [.. table.Clauses.Where(Fits)];
+        silenced = [.. table.NoneOf.Where(Fits).SelectMany(clause => clause.Blocks)];
+
+        bool Fits(Clause clause) => clause.Matches(name, code, hints) && (product is null || clause.IsInTime(product));
     }
 
     /// <summary>What the sources say in their own words, for each row whose source has a table.</summary>
     public static IReadOnlyList<TableReading> Of(IReadOnlyList<Listing> rows, Taxonomy taxonomy) =>
     [
-        .. rows.Select(row => taxonomy.TableOf(row.Source.Id) is { } table ? new TableReading(table, row.Speaker, row.Name, code: null, row.Stated.Hints) : null).OfType<TableReading>(),
+        .. rows.Select(row => taxonomy.TableOf(row.Source.Id) is { } table ? new TableReading(table, row.Speaker, row.Name, code: null, row.Stated.Hints, product: null) : null).OfType<TableReading>(),
     ];
 
     /// <summary>What the maker says by the code and the name, if it has a table.</summary>
     public static TableReading? Of(Product product, Taxonomy taxonomy) =>
-        taxonomy.TableOf(product.Manufacturer) is { } table ? new(table, SourceKind.Manufacturer, product.Name, product.ProductCode ?? product.Sku, new()) : null;
+        taxonomy.TableOf(product.Manufacturer) is { } table ? new(table, SourceKind.Manufacturer, product.Name, product.ProductCode ?? product.Sku, new(), product) : null;
 
     public RuleTable Table { get; }
 

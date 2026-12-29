@@ -41,6 +41,7 @@
         "language": { "type": "string", "pattern": "^[a-z]{2}$", "description": "Two letters of ISO 639-1. Left out where no one language is known, as for most miniatures." },
         "range": { "type": "string", "description": "The maker's own range, in the maker's words (`Napoleonic Wars`, `Bolt Action`). Left out where the maker's shop names none, and for Games Workshop, whose ranges are its games and armies." },
         "shortCode": { "type": "string", "description": "The maker's second, shorter number, printed on Games Workshop's boxes (`48-07`). Several products may have the same." },
+        "sku": { "type": "string", "description": "The number that a shop sells the product under. Only where the maker's code is not known." },
         "bundleOf": {
           "type": "string",
           "description": "The id of the product this web bundle contains -- a maker's 'with special miniature' listing that quotes the contained product's barcode. Omitted for everything else."
@@ -93,7 +94,7 @@
           "minimum": 1,
           "description": "NET CONTENTS in grams, for a product sold by mass rather than by volume (plastic glue, basing sand). Sibling of volumeMl; either, both or neither may be present. NOT a shipping weight. `minimum` mirrors this schema's own volumeMl rather than paint-catalog.json's unconstrained integer -- each side keeps its existing convention."
         },
-        "productCode": { "type": "string" },
+        "productCode": { "type": "string", "description": "The maker's own code, or for a book the number that the trade has for it. Left out where none is known: `sku` is then what a shop calls it." },
         "url": { "type": "string" },
         "imageUrl": { "type": "string" }
       }

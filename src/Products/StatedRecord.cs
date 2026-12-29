@@ -59,23 +59,26 @@ internal sealed partial record StatedRecord(Product Product, Remark? BarcodeDoub
     private static string NameOf(Statements rows)
     {
         var ordered = rows.For("name").ToList();
-        var name = ordered[0].Name;
+        var (name, source) = (ordered[0].Name, ordered[0].Source);
         // Cut at a space, the name is one shorter.
-        if (ordered[0].Source.NamesCutAt is { } length && name.Length >= length - 1 && name[^1] != ')')
+        if (source.NamesCutAt is { } length && name.Length >= length - 1 && name[^1] != ')')
         {
             var beginning = Letters(name);
-            name = ordered.Select(row => row.Name).FirstOrDefault(IsLonger) ?? name;
+            if (ordered.FirstOrDefault(row => IsLonger(row.Name)) is { } whole) (name, source) = (whole.Name, whole.Source);
 
             bool IsLonger(string other) => Letters(other).Length > beginning.Length && Letters(other).StartsWith(beginning, StringComparison.Ordinal);
         }
+        foreach (var (match, words) in source.NameRewrite)
+            name = DataPattern.Find(match, ignoreCase: true).Replace(name, DataPattern.Replacement(words));
         return LooseEnd().Replace(name, "").Normalize(NormalizationForm.FormC);
 
         static string Letters(string name) => string.Concat(name.ToLowerInvariant().Where(char.IsLetterOrDigit));
     }
 
-    /// <summary>The number a shop sells it under. That of a shop's page is nobody's number for the product.</summary>
+    /// <summary>The number a shop sells it under. That of a shop's page is nobody's number for the product, and a barcode is told elsewhere.</summary>
     private static string? SkuOf(Statements rows) =>
-        rows.For("sku").Where(row => !row.Source.SkuIsListingId).Select(row => row.Stated.Sku).FirstOrDefault(sku => sku is { Length: > 0 } && !NoNumber().IsMatch(sku));
+        rows.For("sku").Where(row => !row.Source.SkuIsListingId).Select(row => row.Stated.Sku)
+            .FirstOrDefault(sku => sku is { Length: > 0 } && !NoNumber().IsMatch(sku) && Barcode.InNumber(sku) is null);
 
     /// <summary>The game that a row states, or else the one that the shelf of a price list stands for.</summary>
     private static (IReadOnlyList<string> Games, Basis? Basis) GamesOf(Statements rows, Taxonomy taxonomy)
@@ -88,7 +91,7 @@ internal sealed partial record StatedRecord(Product Product, Remark? BarcodeDoub
     }
 
     private static string? UrlOf(Listing row) =>
-        row.Stated.Url is not { Length: > 0 } url ? null : ArchivedAt(row) is { } moment ? $"https://web.archive.org/web/{moment}/{url}" : url;
+        row.Stated.Url is not { Length: > 0 } url ? null : ArchivedAt(row) is { } moment ? $"https://web.archive.org/web/{moment}/{url.Replace(":80/", "/", StringComparison.Ordinal)}" : url;
 
     private static string? PictureOf(Listing row) => row.Stated.ImageUrl is { Length: > 0 } picture && !NoPicture().IsMatch(picture) ? picture : null;
 

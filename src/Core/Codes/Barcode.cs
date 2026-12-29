@@ -32,6 +32,13 @@ public static class Barcode
     public static string? Canonical(string? printed) =>
         Normalize(printed) is { } barcode && CheckDigit(barcode[..^1]) == barcode[^1] && !barcode.StartsWith("977", StringComparison.Ordinal) ? barcode : null;
 
+    /// <summary>
+    /// The barcode that a shop uses as its own number, alone or with two letters for the language after it. None begins with
+    /// 99, but the codes of Games Workshop do, and shops add two digits to them.
+    /// </summary>
+    public static string? InNumber(string? number) =>
+        number is { Length: 13 or 15 } and not ['9', '9', ..] && number[13..].All(char.IsAsciiLetterUpper) ? Canonical(number[..13]) : null;
+
     /// <summary>The digit that follows <paramref name="body"/>, for a number of any length.</summary>
     public static char CheckDigit(string body)
     {

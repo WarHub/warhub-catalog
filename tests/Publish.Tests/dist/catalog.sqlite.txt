@@ -39,17 +39,18 @@ CREATE TABLE products (
   "withdrawnDate" TEXT,
   "priceDate" TEXT,
   "shortCode" TEXT,
+  "sku" TEXT,
   "range" TEXT,
   "language" TEXT,
   "variantOf" TEXT
 )
-acme/A0|acme|2000000000091|NULL|NULL|Knight|["Far Future, 40,000"]|["The Far Future"]|NULL|NULL|NULL|discontinued|unknown|1|A0|NULL|NULL|confirmed|NULL|NULL|NULL|NULL|NULL|NULL|NULL|acme/A1|NULL|NULL|maker|NULL|2014-05-06|2023-07-08|2023-09-10|NULL|NULL|NULL|NULL|NULL
-acme/A1|acme|2000000000015|["2000000000022","2000000000015"]|["A1-US"]|Knight "Éclair" & Squire's <Set> +1|["Far Skirmish","Far Future, 40,000"]|["The Far Future","The Old War"]|Star Knights|miniatures|build|current|in-stock|3|A1|https://acme.example/a1?x=1&y=2|https://acme.example/a1.jpg|confirmed|12.0|12.5|3.7375|774.0|12|40|["acme/A0"]|NULL|NULL|NULL|maker|2024-02-03|NULL|NULL|NULL|2026-01-02|10-01|Knights of the Far Future|en|acme/A0
-acme/SET-1|acme|NULL|NULL|NULL|iron paint set|NULL|NULL|NULL|NULL|NULL|current|unknown|1|SET-1|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL
-acme/SET-2|acme|NULL|NULL|NULL|Iron paint set|NULL|NULL|NULL|NULL|NULL|current|unknown|1|SET-2|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL
-acme/knight-and-squire-bundle|acme|2000000000039|NULL|NULL|Knight|["Far Future, 40,000"]|["The Far Future"]|NULL|NULL|NULL|suspected-discontinued|unknown|1|SHOP-8|NULL|NULL|provisional|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|acme/A1|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL
-brightone/A-0|brightone|NULL|NULL|NULL|Iron paint set|NULL|NULL|NULL|NULL|NULL|current|unknown|1|B-0|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL
-brightone/B-10|brightone|2000000000060|["2000000000046","2000000000053"]|NULL|Ash Grey 17 ml|NULL|NULL|NULL|paint|NULL|current|unknown|1|B-10|NULL|NULL|conflicted|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|["brightone/ash-grey","oldtone/ash","vale/zinc"]|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL
+acme/A0|acme|2000000000091|NULL|NULL|Knight|["Far Future, 40,000"]|["The Far Future"]|NULL|NULL|NULL|discontinued|unknown|1|A0|NULL|NULL|confirmed|NULL|NULL|NULL|NULL|NULL|NULL|NULL|acme/A1|NULL|NULL|maker|NULL|2014-05-06|2023-07-08|2023-09-10|NULL|NULL|NULL|NULL|NULL|NULL
+acme/A1|acme|2000000000015|["2000000000022","2000000000015"]|["A1-US"]|Knight "Éclair" & Squire's <Set> +1|["Far Skirmish","Far Future, 40,000"]|["The Far Future","The Old War"]|Star Knights|miniatures|build|current|in-stock|3|A1|https://acme.example/a1?x=1&y=2|https://acme.example/a1.jpg|confirmed|12.0|12.5|3.7375|774.0|12|40|["acme/A0"]|NULL|NULL|NULL|maker|2024-02-03|NULL|NULL|NULL|2026-01-02|10-01|NULL|Knights of the Far Future|en|acme/A0
+acme/SET-1|acme|NULL|NULL|NULL|iron paint set|NULL|NULL|NULL|NULL|NULL|current|unknown|1|SET-1|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL
+acme/SET-2|acme|NULL|NULL|NULL|Iron paint set|NULL|NULL|NULL|NULL|NULL|current|unknown|1|SET-2|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL
+acme/knight-and-squire-bundle|acme|2000000000039|NULL|NULL|Knight|["Far Future, 40,000"]|["The Far Future"]|NULL|NULL|NULL|suspected-discontinued|unknown|1|NULL|NULL|NULL|provisional|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|acme/A1|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|SHOP-8|NULL|NULL|NULL
+brightone/A-0|brightone|NULL|NULL|NULL|Iron paint set|NULL|NULL|NULL|NULL|NULL|current|unknown|1|B-0|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL
+brightone/B-10|brightone|2000000000060|["2000000000046","2000000000053"]|NULL|Ash Grey 17 ml|NULL|NULL|NULL|paint|NULL|current|unknown|1|B-10|NULL|NULL|conflicted|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|["brightone/ash-grey","oldtone/ash","vale/zinc"]|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL|NULL
 CREATE TABLE paints (
   "id" TEXT PRIMARY KEY,
   "brand" TEXT,

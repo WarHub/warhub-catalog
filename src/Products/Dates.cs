@@ -14,8 +14,8 @@ internal static class Dates
     public static Product AddTo(Product product, IReadOnlyList<Listing> members)
     {
         var makers = members.Where(row => row.IsAtMaker).ToList();
-        var released = makers.SelectMany(row => new[] { DayIn(row, "releaseDate"), DayIn(row, "launchDate") }).Min();
-        var listed = members.SelectMany(row => new[] { ListedOn(row), row.CopiedOn }).Min();
+        var released = makers.SelectMany(row => new[] { DayIn(row, "releaseDate"), IsLaunch(row) ? DayIn(row, "launchDate") : null }).Min();
+        var listed = members.SelectMany(row => new[] { ListedOn(row), row.CopiedOn, row.IsAtMaker && !IsLaunch(row) ? DayIn(row, "launchDate") : null }).Min();
         if (listed?.AddDays(LongestPreorder) < released) released = null;
         DateOnly? last = members.Any(Lifecycle.IsOnSale) ? null : members.Where(WasShown).Max(row => (DateOnly?)row.LastShown);
         // What the maker's shop still had long after was no withdrawal but a change of the code or the box.
@@ -38,9 +38,12 @@ internal static class Dates
         || (!row.Stated.Archived && row.Speaker != SourceKind.BarcodeDb && (row.Speaker != SourceKind.Curated || row.IsAtMaker)
             && row.Stated.Url is not null && row.Stated.Hints["registerOnly"].IsNone && row.Stated.Hints["pageGone"].IsNone));
 
+    /// <summary>Another weekday is that of the page, unless the copy is older than the day: then it announces it.</summary>
+    private static bool IsLaunch(Listing row) => row.Source.LaunchesOn is not { } weekday || DayIn(row, "launchDate") is not { } day || day.DayOfWeek == weekday || row.CopiedOn < day;
+
     /// <summary>A shop that puts a page back dates it anew, but we may have seen it before.</summary>
     private static DateOnly? ListedOn(Listing row) => DayIn(row, "listedDate") is { } day ? (row.Stated.FirstSeen < day ? row.Stated.FirstSeen : day) : null;
 
     private static DateOnly? DayIn(Listing row, string hint) =>
-        row.Stated.Hints[hint].Text is { } day ? DateOnly.ParseExact(day, "yyyy-MM-dd", CultureInfo.InvariantCulture) : null;
+        row.Stated.Hints[hint].Text is { } text && DateOnly.ParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture) is var day && !row.Source.NoLaunchDays.Contains(day) ? day : null;
 }

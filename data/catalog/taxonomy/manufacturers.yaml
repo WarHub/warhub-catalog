@@ -96,9 +96,10 @@ manufacturers:
   - slug: mantic-games
     name: Mantic Games
     # `MGKWD22-1` and the ten digits of `7718010001` are both Mantic's own: 110 and 143 codes in its
-    # shop on 2026-12-23, each with one product behind it. `MGWO101-DEU` is a German edition. `RH_` are the
+    # shop on 2026-12-23, each with one product behind it. `MGWO101-DEU` is a German edition, and
+    # `-SIG` a signed one. `RH_` are the
     # Jim Henson games of River Horse, which Mantic now publishes.
-    codePattern: '[A-Z]{2,10}\d{2,6}[A-Z]*(-(\d{1,2}|DEU))?|\d{10}|RH_[A-Z]{3}_\d{3}'
+    codePattern: '([A-Z]{2,10}\d{2,6}[A-Z]*|MGDB2M\d{3}|\d{10})(-(\d{1,2}|DEU|ESP|FRA?|ITA|SIG))?|RH_[A-Z]{3}_\d{3}'
     # TWO RETAILER SPELLINGS OF MANTIC'S OWN `MG` PREFIX, both from `ret-gamenerdz` and neither
     # ever written by Mantic. Measured 2026-09-02: `MAN…` and `MGC…` appear on 0 of 1,993 rows from
     # manticgames.com and 0 of 1,463 legacy rows, and 92 + 20 times on gamenerdz -- `MANKWR407` is
@@ -476,6 +477,13 @@ manufacturers:
     # Bob Murch's 28mm metals of the 1920s and 1930s. Three letters name the range; five digits number the
     # Normans and Saxons of 1066.
     codePattern: '[A-Z]{3}\d{2,3}|\d{5}|PULPDEAL'
+    codeRewrite:
+      - match: '([A-Z]{3})-(\d)'
+        replace: '\10\2'
+        reason: tistaminis writes `PHP-1` for `PHP01`
+      - match: '([A-Z]{3})-(\d{2})'
+        replace: '\1\2'
+        reason: and `PHP-14` for `PHP14`
     vendorNames: [Pulp Figures]
   - slug: second-escape-games
     name: Second Escape Games
@@ -485,7 +493,7 @@ manufacturers:
   - slug: shieldwolf-miniatures
     name: Shieldwolf Miniatures
     # Greek, plastic fantasy regiments.
-    codePattern: '[A-Z]{1,3}-\d{1,3}'
+    codePattern: '[A-Z]{1,4}-\d{1,3}'
     vendorNames: [Shieldwolf Miniatures]
   - slug: skirmish-campaigns
     name: SkirmishCampaigns
@@ -1178,7 +1186,7 @@ manufacturers:
   - slug: huge-miniatures
     name: Huge Miniatures
     # American maker of large miniatures and of acrylics for them.
-    codePattern: '(?:PNT|AIR)\d{3}'
+    codePattern: '(?:PNT|AIR|TEX|SCTR|BASE|BTL)\d{3}'
     vendorNames: [Huge Miniatures, Huge Minis]
 
   - slug: hannants

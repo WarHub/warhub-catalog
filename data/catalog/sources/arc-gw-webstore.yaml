@@ -34,3 +34,7 @@ contract:
   requiredFieldRates:
     # The webstore stated no barcode. GW's 11-digit code is what a page is read for.
     sku: 0.8
+# Games Workshop's products come out on a Saturday. Another day is most often that of the page: Tactical Squad, 2017-08-06.
+launchesOn: saturday
+# The pages of 2018 and 2019 give these as the launch of new novels and of figures from the 1990s alike.
+noLaunchDays: [2000-01-01, 2012-07-29, 2013-08-04, 2015-06-01, 2015-09-06, 2017-05-28, 2017-10-01, 2018-01-01]
