@@ -65,6 +65,21 @@ public class StoreBarcodesTests
         Assert.Single((await Read(site, Shop("one", "platform: pages, listings: [/map.xml]"))).Items);
     }
 
+    [Fact]
+    public async Task What_the_address_says_is_not_asked_for()
+    {
+        var site = new Site(new Map<string>
+        {
+            ["/maps.xml"] = "<sitemapindex><sitemap><loc>https://shop.test/map-1.xml.gz</loc></sitemap></sitemapindex>",
+            ["/map-1.xml.gz"] = "<urlset><url><loc>https://shop.test/acmea1-dark-red-501.html</loc></url><url><loc>https://shop.test/acmea2-blue-.html</loc></url><url><loc>https://shop.test/kit</loc></url></urlset>",
+            ["/acmea2-blue-.html"] = Page("77", "502"),
+        });
+        var file = await Read(site, Shop("one", "platform: pages, sitemaps: [/maps.xml], inAddress: '^/acme(?<sku>a\\d+)-(?<name>.*)-(?<ean>\\d*)\\.html'"));
+        Assert.Equal("A1 501 dark red https://shop.test/acmea1-dark-red-501.html one\nA2 502 Paint 77 https://shop.test/acmea2-blue-.html one", Items(file));
+        Assert.Equal(["/robots.txt", "/maps.xml", "/map-1.xml.gz", "/acmea2-blue-.html"], site.Asked);
+        Assert.Equal((2, 2), (file.Stores["one"].Scanned, file.Stores["one"].WithBarcode));
+    }
+
     [Theory]
     [InlineData("""{"@type":"Product","name":"Red &amp; Blue","mpn":"M1","sku":"77","gtin":"501"}""", "M1 501 Red & Blue")]
     [InlineData("""{"@type":"Product","name":"Red","sku":"77","gtin13":"501;502"}""", "77 501;502 Red")]
@@ -75,6 +90,17 @@ public class StoreBarcodesTests
         var html = $"""<h1>Red<br>heading</h1><script type="application/ld+json">{product}</script><i itemprop="sku" content="S1"></i><i itemprop="gtin13" content="509"></i>""";
         var item = StoreBarcodes.ItemOn(html, "/red", Shop("one", "platform: pages"));
         Assert.Equal(expected, item is null ? null : $"{item.Sku} {item.Ean} {item.Name}");
+    }
+
+    [Theory]
+    [InlineData("<dt>Capacity</dt> <dd>17ml</dd>", 17)]
+    [InlineData("<dt>Capacity</dt> <dd>1,5l</dd>", null)]
+    [InlineData("", null)]
+    public void A_page_may_state_the_size(string size, int? expected)
+    {
+        const string Product = """<script type="application/ld+json">{"@type":"Product","name":"Red","sku":"77","gtin":"501"}</script>""";
+        Assert.Equal(expected, StoreBarcodes.ItemOn(Product + size, "/red", Shop("one", "platform: pages, sizeOnPage: '<dt>Capacity</dt> *<dd>([0-9]+)ml</dd>'"))?.VolumeMl);
+        Assert.Null(StoreBarcodes.ItemOn(Product + size, "/red", Shop("one", "platform: pages"))?.VolumeMl);
     }
 
     [Fact]
@@ -95,6 +121,34 @@ public class StoreBarcodesTests
         var file = await Read(site, Shop("one", "platform: shopify, collections: [cans, new], vendors: [acme], includeTypes: [Paint], titleMatches: 500ml"));
         Assert.Equal("R1 501 Red https://shop.test/products/red one\nR4 504 Red https://shop.test/products/red one", Items(file));
         Assert.Equal((5, 2), (file.Stores["one"].Scanned, file.Stores["one"].WithBarcode));
+    }
+
+    [Fact]
+    public async Task Where_the_shops_number_is_the_barcode_the_title_has_the_article_and_no_page_is_read()
+    {
+        var site = new Site(new Map<string>
+        {
+            ["/products.json?limit=250&page=1"] = """
+                {"products":[{"handle":"red","title":"Red a-01 15ml","variants":[{"sku":"501 "}]},{"handle":"kit","title":"Kit","variants":[{"sku":"502"}]},
+                 {"handle":"tape","title":"Tape A-02","variants":[{"sku":"503"},{"sku":"504"}]}]}
+                """,
+            ["/products.json?limit=250&page=2"] = """{"products":[]}""",
+        });
+        var file = await Read(site, Shop("one", "platform: shopify, titleMatches: '(?i)(?<sku>A-[0-9]+)'"));
+        Assert.Equal("A-01 501 Red a-01 15ml https://shop.test/products/red one", Items(file));
+    }
+
+    [Fact]
+    public async Task A_page_may_sell_a_whole_range()
+    {
+        var site = new Site(new Map<string>
+        {
+            ["/shelf"] = """<a href="/colors">x</a>""",
+            ["/colors"] = """{"name":"Colors-a1 Red","sku":"501"},{"name":"Colors-a2 Blue","sku":"502"},{"name":"Tape","sku":"503"}""",
+        });
+        var file = await Read(site, Shop("one", """platform: pages, listings: [/shelf], onPage: '"name":"Colors-(?<sku>a[0-9]+) (?<name>[^"]*)","sku":"(?<ean>[0-9]+)"'"""));
+        Assert.Equal("A1 501 Red https://shop.test/colors one\nA2 502 Blue https://shop.test/colors one", Items(file));
+        Assert.Equal((2, 2), (file.Stores["one"].Scanned, file.Stores["one"].WithBarcode));
     }
 
     [Fact]

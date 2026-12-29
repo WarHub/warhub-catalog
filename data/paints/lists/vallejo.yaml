@@ -133,72 +133,75 @@ vallejo:
         '80.510': {name: Gloss Varnish, type: Varnish}
         '80.520': {name: Matt Varnish, type: Varnish}
     # D&D Prismatic Paint, which WizKids sells and says Vallejo developed. WizKids' page has a picture of each of the 60
-    # bottles, with the number and the name on the label, and says that they dry matt.
+    # bottles, with the number and the name on the label, and says that they dry matt. The barcodes are of WizKids and hold
+    # its article number (WZK67126 is 634482671269). Game Kastle states them, on a page for each paint
+    # (https://gamekastle.com/products/dungeons-dragons-prismatic-paint-gray-ooze-8ml, read 2026-12-29). It has no 92.029,
+    # 92.203 and 92.414.
     - set: D&D Prismatic Paint
       url: https://wizkids.com/prismatic-paints/
       volumeMl: 8
       container: dropper
       paints:
-        '92.001': {name: Dead White, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92001-dead-white-686598-vEjXKzt2.png'}
-        '92.003': {name: Pale Flesh, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92003-paleflesh-056204-x1zqhfKs.png'}
-        '92.004': {name: Elf Skin Tone, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92004-elf-skin-tone-500977-0TykJWzQ.png'}
-        '92.006': {name: Sun Yellow, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92006-sun-yellow-683323-ifCxFbzz.png'}
-        '92.007': {name: Gold Yellow, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92007-gold-yellow-747106-emtu5Wx2.png'}
-        '92.008': {name: Orange Fire, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92008-orange-fire-595386-aHR20bRc.png'}
-        '92.010': {name: Bloody Red, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92010-bloody-red-266015-YnGiFsWO.png'}
-        '92.012': {name: Scarlett Red, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92012-scarlett-red-473211-la6xMd42.png'}
-        '92.015': {name: Hexed Lichen, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92015-hexed-lichen-001700-Awj8xphF.png'}
-        '92.021': {name: Magic Blue, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92021-magic-blue-394847-LD1DpgiA.png'}
-        '92.022': {name: Ultramarine Blue, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92022-ultramarine-blue-412269-CNpEvoYr.png'}
-        '92.023': {name: Electric Blue, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92023-electric-blue-647781-ntuofqe9.png'}
+        '92.001': {name: Dead White, barcode: '634482671115', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92001-dead-white-686598-vEjXKzt2.png'}
+        '92.003': {name: Pale Flesh, barcode: '634482671399', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92003-paleflesh-056204-x1zqhfKs.png'}
+        '92.004': {name: Elf Skin Tone, barcode: '634482671160', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92004-elf-skin-tone-500977-0TykJWzQ.png'}
+        '92.006': {name: Sun Yellow, barcode: '634482671498', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92006-sun-yellow-683323-ifCxFbzz.png'}
+        '92.007': {name: Gold Yellow, barcode: '634482671252', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92007-gold-yellow-747106-emtu5Wx2.png'}
+        '92.008': {name: Orange Fire, barcode: '634482671382', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92008-orange-fire-595386-aHR20bRc.png'}
+        '92.010': {name: Bloody Red, barcode: '634482671054', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92010-bloody-red-266015-YnGiFsWO.png'}
+        '92.012': {name: Scarlett Red, barcode: '634482671436', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92012-scarlett-red-473211-la6xMd42.png'}
+        '92.015': {name: Hexed Lichen, barcode: '634482671290', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92015-hexed-lichen-001700-Awj8xphF.png'}
+        '92.021': {name: Magic Blue, barcode: '634482671351', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92021-magic-blue-394847-LD1DpgiA.png'}
+        '92.022': {name: Ultramarine Blue, barcode: '634482671528', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92022-ultramarine-blue-412269-CNpEvoYr.png'}
+        '92.023': {name: Electric Blue, barcode: '634482671153', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92023-electric-blue-647781-ntuofqe9.png'}
         '92.029': {name: Sick Green, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92029-sick-green-100626-wmWDszbm.png'}
-        '92.030': {name: Goblin Green, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92030-goblin-green-125506-rOIP2F56.png'}
-        '92.033': {name: Livery Green, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92033-livery-green-881717-ptMgBe09.png'}
-        '92.034': {name: Bone White, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92034-bone-white-597794-s7A8JKeT.png'}
-        '92.035': {name: Dead Flesh, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92035-dead-flesh-967647-B5rI0LyT.png'}
-        '92.040': {name: Leather Brown, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92040-leather-brown-869677-ECyUYLZc.png'}
-        '92.044': {name: Dark Fleshtone, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92044-dark-fleshtone-845978-nY01fzKY.png'}
-        '92.046': {name: Ghost Grey, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92046-ghost-grey-465334-5SKj8Glp.png'}
-        '92.049': {name: Stonewall Grey, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92049-stonewall-grey-705541-6m2wBJwg.png'}
-        '92.051': {name: Black, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92051-black-604352-bfbte5i2.png'}
-        '92.052': {name: Silver, metallic: true, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92052-silver-685433-GEkgCWuf.png'}
-        '92.054': {name: Gunmetal, metallic: true, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92054-gunmetal-236859-YxQ1bQnS.png'}
-        '92.055': {name: Polished Gold, metallic: true, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92055-polished-gold-493507-wHmcZou5.png'}
-        '92.056': {name: Glorious Gold, metallic: true, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92056-glorious-gold-324587-gewVirSE.png'}
-        '92.057': {name: Bright Bronze, metallic: true, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92057-bright-bronze-712066-YtftzHou.png'}
-        '92.059': {name: Hammered Copper, metallic: true, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92059-hammered-copper-572870-SwjytFVP.png'}
-        '92.098': {name: Elfic Flesh, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92098-elfic-flesh-117312-JzFWRmJf.png'}
-        '92.101': {name: Off-White, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92101-off-white-190261-onFRgAuT.png'}
-        '92.131': {name: Rust, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92131-rust-863315-CAItRRb0.png'}
-        '92.133': {name: Dried Blood, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92133-dried-blood-756082-YU8EE0Qf.png'}
-        '92.135': {name: Verdigris, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92135-verdigris-437866-4i4TLsk5.png'}
-        '92.136': {name: Dry Rust, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92136-dry-rust-629363-3LVlw7kO.png'}
-        '92.200': {name: Sepia Wash, type: Wash, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92200-sepia-wash-602062-LfDvpHdN.png'}
-        '92.201': {name: Black Wash, type: Wash, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92201-black-wash-865913-yoWLVrCm.png'}
+        '92.030': {name: Goblin Green, barcode: '634482671245', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92030-goblin-green-125506-rOIP2F56.png'}
+        '92.033': {name: Livery Green, barcode: '634482671344', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92033-livery-green-881717-ptMgBe09.png'}
+        '92.034': {name: Bone White, barcode: '634482671061', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92034-bone-white-597794-s7A8JKeT.png'}
+        '92.035': {name: Dead Flesh, barcode: '634482671108', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92035-dead-flesh-967647-B5rI0LyT.png'}
+        '92.040': {name: Leather Brown, barcode: '634482671337', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92040-leather-brown-869677-ECyUYLZc.png'}
+        '92.044': {name: Dark Fleshtone, barcode: '634482671092', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92044-dark-fleshtone-845978-nY01fzKY.png'}
+        '92.046': {name: Ghost Grey, barcode: '634482671214', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92046-ghost-grey-465334-5SKj8Glp.png'}
+        '92.049': {name: Stonewall Grey, barcode: '634482671481', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92049-stonewall-grey-705541-6m2wBJwg.png'}
+        '92.051': {name: Black, barcode: '634482671023', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92051-black-604352-bfbte5i2.png'}
+        '92.052': {name: Silver, barcode: '634482671474', metallic: true, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92052-silver-685433-GEkgCWuf.png'}
+        '92.054': {name: Gunmetal, barcode: '634482671276', metallic: true, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92054-gunmetal-236859-YxQ1bQnS.png'}
+        '92.055': {name: Polished Gold, barcode: '634482671405', metallic: true, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92055-polished-gold-493507-wHmcZou5.png'}
+        '92.056': {name: Glorious Gold, barcode: '634482671238', metallic: true, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92056-glorious-gold-324587-gewVirSE.png'}
+        '92.057': {name: Bright Bronze, barcode: '634482671078', metallic: true, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92057-bright-bronze-712066-YtftzHou.png'}
+        '92.059': {name: Hammered Copper, barcode: '634482671283', metallic: true, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92059-hammered-copper-572870-SwjytFVP.png'}
+        '92.098': {name: Elfic Flesh, barcode: '634482671177', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92098-elfic-flesh-117312-JzFWRmJf.png'}
+        '92.101': {name: Off-White, barcode: '634482671375', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92101-off-white-190261-onFRgAuT.png'}
+        '92.131': {name: Rust, barcode: '634482671412', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92131-rust-863315-CAItRRb0.png'}
+        '92.133': {name: Dried Blood, barcode: '634482671139', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92133-dried-blood-756082-YU8EE0Qf.png'}
+        '92.135': {name: Verdigris, barcode: '634482671542', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92135-verdigris-437866-4i4TLsk5.png'}
+        '92.136': {name: Dry Rust, barcode: '634482671146', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92136-dry-rust-629363-3LVlw7kO.png'}
+        '92.200': {name: Sepia Wash, barcode: '634482671450', type: Wash, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92200-sepia-wash-602062-LfDvpHdN.png'}
+        '92.201': {name: Black Wash, barcode: '634482671047', type: Wash, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92201-black-wash-865913-yoWLVrCm.png'}
         '92.203': {name: Umber Wash, type: Wash, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92203-umber-wash-729857-eBk7AwjN.png'}
-        '92.401': {name: Black Pudding, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92401-black-pudding-612184-akC7mXRe.png'}
-        '92.402': {name: Gray Ooze, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92402-gray-ooze-936842-M8BDcO2F.png'}
-        '92.403': {name: Kobold Scales, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92403-kobold-scales-446822-uodDUlCM.png'}
-        '92.404': {name: Thri-Kreen Chitin, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92404-thri-kreen-chitin-999221-L7u3yUjK.png'}
-        '92.405': {name: Bullywug Hide, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92405-bullywug-hide-357451-XJTZlxSs.png'}
-        '92.406': {name: Flameskull Green, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92406-flameskull-green-392696-qj2BuTHt.png'}
-        '92.407': {name: Ghoul Flesh, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92407-ghoul-flesh-030611-z0IJOudD.png'}
-        '92.408': {name: Banshee White, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92408-banshee-white-792135-vcLfP4F9.png'}
-        '92.409': {name: Winter Wolf Pelt, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92409-winter-wolf-pelt-845607-Fys5iDzc.png'}
-        '92.410': {name: Sea Hag Blue, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92410-sea-hag-blue-756582-ms4bl7XJ.png'}
-        '92.411': {name: Water Elemental, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92411-water-elemental-855159-F6d2oeDb.png'}
-        '92.412': {name: Behir Breath, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92412-behir-breath-885305-tSRF1m0t.png'}
-        '92.413': {name: Displacer Beast, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92413-displacer-beast-965763-0aD3YaYl.png'}
+        '92.401': {name: Black Pudding, barcode: '634482671030', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92401-black-pudding-612184-akC7mXRe.png'}
+        '92.402': {name: Gray Ooze, barcode: '634482671269', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92402-gray-ooze-936842-M8BDcO2F.png'}
+        '92.403': {name: Kobold Scales, barcode: '634482671320', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92403-kobold-scales-446822-uodDUlCM.png'}
+        '92.404': {name: Thri-Kreen Chitin, barcode: '634482671511', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92404-thri-kreen-chitin-999221-L7u3yUjK.png'}
+        '92.405': {name: Bullywug Hide, barcode: '634482671085', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92405-bullywug-hide-357451-XJTZlxSs.png'}
+        '92.406': {name: Flameskull Green, barcode: '634482671207', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92406-flameskull-green-392696-qj2BuTHt.png'}
+        '92.407': {name: Ghoul Flesh, barcode: '634482671221', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92407-ghoul-flesh-030611-z0IJOudD.png'}
+        '92.408': {name: Banshee White, barcode: '634482671009', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92408-banshee-white-792135-vcLfP4F9.png'}
+        '92.409': {name: Winter Wolf Pelt, barcode: '634482671566', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92409-winter-wolf-pelt-845607-Fys5iDzc.png'}
+        '92.410': {name: Sea Hag Blue, barcode: '634482671443', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92410-sea-hag-blue-756582-ms4bl7XJ.png'}
+        '92.411': {name: Water Elemental, barcode: '634482671559', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92411-water-elemental-855159-F6d2oeDb.png'}
+        '92.412': {name: Behir Breath, barcode: '634482671016', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92412-behir-breath-885305-tSRF1m0t.png'}
+        '92.413': {name: Displacer Beast, barcode: '634482671122', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92413-displacer-beast-965763-0aD3YaYl.png'}
         '92.414': {name: Ettercap, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92414-ettercap-739799-ZJCcrNih.png'}
-        '92.415': {name: Illithid Skin, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92415-illithid-skin-459271-BiKuGBQo.png'}
-        '92.416': {name: Faerie Dragon Wings, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92416-faerie-dragon-wings-083715-7JiFXA35.png'}
-        '92.417': {name: Myconid Spore, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92417-myconid-spore-979833-qbJyPdXk.png'}
-        '92.418': {name: Rust Monster, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92418-rust-monster-617343-6MqZCCDG.png'}
-        '92.419': {name: Tarrasque Carapace, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92419-tarrasque-carapace-520166-3r1ApPya.png'}
-        '92.420': {name: Juiblex Slime Wash, type: Wash, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92420-juiblex-slime-wash-461260-VBgVXsfG.png'}
-        '92.510': {name: Gloss Varnish, type: Varnish}
-        '92.520': {name: Matt Varnish, type: Varnish}
-        '92.521': {name: Metal Medium}
+        '92.415': {name: Illithid Skin, barcode: '634482671306', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92415-illithid-skin-459271-BiKuGBQo.png'}
+        '92.416': {name: Faerie Dragon Wings, barcode: '634482671191', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92416-faerie-dragon-wings-083715-7JiFXA35.png'}
+        '92.417': {name: Myconid Spore, barcode: '634482671368', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92417-myconid-spore-979833-qbJyPdXk.png'}
+        '92.418': {name: Rust Monster, barcode: '634482671429', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92418-rust-monster-617343-6MqZCCDG.png'}
+        '92.419': {name: Tarrasque Carapace, barcode: '634482671504', imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92419-tarrasque-carapace-520166-3r1ApPya.png'}
+        '92.420': {name: Juiblex Slime Wash, barcode: '634482671313', type: Wash, imageUrl: 'https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/prismatic-paint-render-92420-juiblex-slime-wash-461260-VBgVXsfG.png'}
+        '92.510': {name: Gloss Varnish, barcode: '634482671573', type: Varnish}
+        '92.520': {name: Matt Varnish, barcode: '634482671580', type: Varnish}
+        '92.521': {name: Metal Medium, barcode: '634482671597'}
     # Model Air colours that today come in sets only, pp. 32-40. The former site had a page for each.
     #
     # It made those pages in the order of the codes, backwards, and the times they carry still show it:

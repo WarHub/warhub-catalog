@@ -46,5 +46,7 @@ harvest:
   - {set: Humbrol Auxiliaries, codes: 'AV0101', container: dropper}
   - {set: Humbrol Auxiliaries, codes: 'AV0102', container: pot}
   - {set: Humbrol Auxiliaries, codes: 'AC.*', container: bottle}
+  # Hornby's own numbers, and the short ones that Humbrol had before.
+  barcodes: {begin: '50(?:10279|55171|55286|63129)|507[0-9]{5}$', article: '([AD][A-Z][0-9]{4}(?:EP)?)'}
   paints:
     AB0047EP: {finish: Gloss} # its title says Matt, but the box it was in and the enamel of the number do not

@@ -22,5 +22,5 @@ harvest:
   barcodes:
     ofProducts: true
     begin: '843(?:5568|6535|6564)'
-    article: 'AKI-(RC\d+)'
+    article: '(?:AKI-)?(RC\d+)'
     storesOf: ak-interactive

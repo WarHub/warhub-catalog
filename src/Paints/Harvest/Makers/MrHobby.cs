@@ -28,18 +28,24 @@ internal static partial class MrHobby
         var site = ReadSite(brand, added);
         foreach (var (code, entry) in added)
             if (site.TryGetValue(code, out var page)) entry.Paint = entry.Paint with { SourceUrl = page.Url };
-        foreach (var item in brand.StoreItems)
+        var items = brand.StoreItems.Select(item =>
         {
-            var number = item.Sku.StartsWith("GUNZE-", StringComparison.Ordinal) ? item.Sku["GUNZE-".Length..].Replace("-", "", StringComparison.Ordinal) : item.Sku;
+            var number = (item.Sku.StartsWith("GUNZE-", StringComparison.Ordinal) ? item.Sku["GUNZE-".Length..] : item.Sku).Replace("-", "", StringComparison.Ordinal);
             var code = Canonical(brand.Rules.Codes.GetValueOrDefault(number, number));
-            var entry = added.GetValueOrDefault(code);
-            var paint = entry is null ? InArchive(brand, code, site.ContainsKey(code)) : null;
+            return (Item: item, Number: number, Code: code, Paint: InArchive(brand, code, site.ContainsKey(code)));
+        }).ToList();
+        var holders = items.Where(row => row.Paint is not null).ToLookup(row => row.Item.Ean, row => row.Paint!, StringComparer.Ordinal);
+        foreach (var (item, number, code, paint) in items)
+        {
+            // The maker's list has some under the archive's code, and that one is theirs.
+            var entry = added.GetValueOrDefault(code) ?? added.GetValueOrDefault(Canonical(paint?.ProductCode ?? ""));
             if (entry is null && paint is null) Refuse(site.ContainsKey(code) ? "manufacturer range not in catalog" : "store-only code (tool/finish, or a range the catalog lacks)");
             else if (Barcode.Canonical(item.Ean)?.StartsWith("4973028", StringComparison.Ordinal) != true) Refuse($"rejected barcode {item.Ean}");
-            else if (paint is null) AddBarcode(entry!, item.Ean);
+            else if (paint is not null && CodeBarcodes.OtherWith(brand, item.Ean, paint, holders[item.Ean]) is { } other) Refuse($"rejected barcode {item.Ean}: {other.ProductCode} has it too");
+            else if (entry is not null) AddBarcode(entry, item.Ean);
             else
             {
-                entry = brand.EntryOf(paint);
+                entry = brand.EntryOf(paint!);
                 var page = site.GetValueOrDefault(code);
                 if (entry.Paint.Ean is null) entry.Paint = entry.Paint with
                 {

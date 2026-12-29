@@ -19,6 +19,7 @@ names:
 - {role: colour, range: Lacquer, name: '^Primer Red '}
 harvest:
   isOnlySource: true
+  barcodes: {begin: '858601898', article: '(MRP-.+)'}
   ranges:
   - {set: Clear, shelves: [Clear], titles: '^MRP-\S+ (?:/ )?(?!Super Clear|FLAT BASE|HAVE Glass)'}
   - {set: Aqua Colors, codes: 'MRP-A\d+'}

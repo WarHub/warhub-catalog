@@ -86,4 +86,4 @@ names:
 - {isClear: true, range: Acrylics, name: '^Crystal '}
 - {isClear: true, range: Missing Link}
 harvest:
-  barcodes: {article: '(?:\d{3}(?=\d{4}$)|AMMO-AMIG|AMMO-ATOM-)(\d+)'}
+  barcodes: {article: '(?:\d{3}(?=\d{4}$)|(?:AMMO-)?A-?MIG-?|(?:AMMO-)?ATOM-)?(\d+)'}
