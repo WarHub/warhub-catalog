@@ -9,10 +9,6 @@ namespace WarHub.Catalog.Core;
 /// </summary>
 public sealed record PaintMakerHarvest
 {
-    /// <summary>Nobody but the maker names these paints: the archive has them from this harvest alone, so each stays an addition.</summary>
-    public bool IsOnlySource { get; init; }
-    /// <summary>The ranges of which that is true, where it is not true of the whole brand.</summary>
-    public IReadOnlyList<string> OnlySourceOf { get; init; } = [];
     /// <summary>The maker's own shop, when a pattern is all it takes to read its titles.</summary>
     public MakerShop? Shop { get; init; }
     /// <summary>The ranges a row of a shop can belong to. The first that fits counts.</summary>

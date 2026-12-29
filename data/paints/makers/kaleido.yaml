@@ -19,7 +19,6 @@ ranges:
 names:
 - {role: cleaner, code: '^KT103$'}
 harvest:
-  isOnlySource: true
   shop: {source: mfr-gaahleri, titles: '(?<code>K[CMPTV]?[0-9]{3}) (?<name>.+?)(?: [0-9]+ml)?'}
   # The finish is the word on the bottle. Of K317 to K328 it says "Gloss", also of the two called metallic gold; their
   # pictures, numbers and price are those of the metallic colours, so they are taken for such. A pearl colour is metallic.

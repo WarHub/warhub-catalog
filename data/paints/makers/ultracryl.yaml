@@ -16,7 +16,6 @@ names:
 - {role: medium, range: Utilities, name: '^(Ursuppe|Thickener)$'}
 - {isClear: true, name: ' Transparent$'}
 harvest:
-  isOnlySource: true
   shop: {source: mfr-alchroma, titles: 'Ultracryl (?:Metal )?(?<name>.+)'} # its sheet of the metals prints "Chrome"
   ranges:
   - {set: Basic Colors, codes: '0[0-9]{2}-[0-9]{4}'}

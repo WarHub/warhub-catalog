@@ -9,7 +9,6 @@ ranges:
   Primer: {type: Primer, role: primer}
   Andrea Color: {type: Standard, volumeMl: 17, container: dropper}
 harvest:
-  isOnlySource: true
   ranges:
   - {set: Andrea Color, codes: 'XNAC-.*'}
   - {set: Primer, codes: 'AMP-.*'}

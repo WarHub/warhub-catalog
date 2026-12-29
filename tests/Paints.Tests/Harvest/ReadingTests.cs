@@ -56,18 +56,17 @@ public class ReadingTests
         Assert.Equal("Six flesh tones (box)", Assert.Single(harvest.Candidates).Name);
     }
 
-    [Theory]
-    [InlineData("isOnlySource: true")]
-    [InlineData("onlySourceOf: [Colors]")]
-    public void A_paint_that_only_the_maker_names_stays_an_addition_when_the_archive_has_it(string source)
+    [Fact]
+    public void A_paint_that_only_the_maker_names_stays_an_addition_when_the_archive_has_it()
     {
-        var harvest = Read($$"""
-            harvest: { {{source}}, ranges: [{set: Colors}]}
-            rows: {mfr-andrea: [{name: Black, sku: A1}]}
-            archive: [{name: Black, set: Colors, code: A1}]
+        var harvest = Read("""
+            harvest: {ranges: [{set: Colors}, {set: Inks}]}
+            rows: {mfr-andrea: [{name: Black, sku: A1}, {name: White, sku: A2}]}
+            archive: [{name: Black, set: Colors, code: A1}, {name: White, set: Inks, code: A2}]
+            upstream: [Inks]
             """);
-        Assert.Empty(harvest.Enrich);
         Assert.Equal("Black", Assert.Single(harvest.Additions).Name);
+        Assert.Equal("White|Inks", Assert.Single(harvest.Enrich).Key);
     }
 
     [Fact]
@@ -332,7 +331,7 @@ public class ReadingTests
         {
             Makers = new Dictionary<string, PaintMaker>(StringComparer.Ordinal) { ["andrea-color"] = new() { Name = "Andrea", Maker = "andrea" } },
             Sources = new Dictionary<string, Source>(StringComparer.Ordinal), Evidence = _ => [], Brands = [], Overrides = new() { Brands = new Dictionary<string, IReadOnlyDictionary<PaintKey, PaintOverride>>(StringComparer.Ordinal) }, Products = [],
-            Codes = new(new Dictionary<string, Maker>(StringComparer.Ordinal)),
+            Codes = new(new Dictionary<string, Maker>(StringComparer.Ordinal)), Arcturus = new Dictionary<string, string>(StringComparer.Ordinal),
             Stores = new Dictionary<string, StoreFile>(StringComparer.Ordinal), StoreSources = new Dictionary<string, BrandStores>(StringComparer.Ordinal), MakerLists = new Dictionary<string, MakerList>(StringComparer.Ordinal), Harvests = new Dictionary<string, HarvestFile>(StringComparer.Ordinal),
         };
         Assert.Contains("mfr-andrea", Assert.ThrowsAny<Exception>(() => PaintHarvest.Run(inputs)).ToString(), StringComparison.Ordinal);

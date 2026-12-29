@@ -19,7 +19,6 @@ names:
 - {type: Wash, role: colour, code: '^HTK-W'}
 - {type: Technical, role: medium, code: '^HTK-XP03$'}
 harvest:
-  isOnlySource: true
   barcodes: {begin: '590(?:2288|1087|4730)', article: '(HTK-.+)'}
   # The number is taken from the title: that beside it is now and then another paint's, or has a time behind it.
   shop: {source: arc-hataka, titles: '(?P<code>HTK-[A-Z]+[0-9]+)(?:-10ml)? +(?P<name>.+?)(?: \(Met\))?(?: [0-9]+ ?ml)?'}

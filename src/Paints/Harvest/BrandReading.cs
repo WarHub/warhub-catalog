@@ -26,6 +26,7 @@ internal sealed class BrandReading
     private readonly Decisions decisions;
     private readonly HarvestFile last;
     private readonly ILookup<string?, Addition> earlier;
+    private readonly ILookup<PaintKey, PaintKey> upstream;
     private readonly List<(Paint Paint, Addition Reading)> claims = [];
     private readonly List<Candidate> candidates = [];
     private readonly HashSet<string> onSale = new(StringComparer.Ordinal);
@@ -43,6 +44,7 @@ internal sealed class BrandReading
         Listed = PrintedPaints.Of(this);
         last = inputs.Harvests.GetValueOrDefault(slug) ?? new();
         earlier = last.Additions.Concat(Listed).Select(AsPublished).DistinctBy(paint => (paint.ProductCode, paint.Set, paint.Name)).ToLookup(paint => paint.ProductCode, StringComparer.Ordinal);
+        upstream = UpstreamList.Of(Maker, inputs.Arcturus).Select(paint => PaintKey.Of(decisions.OnListed(paint).Paint)).ToLookup(paint => paint.WithoutCode);
         Find = paint => Archive.Numbered(paint.ProductCode, paint.Name);
     }
 
@@ -169,9 +171,11 @@ internal sealed class BrandReading
     /// The paint of the archive that a reading tells about. None when the archive has it only from this harvest or from the
     /// maker's list: then this run must name it again.
     /// </summary>
-    public Paint? HeldAs(Addition paint) =>
-        !Rules.IsOnlySource && !Rules.OnlySourceOf.Contains(paint.Set, StringComparer.Ordinal) && FromList(paint) is null
-        && InArchive(paint) is { } held && Earlier(paint.ProductCode, held.Details.Set, paint.Name) is null ? held : null;
+    public Paint? HeldAs(Addition paint) => FromList(paint) is null && InArchive(paint) is { } held && IsUpstream(PaintKey.Of(held))
+        && Earlier(paint.ProductCode, held.Details.Set, paint.Name) is null ? held : null;
+
+    /// <summary>Whether miniature-paints has the paint. Its lists leave out many codes.</summary>
+    private bool IsUpstream(PaintKey paint) => upstream[paint.WithoutCode].Any(listed => listed.Code is null || paint.Code is null || listed == paint);
 
     /// <summary>Puts a paint where it belongs: with the paint of the archive that it is, or with the new ones.</summary>
     public void File(Observation row, Addition paint, Func<Observation, string>? unplaced = null)
