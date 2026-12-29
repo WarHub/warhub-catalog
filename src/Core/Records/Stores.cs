@@ -37,13 +37,15 @@ public sealed record Store : IJsonOnDeserialized
     public string? InAddress { get; init; }
     /// <summary>Each product that a page states, with the same groups, where a page sells several or states none for search engines.</summary>
     public string? OnPage { get; init; }
+    /// <summary>Group 1 is the size of a product, in millilitres. For a maker that sells one number in several sizes.</summary>
+    public string? SizeOnPage { get; init; }
 
     [JsonIgnore]
     public Politeness Politeness => new() { Rps = Rps, TimeoutSeconds = 60 };
 
     void IJsonOnDeserialized.OnDeserialized()
     {
-        foreach (var pattern in (string?[])[TitleMatches, ProductLink, UrlMatches, InAddress, OnPage]) DataPattern.Check(pattern);
+        foreach (var pattern in (string?[])[TitleMatches, ProductLink, UrlMatches, InAddress, OnPage, SizeOnPage]) DataPattern.Check(pattern);
     }
 }
 
@@ -60,4 +62,5 @@ public sealed record StoreFile
 /// </summary>
 public sealed record StoreSnapshot(string BaseUrl, DateOnly Snapshot, int Scanned, int WithBarcode, int Contributed);
 
-public sealed record StoreItem(string Sku, string Ean, string Name, string Url, string Store);
+/// <param name="VolumeMl">Null where the shop's entry does not say how to read it, or the page states none.</param>
+public sealed record StoreItem(string Sku, string Ean, string Name, string Url, string Store, int? VolumeMl = null);

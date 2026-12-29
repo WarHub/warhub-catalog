@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using WarHub.Catalog.Core;
 
@@ -139,8 +140,11 @@ public static partial class StoreBarcodes
         var stated = JsonLd.Products(html).Select(product => (Sku: JsonLd.Text(product, "mpn") ?? JsonLd.Text(product, "sku"), Ean: JsonLd.Barcode(product), Name: JsonLd.Text(product, "name"))).FirstOrDefault();
         if (stated.Ean is null) stated = (Html.Trimmed(Sku().Match(html).Groups[1].Value), Html.Trimmed(Gtin().Match(html).Groups[1].Value), Html.Collapsed(Html.Heading(html), " "));
         if (NumberIn(Said(address, store)) is { } number) stated.Sku = number;
-        return stated is { Sku: { } sku, Ean: { } barcode } ? new(sku, barcode, stated.Name ?? "", store.BaseUrl + address, store.Id) : null;
+        return stated is { Sku: { } sku, Ean: { } barcode } ? new(sku, barcode, stated.Name ?? "", store.BaseUrl + address, store.Id, SizeOn(html, store)) : null;
     }
+
+    private static int? SizeOn(string html, Store store) => store.SizeOnPage is { } pattern
+        && int.TryParse(DataPattern.Find(pattern).Match(html).Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var size) ? size : null;
 
     [GeneratedRegex(@"(?:href=""|<loc>)([^""<]+)", RegexOptions.CultureInvariant)] private static partial Regex Link();
     [GeneratedRegex(@"itemprop=""sku"" content=""([^""]*)""", RegexOptions.CultureInvariant)] private static partial Regex Sku();

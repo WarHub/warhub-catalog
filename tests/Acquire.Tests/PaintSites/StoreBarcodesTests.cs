@@ -92,6 +92,17 @@ public class StoreBarcodesTests
         Assert.Equal(expected, item is null ? null : $"{item.Sku} {item.Ean} {item.Name}");
     }
 
+    [Theory]
+    [InlineData("<dt>Capacity</dt> <dd>17ml</dd>", 17)]
+    [InlineData("<dt>Capacity</dt> <dd>1,5l</dd>", null)]
+    [InlineData("", null)]
+    public void A_page_may_state_the_size(string size, int? expected)
+    {
+        const string Product = """<script type="application/ld+json">{"@type":"Product","name":"Red","sku":"77","gtin":"501"}</script>""";
+        Assert.Equal(expected, StoreBarcodes.ItemOn(Product + size, "/red", Shop("one", "platform: pages, sizeOnPage: '<dt>Capacity</dt> *<dd>([0-9]+)ml</dd>'"))?.VolumeMl);
+        Assert.Null(StoreBarcodes.ItemOn(Product + size, "/red", Shop("one", "platform: pages"))?.VolumeMl);
+    }
+
     [Fact]
     public async Task Of_a_Shopify_shop_only_the_pages_of_paints_are_read_and_every_variant_counts()
     {

@@ -77,6 +77,26 @@ public class CodeBarcodesTests
         Assert.Equal(("0850052885076", 0, 0), (harvest.Enrich["Black|Colors"].Ean, harvest.Enrich["Black|Colors"].AdditionalEans.Count, harvest.Candidates.Count));
     }
 
+    [Theory]
+    [InlineData("10", "10", null)]
+    [InlineData("17", "10", "rejected barcode 5060843100102: it is of 17 ml, and the paint has 10")]
+    [InlineData("null", "10", null)]
+    [InlineData("17", "null", null)]
+    public void A_barcode_of_another_size_is_refused(string stated, string own, string? reason)
+    {
+        var harvest = Read(Begins, $"{{name: Black, set: Colors, code: A1, volumeMl: {own}}}", Item("A1", "5060843100102").Replace("}", $", volumeMl: {stated}}}", StringComparison.Ordinal));
+        Assert.Equal(reason, harvest.Candidates.SingleOrDefault()?.Reason);
+        Assert.Equal(reason is null, harvest.Enrich.ContainsKey("Black|Colors"));
+    }
+
+    [Fact]
+    public void Of_two_sizes_the_paint_gets_the_barcode_of_its_own()
+    {
+        var both = $"{Item("A1", "5060843100102").Replace("}", ", volumeMl: 17}", StringComparison.Ordinal)}, {Item("A1", "5060843100119").Replace("}", ", volumeMl: 10}", StringComparison.Ordinal)}";
+        var paint = Read(Begins, "{name: Black, set: Colors, code: A1, volumeMl: 10}", both).Enrich["Black|Colors"];
+        Assert.Equal(("5060843100119", 0), (paint.Ean, paint.AdditionalEans.Count));
+    }
+
     [Fact]
     public void An_article_of_another_brand_is_passed_over() =>
         Assert.Empty(Read(Begins, "{name: Black, set: Colors, code: A1}", Item("B1", "5060843100102")).Candidates);

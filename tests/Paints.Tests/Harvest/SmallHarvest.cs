@@ -49,7 +49,7 @@ public sealed record SmallHarvest
     }
 
     /// <summary>A paint of the archive.</summary>
-    public sealed record Held(string Name, string Set, string? Code = null, string? Ean = null, string? SupersededBy = null, IReadOnlyList<string>? Items = null);
+    public sealed record Held(string Name, string Set, string? Code = null, string? Ean = null, string? SupersededBy = null, IReadOnlyList<string>? Items = null, int? VolumeMl = null);
 
     /// <summary>A product, of the brand's maker unless it says another.</summary>
     public sealed record Sold(string Name, string? Code, string? Ean, IReadOnlyList<string>? AdditionalEans = null, string? Maker = null);
@@ -92,7 +92,7 @@ public sealed record SmallHarvest
     {
         Name = paint.Name, Id = $"{brand}/{paint.Name}", ProductCode = paint.Code, Ean = paint.Ean, SupersededBy = paint.SupersededBy, Skus = [.. (paint.Items ?? []).Select(item => new Sku { Code = item })],
         Category = "paint", Status = Status.Current, Availability = "unknown", Role = Role.Colour, FirstSeen = Day,
-        Details = new() { Set = paint.Set, R = 0, G = 0, B = 0, Hex = "", Type = "Standard" },
+        Details = new() { Set = paint.Set, R = 0, G = 0, B = 0, Hex = "", Type = "Standard", VolumeMl = paint.VolumeMl },
     };
 
     private static Product Product(string brand, Sold product) => new()

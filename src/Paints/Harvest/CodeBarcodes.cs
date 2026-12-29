@@ -78,8 +78,9 @@ internal static partial class CodeBarcodes
             var isConfirmed = brand.Maker.BarcodeBlock is not null ? barcode == code
                 : (rule.Begin is { } begin && DataPattern.Find($"^(?:{begin})").IsMatch(barcode)) || shops[(code, barcode)].Skip(1).Any();
             if (!isConfirmed || Barcode.Canonical(barcode) is null) Refuse(item, $"rejected barcode {barcode}");
-            else if (byCode.GetValueOrDefault(article, byCode.GetValueOrDefault(code)!) is { } paint) stated.Add((paint, item));
-            else Refuse(item, "no paint of the catalog has this code");
+            else if (byCode.GetValueOrDefault(article, byCode.GetValueOrDefault(code)!) is not { } paint) Refuse(item, "no paint of the catalog has this code");
+            else if (item.VolumeMl is { } size && paint.Details.VolumeMl is { } own && size != own) Refuse(item, $"rejected barcode {barcode}: it is of {size} ml, and the paint has {own}");
+            else stated.Add((paint, item));
         }
         var holders = stated.ToLookup(row => row.Item.Ean, row => row.Paint, StringComparer.Ordinal);
         foreach (var said in stated.Where(row => IsOnlyOf(row.Paint, row.Item)).GroupBy(row => row.Paint.Id, StringComparer.Ordinal))
