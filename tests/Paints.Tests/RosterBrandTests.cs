@@ -50,7 +50,7 @@ public class RosterBrandTests
         var release = Release("n1/12ml", "Red", ean: Ean) with
         {
             FormerNames = ["Rouge"], Status = Status.Upcoming, StatusBasis = StatusBasis.GwRegister, StatusDate = Yesterday, Introduced = Yesterday, AdditionalEans = [OtherEan], ColourFamily = "Red",
-            ColourGroup = "Bright", Tone = 3, Url = "https://a/red", ImageUrl = "https://a/1.png", Skus = [new() { Code = "99100000001", Ean = Ean, Region = "UK", Introduced = Yesterday, Withdrawn = Today, Listed = true }],
+            ColourGroup = "Bright", Tone = 3, Url = "https://a/red", ImageUrl = "https://a/1.png", PriceGbp = 2.85m, PriceDate = Yesterday, Skus = [new() { Code = "99100000001", Ean = Ean, Region = "UK", Introduced = Yesterday, Withdrawn = Today, Listed = true }],
         };
         Assert.Equal("""
             name: Red
@@ -71,6 +71,8 @@ public class RosterBrandTests
               - {code: '99100000001', ean: '9900000000011', region: UK, introduced: '2026-12-24', withdrawn: '2026-12-25'}
             url: https://a/red
             imageUrl: https://a/1.png
+            priceGbp: 2.85
+            priceDate: '2026-12-24'
             details: {set: Base, hex: '', colourFamily: Red, colourGroup: Bright, tone: 3, volumeMl: 12, container: pot, type: Base}
 
             """, Yaml.Write(new Small { New = [release] }.Paint));

@@ -35,6 +35,9 @@ public sealed record Release
     /// <summary>Its page in the maker's present shop.</summary>
     public string? Url { get; init; }
     public string? ImageUrl { get; init; }
+    /// <summary>What the maker's shop asks for it, or asked on the last page of it that an archive kept.</summary>
+    public decimal? PriceGbp { get; init; }
+    public DateOnly? PriceDate { get; init; }
     public IReadOnlyList<ReleaseLink> Supersedes { get; init; } = [];
     public ReleaseLink? SupersededBy { get; init; }
 }

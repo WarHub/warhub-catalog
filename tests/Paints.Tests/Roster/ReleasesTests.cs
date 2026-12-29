@@ -36,6 +36,25 @@ public class ReleasesTests
         Assert.Empty(small.Refused);
     }
 
+    [Fact]
+    public void The_price_is_what_the_shop_asks_or_what_the_last_archived_page_asked()
+    {
+        var small = new SmallRoster
+        {
+            Trade = [Row(B, "BASE: RED (12ML)", ean: Ean(1)), Row(C, "BASE: BLUE (12ML)", "21-02", Ean(2)), Row(D, "BASE: OLIVE (12ML)", "21-03", Ean(3))],
+            Shop = [Page(B, "Base: Red", ml: 12) with { PriceGbp = 2.85m, PriceSince = Day("2026-12-22") }],
+            FormerShop =
+            [
+                Copy(B, "Base: Red", "20190612", 2.55m), Copy(C, "Base: Blue", "20190612", 2.55m), Copy(C, "Base: Blue", "20210301", 2.75m), Copy(C, "Base: Blue", "20220301", null),
+            ],
+        };
+        Assert.Equal((2.85m, Day("2026-12-22")), (small.Citadel("gw:21-01/base/12ml").PriceGbp, small.Citadel("gw:21-01/base/12ml").PriceDate));
+        Assert.Equal((2.75m, Day("2021-03-01")), (small.Citadel("gw:21-02/base/12ml").PriceGbp, small.Citadel("gw:21-02/base/12ml").PriceDate));
+        Assert.Equal((null, null), (small.Citadel("gw:21-03/base/12ml").PriceGbp, small.Citadel("gw:21-03/base/12ml").PriceDate));
+
+        static Observation Copy(string code, string name, string day, decimal? price) => FormerPage(code, name, url: $"https://web.archive.org/web/{day}000000/https://a/{code}") with { PriceGbp = price };
+    }
+
     [Theory]
     [InlineData("22-01", "OLIVE (12ML)", null, "Layer")]
     [InlineData("27-20", "C: OLIVE (12ML)", null, "Contrast")] // it moved and kept its number
