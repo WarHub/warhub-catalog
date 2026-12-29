@@ -2070,6 +2070,8 @@ daler-rowney:
 winsor-newton:
   # Both acrylics and the drawing inks have a printed chart with flat chips in rows, which shops keep. That of Galeria writes
   # Flesh Tint for what is Pale Rose Blush today, with the same number. The inks are without their gold and silver.
+  # The shop shows each marker lying on a sheet of its colour, which is read above the marker. Only the metallic Blue has no sheet:
+  # the address of its picture is another, so that the pattern below does not take it.
   charts:
     - id: drawing-ink
       type: grid-image
@@ -2135,6 +2137,30 @@ winsor-newton:
               Light Red, Red Iron Oxide, Quinacridone Burnt Orange, Violet Iron Oxide, Raw Umber Light, Raw Umber,
               Burnt Umber, "Davy's Gray", Graphite Grey, "Payne's Gray", Ivory Black, Mars Black]
       sample: { x0: 0.2, y0: 0.1, x1: 0.7, y1: 0.55 }
+    - id: promarker-cards
+      type: item-image
+      set: Promarker
+      urlPrefix: https://www.winsornewton.com/cdn/
+      region: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.35 }
+      rejectBackdrop: false # pale greys
+    - id: promarker-brush-cards
+      type: item-image
+      set: Promarker Brush
+      urlPrefix: https://www.winsornewton.com/cdn/
+      region: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.35 }
+      rejectBackdrop: false
+    - id: promarker-neon-cards
+      type: item-image
+      set: Promarker Neon
+      urlPrefix: https://www.winsornewton.com/cdn/
+      region: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.35 }
+      rejectBackdrop: false
+    - id: promarker-metallic-cards
+      type: item-image
+      set: Promarker Metallic
+      urlPrefix: https://www.winsornewton.com/cdn/
+      region: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.35 }
+      rejectBackdrop: false
 amsterdam:
   # The maker's chart of 2010 has flat chips for the 70 colours that the Standard Series had then, in columns of uneven width.
   # The other colours are those that the maker's page draws beside each name.
