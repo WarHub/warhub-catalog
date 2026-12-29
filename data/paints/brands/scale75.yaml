@@ -59,6 +59,7 @@ paints:
       g: 0
       b: 0
       hex: ''
+      volumeMl: 100
       type: Technical
       finish: Matte
   - name: Acrylic Paste Medium
@@ -75,6 +76,7 @@ paints:
       g: 0
       b: 0
       hex: ''
+      volumeMl: 100
       type: Technical
       finish: Matte
   - name: Acrylic Paste Rough
@@ -91,6 +93,7 @@ paints:
       g: 0
       b: 0
       hex: ''
+      volumeMl: 100
       type: Technical
       finish: Matte
   - name: Asphalt
@@ -107,6 +110,7 @@ paints:
       g: 0
       b: 0
       hex: ''
+      volumeMl: 100
       type: Technical
       finish: Matte
   - name: Autumn Ground
@@ -123,6 +127,26 @@ paints:
       g: 0
       b: 0
       hex: ''
+      volumeMl: 100
+      type: Technical
+      finish: Matte
+  - name: Concrete
+    id: scale75/concrete
+    category: paint
+    status: suspected-discontinued
+    statedBy: shop
+    availability: unknown
+    role: texture
+    firstSeen: '2026-12-29'
+    productCode: SAP-011
+    ean: '8435635305909'
+    details:
+      set: Acrylic Pastes
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 100
       type: Technical
       finish: Matte
   - name: Dry Soil
@@ -139,6 +163,7 @@ paints:
       g: 0
       b: 0
       hex: ''
+      volumeMl: 100
       type: Technical
       finish: Matte
   - name: Fresh Snow
@@ -155,6 +180,7 @@ paints:
       g: 0
       b: 0
       hex: ''
+      volumeMl: 100
       type: Technical
       finish: Matte
   - name: Jungle Soil
@@ -171,6 +197,61 @@ paints:
       g: 0
       b: 0
       hex: ''
+      volumeMl: 100
+      type: Technical
+      finish: Matte
+  - name: Life on Mars
+    id: scale75/life-on-mars
+    category: paint
+    status: suspected-discontinued
+    statedBy: shop
+    availability: unknown
+    role: texture
+    firstSeen: '2026-12-29'
+    productCode: SAP-014
+    details:
+      set: Acrylic Pastes
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 100
+      type: Technical
+      finish: Matte
+  - name: Pandora Blue
+    id: scale75/pandora-blue
+    category: paint
+    status: suspected-discontinued
+    statedBy: shop
+    availability: unknown
+    role: texture
+    firstSeen: '2026-12-29'
+    productCode: SAP-015
+    details:
+      set: Acrylic Pastes
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 100
+      type: Technical
+      finish: Matte
+  - name: Purple Suns
+    id: scale75/purple-suns
+    category: paint
+    status: suspected-discontinued
+    statedBy: shop
+    availability: unknown
+    role: texture
+    firstSeen: '2026-12-29'
+    productCode: SAP-016
+    details:
+      set: Acrylic Pastes
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 100
       type: Technical
       finish: Matte
   - name: Soiled Snow
@@ -187,6 +268,7 @@ paints:
       g: 0
       b: 0
       hex: ''
+      volumeMl: 100
       type: Technical
       finish: Matte
   - name: Spring Soil
@@ -203,6 +285,7 @@ paints:
       g: 0
       b: 0
       hex: ''
+      volumeMl: 100
       type: Technical
       finish: Matte
   - name: Summer Ground
@@ -219,6 +302,7 @@ paints:
       g: 0
       b: 0
       hex: ''
+      volumeMl: 100
       type: Technical
       finish: Matte
   - name: Winter Ground
@@ -235,6 +319,7 @@ paints:
       g: 0
       b: 0
       hex: ''
+      volumeMl: 100
       type: Technical
       finish: Matte
   - name: Alizarin Green
@@ -1975,6 +2060,26 @@ paints:
     role: medium
     firstSeen: '2026-12-27'
     productCode: SR-01P
+    details:
+      set: Auxiliaries
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      container: bottle
+      type: Technical
+      finish: Matte
+  - name: Pigments Fixer
+    id: scale75/pigments-fixer
+    category: paint
+    status: suspected-discontinued
+    statedBy: shop
+    availability: unknown
+    colourless: true
+    role: medium
+    firstSeen: '2026-12-29'
+    productCode: SFP-01P
+    ean: '8412548263106'
     details:
       set: Auxiliaries
       r: 0
@@ -7877,6 +7982,210 @@ paints:
       finish: Metallic
       effects:
         - metallic
+  - name: Aquarius Azure
+    id: scale75/aquarius-azure
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-07
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Aries Red
+    id: scale75/aries-red
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-09
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Asteroid Fire
+    id: scale75/asteroid-fire
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-25
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Astral Magenta
+    id: scale75/astral-magenta
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-20
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Ink
+      finish: Matte
+      opacity: transparent
+  - name: Black Hole
+    id: scale75/black-hole
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-02
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Cancer Turquoise
+    id: scale75/cancer-turquoise
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-21
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Ink
+      finish: Matte
+      opacity: transparent
+  - name: Capricorn Brown
+    id: scale75/capricorn-brown
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-14
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Ceres Olive
+    id: scale75/ceres-olive
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-15
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Comet Graphite
+    id: scale75/comet-graphite
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-17
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Metallic
+      finish: Metallic
+      effects:
+        - metallic
+  - name: Crater Orange
+    id: scale75/crater-orange
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-10
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
   - name: Gemini Blue
     id: scale75/gemini-blue
     category: paint
@@ -7896,14 +8205,16 @@ paints:
       container: dropper
       type: Standard
       finish: Matte
-  - name: Leo Gold
-    id: scale75/leo-gold
+  - name: Juno Green
+    id: scale75/juno-green
     category: paint
     status: current
+    statedBy: community
     availability: unknown
     soldSeparately: false
     role: colour
-    firstSeen: '2026-12-27'
+    firstSeen: '2026-12-29'
+    productCode: SMC-04
     details:
       set: Mystic Colors
       r: 0
@@ -7913,9 +8224,251 @@ paints:
       volumeMl: 17
       container: dropper
       type: Standard
+      finish: Matte
+  - name: Jupiter Brown
+    id: scale75/jupiter-brown
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-12
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Leo Gold
+    id: scale75/leo-gold
+    category: paint
+    status: current
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-27'
+    productCode: SMC-19
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Metallic
       finish: Metallic
       effects:
         - metallic
+  - name: Libra Sand
+    id: scale75/libra-sand
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-16
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Meteor Orange
+    id: scale75/meteor-orange
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-22
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Ink
+      finish: Matte
+      opacity: transparent
+  - name: Ophiuchus
+    id: scale75/ophiuchus
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-13
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Pisces Cyan
+    id: scale75/pisces-cyan
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-23
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Sagittarius Fuchsia
+    id: scale75/sagittarius-fuchsia
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-11
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Scorpio Ultramarine
+    id: scale75/scorpio-ultramarine
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-08
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Silver Moon
+    id: scale75/silver-moon
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-18
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Metallic
+      finish: Metallic
+      effects:
+        - metallic
+  - name: Solar Yellow
+    id: scale75/solar-yellow
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-03
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Taurus Emerald
+    id: scale75/taurus-emerald
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-05
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
+  - name: Vesta Coral
+    id: scale75/vesta-coral
+    category: paint
+    status: current
+    statedBy: community
+    availability: unknown
+    soldSeparately: false
+    role: colour
+    firstSeen: '2026-12-29'
+    productCode: SMC-24
+    details:
+      set: Mystic Colors
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
   - name: Virgo White
     id: scale75/virgo-white
     category: paint
@@ -11763,6 +12316,25 @@ paints:
       b: 187
       hex: '#EAD1BB'
       volumeMl: 30
+      container: bottle
+      type: Technical
+      finish: Matte
+  - name: Water and Puddles
+    id: scale75/water-and-puddles
+    category: paint
+    status: suspected-discontinued
+    statedBy: shop
+    availability: unknown
+    role: texture
+    firstSeen: '2026-12-29'
+    productCode: SWA-02
+    details:
+      set: Soil Works
+      r: 0
+      g: 0
+      b: 0
+      hex: ''
+      volumeMl: 60
       container: bottle
       type: Technical
       finish: Matte

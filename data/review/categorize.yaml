@@ -1,19 +1,19 @@
 summary:
-  products: 52371
+  products: 52395
   undecided: 861
-  byBasis: {code: 18883, lexicon: 333, mapped: 27671, override: 107, paint-barcode: 537, stated: 3979, unknown: 861}
+  byBasis: {code: 18883, lexicon: 333, mapped: 27671, override: 107, paint-barcode: 537, stated: 4003, unknown: 861}
   decidedThisRun: 47424
   gameSystemsByBasis:
     classified: 443
     code: 8543
     mapped: 6858
-    not-applicable: 16411
+    not-applicable: 16434
     override: 145
     setting: 8045
     stated: 9623
-    unknown: 2303
-  settingsByBasis: {code: 4686, derived: 25606, mapped: 3280, not-applicable: 16482, override: 3, unknown: 2314}
-  rolesByBasis: {code: 1736, lexicon: 54, mapped: 3838, none: 41012, override: 64, paint-archive: 3726, stated: 400, unknown: 1541}
+    unknown: 2304
+  settingsByBasis: {code: 4686, derived: 25606, mapped: 3280, not-applicable: 16505, override: 3, unknown: 2315}
+  rolesByBasis: {code: 1736, lexicon: 54, mapped: 3838, none: 41036, override: 64, paint-archive: 3726, stated: 400, unknown: 1541}
 conflicts:
   - entity: ak-interactive/AK011
     type: paint-barcode-vs-taxonomy
@@ -30,6 +30,15 @@ conflicts:
   - entity: ak-interactive/AK582
     type: paint-barcode-vs-taxonomy
     detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK Werkzeuge,AK-Zubehör,AK-ZUBEHÖR*,Army Painter Werkzeuge,WERKZEUGE AP*,Kleber,AK-GLUE RANGE*,Malzubehör,Modelliermassen,Masking Tapes,Magnetfolie,MAGNETE*,Nasspaletten,NASSPALETTEN*,Modular Workshop System,MODULAR WORKSHOP SYSTEM*,AK-Airbrush,AK-AIRBRUSH*,Airbrush Schablonen,Airbrush Schläuche,Airbrush Pistolen,Adapter und Kupplungen,AK-Stencils,VALLEJO STENCILS*,AK Bases says hobby-auxiliary
+  - entity: ak-interactive/AK8259
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK-Diorama Texturen,AK-DIORAMA SERIES*,AK-Diorama Vegetation,AK-Diorama Basing Bits,AK-DIORAMA BASING BITS*,AK-DIORAMA ZUBEHÖR* says hobby-auxiliary
+  - entity: ak-interactive/AK8260
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK-Diorama Texturen,AK-DIORAMA SERIES*,AK-Diorama Vegetation,AK-Diorama Basing Bits,AK-DIORAMA BASING BITS*,AK-DIORAMA ZUBEHÖR* says hobby-auxiliary
+  - entity: ak-interactive/AK8261
+    type: paint-barcode-vs-taxonomy
+    detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK-Diorama Texturen,AK-DIORAMA SERIES*,AK-Diorama Vegetation,AK-Diorama Basing Bits,AK-DIORAMA BASING BITS*,AK-DIORAMA ZUBEHÖR* says hobby-auxiliary
   - entity: ak-interactive/AK893
     type: paint-barcode-vs-taxonomy
     detail: the paint catalog publishes this barcode, but ret-radaddel tags~AK Werkzeuge,AK-Zubehör,AK-ZUBEHÖR*,Army Painter Werkzeuge,WERKZEUGE AP*,Kleber,AK-GLUE RANGE*,Malzubehör,Modelliermassen,Masking Tapes,Magnetfolie,MAGNETE*,Nasspaletten,NASSPALETTEN*,Modular Workshop System,MODULAR WORKSHOP SYSTEM*,AK-Airbrush,AK-AIRBRUSH*,Airbrush Schablonen,Airbrush Schläuche,Airbrush Pistolen,Adapter und Kupplungen,AK-Stencils,VALLEJO STENCILS*,AK Bases says hobby-auxiliary
