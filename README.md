@@ -250,7 +250,7 @@ with a small page made up for it.
      [PaintHarvest.cs](src/Paints/Harvest/PaintHarvest.cs), and has a test case in
      `tests/Paints.Tests/Harvest/Makers/<brand>.yaml`.
 3. Run `warhub paints` and look at `data/paints/harvest/<brand>.yaml`. It lists under `candidates` what it
-   could not place, and why.
+   could not place, and why. A brand of which the list says it all has no such file.
 
 If the maker states no barcodes, `data/paints/store-sources.yaml` names shops that do, the most trusted
 first, and `warhub stores <brand>` reads them. If the barcodes are made of the maker's codes, `barcodeBlock` in

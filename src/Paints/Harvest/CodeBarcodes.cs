@@ -22,6 +22,7 @@ internal static partial class CodeBarcodes
     public static Entry State(BrandReading brand, Paint paint, IReadOnlyList<string> barcodes)
     {
         var entry = brand.EntryOf(paint);
+        if (entry.Paint.Ean is { } own && barcodes.All(barcode => barcode == own || entry.Paint.AdditionalEans.Contains(barcode, StringComparer.Ordinal))) return entry;
         var first = entry.Paint.Ean ?? paint.Ean ?? barcodes[0];
         entry.Paint = entry.Paint with
         {

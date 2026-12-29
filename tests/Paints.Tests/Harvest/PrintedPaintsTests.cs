@@ -75,6 +75,14 @@ public class PrintedPaintsTests
     }
 
     [Fact]
+    public void A_name_without_a_number_that_the_list_has_in_two_ranges_is_two_paints() =>
+        Assert.Equal(["Fluids", "Tubes"], Read("ranges: [{set: Tubes, paints: [{name: Black}]}, {set: Fluids, paints: [{name: Black}]}]").Additions.Select(paint => paint.Set).ToList());
+
+    [Fact]
+    public void Paints_of_one_name_in_one_range_stand_in_the_order_of_their_numbers() =>
+        Assert.Equal(["A1", "A2"], Read("ranges: [{set: Colors, paints: {A2: {name: Black}, A1: {name: Black}}}]").Additions.Select(paint => paint.ProductCode).ToList());
+
+    [Fact]
     public void A_price_list_states_the_barcodes_too()
     {
         var harvest = Read("ranges: [{set: Colors, paints: {A1: {name: Black, barcode: '991000000018'}, A2: {name: White, barcode: '991000000011'}}}]", "rows: {mfr-andrea: [{name: BLACK, sku: A1}]}");

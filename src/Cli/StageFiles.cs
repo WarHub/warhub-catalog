@@ -13,8 +13,8 @@ public static class StageFiles
     private const string RosterHeader = "Written by `warhub products` from what Games Workshop's files and shop, and other shops, say of its paints.\nCorrect a fact in data/paints/overrides.yaml, not here.";
     private const string RehomedHeader = "Written by `warhub products`: what stands elsewhere than its source has it. Nothing here waits for a decision.";
     private const string ProposalsHeader = "Written by `warhub products`: which product took the place of which, by Games Workshop's registers of changed codes.\nLook at a sample of `readyToPromote`, then copy it into `supersessions` of data/catalog/matches.yaml.";
-    private const string HarvestHeader = "Written by `warhub paints`: what the maker's shop and printed list say of its paints, and the barcodes that others state for them.\n"
-        + "What `candidates` lists went nowhere. It keeps what the last run found, so to retire an entry, delete it here.";
+    private const string HarvestHeader = "Written by `warhub paints`: what shops and printed lists say of these paints.\n"
+        + "A paint of data/paints/lists/ stands here only where more is known of it. What `candidates` lists went nowhere.";
     private const string BrandHeader = "Written by `warhub paints`. Correct a fact in data/paints/overrides.yaml, not here.";
 
     public static void AddRosters(this OutputFiles output, RosterResult made)
@@ -36,7 +36,11 @@ public static class StageFiles
 
     public static void AddHarvest(this OutputFiles output, IReadOnlyDictionary<string, HarvestFile> made)
     {
-        foreach (var (brand, harvest) in made) output.YamlUnderSlug(DataFolder.HarvestFolder, brand, harvest, HarvestHeader);
+        foreach (var (brand, harvest) in made)
+        {
+            var file = harvest with { Additions = [.. harvest.Additions.Where(paint => !paint.IsAsListed)] };
+            if (file.Enrich.Count + file.Additions.Count + file.Candidates.Count > 0) output.YamlUnderSlug(DataFolder.HarvestFolder, brand, file, HarvestHeader);
+        }
         output.OwnFolder(DataFolder.HarvestFolder, "*.yaml");
     }
 

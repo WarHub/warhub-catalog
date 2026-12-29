@@ -26,6 +26,15 @@ public class CodeBarcodesTests
     }
 
     [Fact]
+    public void A_shop_that_says_what_the_makers_list_says_adds_nothing_to_it()
+    {
+        string List(string barcode) => $"[]\nlist: {{source: the-list, lists: [{{title: List, url: 'https://list', read: 2026-12-01}}], ranges: [{{set: Colors, paints: {{A1: {{name: Black{barcode}}}}}}}]}}\nstores: [{Item("A1", "5060843100102")}";
+        HarvestFile Of(string barcode) => SmallHarvest.Read("acme", $"harvest: {{barcodes: {{{Begins}}}}}\narchive: [{{name: Black, set: Colors, code: A1}}]\nrows: {{}}\nproducts: {List(barcode)}]");
+        Assert.True(Assert.Single(Of(", barcode: '5060843100102'").Additions).IsAsListed);
+        Assert.False(Assert.Single(Of("").Additions).IsAsListed);
+    }
+
+    [Fact]
     public void Another_barcode_needs_two_shops_and_so_does_any_where_the_makers_numbers_are_not_known()
     {
         Assert.Equal("rejected barcode 4012345678901", Assert.Single(Read(Begins, "{name: Black, set: Colors, code: A1}", Item("A1", "4012345678901")).Candidates).Reason);

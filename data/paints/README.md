@@ -27,7 +27,7 @@ Commands write these. Do not edit them:
 | file | written by | holds |
 |---|---|---|
 | `brands/<brand>.yaml` | `warhub paints` | the paints |
-| `harvest/<brand>.yaml` | `warhub paints` | what the maker's shop and list, and other shops, say of its paints; under `candidates`, what was not taken, and why |
+| `harvest/<brand>.yaml` | `warhub paints` | what the maker's shop and other shops say of its paints. A paint of which `lists/` says it all is not repeated here; under `candidates`, what was not taken, and why |
 | `rosters/<brand>.yaml` | `warhub products` | the paints of Games Workshop, one row per release |
 | `swatches/<brand>.yaml` | `warhub swatches` | the colours read from charts and pictures |
 | `stores/<brand>.yaml` | `warhub stores` | the barcodes read from shops |

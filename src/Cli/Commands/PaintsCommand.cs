@@ -26,7 +26,7 @@ internal static class PaintsCommand
     {
         var output = new OutputFiles(data.Root);
         var harvest = PaintHarvest.Run(HarvestInputs.Of(data));
-        var inputs = PaintInputs.Of(data) with { Harvests = harvest, Liveness = data.PaintLiveness };
+        var inputs = PaintInputs.Of(data, harvest) with { Liveness = data.PaintLiveness };
         if (clone is not null) inputs = inputs with { Arcturus = Refresh(inputs.Makers.Values, clone, output) };
 
         var review = new Review();
