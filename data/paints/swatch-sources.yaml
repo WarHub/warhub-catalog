@@ -3376,6 +3376,231 @@ decoart:
   # The swatches of the maker's colour charts and catalogue. Only the flat ones: a picture of a metallic or a glitter gives no colour.
   charts:
     - { id: colour-list, type: stated, source: decoart-site }
+    # The paint in the see-through bottles and jars, read where no label is: on the shoulder, or where a jar has its glass free. The
+    # labels are printed in a colour like the paint's and with foil, which shows no sheen of the paint. Not read: Enchanted,
+    # Enchanted Shimmer, Holographic Illusions and SoSoft Glitters, white or grey in the bottle; Fluid Art, Stylin', Eye Candy, Outdoor
+    # Living and Crafter's Multi-Surface, whose known colours come out wrong; and the mediums, varnishes and clear waxes.
+    - id: americana
+      type: item-image
+      set: Americana Acrylics
+      region: { x0: 0.44, y0: 0.264, x1: 0.56, y1: 0.276 }
+      rejectBackdrop: false
+    - id: gloss-enamels
+      type: item-image
+      set: Americana Gloss Enamels
+      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
+      rejectBackdrop: false
+      showsSheen: true
+    - id: multi-surface-satin
+      type: item-image
+      set: Americana Multi-Surface Satin
+      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
+      rejectBackdrop: false
+      showsSheen: true
+    - id: americana-pearls
+      type: item-image
+      set: Americana Pearls
+      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
+      rejectBackdrop: false
+      showsSheen: true
+    - id: craft-twinkles
+      type: item-image
+      set: Craft Twinkles
+      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
+      maxSpread: 90
+      rejectBackdrop: false
+    - id: crafters-acrylic
+      type: item-image
+      set: "Crafter's Acrylic"
+      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
+      rejectBackdrop: false
+      showsSheen: true
+    - id: dazzling-metallics
+      type: item-image
+      set: Dazzling Metallics
+      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
+      rejectBackdrop: false
+      showsSheen: true
+      skipCodes: ['DA245']
+    - id: extreme-sheen
+      type: item-image
+      set: Extreme Sheen
+      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
+      rejectBackdrop: false
+      showsSheen: true
+    - id: matte-metallics
+      type: item-image
+      set: Matte Metallics
+      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
+      rejectBackdrop: false
+      showsSheen: true
+    - id: galaxy-glitter
+      type: item-image
+      set: Galaxy Glitter
+      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
+      maxSpread: 90
+      rejectBackdrop: false
+      skipCodes: ['DGG15']
+    - id: glass-paint
+      type: item-image
+      set: Glass Paint
+      region: { x0: 0.42, y0: 0.272, x1: 0.58, y1: 0.29 }
+      rejectBackdrop: false
+      showsSheen: true
+    - id: sosoft-metallics
+      type: item-image
+      set: SoSoft Metallics
+      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
+      rejectBackdrop: false
+      showsSheen: true
+    - id: traditions
+      type: item-image
+      set: Traditions
+      region: { x0: 0.44, y0: 0.905, x1: 0.56, y1: 0.93 }
+      rejectBackdrop: false
+    - id: vintage-effect-wash
+      type: item-image
+      set: Vintage Effect Wash
+      region: { x0: 0.42, y0: 0.243, x1: 0.58, y1: 0.265 }
+      rejectBackdrop: false
+    - id: patio-paint
+      type: item-image
+      set: Patio Paint Outdoor
+      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
+      rejectBackdrop: false
+      showsSheen: true
+    - id: stained-glass-paint
+      type: item-image
+      set: Stained Glass Paint
+      region: { x0: 0.42, y0: 0.25, x1: 0.58, y1: 0.268 }
+      rejectBackdrop: false
+      skipCodes: ['DTGP30', 'DTGP53']
+    - id: thrift-flip
+      type: item-image
+      set: Thrift Flip Multi-Surface
+      region: { x0: 0.44, y0: 0.245, x1: 0.56, y1: 0.265 }
+      rejectBackdrop: false
+      showsSheen: true
+    - id: thrift-flip-textile
+      type: item-image
+      set: Thrift Flip Textile
+      region: { x0: 0.44, y0: 0.245, x1: 0.56, y1: 0.265 }
+      rejectBackdrop: false
+      showsSheen: true
+    - id: glamour-dust
+      type: item-image
+      set: Glamour Dust Glitter Paint
+      region: { x0: 0.42, y0: 0.262, x1: 0.58, y1: 0.275 }
+      rejectBackdrop: false
+      skipCodes: ['DGD09', 'DGD02']
+    - id: gel-stain
+      type: item-image
+      set: Americana Gel Stain
+      region: { x0: 0.42, y0: 0.25, x1: 0.58, y1: 0.27 }
+      rejectBackdrop: false
+    - id: neon-confetti
+      type: item-image
+      set: "Love, Color Neon Confetti Glitter"
+      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.27 }
+      maxSpread: 90
+      rejectBackdrop: false
+    - id: jelly-drops
+      type: item-image
+      set: "Love, Color 3D Jelly Drops"
+      region: { x0: 0.44, y0: 0.385, x1: 0.56, y1: 0.415 }
+      rejectBackdrop: false
+    - id: media-fluid
+      type: item-image
+      set: Media Fluid Acrylics
+      region: { x0: 0.42, y0: 0.958, x1: 0.58, y1: 0.972 }
+      rejectBackdrop: false
+      showsSheen: true
+      skipCodes: ['Blue Interference', 'Green Interference', 'DMFA105', 'DMFA102']
+    - id: sosoft-fabric
+      type: item-image
+      set: SoSoft Fabric Acrylics
+      region: { x0: 0.44, y0: 0.932, x1: 0.56, y1: 0.95 }
+      rejectBackdrop: false
+    - id: water-marbling
+      type: item-image
+      set: Water Marbling Paint
+      region: { x0: 0.3, y0: 0.385, x1: 0.42, y1: 0.41 }
+      rejectBackdrop: false
+    - id: wax-effects
+      type: item-image
+      set: Wax Effects
+      region: { x0: 0.3, y0: 0.23, x1: 0.7, y1: 0.25 }
+      rejectBackdrop: false
+    # The stripe in the paint's colour on a bottle that is no more to be seen through.
+    - id: deco-earth
+      type: item-image
+      set: DecoEARTH
+      region: { x0: 0.45, y0: 0.665, x1: 0.6, y1: 0.705 }
+      rejectBackdrop: false
+    # The dab of paint beside the jar.
+    - id: impasto
+      type: item-image
+      set: Impasto
+      region: { x0: 0.74, y0: 0.86, x1: 0.88, y1: 0.96 }
+      maxSpread: 90
+      rejectBackdrop: false
+    - id: curb-appeal
+      type: item-image
+      set: Americana Decor Curb Appeal
+      region: { x0: 0.42, y0: 0.115, x1: 0.58, y1: 0.15 }
+      rejectBackdrop: false
+    - id: designer-series
+      type: item-image
+      set: Designer Series
+      region: { x0: 0.3, y0: 0.92, x1: 0.7, y1: 0.955 }
+      rejectBackdrop: false
+    - id: decor-metallics
+      type: item-image
+      set: Americana Decor Metallics
+      region: { x0: 0.35, y0: 0.952, x1: 0.65, y1: 0.975 }
+      maxSpread: 90
+      rejectBackdrop: false
+      showsSheen: true
+    - id: decor-matte-metallics
+      type: item-image
+      set: Americana Decor Matte Metallics
+      region: { x0: 0.35, y0: 0.952, x1: 0.65, y1: 0.975 }
+      rejectBackdrop: false
+      showsSheen: true
+    - id: decor-texture
+      type: item-image
+      set: Americana Decor Texture Metallics
+      region: { x0: 0.35, y0: 0.952, x1: 0.65, y1: 0.975 }
+      maxSpread: 90
+      rejectBackdrop: false
+      showsSheen: true
+    - id: chalky-finish
+      type: item-image
+      set: Americana Decor Chalky Finish
+      region: { x0: 0.42, y0: 0.948, x1: 0.58, y1: 0.965 }
+      rejectBackdrop: false
+    # The wax in its pan, under a clear lid that throws a light on it.
+    - id: metallic-lustre
+      type: item-image
+      set: Metallic Lustre
+      region: { x0: 0.5, y0: 0.72, x1: 0.65, y1: 0.8 }
+      rejectBackdrop: false
+      skipCodes: ['ML04C', 'ML16C']
+    - id: small-batch
+      type: item-image
+      set: Small Batch
+      region: { x0: 0.35, y0: 0.845, x1: 0.65, y1: 0.865 }
+      rejectBackdrop: false
+    - id: tempera-powder
+      type: item-image
+      set: Tempera Powder
+      region: { x0: 0.35, y0: 0.82, x1: 0.65, y1: 0.9 }
+      rejectBackdrop: false
+    - id: your-home
+      type: item-image
+      set: Your Home Cabinet & Decor
+      region: { x0: 0.25, y0: 0.255, x1: 0.75, y1: 0.285 }
+      rejectBackdrop: false
 tsukineko:
   # The pages of its inks state the number of each colour.
   charts:
