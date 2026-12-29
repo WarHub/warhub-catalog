@@ -96,8 +96,8 @@ public sealed record SmallHarvest
     private static Paint Paint(string brand, Held paint) => new()
     {
         Name = paint.Name, Id = $"{brand}/{paint.Name}", ProductCode = paint.Code, Ean = paint.Ean, SupersededBy = paint.SupersededBy, Skus = [.. (paint.Items ?? []).Select(item => new Sku { Code = item })],
-        Category = "paint", Status = Status.Current, Availability = "unknown", Role = Role.Colour, FirstSeen = Day,
-        Details = new() { Set = paint.Set, R = 0, G = 0, B = 0, Hex = "", Type = "Standard", VolumeMl = paint.VolumeMl },
+        Status = Status.Current, Role = Role.Colour, FirstSeen = Day,
+        Details = new() { Set = paint.Set, Hex = "", Type = "Standard", VolumeMl = paint.VolumeMl },
     };
 
     private static Product Product(string brand, Sold product) => new()

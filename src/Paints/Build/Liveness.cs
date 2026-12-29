@@ -32,14 +32,19 @@ internal sealed class Liveness(LivenessFile before, DateOnly today)
         var counted = drafts.Select(draft => (Draft: draft, Key: $"{brand.Slug}/{PaintKey.Of(draft.Paint).WithColour(draft.Paint.Details.Hex)}")).ToList();
         foreach (var gone in paints.Keys.Where(key => key.StartsWith($"{brand.Slug}/", StringComparison.Ordinal)).Except(counted.Select(paint => paint.Key), StringComparer.Ordinal).ToList())
             paints.Remove(gone);
-        return [.. counted.Select(paint => Count(paint.Draft, paint.Key))];
+        return [.. counted.Select(paint => Count(paint.Draft, paint.Key, old?.LastGoodRun ?? today))];
     }
 
-    private Draft Count(Draft draft, string key)
+    private Draft Count(Draft draft, string key, DateOnly lastGoodRun)
     {
-        var old = paints.GetValueOrDefault(key);
-        paints[key] = draft.IsSeen ? new(today, 0) : new(old?.LastSeen ?? today, (old?.MissStreak ?? 0) + 1);
-        return paints[key].MissStreak == MissesOfASuspect && draft.Paint.Status == Status.Current
+        if (draft.IsSeen)
+        {
+            paints.Remove(key);
+            return draft;
+        }
+        var missed = paints.GetValueOrDefault(key) ?? new(lastGoodRun, 0);
+        paints[key] = missed = missed with { MissStreak = missed.MissStreak + 1 };
+        return missed.MissStreak == MissesOfASuspect && draft.Paint.Status == Status.Current
             ? draft with { Paint = draft.Paint with { Status = Status.SuspectedDiscontinued } }
             : draft;
     }

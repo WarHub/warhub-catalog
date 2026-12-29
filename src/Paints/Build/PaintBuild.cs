@@ -51,7 +51,7 @@ public static class PaintBuild
         return new()
         {
             Brand = brand.Maker.Name, BrandSlug = brand.Slug, Source = source, License = license, RetiredIds = retired,
-            Paints = [.. paints.Select(paint => paint with { Availability = paint.Status == Status.Discontinued ? "out_of_stock" : "unknown" })],
+            Paints = paints,
         };
     }
 

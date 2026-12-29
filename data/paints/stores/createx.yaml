@@ -2,12 +2,7 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 createx:
   stores:
-    tcpglobal:
-      baseUrl: https://tcpglobal.com
-      snapshot: '2026-12-29'
-      scanned: 194
-      withBarcode: 148
-      contributed: 148
+    tcpglobal: {baseUrl: https://tcpglobal.com, snapshot: '2026-12-29', scanned: 194, withBarcode: 148, contributed: 148}
   items:
     - sku: CRE 5102-2Z
       ean: '717893251029'

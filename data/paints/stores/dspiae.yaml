@@ -2,12 +2,7 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 dspiae:
   stores:
-    mghobby:
-      baseUrl: https://www.mghobby.com.my
-      snapshot: '2026-12-28'
-      scanned: 53
-      withBarcode: 53
-      contributed: 53
+    mghobby: {baseUrl: https://www.mghobby.com.my, snapshot: '2026-12-28', scanned: 53, withBarcode: 53, contributed: 53}
   items:
     - sku: MK-13
       ean: '6977151547170'

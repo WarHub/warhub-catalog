@@ -91,9 +91,9 @@ public class YamlTests
     }
 
     [Fact]
-    public void A_dense_file_has_short_lists_and_maps_on_one_line()
+    public void A_short_list_or_map_stands_on_one_line()
     {
-        const string Dense = """
+        const string Lines = """
             codes: ['a, b', '1', 'x: y', http://a.b/c, '{', '-', '', it's, ':e', 'a?b']
             notes: {it's: a, 'a,b': '[', c: d}
             boxes:
@@ -106,11 +106,10 @@ public class YamlTests
             lines: ["1\n2"]
 
             """;
-        var value = Yaml.Parse<JsonNode>(Dense, "f");
-        Assert.Equal(Dense, Yaml.Write(value, dense: true));
-        Assert.True(JsonNode.DeepEquals(value, Yaml.Parse<JsonNode>(Yaml.Write(value), "f")));
-        Assert.Equal("a: 1\nb: {c: 1.5, d: true}\n", Yaml.Write(new { A = 1, B = new { C = 1.50m, D = true } }, dense: true)); // the file itself is never one line
-        Assert.Equal("a: 1\n", Yaml.Write(new { A = 1 }, dense: true));
+        var value = Yaml.Parse<JsonNode>(Lines, "f");
+        Assert.Equal(Lines, Yaml.Write(value));
+        Assert.Equal("a: 1\nb: {c: 1.5, d: true}\n", Yaml.Write(new { A = 1, B = new { C = 1.50m, D = true } })); // the file itself is never one line
+        Assert.Equal("a: 1\n", Yaml.Write(new { A = 1 }));
     }
 
     // The right side is what PyYAML writes, with number-like texts quoted for readers of YAML 1.2 as well.
@@ -173,7 +172,7 @@ public class YamlTests
     public void Lists_stand_indented_under_their_key_and_long_keys_behind_a_question_mark()
     {
         var longest = new string('k', 123);
-        var value = JsonNode.Parse($$$"""{"a":[{"b":1,"c":[2.50,[]]},{}],"d":{"e":null,"f":true},"{{{longest}}}":["x"]}""");
+        var value = JsonNode.Parse($$$"""{"a":[{"b":1,"c":[2.50,[]]},{}],"d":{"e":null,"f":[[1]]},"{{{longest}}}":["x"]}""");
         Assert.Equal($"""
             a:
               - b: 1
@@ -183,9 +182,10 @@ public class YamlTests
               - {"{}"}
             d:
               e: null
-              f: true
+              f:
+                - [1]
             ? {longest}
-            : - x
+            : [x]
 
             """.ReplaceLineEndings("\n"), Yaml.Write(value));
     }

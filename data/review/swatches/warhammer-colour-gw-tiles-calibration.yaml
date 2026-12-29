@@ -5,10 +5,7 @@
 # colour is taken, chosen from `curve`. Below stands each release, the worst first.
 brand: warhammer-colour
 chart: gw-tiles
-gate:
-  median: 2.5
-  p90: 5.0
-  minN: 10
+gate: {median: 2.5, p90: 5.0, minN: 10}
 releases: 448
 measured: 399
 colourless: 7
@@ -16,19 +13,13 @@ withoutImage: 3
 sets:
   Air:
     layout: flat
-    calibratedOn:
-      - Base
-      - Layer
+    calibratedOn: [Base, Layer]
     tiles: 39
     n: 127
     median: 1.56
     p90: 2.51
     max: 17.25
-    own:
-      n: 39
-      median: 1.63
-      p90: 5.37
-      max: 21.5
+    own: {n: 39, median: 1.63, p90: 5.37, max: 21.5}
     passed: true
     hexFilled: 0
     rows:
@@ -385,19 +376,13 @@ sets:
         hex: 'not filled: reference hex present (archive)'
   Base:
     layout: flat
-    calibratedOn:
-      - Base
-      - Layer
+    calibratedOn: [Base, Layer]
     tiles: 48
     n: 127
     median: 1.56
     p90: 2.51
     max: 17.25
-    own:
-      n: 48
-      median: 1.4
-      p90: 2.51
-      max: 13.25
+    own: {n: 48, median: 1.4, p90: 2.51, max: 13.25}
     passed: true
     hexFilled: 0
     rows:
@@ -835,8 +820,7 @@ sets:
         hex: 'not filled: reference hex present (archive)'
   Contrast:
     layout: horizontal
-    calibratedOn:
-      - Contrast
+    calibratedOn: [Contrast]
     tiles: 59
     n: 34
     median: 19.51
@@ -847,153 +831,55 @@ sets:
     reason: median 19.51 > 2.5
     hexFilled: 0
     curve:
-      - pos: 0.02
-        median: 19.51
-        p90: 33.73
-      - pos: 0.04
-        median: 19.51
-        p90: 33.73
-      - pos: 0.06
-        median: 19.51
-        p90: 33.73
-      - pos: 0.08
-        median: 19.56
-        p90: 33.73
-      - pos: 0.1
-        median: 19.68
-        p90: 33.73
-      - pos: 0.12
-        median: 19.68
-        p90: 33.73
-      - pos: 0.14
-        median: 19.68
-        p90: 33.73
-      - pos: 0.16
-        median: 19.68
-        p90: 33.73
-      - pos: 0.18
-        median: 19.86
-        p90: 33.72
-      - pos: 0.2
-        median: 19.86
-        p90: 33.72
-      - pos: 0.22
-        median: 20.05
-        p90: 33.72
-      - pos: 0.24
-        median: 20.05
-        p90: 33.72
-      - pos: 0.26
-        median: 20.03
-        p90: 33.72
-      - pos: 0.28
-        median: 20.03
-        p90: 33.72
-      - pos: 0.3
-        median: 20.03
-        p90: 33.72
-      - pos: 0.32
-        median: 20.03
-        p90: 33.72
-      - pos: 0.34
-        median: 20.03
-        p90: 33.98
-      - pos: 0.36
-        median: 20.38
-        p90: 33.98
-      - pos: 0.38
-        median: 20.52
-        p90: 34.19
-      - pos: 0.4
-        median: 20.67
-        p90: 34.18
-      - pos: 0.42
-        median: 20.81
-        p90: 34.36
-      - pos: 0.44
-        median: 21.05
-        p90: 34.35
-      - pos: 0.46
-        median: 21.4
-        p90: 34.63
-      - pos: 0.48
-        median: 21.73
-        p90: 34.63
-      - pos: 0.5
-        median: 22.07
-        p90: 34.82
-      - pos: 0.52
-        median: 22.25
-        p90: 35.09
-      - pos: 0.54
-        median: 22.62
-        p90: 35.36
-      - pos: 0.56
-        median: 23.32
-        p90: 35.64
-      - pos: 0.58
-        median: 23.94
-        p90: 35.9
-      - pos: 0.6
-        median: 24.36
-        p90: 36.16
-      - pos: 0.62
-        median: 24.99
-        p90: 36.43
-      - pos: 0.64
-        median: 25.77
-        p90: 37.12
-      - pos: 0.66
-        median: 26.7
-        p90: 37.6
-      - pos: 0.68
-        median: 27.96
-        p90: 38.51
-      - pos: 0.7
-        median: 28.84
-        p90: 38.99
-      - pos: 0.72
-        median: 29.93
-        p90: 39.82
-      - pos: 0.74
-        median: 30.63
-        p90: 40.27
-      - pos: 0.76
-        median: 31.24
-        p90: 41.1
-      - pos: 0.78
-        median: 32.22
-        p90: 41.53
-      - pos: 0.8
-        median: 33.03
-        p90: 42.3
-      - pos: 0.82
-        median: 33.77
-        p90: 42.69
-      - pos: 0.84
-        median: 34.33
-        p90: 43.41
-      - pos: 0.86
-        median: 34.81
-        p90: 44.56
-      - pos: 0.88
-        median: 35.64
-        p90: 45.72
-      - pos: 0.9
-        median: 36.68
-        p90: 46.92
-      - pos: 0.92
-        median: 37.35
-        p90: 48.14
-      - pos: 0.94
-        median: 37.96
-        p90: 49.78
-      - pos: 0.96
-        median: 38.68
-        p90: 51.06
-      - pos: 0.98
-        median: 39.61
-        p90: 51.24
+      - {pos: 0.02, median: 19.51, p90: 33.73}
+      - {pos: 0.04, median: 19.51, p90: 33.73}
+      - {pos: 0.06, median: 19.51, p90: 33.73}
+      - {pos: 0.08, median: 19.56, p90: 33.73}
+      - {pos: 0.1, median: 19.68, p90: 33.73}
+      - {pos: 0.12, median: 19.68, p90: 33.73}
+      - {pos: 0.14, median: 19.68, p90: 33.73}
+      - {pos: 0.16, median: 19.68, p90: 33.73}
+      - {pos: 0.18, median: 19.86, p90: 33.72}
+      - {pos: 0.2, median: 19.86, p90: 33.72}
+      - {pos: 0.22, median: 20.05, p90: 33.72}
+      - {pos: 0.24, median: 20.05, p90: 33.72}
+      - {pos: 0.26, median: 20.03, p90: 33.72}
+      - {pos: 0.28, median: 20.03, p90: 33.72}
+      - {pos: 0.3, median: 20.03, p90: 33.72}
+      - {pos: 0.32, median: 20.03, p90: 33.72}
+      - {pos: 0.34, median: 20.03, p90: 33.98}
+      - {pos: 0.36, median: 20.38, p90: 33.98}
+      - {pos: 0.38, median: 20.52, p90: 34.19}
+      - {pos: 0.4, median: 20.67, p90: 34.18}
+      - {pos: 0.42, median: 20.81, p90: 34.36}
+      - {pos: 0.44, median: 21.05, p90: 34.35}
+      - {pos: 0.46, median: 21.4, p90: 34.63}
+      - {pos: 0.48, median: 21.73, p90: 34.63}
+      - {pos: 0.5, median: 22.07, p90: 34.82}
+      - {pos: 0.52, median: 22.25, p90: 35.09}
+      - {pos: 0.54, median: 22.62, p90: 35.36}
+      - {pos: 0.56, median: 23.32, p90: 35.64}
+      - {pos: 0.58, median: 23.94, p90: 35.9}
+      - {pos: 0.6, median: 24.36, p90: 36.16}
+      - {pos: 0.62, median: 24.99, p90: 36.43}
+      - {pos: 0.64, median: 25.77, p90: 37.12}
+      - {pos: 0.66, median: 26.7, p90: 37.6}
+      - {pos: 0.68, median: 27.96, p90: 38.51}
+      - {pos: 0.7, median: 28.84, p90: 38.99}
+      - {pos: 0.72, median: 29.93, p90: 39.82}
+      - {pos: 0.74, median: 30.63, p90: 40.27}
+      - {pos: 0.76, median: 31.24, p90: 41.1}
+      - {pos: 0.78, median: 32.22, p90: 41.53}
+      - {pos: 0.8, median: 33.03, p90: 42.3}
+      - {pos: 0.82, median: 33.77, p90: 42.69}
+      - {pos: 0.84, median: 34.33, p90: 43.41}
+      - {pos: 0.86, median: 34.81, p90: 44.56}
+      - {pos: 0.88, median: 35.64, p90: 45.72}
+      - {pos: 0.9, median: 36.68, p90: 46.92}
+      - {pos: 0.92, median: 37.35, p90: 48.14}
+      - {pos: 0.94, median: 37.96, p90: 49.78}
+      - {pos: 0.96, median: 38.68, p90: 51.06}
+      - {pos: 0.98, median: 39.61, p90: 51.24}
     rows:
       - releaseKey: gw:29-22/contrast/18ml
         name: Ork Flesh
@@ -1453,19 +1339,13 @@ sets:
         hex: 'not filled: calibration fails (median 19.51 > 2.5)'
   Layer:
     layout: flat
-    calibratedOn:
-      - Base
-      - Layer
+    calibratedOn: [Base, Layer]
     tiles: 79
     n: 127
     median: 1.56
     p90: 2.51
     max: 17.25
-    own:
-      n: 79
-      median: 1.61
-      p90: 2.55
-      max: 17.25
+    own: {n: 79, median: 1.61, p90: 2.55, max: 17.25}
     passed: true
     hexFilled: 0
     rows:
@@ -2182,8 +2062,7 @@ sets:
         hex: 'not filled: reference hex present (archive)'
   Shade:
     layout: vertical
-    calibratedOn:
-      - Shade
+    calibratedOn: [Shade]
     tiles: 19
     n: 12
     median: 8.69
@@ -2194,153 +2073,55 @@ sets:
     reason: median 8.69 > 2.5
     hexFilled: 0
     curve:
-      - pos: 0.02
-        median: 27.18
-        p90: 38.07
-      - pos: 0.04
-        median: 25.63
-        p90: 36.79
-      - pos: 0.06
-        median: 24.28
-        p90: 35.51
-      - pos: 0.08
-        median: 22.8
-        p90: 34.04
-      - pos: 0.1
-        median: 21.28
-        p90: 32.73
-      - pos: 0.12
-        median: 19.91
-        p90: 31.4
-      - pos: 0.14
-        median: 18.62
-        p90: 29.74
-      - pos: 0.16
-        median: 17.17
-        p90: 28.27
-      - pos: 0.18
-        median: 15.57
-        p90: 26.9
-      - pos: 0.2
-        median: 14.26
-        p90: 25.5
-      - pos: 0.22
-        median: 12.74
-        p90: 24.09
-      - pos: 0.24
-        median: 11.19
-        p90: 22.58
-      - pos: 0.26
-        median: 9.78
-        p90: 21.13
-      - pos: 0.28
-        median: 8.93
-        p90: 19.37
-      - pos: 0.3
-        median: 8.9
-        p90: 18.11
-      - pos: 0.32
-        median: 8.69
-        p90: 16.44
-      - pos: 0.34
-        median: 8.78
-        p90: 15.09
-      - pos: 0.36
-        median: 9.72
-        p90: 13.28
-      - pos: 0.38
-        median: 9.5
-        p90: 11.97
-      - pos: 0.4
-        median: 9.8
-        p90: 12.77
-      - pos: 0.42
-        median: 9.31
-        p90: 14.7
-      - pos: 0.44
-        median: 9.61
-        p90: 16.0
-      - pos: 0.46
-        median: 10.82
-        p90: 17.36
-      - pos: 0.48
-        median: 12.04
-        p90: 18.35
-      - pos: 0.5
-        median: 13.27
-        p90: 19.85
-      - pos: 0.52
-        median: 14.65
-        p90: 21.56
-      - pos: 0.54
-        median: 15.95
-        p90: 23.48
-      - pos: 0.56
-        median: 17.2
-        p90: 25.75
-      - pos: 0.58
-        median: 18.06
-        p90: 27.12
-      - pos: 0.6
-        median: 18.79
-        p90: 28.57
-      - pos: 0.62
-        median: 19.67
-        p90: 29.91
-      - pos: 0.64
-        median: 20.38
-        p90: 31.19
-      - pos: 0.66
-        median: 21.1
-        p90: 32.8
-      - pos: 0.68
-        median: 21.96
-        p90: 33.77
-      - pos: 0.7
-        median: 22.54
-        p90: 35.02
-      - pos: 0.72
-        median: 23.37
-        p90: 35.93
-      - pos: 0.74
-        median: 23.85
-        p90: 36.33
-      - pos: 0.76
-        median: 24.19
-        p90: 36.39
-      - pos: 0.78
-        median: 24.67
-        p90: 36.7
-      - pos: 0.8
-        median: 24.82
-        p90: 36.93
-      - pos: 0.82
-        median: 25.08
-        p90: 37.07
-      - pos: 0.84
-        median: 25.21
-        p90: 37.37
-      - pos: 0.86
-        median: 25.41
-        p90: 37.54
-      - pos: 0.88
-        median: 25.56
-        p90: 37.84
-      - pos: 0.9
-        median: 25.64
-        p90: 37.97
-      - pos: 0.92
-        median: 25.96
-        p90: 38.2
-      - pos: 0.94
-        median: 26.03
-        p90: 38.49
-      - pos: 0.96
-        median: 26.33
-        p90: 38.55
-      - pos: 0.98
-        median: 26.42
-        p90: 38.84
+      - {pos: 0.02, median: 27.18, p90: 38.07}
+      - {pos: 0.04, median: 25.63, p90: 36.79}
+      - {pos: 0.06, median: 24.28, p90: 35.51}
+      - {pos: 0.08, median: 22.8, p90: 34.04}
+      - {pos: 0.1, median: 21.28, p90: 32.73}
+      - {pos: 0.12, median: 19.91, p90: 31.4}
+      - {pos: 0.14, median: 18.62, p90: 29.74}
+      - {pos: 0.16, median: 17.17, p90: 28.27}
+      - {pos: 0.18, median: 15.57, p90: 26.9}
+      - {pos: 0.2, median: 14.26, p90: 25.5}
+      - {pos: 0.22, median: 12.74, p90: 24.09}
+      - {pos: 0.24, median: 11.19, p90: 22.58}
+      - {pos: 0.26, median: 9.78, p90: 21.13}
+      - {pos: 0.28, median: 8.93, p90: 19.37}
+      - {pos: 0.3, median: 8.9, p90: 18.11}
+      - {pos: 0.32, median: 8.69, p90: 16.44}
+      - {pos: 0.34, median: 8.78, p90: 15.09}
+      - {pos: 0.36, median: 9.72, p90: 13.28}
+      - {pos: 0.38, median: 9.5, p90: 11.97}
+      - {pos: 0.4, median: 9.8, p90: 12.77}
+      - {pos: 0.42, median: 9.31, p90: 14.7}
+      - {pos: 0.44, median: 9.61, p90: 16.0}
+      - {pos: 0.46, median: 10.82, p90: 17.36}
+      - {pos: 0.48, median: 12.04, p90: 18.35}
+      - {pos: 0.5, median: 13.27, p90: 19.85}
+      - {pos: 0.52, median: 14.65, p90: 21.56}
+      - {pos: 0.54, median: 15.95, p90: 23.48}
+      - {pos: 0.56, median: 17.2, p90: 25.75}
+      - {pos: 0.58, median: 18.06, p90: 27.12}
+      - {pos: 0.6, median: 18.79, p90: 28.57}
+      - {pos: 0.62, median: 19.67, p90: 29.91}
+      - {pos: 0.64, median: 20.38, p90: 31.19}
+      - {pos: 0.66, median: 21.1, p90: 32.8}
+      - {pos: 0.68, median: 21.96, p90: 33.77}
+      - {pos: 0.7, median: 22.54, p90: 35.02}
+      - {pos: 0.72, median: 23.37, p90: 35.93}
+      - {pos: 0.74, median: 23.85, p90: 36.33}
+      - {pos: 0.76, median: 24.19, p90: 36.39}
+      - {pos: 0.78, median: 24.67, p90: 36.7}
+      - {pos: 0.8, median: 24.82, p90: 36.93}
+      - {pos: 0.82, median: 25.08, p90: 37.07}
+      - {pos: 0.84, median: 25.21, p90: 37.37}
+      - {pos: 0.86, median: 25.41, p90: 37.54}
+      - {pos: 0.88, median: 25.56, p90: 37.84}
+      - {pos: 0.9, median: 25.64, p90: 37.97}
+      - {pos: 0.92, median: 25.96, p90: 38.2}
+      - {pos: 0.94, median: 26.03, p90: 38.49}
+      - {pos: 0.96, median: 26.33, p90: 38.55}
+      - {pos: 0.98, median: 26.42, p90: 38.84}
     rows:
       - releaseKey: gw:24-22/shade/18ml
         name: Coelia Greenshade
@@ -2494,19 +2275,13 @@ sets:
         hex: 'not filled: calibration fails (median 8.69 > 2.5)'
   Technical:
     layout: flat
-    calibratedOn:
-      - Base
-      - Layer
+    calibratedOn: [Base, Layer]
     tiles: 5
     n: 127
     median: 1.56
     p90: 2.51
     max: 17.25
-    own:
-      n: 5
-      median: 1.77
-      p90: 10.14
-      max: 10.14
+    own: {n: 5, median: 1.77, p90: 10.14, max: 10.14}
     passed: true
     hexFilled: 0
     rows:
@@ -2557,16 +2332,13 @@ sets:
         hex: 'not filled: reference hex present (archive)'
   Tone Pro:
     layout: flat
-    calibratedOn:
-      - Base
-      - Layer
+    calibratedOn: [Base, Layer]
     tiles: 150
     n: 127
     median: 1.56
     p90: 2.51
     max: 17.25
-    own:
-      n: 0
+    own: {n: 0}
     passed: true
     hexFilled: 150
     rows:

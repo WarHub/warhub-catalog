@@ -2,12 +2,7 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 citadel-colour:
   stores:
-    coloursofwarriors:
-      baseUrl: https://www.coloursofwarriors.com
-      snapshot: '2026-12-23'
-      scanned: 521
-      withBarcode: 521
-      contributed: 521
+    coloursofwarriors: {baseUrl: https://www.coloursofwarriors.com, snapshot: '2026-12-23', scanned: 521, withBarcode: 521, contributed: 521}
   items:
     - sku: 20-021
       ean: '5011921275571'

@@ -44,7 +44,7 @@ public static class Health
     {
         var ours = new SortedDictionary<string, SourceHealth>(entries.Where(entry => data.Sources.ContainsKey(entry.Key)).ToDictionary(StringComparer.Ordinal), StringComparer.Ordinal);
         var files = new OutputFiles(data.Root);
-        files.Yaml(DataFolder.SourceHealthFile, new HealthFile(1, ours), dense: true);
+        files.Yaml(DataFolder.SourceHealthFile, new HealthFile(1, ours));
         files.Text(DataFolder.HealthReportFile, Report(ours));
         files.Save();
     }

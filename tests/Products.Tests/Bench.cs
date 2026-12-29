@@ -62,8 +62,8 @@ internal sealed class Bench
 
     public static Paint Paint(string ean, Role role, int? volume = null) => new()
     {
-        Id = $"p/{ean}", Name = "Red", Ean = ean, Role = role, Category = "paint", Status = Status.Current, Availability = "available", FirstSeen = new(2026, 1, 1),
-        Details = new() { Set = "Base", VolumeMl = volume, R = 0, G = 0, B = 0, Hex = "", Type = "base" },
+        Id = $"p/{ean}", Name = "Red", Ean = ean, Role = role, Status = Status.Current, FirstSeen = new(2026, 1, 1),
+        Details = new() { Set = "Base", VolumeMl = volume, Hex = "", Type = "base" },
     };
 
     public Decided Decide(Product? found = null)

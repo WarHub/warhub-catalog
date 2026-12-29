@@ -13,7 +13,7 @@ public sealed class SwatchesTests : IDisposable
             source: x
             license: x
             paints:
-            - {id: a, category: paint, status: current, availability: x, role: colour, firstSeen: 2026-01-01, name: Red, productCode: A1, imageUrl: 'https://acme.test/red', details: {set: Base, r: 0, g: 0, b: 0, hex: '', type: x}}
+            - {id: a, status: current, role: colour, firstSeen: 2026-01-01, name: Red, productCode: A1, imageUrl: 'https://acme.test/red', details: {set: Base, hex: '', type: x}}
             """);
         repository.Write("../tape/acme/exchanges.jsonl", """
             {"method":"GET","url":"https://acme.test/red","status":403,"headers":[["cf-ray","1"]],"body":"none"}

@@ -163,7 +163,7 @@ public class KindsTests
         var doubtful = new Small { Upstream = ["Gloss Medium|A1|Base|#FFFFFF"] };
         Assert.StartsWith("acme/gloss-medium is a medium and has a colour: ", Assert.Single(doubtful.Faults), StringComparison.Ordinal);
         var settled = new Small { Upstream = doubtful.Upstream, Overrides = "{acme: {Gloss Medium|Base: {colourless: true}}}" };
-        Assert.Equal((true, "", 0), (settled.Paint.Colourless, settled.Paint.Details.Hex, settled.Paint.Details.R));
+        Assert.Equal((true, ""), (settled.Paint.Colourless, settled.Paint.Details.Hex));
         Assert.Empty(settled.Faults);
         Assert.StartsWith("acme/red is `colourless: true` and its role is colour: ", Assert.Single(new Small { Upstream = ["Red|A1|Base|#FF0000"], Overrides = "{acme: {Red|Base: {colourless: true}}}" }.Faults), StringComparison.Ordinal);
     }

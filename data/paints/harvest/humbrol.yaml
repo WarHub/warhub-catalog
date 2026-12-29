@@ -507,11 +507,7 @@ humbrol:
       ean: '5055286679711'
       itemNumber: DB0160
       finish: Matte
-    Gloss Purple|Humbrol Aerosol Sprays:
-      sku: S68
-      status: suspected-discontinued
-      sourceUrl: https://uk.humbrol.com
-      source: mfr-humbrol
+    Gloss Purple|Humbrol Aerosol Sprays: {sku: S68, status: suspected-discontinued, sourceUrl: https://uk.humbrol.com, source: mfr-humbrol}
     Gloss Varnish|Humbrol Acrylics - Gloss:
       sku: '35'
       sourceUrl: https://uk.humbrol.com/products/no-35-gloss-varnish-gloss-db0035
@@ -721,11 +717,7 @@ humbrol:
       ean: '5010279160645'
       itemNumber: AD6064
       finish: Matte
-    Lime Green|Humbrol Aerosol Sprays:
-      sku: S38
-      status: suspected-discontinued
-      sourceUrl: https://uk.humbrol.com
-      source: mfr-humbrol
+    Lime Green|Humbrol Aerosol Sprays: {sku: S38, status: suspected-discontinued, sourceUrl: https://uk.humbrol.com, source: mfr-humbrol}
     Lime|Humbrol Acrylics - Gloss:
       sku: '38'
       sourceUrl: https://uk.humbrol.com/products/no-38-lime-gloss-db0038
@@ -1292,8 +1284,7 @@ humbrol:
       container: pot
       priceGbp: 1.79
       itemNumber: AB0035
-      additionalItemNumbers:
-        - AB0035EP
+      additionalItemNumbers: [AB0035EP]
       finish: Gloss
       supersededBy: humbrol/gloss-varnish
     - name: Ivory
@@ -1508,8 +1499,7 @@ humbrol:
       container: pot
       priceGbp: 1.79
       itemNumber: AB0099
-      additionalItemNumbers:
-        - AB0099EP
+      additionalItemNumbers: [AB0099EP]
       finish: Matte
       supersededBy: humbrol/lemon
     - name: Light Grey
@@ -1789,8 +1779,7 @@ humbrol:
       container: pot
       priceGbp: 1.79
       itemNumber: AB0135
-      additionalItemNumbers:
-        - AB0135EP
+      additionalItemNumbers: [AB0135EP]
       finish: Satin
       supersededBy: humbrol/satin-varnish
     - name: Signal Red

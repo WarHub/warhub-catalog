@@ -28,7 +28,7 @@ public sealed record LivenessFile
     public required int SchemaVersion { get; init; }
     /// <summary>By brand.</summary>
     public required IReadOnlyDictionary<string, BrandLiveness> Sources { get; init; }
-    /// <summary>By brand and paint.</summary>
+    /// <summary>By brand and paint, those that the last run did not find.</summary>
     public required IReadOnlyDictionary<string, PaintLiveness> Records { get; init; }
 }
 

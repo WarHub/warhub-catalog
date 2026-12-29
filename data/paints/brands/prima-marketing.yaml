@@ -6,9 +6,7 @@ license: Scraped
 paints:
   - name: Lucky Emerald
     id: prima-marketing/lucky-emerald-art-alchemy-antique-brilliance-wax
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -17,36 +15,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964344-2.jpg
     details:
       set: Art Alchemy Antique Brilliance Wax
-      r: 59
-      g: 59
-      b: 0
       hex: '#3B3B00'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#292700'
-          - pos: 0.3
-            hex: '#343300'
-          - pos: 0.5
-            hex: '#3B3B00'
-          - pos: 0.7
-            hex: '#434500'
-          - pos: 0.9
-            hex: '#4F5600'
+          - {pos: 0.1, hex: '#292700'}
+          - {pos: 0.3, hex: '#343300'}
+          - {pos: 0.5, hex: '#3B3B00'}
+          - {pos: 0.7, hex: '#434500'}
+          - {pos: 0.9, hex: '#4F5600'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Red Amber
     id: prima-marketing/red-amber-art-alchemy-antique-brilliance-wax
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -55,199 +42,103 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964313-1.jpg
     details:
       set: Art Alchemy Antique Brilliance Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Sepia
     id: prima-marketing/sepia
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '969066'
     ean: '0655350969066'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969066.jpg
-    details:
-      set: Art Alchemy Antiquing Wax
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 20
-      container: tube
-      type: Wax
+    details: {set: Art Alchemy Antiquing Wax, hex: '', volumeMl: 20, container: tube, type: Wax}
   - name: Atoll Blue
     id: prima-marketing/atoll-blue
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Avocado Green
     id: prima-marketing/avocado-green
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967321'
     ean: '0655350967321'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967321-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Burnt Sienna
     id: prima-marketing/burnt-sienna
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967222'
     ean: '0655350967222'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967222-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Carmine
     id: prima-marketing/carmine
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967253'
     ean: '0655350967253'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967253-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Coral
     id: prima-marketing/coral-art-alchemy-liquid-acrylic
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968274'
     ean: '0655350968274'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968274-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Crimson
     id: prima-marketing/crimson
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968298'
     ean: '0655350968298'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968298-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Deep Turquoise
     id: prima-marketing/deep-turquoise
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967307'
     ean: '0655350967307'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967307-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Emerald
     id: prima-marketing/emerald-art-alchemy-liquid-acrylic
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967314'
     ean: '0655350967314'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967314-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Fluid Medium
     id: prima-marketing/fluid-medium
-    category: paint
     status: current
-    availability: unknown
     colourless: true
     role: medium
     madeFor: craft
@@ -255,670 +146,316 @@ paints:
     productCode: '967390'
     ean: '0655350967390'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967390.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 60
-      container: bottle
-      type: Technical
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 60, container: bottle, type: Technical}
   - name: Fresh Mint
     id: prima-marketing/fresh-mint
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Ink Black
     id: prima-marketing/ink-black
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967345'
     ean: '0655350967345'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967345-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Lavender
     id: prima-marketing/lavender
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Lime Green
     id: prima-marketing/lime-green
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968267'
     ean: '0655350968267'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968267-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Magenta
     id: prima-marketing/magenta
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967260'
     ean: '0655350967260'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967260-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Malachite Green
     id: prima-marketing/malachite-green
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Nude
     id: prima-marketing/nude
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968304'
     ean: '0655350968304'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968304-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Ochre
     id: prima-marketing/ochre-art-alchemy-liquid-acrylic
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968281'
     ean: '0655350968281'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968281-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Periwinkle
     id: prima-marketing/periwinkle
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Pink Quartz
     id: prima-marketing/pink-quartz
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Powder Pink
     id: prima-marketing/powder-pink
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Prussian Blue
     id: prima-marketing/prussian-blue
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968250'
     ean: '0655350968250'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968250-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Purple
     id: prima-marketing/purple
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967277'
     ean: '0655350967277'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967277-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Raspberry
     id: prima-marketing/raspberry
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Tiger Orange
     id: prima-marketing/tiger-orange
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967246'
     ean: '0655350967246'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967246-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Titanium White
     id: prima-marketing/titanium-white
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967352'
     ean: '0655350967352'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967352-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: True Yellow
     id: prima-marketing/true-yellow
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967239'
     ean: '0655350967239'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967239-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Ultramarine
     id: prima-marketing/ultramarine
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967291'
     ean: '0655350967291'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967291-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Umber
     id: prima-marketing/umber
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967338'
     ean: '0655350967338'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967338-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Violet
     id: prima-marketing/violet
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967284'
     ean: '0655350967284'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967284-1.jpg
-    details:
-      set: Art Alchemy Liquid Acrylic
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 30
-      container: bottle
-      type: Standard
+    details: {set: Art Alchemy Liquid Acrylic, hex: '', volumeMl: 30, container: bottle, type: Standard}
   - name: Charcoal Black
     id: prima-marketing/charcoal-black
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967901'
     ean: '0655350967901'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967901-3.jpg
-    details:
-      set: Art Alchemy Matte Wax
-      r: 4
-      g: 11
-      b: 41
-      hex: '#040B29'
-      hexBasis: chart
-      volumeMl: 20
-      container: tube
-      type: Wax
-      finish: Matte
+    details: {set: Art Alchemy Matte Wax, hex: '#040B29', hexBasis: chart, volumeMl: 20, container: tube, type: Wax, finish: Matte}
   - name: Faded Denim
     id: prima-marketing/faded-denim
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968731'
     ean: '0655350968731'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968731.jpg
-    details:
-      set: Art Alchemy Matte Wax
-      r: 71
-      g: 135
-      b: 199
-      hex: '#4787C7'
-      hexBasis: chart
-      volumeMl: 20
-      container: tube
-      type: Wax
-      finish: Matte
+    details: {set: Art Alchemy Matte Wax, hex: '#4787C7', hexBasis: chart, volumeMl: 20, container: tube, type: Wax, finish: Matte}
   - name: French Lavender
     id: prima-marketing/french-lavender-art-alchemy-matte-wax
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968724'
     ean: '0655350968724'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968724.jpg
-    details:
-      set: Art Alchemy Matte Wax
-      r: 102
-      g: 122
-      b: 183
-      hex: '#667AB7'
-      hexBasis: chart
-      volumeMl: 20
-      container: tube
-      type: Wax
-      finish: Matte
+    details: {set: Art Alchemy Matte Wax, hex: '#667AB7', hexBasis: chart, volumeMl: 20, container: tube, type: Wax, finish: Matte}
   - name: Ochre
     id: prima-marketing/ochre-art-alchemy-matte-wax
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968687'
     ean: '0655350968687'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968687-1.jpg
-    details:
-      set: Art Alchemy Matte Wax
-      r: 154
-      g: 106
-      b: 65
-      hex: '#9A6A41'
-      hexBasis: chart
-      volumeMl: 20
-      container: tube
-      type: Wax
-      finish: Matte
+    details: {set: Art Alchemy Matte Wax, hex: '#9A6A41', hexBasis: chart, volumeMl: 20, container: tube, type: Wax, finish: Matte}
   - name: Old White
     id: prima-marketing/old-white
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967857'
     ean: '0655350967857'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967857-3.jpg
-    details:
-      set: Art Alchemy Matte Wax
-      r: 235
-      g: 236
-      b: 235
-      hex: '#EBECEB'
-      hexBasis: chart
-      volumeMl: 20
-      container: tube
-      type: Wax
-      finish: Matte
+    details: {set: Art Alchemy Matte Wax, hex: '#EBECEB', hexBasis: chart, volumeMl: 20, container: tube, type: Wax, finish: Matte}
   - name: Patina Blue
     id: prima-marketing/patina-blue
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967871'
     ean: '0655350967871'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967871-3.jpg
-    details:
-      set: Art Alchemy Matte Wax
-      r: 0
-      g: 131
-      b: 210
-      hex: '#0083D2'
-      hexBasis: chart
-      volumeMl: 20
-      container: tube
-      type: Wax
-      finish: Matte
+    details: {set: Art Alchemy Matte Wax, hex: '#0083D2', hexBasis: chart, volumeMl: 20, container: tube, type: Wax, finish: Matte}
   - name: Patina Green
     id: prima-marketing/patina-green
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967864'
     ean: '0655350967864'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967864-3.jpg
-    details:
-      set: Art Alchemy Matte Wax
-      r: 0
-      g: 180
-      b: 159
-      hex: '#00B49F'
-      hexBasis: chart
-      volumeMl: 20
-      container: tube
-      type: Wax
-      finish: Matte
+    details: {set: Art Alchemy Matte Wax, hex: '#00B49F', hexBasis: chart, volumeMl: 20, container: tube, type: Wax, finish: Matte}
   - name: Rusty Brown
     id: prima-marketing/rusty-brown
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967888'
     ean: '0655350967888'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967888-3.jpg
-    details:
-      set: Art Alchemy Matte Wax
-      r: 151
-      g: 113
-      b: 90
-      hex: '#97715A'
-      hexBasis: chart
-      volumeMl: 20
-      container: tube
-      type: Wax
-      finish: Matte
+    details: {set: Art Alchemy Matte Wax, hex: '#97715A', hexBasis: chart, volumeMl: 20, container: tube, type: Wax, finish: Matte}
   - name: Rusty Red
     id: prima-marketing/rusty-red
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967895'
     ean: '0655350967895'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967895-3.jpg
-    details:
-      set: Art Alchemy Matte Wax
-      r: 153
-      g: 27
-      b: 1
-      hex: '#991B01'
-      hexBasis: chart
-      volumeMl: 20
-      container: tube
-      type: Wax
-      finish: Matte
+    details: {set: Art Alchemy Matte Wax, hex: '#991B01', hexBasis: chart, volumeMl: 20, container: tube, type: Wax, finish: Matte}
   - name: Sage Leaves
     id: prima-marketing/sage-leaves
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968717'
     ean: '0655350968717'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968717.jpg
-    details:
-      set: Art Alchemy Matte Wax
-      r: 63
-      g: 148
-      b: 141
-      hex: '#3F948D'
-      hexBasis: chart
-      volumeMl: 20
-      container: tube
-      type: Wax
-      finish: Matte
+    details: {set: Art Alchemy Matte Wax, hex: '#3F948D', hexBasis: chart, volumeMl: 20, container: tube, type: Wax, finish: Matte}
   - name: Shabby Pink
     id: prima-marketing/shabby-pink
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968700'
     ean: '0655350968700'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968700.jpg
-    details:
-      set: Art Alchemy Matte Wax
-      r: 165
-      g: 91
-      b: 166
-      hex: '#A55BA6'
-      hexBasis: chart
-      volumeMl: 20
-      container: tube
-      type: Wax
-      finish: Matte
+    details: {set: Art Alchemy Matte Wax, hex: '#A55BA6', hexBasis: chart, volumeMl: 20, container: tube, type: Wax, finish: Matte}
   - name: Stained Wood
     id: prima-marketing/stained-wood
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968694'
     ean: '0655350968694'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968694-1.jpg
-    details:
-      set: Art Alchemy Matte Wax
-      r: 113
-      g: 71
-      b: 65
-      hex: '#714741'
-      hexBasis: chart
-      volumeMl: 20
-      container: tube
-      type: Wax
-      finish: Matte
+    details: {set: Art Alchemy Matte Wax, hex: '#714741', hexBasis: chart, volumeMl: 20, container: tube, type: Wax, finish: Matte}
   - name: Acid
     id: prima-marketing/acid
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -927,36 +464,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969844.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 186
-      g: 223
-      b: 105
       hex: '#BADF69'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#94C22E'
-          - pos: 0.3
-            hex: '#ACD45A'
-          - pos: 0.5
-            hex: '#BADF69'
-          - pos: 0.7
-            hex: '#C5E773'
-          - pos: 0.9
-            hex: '#D0EE7C'
+          - {pos: 0.1, hex: '#94C22E'}
+          - {pos: 0.3, hex: '#ACD45A'}
+          - {pos: 0.5, hex: '#BADF69'}
+          - {pos: 0.7, hex: '#C5E773'}
+          - {pos: 0.9, hex: '#D0EE7C'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Aged Brass
     id: prima-marketing/aged-brass
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -965,42 +491,30 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350963965-1.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Amber
     id: prima-marketing/amber
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Black Gold
     id: prima-marketing/black-gold
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1009,36 +523,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969868.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 82
-      g: 86
-      b: 83
       hex: '#525653'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#262A29'
-          - pos: 0.3
-            hex: '#3D413E'
-          - pos: 0.5
-            hex: '#525653'
-          - pos: 0.7
-            hex: '#6C6F6A'
-          - pos: 0.9
-            hex: '#969892'
+          - {pos: 0.1, hex: '#262A29'}
+          - {pos: 0.3, hex: '#3D413E'}
+          - {pos: 0.5, hex: '#525653'}
+          - {pos: 0.7, hex: '#6C6F6A'}
+          - {pos: 0.9, hex: '#969892'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Blue Lagoon
     id: prima-marketing/blue-lagoon
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1047,22 +550,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966706-1.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 62
-      g: 142
-      b: 175
       hex: '#3E8EAF'
       hexBasis: chart
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Blush Silver
     id: prima-marketing/blush-silver
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1071,21 +568,15 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2026/11/655350952020.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Bronze Age
     id: prima-marketing/bronze-age
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1094,36 +585,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964023-2.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 113
-      g: 65
-      b: 13
       hex: '#71410D'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#663806'
-          - pos: 0.3
-            hex: '#6D3E0A'
-          - pos: 0.5
-            hex: '#71410D'
-          - pos: 0.7
-            hex: '#74440F'
-          - pos: 0.9
-            hex: '#7B4914'
+          - {pos: 0.1, hex: '#663806'}
+          - {pos: 0.3, hex: '#6D3E0A'}
+          - {pos: 0.5, hex: '#71410D'}
+          - {pos: 0.7, hex: '#74440F'}
+          - {pos: 0.9, hex: '#7B4914'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Brushed Iron
     id: prima-marketing/brushed-iron
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1132,36 +612,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964009-1.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 155
-      g: 140
-      b: 133
       hex: '#9B8C85'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#8C7D76'
-          - pos: 0.3
-            hex: '#95867F'
-          - pos: 0.5
-            hex: '#9B8C85'
-          - pos: 0.7
-            hex: '#A1928B'
-          - pos: 0.9
-            hex: '#AB9C95'
+          - {pos: 0.1, hex: '#8C7D76'}
+          - {pos: 0.3, hex: '#95867F'}
+          - {pos: 0.5, hex: '#9B8C85'}
+          - {pos: 0.7, hex: '#A1928B'}
+          - {pos: 0.9, hex: '#AB9C95'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Burgundy
     id: prima-marketing/burgundy
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1170,21 +639,15 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968373.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Celestial
     id: prima-marketing/celestial
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1193,36 +656,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969813.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 212
-      g: 212
-      b: 212
       hex: '#D4D4D4'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#ACAAA8'
-          - pos: 0.3
-            hex: '#C2C1C0'
-          - pos: 0.5
-            hex: '#D4D4D4'
-          - pos: 0.7
-            hex: '#E0E0E2'
-          - pos: 0.9
-            hex: '#EBECEF'
+          - {pos: 0.1, hex: '#ACAAA8'}
+          - {pos: 0.3, hex: '#C2C1C0'}
+          - {pos: 0.5, hex: '#D4D4D4'}
+          - {pos: 0.7, hex: '#E0E0E2'}
+          - {pos: 0.9, hex: '#EBECEF'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Champagne Copper
     id: prima-marketing/champagne-copper
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1231,21 +683,15 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2026/11/655350952037.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Cobalt
     id: prima-marketing/cobalt
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1254,36 +700,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969790.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 66
-      g: 98
-      b: 226
       hex: '#4262E2'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#0522A2'
-          - pos: 0.3
-            hex: '#2546C9'
-          - pos: 0.5
-            hex: '#4262E2'
-          - pos: 0.7
-            hex: '#5A7AF1'
-          - pos: 0.9
-            hex: '#7394FE'
+          - {pos: 0.1, hex: '#0522A2'}
+          - {pos: 0.3, hex: '#2546C9'}
+          - {pos: 0.5, hex: '#4262E2'}
+          - {pos: 0.7, hex: '#5A7AF1'}
+          - {pos: 0.9, hex: '#7394FE'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Coral
     id: prima-marketing/coral-art-alchemy-metallique-wax
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1292,78 +727,55 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969820.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 234
-      g: 132
-      b: 118
       hex: '#EA8476'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#BC4B3D'
-          - pos: 0.3
-            hex: '#DA6F60'
-          - pos: 0.5
-            hex: '#EA8476'
-          - pos: 0.7
-            hex: '#F59788'
-          - pos: 0.9
-            hex: '#FEAB9A'
+          - {pos: 0.1, hex: '#BC4B3D'}
+          - {pos: 0.3, hex: '#DA6F60'}
+          - {pos: 0.5, hex: '#EA8476'}
+          - {pos: 0.7, hex: '#F59788'}
+          - {pos: 0.9, hex: '#FEAB9A'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Cotton Candy
     id: prima-marketing/cotton-candy
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Dark Ice
     id: prima-marketing/dark-ice
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Electric Violet
     id: prima-marketing/electric-violet
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1372,22 +784,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966713-2.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 69
-      g: 21
-      b: 155
       hex: '#45159B'
       hexBasis: chart
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Emerald
     id: prima-marketing/emerald-art-alchemy-metallique-wax
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1396,21 +802,15 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968397.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Firebird
     id: prima-marketing/firebird
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1419,22 +819,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966720-1.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 170
-      g: 105
-      b: 73
       hex: '#AA6949'
       hexBasis: chart
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Graphite
     id: prima-marketing/graphite-art-alchemy-metallique-wax
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1443,21 +837,15 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968403.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Heather Hills
     id: prima-marketing/heather-hills
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1466,36 +854,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966737-1.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 115
-      g: 119
-      b: 164
       hex: '#7377A4'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#6B6F9C'
-          - pos: 0.3
-            hex: '#7074A1'
-          - pos: 0.5
-            hex: '#7377A4'
-          - pos: 0.7
-            hex: '#7579A6'
-          - pos: 0.9
-            hex: '#797DAA'
+          - {pos: 0.1, hex: '#6B6F9C'}
+          - {pos: 0.3, hex: '#7074A1'}
+          - {pos: 0.5, hex: '#7377A4'}
+          - {pos: 0.7, hex: '#7579A6'}
+          - {pos: 0.9, hex: '#797DAA'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Honey
     id: prima-marketing/honey
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1504,36 +881,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969837.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 196
-      g: 124
-      b: 16
       hex: '#C47C10'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#9C5401'
-          - pos: 0.3
-            hex: '#B46C05'
-          - pos: 0.5
-            hex: '#C47C10'
-          - pos: 0.7
-            hex: '#D38C1F'
-          - pos: 0.9
-            hex: '#E8A235'
+          - {pos: 0.1, hex: '#9C5401'}
+          - {pos: 0.3, hex: '#B46C05'}
+          - {pos: 0.5, hex: '#C47C10'}
+          - {pos: 0.7, hex: '#D38C1F'}
+          - {pos: 0.9, hex: '#E8A235'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Indian Pink
     id: prima-marketing/indian-pink
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1542,57 +908,40 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966744-1.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 191
-      g: 48
-      b: 78
       hex: '#BF304E'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#B0283E'
-          - pos: 0.3
-            hex: '#B92D4A'
-          - pos: 0.5
-            hex: '#BF304E'
-          - pos: 0.7
-            hex: '#C73455'
-          - pos: 0.9
-            hex: '#DD4256'
+          - {pos: 0.1, hex: '#B0283E'}
+          - {pos: 0.3, hex: '#B92D4A'}
+          - {pos: 0.5, hex: '#BF304E'}
+          - {pos: 0.7, hex: '#C73455'}
+          - {pos: 0.9, hex: '#DD4256'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Mermaid
     id: prima-marketing/mermaid-art-alchemy-metallique-wax
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Midnight
     id: prima-marketing/midnight
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1601,36 +950,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969875.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 65
-      g: 100
-      b: 167
       hex: '#4164A7'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#16356E'
-          - pos: 0.3
-            hex: '#2C4F91'
-          - pos: 0.5
-            hex: '#4164A7'
-          - pos: 0.7
-            hex: '#5677B7'
-          - pos: 0.9
-            hex: '#708ECE'
+          - {pos: 0.1, hex: '#16356E'}
+          - {pos: 0.3, hex: '#2C4F91'}
+          - {pos: 0.5, hex: '#4164A7'}
+          - {pos: 0.7, hex: '#5677B7'}
+          - {pos: 0.9, hex: '#708ECE'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Mint Sparkle
     id: prima-marketing/mint-sparkle
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1639,22 +977,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966751-2.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 70
-      g: 149
-      b: 117
       hex: '#469575'
       hexBasis: chart
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Moonbeams
     id: prima-marketing/moonbeams
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1663,21 +995,15 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2026/11/655350952044.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Moss Green
     id: prima-marketing/moss-green
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1686,36 +1012,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969851.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 84
-      g: 158
-      b: 91
       hex: '#549E5B'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#156E2E'
-          - pos: 0.3
-            hex: '#388645'
-          - pos: 0.5
-            hex: '#549E5B'
-          - pos: 0.7
-            hex: '#74B575'
-          - pos: 0.9
-            hex: '#93CF91'
+          - {pos: 0.1, hex: '#156E2E'}
+          - {pos: 0.3, hex: '#388645'}
+          - {pos: 0.5, hex: '#549E5B'}
+          - {pos: 0.7, hex: '#74B575'}
+          - {pos: 0.9, hex: '#93CF91'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Old Denim
     id: prima-marketing/old-denim
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1724,36 +1039,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966768-1.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 10
-      g: 38
-      b: 118
       hex: '#0A2676'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#061C68'
-          - pos: 0.3
-            hex: '#082270'
-          - pos: 0.5
-            hex: '#0A2676'
-          - pos: 0.7
-            hex: '#0C2A7B'
-          - pos: 0.9
-            hex: '#0E3082'
+          - {pos: 0.1, hex: '#061C68'}
+          - {pos: 0.3, hex: '#082270'}
+          - {pos: 0.5, hex: '#0A2676'}
+          - {pos: 0.7, hex: '#0C2A7B'}
+          - {pos: 0.9, hex: '#0E3082'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Old Silver
     id: prima-marketing/old-silver-art-alchemy-metallique-wax
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1762,22 +1066,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350963996-2.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 162
-      g: 157
-      b: 153
       hex: '#A29D99'
       hexBasis: chart
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Peacock
     id: prima-marketing/peacock
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1786,36 +1084,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966775-2.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 112
-      b: 158
       hex: '#00709E'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#006994'
-          - pos: 0.3
-            hex: '#006E99'
-          - pos: 0.5
-            hex: '#00709E'
-          - pos: 0.7
-            hex: '#0073A2'
-          - pos: 0.9
-            hex: '#0078A9'
+          - {pos: 0.1, hex: '#006994'}
+          - {pos: 0.3, hex: '#006E99'}
+          - {pos: 0.5, hex: '#00709E'}
+          - {pos: 0.7, hex: '#0073A2'}
+          - {pos: 0.9, hex: '#0078A9'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Plum Patina
     id: prima-marketing/plum-patina
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1824,21 +1111,15 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2026/11/655350952075.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Red Flame
     id: prima-marketing/red-flame
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1847,36 +1128,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969783.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 192
-      g: 62
-      b: 28
       hex: '#C03E1C'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#B1310E'
-          - pos: 0.3
-            hex: '#BA3715'
-          - pos: 0.5
-            hex: '#C03E1C'
-          - pos: 0.7
-            hex: '#C94828'
-          - pos: 0.9
-            hex: '#DA5739'
+          - {pos: 0.1, hex: '#B1310E'}
+          - {pos: 0.3, hex: '#BA3715'}
+          - {pos: 0.5, hex: '#C03E1C'}
+          - {pos: 0.7, hex: '#C94828'}
+          - {pos: 0.9, hex: '#DA5739'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Rich Copper
     id: prima-marketing/rich-copper
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1885,22 +1155,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350963989-1.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 161
-      g: 81
-      b: 48
       hex: '#A15130'
       hexBasis: chart
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Rose Gold
     id: prima-marketing/rose-gold
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1909,22 +1173,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350963972-2.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 140
-      g: 97
-      b: 83
       hex: '#8C6153'
       hexBasis: chart
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Sea Glass
     id: prima-marketing/sea-glass
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1933,36 +1191,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969806.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 96
-      g: 192
-      b: 197
       hex: '#60C0C5'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#199596'
-          - pos: 0.3
-            hex: '#3FAEB1'
-          - pos: 0.5
-            hex: '#60C0C5'
-          - pos: 0.7
-            hex: '#7DD2D8'
-          - pos: 0.9
-            hex: '#9DE9F0'
+          - {pos: 0.1, hex: '#199596'}
+          - {pos: 0.3, hex: '#3FAEB1'}
+          - {pos: 0.5, hex: '#60C0C5'}
+          - {pos: 0.7, hex: '#7DD2D8'}
+          - {pos: 0.9, hex: '#9DE9F0'}
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Smoked Bronze
     id: prima-marketing/smoked-bronze
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1971,21 +1218,15 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2026/11/655350952068.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Sunshine Gold
     id: prima-marketing/sunshine-gold
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -1994,21 +1235,15 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2026/11/655350952051.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Sweet Rose
     id: prima-marketing/sweet-rose
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2017,22 +1252,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966782-1.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 223
-      g: 177
-      b: 203
       hex: '#DFB1CB'
       hexBasis: chart
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Twilight Steel
     id: prima-marketing/twilight-steel
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2041,21 +1270,15 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2026/11/655350952099.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Vintage Gold
     id: prima-marketing/vintage-gold
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2064,22 +1287,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350963958-2.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 136
-      g: 97
-      b: 0
       hex: '#886100'
       hexBasis: chart
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: White Gold
     id: prima-marketing/white-gold
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2088,22 +1305,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964016-2.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 159
-      g: 140
-      b: 97
       hex: '#9F8C61'
       hexBasis: chart
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: White Pearl
     id: prima-marketing/white-pearl-art-alchemy-metallique-wax
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2112,21 +1323,15 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968380.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - pearl
+      effects: [pearl]
   - name: Winter Sky
     id: prima-marketing/winter-sky
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2135,21 +1340,15 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2026/11/655350952082.jpg
     details:
       set: Art Alchemy Metallique Wax
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Amethyst
     id: prima-marketing/amethyst
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2158,36 +1357,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967826.jpg
     details:
       set: Art Alchemy Metallique
-      r: 126
-      g: 73
-      b: 122
       hex: '#7E497A'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#744272'
-          - pos: 0.3
-            hex: '#7A4676'
-          - pos: 0.5
-            hex: '#7E497A'
-          - pos: 0.7
-            hex: '#874C86'
-          - pos: 0.9
-            hex: '#975795'
+          - {pos: 0.1, hex: '#744272'}
+          - {pos: 0.3, hex: '#7A4676'}
+          - {pos: 0.5, hex: '#7E497A'}
+          - {pos: 0.7, hex: '#874C86'}
+          - {pos: 0.9, hex: '#975795'}
       volumeMl: 50
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Dragonfly
     id: prima-marketing/dragonfly
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2196,36 +1384,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967802.jpg
     details:
       set: Art Alchemy Metallique
-      r: 158
-      g: 172
-      b: 65
       hex: '#9EAC41'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#8FA037'
-          - pos: 0.3
-            hex: '#95A63C'
-          - pos: 0.5
-            hex: '#9EAC41'
-          - pos: 0.7
-            hex: '#A6B044'
-          - pos: 0.9
-            hex: '#DCE0DE'
+          - {pos: 0.1, hex: '#8FA037'}
+          - {pos: 0.3, hex: '#95A63C'}
+          - {pos: 0.5, hex: '#9EAC41'}
+          - {pos: 0.7, hex: '#A6B044'}
+          - {pos: 0.9, hex: '#DCE0DE'}
       volumeMl: 50
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: French Lavender
     id: prima-marketing/french-lavender-art-alchemy-metallique
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2234,36 +1411,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967796.jpg
     details:
       set: Art Alchemy Metallique
-      r: 158
-      g: 149
-      b: 184
       hex: '#9E95B8'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#9187AB'
-          - pos: 0.3
-            hex: '#978EB1'
-          - pos: 0.5
-            hex: '#9E95B8'
-          - pos: 0.7
-            hex: '#A69DBE'
-          - pos: 0.9
-            hex: '#B0A9C7'
+          - {pos: 0.1, hex: '#9187AB'}
+          - {pos: 0.3, hex: '#978EB1'}
+          - {pos: 0.5, hex: '#9E95B8'}
+          - {pos: 0.7, hex: '#A69DBE'}
+          - {pos: 0.9, hex: '#B0A9C7'}
       volumeMl: 50
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Hazelnut
     id: prima-marketing/hazelnut
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2272,36 +1438,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967840.jpg
     details:
       set: Art Alchemy Metallique
-      r: 110
-      g: 79
-      b: 70
       hex: '#6E4F46'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#67463D'
-          - pos: 0.3
-            hex: '#6B4941'
-          - pos: 0.5
-            hex: '#6E4F46'
-          - pos: 0.7
-            hex: '#7C554A'
-          - pos: 0.9
-            hex: '#906350'
+          - {pos: 0.1, hex: '#67463D'}
+          - {pos: 0.3, hex: '#6B4941'}
+          - {pos: 0.5, hex: '#6E4F46'}
+          - {pos: 0.7, hex: '#7C554A'}
+          - {pos: 0.9, hex: '#906350'}
       volumeMl: 50
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Ice Queen
     id: prima-marketing/ice-queen
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2310,22 +1465,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350965136.jpg
     details:
       set: Art Alchemy Metallique
-      r: 184
-      g: 201
-      b: 234
       hex: '#B8C9EA'
       hexBasis: chart
       volumeMl: 50
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Jade Stone
     id: prima-marketing/jade-stone
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2334,36 +1483,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967772.jpg
     details:
       set: Art Alchemy Metallique
-      r: 120
-      g: 205
-      b: 168
       hex: '#78CDA8'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#69C298'
-          - pos: 0.3
-            hex: '#70C89E'
-          - pos: 0.5
-            hex: '#78CDA8'
-          - pos: 0.7
-            hex: '#85D8B1'
-          - pos: 0.9
-            hex: '#96E0BD'
+          - {pos: 0.1, hex: '#69C298'}
+          - {pos: 0.3, hex: '#70C89E'}
+          - {pos: 0.5, hex: '#78CDA8'}
+          - {pos: 0.7, hex: '#85D8B1'}
+          - {pos: 0.9, hex: '#96E0BD'}
       volumeMl: 50
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Midnight Sky
     id: prima-marketing/midnight-sky
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2372,36 +1510,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964450.jpg
     details:
       set: Art Alchemy Metallique
-      r: 64
-      g: 66
-      b: 120
       hex: '#404278'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#373768'
-          - pos: 0.3
-            hex: '#3C3D72'
-          - pos: 0.5
-            hex: '#404278'
-          - pos: 0.7
-            hex: '#43477E'
-          - pos: 0.9
-            hex: '#484D85'
+          - {pos: 0.1, hex: '#373768'}
+          - {pos: 0.3, hex: '#3C3D72'}
+          - {pos: 0.5, hex: '#404278'}
+          - {pos: 0.7, hex: '#43477E'}
+          - {pos: 0.9, hex: '#484D85'}
       volumeMl: 50
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Romance Pink
     id: prima-marketing/romance-pink
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2410,36 +1537,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350965174.jpg
     details:
       set: Art Alchemy Metallique
-      r: 194
-      g: 97
-      b: 146
       hex: '#C26192'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#B65588'
-          - pos: 0.3
-            hex: '#BD5C8E'
-          - pos: 0.5
-            hex: '#C26192'
-          - pos: 0.7
-            hex: '#C76796'
-          - pos: 0.9
-            hex: '#CC709D'
+          - {pos: 0.1, hex: '#B65588'}
+          - {pos: 0.3, hex: '#BD5C8E'}
+          - {pos: 0.5, hex: '#C26192'}
+          - {pos: 0.7, hex: '#C76796'}
+          - {pos: 0.9, hex: '#CC709D'}
       volumeMl: 50
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Rustic Brown
     id: prima-marketing/rustic-brown
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2448,36 +1564,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350965129.jpg
     details:
       set: Art Alchemy Metallique
-      r: 132
-      g: 108
-      b: 80
       hex: '#846C50'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#705C44'
-          - pos: 0.3
-            hex: '#7C664B'
-          - pos: 0.5
-            hex: '#846C50'
-          - pos: 0.7
-            hex: '#8B7256'
-          - pos: 0.9
-            hex: '#957C5F'
+          - {pos: 0.1, hex: '#705C44'}
+          - {pos: 0.3, hex: '#7C664B'}
+          - {pos: 0.5, hex: '#846C50'}
+          - {pos: 0.7, hex: '#8B7256'}
+          - {pos: 0.9, hex: '#957C5F'}
       volumeMl: 50
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Silver Spoon
     id: prima-marketing/silver-spoon
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2486,36 +1591,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350963101.jpg
     details:
       set: Art Alchemy Metallique
-      r: 134
-      g: 133
-      b: 128
       hex: '#868580'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#686460'
-          - pos: 0.3
-            hex: '#7B7975'
-          - pos: 0.5
-            hex: '#868580'
-          - pos: 0.7
-            hex: '#92918C'
-          - pos: 0.9
-            hex: '#AEB1B1'
+          - {pos: 0.1, hex: '#686460'}
+          - {pos: 0.3, hex: '#7B7975'}
+          - {pos: 0.5, hex: '#868580'}
+          - {pos: 0.7, hex: '#92918C'}
+          - {pos: 0.9, hex: '#AEB1B1'}
       volumeMl: 50
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Spring Blossom
     id: prima-marketing/spring-blossom
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2524,36 +1618,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967789.jpg
     details:
       set: Art Alchemy Metallique
-      r: 228
-      g: 164
-      b: 149
       hex: '#E4A495'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#E19C8D'
-          - pos: 0.3
-            hex: '#E2A192'
-          - pos: 0.5
-            hex: '#E4A495'
-          - pos: 0.7
-            hex: '#EAAA95'
-          - pos: 0.9
-            hex: '#EEB3A2'
+          - {pos: 0.1, hex: '#E19C8D'}
+          - {pos: 0.3, hex: '#E2A192'}
+          - {pos: 0.5, hex: '#E4A495'}
+          - {pos: 0.7, hex: '#EAAA95'}
+          - {pos: 0.9, hex: '#EEB3A2'}
       volumeMl: 50
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: White Pearl
     id: prima-marketing/white-pearl-art-alchemy-metallique
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2562,62 +1645,36 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964436.jpg
     details:
       set: Art Alchemy Metallique
-      r: 242
-      g: 241
-      b: 234
       hex: '#F2F1EA'
       hexBasis: chart
       volumeMl: 50
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - pearl
+      effects: [pearl]
   - name: Green Brocade
     id: prima-marketing/green-brocade
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '964245'
     ean: '0655350964245'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964245-2.jpg
-    details:
-      set: Art Alchemy Opal Magic Wax
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 20
-      container: tube
-      type: Wax
+    details: {set: Art Alchemy Opal Magic Wax, hex: '', volumeMl: 20, container: tube, type: Wax}
   - name: Vintage Silk
     id: prima-marketing/vintage-silk
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '964283'
     ean: '0655350964283'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964283-2.jpg
-    details:
-      set: Art Alchemy Opal Magic Wax
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 20
-      container: tube
-      type: Wax
+    details: {set: Art Alchemy Opal Magic Wax, hex: '', volumeMl: 20, container: tube, type: Wax}
   - name: Teal-Blue
     id: prima-marketing/teal-blue
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2626,24 +1683,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966102.jpg
     details:
       set: Art Alchemy Opal Magic
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 50
       container: jar
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
-      shiftColours:
-        - teal
-        - blue
+      effects: [colour-shift]
+      shiftColours: [teal, blue]
   - name: Teal-Pink
     id: prima-marketing/teal-pink
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2652,24 +1701,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966096.jpg
     details:
       set: Art Alchemy Opal Magic
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 50
       container: jar
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
-      shiftColours:
-        - teal
-        - pink
+      effects: [colour-shift]
+      shiftColours: [teal, pink]
   - name: Yellow-Pink
     id: prima-marketing/yellow-pink
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2678,24 +1719,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966089.jpg
     details:
       set: Art Alchemy Opal Magic
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 50
       container: jar
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
-      shiftColours:
-        - yellow
-        - pink
+      effects: [colour-shift]
+      shiftColours: [yellow, pink]
   - name: Chest of Gold
     id: prima-marketing/chest-of-gold
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -2704,651 +1737,325 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967741.jpg
     details:
       set: Art Alchemy Sparks
-      r: 174
-      g: 130
-      b: 91
       hex: '#AE825B'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#986949'
-          - pos: 0.3
-            hex: '#A47654'
-          - pos: 0.5
-            hex: '#AE825B'
-          - pos: 0.7
-            hex: '#BC9461'
-          - pos: 0.9
-            hex: '#D4B175'
+          - {pos: 0.1, hex: '#986949'}
+          - {pos: 0.3, hex: '#A47654'}
+          - {pos: 0.5, hex: '#AE825B'}
+          - {pos: 0.7, hex: '#BC9461'}
+          - {pos: 0.9, hex: '#D4B175'}
       volumeMl: 50
       container: jar
       type: Standard
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Dragon’s Eye
     id: prima-marketing/dragon-s-eye
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '964054'
     ean: '0655350964054'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964054.jpg
-    details:
-      set: Art Alchemy Sparks
-      r: 222
-      g: 189
-      b: 116
-      hex: '#DEBD74'
-      hexBasis: chart
-      volumeMl: 50
-      container: jar
-      type: Standard
+    details: {set: Art Alchemy Sparks, hex: '#DEBD74', hexBasis: chart, volumeMl: 50, container: jar, type: Standard}
   - name: Enchanted
     id: prima-marketing/enchanted
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967734'
     ean: '0655350967734'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967734.jpg
-    details:
-      set: Art Alchemy Sparks
-      r: 199
-      g: 114
-      b: 130
-      hex: '#C77282'
-      hexBasis: chart
-      volumeMl: 50
-      container: jar
-      type: Standard
+    details: {set: Art Alchemy Sparks, hex: '#C77282', hexBasis: chart, volumeMl: 50, container: jar, type: Standard}
   - name: Fairy Wings
     id: prima-marketing/fairy-wings
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '964078'
     ean: '0655350964078'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964078.jpg
-    details:
-      set: Art Alchemy Sparks
-      r: 177
-      g: 187
-      b: 97
-      hex: '#B1BB61'
-      hexBasis: chart
-      volumeMl: 50
-      container: jar
-      type: Standard
+    details: {set: Art Alchemy Sparks, hex: '#B1BB61', hexBasis: chart, volumeMl: 50, container: jar, type: Standard}
   - name: Ginger Magic
     id: prima-marketing/ginger-magic
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '964108'
     ean: '0655350964108'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964108.jpg
-    details:
-      set: Art Alchemy Sparks
-      r: 236
-      g: 173
-      b: 110
-      hex: '#ECAD6E'
-      hexBasis: chart
-      volumeMl: 50
-      container: jar
-      type: Standard
+    details: {set: Art Alchemy Sparks, hex: '#ECAD6E', hexBasis: chart, volumeMl: 50, container: jar, type: Standard}
   - name: Green Goblin
     id: prima-marketing/green-goblin
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967765'
     ean: '0655350967765'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967765.jpg
-    details:
-      set: Art Alchemy Sparks
-      r: 74
-      g: 122
-      b: 96
-      hex: '#4A7A60'
-      hexBasis: chart
-      volumeMl: 50
-      container: jar
-      type: Standard
+    details: {set: Art Alchemy Sparks, hex: '#4A7A60', hexBasis: chart, volumeMl: 50, container: jar, type: Standard}
   - name: Iris Potion
     id: prima-marketing/iris-potion
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '964139'
     ean: '0655350964139'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964139.jpg
-    details:
-      set: Art Alchemy Sparks
-      r: 152
-      g: 134
-      b: 154
-      hex: '#98869A'
-      hexBasis: chart
-      volumeMl: 50
-      container: jar
-      type: Standard
+    details: {set: Art Alchemy Sparks, hex: '#98869A', hexBasis: chart, volumeMl: 50, container: jar, type: Standard}
   - name: Magical Pond
     id: prima-marketing/magical-pond
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '964092'
     ean: '0655350964092'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964092.jpg
-    details:
-      set: Art Alchemy Sparks
-      r: 139
-      g: 188
-      b: 209
-      hex: '#8BBCD1'
-      hexBasis: chart
-      volumeMl: 50
-      container: jar
-      type: Standard
+    details: {set: Art Alchemy Sparks, hex: '#8BBCD1', hexBasis: chart, volumeMl: 50, container: jar, type: Standard}
   - name: Mermaid Sparkle
     id: prima-marketing/mermaid-sparkle
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '964085'
     ean: '0655350964085'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964085.jpg
-    details:
-      set: Art Alchemy Sparks
-      r: 174
-      g: 209
-      b: 201
-      hex: '#AED1C9'
-      hexBasis: chart
-      volumeMl: 50
-      container: jar
-      type: Standard
+    details: {set: Art Alchemy Sparks, hex: '#AED1C9', hexBasis: chart, volumeMl: 50, container: jar, type: Standard}
   - name: Night Shadow
     id: prima-marketing/night-shadow
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967758'
     ean: '0655350967758'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967758.jpg
-    details:
-      set: Art Alchemy Sparks
-      r: 62
-      g: 110
-      b: 125
-      hex: '#3E6E7D'
-      hexBasis: chart
-      volumeMl: 50
-      container: jar
-      type: Standard
+    details: {set: Art Alchemy Sparks, hex: '#3E6E7D', hexBasis: chart, volumeMl: 50, container: jar, type: Standard}
   - name: Phoenix Feather
     id: prima-marketing/phoenix-feather
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '967727'
     ean: '0655350967727'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350967727.jpg
-    details:
-      set: Art Alchemy Sparks
-      r: 223
-      g: 116
-      b: 78
-      hex: '#DF744E'
-      hexBasis: chart
-      volumeMl: 50
-      container: jar
-      type: Standard
+    details: {set: Art Alchemy Sparks, hex: '#DF744E', hexBasis: chart, volumeMl: 50, container: jar, type: Standard}
   - name: Raven Black
     id: prima-marketing/raven-black
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '964146'
     ean: '0655350964146'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964146.jpg
-    details:
-      set: Art Alchemy Sparks
-      r: 91
-      g: 89
-      b: 89
-      hex: '#5B5959'
-      hexBasis: chart
-      volumeMl: 50
-      container: jar
-      type: Standard
+    details: {set: Art Alchemy Sparks, hex: '#5B5959', hexBasis: chart, volumeMl: 50, container: jar, type: Standard}
   - name: Unicorn’s Hair
     id: prima-marketing/unicorn-s-hair
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '964061'
     ean: '0655350964061'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964061.jpg
-    details:
-      set: Art Alchemy Sparks
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 50
-      container: jar
-      type: Standard
+    details: {set: Art Alchemy Sparks, hex: '', volumeMl: 50, container: jar, type: Standard}
   - name: 3D Gloss Gel
     id: prima-marketing/3d-gloss-gel
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '962982'
     ean: '0655350962982'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350962982.jpg
-    details:
-      set: Art Basics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: tube
-      type: Technical
-      finish: Gloss
+    details: {set: Art Basics, hex: '', volumeMl: 59, container: tube, type: Technical, finish: Gloss}
   - name: 3D Matte Gel
     id: prima-marketing/3d-matte-gel
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '961398'
     ean: '0655350961398'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350961398.jpg
-    details:
-      set: Art Basics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 237
-      container: jar
-      type: Technical
-      finish: Matte
+    details: {set: Art Basics, hex: '', volumeMl: 237, container: jar, type: Technical, finish: Matte}
   - name: Clear Gesso
     id: prima-marketing/clear-gesso
-    category: paint
     status: current
-    availability: unknown
     role: primer
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '961466'
     ean: '0655350961466'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350961466.jpg
-    details:
-      set: Art Basics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 250
-      container: jar
-      type: Primer
+    details: {set: Art Basics, hex: '', volumeMl: 250, container: jar, type: Primer}
   - name: Heavy Gesso Black
     id: prima-marketing/heavy-gesso-black
-    category: paint
     status: current
-    availability: unknown
     role: primer
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '962968'
     ean: '0655350962968'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350962968.jpg
-    details:
-      set: Art Basics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: tube
-      type: Primer
+    details: {set: Art Basics, hex: '', volumeMl: 59, container: tube, type: Primer}
   - name: Heavy Gesso White
     id: prima-marketing/heavy-gesso-white
-    category: paint
     status: current
-    availability: unknown
     role: primer
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '962951'
     ean: '0655350962951'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350962951.jpg
-    details:
-      set: Art Basics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: tube
-      type: Primer
+    details: {set: Art Basics, hex: '', volumeMl: 59, container: tube, type: Primer}
   - name: Modeling Paste
     id: prima-marketing/modeling-paste
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '962975'
     ean: '0655350962975'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350962975.jpg
-    details:
-      set: Art Basics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: tube
-      type: Technical
+    details: {set: Art Basics, hex: '', volumeMl: 59, container: tube, type: Technical}
   - name: Soft Gloss Gel
     id: prima-marketing/soft-gloss-gel
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '961435'
     ean: '0655350961435'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350961435-2.jpg
-    details:
-      set: Art Basics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 250
-      container: jar
-      type: Technical
-      finish: Gloss
+    details: {set: Art Basics, hex: '', volumeMl: 250, container: jar, type: Technical, finish: Gloss}
   - name: Soft Matte Gel
     id: prima-marketing/soft-matte-gel
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '961428'
     ean: '0655350961428'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350961428-1.jpg
-    details:
-      set: Art Basics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 250
-      container: jar
-      type: Technical
-      finish: Matte
+    details: {set: Art Basics, hex: '', volumeMl: 250, container: jar, type: Technical, finish: Matte}
   - name: Super Heavy Gel
     id: prima-marketing/super-heavy-gel
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '963040'
     ean: '0655350963040'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350963040.jpg
-    details:
-      set: Art Basics
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 250
-      container: jar
-      type: Technical
+    details: {set: Art Basics, hex: '', volumeMl: 250, container: jar, type: Technical}
   - name: Crushed Ice
     id: prima-marketing/crushed-ice
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968311'
     ean: '0655350968311'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968311_1.jpg
-    details:
-      set: Art Extravagance Effect Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 100
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Effect Paste, hex: '', volumeMl: 100, container: jar, type: Technical}
   - name: Golden Dragon
     id: prima-marketing/golden-dragon
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968359'
     ean: '0655350968359'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968359_1.jpg
-    details:
-      set: Art Extravagance Effect Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 100
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Effect Paste, hex: '', volumeMl: 100, container: jar, type: Technical}
   - name: Magic Potion
     id: prima-marketing/magic-potion
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968366'
     ean: '0655350968366'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968366_1.jpg
-    details:
-      set: Art Extravagance Effect Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 100
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Effect Paste, hex: '', volumeMl: 100, container: jar, type: Technical}
   - name: Mermaid
     id: prima-marketing/mermaid-art-extravagance-effect-paste
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968335'
     ean: '0655350968335'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968335_1.jpg
-    details:
-      set: Art Extravagance Effect Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 100
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Effect Paste, hex: '', volumeMl: 100, container: jar, type: Technical}
   - name: Phoenix
     id: prima-marketing/phoenix
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968342'
     ean: '0655350968342'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968342_1.jpg
-    details:
-      set: Art Extravagance Effect Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 100
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Effect Paste, hex: '', volumeMl: 100, container: jar, type: Technical}
   - name: Pixie
     id: prima-marketing/pixie
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968328'
     ean: '0655350968328'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968328_1.jpg
-    details:
-      set: Art Extravagance Effect Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 100
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Effect Paste, hex: '', volumeMl: 100, container: jar, type: Technical}
   - name: Amethyst Magic
     id: prima-marketing/amethyst-magic
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '966218'
     ean: '0655350966218'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966218.jpg
-    details:
-      set: Art Extravagance Icing Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 120
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Icing Paste, hex: '', volumeMl: 120, container: jar, type: Technical}
   - name: Lucky Emerald
     id: prima-marketing/lucky-emerald-art-extravagance-icing-paste
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '966232'
     ean: '0655350966232'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966232.jpg
-    details:
-      set: Art Extravagance Icing Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 120
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Icing Paste, hex: '', volumeMl: 120, container: jar, type: Technical}
   - name: Mystic Turquoise
     id: prima-marketing/mystic-turquoise
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '966225'
     ean: '0655350966225'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966225.jpg
-    details:
-      set: Art Extravagance Icing Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 120
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Icing Paste, hex: '', volumeMl: 120, container: jar, type: Technical}
   - name: Old Silver
     id: prima-marketing/old-silver-art-extravagance-icing-paste
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3357,81 +2064,45 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966157.jpg
     details:
       set: Art Extravagance Icing Paste
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 120
       container: jar
       type: Technical
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Red Amber
     id: prima-marketing/red-amber-art-extravagance-icing-paste
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '966195'
     ean: '0655350966195'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966195.jpg
-    details:
-      set: Art Extravagance Icing Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 120
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Icing Paste, hex: '', volumeMl: 120, container: jar, type: Technical}
   - name: Blue Opals
     id: prima-marketing/blue-opals
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968786'
     ean: '0655350968786'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968786.jpg
-    details:
-      set: Art Extravagance Jewel Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 100
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Jewel Texture Paste, hex: '', volumeMl: 100, container: jar, type: Technical}
   - name: Crushed Amber
     id: prima-marketing/crushed-amber
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968779'
     ean: '0655350968779'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968779.jpg
-    details:
-      set: Art Extravagance Jewel Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 100
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Jewel Texture Paste, hex: '', volumeMl: 100, container: jar, type: Technical}
   - name: Crushed Crystals
     id: prima-marketing/crushed-crystals
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3440,9 +2111,6 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969004.jpg
     details:
       set: Art Extravagance Jewel Texture Paste
-      r: 230
-      g: 229
-      b: 227
       hex: '#E6E5E3'
       hexBasis: chart
       volumeMl: 100
@@ -3450,29 +2118,17 @@ paints:
       type: Technical
   - name: Diamond Rings
     id: prima-marketing/diamond-rings
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968748'
     ean: '0655350968748'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968748.jpg
-    details:
-      set: Art Extravagance Jewel Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 100
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Jewel Texture Paste, hex: '', volumeMl: 100, container: jar, type: Technical}
   - name: Enchanting Amethyst
     id: prima-marketing/enchanting-amethyst
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3481,9 +2137,6 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969028.jpg
     details:
       set: Art Extravagance Jewel Texture Paste
-      r: 73
-      g: 82
-      b: 170
       hex: '#4952AA'
       hexBasis: chart
       volumeMl: 100
@@ -3491,29 +2144,17 @@ paints:
       type: Technical
   - name: Golden Dust
     id: prima-marketing/golden-dust
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968755'
     ean: '0655350968755'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968755.jpg
-    details:
-      set: Art Extravagance Jewel Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 100
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Jewel Texture Paste, hex: '', volumeMl: 100, container: jar, type: Technical}
   - name: Precious Rubies
     id: prima-marketing/precious-rubies
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3522,9 +2163,6 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969042.jpg
     details:
       set: Art Extravagance Jewel Texture Paste
-      r: 115
-      g: 46
-      b: 53
       hex: '#732E35'
       hexBasis: chart
       volumeMl: 100
@@ -3532,49 +2170,27 @@ paints:
       type: Technical
   - name: Rose Quartz
     id: prima-marketing/rose-quartz
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968762'
     ean: '0655350968762'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968762.jpg
-    details:
-      set: Art Extravagance Jewel Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 100
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Jewel Texture Paste, hex: '', volumeMl: 100, container: jar, type: Technical}
   - name: Sparkling Onyx
     id: prima-marketing/sparkling-onyx
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '968793'
     ean: '0655350968793'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350968793.jpg
-    details:
-      set: Art Extravagance Jewel Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 100
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Jewel Texture Paste, hex: '', volumeMl: 100, container: jar, type: Technical}
   - name: Tiger’s Eye Stones
     id: prima-marketing/tiger-s-eye-stones
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3583,9 +2199,6 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969011.jpg
     details:
       set: Art Extravagance Jewel Texture Paste
-      r: 106
-      g: 55
-      b: 26
       hex: '#6A371A'
       hexBasis: chart
       volumeMl: 100
@@ -3593,9 +2206,7 @@ paints:
       type: Technical
   - name: True Emeralds
     id: prima-marketing/true-emeralds
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3604,9 +2215,6 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350969035.jpg
     details:
       set: Art Extravagance Jewel Texture Paste
-      r: 38
-      g: 65
-      b: 39
       hex: '#264127'
       hexBasis: chart
       volumeMl: 100
@@ -3614,29 +2222,17 @@ paints:
       type: Technical
   - name: Brown
     id: prima-marketing/brown
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '964696'
     ean: '0655350964696'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350964696.jpg
-    details:
-      set: Art Extravagance Rust Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 250
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Rust Paste, hex: '', volumeMl: 250, container: jar, type: Technical}
   - name: Antique Silver Crackle
     id: prima-marketing/antique-silver-crackle
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3645,41 +2241,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350961510.jpg
     details:
       set: Art Extravagance Texture Paste
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 250
       container: jar
       type: Technical
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Clear Crackle
     id: prima-marketing/clear-crackle
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '961541'
     ean: '0655350961541'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350961541-3.jpg
-    details:
-      set: Art Extravagance Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 250
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Texture Paste, hex: '', volumeMl: 250, container: jar, type: Technical}
   - name: Copper Crackle
     id: prima-marketing/copper-crackle
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3688,21 +2268,15 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350961534.jpg
     details:
       set: Art Extravagance Texture Paste
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 250
       container: jar
       type: Technical
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Gold Crackle
     id: prima-marketing/gold-crackle
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3711,81 +2285,45 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350961558.jpg
     details:
       set: Art Extravagance Texture Paste
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 250
       container: jar
       type: Technical
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Golden Nugget Paste
     id: prima-marketing/golden-nugget-paste
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '966935'
     ean: '0655350966935'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/966935.jpg
-    details:
-      set: Art Extravagance Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 100
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Texture Paste, hex: '', volumeMl: 100, container: jar, type: Technical}
   - name: Graphite
     id: prima-marketing/graphite-art-extravagance-texture-paste
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '961497'
     ean: '0655350961497'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350961497-1.jpg
-    details:
-      set: Art Extravagance Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 250
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Texture Paste, hex: '', volumeMl: 250, container: jar, type: Technical}
   - name: Northern Lights
     id: prima-marketing/northern-lights
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '966027'
     ean: '0655350966027'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350966027.jpg
-    details:
-      set: Art Extravagance Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 250
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Texture Paste, hex: '', volumeMl: 250, container: jar, type: Technical}
   - name: Platinum Crackle
     id: prima-marketing/platinum-crackle
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3794,121 +2332,65 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350961527.jpg
     details:
       set: Art Extravagance Texture Paste
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 250
       container: jar
       type: Technical
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Sand Structure Paste
     id: prima-marketing/sand-structure-paste
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '963002'
     ean: '0655350963002'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350963002.jpg
-    details:
-      set: Art Extravagance Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: tube
-      type: Technical
+    details: {set: Art Extravagance Texture Paste, hex: '', volumeMl: 59, container: tube, type: Technical}
   - name: Sculpture Medium Neutral Beige
     id: prima-marketing/sculpture-medium-neutral-beige
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '963026'
     ean: '0655350963026'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350963026.jpg
-    details:
-      set: Art Extravagance Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 250
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Texture Paste, hex: '', volumeMl: 250, container: jar, type: Technical}
   - name: Snowflake Paste
     id: prima-marketing/snowflake-paste
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '962906'
     ean: '0655350962906'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350962906.jpg
-    details:
-      set: Art Extravagance Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 120
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Texture Paste, hex: '', volumeMl: 120, container: jar, type: Technical}
   - name: White Crackle
     id: prima-marketing/white-crackle
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '961503'
     ean: '0655350961503'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350961503.jpg
-    details:
-      set: Art Extravagance Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 250
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Texture Paste, hex: '', volumeMl: 250, container: jar, type: Technical}
   - name: White Sand
     id: prima-marketing/white-sand
-    category: paint
     status: current
-    availability: unknown
     role: texture
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '961473'
     ean: '0655350961473'
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350961473.jpg
-    details:
-      set: Art Extravagance Texture Paste
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 250
-      container: jar
-      type: Technical
+    details: {set: Art Extravagance Texture Paste, hex: '', volumeMl: 250, container: jar, type: Technical}
   - name: Frozen Lake Mica Powder
     id: prima-marketing/frozen-lake-mica-powder
-    category: paint
     status: current
-    availability: unknown
     role: pigment
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3917,20 +2399,14 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350962821.jpg
     details:
       set: Art Ingredients Mica
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       container: jar
       type: Technical
       finish: Metallic
-      effects:
-        - pearl
+      effects: [pearl]
   - name: Gold Leaf Mica Flakes
     id: prima-marketing/gold-leaf-mica-flakes
-    category: paint
     status: current
-    availability: unknown
     role: pigment
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3939,22 +2415,14 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350961756.jpg
     details:
       set: Art Ingredients Mica
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       container: jar
       type: Technical
       finish: Metallic
-      effects:
-        - metallic
-        - pearl
-        - glitter
+      effects: [metallic, pearl, glitter]
   - name: Henna Mica Flakes
     id: prima-marketing/henna-mica-flakes
-    category: paint
     status: current
-    availability: unknown
     role: pigment
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3963,21 +2431,14 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350961732.jpg
     details:
       set: Art Ingredients Mica
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       container: jar
       type: Technical
       finish: Metallic
-      effects:
-        - pearl
-        - glitter
+      effects: [pearl, glitter]
   - name: Mulberry Mica Flakes
     id: prima-marketing/mulberry-mica-flakes
-    category: paint
     status: current
-    availability: unknown
     role: pigment
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -3986,364 +2447,164 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350961725.jpg
     details:
       set: Art Ingredients Mica
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       container: jar
       type: Technical
       finish: Metallic
-      effects:
-        - pearl
-        - glitter
+      effects: [pearl, glitter]
   - name: Charcoal
     id: prima-marketing/charcoal
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '577193'
     ean: '0655350577193'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350577193.jpg
-    details:
-      set: Chalkboard Paint
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 250
-      container: jar
-      type: Standard
-      finish: Matte
+    details: {set: Chalkboard Paint, hex: '', volumeMl: 250, container: jar, type: Standard, finish: Matte}
   - name: Egg Blue
     id: prima-marketing/egg-blue
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '577216'
     ean: '0655350577216'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350577216.jpg
-    details:
-      set: Chalkboard Paint
-      r: 142
-      g: 195
-      b: 197
-      hex: '#8EC3C5'
-      hexBasis: chart
-      volumeMl: 250
-      container: jar
-      type: Standard
-      finish: Matte
+    details: {set: Chalkboard Paint, hex: '#8EC3C5', hexBasis: chart, volumeMl: 250, container: jar, type: Standard, finish: Matte}
   - name: Golden Brown
     id: prima-marketing/golden-brown
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '577131'
     ean: '0655350577131'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350577131.jpg
-    details:
-      set: Chalkboard Paint
-      r: 203
-      g: 151
-      b: 83
-      hex: '#CB9753'
-      hexBasis: chart
-      volumeMl: 250
-      container: jar
-      type: Standard
-      finish: Matte
+    details: {set: Chalkboard Paint, hex: '#CB9753', hexBasis: chart, volumeMl: 250, container: jar, type: Standard, finish: Matte}
   - name: Golden Olive
     id: prima-marketing/golden-olive
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '577209'
     ean: '0655350577209'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350577209.jpg
-    details:
-      set: Chalkboard Paint
-      r: 156
-      g: 162
-      b: 4
-      hex: '#9CA204'
-      hexBasis: chart
-      volumeMl: 250
-      container: jar
-      type: Standard
-      finish: Matte
+    details: {set: Chalkboard Paint, hex: '#9CA204', hexBasis: chart, volumeMl: 250, container: jar, type: Standard, finish: Matte}
   - name: Golden
     id: prima-marketing/golden
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '577124'
     ean: '0655350577124'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350577124.jpg
-    details:
-      set: Chalkboard Paint
-      r: 230
-      g: 194
-      b: 72
-      hex: '#E6C248'
-      hexBasis: chart
-      volumeMl: 250
-      container: jar
-      type: Standard
-      finish: Matte
+    details: {set: Chalkboard Paint, hex: '#E6C248', hexBasis: chart, volumeMl: 250, container: jar, type: Standard, finish: Matte}
   - name: Plum
     id: prima-marketing/plum
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '577179'
     ean: '0655350577179'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350577179.jpg
-    details:
-      set: Chalkboard Paint
-      r: 168
-      g: 102
-      b: 107
-      hex: '#A8666B'
-      hexBasis: chart
-      volumeMl: 250
-      container: jar
-      type: Standard
-      finish: Matte
+    details: {set: Chalkboard Paint, hex: '#A8666B', hexBasis: chart, volumeMl: 250, container: jar, type: Standard, finish: Matte}
   - name: Sand
     id: prima-marketing/sand-chalkboard-paint
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '577148'
     ean: '0655350577148'
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350577148.jpg
-    details:
-      set: Chalkboard Paint
-      r: 204
-      g: 187
-      b: 156
-      hex: '#CCBB9C'
-      hexBasis: chart
-      volumeMl: 250
-      container: jar
-      type: Standard
-      finish: Matte
+    details: {set: Chalkboard Paint, hex: '#CCBB9C', hexBasis: chart, volumeMl: 250, container: jar, type: Standard, finish: Matte}
   - name: Brick Ember
     id: prima-marketing/brick-ember
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Color Chronicles Acrylic Paint
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: bottle
-      type: Standard
-      finish: Matte
+    details: {set: Color Chronicles Acrylic Paint, hex: '', volumeMl: 59, container: bottle, type: Standard, finish: Matte}
   - name: Butter Petal
     id: prima-marketing/butter-petal
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Color Chronicles Acrylic Paint
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: bottle
-      type: Standard
-      finish: Matte
+    details: {set: Color Chronicles Acrylic Paint, hex: '', volumeMl: 59, container: bottle, type: Standard, finish: Matte}
   - name: Herb Garden
     id: prima-marketing/herb-garden
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Color Chronicles Acrylic Paint
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: bottle
-      type: Standard
-      finish: Matte
+    details: {set: Color Chronicles Acrylic Paint, hex: '', volumeMl: 59, container: bottle, type: Standard, finish: Matte}
   - name: Morning Mist
     id: prima-marketing/morning-mist
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Color Chronicles Acrylic Paint
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: bottle
-      type: Standard
-      finish: Matte
+    details: {set: Color Chronicles Acrylic Paint, hex: '', volumeMl: 59, container: bottle, type: Standard, finish: Matte}
   - name: Mystic Moss
     id: prima-marketing/mystic-moss
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Color Chronicles Acrylic Paint
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: bottle
-      type: Standard
-      finish: Matte
+    details: {set: Color Chronicles Acrylic Paint, hex: '', volumeMl: 59, container: bottle, type: Standard, finish: Matte}
   - name: Peach Blossom
     id: prima-marketing/peach-blossom
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Color Chronicles Acrylic Paint
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: bottle
-      type: Standard
-      finish: Matte
+    details: {set: Color Chronicles Acrylic Paint, hex: '', volumeMl: 59, container: bottle, type: Standard, finish: Matte}
   - name: Soft Relic
     id: prima-marketing/soft-relic
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Color Chronicles Acrylic Paint
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: bottle
-      type: Standard
-      finish: Matte
+    details: {set: Color Chronicles Acrylic Paint, hex: '', volumeMl: 59, container: bottle, type: Standard, finish: Matte}
   - name: Spiced Pumpkin
     id: prima-marketing/spiced-pumpkin
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Color Chronicles Acrylic Paint
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: bottle
-      type: Standard
-      finish: Matte
+    details: {set: Color Chronicles Acrylic Paint, hex: '', volumeMl: 59, container: bottle, type: Standard, finish: Matte}
   - name: Terracotta Pot
     id: prima-marketing/terracotta-pot
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Color Chronicles Acrylic Paint
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: bottle
-      type: Standard
-      finish: Matte
+    details: {set: Color Chronicles Acrylic Paint, hex: '', volumeMl: 59, container: bottle, type: Standard, finish: Matte}
   - name: Witchwood
     id: prima-marketing/witchwood
-    category: paint
     status: current
-    availability: unknown
     soldSeparately: false
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
-    details:
-      set: Color Chronicles Acrylic Paint
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 59
-      container: bottle
-      type: Standard
-      finish: Matte
+    details: {set: Color Chronicles Acrylic Paint, hex: '', volumeMl: 59, container: bottle, type: Standard, finish: Matte}
   - name: Antique Sage
     id: prima-marketing/antique-sage
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4352,9 +2613,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635350.jpg
     details:
       set: Redesign Chalk Paste
-      r: 77
-      g: 120
-      b: 129
       hex: '#4D7881'
       hexBasis: chart
       volumeMl: 100
@@ -4363,9 +2621,7 @@ paints:
       finish: Matte
   - name: Aquamarine
     id: prima-marketing/aquamarine
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4374,9 +2630,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635220.jpg
     details:
       set: Redesign Chalk Paste
-      r: 188
-      g: 227
-      b: 219
       hex: '#BCE3DB'
       hexBasis: chart
       volumeMl: 100
@@ -4385,9 +2638,7 @@ paints:
       finish: Matte
   - name: Blue Boar
     id: prima-marketing/blue-boar
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4396,9 +2647,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651794.jpg
     details:
       set: Redesign Chalk Paste
-      r: 33
-      g: 50
-      b: 66
       hex: '#213242'
       hexBasis: chart
       volumeMl: 100
@@ -4407,9 +2655,7 @@ paints:
       finish: Matte
   - name: Buckram Binding
     id: prima-marketing/buckram-binding
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4418,9 +2664,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635381.jpg
     details:
       set: Redesign Chalk Paste
-      r: 183
-      g: 160
-      b: 149
       hex: '#B7A095'
       hexBasis: chart
       volumeMl: 100
@@ -4429,9 +2672,7 @@ paints:
       finish: Matte
   - name: Buxton Blue
     id: prima-marketing/buxton-blue
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4440,9 +2681,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635343.jpg
     details:
       set: Redesign Chalk Paste
-      r: 136
-      g: 187
-      b: 201
       hex: '#88BBC9'
       hexBasis: chart
       volumeMl: 100
@@ -4451,9 +2689,7 @@ paints:
       finish: Matte
   - name: Cement
     id: prima-marketing/cement
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4462,9 +2698,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635206.jpg
     details:
       set: Redesign Chalk Paste
-      r: 209
-      g: 218
-      b: 225
       hex: '#D1DAE1'
       hexBasis: chart
       volumeMl: 100
@@ -4473,9 +2706,7 @@ paints:
       finish: Matte
   - name: Chalky White
     id: prima-marketing/chalky-white
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4484,9 +2715,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635190.jpg
     details:
       set: Redesign Chalk Paste
-      r: 237
-      g: 241
-      b: 244
       hex: '#EDF1F4'
       hexBasis: chart
       volumeMl: 100
@@ -4495,9 +2723,7 @@ paints:
       finish: Matte
   - name: Cranberry
     id: prima-marketing/cranberry
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4506,9 +2732,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635305.jpg
     details:
       set: Redesign Chalk Paste
-      r: 90
-      g: 36
-      b: 60
       hex: '#5A243C'
       hexBasis: chart
       volumeMl: 100
@@ -4517,9 +2740,7 @@ paints:
       finish: Matte
   - name: Crescent Green
     id: prima-marketing/crescent-green
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4528,9 +2749,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651787.jpg
     details:
       set: Redesign Chalk Paste
-      r: 62
-      g: 73
-      b: 62
       hex: '#3E493E'
       hexBasis: chart
       volumeMl: 100
@@ -4539,9 +2757,7 @@ paints:
       finish: Matte
   - name: Desert Rose
     id: prima-marketing/desert-rose
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4550,9 +2766,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651732.jpg
     details:
       set: Redesign Chalk Paste
-      r: 217
-      g: 190
-      b: 179
       hex: '#D9BEB3'
       hexBasis: chart
       volumeMl: 100
@@ -4561,9 +2774,7 @@ paints:
       finish: Matte
   - name: Dusty Plum
     id: prima-marketing/dusty-plum
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4572,9 +2783,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635299.jpg
     details:
       set: Redesign Chalk Paste
-      r: 137
-      g: 113
-      b: 145
       hex: '#897191'
       hexBasis: chart
       volumeMl: 100
@@ -4583,9 +2791,7 @@ paints:
       finish: Matte
   - name: Edwardian Grey
     id: prima-marketing/edwardian-grey
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4594,9 +2800,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651749.jpg
     details:
       set: Redesign Chalk Paste
-      r: 90
-      g: 88
-      b: 85
       hex: '#5A5855'
       hexBasis: chart
       volumeMl: 100
@@ -4605,9 +2808,7 @@ paints:
       finish: Matte
   - name: English Country
     id: prima-marketing/english-country
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4616,9 +2817,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635268.jpg
     details:
       set: Redesign Chalk Paste
-      r: 190
-      g: 196
-      b: 190
       hex: '#BEC4BE'
       hexBasis: chart
       volumeMl: 100
@@ -4627,9 +2825,7 @@ paints:
       finish: Matte
   - name: English Drapery
     id: prima-marketing/english-drapery
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4638,9 +2834,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651800.jpg
     details:
       set: Redesign Chalk Paste
-      r: 93
-      g: 104
-      b: 109
       hex: '#5D686D'
       hexBasis: chart
       volumeMl: 100
@@ -4649,9 +2842,7 @@ paints:
       finish: Matte
   - name: Gravel
     id: prima-marketing/gravel
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4660,9 +2851,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635367.jpg
     details:
       set: Redesign Chalk Paste
-      r: 166
-      g: 178
-      b: 193
       hex: '#A6B2C1'
       hexBasis: chart
       volumeMl: 100
@@ -4671,9 +2859,7 @@ paints:
       finish: Matte
   - name: Hubbard Squash
     id: prima-marketing/hubbard-squash
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4682,9 +2868,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635275.jpg
     details:
       set: Redesign Chalk Paste
-      r: 253
-      g: 231
-      b: 208
       hex: '#FDE7D0'
       hexBasis: chart
       volumeMl: 100
@@ -4693,9 +2876,7 @@ paints:
       finish: Matte
   - name: Iron Gate
     id: prima-marketing/iron-gate
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4704,9 +2885,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635312.jpg
     details:
       set: Redesign Chalk Paste
-      r: 13
-      g: 17
-      b: 26
       hex: '#0D111A'
       hexBasis: chart
       volumeMl: 100
@@ -4715,9 +2893,7 @@ paints:
       finish: Matte
   - name: Kingdom Moss
     id: prima-marketing/kingdom-moss
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4726,9 +2902,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651770.jpg
     details:
       set: Redesign Chalk Paste
-      r: 69
-      g: 83
-      b: 61
       hex: '#45533D'
       hexBasis: chart
       volumeMl: 100
@@ -4737,9 +2910,7 @@ paints:
       finish: Matte
   - name: Lark Green
     id: prima-marketing/lark-green
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4748,9 +2919,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635336.jpg
     details:
       set: Redesign Chalk Paste
-      r: 172
-      g: 196
-      b: 175
       hex: '#ACC4AF'
       hexBasis: chart
       volumeMl: 100
@@ -4759,9 +2927,7 @@ paints:
       finish: Matte
   - name: Lavender Fields
     id: prima-marketing/lavender-fields
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4770,9 +2936,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651817.jpg
     details:
       set: Redesign Chalk Paste
-      r: 72
-      g: 70
-      b: 84
       hex: '#484654'
       hexBasis: chart
       volumeMl: 100
@@ -4781,9 +2944,7 @@ paints:
       finish: Matte
   - name: Manor Coffee
     id: prima-marketing/manor-coffee
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4792,9 +2953,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651725.jpg
     details:
       set: Redesign Chalk Paste
-      r: 114
-      g: 101
-      b: 88
       hex: '#726558'
       hexBasis: chart
       volumeMl: 100
@@ -4803,9 +2961,7 @@ paints:
       finish: Matte
   - name: Neptune
     id: prima-marketing/neptune
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4814,9 +2970,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635251.jpg
     details:
       set: Redesign Chalk Paste
-      r: 3
-      g: 124
-      b: 132
       hex: '#037C84'
       hexBasis: chart
       volumeMl: 100
@@ -4825,18 +2978,13 @@ paints:
       finish: Matte
   - name: Provence
     id: prima-marketing/provence
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '635329'
     details:
       set: Redesign Chalk Paste
-      r: 24
-      g: 75
-      b: 143
       hex: '#184B8F'
       hexBasis: chart
       volumeMl: 100
@@ -4845,9 +2993,7 @@ paints:
       finish: Matte
   - name: Roycroft Rose
     id: prima-marketing/roycroft-rose
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4856,9 +3002,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635244.jpg
     details:
       set: Redesign Chalk Paste
-      r: 211
-      g: 197
-      b: 216
       hex: '#D3C5D8'
       hexBasis: chart
       volumeMl: 100
@@ -4867,9 +3010,7 @@ paints:
       finish: Matte
   - name: Russett
     id: prima-marketing/russett
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4878,9 +3019,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651763.jpg
     details:
       set: Redesign Chalk Paste
-      r: 94
-      g: 69
-      b: 57
       hex: '#5E4539'
       hexBasis: chart
       volumeMl: 100
@@ -4889,9 +3027,7 @@ paints:
       finish: Matte
   - name: Sand
     id: prima-marketing/sand-redesign-chalk-paste
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4900,9 +3036,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635282.jpg
     details:
       set: Redesign Chalk Paste
-      r: 228
-      g: 207
-      b: 180
       hex: '#E4CFB4'
       hexBasis: chart
       volumeMl: 100
@@ -4911,9 +3044,7 @@ paints:
       finish: Matte
   - name: Turkish Coffee
     id: prima-marketing/turkish-coffee
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4922,9 +3053,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635374.jpg
     details:
       set: Redesign Chalk Paste
-      r: 136
-      g: 125
-      b: 128
       hex: '#887D80'
       hexBasis: chart
       volumeMl: 100
@@ -4933,9 +3061,7 @@ paints:
       finish: Matte
   - name: Vintage Lace
     id: prima-marketing/vintage-lace
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4944,9 +3070,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635213.jpg
     details:
       set: Redesign Chalk Paste
-      r: 233
-      g: 236
-      b: 234
       hex: '#E9ECEA'
       hexBasis: chart
       volumeMl: 100
@@ -4955,9 +3078,7 @@ paints:
       finish: Matte
   - name: Water Drops
     id: prima-marketing/water-drops
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4966,9 +3087,6 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350635237.jpg
     details:
       set: Redesign Chalk Paste
-      r: 170
-      g: 219
-      b: 223
       hex: '#AADBDF'
       hexBasis: chart
       volumeMl: 100
@@ -4977,9 +3095,7 @@ paints:
       finish: Matte
   - name: Blue Ice Iridescent
     id: prima-marketing/blue-ice-iridescent
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -4988,22 +3104,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350633431-2.jpg
     details:
       set: Redesign Decor Wax
-      r: 217
-      g: 214
-      b: 221
       hex: '#D9D6DD'
       hexBasis: chart
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - pearl
+      effects: [pearl]
   - name: Constellation
     id: prima-marketing/constellation
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5012,22 +3122,16 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651855.jpg
     details:
       set: Redesign Decor Wax
-      r: 199
-      g: 195
-      b: 159
       hex: '#C7C39F'
       hexBasis: chart
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Corona Copper
     id: prima-marketing/corona-copper
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5036,36 +3140,25 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651848.jpg
     details:
       set: Redesign Decor Wax
-      r: 163
-      g: 28
-      b: 1
       hex: '#A31C01'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#991501'
-          - pos: 0.3
-            hex: '#9E1901'
-          - pos: 0.5
-            hex: '#A31C01'
-          - pos: 0.7
-            hex: '#A71F03'
-          - pos: 0.9
-            hex: '#AE2508'
+          - {pos: 0.1, hex: '#991501'}
+          - {pos: 0.3, hex: '#9E1901'}
+          - {pos: 0.5, hex: '#A31C01'}
+          - {pos: 0.7, hex: '#A71F03'}
+          - {pos: 0.9, hex: '#AE2508'}
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Cosmic Ray Gold
     id: prima-marketing/cosmic-ray-gold
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5074,36 +3167,25 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651862.jpg
     details:
       set: Redesign Decor Wax
-      r: 157
-      g: 68
-      b: 1
       hex: '#9D4401'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#8F3A01'
-          - pos: 0.3
-            hex: '#973F00'
-          - pos: 0.5
-            hex: '#9D4401'
-          - pos: 0.7
-            hex: '#A34801'
-          - pos: 0.9
-            hex: '#AB4F03'
+          - {pos: 0.1, hex: '#8F3A01'}
+          - {pos: 0.3, hex: '#973F00'}
+          - {pos: 0.5, hex: '#9D4401'}
+          - {pos: 0.7, hex: '#A34801'}
+          - {pos: 0.9, hex: '#AB4F03'}
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Element
     id: prima-marketing/element
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5112,36 +3194,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350633486-2.jpg
     details:
       set: Redesign Decor Wax
-      r: 168
-      g: 78
-      b: 57
       hex: '#A84E39'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#9C4532'
-          - pos: 0.3
-            hex: '#A34A36'
-          - pos: 0.5
-            hex: '#A84E39'
-          - pos: 0.7
-            hex: '#AC513D'
-          - pos: 0.9
-            hex: '#B45742'
+          - {pos: 0.1, hex: '#9C4532'}
+          - {pos: 0.3, hex: '#A34A36'}
+          - {pos: 0.5, hex: '#A84E39'}
+          - {pos: 0.7, hex: '#AC513D'}
+          - {pos: 0.9, hex: '#B45742'}
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Eternal
     id: prima-marketing/eternal
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5150,36 +3221,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350633462-2.jpg
     details:
       set: Redesign Decor Wax
-      r: 140
-      g: 114
-      b: 63
       hex: '#8C723F'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#785E2B'
-          - pos: 0.3
-            hex: '#846A37'
-          - pos: 0.5
-            hex: '#8C723F'
-          - pos: 0.7
-            hex: '#927845'
-          - pos: 0.9
-            hex: '#9B814E'
+          - {pos: 0.1, hex: '#785E2B'}
+          - {pos: 0.3, hex: '#846A37'}
+          - {pos: 0.5, hex: '#8C723F'}
+          - {pos: 0.7, hex: '#927845'}
+          - {pos: 0.9, hex: '#9B814E'}
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Galactic Halo
     id: prima-marketing/galactic-halo
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5188,36 +3248,25 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651879.jpg
     details:
       set: Redesign Decor Wax
-      r: 149
-      g: 112
-      b: 110
       hex: '#95706E'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#845F5E'
-          - pos: 0.3
-            hex: '#8E6967'
-          - pos: 0.5
-            hex: '#95706E'
-          - pos: 0.7
-            hex: '#9D7877'
-          - pos: 0.9
-            hex: '#AA8785'
+          - {pos: 0.1, hex: '#845F5E'}
+          - {pos: 0.3, hex: '#8E6967'}
+          - {pos: 0.5, hex: '#95706E'}
+          - {pos: 0.7, hex: '#9D7877'}
+          - {pos: 0.9, hex: '#AA8785'}
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Galaxy
     id: prima-marketing/galaxy
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5226,22 +3275,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350633530-2.jpg
     details:
       set: Redesign Decor Wax
-      r: 32
-      g: 27
-      b: 31
       hex: '#201B1F'
       hexBasis: chart
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Gravity
     id: prima-marketing/gravity
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5250,36 +3293,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350633516-2.jpg
     details:
       set: Redesign Decor Wax
-      r: 95
-      g: 113
-      b: 189
       hex: '#5F71BD'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#5263AF'
-          - pos: 0.3
-            hex: '#5A6CB7'
-          - pos: 0.5
-            hex: '#5F71BD'
-          - pos: 0.7
-            hex: '#6577C0'
-          - pos: 0.9
-            hex: '#6E80C7'
+          - {pos: 0.1, hex: '#5263AF'}
+          - {pos: 0.3, hex: '#5A6CB7'}
+          - {pos: 0.5, hex: '#5F71BD'}
+          - {pos: 0.7, hex: '#6577C0'}
+          - {pos: 0.9, hex: '#6E80C7'}
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Helios Ice
     id: prima-marketing/helios-ice
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5288,22 +3320,16 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651886.jpg
     details:
       set: Redesign Decor Wax
-      r: 240
-      g: 222
-      b: 190
       hex: '#F0DEBE'
       hexBasis: chart
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Meteor Showers
     id: prima-marketing/meteor-showers
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5312,36 +3338,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350633493-2.jpg
     details:
       set: Redesign Decor Wax
-      r: 189
-      g: 91
-      b: 61
       hex: '#BD5B3D'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#A94B32'
-          - pos: 0.3
-            hex: '#B65439'
-          - pos: 0.5
-            hex: '#BD5B3D'
-          - pos: 0.7
-            hex: '#C36142'
-          - pos: 0.9
-            hex: '#CC6A48'
+          - {pos: 0.1, hex: '#A94B32'}
+          - {pos: 0.3, hex: '#B65439'}
+          - {pos: 0.5, hex: '#BD5B3D'}
+          - {pos: 0.7, hex: '#C36142'}
+          - {pos: 0.9, hex: '#CC6A48'}
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Milky Way Iridescent
     id: prima-marketing/milky-way-iridescent
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5350,22 +3365,16 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350633424-2.jpg
     details:
       set: Redesign Decor Wax
-      r: 213
-      g: 195
-      b: 193
       hex: '#D5C3C1'
       hexBasis: chart
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - pearl
+      effects: [pearl]
   - name: Polaris
     id: prima-marketing/polaris
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5374,22 +3383,16 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651831.jpg
     details:
       set: Redesign Decor Wax
-      r: 210
-      g: 203
-      b: 189
       hex: '#D2CBBD'
       hexBasis: chart
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Ursa Green
     id: prima-marketing/ursa-green
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5398,36 +3401,25 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651824.jpg
     details:
       set: Redesign Decor Wax
-      r: 76
-      g: 91
-      b: 77
       hex: '#4C5B4D'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#404F41'
-          - pos: 0.3
-            hex: '#475647'
-          - pos: 0.5
-            hex: '#4C5B4D'
-          - pos: 0.7
-            hex: '#526053'
-          - pos: 0.9
-            hex: '#5B6A5E'
+          - {pos: 0.1, hex: '#404F41'}
+          - {pos: 0.3, hex: '#475647'}
+          - {pos: 0.5, hex: '#4C5B4D'}
+          - {pos: 0.7, hex: '#526053'}
+          - {pos: 0.9, hex: '#5B6A5E'}
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Vega
     id: prima-marketing/vega
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5436,36 +3428,25 @@ paints:
     imageUrl: https://www.primamarketinginc.com/wp-content/uploads/2025/07/655350633523-2.jpg
     details:
       set: Redesign Decor Wax
-      r: 76
-      g: 83
-      b: 103
       hex: '#4C5367'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#3F465A'
-          - pos: 0.3
-            hex: '#464E61'
-          - pos: 0.5
-            hex: '#4C5367'
-          - pos: 0.7
-            hex: '#51596C'
-          - pos: 0.9
-            hex: '#596174'
+          - {pos: 0.1, hex: '#3F465A'}
+          - {pos: 0.3, hex: '#464E61'}
+          - {pos: 0.5, hex: '#4C5367'}
+          - {pos: 0.7, hex: '#51596C'}
+          - {pos: 0.9, hex: '#596174'}
       volumeMl: 50
       container: tube
       type: Wax
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Blush Chrome
     id: prima-marketing/blush-chrome
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5474,37 +3455,25 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651992.jpg
     details:
       set: Redesign Metallic Sheen Acrylic Paint
-      r: 170
-      g: 134
-      b: 133
       hex: '#AA8685'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#9F7574'
-          - pos: 0.3
-            hex: '#A57F7E'
-          - pos: 0.5
-            hex: '#AA8685'
-          - pos: 0.7
-            hex: '#AE8D8B'
-          - pos: 0.9
-            hex: '#B59796'
+          - {pos: 0.1, hex: '#9F7574'}
+          - {pos: 0.3, hex: '#A57F7E'}
+          - {pos: 0.5, hex: '#AA8685'}
+          - {pos: 0.7, hex: '#AE8D8B'}
+          - {pos: 0.9, hex: '#B59796'}
       volumeMl: 100
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
-        - chrome
+      effects: [metallic, chrome]
   - name: Brushed Champagne
     id: prima-marketing/brushed-champagne
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5513,36 +3482,25 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651978.jpg
     details:
       set: Redesign Metallic Sheen Acrylic Paint
-      r: 158
-      g: 148
-      b: 122
       hex: '#9E947A'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#908569'
-          - pos: 0.3
-            hex: '#988E73'
-          - pos: 0.5
-            hex: '#9E947A'
-          - pos: 0.7
-            hex: '#A49B82'
-          - pos: 0.9
-            hex: '#ADA58F'
+          - {pos: 0.1, hex: '#908569'}
+          - {pos: 0.3, hex: '#988E73'}
+          - {pos: 0.5, hex: '#9E947A'}
+          - {pos: 0.7, hex: '#A49B82'}
+          - {pos: 0.9, hex: '#ADA58F'}
       volumeMl: 100
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Crushed Slate
     id: prima-marketing/crushed-slate
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5551,76 +3509,53 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651947.jpg
     details:
       set: Redesign Metallic Sheen Acrylic Paint
-      r: 84
-      g: 81
-      b: 84
       hex: '#545154'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#474446'
-          - pos: 0.3
-            hex: '#4F4B4E'
-          - pos: 0.5
-            hex: '#545154'
-          - pos: 0.7
-            hex: '#5B585B'
-          - pos: 0.9
-            hex: '#666367'
+          - {pos: 0.1, hex: '#474446'}
+          - {pos: 0.3, hex: '#4F4B4E'}
+          - {pos: 0.5, hex: '#545154'}
+          - {pos: 0.7, hex: '#5B585B'}
+          - {pos: 0.9, hex: '#666367'}
       volumeMl: 100
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Fluid Mercury
     id: prima-marketing/fluid-mercury
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     details:
       set: Redesign Metallic Sheen Acrylic Paint
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 100
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Goldenrod
     id: prima-marketing/goldenrod
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
     details:
       set: Redesign Metallic Sheen Acrylic Paint
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 100
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Polished Bronze
     id: prima-marketing/polished-bronze
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5629,36 +3564,25 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350652005.jpg
     details:
       set: Redesign Metallic Sheen Acrylic Paint
-      r: 128
-      g: 108
-      b: 94
       hex: '#806C5E'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#725E50'
-          - pos: 0.3
-            hex: '#7A6658'
-          - pos: 0.5
-            hex: '#806C5E'
-          - pos: 0.7
-            hex: '#867264'
-          - pos: 0.9
-            hex: '#907B6D'
+          - {pos: 0.1, hex: '#725E50'}
+          - {pos: 0.3, hex: '#7A6658'}
+          - {pos: 0.5, hex: '#806C5E'}
+          - {pos: 0.7, hex: '#867264'}
+          - {pos: 0.9, hex: '#907B6D'}
       volumeMl: 100
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Rare Aqua
     id: prima-marketing/rare-aqua
-    category: paint
     status: current
-    availability: unknown
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
@@ -5667,28 +3591,19 @@ paints:
     imageUrl: https://www.redesignwithprima.com/wp-content/uploads/2023/11/655350651985.jpg
     details:
       set: Redesign Metallic Sheen Acrylic Paint
-      r: 134
-      g: 158
-      b: 177
       hex: '#869EB1'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: sheen
         stops:
-          - pos: 0.1
-            hex: '#728FA3'
-          - pos: 0.3
-            hex: '#7D97AC'
-          - pos: 0.5
-            hex: '#869EB1'
-          - pos: 0.7
-            hex: '#90A6B7'
-          - pos: 0.9
-            hex: '#A0B3C3'
+          - {pos: 0.1, hex: '#728FA3'}
+          - {pos: 0.3, hex: '#7D97AC'}
+          - {pos: 0.5, hex: '#869EB1'}
+          - {pos: 0.7, hex: '#90A6B7'}
+          - {pos: 0.9, hex: '#A0B3C3'}
       volumeMl: 100
       container: jar
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]

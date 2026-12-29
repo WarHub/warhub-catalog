@@ -2,12 +2,7 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 hataka:
   stores:
-    super-hobby:
-      baseUrl: https://www.super-hobby.com
-      snapshot: '2026-12-29'
-      scanned: 959
-      withBarcode: 936
-      contributed: 936
+    super-hobby: {baseUrl: https://www.super-hobby.com, snapshot: '2026-12-29', scanned: 959, withBarcode: 936, contributed: 936}
   items:
     - sku: HTK-A001
       ean: '5904730884495'

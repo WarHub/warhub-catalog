@@ -2,18 +2,8 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 gaianotes:
   stores:
-    volksusa:
-      baseUrl: https://volksusa.store
-      snapshot: '2026-12-28'
-      scanned: 164
-      withBarcode: 157
-      contributed: 157
-    mghobby:
-      baseUrl: https://www.mghobby.com.my
-      snapshot: '2026-12-28'
-      scanned: 112
-      withBarcode: 112
-      contributed: 16
+    volksusa: {baseUrl: https://volksusa.store, snapshot: '2026-12-28', scanned: 164, withBarcode: 157, contributed: 157}
+    mghobby: {baseUrl: https://www.mghobby.com.my, snapshot: '2026-12-28', scanned: 112, withBarcode: 112, contributed: 16}
   items:
     - sku: '001'
       ean: '4582182330015'

@@ -2,12 +2,7 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 italeri:
   stores:
-    1001hobbies:
-      baseUrl: https://www.1001hobbies.fr
-      snapshot: '2026-12-28'
-      scanned: 106
-      withBarcode: 106
-      contributed: 106
+    1001hobbies: {baseUrl: https://www.1001hobbies.fr, snapshot: '2026-12-28', scanned: 106, withBarcode: 106, contributed: 106}
   items:
     - sku: 4301AP
       ean: '8001283843010'

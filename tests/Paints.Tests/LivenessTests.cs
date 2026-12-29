@@ -5,7 +5,7 @@ namespace WarHub.Catalog.Paints.Tests;
 
 public class LivenessTests
 {
-    private const string Red = "acme/base|red|a1|#ff0000", Blue = "acme/base|blue|b1|#0000ff";
+    private const string Red = "acme/base|red|a1|#ff0000";
 
     private static LivenessFile Ledger(int redMissed, int paints = 1) => new()
     {
@@ -24,7 +24,7 @@ public class LivenessTests
         var small = new Small { Upstream = ["Blue|B1|Base|#0000FF"], Published = [Was("acme/red", "Red", code: "A1", hex: "#FF0000")], Liveness = Ledger(before) };
         Assert.Equal(status, small["acme/red"].Status);
         var ledger = small.Catalog.Liveness!;
-        Assert.Equal([KeyValuePair.Create(Blue, new PaintLiveness(Today, 0)), KeyValuePair.Create(Red, new PaintLiveness(Yesterday, after))], ledger.Records.ToList());
+        Assert.Equal([KeyValuePair.Create(Red, new PaintLiveness(Yesterday, after))], ledger.Records.ToList());
         Assert.Equal(new BrandLiveness(Today, Today, LastRunSucceeded: true, 1), ledger.Sources["acme"]);
     }
 
@@ -47,11 +47,19 @@ public class LivenessTests
     }
 
     [Fact]
+    public void A_paint_that_is_missed_for_the_first_time_was_last_seen_in_the_last_good_run()
+    {
+        var ledger = Ledger(0) with { Records = new Dictionary<string, PaintLiveness>(StringComparer.Ordinal) };
+        var small = new Small { Upstream = ["Blue|B1|Base|#0000FF"], Published = [Was("acme/red", "Red", code: "A1", hex: "#FF0000")], Liveness = ledger };
+        Assert.Equal([KeyValuePair.Create(Red, new PaintLiveness(Yesterday, 1))], small.Catalog.Liveness!.Records.ToList());
+    }
+
+    [Fact]
     public void A_paint_that_is_listed_again_is_free_of_suspicion()
     {
         var small = new Small { Upstream = ["Red|A1|Base|#FF0000"], Published = [Was("acme/red", "Red", code: "A1", hex: "#FF0000") with { Status = Status.SuspectedDiscontinued }], Liveness = Ledger(5) };
         Assert.Equal(Status.Current, small.Paint.Status);
-        Assert.Equal(new PaintLiveness(Today, 0), small.Catalog.Liveness!.Records[Red]);
+        Assert.Empty(small.Catalog.Liveness!.Records);
     }
 
     [Fact]

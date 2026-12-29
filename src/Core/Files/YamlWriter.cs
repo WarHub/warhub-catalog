@@ -7,31 +7,30 @@ namespace WarHub.Catalog.Core;
 
 /// <summary>
 /// Lays JSON out as YAML: one entry a line, lists indented under their key, and quotes only where a reader would take a
-/// plain text for something else. The layout is the one Python's PyYAML gives, in which the files were first written; a
-/// dense file has short lists and maps on one line instead.
+/// plain text for something else. A list or map that holds no other, and is short enough, stands on one line. For the rest
+/// the layout is the one Python's PyYAML gives, in which the files were first written.
 /// </summary>
 internal static partial class YamlWriter
 {
     /// <summary>A longer key stands on a line of its own, behind a question mark.</summary>
     private const int LongestKey = 122;
-    /// <summary>What a dense file has on one line at the most, the key not counted.</summary>
+    /// <summary>What a list or map has on one line at the most, the key not counted.</summary>
     private const int LongestLine = 120;
 
     /// <summary>They end a plain text inside <c>[...]</c> and <c>{...}</c>, the question mark for readers of YAML 1.1.</summary>
     private static readonly SearchValues<char> Dividers = SearchValues.Create(",[]{}?");
 
-    /// <param name="dense">A list or map that holds no other, and is short enough, stands on one line.</param>
-    public static string Write(ReadOnlySpan<byte> json, bool dense = false)
+    public static string Write(ReadOnlySpan<byte> json)
     {
         var text = new StringBuilder();
         var reader = new Utf8JsonReader(json);
         reader.Read();
-        new Layout(text, dense).Value(ref reader, indent: 0, compact: false);
+        new Layout(text).Value(ref reader, indent: 0, compact: false);
         if (text.Length > 2 && text[^2] == '\n') text.Append("...\n"); // the empty lines before it belong to the last text
         return text.ToString(1, text.Length - 1); // without the space or line break that would divide it from a key
     }
 
-    private readonly record struct Layout(StringBuilder Text, bool IsDense)
+    private readonly record struct Layout(StringBuilder Text)
     {
         /// <summary>
         /// Writes what follows a key or a dash. The entries of a map or list are indented by <paramref name="indent"/>; when
@@ -39,7 +38,7 @@ internal static partial class YamlWriter
         /// </summary>
         public void Value(ref Utf8JsonReader json, int indent, bool compact)
         {
-            if (IsDense && indent > 0 && OnOneLine(ref json) is { } line)
+            if (indent > 0 && OnOneLine(ref json) is { } line)
             {
                 Text.Append(' ').Append(line).Append('\n');
                 return;

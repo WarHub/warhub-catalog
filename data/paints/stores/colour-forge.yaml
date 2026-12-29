@@ -2,18 +2,8 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 colour-forge:
   stores:
-    sundonmodelshop:
-      baseUrl: https://www.sundonmodelshop.com
-      snapshot: '2026-12-23'
-      scanned: 103
-      withBarcode: 41
-      contributed: 41
-    maelstromgames:
-      baseUrl: https://www.maelstromgames.co.uk
-      snapshot: '2026-12-23'
-      scanned: 25
-      withBarcode: 24
-      contributed: 24
+    sundonmodelshop: {baseUrl: https://www.sundonmodelshop.com, snapshot: '2026-12-23', scanned: 103, withBarcode: 41, contributed: 41}
+    maelstromgames: {baseUrl: https://www.maelstromgames.co.uk, snapshot: '2026-12-23', scanned: 25, withBarcode: 24, contributed: 24}
   items:
     - sku: '46056'
       ean: '5060843100508'

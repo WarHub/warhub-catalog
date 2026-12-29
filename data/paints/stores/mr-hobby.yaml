@@ -2,30 +2,10 @@
 # Which shops, and in what order we trust them, is in data/paints/store-sources.yaml.
 mr-hobby:
   stores:
-    aztoyhobby:
-      baseUrl: https://aztoyhobby.com
-      snapshot: '2026-08-01'
-      scanned: 8913
-      withBarcode: 631
-      contributed: 631
-    htmodel:
-      baseUrl: https://www.htmodel.sk
-      snapshot: '2026-12-23'
-      scanned: 176
-      withBarcode: 176
-      contributed: 176
-    1001hobbies:
-      baseUrl: https://www.1001hobbies.fr
-      snapshot: '2026-12-28'
-      scanned: 835
-      withBarcode: 835
-      contributed: 566
-    super-hobby:
-      baseUrl: https://www.super-hobby.com
-      snapshot: '2026-12-29'
-      scanned: 65
-      withBarcode: 49
-      contributed: 48
+    aztoyhobby: {baseUrl: https://aztoyhobby.com, snapshot: '2026-08-01', scanned: 8913, withBarcode: 631, contributed: 631}
+    htmodel: {baseUrl: https://www.htmodel.sk, snapshot: '2026-12-23', scanned: 176, withBarcode: 176, contributed: 176}
+    1001hobbies: {baseUrl: https://www.1001hobbies.fr, snapshot: '2026-12-28', scanned: 835, withBarcode: 835, contributed: 566}
+    super-hobby: {baseUrl: https://www.super-hobby.com, snapshot: '2026-12-29', scanned: 65, withBarcode: 49, contributed: 48}
   items:
     - sku: B-528
       ean: '4973028927962'

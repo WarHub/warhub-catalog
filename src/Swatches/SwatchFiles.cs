@@ -64,6 +64,6 @@ public static class SwatchFiles
             };
             return charts.GetValueOrDefault(line.Chart) == new ChartFile(line.Source ?? "", line.SourceSha256 ?? "") ? line with { Source = null, SourceSha256 = null } : line;
         }, StringComparer.Ordinal);
-        files.Yaml($"{DataFolder.SwatchesFolder}/{brand}.yaml", new Dictionary<string, SwatchFile>(StringComparer.Ordinal) { [brand] = new() { Charts = charts, Colours = lines } }, Header, dense: true);
+        files.Yaml($"{DataFolder.SwatchesFolder}/{brand}.yaml", new Dictionary<string, SwatchFile>(StringComparer.Ordinal) { [brand] = new() { Charts = charts, Colours = lines } }, Header);
     }
 }

@@ -6,9 +6,7 @@ license: MIT
 paints:
   - name: 3D Glasses
     id: turbo-dork/3d-glasses
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015014_1
@@ -17,36 +15,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 138
-      g: 130
-      b: 150
       hex: '#8A8296'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#1E8B93'
-          - pos: 0.3
-            hex: '#6A909F'
-          - pos: 0.5
-            hex: '#8A7F95'
-          - pos: 0.7
-            hex: '#8B5879'
-          - pos: 0.9
-            hex: '#832D5A'
+          - {pos: 0.1, hex: '#1E8B93'}
+          - {pos: 0.3, hex: '#6A909F'}
+          - {pos: 0.5, hex: '#8A7F95'}
+          - {pos: 0.7, hex: '#8B5879'}
+          - {pos: 0.9, hex: '#832D5A'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: 4D Glasses
     id: turbo-dork/4d-glasses
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015069_1
@@ -55,36 +42,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 117
-      g: 134
-      b: 192
       hex: '#7586C0'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#1FAF99'
-          - pos: 0.3
-            hex: '#46A8C1'
-          - pos: 0.5
-            hex: '#6080C3'
-          - pos: 0.7
-            hex: '#7C4C86'
-          - pos: 0.9
-            hex: '#7E4077'
+          - {pos: 0.1, hex: '#1FAF99'}
+          - {pos: 0.3, hex: '#46A8C1'}
+          - {pos: 0.5, hex: '#6080C3'}
+          - {pos: 0.7, hex: '#7C4C86'}
+          - {pos: 0.9, hex: '#7E4077'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Absinthe
     id: turbo-dork/absinthe
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025076_1
@@ -93,21 +69,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 64
-      g: 195
-      b: 133
       hex: '#40C385'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Afterburner
     id: turbo-dork/afterburner
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015083_1
@@ -116,36 +86,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 210
-      g: 127
-      b: 80
       hex: '#D27F50'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#FFA833'
-          - pos: 0.3
-            hex: '#F19952'
-          - pos: 0.5
-            hex: '#D07C4F'
-          - pos: 0.7
-            hex: '#AF6133'
-          - pos: 0.9
-            hex: '#8B5D2C'
+          - {pos: 0.1, hex: '#FFA833'}
+          - {pos: 0.3, hex: '#F19952'}
+          - {pos: 0.5, hex: '#D07C4F'}
+          - {pos: 0.7, hex: '#AF6133'}
+          - {pos: 0.9, hex: '#8B5D2C'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: All That Glitters
     id: turbo-dork/all-that-glitters
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025090_1
@@ -154,21 +113,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 214
-      g: 179
-      b: 79
       hex: '#D6B34F'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - glitter
+      effects: [glitter]
   - name: Appleseed
     id: turbo-dork/appleseed
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025106_1
@@ -177,21 +130,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 68
-      g: 204
-      b: 108
       hex: '#44CC6C'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Bees Knees
     id: turbo-dork/bees-knees
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025113_1
@@ -200,21 +147,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 255
-      g: 225
-      b: 69
       hex: '#FFE145'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Black Ice
     id: turbo-dork/black-ice
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025120_1
@@ -223,21 +164,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 93
-      g: 97
-      b: 100
       hex: '#5D6164'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Blue Raspberry
     id: turbo-dork/blue-raspberry
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015137_1
@@ -246,36 +181,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 135
-      g: 122
-      b: 194
       hex: '#877AC2'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#216EBE'
-          - pos: 0.3
-            hex: '#727FCA'
-          - pos: 0.5
-            hex: '#8879C0'
-          - pos: 0.7
-            hex: '#855FA5'
-          - pos: 0.9
-            hex: '#7C4586'
+          - {pos: 0.1, hex: '#216EBE'}
+          - {pos: 0.3, hex: '#727FCA'}
+          - {pos: 0.5, hex: '#8879C0'}
+          - {pos: 0.7, hex: '#855FA5'}
+          - {pos: 0.9, hex: '#7C4586'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Blue Steel
     id: turbo-dork/blue-steel
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025151_1
@@ -284,21 +208,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 105
-      g: 147
-      b: 170
       hex: '#6993AA'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Box Wine
     id: turbo-dork/box-wine
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025168_1
@@ -307,21 +225,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 181
-      g: 91
-      b: 87
       hex: '#B55B57'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Bubblegum Crisis
     id: turbo-dork/bubblegum-crisis
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015175_1
@@ -330,36 +242,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 255
-      g: 132
-      b: 182
       hex: '#FF84B6'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#FC75B1'
-          - pos: 0.3
-            hex: '#FE7AAA'
-          - pos: 0.5
-            hex: '#FF81A4'
-          - pos: 0.7
-            hex: '#FF879C'
-          - pos: 0.9
-            hex: '#FF8D92'
+          - {pos: 0.1, hex: '#FC75B1'}
+          - {pos: 0.3, hex: '#FE7AAA'}
+          - {pos: 0.5, hex: '#FF81A4'}
+          - {pos: 0.7, hex: '#FF879C'}
+          - {pos: 0.9, hex: '#FF8D92'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Bullion
     id: turbo-dork/bullion
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025182_1
@@ -368,21 +269,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 255
-      g: 195
-      b: 98
       hex: '#FFC362'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Cartridge Family
     id: turbo-dork/cartridge-family
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025144_1
@@ -391,21 +286,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 247
-      g: 154
-      b: 71
       hex: '#F79A47'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Cloud Nine
     id: turbo-dork/cloud-nine
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015199_1
@@ -414,36 +303,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 236
-      g: 185
-      b: 199
       hex: '#ECB9C7'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#DD7DC1'
-          - pos: 0.3
-            hex: '#EFA8CE'
-          - pos: 0.5
-            hex: '#EDBBC7'
-          - pos: 0.7
-            hex: '#D2B8AB'
-          - pos: 0.9
-            hex: '#AFAC83'
+          - {pos: 0.1, hex: '#DD7DC1'}
+          - {pos: 0.3, hex: '#EFA8CE'}
+          - {pos: 0.5, hex: '#EDBBC7'}
+          - {pos: 0.7, hex: '#D2B8AB'}
+          - {pos: 0.9, hex: '#AFAC83'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Cold Open
     id: turbo-dork/cold-open
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015205_1
@@ -452,36 +330,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 70
-      g: 130
-      b: 159
       hex: '#46829F'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#1E8E92'
-          - pos: 0.3
-            hex: '#4793A5'
-          - pos: 0.5
-            hex: '#477F9E'
-          - pos: 0.7
-            hex: '#255885'
-          - pos: 0.9
-            hex: '#063367'
+          - {pos: 0.1, hex: '#1E8E92'}
+          - {pos: 0.3, hex: '#4793A5'}
+          - {pos: 0.5, hex: '#477F9E'}
+          - {pos: 0.7, hex: '#255885'}
+          - {pos: 0.9, hex: '#063367'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Cool Ranch
     id: turbo-dork/cool-ranch
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025212_1
@@ -490,21 +357,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 73
-      g: 94
-      b: 168
       hex: '#495EA8'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Crystal Cavern
     id: turbo-dork/crystal-cavern
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015229_1
@@ -513,36 +374,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 155
-      g: 178
-      b: 224
       hex: '#9BB2E0'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#1FC7EC'
-          - pos: 0.3
-            hex: '#79C9F1'
-          - pos: 0.5
-            hex: '#9CB1E0'
-          - pos: 0.7
-            hex: '#9B89BD'
-          - pos: 0.9
-            hex: '#8D6192'
+          - {pos: 0.1, hex: '#1FC7EC'}
+          - {pos: 0.3, hex: '#79C9F1'}
+          - {pos: 0.5, hex: '#9CB1E0'}
+          - {pos: 0.7, hex: '#9B89BD'}
+          - {pos: 0.9, hex: '#8D6192'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Curacao
     id: turbo-dork/curacao
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025236_1
@@ -551,21 +401,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 76
-      g: 204
-      b: 213
       hex: '#4CCCD5'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Cyberia
     id: turbo-dork/cyberia
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015243_1
@@ -574,36 +418,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 70
-      g: 85
-      b: 143
       hex: '#46558F'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#403885'
-          - pos: 0.3
-            hex: '#465798'
-          - pos: 0.5
-            hex: '#47538F'
-          - pos: 0.7
-            hex: '#25346F'
-          - pos: 0.9
-            hex: '#0B1B54'
+          - {pos: 0.1, hex: '#403885'}
+          - {pos: 0.3, hex: '#465798'}
+          - {pos: 0.5, hex: '#47538F'}
+          - {pos: 0.7, hex: '#25346F'}
+          - {pos: 0.9, hex: '#0B1B54'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Da Ba Dee
     id: turbo-dork/da-ba-dee
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025250_1
@@ -612,21 +445,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 75
-      g: 148
-      b: 203
       hex: '#4B94CB'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Dark Net
     id: turbo-dork/dark-net
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015267_1
@@ -635,36 +462,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 98
-      g: 100
-      b: 97
       hex: '#626461'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#393333'
-          - pos: 0.3
-            hex: '#5D5C5A'
-          - pos: 0.5
-            hex: '#646563'
-          - pos: 0.7
-            hex: '#5B625D'
-          - pos: 0.9
-            hex: '#55655E'
+          - {pos: 0.1, hex: '#393333'}
+          - {pos: 0.3, hex: '#5D5C5A'}
+          - {pos: 0.5, hex: '#646563'}
+          - {pos: 0.7, hex: '#5B625D'}
+          - {pos: 0.9, hex: '#55655E'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Dark Ritual
     id: turbo-dork/dark-ritual
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015274_1
@@ -673,36 +489,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 131
-      g: 104
-      b: 136
       hex: '#836888'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#6E4679'
-          - pos: 0.3
-            hex: '#83638C'
-          - pos: 0.5
-            hex: '#836987'
-          - pos: 0.7
-            hex: '#73616F'
-          - pos: 0.9
-            hex: '#696157'
+          - {pos: 0.1, hex: '#6E4679'}
+          - {pos: 0.3, hex: '#83638C'}
+          - {pos: 0.5, hex: '#836987'}
+          - {pos: 0.7, hex: '#73616F'}
+          - {pos: 0.9, hex: '#696157'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Data Stream
     id: turbo-dork/data-stream
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK011260_1
@@ -711,36 +516,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 143
-      g: 186
-      b: 175
       hex: '#8FBAAF'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#449B8E'
-          - pos: 0.3
-            hex: '#82B8AB'
-          - pos: 0.5
-            hex: '#92BCB0'
-          - pos: 0.7
-            hex: '#8AAA9D'
-          - pos: 0.9
-            hex: '#788D84'
+          - {pos: 0.1, hex: '#449B8E'}
+          - {pos: 0.3, hex: '#82B8AB'}
+          - {pos: 0.5, hex: '#92BCB0'}
+          - {pos: 0.7, hex: '#8AAA9D'}
+          - {pos: 0.9, hex: '#788D84'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Death By
     id: turbo-dork/death-by
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025281_1
@@ -749,21 +543,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 128
-      g: 93
-      b: 73
       hex: '#805D49'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Dork
     id: turbo-dork/dork
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025298_1
@@ -772,21 +560,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 72
-      g: 214
-      b: 255
       hex: '#48D6FF'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Draconic Tonic
     id: turbo-dork/draconic-tonic
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK011246_1
@@ -795,36 +577,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 92
-      g: 152
-      b: 91
       hex: '#5C985B'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#1A7D61'
-          - pos: 0.3
-            hex: '#3E9664'
-          - pos: 0.5
-            hex: '#499A58'
-          - pos: 0.7
-            hex: '#769537'
-          - pos: 0.9
-            hex: '#9A9019'
+          - {pos: 0.1, hex: '#1A7D61'}
+          - {pos: 0.3, hex: '#3E9664'}
+          - {pos: 0.5, hex: '#499A58'}
+          - {pos: 0.7, hex: '#769537'}
+          - {pos: 0.9, hex: '#9A9019'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Dream On
     id: turbo-dork/dream-on
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015304_1
@@ -833,36 +604,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 125
-      g: 105
-      b: 146
       hex: '#7D6992'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#2D5C90'
-          - pos: 0.3
-            hex: '#6C6E9A'
-          - pos: 0.5
-            hex: '#806890'
-          - pos: 0.7
-            hex: '#7B4A74'
-          - pos: 0.9
-            hex: '#712E57'
+          - {pos: 0.1, hex: '#2D5C90'}
+          - {pos: 0.3, hex: '#6C6E9A'}
+          - {pos: 0.5, hex: '#806890'}
+          - {pos: 0.7, hex: '#7B4A74'}
+          - {pos: 0.9, hex: '#712E57'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Electrum
     id: turbo-dork/electrum
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015311_1
@@ -871,56 +631,39 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 156
-      g: 157
-      b: 118
       hex: '#9C9D76'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#6E7E58'
-          - pos: 0.3
-            hex: '#92946D'
-          - pos: 0.5
-            hex: '#889873'
-          - pos: 0.7
-            hex: '#809B76'
-          - pos: 0.9
-            hex: '#649174'
+          - {pos: 0.1, hex: '#6E7E58'}
+          - {pos: 0.3, hex: '#92946D'}
+          - {pos: 0.5, hex: '#889873'}
+          - {pos: 0.7, hex: '#809B76'}
+          - {pos: 0.9, hex: '#649174'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Emerald Nightmare
     id: turbo-dork/emerald-nightmare
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     firstSeen: '2026-12-27'
     ean: '0631145994772'
     details:
       set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Fae Wylds
     id: turbo-dork/fae-wylds
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015328_1
@@ -929,36 +672,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 247
-      g: 202
-      b: 222
       hex: '#F7CADE'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#FEC1E1'
-          - pos: 0.3
-            hex: '#EFC1D5'
-          - pos: 0.5
-            hex: '#D1BFBF'
-          - pos: 0.7
-            hex: '#B1BCA8'
-          - pos: 0.9
-            hex: '#93B893'
+          - {pos: 0.1, hex: '#FEC1E1'}
+          - {pos: 0.3, hex: '#EFC1D5'}
+          - {pos: 0.5, hex: '#D1BFBF'}
+          - {pos: 0.7, hex: '#B1BCA8'}
+          - {pos: 0.9, hex: '#93B893'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Fahrenheit
     id: turbo-dork/fahrenheit
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025335_1
@@ -967,21 +699,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 253
-      g: 108
-      b: 79
       hex: '#FD6C4F'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Firewatch
     id: turbo-dork/firewatch
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK011277_1
@@ -990,36 +716,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 226
-      g: 137
-      b: 71
       hex: '#E28947'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#D24325'
-          - pos: 0.3
-            hex: '#E36F46'
-          - pos: 0.5
-            hex: '#E28647'
-          - pos: 0.7
-            hex: '#CF8B2C'
-          - pos: 0.9
-            hex: '#AC751A'
+          - {pos: 0.1, hex: '#D24325'}
+          - {pos: 0.3, hex: '#E36F46'}
+          - {pos: 0.5, hex: '#E28647'}
+          - {pos: 0.7, hex: '#CF8B2C'}
+          - {pos: 0.9, hex: '#AC751A'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Forrest Flux
     id: turbo-dork/forrest-flux
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015342_1
@@ -1028,36 +743,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 82
-      g: 163
-      b: 136
       hex: '#52A388'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#5C9362'
-          - pos: 0.3
-            hex: '#63A582'
-          - pos: 0.5
-            hex: '#50A389'
-          - pos: 0.7
-            hex: '#278D7F'
-          - pos: 0.9
-            hex: '#077576'
+          - {pos: 0.1, hex: '#5C9362'}
+          - {pos: 0.3, hex: '#63A582'}
+          - {pos: 0.5, hex: '#50A389'}
+          - {pos: 0.7, hex: '#278D7F'}
+          - {pos: 0.9, hex: '#077576'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Galaxia
     id: turbo-dork/galaxia
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015359_1
@@ -1066,36 +770,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 104
-      g: 91
-      b: 145
       hex: '#685B91'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#654898'
-          - pos: 0.3
-            hex: '#7460A2'
-          - pos: 0.5
-            hex: '#67598E'
-          - pos: 0.7
-            hex: '#403766'
-          - pos: 0.9
-            hex: '#1F1740'
+          - {pos: 0.1, hex: '#654898'}
+          - {pos: 0.3, hex: '#7460A2'}
+          - {pos: 0.5, hex: '#67598E'}
+          - {pos: 0.7, hex: '#403766'}
+          - {pos: 0.9, hex: '#1F1740'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Gilty Pleasure
     id: turbo-dork/gilty-pleasure
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK021253_1
@@ -1104,22 +797,16 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 191
-      g: 183
-      b: 137
       hex: '#BFB789'
       hexBasis: chart
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Gold Rush
     id: turbo-dork/gold-rush
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025366_1
@@ -1128,21 +815,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 244
-      g: 188
-      b: 100
       hex: '#F4BC64'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Gordian Knot
     id: turbo-dork/gordian-knot
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025373_1
@@ -1151,21 +832,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 123
-      g: 170
-      b: 120
       hex: '#7BAA78'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Grave Robber
     id: turbo-dork/grave-robber
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015380_1
@@ -1174,36 +849,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 87
-      g: 113
-      b: 85
       hex: '#577155'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#555942'
-          - pos: 0.3
-            hex: '#596A50'
-          - pos: 0.5
-            hex: '#526547'
-          - pos: 0.7
-            hex: '#275E37'
-          - pos: 0.9
-            hex: '#084D21'
+          - {pos: 0.1, hex: '#555942'}
+          - {pos: 0.3, hex: '#596A50'}
+          - {pos: 0.5, hex: '#526547'}
+          - {pos: 0.7, hex: '#275E37'}
+          - {pos: 0.9, hex: '#084D21'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Ground Is Lava
     id: turbo-dork/ground-is-lava
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015397_1
@@ -1212,36 +876,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 209
-      g: 110
-      b: 89
       hex: '#D16E59'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#A72E35'
-          - pos: 0.3
-            hex: '#C9605A'
-          - pos: 0.5
-            hex: '#D46F5B'
-          - pos: 0.7
-            hex: '#CB6B45'
-          - pos: 0.9
-            hex: '#B96934'
+          - {pos: 0.1, hex: '#A72E35'}
+          - {pos: 0.3, hex: '#C9605A'}
+          - {pos: 0.5, hex: '#D46F5B'}
+          - {pos: 0.7, hex: '#CB6B45'}
+          - {pos: 0.9, hex: '#B96934'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Heatwave
     id: turbo-dork/heatwave
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK011284_1
@@ -1250,36 +903,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 226
-      g: 112
-      b: 77
       hex: '#E2704D'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#893B24'
-          - pos: 0.3
-            hex: '#C7654B'
-          - pos: 0.5
-            hex: '#EA6F4D'
-          - pos: 0.7
-            hex: '#DA7634'
-          - pos: 0.9
-            hex: '#AB792A'
+          - {pos: 0.1, hex: '#893B24'}
+          - {pos: 0.3, hex: '#C7654B'}
+          - {pos: 0.5, hex: '#EA6F4D'}
+          - {pos: 0.7, hex: '#DA7634'}
+          - {pos: 0.9, hex: '#AB792A'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Hemogoblin
     id: turbo-dork/hemogoblin
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015403_1
@@ -1288,55 +930,38 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 240
-      g: 173
-      b: 89
       hex: '#F0AD59'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#FCA441'
-          - pos: 0.3
-            hex: '#EEAC54'
-          - pos: 0.5
-            hex: '#BBA351'
-          - pos: 0.7
-            hex: '#989147'
-          - pos: 0.9
-            hex: '#6D7735'
+          - {pos: 0.1, hex: '#FCA441'}
+          - {pos: 0.3, hex: '#EEAC54'}
+          - {pos: 0.5, hex: '#BBA351'}
+          - {pos: 0.7, hex: '#989147'}
+          - {pos: 0.9, hex: '#6D7735'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Hot Commodity
     id: turbo-dork/hot-commodity
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     firstSeen: '2026-12-27'
     details:
       set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Hotline
     id: turbo-dork/hotline
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025410_1
@@ -1345,41 +970,29 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 255
-      g: 106
-      b: 186
       hex: '#FF6ABA'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Hyper Culture
     id: turbo-dork/hyper-culture
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     firstSeen: '2026-12-27'
     ean: '0631145994994'
     details:
       set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Ice To Never
     id: turbo-dork/ice-to-never
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015427_1
@@ -1388,56 +1001,39 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 70
-      g: 173
-      b: 210
       hex: '#46ADD2'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#1EA1B5'
-          - pos: 0.3
-            hex: '#47B2D2'
-          - pos: 0.5
-            hex: '#46AAD4'
-          - pos: 0.7
-            hex: '#317BB1'
-          - pos: 0.9
-            hex: '#4B4E87'
+          - {pos: 0.1, hex: '#1EA1B5'}
+          - {pos: 0.3, hex: '#47B2D2'}
+          - {pos: 0.5, hex: '#46AAD4'}
+          - {pos: 0.7, hex: '#317BB1'}
+          - {pos: 0.9, hex: '#4B4E87'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Ill Gotten Gold
     id: turbo-dork/ill-gotten-gold
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     firstSeen: '2026-12-27'
     ean: '0631145994468'
     details:
       set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Jabberwonky
     id: turbo-dork/jabberwonky
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK011291_1
@@ -1446,36 +1042,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 133
-      g: 176
-      b: 121
       hex: '#85B079'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#386638'
-          - pos: 0.3
-            hex: '#66A065'
-          - pos: 0.5
-            hex: '#79B871'
-          - pos: 0.7
-            hex: '#8E967F'
-          - pos: 0.9
-            hex: '#92697E'
+          - {pos: 0.1, hex: '#386638'}
+          - {pos: 0.3, hex: '#66A065'}
+          - {pos: 0.5, hex: '#79B871'}
+          - {pos: 0.7, hex: '#8E967F'}
+          - {pos: 0.9, hex: '#92697E'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Knight Night
     id: turbo-dork/knight-night
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK021307_1
@@ -1484,22 +1069,16 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 86
-      g: 127
-      b: 191
       hex: '#567FBF'
       hexBasis: chart
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Krillionaire
     id: turbo-dork/krillionaire
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK021314_1
@@ -1508,22 +1087,16 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 204
-      g: 129
-      b: 133
       hex: '#CC8185'
       hexBasis: chart
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Laserface
     id: turbo-dork/laserface
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015434_1
@@ -1532,36 +1105,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 191
-      g: 136
-      b: 102
       hex: '#BF8866'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#7D2150'
-          - pos: 0.3
-            hex: '#A04763'
-          - pos: 0.5
-            hex: '#BD7A69'
-          - pos: 0.7
-            hex: '#C4A246'
-          - pos: 0.9
-            hex: '#84872F'
+          - {pos: 0.1, hex: '#7D2150'}
+          - {pos: 0.3, hex: '#A04763'}
+          - {pos: 0.5, hex: '#BD7A69'}
+          - {pos: 0.7, hex: '#C4A246'}
+          - {pos: 0.9, hex: '#84872F'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Lead Balloon
     id: turbo-dork/lead-balloon
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK021321_1
@@ -1570,22 +1132,16 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 176
-      g: 165
-      b: 159
       hex: '#B0A59F'
       hexBasis: chart
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Let Them Eat Cake
     id: turbo-dork/let-them-eat-cake
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015441_1
@@ -1594,36 +1150,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 93
-      g: 78
-      b: 141
       hex: '#5D4E8D'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#2B2666'
-          - pos: 0.3
-            hex: '#4E4482'
-          - pos: 0.5
-            hex: '#5A3A77'
-          - pos: 0.7
-            hex: '#5D2C69'
-          - pos: 0.9
-            hex: '#5D174B'
+          - {pos: 0.1, hex: '#2B2666'}
+          - {pos: 0.3, hex: '#4E4482'}
+          - {pos: 0.5, hex: '#5A3A77'}
+          - {pos: 0.7, hex: '#5D2C69'}
+          - {pos: 0.9, hex: '#5D174B'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Leviathan
     id: turbo-dork/leviathan
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015458_1
@@ -1632,36 +1177,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 70
-      g: 138
-      b: 118
       hex: '#468A76'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#23795E'
-          - pos: 0.3
-            hex: '#3D8571'
-          - pos: 0.5
-            hex: '#337E6B'
-          - pos: 0.7
-            hex: '#267467'
-          - pos: 0.9
-            hex: '#08615B'
+          - {pos: 0.1, hex: '#23795E'}
+          - {pos: 0.3, hex: '#3D8571'}
+          - {pos: 0.5, hex: '#337E6B'}
+          - {pos: 0.7, hex: '#267467'}
+          - {pos: 0.9, hex: '#08615B'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Life On Mars
     id: turbo-dork/life-on-mars
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025465_1
@@ -1670,21 +1204,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 158
-      g: 76
-      b: 63
       hex: '#9E4C3F'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Lunar Eclipse
     id: turbo-dork/lunar-eclipse
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015472_1
@@ -1693,36 +1221,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 137
-      g: 71
-      b: 103
       hex: '#894767'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#671E52'
-          - pos: 0.3
-            hex: '#894573'
-          - pos: 0.5
-            hex: '#8A4665'
-          - pos: 0.7
-            hex: '#75263B'
-          - pos: 0.9
-            hex: '#620B08'
+          - {pos: 0.1, hex: '#671E52'}
+          - {pos: 0.3, hex: '#894573'}
+          - {pos: 0.5, hex: '#8A4665'}
+          - {pos: 0.7, hex: '#75263B'}
+          - {pos: 0.9, hex: '#620B08'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Maguro
     id: turbo-dork/maguro
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025489_1
@@ -1731,21 +1248,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 144
-      g: 221
-      b: 254
       hex: '#90DDFE'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Malum Malus
     id: turbo-dork/malum-malus
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025496_1
@@ -1754,41 +1265,29 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 84
-      g: 200
-      b: 95
       hex: '#54C85F'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Matcha
     id: turbo-dork/matcha
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     firstSeen: '2026-12-27'
     ean: '0631145995106'
     details:
       set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Miami Sunset
     id: turbo-dork/miami-sunset
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015502_1
@@ -1797,36 +1296,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 197
-      g: 92
-      b: 155
       hex: '#C55C9B'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#934DA5'
-          - pos: 0.3
-            hex: '#BB61A8'
-          - pos: 0.5
-            hex: '#C75B97'
-          - pos: 0.7
-            hex: '#BE3978'
-          - pos: 0.9
-            hex: '#9E3057'
+          - {pos: 0.1, hex: '#934DA5'}
+          - {pos: 0.3, hex: '#BB61A8'}
+          - {pos: 0.5, hex: '#C75B97'}
+          - {pos: 0.7, hex: '#BE3978'}
+          - {pos: 0.9, hex: '#9E3057'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Midnight City
     id: turbo-dork/midnight-city
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015519_1
@@ -1835,36 +1323,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 128
-      g: 117
-      b: 188
       hex: '#8075BC'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#7B65B5'
-          - pos: 0.3
-            hex: '#7B73BD'
-          - pos: 0.5
-            hex: '#6273BB'
-          - pos: 0.7
-            hex: '#4E68A8'
-          - pos: 0.9
-            hex: '#31548D'
+          - {pos: 0.1, hex: '#7B65B5'}
+          - {pos: 0.3, hex: '#7B73BD'}
+          - {pos: 0.5, hex: '#6273BB'}
+          - {pos: 0.7, hex: '#4E68A8'}
+          - {pos: 0.9, hex: '#31548D'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Minty Fresh
     id: turbo-dork/minty-fresh
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK021338_1
@@ -1873,22 +1350,16 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 169
-      g: 237
-      b: 229
       hex: '#A9EDE5'
       hexBasis: chart
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Molten Mantle
     id: turbo-dork/molten-mantle
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015526_1
@@ -1897,56 +1368,39 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 148
-      g: 87
-      b: 104
       hex: '#945768'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#783353'
-          - pos: 0.3
-            hex: '#93556A'
-          - pos: 0.5
-            hex: '#965867'
-          - pos: 0.7
-            hex: '#87404E'
-          - pos: 0.9
-            hex: '#723638'
+          - {pos: 0.1, hex: '#783353'}
+          - {pos: 0.3, hex: '#93556A'}
+          - {pos: 0.5, hex: '#965867'}
+          - {pos: 0.7, hex: '#87404E'}
+          - {pos: 0.9, hex: '#723638'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Momo
     id: turbo-dork/momo
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     firstSeen: '2026-12-27'
     ean: '0631145995113'
     details:
       set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Mother Lode
     id: turbo-dork/mother-lode
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015533_1
@@ -1955,36 +1409,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 201
-      g: 233
-      b: 232
       hex: '#C9E9E8'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#FFE4E7'
-          - pos: 0.3
-            hex: '#FEE6EE'
-          - pos: 0.5
-            hex: '#C6E0DF'
-          - pos: 0.7
-            hex: '#9FD7CE'
-          - pos: 0.9
-            hex: '#83B0B1'
+          - {pos: 0.1, hex: '#FFE4E7'}
+          - {pos: 0.3, hex: '#FEE6EE'}
+          - {pos: 0.5, hex: '#C6E0DF'}
+          - {pos: 0.7, hex: '#9FD7CE'}
+          - {pos: 0.9, hex: '#83B0B1'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Multipass
     id: turbo-dork/multipass
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025540_1
@@ -1993,41 +1436,29 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 255
-      g: 130
-      b: 81
       hex: '#FF8251'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Murple
     id: turbo-dork/murple
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     firstSeen: '2026-12-27'
     ean: '0631145994482'
     details:
       set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: New Game Plus
     id: turbo-dork/new-game-plus
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK021345_1
@@ -2036,22 +1467,16 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 68
-      g: 147
-      b: 124
       hex: '#44937C'
       hexBasis: chart
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Orange You Glad
     id: turbo-dork/orange-you-glad
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025557_1
@@ -2060,21 +1485,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 255
-      g: 210
-      b: 70
       hex: '#FFD246'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Oxidaze
     id: turbo-dork/oxidaze
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK021352_1
@@ -2083,41 +1502,29 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 207
-      g: 168
-      b: 147
       hex: '#CFA893'
       hexBasis: chart
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Peachy Keen
     id: turbo-dork/peachy-keen
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     firstSeen: '2026-12-27'
     details:
       set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Peacock
     id: turbo-dork/peacock
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015564_1
@@ -2126,36 +1533,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 70
-      g: 165
-      b: 184
       hex: '#46A5B8'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#22A1A8'
-          - pos: 0.3
-            hex: '#3CA6B5'
-          - pos: 0.5
-            hex: '#349EAF'
-          - pos: 0.7
-            hex: '#2587A4'
-          - pos: 0.9
-            hex: '#07698C'
+          - {pos: 0.1, hex: '#22A1A8'}
+          - {pos: 0.3, hex: '#3CA6B5'}
+          - {pos: 0.5, hex: '#349EAF'}
+          - {pos: 0.7, hex: '#2587A4'}
+          - {pos: 0.9, hex: '#07698C'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Pearly Gates
     id: turbo-dork/pearly-gates
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025571_1
@@ -2164,21 +1560,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 255
-      g: 255
-      b: 255
       hex: '#FFFFFF'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - pearl
+      effects: [pearl]
   - name: People Eater
     id: turbo-dork/people-eater
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025588_1
@@ -2187,21 +1577,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 147
-      g: 90
-      b: 175
       hex: '#935AAF'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Prism Power
     id: turbo-dork/prism-power
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015595_1
@@ -2210,36 +1594,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 255
-      g: 152
-      b: 173
       hex: '#FF98AD'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#FF91A1'
-          - pos: 0.3
-            hex: '#FA8EA4'
-          - pos: 0.5
-            hex: '#BC84AE'
-          - pos: 0.7
-            hex: '#747CB9'
-          - pos: 0.9
-            hex: '#4C77BE'
+          - {pos: 0.1, hex: '#FF91A1'}
+          - {pos: 0.3, hex: '#FA8EA4'}
+          - {pos: 0.5, hex: '#BC84AE'}
+          - {pos: 0.7, hex: '#747CB9'}
+          - {pos: 0.9, hex: '#4C77BE'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Pucker
     id: turbo-dork/pucker
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025601_1
@@ -2248,21 +1621,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 253
-      g: 232
-      b: 82
       hex: '#FDE852'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Purl Grey
     id: turbo-dork/purl-grey
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025618_1
@@ -2271,21 +1638,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 158
-      g: 151
-      b: 217
       hex: '#9E97D9'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Radium
     id: turbo-dork/radium
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015625_1
@@ -2294,36 +1655,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 222
-      g: 187
-      b: 94
       hex: '#DEBB5E'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#FFE25B'
-          - pos: 0.3
-            hex: '#FFEE70'
-          - pos: 0.5
-            hex: '#DBB85B'
-          - pos: 0.7
-            hex: '#957431'
-          - pos: 0.9
-            hex: '#737533'
+          - {pos: 0.1, hex: '#FFE25B'}
+          - {pos: 0.3, hex: '#FFEE70'}
+          - {pos: 0.5, hex: '#DBB85B'}
+          - {pos: 0.7, hex: '#957431'}
+          - {pos: 0.9, hex: '#737533'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Rainbow Roll
     id: turbo-dork/rainbow-roll
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015632_1
@@ -2332,36 +1682,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 78
-      g: 81
-      b: 79
       hex: '#4E514F'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#2C3641'
-          - pos: 0.3
-            hex: '#434C48'
-          - pos: 0.5
-            hex: '#414641'
-          - pos: 0.7
-            hex: '#3F3E30'
-          - pos: 0.9
-            hex: '#282019'
+          - {pos: 0.1, hex: '#2C3641'}
+          - {pos: 0.3, hex: '#434C48'}
+          - {pos: 0.5, hex: '#414641'}
+          - {pos: 0.7, hex: '#3F3E30'}
+          - {pos: 0.9, hex: '#282019'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Red Queen
     id: turbo-dork/red-queen
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025649_1
@@ -2370,21 +1709,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 180
-      g: 76
-      b: 77
       hex: '#B44C4D'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Redrum
     id: turbo-dork/redrum
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025656_1
@@ -2393,21 +1726,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 217
-      g: 78
-      b: 80
       hex: '#D94E50'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Rockafire
     id: turbo-dork/rockafire
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK011369_1
@@ -2416,36 +1743,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 239
-      g: 156
-      b: 72
       hex: '#EF9C48'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#DD7826'
-          - pos: 0.3
-            hex: '#F19748'
-          - pos: 0.5
-            hex: '#EF9D47'
-          - pos: 0.7
-            hex: '#DA912A'
-          - pos: 0.9
-            hex: '#B88214'
+          - {pos: 0.1, hex: '#DD7826'}
+          - {pos: 0.3, hex: '#F19748'}
+          - {pos: 0.5, hex: '#EF9D47'}
+          - {pos: 0.7, hex: '#DA912A'}
+          - {pos: 0.9, hex: '#B88214'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Romeo / Juliet
     id: turbo-dork/romeo-juliet
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015663_1
@@ -2454,36 +1770,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 231
-      g: 141
-      b: 193
       hex: '#E78DC1'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#E685BA'
-          - pos: 0.3
-            hex: '#E183B8'
-          - pos: 0.5
-            hex: '#C775AF'
-          - pos: 0.7
-            hex: '#A864A3'
-          - pos: 0.9
-            hex: '#8E569A'
+          - {pos: 0.1, hex: '#E685BA'}
+          - {pos: 0.3, hex: '#E183B8'}
+          - {pos: 0.5, hex: '#C775AF'}
+          - {pos: 0.7, hex: '#A864A3'}
+          - {pos: 0.9, hex: '#8E569A'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Sakura
     id: turbo-dork/sakura
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025670_1
@@ -2492,21 +1797,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 255
-      g: 176
-      b: 203
       hex: '#FFB0CB'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Sandstorm
     id: turbo-dork/sandstorm
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK021376_1
@@ -2515,22 +1814,16 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 195
-      g: 175
-      b: 98
       hex: '#C3AF62'
       hexBasis: chart
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Scarab
     id: turbo-dork/scarab
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015687_1
@@ -2539,56 +1832,39 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 71
-      g: 147
-      b: 86
       hex: '#479356'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#428A39'
-          - pos: 0.3
-            hex: '#479756'
-          - pos: 0.5
-            hex: '#469156'
-          - pos: 0.7
-            hex: '#25793D'
-          - pos: 0.9
-            hex: '#06563A'
+          - {pos: 0.1, hex: '#428A39'}
+          - {pos: 0.3, hex: '#479756'}
+          - {pos: 0.5, hex: '#469156'}
+          - {pos: 0.7, hex: '#25793D'}
+          - {pos: 0.9, hex: '#06563A'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Sea Food
     id: turbo-dork/sea-food
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     firstSeen: '2026-12-27'
     ean: '0631145994499'
     details:
       set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Selkie
     id: turbo-dork/selkie
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK011383_1
@@ -2597,22 +1873,16 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 133
-      g: 137
-      b: 177
       hex: '#8589B1'
       hexBasis: chart
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Shell Shocked
     id: turbo-dork/shell-shocked
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015694_1
@@ -2621,36 +1891,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 160
-      g: 137
-      b: 150
       hex: '#A08996'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#9D407F'
-          - pos: 0.3
-            hex: '#A87196'
-          - pos: 0.5
-            hex: '#9F8996'
-          - pos: 0.7
-            hex: '#808984'
-          - pos: 0.9
-            hex: '#59876B'
+          - {pos: 0.1, hex: '#9D407F'}
+          - {pos: 0.3, hex: '#A87196'}
+          - {pos: 0.5, hex: '#9F8996'}
+          - {pos: 0.7, hex: '#808984'}
+          - {pos: 0.9, hex: '#59876B'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Shifting Sands
     id: turbo-dork/shifting-sands
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015700_1
@@ -2659,36 +1918,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 218
-      g: 167
-      b: 120
       hex: '#DAA778'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#CF8F63'
-          - pos: 0.3
-            hex: '#E0A77A'
-          - pos: 0.5
-            hex: '#DBA978'
-          - pos: 0.7
-            hex: '#C29762'
-          - pos: 0.9
-            hex: '#A1834D'
+          - {pos: 0.1, hex: '#CF8F63'}
+          - {pos: 0.3, hex: '#E0A77A'}
+          - {pos: 0.5, hex: '#DBA978'}
+          - {pos: 0.7, hex: '#C29762'}
+          - {pos: 0.9, hex: '#A1834D'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Silver Fox
     id: turbo-dork/silver-fox
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025717_1
@@ -2697,21 +1945,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 181
-      g: 185
-      b: 188
       hex: '#B5B9BC'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Six Shooter
     id: turbo-dork/six-shooter
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025724_1
@@ -2720,21 +1962,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 117
-      g: 126
-      b: 130
       hex: '#757E82'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Skyrat
     id: turbo-dork/skyrat
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015731_1
@@ -2743,36 +1979,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 71
-      g: 100
-      b: 101
       hex: '#476465'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#434A6C'
-          - pos: 0.3
-            hex: '#466576'
-          - pos: 0.5
-            hex: '#466361'
-          - pos: 0.7
-            hex: '#264851'
-          - pos: 0.9
-            hex: '#0A3549'
+          - {pos: 0.1, hex: '#434A6C'}
+          - {pos: 0.3, hex: '#466576'}
+          - {pos: 0.5, hex: '#466361'}
+          - {pos: 0.7, hex: '#264851'}
+          - {pos: 0.9, hex: '#0A3549'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Sparkle Motion
     id: turbo-dork/sparkle-motion
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025748_1
@@ -2781,21 +2006,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 207
-      g: 201
-      b: 194
       hex: '#CFC9C2'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Spicy Meatball
     id: turbo-dork/spicy-meatball
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025755_1
@@ -2804,21 +2023,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 212
-      g: 79
-      b: 88
       hex: '#D44F58'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Sugar Rush
     id: turbo-dork/sugar-rush
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015762_1
@@ -2827,36 +2040,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 186
-      g: 150
-      b: 207
       hex: '#BA96CF'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#8E81C6'
-          - pos: 0.3
-            hex: '#B397D4'
-          - pos: 0.5
-            hex: '#BC95CF'
-          - pos: 0.7
-            hex: '#B282B4'
-          - pos: 0.9
-            hex: '#9F6B92'
+          - {pos: 0.1, hex: '#8E81C6'}
+          - {pos: 0.3, hex: '#B397D4'}
+          - {pos: 0.5, hex: '#BC95CF'}
+          - {pos: 0.7, hex: '#B282B4'}
+          - {pos: 0.9, hex: '#9F6B92'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Summoning Sickness
     id: turbo-dork/summoning-sickness
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025779_1
@@ -2865,21 +2067,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 178
-      g: 185
-      b: 84
       hex: '#B2B954'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Sunburst
     id: turbo-dork/sunburst
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK021390_1
@@ -2888,60 +2084,42 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 255
-      g: 168
-      b: 79
       hex: '#FFA84F'
       hexBasis: chart
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Supermassive
     id: turbo-dork/supermassive
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     firstSeen: '2026-12-27'
     details:
       set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Sweet Dreams
     id: turbo-dork/sweet-dreams
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     firstSeen: '2026-12-27'
     details:
       set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Syringa
     id: turbo-dork/syringa
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025786_1
@@ -2950,21 +2128,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 206
-      g: 139
-      b: 175
       hex: '#CE8BAF'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Taro
     id: turbo-dork/taro
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025793_1
@@ -2973,21 +2145,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 220
-      g: 185
-      b: 229
       hex: '#DCB9E5'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Thinning Medium 120 ml
     id: turbo-dork/thinning-medium-120-ml
-    category: paint
     status: current
-    availability: unknown
     colourless: true
     role: medium
     firstSeen: '2026-12-23'
@@ -2995,21 +2161,10 @@ paints:
     ean: '0850052885878'
     imageUrl: https://cdn.shopify.com/s/files/1/0012/9636/7686/files/TDK_ThinningMedium.png?v=1731350076
     priceUsd: 16.0
-    details:
-      set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 120
-      container: bottle
-      type: Metallic
-      finish: Matte
+    details: {set: Turbo Dork, hex: '', volumeMl: 120, container: bottle, type: Metallic, finish: Matte}
   - name: Thinning Medium 22 ml
     id: turbo-dork/thinning-medium-22-ml
-    category: paint
     status: current
-    availability: unknown
     colourless: true
     role: medium
     firstSeen: '2026-12-23'
@@ -3017,21 +2172,10 @@ paints:
     ean: '0850052885861'
     imageUrl: https://cdn.shopify.com/s/files/1/0012/9636/7686/files/TDK_ThinningMedium_22mlBottle_TDK055861_onPurple.jpg?v=1767637894
     priceUsd: 4.0
-    details:
-      set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      volumeMl: 22
-      container: dropper
-      type: Metallic
-      finish: Matte
+    details: {set: Turbo Dork, hex: '', volumeMl: 22, container: dropper, type: Metallic, finish: Matte}
   - name: Tin Star
     id: turbo-dork/tin-star
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025809_1
@@ -3040,21 +2184,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 191
-      g: 202
-      b: 207
       hex: '#BFCACF'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Turbo
     id: turbo-dork/turbo
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025816_1
@@ -3063,21 +2201,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 255
-      g: 173
-      b: 204
       hex: '#FFADCC'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Twin Sons
     id: turbo-dork/twin-sons
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015823_1
@@ -3086,36 +2218,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 84
-      g: 179
-      b: 197
       hex: '#54B3C5'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#3FA6C5'
-          - pos: 0.3
-            hex: '#43A9BC'
-          - pos: 0.5
-            hex: '#50B3A1'
-          - pos: 0.7
-            hex: '#5FBE84'
-          - pos: 0.9
-            hex: '#65C379'
+          - {pos: 0.1, hex: '#3FA6C5'}
+          - {pos: 0.3, hex: '#43A9BC'}
+          - {pos: 0.5, hex: '#50B3A1'}
+          - {pos: 0.7, hex: '#5FBE84'}
+          - {pos: 0.9, hex: '#65C379'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Two Cents
     id: turbo-dork/two-cents
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-10'
     productCode: TDK025830_1
@@ -3124,21 +2245,15 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 228
-      g: 133
-      b: 88
       hex: '#E48558'
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Violet Tendencies
     id: turbo-dork/violet-tendencies
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK021406_1
@@ -3147,22 +2262,16 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 156
-      g: 91
-      b: 178
       hex: '#9C5BB2'
       hexBasis: chart
       volumeMl: 22
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Viridian Seas
     id: turbo-dork/viridian-seas
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK011413_1
@@ -3171,36 +2280,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 71
-      g: 132
-      b: 118
       hex: '#478476'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#225572'
-          - pos: 0.3
-            hex: '#477D7D'
-          - pos: 0.5
-            hex: '#478673'
-          - pos: 0.7
-            hex: '#297956'
-          - pos: 0.9
-            hex: '#076A3B'
+          - {pos: 0.1, hex: '#225572'}
+          - {pos: 0.3, hex: '#477D7D'}
+          - {pos: 0.5, hex: '#478673'}
+          - {pos: 0.7, hex: '#297956'}
+          - {pos: 0.9, hex: '#076A3B'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Warm Wishes
     id: turbo-dork/warm-wishes
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK011420_1
@@ -3209,36 +2307,25 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 199
-      g: 186
-      b: 150
       hex: '#C7BA96'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#BDA594'
-          - pos: 0.3
-            hex: '#CBBA9C'
-          - pos: 0.5
-            hex: '#C6BA92'
-          - pos: 0.7
-            hex: '#AAA273'
-          - pos: 0.9
-            hex: '#7B6642'
+          - {pos: 0.1, hex: '#BDA594'}
+          - {pos: 0.3, hex: '#CBBA9C'}
+          - {pos: 0.5, hex: '#C6BA92'}
+          - {pos: 0.7, hex: '#AAA273'}
+          - {pos: 0.9, hex: '#7B6642'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Wavelength
     id: turbo-dork/wavelength
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-07-24'
     productCode: TDK015847_1
@@ -3247,56 +2334,39 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 71
-      g: 106
-      b: 156
       hex: '#476A9C'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#1F5A80'
-          - pos: 0.3
-            hex: '#4771A3'
-          - pos: 0.5
-            hex: '#46679A'
-          - pos: 0.7
-            hex: '#413E75'
-          - pos: 0.9
-            hex: '#42104F'
+          - {pos: 0.1, hex: '#1F5A80'}
+          - {pos: 0.3, hex: '#4771A3'}
+          - {pos: 0.5, hex: '#46679A'}
+          - {pos: 0.7, hex: '#413E75'}
+          - {pos: 0.9, hex: '#42104F'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]
   - name: Yuzu
     id: turbo-dork/yuzu
-    category: paint
     status: discontinued
-    availability: out_of_stock
     role: colour
     firstSeen: '2026-12-27'
     ean: '0631145995120'
     details:
       set: Turbo Dork
-      r: 0
-      g: 0
-      b: 0
       hex: ''
       volumeMl: 20
       container: dropper
       type: Metallic
       finish: Metallic
-      effects:
-        - metallic
+      effects: [metallic]
   - name: Zero Chill
     id: turbo-dork/zero-chill
-    category: paint
     status: current
-    availability: unknown
     role: colour
     firstSeen: '2026-12-23'
     productCode: TDK011437_1
@@ -3305,28 +2375,19 @@ paints:
     priceUsd: 7.5
     details:
       set: Turbo Dork
-      r: 156
-      g: 190
-      b: 192
       hex: '#9CBEC0'
       hexBasis: chart
       gradient:
         axis: horizontal
         shows: shift
         stops:
-          - pos: 0.1
-            hex: '#B0C6C3'
-          - pos: 0.3
-            hex: '#B1CDCD'
-          - pos: 0.5
-            hex: '#98BABE'
-          - pos: 0.7
-            hex: '#659399'
-          - pos: 0.9
-            hex: '#286671'
+          - {pos: 0.1, hex: '#B0C6C3'}
+          - {pos: 0.3, hex: '#B1CDCD'}
+          - {pos: 0.5, hex: '#98BABE'}
+          - {pos: 0.7, hex: '#659399'}
+          - {pos: 0.9, hex: '#286671'}
       volumeMl: 22
       container: dropper
       type: Colorshift
       finish: Metallic
-      effects:
-        - colour-shift
+      effects: [colour-shift]

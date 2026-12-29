@@ -156,7 +156,7 @@ public sealed class TileColoursTests : IDisposable
         Assert.InRange(Rgb.Parse(entry.Hex!).DistanceTo(Tone(0.7)), 0, 3);
         Assert.Equal((entry.Hex, Axis.Horizontal), (entry.Sample, entry.Gradient!.Axis));
         Assert.Contains(string.Create(CultureInfo.InvariantCulture, $"position: {entry.Position}"), shop.Read(Report), StringComparison.Ordinal);
-        Assert.Contains("- pos: 0.98", shop.Read(Report), StringComparison.Ordinal);
+        Assert.Contains("- {pos: 0.98, ", shop.Read(Report), StringComparison.Ordinal);
         Assert.Equal((null, Green.Hex, null), (drawn.Hex, drawn.Sample, drawn.Position));
 
         // The set turns out to run from top to bottom, and b cannot be measured again: its stops do not say what is where on that axis.
@@ -185,19 +185,13 @@ public sealed class TileColoursTests : IDisposable
             sets:
               Dry:
                 layout: svg
-                calibratedOn:
-                  - Dry
-                  - Spray Can
+                calibratedOn: [Dry, Spray Can]
                 tiles: 3
                 n: 1
                 median: 0.79
                 p90: 0.79
                 max: 0.79
-                own:
-                  n: 1
-                  median: 0.79
-                  p90: 0.79
-                  max: 0.79
+                own: {n: 1, median: 0.79, p90: 0.79, max: 0.79}
                 passed: true
                 hexFilled: 1
                 rows:
@@ -219,16 +213,10 @@ public sealed class TileColoursTests : IDisposable
                     referenceFrom: 'archive, hexBasis svg-fill (own fill: not a reference)'
                     dE00: 0.0
                     hex: 'not filled: the archive already holds our earlier fill (archive)'
-                  - releaseKey: new
-                    name: new
-                    code: '99100000001'
-                    method: svg-fill
-                    sample: '#C81E28'
-                    hex: filled
+                  - {releaseKey: new, name: new, code: '99100000001', method: svg-fill, sample: '#C81E28', hex: filled}
               Flat:
                 layout: flat
-                calibratedOn:
-                  - Flat
+                calibratedOn: [Flat]
                 tiles: 1
                 n: 0
                 passed: false
@@ -241,11 +229,8 @@ public sealed class TileColoursTests : IDisposable
                     method: svg-fill
                     sample: '#C81E28'
                     hex: 'not filled: measured as svg, set layout is flat'
-            unconfiguredSets:
-              Air: 1
-              Edge: 1
-            unusable:
-              - 'gone: tile unavailable (failed to fetch http://gw.test/gone (status=404))'
+            unconfiguredSets: {Air: 1, Edge: 1}
+            unusable: ['gone: tile unavailable (failed to fetch http://gw.test/gone (status=404))']
 
             """, report[report.IndexOf("releases:", StringComparison.Ordinal)..]);
     }
