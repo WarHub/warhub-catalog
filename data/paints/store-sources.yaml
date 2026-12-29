@@ -74,6 +74,29 @@ dspiae:
       onPage: >-
         \\"name\\":\\"DSPIAE [^"\\]*-(?<sku>(?:XG|XPS|XSM|MK)-\d+) ?(?<name>[^"\\]*)\\",(?:(?!\\"name\\":).)*?\\"sku\\":\\"(?<ean>\d{13})\\"
 
+gaianotes:
+  # The maker's site and its catalogues state no barcode.
+  stores:
+    # The article number is the barcode, and the title has the maker's code (`Gaianotes GP-08 Premium Mirror Chrome`,
+    # `Gaia Base Color 022 Semi-Gloss Black`). robots.txt (read 2026-12-29) keeps bots out of the carts and the accounts only.
+    - id: volksusa
+      platform: shopify
+      baseUrl: https://volksusa.store
+      rps: 0.4
+      collections: [gaianotes]
+      vendors: [Gaianotes]
+      titleMatches: '^Gaia(?:notes)? .*?\b(?<sku>(?:(?i:Ex|EV|GP|GS|NC|NE|GE)-?|NP|T-)\d+[a-zA-Z]?|\d{3})(?= |$)'
+    # As for DSPIAE.
+    - id: mghobby
+      platform: pages
+      baseUrl: https://www.mghobby.com.my
+      rps: 0.3
+      listings: [/collection/gaianotes]
+      productLink: 'href="(/product/[^"]*)"'
+      urlMatches: '^/product/gaianotes-(?!g-0)'
+      onPage: >-
+        \\"name\\":\\"Gaianotes [^"\\]*(?:(?<=[ -])(?<sku>(?:EX|EV|NC|NTC|EL|GP|PB|WM)-\d+|T-\d+[smL])|(?<=[^A-Z]-)(?<sku>\d{3})(?= )) ?(?<name>[^"\\]*)\\",(?:(?!\\"name\\":).)*?\\"sku\\":\\"(?<ean>\d{13})\\"
+
 mr-hobby:
   # mr-hobby.com is series-level ("Mr.COLOR C1~C189" is ONE page) and carries no JAN/EAN, no
   # per-colour page and no hex chip anywhere, EN or JA (live-probed 2026-07-24; see
