@@ -696,7 +696,15 @@ tamiya:
       skipCodes: [PS-46, PS-47, PS-53]
       region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
 turbo-dork:
+  # The band on the label. Of a turboshift it runs through the hues from left to right, of a zenishift from top to bottom. The
+  # light on it is the same on every metal, drawn with the bottle, so it says nothing of their sheen.
   charts:
+  - id: bottle-band-hues
+    type: item-image
+    set: Turbo Dork
+    gradientStops: 5
+    region: { x0: 0.35, y0: 0.76, x1: 0.635, y1: 0.84 }
+    maxSpread: 255
   - id: bottle-band
     type: item-image
     set: Turbo Dork
