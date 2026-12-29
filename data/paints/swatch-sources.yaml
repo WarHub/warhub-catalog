@@ -3364,6 +3364,71 @@ prima-marketing:
   # The strokes of chalk paste on the maker's pictures, measured in the middle.
   charts:
     - { id: colour-list, type: stated, source: prima-site }
+    # The stroke of wax below the pack. The packs in skipCodes have none.
+    - id: metallique-wax
+      type: item-image
+      set: Art Alchemy Metallique Wax
+      region: { x0: 0.44, y0: 0.915, x1: 0.55, y1: 0.945 }
+      showsSheen: true
+      skipCodes: ['952020', '952037', '952044', '952051', '952068', '952075', '952082', '952099', '963965', '968373', '968380', '968397', '968403']
+    - id: antique-brilliance
+      type: item-image
+      set: Art Alchemy Antique Brilliance Wax
+      region: { x0: 0.44, y0: 0.915, x1: 0.55, y1: 0.945 }
+      showsSheen: true
+      skipCodes: ['964313']
+    - id: matte-wax
+      type: item-image
+      set: Art Alchemy Matte Wax
+      region: { x0: 0.44, y0: 0.915, x1: 0.55, y1: 0.945 }
+      rejectBackdrop: false
+    - id: decor-wax
+      type: item-image
+      set: Redesign Decor Wax
+      region: { x0: 0.44, y0: 0.915, x1: 0.55, y1: 0.945 }
+      showsSheen: true
+    - id: metallic-sheen
+      type: item-image
+      set: Redesign Metallic Sheen Acrylic Paint
+      region: { x0: 0.38, y0: 0.665, x1: 0.58, y1: 0.725 }
+      showsSheen: true
+    # The paint in the glass below the label: the jars stand in two ways.
+    - id: metallique
+      type: item-image
+      set: Art Alchemy Metallique
+      region: { x0: 0.35, y0: 0.868, x1: 0.65, y1: 0.9 }
+      showsSheen: true
+      skipCodes: ['963101', '964436', '964450', '965129', '965136', '965174']
+    - id: metallique-large
+      type: item-image
+      set: Art Alchemy Metallique
+      region: { x0: 0.3, y0: 0.8, x1: 0.7, y1: 0.833 }
+      showsSheen: true
+      rejectBackdrop: false
+      skipCodes: ['967772', '967789', '967796', '967802', '967826', '967840']
+    - id: sparks
+      type: item-image
+      set: Art Alchemy Sparks
+      region: { x0: 0.35, y0: 0.872, x1: 0.65, y1: 0.903 }
+      showsSheen: true
+      skipCodes: ['964054', '964061', '964078', '964085', '964092', '964108', '964139', '964146']
+    - id: sparks-small
+      type: item-image
+      set: Art Alchemy Sparks
+      region: { x0: 0.42, y0: 0.65, x1: 0.6, y1: 0.67 }
+      showsSheen: true
+      skipCodes: ['967727', '967734', '967741', '967758', '967765']
+    # The dab of paste below the jar. Seven have none, and their labels hide the paste.
+    - id: jewel-paste
+      type: item-image
+      set: Art Extravagance Jewel Texture Paste
+      region: { x0: 0.43, y0: 0.75, x1: 0.57, y1: 0.88 }
+      skipCodes: ['968748', '968755', '968762', '968779', '968786', '968793']
+    - id: chalkboard-paint
+      type: item-image
+      set: Chalkboard Paint
+      region: { x0: 0.35, y0: 0.72, x1: 0.62, y1: 0.775 }
+      skipCodes: ['577193']
 tommy-art:
   # The swatches of the maker's catalogue of 2020.
   charts:
