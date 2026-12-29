@@ -8,22 +8,35 @@ public sealed class FilesTests : IDisposable
 
     public void Dispose() => Directory.Delete(folder, recursive: true);
 
+    private const string Head = """{"source":"s","lastRead":"2026-01-03","extractor":"x@1","lastFullCount":2}""" + "\n";
+
     [Fact]
-    public void A_line_of_evidence_keeps_its_letters()
+    public void A_line_of_evidence_keeps_its_letters_and_leaves_out_what_the_head_says()
     {
-        const string Line = """{"archived":false,"extractor":"x@1","firstSeen":"2026-01-02","hints":{"tags":["a","ß"]},"key":"s:1","lastSeen":"2026-01-03","missStreak":0,"name":"Été 'quoted' <b>","priceGbp":3.0}""";
-        var rows = JsonLines.Parse<Observation>(System.Text.Encoding.UTF8.GetBytes(Line + "\n"), "f");
-        Assert.Equal("s", Assert.Single(rows).SourceId);
-        Assert.Equal(Line + "\n", JsonLines.Write(rows));
+        const string Lines = Head + """
+            {"id":"1","name":"Été 'quoted' <b>","priceGbp":3.0,"hints":{"tags":["a","ß"]},"firstSeen":"2026-01-02"}
+            {"id":"a:2","name":"b","archived":true,"extractor":"x@0","firstSeen":"2026-01-02","lastSeen":"2026-01-02","missStreak":1}
+
+            """;
+        var (head, rows) = EvidenceFile.Parse(System.Text.Encoding.UTF8.GetBytes(Lines), "s", "f");
+        Assert.Equal([("s:1", "1", "s", "x@1", new(2026, 1, 3), 0, false), ("s:a:2", "a:2", "s", "x@0", new DateOnly(2026, 1, 2), 1, true)],
+            rows.Select(row => (row.Key, row.ItemId, row.SourceId, row.Extractor!, row.LastSeen, row.MissStreak, row.Archived)));
+        Assert.Equal(Lines, EvidenceFile.Write(head!, rows));
+        Assert.Null(EvidenceFile.Parse([], "s", "f").Head);
     }
+
+    [Theory]
+    [InlineData(Head, "t", "f:1: these are rows of 's', not of 't'")]
+    [InlineData(Head + "{\"id\":\"1\"}\n", "s", "f:2: lacks 'name', 'firstSeen'")]
+    [InlineData("{\"id\":\"1\"}\n", "s", "f:1: id: there is no such key")]
+    public void A_fault_in_the_evidence_names_the_line(string text, string source, string fault) =>
+        Assert.Equal(fault, Assert.Throws<DataException>(() => EvidenceFile.Parse(System.Text.Encoding.UTF8.GetBytes(text), source, "f")).Message);
 
     [Fact]
     public void A_fault_in_a_line_names_the_line()
     {
         var fault = Assert.Throws<DataException>(() => JsonLines.Parse<GradientStop>("{\"pos\":0.5,\"hex\":\"a\"}\n{\"pos\":0.5,\"hax\":\"a\"}\n"u8, "f"));
         Assert.Equal("f:2: hax: there is no such key", fault.Message);
-        const string NoSource = """{"archived":false,"extractor":"x@1","firstSeen":"2026-01-02","key":":1","lastSeen":"2026-01-03","missStreak":0,"name":"a"}""";
-        Assert.Equal("f:1: the key ':1' does not begin with a source and a colon", Assert.Throws<DataException>(() => JsonLines.Parse<Observation>(System.Text.Encoding.UTF8.GetBytes(NoSource), "f")).Message);
     }
 
     [Fact]

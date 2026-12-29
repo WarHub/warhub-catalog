@@ -1,6 +1,5 @@
 using System.Collections.ObjectModel;
 using System.Text.Json;
-using System.Text.Json.Nodes;
 using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Acquire;
@@ -11,6 +10,8 @@ namespace WarHub.Catalog.Acquire;
 /// </summary>
 public static class Ledger
 {
+    private const string Cursor = "cursor.yaml";
+
     /// <summary>What one reading made of the rows we had.</summary>
     /// <param name="Missed">Rows of items that the site no longer lists.</param>
     /// <param name="Excluded">Rows taken out because the descriptor says that they are no products.</param>
@@ -43,20 +44,14 @@ public static class Ledger
     /// Writes the source's folder, the cursor last: a run that is killed before it reads the same pages again, and one that
     /// is killed after it has lost nothing.
     /// </summary>
-    public static void Save(string root, string source, IReadOnlyList<Observation> rows, Sweep sweep, RunNotes notes)
+    public static void Save(string root, EvidenceHead head, IReadOnlyList<Observation> rows, Sweep sweep)
     {
         var files = new OutputFiles(root);
-        files.Text(DataFolder.EvidenceFile(source, "observations.jsonl"), JsonLines.Write(rows));
-        foreach (var (name, text) in sweep.SideFiles?.OrderBy(file => file.Key, StringComparer.Ordinal).AsEnumerable() ?? []) files.Text(DataFolder.EvidenceFile(source, name), text);
-        files.Yaml(DataFolder.EvidenceFile(source, "cursor.yaml"), CursorOf(sweep.Cursor, notes));
+        files.Text(DataFolder.EvidencePath(head.Source, DataFolder.Observations), EvidenceFile.Write(head, rows));
+        foreach (var (name, text) in sweep.SideFiles?.OrderBy(file => file.Key, StringComparer.Ordinal).AsEnumerable() ?? []) files.Text(DataFolder.EvidencePath(head.Source, name), text);
+        if (sweep.Cursor is { } cursor) files.Yaml(DataFolder.EvidencePath(head.Source, Cursor), Json.Sorted(JsonSerializer.SerializeToNode(cursor, cursor.GetType(), Json.Strict)), dense: true);
+        files.OwnFolder($"{DataFolder.EvidenceFolder}/{head.Source}", Cursor);
         files.Save();
-    }
-
-    private static JsonNode CursorOf(object? readers, RunNotes ours)
-    {
-        var cursor = readers is null ? [] : JsonSerializer.SerializeToNode(readers, readers.GetType(), Json.Strict)!.AsObject();
-        foreach (var (name, value) in JsonSerializer.SerializeToNode(ours, Json.Strict)!.AsObject()) cursor.Add(name, value?.DeepClone());
-        return Json.Sorted(cursor)!;
     }
 
     /// <summary>The site's newest word replaces the whole row: what it no longer says is gone. Only the dates are of both.</summary>

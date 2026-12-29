@@ -8,10 +8,11 @@ namespace WarHub.Catalog.Core;
 public static class JsonLines
 {
     /// <summary><paramref name="file"/> is the name used in messages.</summary>
-    public static IReadOnlyList<T> Parse<T>(ReadOnlySpan<byte> text, string file)
+    /// <param name="firstLine">The number of the first of these lines in the file.</param>
+    public static IReadOnlyList<T> Parse<T>(ReadOnlySpan<byte> text, string file, int firstLine = 1)
     {
         var rows = new List<T>();
-        for (var line = 1; text.Length > 0; line++)
+        for (var line = firstLine; text.Length > 0; line++)
         {
             var end = text.IndexOf((byte)'\n');
             if (end < 0) end = text.Length;

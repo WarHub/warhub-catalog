@@ -70,10 +70,10 @@ public sealed class DataFolderTests : IDisposable
     [Fact]
     public void A_product_stands_once_and_in_its_makers_file()
     {
-        Product("m", "m/1");
+        Product("m", "m/1", "me/1");
         Product("m.1", "m/1");
         Write("catalog/products/n.yaml", "manufacturer: x\nproducts: []\n");
-        Assert.Equal(["data/catalog/products/n.yaml: the products are those of 'x', not what the file's name says", "data/catalog/products/m.1.yaml: m/1 stands twice"],
+        Assert.Equal(["data/catalog/products/n.yaml: the products are those of 'x', not what the file's name says", "data/catalog/products/m.yaml: me/1 is no product of 'm'", "data/catalog/products/m.1.yaml: m/1 stands twice"],
             Assert.Throws<DataException>(() => new DataFolder(root).Products).Problems.Select(problem => problem.ToString()).ToList());
     }
 
@@ -110,16 +110,15 @@ public sealed class DataFolderTests : IDisposable
         var data = new DataFolder(root);
         Assert.Empty(data.Evidence("shop"));
         Assert.Null(data.Cursor<Seen>("shop").Pages);
-        Assert.Null(data.Cursor<RunNotes>("shop").LastGoodCount);
+        Assert.Null(data.LastReading("shop"));
     }
 
     [Fact]
-    public void The_reader_and_the_runner_share_the_cursor_and_pass_over_what_is_not_theirs()
+    public void A_reader_passes_over_the_notes_of_an_older_version()
     {
-        Write("evidence/products/shop/cursor.yaml", "pages:\n  - a\nof_an_older_version: []\nlast_good_count: 7\nlast_run_date: '2026-01-02'\n");
+        Write("evidence/products/shop/cursor.yaml", "pages:\n  - a\nof_an_older_version: []\n");
         var data = new DataFolder(root);
         Assert.Equal(["a"], data.Cursor<Seen>("shop").Pages!);
-        Assert.Equal(new RunNotes { LastGoodCount = 7, LastRunDate = new(2026, 1, 2) }, data.Cursor<RunNotes>("shop"));
         Write("evidence/products/shop/cursor.yaml", "pages: a\n");
         Assert.StartsWith("data/evidence/products/shop/cursor.yaml: pages: ", Assert.Throws<DataException>(() => data.Cursor<Seen>("shop")).Message, StringComparison.Ordinal);
     }

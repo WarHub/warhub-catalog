@@ -9,7 +9,7 @@ public class BarcodeDatabasesTests
         using var folder = new TestFolder();
         folder.Write("catalog/taxonomy/manufacturers.yaml", "manufacturers: [{slug: acme, name: Acme, vendorNames: [Zenith]}]");
         static string Product(string code, string barcode, string confidence) =>
-            $"{{id: acme/{code}, name: a, manufacturer: acme, category: other, categoryBasis: unknown, status: current, ean: '{barcode}', eanConfidence: {confidence}, firstSeen: '2026-01-01', evidence: ['shop:{code}']}}";
+            $"{{id: acme/{code}, name: a, category: other, status: current, ean: '{barcode}', eanConfidence: {confidence}, firstSeen: '2026-01-01', evidence: ['shop:{code}']}}";
         folder.Write("catalog/products/acme.yaml", $"{{manufacturer: acme, products: [{Product("C", "3", "provisional")}, {Product("B", "2", "provisional")}, {Product("A", "1", "confirmed")}]}}");
         var source = Yaml.Parse<Source>($"{{id: db, kind: barcode-db, strategy: s, baseUrl: '{Site.Address}', scope: {{db: {database}}}}}", "f");
         var site = new Site(answers);

@@ -156,13 +156,15 @@ differs, `warhub check` says so and names the command.
 | `data/evidence/` | `warhub acquire` |
 | `data/state/source-health.yaml`, `data/review/acquisition-health.md` | `warhub acquire`; `warhub integrate` folds the groups of a workflow run into one |
 | `data/catalog/products/*.yaml` | `warhub products`. A maker with very many products has several files, `<maker>.<code prefix>.yaml`; which one a product is in means nothing |
-| `data/catalog/set-contents/*.yaml` | `warhub products` and `warhub paints`, each from the other half as it is committed |
 | `data/review/{conflicts,rehomed,categorize,supersession-proposals}.yaml` | `warhub products` |
 | `data/paints/rosters/` | `warhub products`, from the `mfr-gw-trade`, `mfr-gw-webstore-paints` and `arc-gw-webstore*` evidence, `data/paints/lists/citadel-colour.yaml` and the barcodes shops state for GW's paints |
-| `data/paints/harvest/`, `brands/`, `equivalences.yaml`, `manifest.yaml`; `data/state/paint-liveness.yaml` | `warhub paints`. A harvest file carries its own prior output forward, so deleting an entry is how one is retired |
+| `data/paints/harvest/`, `brands/`; `data/state/paint-liveness.yaml` | `warhub paints`. A harvest file carries its own prior output forward, so deleting an entry is how one is retired |
 | `data/paints/arcturus/` | `warhub paints --arcturus <clone>` |
 | `data/paints/swatches/`, `data/review/swatches/` | `warhub swatches` |
 | `data/paints/stores/` | `warhub stores` |
+
+What follows from these files alone has no file: `warhub publish` finds the paints of each boxed set and those that
+look alike (`ReleaseInputs.cs`), and `check` runs the same code.
 
 Hand-authored files hold the decisions: `data/catalog/matches.yaml`, `overrides.yaml`,
 `set-refs.yaml`, `retained-eans.yaml` and `withdrawn-eans.yaml`; everything under

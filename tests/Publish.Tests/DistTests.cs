@@ -36,8 +36,8 @@ public sealed partial class DistTests
         {
             Products = [.. inputs.Products.Reverse()],
             Brands = [.. inputs.Brands.Reverse().Select(brand => brand with { Paints = [.. brand.Paints.Reverse()] })],
-            Equivalences = inputs.Equivalences with { Equivalences = [.. inputs.Equivalences.Equivalences.Reverse()] },
-            SetContents = inputs.SetContents.ToDictionary(file => file.Key, file => file.Value with { Sets = file.Value.Sets.Reverse().ToDictionary(StringComparer.Ordinal) }, StringComparer.Ordinal),
+            Equivalences = [.. inputs.Equivalences.Reverse()],
+            Sets = inputs.Sets.Reverse().ToDictionary(StringComparer.Ordinal),
         };
         Assert.Equal(Dist.Files.Select(file => (file.Path, Convert.ToHexString(file.Content))), Publisher.Run(reversed, Sample.Provenance).Files.Select(file => (file.Path, Convert.ToHexString(file.Content))));
     }

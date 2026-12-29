@@ -1,5 +1,4 @@
 using System.Collections.ObjectModel;
-using System.Text.Json.Serialization;
 using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Acquire;
@@ -11,11 +10,7 @@ namespace WarHub.Catalog.Acquire;
 public sealed record ShopifyBarcodes
 {
     /// <summary>By handle, what its page said when it was last read.</summary>
-    [JsonPropertyName("updated_at")]
     public IReadOnlyDictionary<string, Read> Pages { get; init; } = ReadOnlyDictionary<string, Read>.Empty;
-    /// <summary>What was due in the last run and brought no barcode.</summary>
-    [JsonPropertyName("pending_details")]
-    public IReadOnlyList<string> Waiting { get; init; } = [];
 
     /// <param name="UpdatedAt">When the shop had last changed the product. Compared as text: a shop always writes it in one way.</param>
     /// <param name="DetailMisses">How often it was read since and had no barcode.</param>
@@ -31,8 +26,7 @@ public sealed record ShopifyBarcodes
     public async Task<ShopifyBarcodes> ReadDue(SourceRun run, IReadOnlyList<ShopifyProduct> products, Tally counts, CancellationToken stop, string prefix = "", string? taken = null)
     {
         var pages = products.Where(product => Pages.ContainsKey(product.Handle)).ToDictionary(product => product.Handle, product => Pages[product.Handle], StringComparer.Ordinal);
-        var due = Due(products);
-        var found = new HashSet<string>(StringComparer.Ordinal);
+        var due = Due(products, run.Data.Evidence(run.Source.Id).Select(row => row.ItemId).ToHashSet(StringComparer.Ordinal));
         var read = new Dictionary<string, ShopifyPage>(StringComparer.Ordinal); // the variants of a product share its page
         await DetailQueue.Read(due, run.Budget, counts, async product =>
         {
@@ -52,18 +46,17 @@ public sealed record ShopifyBarcodes
             }
             counts["barcodes_found"]++;
             pages[product.Handle] = new(product.UpdatedAt, barcode);
-            found.Add(product.Handle);
         });
-        return new() { Pages = pages, Waiting = [.. due.Select(product => product.Handle).Where(handle => !found.Contains(handle)).Order(StringComparer.Ordinal)] };
+        return new() { Pages = pages };
     }
 
     /// <summary>First the products never seen before, then those that still lack a barcode, then the changed ones, the oldest first.</summary>
-    public IReadOnlyList<ShopifyProduct> Due(IEnumerable<ShopifyProduct> products)
+    /// <param name="stored">The handles of which there is a row already.</param>
+    public IReadOnlyList<ShopifyProduct> Due(IEnumerable<ShopifyProduct> products, IReadOnlySet<string> stored)
     {
-        var waiting = Waiting.ToHashSet(StringComparer.Ordinal);
         int? Turn(ShopifyProduct product) => Pages.GetValueOrDefault(product.Handle) switch
         {
-            null => waiting.Contains(product.Handle) ? 1 : 0,
+            null => stored.Contains(product.Handle) ? 1 : 0,
             _ when IsChanged(product) => 2,
             { Ean: null, DetailMisses: null or < DetailQueue.MostMisses } => 1,
             _ => null,

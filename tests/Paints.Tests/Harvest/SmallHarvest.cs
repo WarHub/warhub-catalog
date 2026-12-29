@@ -97,7 +97,7 @@ public sealed record SmallHarvest
 
     private static Product Product(string brand, Sold product) => new()
     {
-        Id = $"{brand}/{product.Name}", Name = product.Name, Manufacturer = product.Maker ?? brand, ProductCode = product.Code, Ean = product.Ean, AdditionalEans = product.AdditionalEans ?? [],
+        Id = $"{product.Maker ?? brand}/{product.Name}", Name = product.Name, ProductCode = product.Code, Ean = product.Ean, AdditionalEans = product.AdditionalEans ?? [],
         Status = Status.Current, FirstSeen = Day, Evidence = [], Url = "https://product",
     };
 }

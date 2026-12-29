@@ -2,12 +2,8 @@ conflicts:
   - type: sku-group-ean-conflict
     source: ret-radaddel
     sku: '131282'
-    keys:
-      - ret-radaddel:/lorien-elf-commanders-lotr-good
-      - ret-radaddel:lorien-elf-commanders-lotr-good
-    eans:
-      - '5011921245789'
-      - '5011921911820'
+    keys: [ret-radaddel:/lorien-elf-commanders-lotr-good, ret-radaddel:lorien-elf-commanders-lotr-good]
+    eans: ['5011921245789', '5011921911820']
   - type: cross-manufacturer-ean
     ean: '5060917994705'
     keys:
@@ -15,263 +11,175 @@ conflicts:
       - ret-tistaminis:british-bolt-action-dice-bag
   - type: cross-manufacturer-ean
     ean: '9781472897503'
-    keys:
-      - legacy-catalog:warlord-games/bolt-action/general/dwarf-light-infantry
-      - ret-radaddel:dwarf-light-infantry
+    keys: [legacy-catalog:warlord-games/bolt-action/general/dwarf-light-infantry, ret-radaddel:dwarf-light-infantry]
   - type: cross-manufacturer-ean
     ean: '9781472897459'
-    keys:
-      - legacy-catalog:warlord-games/bolt-action/general/goblin-wolf-rider
-      - ret-radaddel:goblin-wolf-riders
+    keys: [legacy-catalog:warlord-games/bolt-action/general/goblin-wolf-rider, ret-radaddel:goblin-wolf-riders]
   - type: cross-manufacturer-ean
     ean: '9781472897732'
-    keys:
-      - legacy-catalog:warlord-games/bolt-action/general/oathmark-elf-cavalry
-      - ret-radaddel:elf-cavalry
+    keys: [legacy-catalog:warlord-games/bolt-action/general/oathmark-elf-cavalry, ret-radaddel:elf-cavalry]
   - type: cross-manufacturer-ean
     ean: '9781472897510'
-    keys:
-      - legacy-catalog:warlord-games/bolt-action/general/oathmark-goblin-slaves
-      - ret-radaddel:goblin-slaves
+    keys: [legacy-catalog:warlord-games/bolt-action/general/oathmark-goblin-slaves, ret-radaddel:goblin-slaves]
   - type: cross-manufacturer-ean
     ean: '9781472897527'
-    keys:
-      - legacy-catalog:warlord-games/bolt-action/general/orc-infantry
-      - ret-radaddel:orc-infantry
+    keys: [legacy-catalog:warlord-games/bolt-action/general/orc-infantry, ret-radaddel:orc-infantry]
   - type: multi-code-entity
     manufacturer: osprey-games
-    codes:
-      - '9781472843692'
-      - OSPSGV002
-    keys:
-      - mfr-northstar:15712
-      - mfr-osprey:9781472843692
-      - ret-gamenerdz:/stargrave-rpg-quarantine-37
+    codes: ['9781472843692', OSPSGV002]
+    keys: [mfr-northstar:15712, mfr-osprey:9781472843692, ret-gamenerdz:/stargrave-rpg-quarantine-37]
   - type: multi-code-entity
     manufacturer: osprey-games
-    codes:
-      - '9781472847720'
-      - OSPSGV013
-    keys:
-      - mfr-northstar:16465
-      - mfr-osprey:9781472847720
-      - ret-gamenerdz:/stargrave-rpg-the-last-prospector
+    codes: ['9781472847720', OSPSGV013]
+    keys: [mfr-northstar:16465, mfr-osprey:9781472847720, ret-gamenerdz:/stargrave-rpg-the-last-prospector]
   - type: multi-code-entity
     manufacturer: osprey-games
-    codes:
-      - '9781472856159'
-      - OSPSGV015
-    keys:
-      - mfr-northstar:18290
-      - mfr-osprey:9781472856159
-      - ret-gamenerdz:/stargrave-rpg-dead-or-alive
+    codes: ['9781472856159', OSPSGV015]
+    keys: [mfr-northstar:18290, mfr-osprey:9781472856159, ret-gamenerdz:/stargrave-rpg-dead-or-alive]
   - type: multi-code-entity
     manufacturer: osprey-games
-    codes:
-      - '9781472856203'
-      - OSPSGV014
-    keys:
-      - mfr-northstar:17594
-      - mfr-osprey:9781472856203
-      - ret-gamenerdz:/stargrave-rpg-bold-endeavour
+    codes: ['9781472856203', OSPSGV014]
+    keys: [mfr-northstar:17594, mfr-osprey:9781472856203, ret-gamenerdz:/stargrave-rpg-bold-endeavour]
   - type: multi-code-entity
     manufacturer: osprey-games
-    codes:
-      - '9781472869173'
-      - OSPSGV016
-    keys:
-      - mfr-northstar:19120
-      - mfr-osprey:9781472869173
-      - ret-gamenerdz:/stargrave-rpg-death-vector
+    codes: ['9781472869173', OSPSGV016]
+    keys: [mfr-northstar:19120, mfr-osprey:9781472869173, ret-gamenerdz:/stargrave-rpg-death-vector]
   - type: multi-code-entity
     manufacturer: wargames-atlantic
-    codes:
-      - WAAPW002
-      - WAAPW003
+    codes: [WAAPW002, WAAPW003]
     keys:
       - mfr-northstar:19869
       - mfr-northstar:21043
       - ret-tistaminis:wargames-atlantic-monstrous-mutations
       - ret-tistaminis:wargames-atlantic-sorcerers-spoils
-  - type: unresolved-forced-join
-    key: ret-radaddel:ogor-mawtribes-butcher
-    target: games-workshop/99120213044
+  - {type: unresolved-forced-join, key: ret-radaddel:ogor-mawtribes-butcher, target: games-workshop/99120213044}
   - type: ean-mismatch
     entity: cmon/CMNSIF107
     chosen: '0889696005625'
     assertions:
       - ean: '0889696005625'
-        sources:
-          - mfr-cmon-play
+        sources: [mfr-cmon-play]
       - ean: '0889696013361'
-        sources:
-          - legacy-catalog
+        sources: [legacy-catalog]
   - type: ean-mismatch
     entity: cmon/CMNSIF108
     chosen: '0889696005632'
     assertions:
       - ean: '0889696005632'
-        sources:
-          - mfr-cmon-play
+        sources: [mfr-cmon-play]
       - ean: '0889696013378'
-        sources:
-          - legacy-catalog
+        sources: [legacy-catalog]
   - type: ean-mismatch
     entity: cmon/CMNSIF111
     chosen: '0889696010933'
     assertions:
       - ean: '0889696010933'
-        sources:
-          - mfr-cmon-play
+        sources: [mfr-cmon-play]
       - ean: '0889696013828'
-        sources:
-          - legacy-catalog
+        sources: [legacy-catalog]
   - type: ean-mismatch
     entity: cmon/CMNSIF512
     chosen: '0889696009920'
     assertions:
       - ean: '0889696009920'
-        sources:
-          - mfr-cmon-play
+        sources: [mfr-cmon-play]
       - ean: '0889696011404'
-        sources:
-          - ret-gamenerdz
+        sources: [ret-gamenerdz]
   - type: ean-mismatch
     entity: cmon/CMNSIF606
     chosen: '0889696010995'
     assertions:
       - ean: '0889696010995'
-        sources:
-          - mfr-cmon-play
+        sources: [mfr-cmon-play]
       - ean: '0889696012395'
-        sources:
-          - legacy-catalog
+        sources: [legacy-catalog]
   - type: ean-mismatch
     entity: cmon/CMNSIF608
     chosen: '0889696011206'
     assertions:
       - ean: '0889696011206'
-        sources:
-          - mfr-cmon-play
+        sources: [mfr-cmon-play]
       - ean: '0889696013279'
-        sources:
-          - legacy-catalog
+        sources: [legacy-catalog]
   - type: ean-mismatch
     entity: cmon/CMNSIF804
     chosen: '0889696010100'
     assertions:
       - ean: '0889696010100'
-        sources:
-          - mfr-cmon-play
+        sources: [mfr-cmon-play]
       - ean: '0889696013293'
-        sources:
-          - legacy-catalog
+        sources: [legacy-catalog]
   - type: ean-mismatch
     entity: cmon/CMNSIF811
     chosen: '0889696010247'
     assertions:
       - ean: '0889696010247'
-        sources:
-          - mfr-cmon-play
+        sources: [mfr-cmon-play]
       - ean: '0889696012449'
-        sources:
-          - legacy-catalog
+        sources: [legacy-catalog]
   - type: ean-mismatch
     entity: cmon/CMNSIF813
     chosen: '0889696012951'
     assertions:
       - ean: '0889696012951'
-        sources:
-          - mfr-cmon-play
+        sources: [mfr-cmon-play]
       - ean: '0889696014139'
-        sources:
-          - legacy-catalog
+        sources: [legacy-catalog]
   - type: ean-mismatch
     entity: cmon/CMNSIF903
     chosen: '0889696011237'
     assertions:
       - ean: '0889696011237'
-        sources:
-          - mfr-cmon-play
+        sources: [mfr-cmon-play]
       - ean: '0889696013798'
-        sources:
-          - legacy-catalog
+        sources: [legacy-catalog]
   - type: ean-mismatch
     entity: cmon/CMNSIF908
     chosen: '0889696012104'
     assertions:
       - ean: '0889696012104'
-        sources:
-          - mfr-cmon-play
+        sources: [mfr-cmon-play]
       - ean: '0889696013897'
-        sources:
-          - legacy-catalog
+        sources: [legacy-catalog]
   - type: ean-mismatch
     entity: games-workshop/99120213047
     chosen: '5011921267149'
     assertions:
       - ean: '5011921266906'
-        sources:
-          - mfr-gw-trade
-          - ret-gamenerdz
-          - ret-goblingaming
-          - ret-radaddel
-          - ret-tistaminis
+        sources: [mfr-gw-trade, ret-gamenerdz, ret-goblingaming, ret-radaddel, ret-tistaminis]
       - ean: '5011921267149'
-        sources:
-          - mfr-gw-trade
-          - ret-gamenerdz
-          - ret-goblingaming
-          - ret-radaddel
-          - ret-tistaminis
+        sources: [mfr-gw-trade, ret-gamenerdz, ret-goblingaming, ret-radaddel, ret-tistaminis]
   - type: ean-mismatch
     entity: warlord-games/WGB-LSS-04
     chosen: '0602008465203'
     assertions:
       - ean: '0602008465203'
-        sources:
-          - ret-tistaminis
+        sources: [ret-tistaminis]
       - ean: '5060200846520'
-        sources:
-          - mfr-warlord-store
+        sources: [mfr-warlord-store]
   - type: ean-mismatch
     entity: warlord-games/WGB-RI-05
     chosen: '5060393701118'
     assertions:
       - ean: '5060393700760'
-        sources:
-          - mfr-warlord-store
+        sources: [mfr-warlord-store]
       - ean: '5060393701118'
-        sources:
-          - legacy-catalog
-          - ret-radaddel
+        sources: [legacy-catalog, ret-radaddel]
   - type: ean-shared
     ean: '9781472897503'
-    entities:
-      - north-star-military-figures/OAKP103
-      - osprey-games/dwarf-light-infantry
+    entities: [north-star-military-figures/OAKP103, osprey-games/dwarf-light-infantry]
   - type: ean-shared
     ean: '9781472897459'
-    entities:
-      - north-star-military-figures/OAKP202
-      - osprey-games/goblin-wolf-riders
+    entities: [north-star-military-figures/OAKP202, osprey-games/goblin-wolf-riders]
   - type: ean-shared
     ean: '9781472897510'
-    entities:
-      - north-star-military-figures/OAKP203
-      - osprey-games/goblin-slaves
+    entities: [north-star-military-figures/OAKP203, osprey-games/goblin-slaves]
   - type: ean-shared
     ean: '9781472897527'
-    entities:
-      - north-star-military-figures/OAKP204
-      - osprey-games/orc-infantry
+    entities: [north-star-military-figures/OAKP204, osprey-games/orc-infantry]
   - type: ean-shared
     ean: '9781472897732'
-    entities:
-      - north-star-military-figures/OAKP303
-      - osprey-games/elf-cavalry
+    entities: [north-star-military-figures/OAKP303, osprey-games/elf-cavalry]
   - type: ean-shared
     ean: '5060917994705'
-    entities:
-      - wargames-atlantic/british-bolt-action-dice-bag
-      - warlord-games/408901001
+    entities: [wargames-atlantic/british-bolt-action-dice-bag, warlord-games/408901001]

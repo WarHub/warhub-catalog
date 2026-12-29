@@ -90,6 +90,29 @@ public class YamlTests
         Assert.Equal(["x"], boxes[1].Codes!);
     }
 
+    [Fact]
+    public void A_dense_file_has_short_lists_and_maps_on_one_line()
+    {
+        const string Dense = """
+            codes: ['a, b', '1', 'x: y', http://a.b/c, '{', '-', '', it's, ':e', 'a?b']
+            notes: {it's: a, 'a,b': '[', c: d}
+            boxes:
+              - {name: one}
+              - name: two
+                codes: [q]
+            long:
+              - aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+              - bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+            lines: ["1\n2"]
+
+            """;
+        var value = Yaml.Parse<JsonNode>(Dense, "f");
+        Assert.Equal(Dense, Yaml.Write(value, dense: true));
+        Assert.True(JsonNode.DeepEquals(value, Yaml.Parse<JsonNode>(Yaml.Write(value), "f")));
+        Assert.Equal("a: 1\nb: {c: 1.5, d: true}\n", Yaml.Write(new { A = 1, B = new { C = 1.50m, D = true } }, dense: true)); // the file itself is never one line
+        Assert.Equal("a: 1\n", Yaml.Write(new { A = 1 }, dense: true));
+    }
+
     // The right side is what PyYAML writes, with number-like texts quoted for readers of YAML 1.2 as well.
     [Theory]
     [InlineData("plain text", "plain text")]

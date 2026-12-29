@@ -29,9 +29,10 @@ public static class Yaml
     }
 
     /// <summary><paramref name="header"/> is written above the data, each of its lines as a comment.</summary>
-    public static string Write<T>(T value, string? header = null)
+    /// <param name="dense">Short lists and maps stand on one line.</param>
+    public static string Write<T>(T value, string? header = null, bool dense = false)
     {
-        var data = YamlWriter.Write(JsonSerializer.SerializeToUtf8Bytes(value, Json.Strict));
+        var data = YamlWriter.Write(JsonSerializer.SerializeToUtf8Bytes(value, Json.Strict), dense);
         return header is null ? data : string.Concat(header.Split('\n').Select(line => $"# {line}".TrimEnd() + "\n")) + data;
     }
 }

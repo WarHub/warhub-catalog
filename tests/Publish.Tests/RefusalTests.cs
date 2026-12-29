@@ -48,10 +48,6 @@ public class RefusalTests
         ["an old paint that does not know its new one"] = (Sample.WithPaint("oldtone/ash", paint => paint with { SupersededBy = null }),
             [$"{Brightone}: brightone/ash-grey: no paint oldtone/ash names it in supersededBy"]),
         ["a paint after itself"] = (Sample.WithPaint("vale/moss", paint => paint with { Supersedes = ["vale/moss"], SupersededBy = "vale/moss" }), [$"{Vale}: vale/moss: it supersedes itself"]),
-        ["set contents cut short"] = (Sample.Inputs with { SetContents = Sample.Inputs.SetContents.ToDictionary(file => file.Key, file => file.Value with { Counts = file.Value.Counts with { Sets = 4 } }, StringComparer.Ordinal) },
-            ["data/catalog/set-contents/acme.yaml: its counts are not those of what it holds: 3 sets, 9 refs, 7 members, 2 unresolved, 1 quantified"]),
-        ["a quantity lost from set contents"] = (Sample.Inputs with { SetContents = Sample.Inputs.SetContents.ToDictionary(file => file.Key, file => file.Value with { Counts = file.Value.Counts with { Quantified = 2 } }, StringComparer.Ordinal) },
-            ["data/catalog/set-contents/acme.yaml: its counts are not those of what it holds: 3 sets, 9 refs, 7 members, 2 unresolved, 1 quantified"]),
         ["values that no schema allows"] = (Sample.WithPaint("vale/moss", paint => paint with { Name = "", Details = paint.Details with { Hex = "#XYZ" } }),
         [
             "dist/paints.json: /paints/3/hex: The string value is not a match for the indicated regular expression",

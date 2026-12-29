@@ -1,7 +1,6 @@
 # Hand-authored: how the names and codes that a paint set's page prints are read. No command writes
-# this file. `warhub products` and `warhub paints` read it when they work out what is in the boxes
-# (data/catalog/set-contents/). An entry is worth nothing without the evidence beside it, so state it
-# in a comment.
+# this file. `warhub publish` reads it when it works out which paints are in the boxes. An entry is worth
+# nothing without the evidence beside it, so state it in a comment.
 
 # Which paint a bare name means, where a maker has several of one name: the first rule whose `nameMatches` fits the
 # box's name and whose `codeMatches` its whole code. Of those paints only the ones count that `potsMl` names, by their
@@ -118,8 +117,8 @@ printed:
 # What a manufacturer misprinted in its OWN list: {product id: {printed code or name: real code}}, or
 # the paint's name where the maker gives it no code. A correction is stated by a person, never
 # derived, and it holds for its one box: the same string can be a slip in one box and a real code in
-# another. The product's `contents` keeps what the maker printed, and the member in
-# data/catalog/set-contents/ carries the correction as `resolvedBy: correction`.
+# another. The product's `contents` keeps what the maker printed, and the member that is published
+# carries the correction as `resolvedBy: correction`.
 setRefs:
   # Games Workshop's shop named the paints of its bundles by hand (arc-gw-webstore-sets). Where GW has one paint only
   # that a misspelt name can mean, it is that paint.

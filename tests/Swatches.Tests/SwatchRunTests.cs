@@ -222,10 +222,11 @@ public sealed class SwatchRunTests : IDisposable
     {
         shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "#123456")}", $"name: Varnish, productCode: A2, colourless: true, {Details("Base", "")}");
         shop.Write("evidence/products/mfr-acme/observations.jsonl", """
-            {"archived":false,"extractor":"x","firstSeen":"2026-01-01","hints":{"hex":"#aabbcc"},"key":"mfr-acme:1","lastSeen":"2026-01-01","missStreak":0,"name":"One","sku":"A1","url":"http://maker.test/1"}
-            {"archived":false,"extractor":"x","firstSeen":"2026-01-01","hints":{"hex":"#aabbcc"},"key":"mfr-acme:2","lastSeen":"2026-01-01","missStreak":0,"name":"Varnish","sku":"A2"}
-            {"archived":false,"extractor":"x","firstSeen":"2026-01-01","hints":{"hex":"#aabbcc"},"key":"mfr-acme:3","lastSeen":"2026-01-01","missStreak":0,"name":"Set","sku":"A3"}
-            {"archived":false,"extractor":"x","firstSeen":"2026-01-01","hints":{},"key":"mfr-acme:4","lastSeen":"2026-01-01","missStreak":0,"name":"Tin","sku":"A4"}
+            {"source":"mfr-acme","lastRead":"2026-01-01","extractor":"x"}
+            {"id":"1","name":"One","sku":"A1","url":"http://maker.test/1","hints":{"hex":"#aabbcc"},"firstSeen":"2026-01-01"}
+            {"id":"2","name":"Varnish","sku":"A2","hints":{"hex":"#aabbcc"},"firstSeen":"2026-01-01"}
+            {"id":"3","name":"Set","sku":"A3","hints":{"hex":"#aabbcc"},"firstSeen":"2026-01-01"}
+            {"id":"4","name":"Tin","sku":"A4","hints":{},"firstSeen":"2026-01-01"}
 
             """);
         Charts("{id: list, type: stated, source: mfr-acme}");
@@ -276,8 +277,8 @@ public sealed class SwatchRunTests : IDisposable
     public async Task A_colour_stated_without_a_code_is_that_of_the_paint_which_the_harvest_found_on_the_page()
     {
         shop.WriteBrand("acme", $"name: One, {Details("Base", "")}", $"name: Two, {Details("Inks", "")}", $"name: Three, {Details("Base", "")}", $"name: Four, {Details("Base", "")}");
-        static string Row(int id, string name) => $$"""{"archived":false,"extractor":"x","firstSeen":"2026-01-01","hints":{"hex":"#aabbcc"},"key":"mfr-acme:{{id}}","lastSeen":"2026-01-01","missStreak":0,"name":"{{name}}","url":"http://maker.test/{{id}}"}""" + "\n";
-        shop.Write("evidence/products/mfr-acme/observations.jsonl", Row(1, "RANGE: ONE") + Row(2, "RANGE: TWO") + Row(3, "RANGE: BOTH") + Row(4, "SET"));
+        static string Row(int id, string name) => $$"""{"id":"{{id}}","name":"{{name}}","url":"http://maker.test/{{id}}","hints":{"hex":"#aabbcc"},"firstSeen":"2026-01-01"}""" + "\n";
+        shop.Write("evidence/products/mfr-acme/observations.jsonl", """{"source":"mfr-acme","lastRead":"2026-01-01","extractor":"x"}""" + "\n" + Row(1, "RANGE: ONE") + Row(2, "RANGE: TWO") + Row(3, "RANGE: BOTH") + Row(4, "SET"));
         shop.Write("paints/harvest/acme.yaml", """
             acme:
               enrich: {One|Base: {sourceUrl: 'http://maker.test/1'}, Two|Inks: {sourceUrl: 'http://maker.test/2'}}

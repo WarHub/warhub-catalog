@@ -52,7 +52,7 @@ public static partial class SourceRules
                 if (sheet.Header?.FirstOrDefault(cell => BarcodeColumn().IsMatch(cell)) is { } column)
                     yield return Fault($"nothing reads the sheet '{title}', which has the column '{column}'. It needs a kind in src/Acquire/GamesWorkshop/SheetKind.cs");
 
-            Problem Fault(string message) => new($"data/{DataFolder.EvidenceFile("mfr-gw-trade", "inventory.yaml")}", null, $"{file.FileName}: {message}");
+            Problem Fault(string message) => new($"data/{DataFolder.EvidencePath("mfr-gw-trade", "inventory.yaml")}", null, $"{file.FileName}: {message}");
         }
     }
 

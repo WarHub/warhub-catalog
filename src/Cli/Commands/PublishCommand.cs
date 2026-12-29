@@ -32,7 +32,7 @@ internal static class PublishCommand
                 PageBaseUrl = result.GetValue(page)?.TrimEnd('/'),
             };
 
-            var dist = Publisher.Run(PublishInputs.From(new DataFolder(source)), provenance);
+            var dist = Publisher.Run(ReleaseInputs.Of(new(source), new()), provenance);
             var output = new OutputFiles(result.GetRequiredValue(folder).FullName);
             foreach (var file in dist.Files) output.Bytes(file.Path, file.Content);
             // A game or brand that is gone leaves no file behind.

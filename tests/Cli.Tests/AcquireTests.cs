@@ -30,8 +30,8 @@ public sealed class AcquireTests : IDisposable
     public void A_group_is_read_from_a_recording_and_handed_on()
     {
         Assert.Equal(0, repository.Warhub("acquire --group R --replay @tape --record @asked --artifact @part").Code);
-        Assert.Contains("\"key\":\"net:tank\"", repository.Read(Rows), StringComparison.Ordinal);
-        Assert.Contains($"last_run_date: '{SmallCatalog.Day}'", repository.Read(Cursor), StringComparison.Ordinal);
+        Assert.StartsWith($$"""{"source":"net","lastRead":"{{SmallCatalog.Day}}",""", repository.Read(Rows), StringComparison.Ordinal);
+        Assert.Contains("\n{\"id\":\"tank\"", repository.Read(Rows), StringComparison.Ordinal);
         Assert.Equal(3, File.ReadLines(repository.Beside("asked/net/exchanges.jsonl")).Count());
         foreach (var file in (string[])[Rows, Cursor, Health]) Assert.Equal(repository.Read(file), File.ReadAllText(repository.Beside($"part/{file}")));
         Assert.False(Path.Exists(repository.Beside("part/catalog")));
@@ -84,10 +84,10 @@ public sealed class AcquireTests : IDisposable
     [Fact]
     public void A_failed_source_is_handed_on_too()
     {
-        repository.Write(Cursor, "last_run_date: '2026-01-01'\n");
+        repository.Write(Cursor, "pages: '2026-01-01'\n");
         repository.Delete("../tape/net/bodies/end");
         Assert.Equal(1, repository.Warhub("acquire --source net --budget 0 --replay @tape --artifact @part").Code);
-        Assert.Equal("last_run_date: '2026-01-01'\n", repository.Read($"../part/{Cursor}"));
+        Assert.Equal("pages: '2026-01-01'\n", repository.Read($"../part/{Cursor}"));
         Assert.Contains("error", repository.Read($"../part/{Health}"), StringComparison.Ordinal);
     }
 }

@@ -10,8 +10,8 @@ silence it.
 ## How to go about it
 
 1. Look at what the sources say. Search `data/evidence/products/*/observations.jsonl` for the code, the
-   barcode or the name. Each line is a row. Its `key`, such as `mfr-ttcombat:100-inner-sleeves`, is the name
-   that a decision calls it by. A product is called by its id, `<maker>/<code>`.
+   barcode or the name. Each line but the first is a row. A decision calls it by its key, the source and the
+   row's `id`: `mfr-ttcombat:100-inner-sleeves`. A product is called by its id, `<maker>/<code>`.
 2. Say in advance what the entry will change: which records, barcodes and remarks.
 3. Write the entry, and the evidence for it in a comment beside it. An entry without evidence is worth
    nothing to the next person.
@@ -169,7 +169,8 @@ read again. If no shop lists it, a new source has to: see [the README](../README
 ## Boxed sets of paints
 
 All three are parts of [data/catalog/set-refs.yaml](../data/catalog/set-refs.yaml). They mend what stands under
-`unresolved` in `data/catalog/set-contents/`. Run `warhub paints` after a change.
+`unresolved` in the published `set-contents.json`. To see it after a change, run `warhub publish` and read
+`dist/set-contents.json`.
 
 ### The maker misprinted a code or name in the list of the box
 

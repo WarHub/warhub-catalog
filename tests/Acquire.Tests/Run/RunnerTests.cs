@@ -8,8 +8,9 @@ public class RunnerTests
     private static readonly DateOnly Today = new(2026, 3, 10);
 
     private const string Stored = """
-        {"archived":false,"extractor":"lines@1","firstSeen":"2026-01-01","hints":{},"key":"shop:a","lastSeen":"2026-03-01","missStreak":0,"name":"A"}
-        {"archived":false,"extractor":"lines@1","firstSeen":"2026-01-01","hints":{},"key":"shop:b","lastSeen":"2026-03-01","missStreak":0,"name":"B"}
+        {"source":"shop","lastRead":"2026-03-01","extractor":"lines@1","lastFullCount":2}
+        {"id":"a","name":"A","firstSeen":"2026-01-01"}
+        {"id":"b","name":"B","firstSeen":"2026-01-01"}
 
         """;
 
@@ -54,7 +55,7 @@ public class RunnerTests
     {
         using var folder = new TestFolder(SourceNamed("shop", more), "{id: zoo, kind: retailer, strategy: lines, baseUrl: 'https://shop.test/zoo'}");
         folder.Write("evidence/products/shop/observations.jsonl", Stored);
-        folder.Write("evidence/products/shop/cursor.yaml", "{page: 1, last_good_count: 2, last_run_date: '2026-03-01'}\n");
+        folder.Write("evidence/products/shop/cursor.yaml", "{page: 1}\n");
         var site = new Site(new Map<string> { ["/list"] = list, ["/robots.txt"] = robots });
 
         var (code, health) = await Run(folder, site, minutes is null ? null : TimeSpan.FromMinutes(minutes.Value), "shop");
@@ -93,7 +94,7 @@ public class RunnerTests
 
         Assert.Equal(0, exit);
         Assert.Equal([("shop:a", "A", 1), ("shop:c", "c of line 0", 0)], folder.Data.Evidence("shop").Select(row => (row.Key, row.Name, row.MissStreak)));
-        Assert.Equal("last_good_count: 1\nlast_run_date: '2026-03-10'\npage: 3\n", folder.Read("evidence/products/shop/cursor.yaml"));
+        Assert.Equal((new EvidenceHead("shop", Today, "lines@1", 1), "page: 3\n"), (folder.Data.LastReading("shop"), folder.Read("evidence/products/shop/cursor.yaml")));
         var entry = Assert.Single(health).Value; // a source that we no longer have is gone
         Assert.Equal((1, 1, Today, true), (entry.Observations, entry.MarkedMissed, entry.LastRead, entry.FullSweep));
         Assert.Equal("excluded_keys=1, excluded_retracted=1, robots_crawl_delay_applied=180.5", Health.Counts(entry));
@@ -103,19 +104,21 @@ public class RunnerTests
     public async Task A_part_of_the_list_does_not_say_how_long_it_is()
     {
         using var folder = new TestFolder(SourceNamed("shop"));
-        folder.Write("evidence/products/shop/cursor.yaml", "last_good_count: 7\n");
+        folder.Write("evidence/products/shop/observations.jsonl", Stored);
+        folder.Write("evidence/products/shop/cursor.yaml", "page: 2\n");
         var data = folder.Data;
-        var part = Lines with { Read = async (run, stop) => await Lines.Read(run, stop) with { Full = false } };
+        var part = Lines with { Read = async (run, stop) => await Lines.Read(run, stop) with { Full = false, Cursor = null } };
         var site = new Site(new Map<string> { ["/list"] = "a" });
         await Runner.Run(data, [ErrandOf(data, "shop", part)], new(Today, _ => site) { Waits = false }, TimeProvider.System, TextWriter.Null, TestContext.Current.CancellationToken);
-        Assert.Equal(7, folder.Data.Cursor<RunNotes>("shop").LastGoodCount);
+        Assert.Equal((Today, 2), (folder.Data.LastReading("shop")!.LastRead, folder.Data.LastReading("shop")!.LastFullCount));
+        Assert.Null(folder.Read("evidence/products/shop/cursor.yaml")); // a reader without notes leaves none
     }
 
     [Fact]
     public async Task A_row_that_goes_because_its_page_was_misread_is_counted()
     {
         using var folder = new TestFolder(SourceNamed("shop"));
-        folder.Write("evidence/products/shop/observations.jsonl", Stored.Replace("\"hints\":{},\"key\":\"shop:b\"", "\"hints\":{\"archiveTimestamp\":\"2014\"},\"key\":\"shop:b\"", StringComparison.Ordinal));
+        folder.Write("evidence/products/shop/observations.jsonl", Stored.Replace("\"name\":\"B\"", "\"name\":\"B\",\"hints\":{\"archiveTimestamp\":\"2014\"}", StringComparison.Ordinal));
         var data = folder.Data;
         var archive = Lines with { Read = (_, _) => Task.FromResult(new Sweep([], Full: false) { Misread = new Map<string> { ["b"] = "2014" } }) };
         await Runner.Run(data, [ErrandOf(data, "shop", archive)], new(Today, _ => new Site(new Map<string>())) { Waits = false }, TimeProvider.System, TextWriter.Null, TestContext.Current.CancellationToken);

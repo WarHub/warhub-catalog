@@ -2,20 +2,13 @@ manufacturer: games-workshop
 products:
   - id: games-workshop/99120231001
     name: Ma Maegran – Chooser of the Mighty
-    manufacturer: games-workshop
     productCode: '99120231001'
-    sku: '99120231001'
     ean: '5011921274611'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: sons-of-behemat
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-09-30'
@@ -32,20 +25,13 @@ products:
       - ret-tistaminis:sons-of-behemat-ma-maegran-chooser-of-the-mighty-pre-order
   - id: games-workshop/99120231002
     name: Boss-stompers
-    manufacturer: games-workshop
     productCode: '99120231002'
-    sku: '99120231002'
     ean: '5011921274628'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: sons-of-behemat
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-09-30'
@@ -61,331 +47,193 @@ products:
       - ret-radaddel:sons-of-behemat-boss-stompers
   - id: games-workshop/99120231005
     name: Mancrusher Gargant
-    manufacturer: games-workshop
     productCode: '99120231005'
-    sku: '99120231005'
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: sons-of-behemat
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-09-30'
     priceGbp: 49.0
     url: https://www.warhammer.com/en-GB/shop/sons-of-behemat-mancrusher-gargant-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299063_MancrusherGargantsSingle02.jpg
-    evidence:
-      - mfr-gw-algolia:P-259009-99120231005
+    evidence: [mfr-gw-algolia:P-259009-99120231005]
   - id: games-workshop/99120299001
     name: Warhammer Siege Tower
-    manufacturer: games-workshop
     productCode: '99120299001'
-    sku: '99120299001'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 25.5
     url: https://web.archive.org/web/20141225042518/http://www.games-workshop.com:80/en-GB/Warhammer-Siege-Tower
-    evidence:
-      - arc-gw-webstore:/en-GB/Warhammer-Siege-Tower
+    evidence: [arc-gw-webstore:/en-GB/Warhammer-Siege-Tower]
   - id: games-workshop/99120299011
     name: Aleguzzler Gargant
-    manufacturer: games-workshop
     productCode: '99120299011'
-    sku: '99120299011'
     supersededBy: games-workshop/99120299043
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: classified
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: classified, category: code}
     status: discontinued
     firstSeen: '2026-07-13'
     priceGbp: 32.5
     url: https://web.archive.org/web/20160422212932/https://www.games-workshop.com/en-GB/Aleguzzler-Gargant
-    evidence:
-      - arc-gw-webstore:/en-GB/Aleguzzler-Gargant
-      - arc-gw-webstore:/en-GB/Chaos-Gargant
-      - arc-gw-webstore:/en-GB/Giant
+    evidence: [arc-gw-webstore:/en-GB/Aleguzzler-Gargant, arc-gw-webstore:/en-GB/Chaos-Gargant, arc-gw-webstore:/en-GB/Giant]
   - id: games-workshop/99120299017
     name: Dragon Wings
-    manufacturer: games-workshop
     productCode: '99120299017'
-    sku: '99120299017'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-12'
     priceGbp: 6.5
     url: https://web.archive.org/web/20150512010159/http://www.games-workshop.com:80/en-GB/Dragon-Wings
-    evidence:
-      - arc-gw-webstore:/en-GB/Dragon-Wings
+    evidence: [arc-gw-webstore:/en-GB/Dragon-Wings]
   - id: games-workshop/99120299018
     name: Dreadstone Blight
-    manufacturer: games-workshop
     productCode: '99120299018'
-    sku: '99120299018'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-12'
     priceGbp: 20.0
     url: https://web.archive.org/web/20140414033518/http://www.games-workshop.com:80/en-GB/Dreadstone-Blight
-    evidence:
-      - arc-gw-webstore:/en-GB/Dreadstone-Blight
+    evidence: [arc-gw-webstore:/en-GB/Dreadstone-Blight]
   - id: games-workshop/99120299019
     name: Witchfate Tor. Tower of Sorcery
-    manufacturer: games-workshop
     productCode: '99120299019'
-    sku: '99120299019'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 50.0
     url: https://web.archive.org/web/20140414034541/http://www.games-workshop.com:80/en-GB/Witchfate-Tor-Tower-of-Sorcery
-    evidence:
-      - arc-gw-webstore:/en-GB/Witchfate-Tor-Tower-of-Sorcery
+    evidence: [arc-gw-webstore:/en-GB/Witchfate-Tor-Tower-of-Sorcery]
   - id: games-workshop/99120299020
     name: Magewrath Throne and Balewind Vortex
-    manufacturer: games-workshop
     productCode: '99120299020'
-    sku: '99120299020'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 25.0
     url: https://web.archive.org/web/20140414033807/http://www.games-workshop.com:80/en-GB/Magewrath-Throne-and-Balewind-Vortex
-    evidence:
-      - arc-gw-webstore:/en-GB/Magewrath-Throne-and-Balewind-Vortex
+    evidence: [arc-gw-webstore:/en-GB/Magewrath-Throne-and-Balewind-Vortex]
   - id: games-workshop/99120299021
     name: Dreadfire Portal and Eternity Stair
-    manufacturer: games-workshop
     productCode: '99120299021'
-    sku: '99120299021'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-12'
     priceGbp: 25.0
     url: https://web.archive.org/web/20140529015306/http://www.games-workshop.com:80/en-GB/Dreadfire-Portal-and-Eternity-Stair
-    evidence:
-      - arc-gw-webstore:/en-GB/Dreadfire-Portal-and-Eternity-Stair
+    evidence: [arc-gw-webstore:/en-GB/Dreadfire-Portal-and-Eternity-Stair]
   - id: games-workshop/99120299022
     name: Chimera
-    manufacturer: games-workshop
     productCode: '99120299022'
-    sku: '99120299022'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-11-21'
     priceGbp: 25.5
     url: https://web.archive.org/web/20140424065409/http://www.games-workshop.com:80/en-GB/Chimera
-    evidence:
-      - arc-gw-webstore:/en-GB/Chimera
+    evidence: [arc-gw-webstore:/en-GB/Chimera]
   - id: games-workshop/99120299023
     name: Garden of Morr
-    manufacturer: games-workshop
     productCode: '99120299023'
-    sku: '99120299023'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 30.0
     url: https://web.archive.org/web/20140414033548/http://www.games-workshop.com:80/en-GB/Garden-of-Morr
-    evidence:
-      - arc-gw-webstore:/en-GB/Garden-of-Morr
+    evidence: [arc-gw-webstore:/en-GB/Garden-of-Morr]
   - id: games-workshop/99120299025
     name: Deathknell Watch
-    manufacturer: games-workshop
     productCode: '99120299025'
-    sku: '99120299025'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-12'
     priceGbp: 20.0
     url: https://web.archive.org/web/20140414033503/http://www.games-workshop.com:80/en-GB/Deathknell-Watch
-    evidence:
-      - arc-gw-webstore:/en-GB/Deathknell-Watch
+    evidence: [arc-gw-webstore:/en-GB/Deathknell-Watch]
   - id: games-workshop/99120299026
     name: Baleful Realmgates
-    manufacturer: games-workshop
     productCode: '99120299026'
-    sku: '99120299026'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 37.5
     url: https://web.archive.org/web/20191021050037/https://www.games-workshop.com/en-GB/Baleful-Realmgates?_requestid=2879307
-    evidence:
-      - arc-gw-webstore:/en-GB/Baleful-Realmgates
+    evidence: [arc-gw-webstore:/en-GB/Baleful-Realmgates]
   - id: games-workshop/99120299027
     name: Dragonfate Dais
-    manufacturer: games-workshop
     productCode: '99120299027'
-    sku: '99120299027'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-12'
     priceGbp: 30.0
     url: https://web.archive.org/web/20150803212342/http://www.games-workshop.com:80/en-GB/Dragonfate-Dais
-    evidence:
-      - arc-gw-webstore:/en-GB/Dragonfate-Dais
+    evidence: [arc-gw-webstore:/en-GB/Dragonfate-Dais]
   - id: games-workshop/99120299028
     name: Ophidian Archway
-    manufacturer: games-workshop
     productCode: '99120299028'
-    sku: '99120299028'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 25.0
     url: https://web.archive.org/web/20150720224932/http://www.games-workshop.com:80/en-GB/Ophidian-Archway
-    evidence:
-      - arc-gw-webstore:/en-GB/Ophidian-Archway
+    evidence: [arc-gw-webstore:/en-GB/Ophidian-Archway]
   - id: games-workshop/99120299029
     name: Numinous Occulum
-    manufacturer: games-workshop
     productCode: '99120299029'
-    sku: '99120299029'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 35.0
     url: https://web.archive.org/web/20150803232056/http://www.games-workshop.com:80/en-GB/Numinous-Occulum
-    evidence:
-      - arc-gw-webstore:/en-GB/Numinous-Occulum
+    evidence: [arc-gw-webstore:/en-GB/Numinous-Occulum]
   - id: games-workshop/99120299032
     name: 'Chaos Dreadhold: Crucible'
-    manufacturer: games-workshop
     productCode: '99120299032'
-    sku: '99120299032'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-11-21'
     priceGbp: 60.0
     url: https://web.archive.org/web/20160703180308/https://www.games-workshop.com/en-GB/Chaos-Dreadhold-Crucible
-    evidence:
-      - arc-gw-webstore:/en-GB/Chaos-Dreadhold-Crucible
+    evidence: [arc-gw-webstore:/en-GB/Chaos-Dreadhold-Crucible]
   - id: games-workshop/99120299033
     name: 'AoS: Shattered Dominion: 25 & 32mm Round'
-    manufacturer: games-workshop
     productCode: '99120299033'
-    sku: '99120299033'
     ean: '5011921073115'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: classified
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: classified, category: mapped, role: mapped}
     status: discontinued
     availability: in_stock
     firstSeen: '2026-07-13'
@@ -401,21 +249,13 @@ products:
       - ret-tistaminis:age-of-sigmar-shattered-dominion-25mm-32mm-round-bases
   - id: games-workshop/99120299034
     name: 'AoS: Shattered Dominion: 65 & 40mm Round'
-    manufacturer: games-workshop
     productCode: '99120299034'
-    sku: '99120299034'
     ean: '5011921073122'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: classified
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: classified, category: mapped, role: mapped}
     status: discontinued
     availability: in_stock
     firstSeen: '2026-07-13'
@@ -429,21 +269,13 @@ products:
       - ret-goblingaming:aos-shattered-dominion-65-40mm-round
   - id: games-workshop/99120299035
     name: 'AoS: Shattered Dominion: 60 & 90mm Oval'
-    manufacturer: games-workshop
     productCode: '99120299035'
-    sku: '99120299035'
     ean: '5011921073139'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: classified
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: classified, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
@@ -459,21 +291,13 @@ products:
       - ret-tistaminis:age-of-sigmar-shattered-dominion-60mm-90mm-oval-bases
   - id: games-workshop/99120299036
     name: AoS Shattered Dominion Large Base Detail
-    manufacturer: games-workshop
     productCode: '99120299036'
-    sku: '99120299036'
     ean: '5011921073146'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: classified
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: classified, category: mapped, role: mapped}
     status: discontinued
     availability: in_stock
     firstSeen: '2026-07-13'
@@ -489,59 +313,35 @@ products:
       - ret-tistaminis:age-of-sigmar-shattered-dominion-large-base-detail-kit
   - id: games-workshop/99120299037
     name: Balewind Vortex
-    manufacturer: games-workshop
     productCode: '99120299037'
-    sku: '99120299037'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: classified
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: classified, category: code}
     status: discontinued
     firstSeen: '2026-07-13'
     priceGbp: 10.0
     url: https://web.archive.org/web/20161109040428/https://www.games-workshop.com/en-GB/Balewind-vortex-2016
-    evidence:
-      - arc-gw-webstore:/en-GB/Balewind-vortex-2016
+    evidence: [arc-gw-webstore:/en-GB/Balewind-vortex-2016]
   - id: games-workshop/99120299038
     name: Magewrath Throne
-    manufacturer: games-workshop
     productCode: '99120299038'
-    sku: '99120299038'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 10.0
     url: https://web.archive.org/web/20191022012625/https://www.games-workshop.com/en-GB/Magewrath-throne-2016?_requestid=3299263
-    evidence:
-      - arc-gw-webstore:/en-GB/Magewrath-throne-2016
+    evidence: [arc-gw-webstore:/en-GB/Magewrath-throne-2016]
   - id: games-workshop/99120299039
     name: Age of Sigmar Hero Bases
-    manufacturer: games-workshop
     productCode: '99120299039'
-    sku: '99120299039'
     ean: '5011921079872'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: mapped
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: mapped, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
@@ -556,65 +356,38 @@ products:
       - ret-goblingaming:age-of-sigmar-hero-base-s
   - id: games-workshop/99120299041
     name: Sigmarite Mausoleum
-    manufacturer: games-workshop
     productCode: '99120299041'
-    sku: '99120299041'
     ean: '5011921088430'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: classified
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: classified, category: code}
     status: discontinued
     firstSeen: '2026-07-13'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-sigmarite-mausoleum
-    evidence:
-      - mfr-gw-trade:99120299041
-      - ret-gamenerdz:/warhammer-age-of-sigmar-sigmarite-mausoleum
+    evidence: [mfr-gw-trade:99120299041, ret-gamenerdz:/warhammer-age-of-sigmar-sigmarite-mausoleum]
   - id: games-workshop/99120299043
     name: Aleguzzler Gargant
-    manufacturer: games-workshop
     productCode: '99120299043'
-    sku: '99120299043'
     ean: '5011921090341'
     eanConfidence: confirmed
-    supersedes:
-      - games-workshop/99120299011
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    supersedes: [games-workshop/99120299011]
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 40.0
     url: https://web.archive.org/web/20191122074758/https://www.games-workshop.com/en-GB/Aleguzzler-Gargant-2017
-    evidence:
-      - arc-gw-webstore:/en-GB/Aleguzzler-Gargant-2017
-      - arc-gw-webstore:/en-GB/Chaos-Gargant-2017
-      - mfr-gw-trade:99120299043
+    evidence: [arc-gw-webstore:/en-GB/Aleguzzler-Gargant-2017, arc-gw-webstore:/en-GB/Chaos-Gargant-2017, mfr-gw-trade:99120299043]
   - id: games-workshop/99120299048
     name: 'Age of Sigmar: Azyrite Ruins'
-    manufacturer: games-workshop
     productCode: '99120299048'
-    sku: '99120299048'
     ean: '5011921096701'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     availability: out_of_stock
     firstSeen: '2026-07-13'
@@ -628,40 +401,24 @@ products:
       - ret-tistaminis:warhammer-fantasy-azyrite-ruins
   - id: games-workshop/99120299049
     name: Warscryer Citadel
-    manufacturer: games-workshop
     productCode: '99120299049'
-    sku: '99120299049'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 65.0
     url: https://web.archive.org/web/20180207224300/https://www.games-workshop.com/en-GB/Warscryer-Citadel-2018
-    evidence:
-      - arc-gw-webstore:/en-GB/Warscryer-Citadel-2018
+    evidence: [arc-gw-webstore:/en-GB/Warscryer-Citadel-2018]
   - id: games-workshop/99120299050
     name: Gloomtide Shipwreck
-    manufacturer: games-workshop
     productCode: '99120299050'
-    sku: '99120299050'
     ean: '5011921096862'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: idoneth-deepkin
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -669,10 +426,6 @@ products:
     priceEur: 53.5
     url: https://www.warhammer.com/en-GB/shop/Etheric-Vortex-Gloomtide-Shipwreck-2018
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299050_GloomtideShipwreck01.jpg
-    description: |-
-      When the Idoneth Deepkin go to war, they bring their supernatural sea with them. Ethereal creatures, fish and corals flicker into existence, while features of the seabed manifest themselves eerily on the battlefield. Barnacle-encrusted shipwrecks become havens for aquatic creatures, and shoals of etherfish dart out to protect the Idoneth Deepkin or assail any foes who draw near.
-
-      This multi-part plastic kit contains the components necessary to assemble a Gloomtide Shipwreck. This is an Etheric Vortex scenery piece, which models with the Idoneth Deepkin allegiance have access to. The Shipwreck itself is a sea-dessicated hull, the skeleton of some long-forgotten vessel now home to barnacles, coral and creatures sympathetic to the Idoneth. The model is in 2 pieces, which can be placed separately on the battlefield, or together to form one wrecked hull – each section is encrusted with barnacles, littered with bones and trinkets, and feature ship details such as a broken sextant, a ruined rudder, a lantern and a ship’s bell. Alluding to the wreck’s former life, there are plenty of Sigmarite details, with a figurehead holding a hammer, a twin-tailed comet on the mast and a plaque at the rear. Also included are 6 shoals of sea creatures – these can be added to the wreck as you please, though make excellent additions to the base of any Idoneth Deepkin miniature.
     evidence:
       - arc-gw-webstore:/en-GB/Etheric-Vortex-Gloomtide-Shipwreck-2018
       - legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-order/gloomtide-shipwreck
@@ -683,143 +436,84 @@ products:
       - ret-radaddel:idoneth-deepkin-gloomtide-shipwreck
   - id: games-workshop/99120299051
     name: 'Age of Sigmar: Azyrite Townscape'
-    manufacturer: games-workshop
     productCode: '99120299051'
-    sku: '99120299051'
     ean: '5011921110186'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 32.5
     url: https://web.archive.org/web/20181109201000/https://www.games-workshop.com/en-GB/Age-Of-Sigmar-Azyrite-Townscape-2018
-    evidence:
-      - arc-gw-webstore:/en-GB/Age-Of-Sigmar-Azyrite-Townscape-2018
-      - mfr-gw-trade:99120299051
+    evidence: [arc-gw-webstore:/en-GB/Age-Of-Sigmar-Azyrite-Townscape-2018, mfr-gw-trade:99120299051]
   - id: games-workshop/99120299052
     name: Desolated Township
-    manufacturer: games-workshop
     productCode: '99120299052'
-    sku: '99120299052'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 80.0
     url: https://web.archive.org/web/20181109193200/https://www.games-workshop.com/en-GB/Age-Of-Sigmar-Desolated-Township-2018
-    evidence:
-      - arc-gw-webstore:/en-GB/Age-Of-Sigmar-Desolated-Township-2018
+    evidence: [arc-gw-webstore:/en-GB/Age-Of-Sigmar-Desolated-Township-2018]
   - id: games-workshop/99120299053
     name: 'Dominion of Sigmar: Shattered Temple'
-    manufacturer: games-workshop
     productCode: '99120299053'
-    sku: '99120299053'
     ean: '5011921118458'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120299053
+    evidence: [mfr-gw-trade:99120299053]
   - id: games-workshop/99120299054
     name: 'Dominion of Sigmar: Sigmarite Dais'
-    manufacturer: games-workshop
     productCode: '99120299054'
-    sku: '99120299054'
     ean: '5011921118465'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 40.0
     url: https://web.archive.org/web/20190520130000/https://www.games-workshop.com/en-GB/Dominion-of-Sigmar-Sigmarite-Dais-2019
-    evidence:
-      - arc-gw-webstore:/en-GB/Dominion-of-Sigmar-Sigmarite-Dais-2019
-      - mfr-gw-trade:99120299054
+    evidence: [arc-gw-webstore:/en-GB/Dominion-of-Sigmar-Sigmarite-Dais-2019, mfr-gw-trade:99120299054]
   - id: games-workshop/99120299055
     name: 'Dominion of Sigmar: Hallowed Stormthrone'
-    manufacturer: games-workshop
     productCode: '99120299055'
-    sku: '99120299055'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 60.0
     url: https://web.archive.org/web/20191106082000/https://www.games-workshop.com/en-GB/Dominion-Of-Sigmar-Hallowed-Stormthrone-2019
-    evidence:
-      - arc-gw-webstore:/en-GB/Dominion-Of-Sigmar-Hallowed-Stormthrone-2019
+    evidence: [arc-gw-webstore:/en-GB/Dominion-Of-Sigmar-Hallowed-Stormthrone-2019]
   - id: games-workshop/99120299056
     name: 'Dominion Sigmar: The Enduring Stormvault'
-    manufacturer: games-workshop
     productCode: '99120299056'
-    sku: '99120299056'
     ean: '5011921118489'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 95.0
     url: https://web.archive.org/web/20190519010000/https://www.games-workshop.com/en-GB/Dominion-of-Sigmar-The-Enduring-Stormvault-2019
-    evidence:
-      - arc-gw-webstore:/en-GB/Dominion-of-Sigmar-The-Enduring-Stormvault-2019
-      - mfr-gw-trade:99120299056
+    evidence: [arc-gw-webstore:/en-GB/Dominion-of-Sigmar-The-Enduring-Stormvault-2019, mfr-gw-trade:99120299056]
   - id: games-workshop/99120299057
     name: 'Dominion of Sigmar: Timeworn Ruins'
-    manufacturer: games-workshop
     productCode: '99120299057'
-    sku: '99120299057'
     ean: '5011921119714'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -827,12 +521,6 @@ products:
     priceEur: 53.0
     url: https://www.warhammer.com/en-GB/shop/Dominion-of-Sigmar-Timeworn-Ruins-2019
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299057_CITDoSTimewornRuins01.jpg
-    description: |-
-      The ravages of time and the footfalls of hundreds of rampaging armies have laid waste to many of the God-King’s Stormvaults, though the vengeful spirits of the guardians leashed to them still linger.
-
-      Need some extra scatter terrain for your board? This Dominion of Sigmar set turns any gaming table into a storied battlefield, with a collection of 13 ruins designed to fight over. Abandoned temples, fallen kingdoms – you'll find this set is ideal for creating them all. On their own, they're ideal for providing some additional cover, while combined with the rest of the Dominion of Sigmar range, they're perfect for fleshing out your larger structures and tying them into your gaming boards. A free warscroll, meanwhile, gives this terrain piece it’s own thematic rules.
-
-      This set is supplied in 34 plastic components.
     evidence:
       - arc-gw-webstore:/en-GB/Dominion-of-Sigmar-Timeworn-Ruins-2019
       - legacy-catalog:games-workshop/age-of-sigmar/scenery/dominion-of-sigmar-timeworn-ruins
@@ -844,40 +532,24 @@ products:
       - ret-radaddel:dominion-of-sigmar-timeworn-ruins
   - id: games-workshop/99120299058
     name: 'Dominion of Sigmar: Penumbral Stormvault'
-    manufacturer: games-workshop
     productCode: '99120299058'
-    sku: '99120299058'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 75.0
     url: https://web.archive.org/web/20191108044000/https://www.games-workshop.com/en-GB/Dominion-Of-Sigmar-Penumbral-Stormvault-2019
-    evidence:
-      - arc-gw-webstore:/en-GB/Dominion-Of-Sigmar-Penumbral-Stormvault-2019
+    evidence: [arc-gw-webstore:/en-GB/Dominion-Of-Sigmar-Penumbral-Stormvault-2019]
   - id: games-workshop/99120299059
     name: 'Endless Spells: Hedonites of Slaanesh'
-    manufacturer: games-workshop
     productCode: '99120299059'
-    sku: '99120299059'
     ean: '5011921120192'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: hedonites-of-slaanesh
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -885,16 +557,6 @@ products:
     priceEur: 38.5
     url: https://www.warhammer.com/en-GB/shop/Endless-Spells-Hedonites-of-Slaanesh-2019
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299059_CITDoSHedonitesofSlaaneshEndlessSpells01.jpg
-    description: |-
-      The endless spells of the Hedonites of Slaanesh are sinister sorceries said to have been summoned from the Palace of Slaanesh itself. Possessed of a vindictive sentience and an appetite for torture, woe betide those who try and resist their siren lure…
-
-      These Slaanesh Endless Spells offer diverse and powerful tactical options to your Slaanesh army, designed to slay your foes and offer helpful boons to your own units. This set contains all three Slaanesh Endless Spells:
-
-      - **The Wheels of Excruciation** – a flock of lacerating blades that excel at shredding lightly armoured enemies.
-      - **The Mesmerising Mirror** – a sinister looking glass that can snare units and slike Heroes dead.
-      - **The Dreadful Visage** – a horrifying mask that flays foes, strikes terror into their hearts and emboldens Slaanesh units.
-
-      This set is supplied in 18 plastic components and with 2x 90mm oval bases.
     evidence:
       - arc-gw-webstore:/en-GB/Endless-Spells-Hedonites-of-Slaanesh-2019
       - legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-chaos/endless-spells-hedonites-of-slaanesh
@@ -905,21 +567,13 @@ products:
       - ret-radaddel:hedonites-of-slaanesh-endless-spells
   - id: games-workshop/99120299060
     name: Fane of Slaanesh
-    manufacturer: games-workshop
     productCode: '99120299060'
-    sku: '99120299060'
     ean: '5011921120208'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: hedonites-of-slaanesh
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -927,12 +581,6 @@ products:
     priceEur: 43.0
     url: https://www.warhammer.com/en-GB/shop/Fane-of-Slaanesh-2019
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299060_CITDoSFaneofSlaanesh01.jpg
-    description: |-
-      A Fane of Slaanesh is a focus of worship wrought in precious metal. Around it are laid offerings to the Dark Prince, but in truth it is one of his most exalted greater daemons that peers through. Those whose offerings meet with the creature’s approval are rewarded highly – but those who offend are justly punished.
-
-      Available at no matched play points to all Slaanesh armies in Warhammer Age of Sigmar, the Fane of Slaanesh is a key tactical lynchpin in your army. By sacrificing their life force or their artefact of power, your Heroes can empower themselves, making your Keepers of Secrets, Heralds or any other champions you choose even deadlier. What’s more, summoning Daemons near the Fane of Slaanesh will reward you with depravity points, allowing you to bring even more onto the battlefield.
-
-      This kit is supplied in 10 plastic components.
     evidence:
       - arc-gw-webstore:/en-GB/Fane-of-Slaanesh-2019
       - legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-chaos/fane-of-slaanesh
@@ -943,170 +591,89 @@ products:
       - ret-radaddel:hedonites-of-slaanesh-fane-of-slaanesh
   - id: games-workshop/99120299061
     name: Chimera
-    manufacturer: games-workshop
     productCode: '99120299061'
-    sku: '99120299061'
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-12-23'
     priceGbp: 27.5
     url: https://web.archive.org/web/20190908213001/https://www.games-workshop.com/en-GB/Warcry-Chimera-2019
-    evidence:
-      - arc-gw-webstore:/en-GB/Warcry-Chimera-2019
+    evidence: [arc-gw-webstore:/en-GB/Warcry-Chimera-2019]
   - id: games-workshop/99120299062
     name: 'Sons of Behemat: Mega-Gargant'
-    manufacturer: games-workshop
     productCode: '99120299062'
-    sku: '99120299062'
     ean: '5011921133185'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120299062
+    evidence: [mfr-gw-trade:99120299062]
   - id: games-workshop/99120299063
     name: 'Sons of Behemat: Mancrusher Gargants'
-    manufacturer: games-workshop
     productCode: '99120299063'
-    sku: '99120299063'
     ean: '5011921133901'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-13'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-sons-of-behemat-mancrusher-gargants
-    evidence:
-      - mfr-gw-trade:99120299063
-      - ret-gamenerdz:/warhammer-age-of-sigmar-sons-of-behemat-mancrusher-gargants
+    evidence: [mfr-gw-trade:99120299063, ret-gamenerdz:/warhammer-age-of-sigmar-sons-of-behemat-mancrusher-gargants]
   - id: games-workshop/99120299064
     name: 'Age of Sigmar: Azyrite Shattered Plaza'
-    manufacturer: games-workshop
     productCode: '99120299064'
-    sku: '99120299064'
     ean: '5011921135066'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 45.0
     url: https://web.archive.org/web/20191212060000/https://www.games-workshop.com/en-GB/Age-Of-Sigmar-Azyrite-Shattered-Plaza-2019
-    evidence:
-      - arc-gw-webstore:/en-GB/Age-Of-Sigmar-Azyrite-Shattered-Plaza-2019
-      - mfr-gw-trade:99120299064
+    evidence: [arc-gw-webstore:/en-GB/Age-Of-Sigmar-Azyrite-Shattered-Plaza-2019, mfr-gw-trade:99120299064]
   - id: games-workshop/99120299065
     name: 'Age of Sigmar: Azyrite Ruined Chapel'
-    manufacturer: games-workshop
     productCode: '99120299065'
-    sku: '99120299065'
     ean: '5011921135073'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
     priceGbp: 35.0
     url: https://web.archive.org/web/20191213193000/https://www.games-workshop.com/en-GB/Age-Of-Sigmar-Azyrite-Ruined-Chapel-2019
-    evidence:
-      - arc-gw-webstore:/en-GB/Age-Of-Sigmar-Azyrite-Ruined-Chapel-2019
-      - mfr-gw-trade:99120299065
+    evidence: [arc-gw-webstore:/en-GB/Age-Of-Sigmar-Azyrite-Ruined-Chapel-2019, mfr-gw-trade:99120299065]
   - id: games-workshop/99120299069
     name: 'Broken Realms: Xintil War-Magi'
-    manufacturer: games-workshop
     productCode: '99120299069'
-    sku: '99120299069'
     ean: '5011921146048'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120299069
+    evidence: [mfr-gw-trade:99120299069]
   - id: games-workshop/99120299070
     name: 'Warhammer Age of Sigmar: Malign Sorcery'
-    manufacturer: games-workshop
     productCode: '99120299070'
-    sku: '99120299070'
     ean: '5011921175444'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 54.0
     url: https://www.warhammer.com/en-GB/shop/Malign-Sorcery-Spells-2021
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299070_AoSMalignSorcerySpellsLead.jpg
-    description: |-
-      At the outset of the Soul Wars, Nagash’s cataclysmic Necroquake flooded the Mortal Realms with the powers of the aether. Incantations summoned forth new conjurations of unprecedented power and frightful sentience, though these endless spells were often treacherous, as likely to turn upon their caster as they were to devastate the enemy.
-
-      Endless spells are arcane abominations that can be summoned to the battlefield by your Wizards. From unleashing gnashing, disembodied jaws to devour your foes to raising prismatic barricades to protect your flanks, the addition of endless spells introduces a deadly new dimension to your games and offers a number of nuanced strategic options.
-
-      **This set includes the following 13 endless spells, comprising 17 push fit miniatures, each supplied with their own base:**
-
-      - 1x Purple Sun of Shyish
-      - 1x Ravenak’s Gnashing Jaws
-      - 1x Suffocating Gravetide
-      - 1x Quicksilver Swords
-      - 1x Aethervoid Pendulum
-      - 1x Chronomantic Cogs
-      - 1x Burning Head
-      - 1x Malevolent Maelstrom
-      - 1x Prismatic Palisade
-      - 1x Emerald Lifeswarm
-      - 1x Umbral Spellportal \(2 miniatures are used to represent this endless spell\)
-      - 1x Soulsnare Shackles \(3 miniatures are used to represent this endless spell\)
-      - 1x Geminids of Uhl-Ghysh \(2 miniatures are used to represent this endless spell\)
-
-      These miniatures are supplied unpainted and require assembly – we recommend using Citadel Plastic Glue and Citadel paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/gaming-rules/warhammer-age-of-sigmar-malign-sorcery
       - mfr-gw-algolia:prod4700207-99120299070
@@ -1114,39 +681,18 @@ products:
       - ret-goblingaming:malign-sorcery-en
   - id: games-workshop/99120299071
     name: 'Warhammer Age of Sigmar: Forbidden Power'
-    manufacturer: games-workshop
     productCode: '99120299071'
-    sku: '99120299071'
     ean: '5011921159857'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: out_of_stock
     firstSeen: '2026-07-07'
     priceGbp: 33.5
     url: https://www.warhammer.com/en-GB/shop/Forbidden-Power-Spells-2021
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299071_AoSForbiddenPowerSpellsLead.jpg
-    description: |-
-      At the outset of the Soul Wars, Nagash’s cataclysmic Necroquake flooded the Mortal Realms with the powers of the aether. Incantations summoned forth new conjurations of unprecedented power and frightful sentience, though these endless spells were often treacherous, as likely to turn upon their caster as they were to devastate the enemy.
-
-      Endless spells are arcane abominations that can be summoned to the battlefield by your Wizards. Those found in Forbidden Power channel the deathly magic of Shyish to terrify and manipulate the life force of mortals and immortal alike – or even carry troops into battle aboard a spectral boat!
-
-      **This set includes the following 4 endless spells, comprising 6 miniatures, each supplied with their own base:**
-
-      1x Horrorghasts
-      1x Lauchon the Soulseeker
-      1x Shards of Valagharr \(2 miniatures are used to represent this endless spell\)
-      1x The Soulscream Bridge \(2 miniatures are used to represent this endless spell\)
-
-      These miniatures are supplied unpainted and require assembly – we recommend using Citadel Plastic Glue and Citadel paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/ways-to-play/warhammer-age-of-sigmar-forbidden-power
       - mfr-gw-algolia:prod4700208-99120299071
@@ -1154,106 +700,62 @@ products:
       - ret-goblingaming:forbidden-power-en
   - id: games-workshop/99120299076
     name: 'Age of Sigmar: Nexus Syphon'
-    manufacturer: games-workshop
     productCode: '99120299076'
-    sku: '99120299076'
     ean: '5011921162314'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     availability: in_stock
     firstSeen: '2026-07-13'
     priceEur: 51.5
     url: https://www.radaddel.de/age-of-sigmar-nexus-syphon
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122989-age-of-sigmar-nexus-syphon-99120299076-1.webp?v=1781230699
-    evidence:
-      - mfr-gw-trade:99120299076
-      - ret-radaddel:/age-of-sigmar-nexus-syphon
-      - ret-radaddel:age-of-sigmar-nexus-syphon
+    evidence: [mfr-gw-trade:99120299076, ret-radaddel:/age-of-sigmar-nexus-syphon, ret-radaddel:age-of-sigmar-nexus-syphon]
   - id: games-workshop/99120299077
     name: 'Realmscape: Thondian Strongpoint'
-    manufacturer: games-workshop
     productCode: '99120299077'
-    sku: '99120299077'
     ean: '5011921166077'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: classified
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: classified, category: code}
     status: discontinued
     firstSeen: '2026-07-13'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-realmscape-thondian-strongpoint
-    evidence:
-      - mfr-gw-trade:99120299077
-      - ret-gamenerdz:/warhammer-age-of-sigmar-realmscape-thondian-strongpoint
+    evidence: [mfr-gw-trade:99120299077, ret-gamenerdz:/warhammer-age-of-sigmar-realmscape-thondian-strongpoint]
   - id: games-workshop/99120299079
     name: 'Age of Sigmar: Cleansing Aqualith'
-    manufacturer: games-workshop
     productCode: '99120299079'
-    sku: '99120299079'
     ean: '5011921166206'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120299079
+    evidence: [mfr-gw-trade:99120299079]
   - id: games-workshop/99120299080
     name: 'Age of Sigmar: Megadroth Remains'
-    manufacturer: games-workshop
     productCode: '99120299080'
-    sku: '99120299080'
     ean: '5011921166213'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-13'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-realmscape-megadroth-remains
-    evidence:
-      - mfr-gw-trade:99120299080
-      - ret-gamenerdz:/warhammer-age-of-sigmar-realmscape-megadroth-remains
+    evidence: [mfr-gw-trade:99120299080, ret-gamenerdz:/warhammer-age-of-sigmar-realmscape-megadroth-remains]
   - id: games-workshop/99120299081
     name: Krondspine Incarnate of Ghur
-    manufacturer: games-workshop
     productCode: '99120299081'
-    sku: '99120299081'
     ean: '5011921167258'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1261,12 +763,6 @@ products:
     priceEur: 53.0
     url: https://www.warhammer.com/en-GB/shop/age-of-sigmar-krondspine-incarnate-of-ghur-2022
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299081_AoSIncarnateofGhurLead.jpg
-    description: |-
-      The Incarnates that haunt the Krondspine Range are terrifying entities - creations of pure Ghurish energy, protected by monstrous bones and guided by a bestial intellect. In their presence, reason crumbles; the minds of mortals are filled with savagery, and wild energies are unleashed with furious abandon. Even once tamed and bound by powerful heroes, these mighty Incarnates constantly strain to unleash their unstoppable might on the world.
-
-      This multipart kit builds one Krondspine Incarnate of Ghur, a fearsome monster of pure amber magic that can be added to any faction in Warhammer Age of Sigmar. These maelstroms of primal power emanate from a massive chunk of amberbone - the potent realmstone of Ghur - and possess bestial skeletons to protect their crystalline hearts, drawing up a savage boneyard of horns, fangs, and talons suffused with swirling magical energies.
-
-      This kit comprises 29 plastic components, and is supplied with a Citadel 130mm Round Base. This miniature is supplied unpainted and requires assembly - we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/scenery/krondspine-incarnate-of-ghur
       - mfr-gw-algolia:prod4980314-99120299081
@@ -1277,20 +773,13 @@ products:
       - ret-radaddel:age-of-sigmar-krondspine-incarnate-of-ghur
   - id: games-workshop/99120299086
     name: Beast-smasher Mega-Gargant
-    manufacturer: games-workshop
     productCode: '99120299086'
-    sku: '99120299086'
     ean: '5011921173075'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: sons-of-behemat
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     packaging: box
     status: current
     availability: in_stock
@@ -1300,18 +789,6 @@ products:
     priceCad: 233.75
     url: https://www.warhammer.com/en-GB/shop/beast-smasher-maga-gargant-2022
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299086_BeastSmasherLead.jpg
-    description: |-
-      Beast-smashers are Mega-Gargants on a divine mission – to find the largest beasts roaming the realms and crush them into an unrecognisable paste. Driven to fanatical mania by the primal energy of the Waaagh!, these frenzied gargants believe themselves to embody the spirit of Gorkamorka. Plagued by visions, they rely on startling killer instincts to seek out and crush the worthiest prey with their menhir clubs.
-
-      This multipart plastic kit builds a Beast-smasher Mega-Gargant, an absolutely titanic monster-hunter armed with a sharpened menhir club. This massive miniature towers over almost anything on the battlefield, conveying a staggering sense of momentum and weight, and makes for both an awe-inspiring centrepiece and a truly colossal painting project. The Mega-Gargant is loaded with detail, from its ragged clothes – stitched together out of the banners and awnings of smaller folk – to the beast-fur collar, tusked earring, and false eye made from a skull. The kit offers a variety of interchangeable bits and bobs to personalise your own Mega-Gargant, such as trophies and skulls, improvised armour, and arrows fired by luckless victims, allowing you to ensure that no two tabletop titans look the same.
-
-      This colossal kit can alternatively build a variety of other Mega-Gargants:
-      - [King Brodd](https://www.games-workshop.com/sons-of-behemat-king-brodd-2022) – undisputed ruler of the Mega-Gargants, armed with the colossal Obelisk of Tor Crania
-      - [Kraken-eater Mega-Gargant](https://www.games-workshop.com/kraken-eater-mega-gargant-2022) – a greedy coast-raider available to any Order or Destruction force
-      - [Warstomper Mega-Gargant](https://www.games-workshop.com/warstomper-mega-gargant-2022)– a veteran battle-brute available to any Chaos or Destruction force
-      - [Gatebreaker Mega-Gargant](https://www.games-workshop.com/gatebreaker-mega-gargant-2022) – a grim garrison-smasher available to any Death or Destruction force
-
-      This kit comprises 167 plastic components and is supplied with a Citadel 130mm Round Base. This miniature is supplied unpainted and requires assembly – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-destruction/beast-smasher-mega-gargant
       - legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-destruction/gatebreaker-mega-gargant
@@ -1331,54 +808,31 @@ products:
       - ret-tistaminis:sons-of-behemat-king-brodd
   - id: games-workshop/99120299087
     name: 'Sons of Behemat: Mancrusher Mob'
-    manufacturer: games-workshop
     productCode: '99120299087'
-    sku: '99120299087'
     ean: '5011921177790'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: miniatures
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-13'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-sons-of-behemat-mancrusher-mob
-    evidence:
-      - mfr-gw-trade:99120299087
-      - ret-gamenerdz:/warhammer-age-of-sigmar-sons-of-behemat-mancrusher-mob
+    evidence: [mfr-gw-trade:99120299087, ret-gamenerdz:/warhammer-age-of-sigmar-sons-of-behemat-mancrusher-mob]
   - id: games-workshop/99120299088
     name: Chaos Gargant
-    manufacturer: games-workshop
     productCode: '99120299088'
-    sku: '99120299088'
     ean: '5011921177806'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: sons-of-behemat
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 47.0
     url: https://www.warhammer.com/en-GB/shop/chaos-gargant-2022
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299063_MancrusherGargantsSingle01.jpg
-    description: |-
-      Chaos Gargants are foul-tempered colossi twisted by the warping energies of the wilds, driven into darkened forests and deep mountain crags. Their wits dulled by isolation and mutation, Chaos Gargants are adopted by beastherds as a source of brutish muscle – they lumber to war in a state of unthinking fury, bludgeoning and battering all before them.
-
-      This multipart plastic kit builds one Chaos Gargant, an overgrown mutant wracked by bestial fury. This comprehensive kit includes a huge variety of cosmetic choices, allowing you to build each gargant as a distinct character. It offers alternate heads, gargant-sized weapons, a variety of hands, and different pairs of feet, as well as accessories such as arrows from unlucky victims, a selection of loot and plunder from across the Mortal Realms, and components intended for the base – such as a screaming victim, a squashed grot, and a skeletal signpost. This kit can alternatively build a Mancrusher Gargant for the Sons of Behemat, or an Aleguzzler Gargant for the Gloomspite Gitz.
-
-      This kit comprises 75 plastic components and is supplied with a Citadel 90x52mm Oval Base. This miniature is supplied unpainted and requires assembly – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-chaos/chaos-gargant
       - legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-destruction/mancrusher-gargant
@@ -1390,21 +844,13 @@ products:
       - ret-goblingaming:mancrusher-gargants-sons-of-behemat-age-of-sigmar-99120299063
   - id: games-workshop/99120299096
     name: Saviours of Cinderfall
-    manufacturer: games-workshop
     productCode: '99120299096'
-    sku: '99120299096'
     ean: '5011921203277'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: cities-of-sigmar
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1413,22 +859,6 @@ products:
     priceCad: 85.0
     url: https://www.warhammer.com/en-GB/shop/callis-toll-saviours-of-cinderfall-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299096_CallisTollSavioursofCinderfall2.jpg
-    description: |-
-      The Saviours of Cinderfall root out the horrors found in the backstreets and hidden catacombs of the God-King’s free cities. Witch Hunter Hanniver Toll, his companion Armand Callis, and a motley retinue of hired blades fight a secret war to keep the Cities of Sigmar from sliding into disorder and bloodshed.
-
-      This multipart plastic kit builds the Saviours of Cinderfall, consisting of Hanniver Toll, Armand Callis, Lyssa Revenya, Mistress Verentia, Valius, and Balthas the gryph-hound. Together, they make a unit capable of hunting, and then effectively taking down, even the mightiest foe.
-
-      Rules for using the Saviours of Cinderfall in your games of Warhammer Age of Sigmar can be [found on the Warhammer Community website](https://www.warhammer-community.com/warhammer-age-of-sigmar-downloads/).
-
-      **This set includes the following:**
-      - 1x Hanniver Toll
-      - 1x Armand Callis
-      - 1x Lyssa Revenya
-      - 1x Mistress Verentia
-      - 1x Valius, the Keeper Aqshian
-      - 1x Balthas the gryph-hound
-
-      This kit comprises 36 plastic components, including scenic basing elements. These miniatures are supplied unpainted and require assembly – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - arc-wargameportal:/products/callis-toll-saviours-of-cinderfall
       - legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-order/saviours-of-cinderfall
@@ -1441,22 +871,13 @@ products:
       - ret-tistaminis:callis-toll-saviours-of-cinderfall
   - id: games-workshop/99120299098
     name: Mawpit
-    manufacturer: games-workshop
     productCode: '99120299098'
-    sku: '99120299098'
     ean: '5011921207503'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-      - warcry
+    gameSystems: [age-of-sigmar, warcry]
     faction: ogor-mawtribes
-    gameSystemsBasis: mapped
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: mapped, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1465,12 +886,6 @@ products:
     priceCad: 74.0
     url: https://www.warhammer.com/en-GB/shop/ogor-mawtribes-maw-pit-2023
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299098_OMMawpit01.jpg
-    description: |-
-      As gastromantic magic floods the battlefield, the ground itself opens hungrily in response, creating horrific Mawpits – capable only of consuming, dragging in wayward enemies to crush and digest with their many circular rows of teeth.
-
-      This multipart plastic kit builds a single Mawpit, a large and imposing faction terrain piece for the Ogor Mawtribes. This magical tooth-filled gullet makes an imposing feature, which enemy warriors will do well to avoid.
-
-      This kit comprises 23 plastic components. This miniature is supplied unpainted and requires assembly – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-destruction/mawpit
       - legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-destruction/mawpit-2
@@ -1482,38 +897,23 @@ products:
       - ret-tistaminis:ogor-mawtribes-maw-pit
   - id: games-workshop/99120299105
     name: 'Warcry: Scales of Talaxis'
-    manufacturer: games-workshop
     productCode: '99120299105'
-    sku: '99120299105'
     ean: '5011921211265'
     eanConfidence: confirmed
-    gameSystems:
-      - warcry
-    gameSystemsBasis: code
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [warcry]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: code, category: code}
     status: discontinued
     firstSeen: '2026-07-23'
-    evidence:
-      - mfr-gw-trade:99120299105
+    evidence: [mfr-gw-trade:99120299105]
   - id: games-workshop/99120299110
     name: 'AoS: Elder Gnarloak'
-    manufacturer: games-workshop
     productCode: '99120299110'
-    sku: NB2251
     ean: '5011921215270'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: mapped
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: code
+    basis: {gameSystems: mapped, category: code}
     status: current
     availability: in_stock
     firstSeen: '2026-07-13'
@@ -1528,21 +928,13 @@ products:
       - ret-tistaminis:age-of-sigmar-elder-gnarloak
   - id: games-workshop/99120299112
     name: Nexus Chaotica
-    manufacturer: games-workshop
     productCode: '99120299112'
-    sku: '99120299112'
     ean: '5011921225125'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: slaves-to-darkness
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1551,12 +943,6 @@ products:
     priceCad: 64.6
     url: https://www.warhammer.com/en-GB/shop/slaves-to-darkness-nexus-chaotica-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299112_S2DNexusChaotica01.jpg
-    description: |-
-      A Nexus Chaotica is a shrine to ruin. Constructed at a confluence where magical ley lines converge, it draws power from the realms and into a floating crucible. Within are bound captive daemons, whose own infernal energies are exchanged with the ley lines – transmitting the corruptive energies of Chaos far and wide.
-
-      This multipart plastic boxed set builds a Nexus Chaotica, a realm-tainting terrain piece for Slaves to Darkness armies. This hellish construct is loaded with dramatic details, from dark runes and a floating obelisk to the daemonic flames at its core. The kit includes options for dedicating this infernal shrine to one of the four major Chaos Gods, or to Chaos Undivided.
-
-      This kit comprises 23 plastic components. This miniature is supplied unpainted and requires assembly – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-chaos/nexus-chaotica
       - mfr-gw-algolia:P-180484-99120299112
@@ -1568,21 +954,13 @@ products:
       - ret-tistaminis:slaves-to-darkness-nexus-chaotica
   - id: games-workshop/99120299114
     name: Bossrokk Tower
-    manufacturer: games-workshop
     productCode: '99120299114'
-    sku: '99120299114'
     ean: '5011921226634'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: orruk-warclans
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1591,14 +969,6 @@ products:
     priceCad: 68.85
     url: https://www.warhammer.com/en-GB/shop/orruk-warclans-bossrokk-tower-2025
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299114_OWBossrokkTowerTerrainPack01.jpg
-    description: |-
-      Bossrokk Towers are filled with the raucous energy of Gork, and make excellent vantage points for an Ironjawz boss. An orruk who stands upon its platform finds their boisterous yelling and ill-tempered insults carrying far across the battlefield, crashing down on both friend and foe like the fist of the Great Green God.
-
-      This multipart plastic kit builds one Bossrokk Tower terrain piece for use in Orruk Warclans armies in games of Warhammer Age of Sigmar. When your leader climbs to the top, they'll feel like a proper boss, able to yell insults at enemies and inspire your army. The kit can also be built as a Skaregob Totem – Faction Terrain specific to the Kruleboyz and acting as a lodestone of Morkish magic, spiralling with energies of sinister cunning.
-
-      The kit comprises 24 plastic components and 1x Citadel 100mm Round Base.
-
-      This miniature is supplied unassembled and unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - arc-wargameportal:/products/bossrokk-tower
       - legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-destruction/bossrokk-tower
@@ -1611,20 +981,13 @@ products:
       - ret-tistaminis:orruk-warclans-bossrokk-tower-pre-order
   - id: games-workshop/99120299118
     name: 'Spearhead: Sons of Behemat'
-    manufacturer: games-workshop
     productCode: '99120299118'
-    sku: '99120299118'
     ean: '5011921232673'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: sons-of-behemat
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     packaging: box
     status: discontinued
     availability: in_stock
@@ -1634,18 +997,6 @@ products:
     priceCad: 180.2
     url: https://www.warhammer.com/en-GB/shop/spearhead-sons-of-behemat-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299087_MancrusherMobLead.jpg
-    description: |-
-      On occasion, tired of living under the heel of their boss, a Mancrusher Gargant will break away to claim their own territories. Accompanied by a couple of their best lackeys, they head off into the hills in search of food – or to find some little 'un settlement to smash into bits. Gargants fight with little finesse or strategy, but their large size means they can simply overpower their foes regardless. One swing of their mammoth clubs or leathery feet can knock down walls or crumple a line of pike-wielding ‘pipsqueaks’.
-
-      If you want to stomp across the Mortal Realms, then this box is an ideal place to start a new army or expand your existing Sons of Behemat force, and will save you money over buying the kits individually. It includes a balanced selection of units, meaning you can bring a destructive Sons of Behemat army to the tabletop with just these miniatures.
-
-      **This set includes the following multipart plastic models:**
-
-      – 3x Mancrusher Gargants
-
-      All models are supplied with their appropriate bases.
-
-      These miniatures are supplied unpainted and require assembly – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/grand-alliance-destruction/spearhead-sons-of-behemat
       - mfr-gw-trade:99120299118
@@ -1655,20 +1006,13 @@ products:
       - ret-tistaminis:spearhead-sons-of-behemat
   - id: games-workshop/99120299128
     name: Stomper Tribe
-    manufacturer: games-workshop
     productCode: '99120299128'
-    sku: '99120299128'
     ean: '5011921267422'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
+    gameSystems: [age-of-sigmar]
     faction: sons-of-behemat
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
     category: miniatures
-    categoryBasis: mapped
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-09-30'
@@ -1683,116 +1027,66 @@ products:
       - ret-radaddel:sons-of-behemat-stomper-tribe
   - id: games-workshop/99120299134
     name: Domicile Shell
-    manufacturer: games-workshop
     productCode: '99120299134'
-    sku: '99120299134'
     ean: '5011921270293'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 41.5
     url: https://www.warhammer.com/en-GB/shop/age-of-sigmar-domicile-shell-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299134_DomicileshellRerelease1.jpg
-    description: |-
-      Domicile Shells are the beginning of new buildings under construction as a Dawnbringer Crusade town or outpost grows. When the forces of order strike out into the wilds of the Mortal Realms, they bring arcane caravans full of the materials needed to forge new settlements.
-
-      This multipart plastic kit builds one Domicile Shell, a terrain piece representing an unfinished home for your games of Warhammer Age of Sigmar. It’s packed with details, including the ropes, scaffolds, and pulleys that are used to construct such a building. Adorned with the twin-tailed comet and other symbols, it represents Order's dominion over the lands they had previously lost. It can be combined with other scenery pieces, available separately, to build your own nascent settlement for armies and warbands to fight over.
-
-      This kit comprises 12 plastic components. This push-fit miniature can be assembled without glue and is supplied unpainted – we recommend using Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/scenery/domicile-shell
       - mfr-gw-algolia:P-239653-99120299134
       - ret-goblingaming:domicile-shell
   - id: games-workshop/99120299135
     name: Domicile Shell with Winch
-    manufacturer: games-workshop
     productCode: '99120299135'
-    sku: '99120299135'
     ean: '5011921270309'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 41.5
     url: https://www.warhammer.com/en-GB/shop/age-of-sigmar-domicile-shell-with-winch-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299135_DomicileShellWinchRerelease1.jpg
-    description: |-
-      Domicile Shells are the beginning of new buildings under construction as a Dawnbringer Crusade town or outpost grows. When the forces of order strike out into the wilds of the Mortal Realms, they bring arcane caravans full of the materials needed to forge new settlements.
-
-      This multipart plastic kit builds one Domicile Shell with Winch, and a small stack of columns, terrain pieces representing an unfinished home for your games of Warhammer Age of Sigmar. It’s packed with details, including the ropes, scaffolds, and pulleys that are used to construct such a building. Adorned with symbols, it represents Order's dominion over the lands they had previously lost. It can be combined with other scenery pieces, available separately, to build your own nascent settlement for armies and warbands to fight over.
-
-      This kit comprises 17 plastic components. These push-fit miniatures can be assembled without glue and are supplied unpainted – we recommend using Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/scenery/domicile-shell-with-winch
       - mfr-gw-algolia:P-239654-99120299135
       - ret-goblingaming:domicile-shell-with-winch
   - id: games-workshop/99120299136
     name: Guardian Idol
-    manufacturer: games-workshop
     productCode: '99120299136'
-    sku: '99120299136'
     ean: '5011921270316'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 41.5
     url: https://www.warhammer.com/en-GB/shop/age-of-sigmar-guardian-idol-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299136_GuardianIdolRerelease1.jpg
-    description: |-
-      Guardian Idols are towering constructs made of stone and gold that are placed around the perimeter of a stronghold or town. They ward away beast and invader alike with a mix of shielding magic and intimidating, ornately wrought features.
-
-      This multipart plastic kit builds one Guardian Idol, a terrain piece for Warhammer Age of Sigmar. Built on top of the ruins of a previous structure, this platform and statue are fashioned to remind the denizens of the Mortal Realms of Sigmar's majesty. The architecture of the columns and platform matches other scenery pieces, which are available separately. The idol has a choice of two heads – one of noble countenance and the other a grim skull.
-
-      This kit comprises 15 plastic components. This push-fit miniature can be assembled without glue and is supplied unpainted – we recommend using Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/scenery/guardian-idol
       - mfr-gw-algolia:P-239655-99120299136
       - ret-goblingaming:guardian-idol
   - id: games-workshop/99120299137
     name: Cleansing Aqualith
-    manufacturer: games-workshop
     productCode: '99120299137'
-    sku: '99120299137'
     ean: '5011921270323'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1800,12 +1094,6 @@ products:
     priceEur: 67.0
     url: https://www.warhammer.com/en-GB/shop/age-of-sigmar-cleansing-aqualith-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299137_CleansingAqualithRerelease01.jpg
-    description: |-
-      Cleansing Aqualiths are magical shrine-engines used by the Dawnbringer Crusades to bring fresh water to newly founded settlements. Designed by Collegiate mages, forged by Ironweld engineers, and blessed by Sigmarite priests, these floating metaliths absorb ambient magic to generate an endless stream of purified water. Cleansing Aqualiths can be found throughout the Mortal Realms, in growing settlements and abandoned outposts, chained to the ground and topped with holy statues.
-
-      This multipart plastic kit builds one Cleansing Aqualith, a magnificent terrain piece for your games of Warhammer Age of Sigmar. This floating shrine looks right at home on any battlefield, and can be combined with other scenery pieces, available separately, to build your own nascent settlement for armies and warbands to fight over.
-
-      This kit comprises 74 plastic components. This miniature requires assembly and is supplied unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/scenery/cleansing-aqualith
       - mfr-gw-algolia:P-239656-99120299137
@@ -1814,20 +1102,12 @@ products:
       - ret-radaddel:age-of-sigmar-cleansing-aqualith
   - id: games-workshop/99120299138
     name: Megadroth Remains
-    manufacturer: games-workshop
     productCode: '99120299138'
-    sku: '99120299138'
     ean: '5011921270330'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -1835,12 +1115,6 @@ products:
     priceEur: 51.5
     url: https://www.warhammer.com/en-GB/shop/age-of-sigmar-megadroth-remains-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299138_MegadrothRemainsRerelease1.jpg
-    description: |-
-      The Mortal Realms are inhabited by many strange and deadly creatures. The Megadroths of Ghur are one such beast – titans that stride the plains and swamps, preying on other megafauna. When they die, their fossilised remains often become points of conflict – some seek to claim the primordial amber energy that still suffuses their bones, while others use the bones as makeshift shelters.
-
-      This multipart plastic kit builds Megadroth Remains, a terrain piece for Warhammer Age of Sigmar. All that's left of this one is the head, spinal column, and a few broken ribs. This imposing piece is ideal for depicting the wild and savage realm of Ghur, and gives your units a measure of cover to advance behind. The jaw can be assembled open or closed.
-
-      This kit comprises 23 plastic components. This miniature requires assembly and is supplied unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/scenery/megadroth-remains
       - mfr-gw-algolia:P-239657-99120299138
@@ -1849,32 +1123,18 @@ products:
       - ret-radaddel:age-of-sigmar-megadroth-remains
   - id: games-workshop/99120299139
     name: Nexus Syphon
-    manufacturer: games-workshop
     productCode: '99120299139'
-    sku: '99120299139'
     ean: '5011921270347'
     eanConfidence: confirmed
-    gameSystems:
-      - age-of-sigmar
-    gameSystemsBasis: stated
-    settings:
-      - age-of-sigmar
-    settingsBasis: derived
+    gameSystems: [age-of-sigmar]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: stated, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 41.5
     url: https://www.warhammer.com/en-GB/shop/age-of-sigmar-nexus-syphon-2026
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/99120299139_NexusSyphonRerelease1.jpg
-    description: |-
-      There is a Nexus Syphon at the heart of every new Sigmarite Stronghold. These magical constructs are designed to draw raw geomantic energy from the realm to power and protect the burgeoning settlement surrounding it.
-
-      This multipart plastic kit builds a Nexus Syphon, a terrain piece for Warhammer Age of Sigmar. Built on top of the ruins of a previous structure, this bulbous tower can be seen drawing a swirling ball of energy out of the ground. It can be combined with other scenery pieces, available separately, to build your own nascent settlement for armies and warbands to fight over.
-
-      This kit comprises 23 plastic components. This miniature requires assembly and is supplied unpainted – we recommend using Citadel Plastic Glue and Citadel Colour paints.
     evidence:
       - legacy-catalog:games-workshop/age-of-sigmar/scenery/nexus-syphon
       - mfr-gw-algolia:P-239658-99120299139

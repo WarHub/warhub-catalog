@@ -2,65 +2,45 @@ manufacturer: renedra
 products:
   - id: renedra/20-mm-bases-gemischt
     name: 20 mm Bases gemischt
-    manufacturer: renedra
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: code
     role: basing
-    roleBasis: code
+    basis: {gameSystems: not-applicable, category: code, role: code}
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
     priceEur: 6.4
     url: https://radaddel.de/products/20-mm-bases-gemischt
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/117132-20-mm-bases-gemischt-rd-wb20mxg-1.gif?v=1781192143
-    evidence:
-      - ret-radaddel:20-mm-bases-gemischt
+    evidence: [ret-radaddel:20-mm-bases-gemischt]
   - id: renedra/60-mm-x-20-mm-flache-bases-16-stuck
     name: 60 mm x 20 mm flache Bases (16 Stück)
-    manufacturer: renedra
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: code
     role: basing
-    roleBasis: code
+    basis: {gameSystems: not-applicable, category: code, role: code}
     status: current
     availability: out_of_stock
     firstSeen: '2026-12-16'
     priceEur: 4.95
     url: https://radaddel.de/products/60-mm-x-20-mm-flache-bases-16-stuck
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/119472-60-mm-x-20-mm-flache-bases-16-stuck-rd-wb6020-1.webp?v=1787250344
-    evidence:
-      - ret-radaddel:60-mm-x-20-mm-flache-bases-16-stuck
+    evidence: [ret-radaddel:60-mm-x-20-mm-flache-bases-16-stuck]
   - id: renedra/60mm-runde-bases-flach-8-stuck
     name: 60mm runde Bases flach (8 Stück)
-    manufacturer: renedra
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: code
     role: basing
-    roleBasis: code
+    basis: {gameSystems: not-applicable, category: code, role: code}
     status: current
     availability: out_of_stock
     firstSeen: '2026-12-16'
     priceEur: 4.55
     url: https://radaddel.de/products/60mm-runde-bases-flach-8-stuck
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/112747-60mm-runde-bases-flach-8-stuck-rd-wb60rg-1.webp?v=1781189835
-    evidence:
-      - ret-radaddel:60mm-runde-bases-flach-8-stuck
+    evidence: [ret-radaddel:60mm-runde-bases-flach-8-stuck]
   - id: renedra/BARFENCE
     name: Bar/Rail Fences
-    manufacturer: renedra
     productCode: BARFENCE
-    sku: BARFENCE
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -68,10 +48,6 @@ products:
     priceEur: 4.95
     url: https://store.warlordgames.com/products/bar-rail-fences
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/5bar.png?v=1674745285
-    description: |-
-      This is a 28mm Scale kit of a 5 bar fence designed by Tim Adcock and manufactured by Renedra. The fence pieces are approximately 8cms long and 2.5cms tall.
-
-      These are ideal accessories for the serious military modeller and is great for adding detail to dioramas or for War gaming Scenery. They are generic fences that will be suitable for most wargames scenarios.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/bar-rail-fences
       - mfr-northstar:5269
@@ -79,14 +55,9 @@ products:
       - ret-radaddel:bar-fencing
   - id: renedra/BARRELS
     name: Plastic Barrels
-    manufacturer: renedra
     productCode: BARRELS
-    sku: BARRELS
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -94,10 +65,6 @@ products:
     priceEur: 5.29
     url: https://store.warlordgames.com/products/plastic-barrels
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/barrelsLGE.jpg?v=1675881406
-    description: |-
-      Mixed Barrels
-
-      5 large & 5 small per bag.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/plastic-barrels
       - mfr-northstar:193
@@ -105,15 +72,10 @@ products:
       - ret-radaddel:fasser
   - id: renedra/BASE10
     name: 30mm Round Bases
-    manufacturer: renedra
     productCode: BASE10
-    sku: BASE10
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
@@ -121,20 +83,13 @@ products:
     priceEur: 4.99
     url: https://www.northstarfigures.com/prod.php?prod=10554
     imageUrl: https://www.northstarfigures.com/product-images/10554/lg/1.webp
-    evidence:
-      - mfr-northstar:10554
-      - ret-radaddel:30-mm-runde-bases-flach-32
+    evidence: [mfr-northstar:10554, ret-radaddel:30-mm-runde-bases-flach-32]
   - id: renedra/BASE12
     name: 50mm Round Bases
-    manufacturer: renedra
     productCode: BASE12
-    sku: BASE12
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
@@ -142,20 +97,13 @@ products:
     priceEur: 4.55
     url: https://www.northstarfigures.com/prod.php?prod=7280
     imageUrl: https://www.northstarfigures.com/product-images/7280/lg/1.webp
-    evidence:
-      - mfr-northstar:7280
-      - ret-radaddel:50mm-runde-bases-flach-8-stuck
+    evidence: [mfr-northstar:7280, ret-radaddel:50mm-runde-bases-flach-8-stuck]
   - id: renedra/BASE13
     name: 25mm by 25mm Plastic Bases
-    manufacturer: renedra
     productCode: BASE13
-    sku: BASE13
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
@@ -163,20 +111,13 @@ products:
     priceEur: 4.55
     url: https://www.northstarfigures.com/prod.php?prod=7652
     imageUrl: https://www.northstarfigures.com/product-images/7652/lg/1.webp
-    evidence:
-      - mfr-northstar:7652
-      - ret-radaddel:25-mm-x-25-mm-flache-bases-30-stuck
+    evidence: [mfr-northstar:7652, ret-radaddel:25-mm-x-25-mm-flache-bases-30-stuck]
   - id: renedra/BASE14
     name: 20mm round bases
-    manufacturer: renedra
     productCode: BASE14
-    sku: BASE14
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
@@ -184,23 +125,14 @@ products:
     priceEur: 5.29
     url: https://www.northstarfigures.com/prod.php?prod=8721
     imageUrl: https://www.northstarfigures.com/product-images/8721/lg/1.webp
-    evidence:
-      - mfr-northstar:8721
-      - ret-radaddel:20-mm-runde-bases-flach-64-stuck
+    evidence: [mfr-northstar:8721, ret-radaddel:20-mm-runde-bases-flach-64-stuck]
   - id: renedra/BASE15
     name: Large Bases - 100mm x 50mm
-    manufacturer: renedra
     productCode: BASE15
-    sku: BASE15
-    additionalCodes:
-      - REN-100X50
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [REN-100X50]
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -208,7 +140,6 @@ products:
     priceEur: 4.55
     url: https://store.warlordgames.com/products/large-bases-100mm-x-50mm
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/ren-100x50-large-bases.jpg?v=1575565729
-    description: This pack contains 4 sprues each with a 50mm x 100mm base on
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/large-bases-100mm-x-50mm
       - mfr-northstar:8914
@@ -216,369 +147,247 @@ products:
       - ret-radaddel:100-mm-x-50-mm-flache-bases-4stuck
   - id: renedra/BASE16
     name: 50mm x 50mm Bases
-    manufacturer: renedra
     productCode: BASE16
-    sku: BASE16
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 4.0
     url: https://www.northstarfigures.com/prod.php?prod=10550
     imageUrl: https://www.northstarfigures.com/product-images/10550/lg/1.webp
-    evidence:
-      - mfr-northstar:10550
+    evidence: [mfr-northstar:10550]
   - id: renedra/BASE17
     name: 60mm x 30mm Plastic Bases
-    manufacturer: renedra
     productCode: BASE17
-    sku: BASE17
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 4.0
     url: https://www.northstarfigures.com/prod.php?prod=9216
     imageUrl: https://www.northstarfigures.com/product-images/9216/lg/1.webp
-    evidence:
-      - mfr-northstar:9216
+    evidence: [mfr-northstar:9216]
   - id: renedra/BASE19
     name: Oval Wargaming Bases 115mm x 88mm
-    manufacturer: renedra
     productCode: BASE19
-    sku: BASE19
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 4.0
     url: https://www.northstarfigures.com/prod.php?prod=11754
     imageUrl: https://www.northstarfigures.com/product-images/11754/lg/1.webp
-    evidence:
-      - mfr-northstar:11754
+    evidence: [mfr-northstar:11754]
   - id: renedra/BASE20
     name: 90mm x 65mm Artillery Bases
-    manufacturer: renedra
     productCode: BASE20
-    sku: BASE20
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 4.0
     url: https://www.northstarfigures.com/prod.php?prod=11799
     imageUrl: https://www.northstarfigures.com/product-images/11799/lg/1.webp
-    evidence:
-      - mfr-northstar:11799
+    evidence: [mfr-northstar:11799]
   - id: renedra/BASE21
     name: Limber/Wagon Bases 230 x 50mm & 210 x 50mm
-    manufacturer: renedra
     productCode: BASE21
-    sku: BASE21
-    additionalCodes:
-      - RN23021050
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [RN23021050]
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 5.0
     url: https://store.warlordgames.com/products/limber-wagon-bases-230-x-50mm-210-x-50mm
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/horsebasenew-scaled.jpg?v=1675868866
-    description: |-
-      230mm x 50mm & 210 x 50mm Bases
-
-      Suitable for Cannon and Limber plus 4 or 6 horses or alternatively a Wagon/Cart and horses.
-
-      The bases are 3mm think and have ribbing on the underside to add strength.
-
-      Each pack contains 2 frames giving two of each base.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/limber-wagon-bases-230-x-50mm-210-x-50mm
       - mfr-northstar:11827
       - mfr-warlord-store:limber-wagon-bases-230-x-50mm-210-x-50mm
   - id: renedra/BASE22
     name: 30mm x 30mm Bases
-    manufacturer: renedra
     productCode: BASE22
-    sku: BASE22
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 4.0
     url: https://www.northstarfigures.com/prod.php?prod=11893
     imageUrl: https://www.northstarfigures.com/product-images/11893/lg/1.webp
-    evidence:
-      - mfr-northstar:11893
+    evidence: [mfr-northstar:11893]
   - id: renedra/BASE23
     name: 25mm Diameter Cobblestone Bases
-    manufacturer: renedra
     productCode: BASE23
-    sku: BASE23
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 5.0
     url: https://www.northstarfigures.com/prod.php?prod=12005
     imageUrl: https://www.northstarfigures.com/product-images/12005/lg/1.webp
-    evidence:
-      - mfr-northstar:12005
+    evidence: [mfr-northstar:12005]
   - id: renedra/BASE24
     name: 30mm Diameter Cobblestone Bases
-    manufacturer: renedra
     productCode: BASE24
-    sku: BASE24
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 5.0
     url: https://www.northstarfigures.com/prod.php?prod=12006
     imageUrl: https://www.northstarfigures.com/product-images/12006/lg/1.webp
-    evidence:
-      - mfr-northstar:12006
+    evidence: [mfr-northstar:12006]
   - id: renedra/BASE25
     name: 25mm Diameter Recessed Movement Tray (20 Spaces)
-    manufacturer: renedra
     productCode: BASE25
-    sku: BASE25
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: game-accessory
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 6.0
     url: https://www.northstarfigures.com/prod.php?prod=14597
     imageUrl: https://www.northstarfigures.com/product-images/14597/lg/1.webp
-    evidence:
-      - mfr-northstar:14597
+    evidence: [mfr-northstar:14597]
   - id: renedra/BASE26
     name: 25mm Diameter Recessed Movement Tray (10 Spaces)
-    manufacturer: renedra
     productCode: BASE26
-    sku: BASE26
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: game-accessory
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 5.0
     url: https://www.northstarfigures.com/prod.php?prod=14690
     imageUrl: https://www.northstarfigures.com/product-images/14690/lg/1.webp
-    evidence:
-      - mfr-northstar:14690
+    evidence: [mfr-northstar:14690]
   - id: renedra/BASE27
     name: Wooden Plan Bases (2 in pack) - 135mm x 110mm
-    manufacturer: renedra
     productCode: BASE27
-    sku: BASE27
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 5.0
     url: https://www.northstarfigures.com/prod.php?prod=14746
     imageUrl: https://www.northstarfigures.com/product-images/14746/lg/1.webp
-    evidence:
-      - mfr-northstar:14746
+    evidence: [mfr-northstar:14746]
   - id: renedra/BASE28
     name: 40mm x 20mm Wargaming Bases
-    manufacturer: renedra
     productCode: BASE28
-    sku: BASE28
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: out_of_stock
     firstSeen: '2026-12-25'
     priceGbp: 4.0
     url: https://www.northstarfigures.com/prod.php?prod=14914
     imageUrl: https://www.northstarfigures.com/product-images/14914/lg/1.webp
-    evidence:
-      - mfr-northstar:14914
+    evidence: [mfr-northstar:14914]
   - id: renedra/BASE29
     name: 25mm Diameter Paved Bases
-    manufacturer: renedra
     productCode: BASE29
-    sku: Base29
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 4.0
     url: https://www.northstarfigures.com/prod.php?prod=8283
     imageUrl: https://www.northstarfigures.com/product-images/8283/lg/1.webp
-    evidence:
-      - mfr-northstar:8283
+    evidence: [mfr-northstar:8283]
   - id: renedra/BASE30
     name: 30mm Diameter Paved Bases
-    manufacturer: renedra
     productCode: BASE30
-    sku: Base30
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 5.0
     url: https://www.northstarfigures.com/prod.php?prod=12956
     imageUrl: https://www.northstarfigures.com/product-images/12956/lg/1.webp
-    evidence:
-      - mfr-northstar:12956
+    evidence: [mfr-northstar:12956]
   - id: renedra/BASE31
     name: 40mm Diameter Paved Bases
-    manufacturer: renedra
     productCode: BASE31
-    sku: Base31
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 5.0
     url: https://www.northstarfigures.com/prod.php?prod=11894
     imageUrl: https://www.northstarfigures.com/product-images/11894/lg/1.webp
-    evidence:
-      - mfr-northstar:11894
+    evidence: [mfr-northstar:11894]
   - id: renedra/BASE32
     name: 50mm Diameter Paved Effect Bases
-    manufacturer: renedra
     productCode: BASE32
-    sku: Base32
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 5.0
     url: https://www.northstarfigures.com/prod.php?prod=8498
     imageUrl: https://www.northstarfigures.com/product-images/8498/lg/1.webp
-    evidence:
-      - mfr-northstar:8498
+    evidence: [mfr-northstar:8498]
   - id: renedra/BASE33
     name: 60mm Diameter Paved Effect Bases
-    manufacturer: renedra
     productCode: BASE33
-    sku: Base33
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 5.0
     url: https://www.northstarfigures.com/prod.php?prod=8497
     imageUrl: https://www.northstarfigures.com/product-images/8497/lg/1.webp
-    evidence:
-      - mfr-northstar:8497
+    evidence: [mfr-northstar:8497]
   - id: renedra/BASE34
     name: 20mm Square Paved Effect Plastic Bases
-    manufacturer: renedra
     productCode: BASE34
-    sku: Base34
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 5.0
     url: https://www.northstarfigures.com/prod.php?prod=8488
     imageUrl: https://www.northstarfigures.com/product-images/8488/lg/1.webp
-    evidence:
-      - mfr-northstar:8488
+    evidence: [mfr-northstar:8488]
   - id: renedra/BASE4
     name: 20mm Square Plastic Bases
-    manufacturer: renedra
     productCode: BASE4
-    sku: BASE4
-    additionalCodes:
-      - REN-20X20
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [REN-20X20]
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -586,12 +395,6 @@ products:
     priceEur: 5.29
     url: https://store.warlordgames.com/products/20mm-square-plastic-bases
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/20x20SML.gif?v=1675868237
-    description: |-
-      20mm x 20mm Wargaming Bases
-
-      40 Bases per pack
-
-      All Renedra precision bases are made by us using the latest in plastic moulding technology and come with a slightly textured underside surface to prevent slipping on the gaming table.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/20mm-square-plastic-bases
       - mfr-northstar:191
@@ -599,66 +402,40 @@ products:
       - ret-radaddel:20mm-x-20mm-flache-bases-40-stuck
   - id: renedra/BASE5
     name: 40mm Square Base pack
-    manufacturer: renedra
     productCode: BASE5
-    sku: BASE5
-    additionalCodes:
-      - REN-40X40
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [REN-40X40]
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 4.0
     url: https://store.warlordgames.com/products/40mm-square-base-pack
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/ren-40x40-40mm-bases-b.jpg?v=1575565724
-    description: |-
-      Tired of finding your laser-cut wooden bases area few milimetres out, ruining your attempts to rank your units up?
-
-      Not fond of the height of Slottabases?
-
-      Fear not for salvation is at hand in the form of our new plastic base sprues!
-
-      Bases are 1.5mm deep.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/40mm-square-base-pack
       - mfr-northstar:688
       - mfr-warlord-store:40mm-square-base-pack
   - id: renedra/BASE6
     name: Mixed Plastic Bases IV
-    manufacturer: renedra
     productCode: BASE6
-    sku: BASE6
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 5.0
     url: https://www.northstarfigures.com/prod.php?prod=1842
     imageUrl: https://www.northstarfigures.com/product-images/1842/lg/1.webp
-    evidence:
-      - mfr-northstar:1842
+    evidence: [mfr-northstar:1842]
   - id: renedra/BASE7
     name: 25mm Round Bases
-    manufacturer: renedra
     productCode: BASE7
-    sku: BASE7
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
@@ -666,41 +443,27 @@ products:
     priceEur: 5.29
     url: https://www.northstarfigures.com/prod.php?prod=2457
     imageUrl: https://www.northstarfigures.com/product-images/2457/lg/1.webp
-    evidence:
-      - mfr-northstar:2457
-      - ret-radaddel:25mm-runde-bases-flach-50-stuck
+    evidence: [mfr-northstar:2457, ret-radaddel:25mm-runde-bases-flach-50-stuck]
   - id: renedra/BASE8
     name: Cavalry Bases
-    manufacturer: renedra
     productCode: BASE8
-    sku: BASE8
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 4.0
     url: https://www.northstarfigures.com/prod.php?prod=3540
     imageUrl: https://www.northstarfigures.com/product-images/3540/lg/1.webp
-    evidence:
-      - mfr-northstar:3540
+    evidence: [mfr-northstar:3540]
   - id: renedra/BASE9
     name: 40mm Round Bases
-    manufacturer: renedra
     productCode: BASE9
-    sku: BASE9
-    additionalCodes:
-      - RN40DIA
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [RN40DIA]
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
@@ -708,70 +471,44 @@ products:
     priceEur: 5.29
     url: https://www.northstarfigures.com/prod.php?prod=5266
     imageUrl: https://www.northstarfigures.com/product-images/5266/lg/1.webp
-    evidence:
-      - mfr-northstar:5266
-      - ret-radaddel:40mm-runde-bases-flach-10-stuck
+    evidence: [mfr-northstar:5266, ret-radaddel:40mm-runde-bases-flach-10-stuck]
   - id: renedra/CHEVAUX
     name: Chevaux de Frise
-    manufacturer: renedra
     productCode: CHEVAUX
-    sku: CHEVAUX
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 9.0
     url: https://store.warlordgames.com/products/chevaux-de-frise
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/horseburgernew-scaled.jpg?v=1675875627
-    description: |-
-      Chevaux de Frise
-
-      Pack consists of two frames. Each frame has enough mouldings to construct 3 x 55mm and 2 x 30mm sections. Each pack gives a total length of 450mm.
-
-      Each Cheval de Frise is a two part tapered push fit assembly \(but can be glued if required\).
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/chevaux-de-frise
       - mfr-northstar:12004
       - mfr-warlord-store:chevaux-de-frise
   - id: renedra/FENCES
     name: Renedra Wargaming Fences
-    manufacturer: renedra
     productCode: FENCES
-    sku: FENCES
-    additionalCodes:
-      - REN-FENCES
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [REN-FENCES]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 7.0
     url: https://store.warlordgames.com/products/renedra-wargaming-fences
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/ren-fences-fences.jpg?v=1575565821
-    description: Contains two sprues of plastic 28mm Fences.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/renedra-wargaming-fences
       - mfr-northstar:192
       - mfr-warlord-store:renedra-wargaming-fences
   - id: renedra/GABIONS
     name: Plastic Gabions (20)
-    manufacturer: renedra
     productCode: GABIONS
-    sku: GABIONS
-    additionalCodes:
-      - REN-GAB
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [REN-GAB]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -779,18 +516,6 @@ products:
     priceEur: 10.45
     url: https://store.warlordgames.com/products/gabions
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/gabions-big.jpg?v=1575565923
-    description: |-
-      Gabions are military fortifications made from wickerwork in the shape of large round cages with open tops and bottoms, Early examples were most commonly used to protect field artillery gunners and could be stood on end, staked in position, and filled with soil to form an effective wall around the gun.
-
-      The wickerwork cylinders were light and could be carried relatively conveniently in the ammunition train, particularly if they were made in several diameters to fit one inside another.
-
-      Gabions were not only used during the Pike & Shotte era and in more modem times were often used to protect forward operating bases against explosive shells and indirect fires such as mortar or artillery fire.
-
-      Examples of areas that make extensive use of gabions would be sleeping quarters, mess halls, or any place where there will be a large concentration of unprotected soldiers.
-
-      Pack contains 2 sprues which will make a total of 20 gabions!
-
-      *Note: Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/plastic-gabions-20
       - mfr-northstar:5381
@@ -798,16 +523,10 @@ products:
       - ret-radaddel:gabion-set
   - id: renedra/GRAVES
     name: Graveyard 1
-    manufacturer: renedra
     productCode: GRAVES
-    sku: GRAVES
-    additionalCodes:
-      - REN-TER-05
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [REN-TER-05]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -815,10 +534,6 @@ products:
     priceEur: 12.99
     url: https://store.warlordgames.com/products/graveyard-1
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/REN-TER-05_-_Graveyard.jpg?v=1575566380
-    description: |-
-      Build your own Cemetery to bring forth the Zombies, Skeletons, and Ghouls or use in many games as a country churchyard. Comes with 2 frames in a pack that provide a total of 44 various gravestones & 2 Ravens \(sculpted by Steve May from Immortal Miniatures\).
-
-      *Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/graveyard-1
       - mfr-northstar:3351
@@ -826,120 +541,71 @@ products:
       - ret-radaddel:grabsteine
   - id: renedra/GRAVES2
     name: American Style Gravestones (A)
-    manufacturer: renedra
     productCode: GRAVES2
-    sku: GRAVES2
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 7.0
     url: https://store.warlordgames.com/products/american-style-gravestones-a
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/AmericanStyleGravestonesA.jpg?v=1675870420
-    description: |-
-      American Style Gravestones \(A\)
-
-      44 Gravestones per frame with 2 frames in a pack.
-
-      There are 3 variations of sizes of gravestones on each frame.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/american-style-gravestones-a
       - mfr-northstar:9220
       - mfr-warlord-store:american-style-gravestones-a
   - id: renedra/GRAVES3
     name: American Style Gravestones (B)
-    manufacturer: renedra
     productCode: GRAVES3
-    sku: GRAVES3
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 7.0
     url: https://store.warlordgames.com/products/american-style-gravestones-b
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/GravestonesB-scaled.jpg?v=1675870742
-    description: |-
-      American Style Gravestones \(B\)
-
-      44 Gravestones per frame with 2 frames in a pack.
-
-      There are 3 variations of gravestones on each frame.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/american-style-gravestones-b
       - mfr-northstar:9221
       - mfr-warlord-store:american-style-gravestones-b
   - id: renedra/MUDBH
     name: Mud Brick House
-    manufacturer: renedra
     productCode: MUDBH
-    sku: MUDBH
-    additionalCodes:
-      - RNMB
-    gameSystems:
-      - hail-caesar
-    gameSystemsBasis: mapped
-    settings:
-      - ancient-and-medieval
-    settingsBasis: derived
+    additionalCodes: [RNMB]
+    gameSystems: [hail-caesar]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: mapped, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 18.0
     url: https://store.warlordgames.com/products/mud-brick-house
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/mudbrick1.jpg?v=1575566042
-    description: |-
-      This delightful plastic kit from Renedra provides authentic detail for your battlefield. It's just the thing for Hail Caesar Bronze Age battles, and also works well for the Mahdist Revolt in the Sudan as well as North African Desert Bolt Action games, amongst others.
-
-      Box contains 1 mud brick house box set
-
-      *Note: Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/mud-brick-house
       - mfr-northstar:6167
       - mfr-warlord-store:mud-brick-house
   - id: renedra/MVTRY
     name: 100mm x 80mm Movement Trays
-    manufacturer: renedra
     productCode: MVTRY
-    sku: MV TRY
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 5.0
     url: https://www.northstarfigures.com/prod.php?prod=8915
     imageUrl: https://www.northstarfigures.com/product-images/8915/lg/1.webp
-    evidence:
-      - mfr-northstar:8915
+    evidence: [mfr-northstar:8915]
   - id: renedra/PALFENCE
     name: Plastic Palisade Fencing
-    manufacturer: renedra
     productCode: PALFENCE
-    sku: PALFENCE
-    additionalCodes:
-      - REN-PALISADE
+    additionalCodes: [REN-PALISADE]
     faction: american
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -947,7 +613,6 @@ products:
     priceEur: 6.95
     url: https://store.warlordgames.com/products/plastic-palisade-fencing
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/ren-palisade-palisade-fencing.jpg?v=1575565788
-    description: 2 Frames per bag, each with 4 x 75mm lengths plus 5 posts. Total length 600mm
     evidence:
       - legacy-catalog:warlord-games/bolt-action/american/plastic-palisade-fencing
       - mfr-northstar:4324
@@ -955,14 +620,9 @@ products:
       - ret-radaddel:palisade
   - id: renedra/PICKETFENCE
     name: Picket Fences
-    manufacturer: renedra
     productCode: PICKETFENCE
-    sku: PICKETFENCE
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
@@ -970,10 +630,6 @@ products:
     priceEur: 5.95
     url: https://store.warlordgames.com/products/picket-fences
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/Picket-Fences.jpg?v=1674745578
-    description: |-
-      This is a 28mm Scale kit of a Picket fence designed by Tim Adcock and manufactured by Renedra. The fence pieces are approximately 6cms long and 2.2cms tall.
-
-      These are ideal accessories for the serious military modeller and is great for adding detail to dioramas or for War gaming Scenery. They are generic fences that will be suitable for most wargames scenarios.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/picket-fences
       - mfr-northstar:5267
@@ -981,292 +637,194 @@ products:
       - ret-radaddel:lattenzaun
   - id: renedra/PONTOON
     name: Pontoon Bridge
-    manufacturer: renedra
     productCode: PONTOON
-    sku: PONTOON
-    additionalCodes:
-      - REN-PB
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [REN-PB]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 10.0
     url: https://store.warlordgames.com/products/pontoon-bridge
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/REN-PBPontoonBridge.jpg?v=1618585067
-    description: An excellent kit to represent a pontoon bridge typical of those used in all theatres of war from the 1700’s up to World War 2. A single kit builds a bridge 8″ long by 2″ wide. Easily combined to make a longer span. Assembly required. Plastic cement not included. Recommended for ages 14 and older.
-    evidence:
-      - legacy-catalog:warlord-games/bolt-action/general/pontoon-bridge
-      - mfr-northstar:3521
-      - mfr-warlord-store:pontoon-bridge
+    evidence: [legacy-catalog:warlord-games/bolt-action/general/pontoon-bridge, mfr-northstar:3521, mfr-warlord-store:pontoon-bridge]
   - id: renedra/RAMBARN
     name: Ramshackle Barn
-    manufacturer: renedra
     productCode: RAMBARN
-    sku: RAMBARN
-    additionalCodes:
-      - REN-BARN
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [REN-BARN]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 20.0
     url: https://store.warlordgames.com/products/ramshackle-barn
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/barn_6.jpg?v=1575565932
-    description: The kit consists of two identical frames to construct the roof, side walls, lean-to front and back. Plus one frame for Barn front and back, lean-to roof and wall. Extra parts on the frames are two ladders, two pitch forks and a cart wheel.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/ramshackle-barn
       - mfr-northstar:5386
       - mfr-warlord-store:ramshackle-barn
   - id: renedra/RAMHSE
     name: Ramshackle House
-    manufacturer: renedra
     productCode: RAMHSE
-    sku: RAMHSE
-    additionalCodes:
-      - RENRH
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [RENRH]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 20.0
     url: https://store.warlordgames.com/products/ramshackle-house
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/RENRHRamshackleHouse.jpg?v=1618584918
-    description: The House comes in kit form, unassembled and unpainted. The kit consists of Instruction Leaflet, Five frames to construct the roof, side walls, Floor, Porch and accessories.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/ramshackle-house
       - mfr-northstar:14928
       - mfr-warlord-store:ramshackle-house
   - id: renedra/RBB1
     name: North American Cabin or Farmhouse 1750-1900
-    manufacturer: renedra
     productCode: RBB1
-    sku: RBB1
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 18.5
     url: https://www.northstarfigures.com/prod.php?prod=3520
     imageUrl: https://www.northstarfigures.com/product-images/3520/lg/1.webp
-    evidence:
-      - mfr-northstar:3520
+    evidence: [mfr-northstar:3520]
   - id: renedra/RBB2
     name: American General Store
-    manufacturer: renedra
     productCode: RBB2
-    sku: RBB2
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 18.5
     url: https://www.northstarfigures.com/prod.php?prod=3522
     imageUrl: https://www.northstarfigures.com/product-images/3522/lg/1.webp
-    evidence:
-      - mfr-northstar:3522
+    evidence: [mfr-northstar:3522]
   - id: renedra/RBB3
     name: Medieval Cottage 1300-1700 AD
-    manufacturer: renedra
     productCode: RBB3
-    sku: RBB3
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 20.0
     url: https://www.northstarfigures.com/prod.php?prod=4322
     imageUrl: https://www.northstarfigures.com/product-images/4322/lg/1.webp
-    evidence:
-      - mfr-northstar:4322
+    evidence: [mfr-northstar:4322]
   - id: renedra/REN-OILDRUM
     name: 8 x Oil Drums
-    manufacturer: renedra
     productCode: REN-OILDRUM
-    sku: REN-OILDRUM
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 4.0
     url: https://www.northstarfigures.com/prod.php?prod=17217
     imageUrl: https://www.northstarfigures.com/product-images/17217/lg/1.webp
-    evidence:
-      - mfr-northstar:17217
+    evidence: [mfr-northstar:17217]
   - id: renedra/REN-PALLET
     name: 8 Pallets
-    manufacturer: renedra
     productCode: REN-PALLET
-    sku: REN-PALLET
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 4.0
     url: https://www.northstarfigures.com/prod.php?prod=17218
     imageUrl: https://www.northstarfigures.com/product-images/17218/lg/1.webp
-    evidence:
-      - mfr-northstar:17218
+    evidence: [mfr-northstar:17218]
   - id: renedra/REN-SHIP20-1
     name: Shipping Containers & Pallets (20FT)
-    manufacturer: renedra
     productCode: REN-SHIP20-1
-    sku: REN-SHIP20-1
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 10.0
     url: https://www.northstarfigures.com/prod.php?prod=17214
     imageUrl: https://www.northstarfigures.com/product-images/17214/lg/1.webp
-    evidence:
-      - mfr-northstar:17214
+    evidence: [mfr-northstar:17214]
   - id: renedra/REN-SHIP40
     name: Shipping Container & 8 Pallets (40FT)
-    manufacturer: renedra
     productCode: REN-SHIP40
-    sku: REN-SHIP40
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 10.0
     url: https://www.northstarfigures.com/prod.php?prod=17215
     imageUrl: https://www.northstarfigures.com/product-images/17215/lg/1.webp
-    evidence:
-      - mfr-northstar:17215
+    evidence: [mfr-northstar:17215]
   - id: renedra/RENAC
     name: Weather board American Church, 1750 - Modern Day
-    manufacturer: renedra
     productCode: RENAC
-    sku: RENAC
-    additionalCodes:
-      - REN-CHURCH
+    additionalCodes: [REN-CHURCH]
     faction: american
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 20.0
     url: https://store.warlordgames.com/products/renac-weather-board-american-church-1750-modern-day
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/church.jpg?v=1575565927
-    description: |-
-      1/56th scale hard plastic made for 28mm gaming.
-
-      Box contains 1 church building kit including 2 gravestones \(3 frames\) and 100cm of Picket fencing \(2 frames\).
     evidence:
       - legacy-catalog:warlord-games/bolt-action/american/weather-board-american-church-1750-modern-day
       - mfr-northstar:5167
       - mfr-warlord-store:renac-weather-board-american-church-1750-modern-day
   - id: renedra/RIDGETENTS
     name: Ridge Tents (4 tents, 1 camp fire, 2 stretchers/beds)
-    manufacturer: renedra
     productCode: RIDGETENTS
-    sku: RIDGE TENTS
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: out_of_stock
     firstSeen: '2026-12-25'
     priceGbp: 9.0
     url: https://www.northstarfigures.com/prod.php?prod=9544
     imageUrl: https://www.northstarfigures.com/product-images/9544/lg/1.webp
-    evidence:
-      - mfr-northstar:9544
+    evidence: [mfr-northstar:9544]
   - id: renedra/RN21
     name: Accessory pack for Mud Brick House
-    manufacturer: renedra
     productCode: RN21
-    sku: RN21
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 5.5
     url: https://www.northstarfigures.com/prod.php?prod=6168
     imageUrl: https://www.northstarfigures.com/product-images/6168/lg/1.webp
-    evidence:
-      - mfr-northstar:6168
+    evidence: [mfr-northstar:6168]
   - id: renedra/RNAH
     name: Afghanistan To Middle East Two-Storey Houses
-    manufacturer: renedra
     productCode: RNAH
-    sku: RNAH
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 22.0
     url: https://store.warlordgames.com/products/afghanistan-to-middle-east-two-storey-houses
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/RNAHAfghanistanToMiddleEastTwo-StoreyHouses.jpg?v=1618584728
-    description: |-
-      1/56th scale hard plastic made for 28mm gaming.
-
-      Box contains 9 frames needed to make one of each size Afghanistan To Middle East Two-Storey House.
-
-      \(Building 1: 130mm high, Building 2: 115mm high & Building 3: 108mm high. Each House is 80mm square\). Also included are 2 ladders and 2 pots per House.
-
-      Also sold separately is the Mud-Brick House accessory frame that contains a dome, awning, plate and 3 vases, that is compatible with these buildings.
-
-      The Houses come unassembled and unpainted. Figures not included.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/afghanistan-to-middle-east-two-storey-houses
       - mfr-northstar:15215
       - mfr-warlord-store:afghanistan-to-middle-east-two-storey-houses
   - id: renedra/RNBREACH
     name: Breached Wall Section
-    manufacturer: renedra
     productCode: RNBREACH
-    sku: RNBREACH
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
@@ -1274,462 +832,267 @@ products:
     priceEur: 13.95
     url: https://www.northstarfigures.com/prod.php?prod=9223
     imageUrl: https://www.northstarfigures.com/product-images/9223/lg/1.webp
-    evidence:
-      - mfr-northstar:9223
-      - ret-radaddel:breached-wall
+    evidence: [mfr-northstar:9223, ret-radaddel:breached-wall]
   - id: renedra/RNDAUBOUT
     name: Wattle & Daub Outbuilding
-    manufacturer: renedra
     productCode: RNDAUBOUT
-    sku: RNDaubout
-    gameSystems:
-      - hail-caesar
-    gameSystemsBasis: mapped
-    settings:
-      - ancient-and-medieval
-    settingsBasis: derived
+    gameSystems: [hail-caesar]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: mapped, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 6.0
     url: https://store.warlordgames.com/products/wattle-daub-outbuilding
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/WattleDaub-scaled.jpg?v=1674744548
-    description: |-
-      1/56th scale hard plastic made for 28mm gaming.
-
-      There are 2 frames in each pack, one frame contains the roof parts and the other the side walls and front.
-
-      The building measures 104mm x 67mm x 59mm.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/wattle-daub-outbuilding
       - mfr-northstar:13603
       - mfr-warlord-store:wattle-daub-outbuilding
   - id: renedra/RNLC
     name: Log Cabin
-    manufacturer: renedra
     productCode: RNLC
-    sku: RNLC
     faction: american
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 10.0
     url: https://store.warlordgames.com/products/log-cabin
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/RNLC_Log_Cabin_01.jpg?v=1720618995
-    description: |-
-      This pack contains a 1/56th scale hard plastic made for 28mm gaming. It would make a fine adornment to a Black Powder American Civil War table, or any other number of wargaming periods.
-
-      There are 3 frames in each pack, Two frames contains the roof part and Side Wall and the other the Front and Back wall sections.
-
-      The building measures L 131mm x W 90mm x H 65mm \(Apex of roof\)
-
-      Comes unassembled and unpainted. Figures shown for illustrative purposes only and are not included.
-
-      *Note: Models supplied unassembled and unpainted*
-    evidence:
-      - legacy-catalog:warlord-games/bolt-action/american/log-cabin
-      - mfr-northstar:18331
-      - mfr-warlord-store:log-cabin
+    evidence: [legacy-catalog:warlord-games/bolt-action/american/log-cabin, mfr-northstar:18331, mfr-warlord-store:log-cabin]
   - id: renedra/RNMBRN21
     name: Mud Brick House & Accessory sprue 1
-    manufacturer: renedra
     productCode: RNMBRN21
-    sku: RNMBRN21
-    gameSystems:
-      - hail-caesar
-    gameSystemsBasis: mapped
-    settings:
-      - ancient-and-medieval
-    settingsBasis: derived
+    gameSystems: [hail-caesar]
     category: terrain
-    categoryBasis: code
-    packaging: single
+    basis: {gameSystems: mapped, category: code}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 29.0
     url: https://store.warlordgames.com/products/mud-brick-house-accessory-sprue-1
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/mudbrick2.jpg?v=1575566039
-    description: |-
-      This delightful plastic kit from Renedra provides authentic detail for your battlefield. It's just the thing for Hail Caesar Bronze Age battles, and also works well for the Mahdist Revolt in the Sudan as well as North African Desert Bolt Action games, amongst others.
-
-      The add-on accessory sprue adds a domed roof, cloth awning, pots and extra wall pieces.
-
-      Box contains 1 mud brick house box set and accessory sprue.
-
-      *Note: Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/mud-brick-house-accessory-sprue-1
       - mfr-warlord-store:mud-brick-house-accessory-sprue-1
   - id: renedra/RNPB
     name: Pole Barn
-    manufacturer: renedra
     productCode: RNPB
-    sku: RNPB
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 12.0
     url: https://www.northstarfigures.com/prod.php?prod=21085
     imageUrl: https://www.northstarfigures.com/product-images/21085/lg/1.webp
-    evidence:
-      - mfr-northstar:21085
-      - mfr-perry:191088
+    evidence: [mfr-northstar:21085, mfr-perry:191088]
   - id: renedra/RNRAILING
     name: Railings & Gateway
-    manufacturer: renedra
     productCode: RNRAILING
-    sku: RNRAILING
-    additionalCodes:
-      - REN-RAILG
-    gameSystems:
-      - achtung-panzer
-      - bolt-action
-    gameSystemsBasis: mapped
-    settings:
-      - world-war-two
-    settingsBasis: derived
+    additionalCodes: [REN-RAILG]
+    gameSystems: [achtung-panzer, bolt-action]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: mapped, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 11.0
     url: https://store.warlordgames.com/products/renedra-railing-gateway
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/Railing-gateway-V2.jpg?v=1575566773
-    description: |-
-      The pack consists of 2 frames - each frame contains 4 lengths of railings, 1 gate pillar and 1 gate making 81cms of railings \(including the gate\).
-
-      *Models supplied unassembled and unpainted*
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/railings-gateway
       - mfr-northstar:9222
       - mfr-warlord-store:renedra-railing-gateway
   - id: renedra/RNRAILING2
     name: Railings (No Gate)
-    manufacturer: renedra
     productCode: RNRAILING2
-    sku: RNRAILING2
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 11.0
     url: https://store.warlordgames.com/products/railings-no-gate
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/Railings-scaled.jpg?v=1674745483
-    description: 3 railings per frame and 4 frames in a pack making approximately 100cm of railings.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/railings-no-gate
       - mfr-northstar:13058
       - mfr-warlord-store:railings-no-gate
   - id: renedra/RNRC
     name: Ramshackle Church
-    manufacturer: renedra
     productCode: RNRC
-    sku: RNRC
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 20.0
     url: https://www.northstarfigures.com/prod.php?prod=17219
     imageUrl: https://www.northstarfigures.com/product-images/17219/lg/1.webp
-    evidence:
-      - mfr-northstar:17219
+    evidence: [mfr-northstar:17219]
   - id: renedra/RNRT
     name: Renedra Tower
-    manufacturer: renedra
     productCode: RNRT
-    sku: RNRT
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 37.0
     url: https://www.northstarfigures.com/prod.php?prod=8280
     imageUrl: https://www.northstarfigures.com/product-images/8280/lg/1.webp
-    evidence:
-      - mfr-northstar:8280
+    evidence: [mfr-northstar:8280]
   - id: renedra/RNSTONEOUT
     name: Stone/Thatched Outbuilding
-    manufacturer: renedra
     productCode: RNSTONEOUT
-    sku: RNStoneout
-    gameSystems:
-      - hail-caesar
-    gameSystemsBasis: mapped
-    settings:
-      - ancient-and-medieval
-    settingsBasis: derived
+    gameSystems: [hail-caesar]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: mapped, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 6.0
     url: https://store.warlordgames.com/products/stone-thatched-outbuilding
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/stone.jpg?v=1674743764
-    description: |-
-      1/56th scale hard plastic made for 28mm gaming.
-
-      There are 2 frames in each pack, one frame contains the roof parts and the other the side walls and front.
-
-      The building measures 104mm x 67mm x 59mm.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/stone-thatched-outbuilding
       - mfr-northstar:13436
       - mfr-warlord-store:stone-thatched-outbuilding
   - id: renedra/RNTC-1
     name: Timber Cabin
-    manufacturer: renedra
     productCode: RNTC-1
-    sku: RNTC-1
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 10.0
     url: https://www.northstarfigures.com/prod.php?prod=19207
     imageUrl: https://www.northstarfigures.com/product-images/19207/lg/1.webp
-    evidence:
-      - mfr-northstar:19207
+    evidence: [mfr-northstar:19207]
   - id: renedra/RNTIMBOUT
     name: Wattle/Timber Outbuilding
-    manufacturer: renedra
     productCode: RNTIMBOUT
-    sku: RNTimbout
-    gameSystems:
-      - hail-caesar
-    gameSystemsBasis: mapped
-    settings:
-      - ancient-and-medieval
-    settingsBasis: derived
+    gameSystems: [hail-caesar]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: mapped, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 6.0
     url: https://store.warlordgames.com/products/wattle-timber-outbuilding
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/Wattle.jpg?v=1674743636
-    description: |-
-      1/56th scale hard plastic made for 28mm gaming.
-
-      There are 2 frames in each pack, one frame contains the roof parts and the other the side walls and front.
-
-      The building measures 104mm x 67mm x 59mm.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/wattle-timber-outbuilding
       - mfr-warlord-store:wattle-timber-outbuilding
   - id: renedra/RNVH-1
     name: Viking House
-    manufacturer: renedra
     productCode: RNVH-1
-    sku: RNVH-1
-    gameSystems:
-      - hail-caesar
-    gameSystemsBasis: mapped
-    settings:
-      - ancient-and-medieval
-    settingsBasis: derived
+    gameSystems: [hail-caesar]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: mapped, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 6.0
     url: https://store.warlordgames.com/products/viking-house
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/viking.jpg?v=1674741984
-    description: |-
-      1/56th scale hard plastic made for 28mm gaming.
-
-      There are 3 frames in each pack, Two frames contains the roof parts and Accessories and the other the Front and Back walls sections.
-
-      The building measures 92mm x 77mm x 80mm.
-    evidence:
-      - legacy-catalog:warlord-games/bolt-action/general/viking-house
-      - mfr-northstar:15862
-      - mfr-warlord-store:viking-house
+    evidence: [legacy-catalog:warlord-games/bolt-action/general/viking-house, mfr-northstar:15862, mfr-warlord-store:viking-house]
   - id: renedra/RNWALL
     name: Wall Section
-    manufacturer: renedra
     productCode: RNWALL
-    sku: RNWALL
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 12.0
     url: https://www.northstarfigures.com/prod.php?prod=8282
     imageUrl: https://www.northstarfigures.com/product-images/8282/lg/1.webp
-    evidence:
-      - mfr-northstar:8282
+    evidence: [mfr-northstar:8282]
   - id: renedra/RNWM
     name: Renedra Windmill
-    manufacturer: renedra
     productCode: RNWM
-    sku: RNWM
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 24.0
     url: https://www.northstarfigures.com/prod.php?prod=19296
     imageUrl: https://www.northstarfigures.com/product-images/19296/lg/1.webp
-    evidence:
-      - mfr-northstar:19296
+    evidence: [mfr-northstar:19296]
   - id: renedra/RNWOODOUT
     name: Timber Outbuilding
-    manufacturer: renedra
     productCode: RNWOODOUT
-    sku: RNWoodout
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 6.0
     url: https://store.warlordgames.com/products/timber-outbuilding
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/timber.jpg?v=1674744174
-    description: |-
-      1/56th scale hard plastic made for 28mm gaming.
-
-      There are 2 frames in each pack, one frame contains the roof parts and the other the side walls and front.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/timber-outbuilding
       - mfr-northstar:14520
       - mfr-warlord-store:timber-outbuilding
   - id: renedra/RUINSA
     name: Stone Ruin 1
-    manufacturer: renedra
     productCode: RUINSA
-    sku: RUINSA
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 6.0
     url: https://store.warlordgames.com/products/stone-ruin-1
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/FullSizeRender-scaled.jpg?v=1675881661
-    description: Contains one plastic sprue.
-    evidence:
-      - legacy-catalog:warlord-games/bolt-action/general/stone-ruin-1
-      - mfr-northstar:7714
-      - mfr-warlord-store:stone-ruin-1
+    evidence: [legacy-catalog:warlord-games/bolt-action/general/stone-ruin-1, mfr-northstar:7714, mfr-warlord-store:stone-ruin-1]
   - id: renedra/RUINSB
     name: Stone Ruins 2
-    manufacturer: renedra
     productCode: RUINSB
-    sku: RUINSB
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 6.0
     url: https://store.warlordgames.com/products/stone-ruins-2
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/FullSizeRender2-scaled.jpg?v=1675881762
-    description: Contains one plastic sprue.
-    evidence:
-      - legacy-catalog:warlord-games/bolt-action/general/stone-ruins-2
-      - mfr-northstar:7715
-      - mfr-warlord-store:stone-ruins-2
+    evidence: [legacy-catalog:warlord-games/bolt-action/general/stone-ruins-2, mfr-northstar:7715, mfr-warlord-store:stone-ruins-2]
   - id: renedra/RUINSC
     name: Stone Ruins 3
-    manufacturer: renedra
     productCode: RUINSC
-    sku: RUINSC
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 6.0
     url: https://store.warlordgames.com/products/stone-ruins-3
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/RuinsFrameC.jpg?v=1675881800
-    description: Contains one plastic sprue.
-    evidence:
-      - legacy-catalog:warlord-games/bolt-action/general/stone-ruins-3
-      - mfr-northstar:7791
-      - mfr-warlord-store:stone-ruins-3
+    evidence: [legacy-catalog:warlord-games/bolt-action/general/stone-ruins-3, mfr-northstar:7791, mfr-warlord-store:stone-ruins-3]
   - id: renedra/RUINSD
     name: Stone Ruins 4
-    manufacturer: renedra
     productCode: RUINSD
-    sku: RUINSD
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 6.0
     url: https://store.warlordgames.com/products/stone-ruins-4
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/RuinsFrameD.jpg?v=1675881847
-    description: Contains one plastic sprue.
-    evidence:
-      - legacy-catalog:warlord-games/bolt-action/general/stone-ruins-4
-      - mfr-northstar:7996
-      - mfr-warlord-store:stone-ruins-4
+    evidence: [legacy-catalog:warlord-games/bolt-action/general/stone-ruins-4, mfr-northstar:7996, mfr-warlord-store:stone-ruins-4]
   - id: renedra/SANDBAG
     name: Sandbags
-    manufacturer: renedra
     productCode: SANDBAG
-    sku: SANDBAG
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: out_of_stock
     firstSeen: '2026-12-16'
@@ -1737,154 +1100,104 @@ products:
     priceEur: 10.45
     url: https://www.northstarfigures.com/prod.php?prod=6188
     imageUrl: https://www.northstarfigures.com/product-images/6188/lg/1.webp
-    evidence:
-      - mfr-northstar:6188
-      - ret-radaddel:sandsacke
+    evidence: [mfr-northstar:6188, ret-radaddel:sandsacke]
   - id: renedra/SAXTENT
     name: Plastic Saxon Tents
-    manufacturer: renedra
     productCode: SAXTENT
-    sku: SAXTENT
-    additionalCodes:
-      - REN-SAXTENT
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [REN-SAXTENT]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 9.0
     url: https://store.warlordgames.com/products/plastic-saxon-tents
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/ren-saxtent-saxon-tents.jpg?v=1575565795
-    description: |-
-      ### Last Chance!
-
-      This item is due to be removed from sale no later than the 10th February 2019
-
-      4 Tents - 2 Open Tents, 2 Closed. 1 Frame in a bag.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/plastic-saxon-tents
       - mfr-northstar:4321
       - mfr-warlord-store:plastic-saxon-tents
   - id: renedra/STONEFLOOR
     name: Stone Floor Bases
-    manufacturer: renedra
     productCode: STONEFLOOR
-    sku: STONEFLOOR
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: mapped
     role: basing
-    roleBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped, role: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-12-25'
     priceGbp: 5.0
     url: https://www.northstarfigures.com/prod.php?prod=8284
     imageUrl: https://www.northstarfigures.com/product-images/8284/lg/1.webp
-    evidence:
-      - mfr-northstar:8284
+    evidence: [mfr-northstar:8284]
   - id: renedra/TENTS
     name: Plastic Tents
-    manufacturer: renedra
     productCode: TENTS
-    sku: TENTS
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: out_of_stock
     firstSeen: '2026-12-25'
     priceGbp: 9.0
     url: https://www.northstarfigures.com/prod.php?prod=1985
     imageUrl: https://www.northstarfigures.com/product-images/1985/lg/1.webp
-    evidence:
-      - mfr-northstar:1985
+    evidence: [mfr-northstar:1985]
   - id: renedra/WATFENCE
     name: Plastic Wattle Fencing - 2 Frames
-    manufacturer: renedra
     productCode: WATFENCE
-    sku: WATFENCE
-    additionalCodes:
-      - REN-WAT2
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [REN-WAT2]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 11.0
     url: https://store.warlordgames.com/products/plastic-wattle-fencing-2-frames
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/ren-wat2-wattle-2-sprues.jpg?v=1575565793
-    description: Each Frame consists of 5 Sections each 124mm long & 2 Sections each 60mm long plus a gate. Total length 740mm of fencing. Pack includes 2 frames.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/plastic-wattle-fencing-2-frames
       - mfr-northstar:4323
       - mfr-warlord-store:plastic-wattle-fencing-2-frames
   - id: renedra/WORMFENCE
     name: Worm/Snake Fence
-    manufacturer: renedra
     productCode: WORMFENCE
-    sku: WORMFENCE
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 5.0
     url: https://store.warlordgames.com/products/worm-snake-fence
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/Fence-worm-sml.jpg?v=1674745682
-    description: 2 Frames per pack.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/worm-snake-fence
       - mfr-northstar:5268
       - mfr-warlord-store:worm-snake-fence
   - id: renedra/XFENCESTONE
     name: Cross & Rail Fencing with Stone Bases
-    manufacturer: renedra
     productCode: XFENCESTONE
-    sku: XFENCE STONE
-    additionalCodes:
-      - REN-CROSSRAIL1-GRY
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
+    additionalCodes: [REN-CROSSRAIL1-GRY]
     category: terrain
-    categoryBasis: mapped
-    packaging: single
+    basis: {gameSystems: not-applicable, category: mapped}
     status: current
     availability: in_stock
     firstSeen: '2026-07-07'
     priceGbp: 11.0
     url: https://store.warlordgames.com/products/cross-rail-fencing-with-stone-bases
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/products/REN-CROSSRAIL1-GRYCross_RailFencingwithStoneBases.jpg?v=1618585183
-    description: Each pack contains 2 frames of Cross & Rail fencing plus 1 frame of Stone Bases to enable the construction of a 46cm length of fencing. The pack also contains 92 individual stones for customisation.
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/cross-rail-fencing-with-stone-bases
       - mfr-northstar:7279
       - mfr-warlord-store:cross-rail-fencing-with-stone-bases
   - id: renedra/ovale-bases-flach-4-stuck
     name: Ovale Bases flach (4 Stück)
-    manufacturer: renedra
-    gameSystemsBasis: not-applicable
-    settingsBasis: not-applicable
     category: hobby-auxiliary
-    categoryBasis: code
     role: basing
-    roleBasis: code
+    basis: {gameSystems: not-applicable, category: code, role: code}
     status: current
     availability: in_stock
     firstSeen: '2026-12-16'
     priceEur: 4.95
     url: https://radaddel.de/products/ovale-bases-flach-4-stuck
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/112748-ovale-bases-flach-4-stuck-rd-wb80o-1.webp?v=1787249572
-    evidence:
-      - ret-radaddel:ovale-bases-flach-4-stuck
+    evidence: [ret-radaddel:ovale-bases-flach-4-stuck]

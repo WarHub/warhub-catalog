@@ -11,31 +11,21 @@ public static partial class BoxedSets
 {
     private const string ByStatedName = "statedName";
 
-    /// <summary>By maker, for those whose products state contents.</summary>
-    public static IReadOnlyDictionary<string, SetContentsFile> Run(
+    /// <summary>By the id of the product, for those that state contents.</summary>
+    public static IReadOnlyDictionary<string, BoxedSet> Run(
         IReadOnlyList<Product> products, IReadOnlyList<BrandFile> brands, IReadOnlyDictionary<string, PaintMaker> makers, SetRefs refs, Review review)
     {
-        var files = new Dictionary<string, SetContentsFile>(StringComparer.Ordinal);
+        var sets = new SortedDictionary<string, BoxedSet>(StringComparer.Ordinal);
         foreach (var boxes in products.Where(product => product.Contents.Count > 0).GroupBy(product => product.Manufacturer, StringComparer.Ordinal))
         {
             var shelf = new Shelf([.. brands.Where(brand => makers[brand.BrandSlug].BoxesOf.Contains(boxes.Key, StringComparer.Ordinal))]);
             if (shelf.Brands.Length == 0)
                 review.Notices.Add(new("data/paints/makers", null, $"the products of {boxes.Key} state contents, and no brand's boxesOf names it"));
             else
-                files.Add(boxes.Key, Counted(new(boxes.ToDictionary(box => box.Id, box => Resolve(box, shelf, refs.Ranges.GetValueOrDefault(box.Manufacturer)?.FirstOrDefault(rule => rule.IsAbout(box)), PrintedBy(box, refs), refs.Corrections.GetValueOrDefault(box.Id)), StringComparer.Ordinal), StringComparer.Ordinal)));
+                foreach (var box in boxes)
+                    sets.Add(box.Id, Resolve(box, shelf, refs.Ranges.GetValueOrDefault(box.Manufacturer)?.FirstOrDefault(rule => rule.IsAbout(box)), PrintedBy(box, refs), refs.Corrections.GetValueOrDefault(box.Id)));
         }
-        return files;
-    }
-
-    private static SetContentsFile Counted(SortedDictionary<string, BoxedSet> sets)
-    {
-        var members = sets.Values.SelectMany(set => set.Members).ToList();
-        var unresolved = sets.Values.Sum(set => set.Unresolved.Count);
-        return new()
-        {
-            Counts = new(sets.Count, members.Count + unresolved, members.Count, unresolved, members.Count(member => member.Quantity is not null)),
-            Sets = sets,
-        };
+        return sets;
     }
 
     private static List<PrintedInBox> PrintedBy(Product box, SetRefs refs) =>
@@ -63,22 +53,15 @@ public static partial class BoxedSets
                 : item.Code is { } code && !isRepeated ? shelf.ByCode(code)
                 : shelf.ByName(name, set, ranges, isRepeated);
 
-            if (found.Hits is not [var (brand, paint)])
+            if (found.Hits is not [var (_, paint)])
                 unresolved.Add(new(stated, found.Hits.Count == 0 ? found.WhenNone : shelf.WhenSeveral(found)));
-            else if (found.ResolvedBy == ByStatedName && members.Any(member => IsOf(member, brand, paint)))
+            else if (found.ResolvedBy == ByStatedName && members.Exists(member => member.PaintId == paint.Id))
                 unresolved.Add(new(stated, $"{Quoted(item.Name!)} names a paint already in this set"));
             else
-                members.Add(new()
-                {
-                    Ref = stated, Brand = brand, Paint = PaintIndex.KeyOf(paint), ProductCode = paint.ProductCode ?? "", Quantity = item.Quantity,
-                    ResolvedBy = found.ResolvedBy, StatedName = found.ResolvedBy == ByStatedName ? item.Name : null,
-                });
+                members.Add(new(paint.Id, stated, item.Quantity, found.ResolvedBy, found.ResolvedBy == ByStatedName ? item.Name : null));
         }
-        return new() { Name = box.Name, Brand = shelf.Brands, From = box.ContentsFrom ?? ContentsFrom.Stated, Members = members, Unresolved = unresolved };
+        return new() { Name = box.Name, From = box.ContentsFrom ?? ContentsFrom.Stated, Members = members, Unresolved = unresolved };
     }
-
-    private static bool IsOf(SetMember member, string brand, Paint paint) =>
-        (member.Brand, member.Paint, member.ProductCode) == (brand, PaintIndex.KeyOf(paint), paint.ProductCode ?? "");
 
     /// <param name="ResolvedBy">Null when the box's own code led there.</param>
     /// <param name="WhenNone">Why there is no hit.</param>

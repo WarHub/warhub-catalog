@@ -5,7 +5,25 @@ namespace WarHub.Catalog.Publish.Tests;
 /// <summary>A small catalog of two makers, one of them in two files, and three brands. It has every field a record can have.</summary>
 internal static class Sample
 {
-    public static PublishInputs Inputs { get; } = PublishInputs.From(new DataFolder(Path.Combine(AppContext.BaseDirectory, "sample")));
+    private static readonly DataFolder Data = new(Path.Combine(AppContext.BaseDirectory, "sample"));
+
+    public static PublishInputs Inputs { get; } = new(Data.Products, Data.Brands,
+        new Dictionary<string, BoxedSet>(StringComparer.Ordinal)
+        {
+            ["acme/SET-1"] = new()
+            {
+                Name = "Iron paint set",
+                From = ContentsFrom.Stated,
+                Members = [new("vale/zinc", "V-2", 2, null, null), new("vale/moss", "Moss", null, "statedName", "Moss"), new("brightone/ash-grey", "B-10", null, null, null), new("vale/zinc", "V-2A", null, null, null)],
+                Unresolved = [new("V-77", "no paint has this code")],
+            },
+            ["acme/SET-2"] = new() { Name = "Iron paint set, second edition", From = ContentsFrom.Description, Unresolved = [new("V-78", "no paint has this code")] },
+        },
+        [
+            new("brightone/ash-grey", "vale/zinc", 2, Tier.Close), new("brightone/ash-grey", "vale/viking-grey-greys-v-3-c0c0c1", 2, Tier.Close), new("brightone/ash-grey", "vale/moss", 2.63, Tier.Substitute),
+            new("vale/zinc", "brightone/ash-grey", 2, Tier.Close), new("vale/zinc", "oldtone/ash", 4.25, Tier.Substitute),
+        ],
+        Data.Taxonomy);
 
     public static Provenance Provenance { get; } = new()
     {

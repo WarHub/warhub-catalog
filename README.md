@@ -75,7 +75,7 @@ data/evidence/                              what each source says, unchanged
 data/catalog/products/                      the products
 data/paints/rosters/                        Games Workshop's paints, one row per release
     |  warhub paints
-data/paints/brands/, equivalences.yaml      the paints
+data/paints/brands/                         the paints
     |  warhub publish
 dist/                                       the release
 ```
@@ -90,13 +90,15 @@ the site has changed or broken, and nothing of it is stored.
 `products` finds the rows that are one product: those of one maker with the same code or the same barcode.
 Then it chooses each field from the most trusted row that states it: a person, then the maker, then shops,
 then archives. What a product is, and which game and army it is for, comes from the shops' shelves, the
-maker's codes and at last the name. The fields that end in `Basis` say which. Where rows contradict each other
+maker's codes and at last the name. A product's `basis` says which. Where rows contradict each other
 and nothing decides, it guesses nothing and writes the case to `data/review/`.
 
 `paints` starts from the paint archive in `data/paints/brands/` and adds what is new. It never drops a paint.
 [data/paints/README.md](data/paints/README.md) says where names, colours, sizes and barcodes come from.
 
-`publish` joins both halves by barcode and writes the JSON files and the database.
+`publish` joins both halves by barcode, finds the paints of each boxed set and the paints that look alike, and
+writes the JSON files and the database. What follows from the committed files alone is made here and never
+stored.
 
 ### What runs by itself
 
@@ -119,13 +121,12 @@ Such a trial does everything but push and release: it uploads what it would have
 | folder | holds |
 |---|---|
 | `src/`, `tests/` | the program and its tests; [AGENTS.md](AGENTS.md) says what each project does |
-| `data/evidence/` | what each source said when it was last read |
+| `data/evidence/` | what each source said when it was last read. In `observations.jsonl` the first line says when that was and how many rows the last full reading brought, and each other line is one item; a row that was not in the last reading has a `lastSeen` of its own |
 | `data/snapshots/` | an extract of Games Workshop's trade files, because their old versions vanish from the web |
 | `data/catalog/sources/` | the sources: address, reader, pace, schedule |
 | `data/catalog/taxonomy/`, `mappings/` | makers, games, armies and categories, and what the shops call them |
 | `data/catalog/*.yaml` | what people decided about products |
-| `data/catalog/products/` | the products, a file per maker, or several for a big one |
-| `data/catalog/set-contents/` | the paints in each boxed set |
+| `data/catalog/products/` | the products, a file per maker, or several for a big one. What follows from another file is left out: the settings of a product's game are in `taxonomy/`, the shop's text is in the evidence |
 | `data/paints/` | the paint half, with a [README](data/paints/README.md) of its own |
 | `data/review/` | what the commands could not decide, for people to look at |
 | `data/state/` | how the last runs went |

@@ -80,10 +80,9 @@ public class ShopifyTests
                 ["known"] = new("2026-01-01", "501"), ["given up"] = new("2026-01-01", DetailMisses: 3), ["open"] = new("2026-01-01", DetailMisses: 2),
                 ["changed"] = new("2026-01-02", "502"), ["changed long ago"] = new("2026-01-01", DetailMisses: 3),
             },
-            Waiting = ["waiting"],
         };
         var due = known.Due([Product("changed", "2026-02"), Product("changed long ago", "2026-02"), Product("open", "2026-01-01"), Product("known", "2026-01-01"), Product("given up", "2026-01-01"),
-            Product("waiting", "2026-02"), Product("unseen b", "2026-02"), Product("unseen a", "2026-02")]);
+            Product("waiting", "2026-02"), Product("unseen b", "2026-02"), Product("unseen a", "2026-02")], new HashSet<string>(StringComparer.Ordinal) { "known", "waiting" });
         Assert.Equal("unseen a, unseen b, open, waiting, changed long ago, changed", string.Join(", ", due.Select(product => product.Handle)));
     }
 
@@ -102,17 +101,15 @@ public class ShopifyTests
         var before = new ShopifyBarcodes { Pages = new Map<ShopifyBarcodes.Read> { [handle] = new("1", isChanged ? "500" : null, 2), ["not listed any more"] = new("1", "9") } };
         var after = await before.ReadDue(run, [Product(handle, isChanged ? "2" : "1")], new(), Stop, taken: "[0-9]{3,}");
         Assert.Equal((barcode, misses), (after.Of(handle), Assert.Single(after.Pages).Value.DetailMisses));
-        Assert.Equal(barcode is null or "500" ? [handle] : [], after.Waiting);
     }
 
     [Fact]
-    public async Task What_no_run_had_time_for_waits_in_the_order_of_the_handles()
+    public async Task What_no_run_had_time_for_stays_as_it_was()
     {
         var run = new SourceRun(Shop, new Site(new Map<string>()).Client(), new("no such folder"), new(2026, 1, 1)) { Budget = 0 };
         var known = new ShopifyBarcodes { Pages = new Map<ShopifyBarcodes.Read> { ["a"] = new("1", null, 1) } };
         var after = await known.ReadDue(run, [Product("a", "1"), Product("new", "1")], new(), Stop);
-        Assert.Equal(["a", "new"], after.Waiting); // though the new one is read first
-        Assert.Equal("a", Assert.Single(after.Pages).Key);
+        Assert.Equal(("a", new ShopifyBarcodes.Read("1", null, 1)), (Assert.Single(after.Pages).Key, after.Pages["a"]));
     }
 
     [Fact]

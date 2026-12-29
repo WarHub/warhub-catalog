@@ -2,12 +2,10 @@ using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Publish;
 
-/// <summary>What a release is made from.</summary>
-public sealed record PublishInputs(IReadOnlyList<Product> Products, IReadOnlyList<BrandFile> Brands, IReadOnlyDictionary<string, SetContentsFile> SetContents,
-    EquivalencesFile Equivalences, Taxonomy Taxonomy)
-{
-    public static PublishInputs From(DataFolder data) => new(data.Products, data.Brands, data.SetContents, data.Equivalences, data.Taxonomy);
-}
+/// <summary>What a release is made from. The equivalences and the boxed sets must be made of these products and brands.</summary>
+/// <param name="Sets">By the id of the product.</param>
+public sealed record PublishInputs(IReadOnlyList<Product> Products, IReadOnlyList<BrandFile> Brands, IReadOnlyDictionary<string, BoxedSet> Sets,
+    IReadOnlyList<Equivalence> Equivalences, Taxonomy Taxonomy);
 
 public sealed record GameWithProducts(Game Game, IReadOnlyList<PublishedProduct> Products);
 
@@ -25,7 +23,8 @@ public sealed record PublishedCatalog
     public required IReadOnlyList<BrandWithPaints> Brands { get; init; }
     public required IReadOnlyList<PublishedPaint> Paints { get; init; }
     public required Barcodes Barcodes { get; init; }
-    public required BoxedSets Sets { get; init; }
+    /// <summary>By the id of the product, in that order.</summary>
+    public required IReadOnlyDictionary<string, PublishedSet> Sets { get; init; }
 
     public static PublishedCatalog Of(PublishInputs inputs)
     {
@@ -49,7 +48,7 @@ public sealed record PublishedCatalog
             Brands = brands,
             Paints = [.. brands.SelectMany(brand => brand.Paints).OrderBy(paint => paint.Id, StringComparer.Ordinal)],
             Barcodes = barcodes,
-            Sets = new(inputs),
+            Sets = inputs.Sets.OrderBy(set => set.Key, StringComparer.Ordinal).ToDictionary(set => set.Key, set => Publish(set.Value), StringComparer.Ordinal),
         };
     }
 
@@ -74,7 +73,7 @@ public sealed record PublishedCatalog
         AdditionalCodes = product.AdditionalCodes,
         Name = product.Name,
         GameSystems = [.. product.GameSystems.Select(game => words.Games[game].Label)],
-        Settings = [.. product.Settings.Select(setting => words.Settings[setting])],
+        Settings = [.. words.SettingsOf(product).Select(setting => words.Settings[setting])],
         Faction = product.Faction is null ? null : words.Factions[product.Faction],
         Category = product.Category,
         Role = product.Role,
@@ -144,6 +143,14 @@ public sealed record PublishedCatalog
         ProductIds = barcodes.ProductsWith(paint.Barcodes),
     };
 
+    private static PublishedSet Publish(BoxedSet set) => new()
+    {
+        Name = set.Name,
+        ContentSkusFrom = set.From,
+        Members = [.. set.Members.Select(member => new PublishedMember(member.PaintId, member.Ref, member.Quantity, member.ResolvedBy, member.StatedName))],
+        Unresolved = set.Unresolved,
+    };
+
     private static string Publish(string hex) => hex.ToLowerInvariant();
 
     private static PublishedBrand Publish(BrandFile brand, IReadOnlyList<BrandFile> all) => new()
@@ -156,19 +163,8 @@ public sealed record PublishedCatalog
         Predecessors = [.. all.Where(other => other.SucceededBy == brand.BrandSlug).Select(other => other.BrandSlug).Order(StringComparer.Ordinal)],
     };
 
-    /// <summary>By paint, those that look like it. The file lists only the nearest few of each, so a link counts for both of its ends.</summary>
-    private static ILookup<string, Equivalent> Lookalikes(PublishInputs inputs)
-    {
-        var ids = inputs.Brands.SelectMany(brand => brand.Paints.Select(paint => (brand.BrandSlug, Paint: paint)))
-            .ToDictionary(entry => (entry.BrandSlug, entry.Paint.Name, entry.Paint.Details.Set, entry.Paint.ProductCode, entry.Paint.Details.Hex), entry => entry.Paint.Id);
-        string? IdOf(PaintRef paint) => ids.GetValueOrDefault((paint.BrandSlug, paint.Name, paint.Set, paint.ProductCode, paint.Hex));
-        var links =
-            from entry in inputs.Equivalences.Equivalences
-            from match in entry.Matches
-            let ends = (One: IdOf(entry.Source), Other: IdOf(match.Paint))
-            where ends is { One: not null, Other: not null }
-            from link in new[] { (Paint: ends.One, To: ends.Other), (Paint: ends.Other, To: ends.One) }
-            select (link.Paint, Equivalent: new Equivalent(link.To, match.DeltaE, match.Tier));
-        return links.Distinct().ToLookup(link => link.Paint, link => link.Equivalent, StringComparer.Ordinal);
-    }
+    /// <summary>By paint, those that look like it. Each names only its nearest few, so a link counts for both of its ends.</summary>
+    private static ILookup<string, Equivalent> Lookalikes(PublishInputs inputs) =>
+        inputs.Equivalences.SelectMany(pair => new[] { pair, pair with { Paint = pair.Other, Other = pair.Paint } }).Distinct()
+            .ToLookup(pair => pair.Paint, pair => new Equivalent(pair.Other, pair.DeltaE, pair.Tier), StringComparer.Ordinal);
 }

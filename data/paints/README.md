@@ -1,7 +1,8 @@
 # The paints
 
-The paint half of the catalog, one file per brand. The release takes the paints from `brands/`
-and `equivalences.yaml`; all other files here are what those two are made from.
+The paint half of the catalog, one file per brand. The release takes the paints from `brands/`;
+all other files here are what those are made from. Which paints look alike is worked out for the release and has no
+file.
 
 To correct something, start at [docs/adjudication.md](../../docs/adjudication.md#paints). To add a brand or a
 colour chart, see [the README](../../README.md#add-a-paint-brand) of the repository.
@@ -26,8 +27,6 @@ Commands write these. Do not edit them:
 | file | written by | holds |
 |---|---|---|
 | `brands/<brand>.yaml` | `warhub paints` | the paints |
-| `equivalences.yaml` | `warhub paints` | for each paint, those of other brands that look like it |
-| `manifest.yaml` | `warhub paints` | the list of brands |
 | `harvest/<brand>.yaml` | `warhub paints` | what the maker's shop and list, and other shops, say of its paints; under `candidates`, what was not taken, and why |
 | `rosters/<brand>.yaml` | `warhub products` | the paints of Games Workshop, one row per release |
 | `swatches/<brand>.yaml` | `warhub swatches` | the colours read from charts and pictures |
