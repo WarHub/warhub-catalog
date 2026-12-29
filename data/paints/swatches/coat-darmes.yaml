@@ -5,52 +5,11 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 coat-darmes:
-  Ink Wash Blue|Fantasy Range - Ink Wash|135:
-    hex: '#21467B'
-    code: '135'
-    method: item-image
-    chart: card-ink-wash
-    source: catalog imageUrl
-    confidence: high
-  Ink Wash Brown|Fantasy Range - Ink Wash|136:
-    hex: '#4E1607'
-    code: '136'
-    method: item-image
-    chart: card-ink-wash
-    source: catalog imageUrl
-    confidence: high
-  Ink Wash Chestnut|Fantasy Range - Ink Wash|137:
-    hex: '#722008'
-    code: '137'
-    method: item-image
-    chart: card-ink-wash
-    source: catalog imageUrl
-    confidence: high
-  Ink Wash Flesh|Fantasy Range - Ink Wash|133:
-    hex: '#6C451A'
-    code: '133'
-    method: item-image
-    chart: card-ink-wash
-    source: catalog imageUrl
-    confidence: high
-  Ink Wash Green|Fantasy Range - Ink Wash|134:
-    hex: '#3B6E4D'
-    code: '134'
-    method: item-image
-    chart: card-ink-wash
-    source: catalog imageUrl
-    confidence: high
-  Ink Wash Red|Fantasy Range - Ink Wash|138:
-    hex: '#FF100B'
-    code: '138'
-    method: item-image
-    chart: card-ink-wash
-    source: catalog imageUrl
-    confidence: high
-  Rust|Military Range|241:
-    hex: '#872108'
-    code: '241'
-    method: item-image
-    chart: card-military
-    source: catalog imageUrl
-    confidence: high
+  colours:
+    Ink Wash Blue|Fantasy Range - Ink Wash|135: {hex: '#21467B', method: item-image, chart: card-ink-wash}
+    Ink Wash Brown|Fantasy Range - Ink Wash|136: {hex: '#4E1607', method: item-image, chart: card-ink-wash}
+    Ink Wash Chestnut|Fantasy Range - Ink Wash|137: {hex: '#722008', method: item-image, chart: card-ink-wash}
+    Ink Wash Flesh|Fantasy Range - Ink Wash|133: {hex: '#6C451A', method: item-image, chart: card-ink-wash}
+    Ink Wash Green|Fantasy Range - Ink Wash|134: {hex: '#3B6E4D', method: item-image, chart: card-ink-wash}
+    Ink Wash Red|Fantasy Range - Ink Wash|138: {hex: '#FF100B', method: item-image, chart: card-ink-wash}
+    Rust|Military Range|241: {hex: '#872108', method: item-image, chart: card-military}

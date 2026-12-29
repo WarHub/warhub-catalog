@@ -5,813 +5,104 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 titan-arts:
-  Alba Blue|Aqua Arts|849:
-    hex: '#3EAEBD'
-    code: '849'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Banana Yellow|Aqua Arts|802:
-    hex: '#D8E261'
-    code: '802'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Black|Aqua Arts|811:
-    hex: '#000001'
-    code: '811'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Brown|Aqua Arts|856:
-    hex: '#5E2915'
-    code: '856'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Burnt Cinnabar Green|Extra Fine Acrylic|89:
-    hex: '#60681F'
-    code: '89'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Burnt Sienna|Extra Fine Acrylic|96:
-    hex: '#721B23'
-    code: '96'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Burnt Umber|Extra Fine Acrylic|78:
-    hex: '#48271A'
-    code: '78'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Cadmium Red Deep|Extra Fine Acrylic|24:
-    hex: '#9B133B'
-    code: '24'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Cadmium Red Light|Extra Fine Acrylic|20:
-    hex: '#CF282E'
-    code: '20'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Cadmium Red Medium|Extra Fine Acrylic|22:
-    hex: '#C80531'
-    code: '22'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Cadmium Yellow Deep|Extra Fine Acrylic|15:
-    hex: '#EBA100'
-    code: '15'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Cadmium Yellow Lemon|Extra Fine Acrylic|11:
-    hex: '#F0E100'
-    code: '11'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Cadmium Yellow Light|Extra Fine Acrylic|12:
-    hex: '#F7CE00'
-    code: '12'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Cadmium Yellow Medium|Extra Fine Acrylic|14:
-    hex: '#F4B900'
-    code: '14'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Cadmium Yellow Orange|Extra Fine Acrylic|18:
-    hex: '#E07800'
-    code: '18'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Carmine Red Permanent|Extra Fine Acrylic|37:
-    hex: '#A2142C'
-    code: '37'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Chocolate|Aqua Arts|815:
-    hex: '#654722'
-    code: '815'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Cinnabar Green|Extra Fine Acrylic|67:
-    hex: '#587C17'
-    code: '67'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Cobalt Blue Deep|Extra Fine Acrylic|52:
-    hex: '#051D53'
-    code: '52'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Cotton White|Aqua Arts|870:
-    hex: '#F4F6ED'
-    code: '870'
-    method: grid-image
-    chart: aqua-arts-pastel
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Cyan Blue|Aqua Arts|839:
-    hex: '#4889B4'
-    code: '839'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Cyan Blue|Extra Fine Acrylic|55:
-    hex: '#0065A5'
-    code: '55'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Deep Taupe|Aqua Arts|877:
-    hex: '#928A7F'
-    code: '877'
-    method: grid-image
-    chart: aqua-arts-pastel
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Dusty Blue|Aqua Arts|875:
-    hex: '#80969B'
-    code: '875'
-    method: grid-image
-    chart: aqua-arts-pastel
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Dusty Green|Aqua Arts|876:
-    hex: '#8EB997'
-    code: '876'
-    method: grid-image
-    chart: aqua-arts-pastel
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Dusty Pink|Aqua Arts|874:
-    hex: '#D0AAB6'
-    code: '874'
-    method: grid-image
-    chart: aqua-arts-pastel
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  English Red Deep|Extra Fine Acrylic|102:
-    hex: '#721B23'
-    code: '102'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  English Red|Aqua Arts|806:
-    hex: '#BA5A51'
-    code: '806'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Fuchsia|Aqua Arts|834:
-    hex: '#E366A2'
-    code: '834'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Gold Ochre Transparent|Extra Fine Acrylic|94:
-    hex: '#845325'
-    code: '94'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Grass Green|Aqua Arts|857:
-    hex: '#1F9858'
-    code: '857'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Indian Yellow|Extra Fine Acrylic|25:
-    hex: '#E68500'
-    code: '25'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Ivory Black|Extra Fine Acrylic|82:
-    hex: '#33302C'
-    code: '82'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Ivory|Aqua Arts|822:
-    hex: '#EBEAC9'
-    code: '822'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Lamp Black|Extra Fine Acrylic|84:
-    hex: '#272621'
-    code: '84'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Madder Carmine Solid Deep|Extra Fine Acrylic|39:
-    hex: '#642938'
-    code: '39'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Magenta|Aqua Arts|825:
-    hex: '#E03B96'
-    code: '825'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Magenta|Extra Fine Acrylic|43:
-    hex: '#951363'
-    code: '43'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Marine Blue|Aqua Arts|809:
-    hex: '#4468A4'
-    code: '809'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Mars Yellow|Extra Fine Acrylic|87:
-    hex: '#AA6D23'
-    code: '87'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Naphthol Red|Extra Fine Acrylic|33:
-    hex: '#CB1E19'
-    code: '33'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Naples Yellow Reddish|Extra Fine Acrylic|10:
-    hex: '#EEB279'
-    code: '10'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Naples Yellow|Extra Fine Acrylic|8:
-    hex: '#ECD467'
-    code: '8'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Nude|Aqua Arts|836:
-    hex: '#E1CEB5'
-    code: '836'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Ochre|Aqua Arts|804:
-    hex: '#DBA053'
-    code: '804'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Olive Green|Aqua Arts|807:
-    hex: '#4A8653'
-    code: '807'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Olive Green|Extra Fine Acrylic|173:
-    hex: '#393F23'
-    code: '173'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Orange|Aqua Arts|803:
-    hex: '#E47B5E'
-    code: '803'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Oxide Black|Extra Fine Acrylic|83:
-    hex: '#292522'
-    code: '83'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Oxide Brown|Extra Fine Acrylic|75:
-    hex: '#622E22'
-    code: '75'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Pale Pink|Aqua Arts|831:
-    hex: '#EDB8C8'
-    code: '831'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Pastel Pink|Aqua Arts|873:
-    hex: '#E0C5C0'
-    code: '873'
-    method: grid-image
-    chart: aqua-arts-pastel
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Payne's Grey|Extra Fine Acrylic|81:
-    hex: '#28353E'
-    code: '81'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Pine Green|Aqua Arts|853:
-    hex: '#116F45'
-    code: '853'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Pistachio Green|Aqua Arts|864:
-    hex: '#B1D354'
-    code: '864'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Primary Yellow|Aqua Arts|801:
-    hex: '#D9E256'
-    code: '801'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Prussian Blue|Extra Fine Acrylic|47:
-    hex: '#162B4B'
-    code: '47'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Raw Sienna|Extra Fine Acrylic|90:
-    hex: '#694524'
-    code: '90'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Raw Umber|Extra Fine Acrylic|74:
-    hex: '#42292D'
-    code: '74'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Royal Blue|Extra Fine Acrylic|45:
-    hex: '#3D87C0'
-    code: '45'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Royal Yellow|Extra Fine Acrylic|9:
-    hex: '#E99800'
-    code: '9'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Sand Beige|Aqua Arts|872:
-    hex: '#CDC3B0'
-    code: '872'
-    method: grid-image
-    chart: aqua-arts-pastel
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Sap Green|Extra Fine Acrylic|69:
-    hex: '#0F2E1F'
-    code: '69'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Silver Grey|Aqua Arts|843:
-    hex: '#B0B3B3'
-    code: '843'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Sky-Blue|Extra Fine Acrylic|49:
-    hex: '#0088C2'
-    code: '49'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Sweet Vanilla|Aqua Arts|871:
-    hex: '#E1EAA4'
-    code: '871'
-    method: grid-image
-    chart: aqua-arts-pastel
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Titan Blue|Extra Fine Acrylic|46:
-    hex: '#0E3353'
-    code: '46'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Titan Green Deep|Extra Fine Acrylic|71:
-    hex: '#0D4A45'
-    code: '71'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Titan Green Light|Extra Fine Acrylic|66:
-    hex: '#007B35'
-    code: '66'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Titan Red Deep|Extra Fine Acrylic|36:
-    hex: '#99162B'
-    code: '36'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Titan Red Scarlet|Extra Fine Acrylic|32:
-    hex: '#C2222A'
-    code: '32'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Titan Rose|Extra Fine Acrylic|44:
-    hex: '#86123B'
-    code: '44'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Titan Violet|Extra Fine Acrylic|62:
-    hex: '#292154'
-    code: '62'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Titan White|Extra Fine Acrylic|4:
-    hex: '#F7F7F7'
-    code: '4'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Titan Yellow Lemon|Extra Fine Acrylic|26:
-    hex: '#F1E200'
-    code: '26'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Titan Yellow Medium|Extra Fine Acrylic|28:
-    hex: '#F5D800'
-    code: '28'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Titan Yellow Orange|Extra Fine Acrylic|30:
-    hex: '#E04508'
-    code: '30'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Tobacco Brown|Aqua Arts|865:
-    hex: '#AA6347'
-    code: '865'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Turquoise Blue|Aqua Arts|848:
-    hex: '#3AA8B2'
-    code: '848'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Turquoise Blue|Extra Fine Acrylic|48:
-    hex: '#0B3452'
-    code: '48'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Ultramarine Blue|Aqua Arts|847:
-    hex: '#4975AE'
-    code: '847'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Ultramarine Deep|Extra Fine Acrylic|56:
-    hex: '#25285F'
-    code: '56'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Ultramarine Light|Extra Fine Acrylic|54:
-    hex: '#133866'
-    code: '54'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Vermilion|Aqua Arts|805:
-    hex: '#E3524A'
-    code: '805'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Vermilion|Extra Fine Acrylic|35:
-    hex: '#D9212F'
-    code: '35'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Violet|Aqua Arts|820:
-    hex: '#6A3A96'
-    code: '820'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Viridian|Extra Fine Acrylic|70:
-    hex: '#014E3C'
-    code: '70'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  White|Aqua Arts|800:
-    hex: '#F4F6ED'
-    code: '800'
-    method: grid-image
-    chart: aqua-arts
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
-    sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
-    page: 1
-    confidence: high
-  Yellow Ochre|Extra Fine Acrylic|88:
-    hex: '#A87A00'
-    code: '88'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
-  Zinc White|Extra Fine Acrylic|6:
-    hex: '#F7F2E4'
-    code: '6'
-    method: grid-image
-    chart: extra-fine
-    source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
-    sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
-    page: 0
-    confidence: high
+  charts:
+    aqua-arts:
+      source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
+      sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
+    aqua-arts-pastel:
+      source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Carta_color_AquaArts.pdf?v=1759323765
+      sourceSha256: 19cb0cd57ec9104ad3520fb56b2b2a7d7f8c67b61f608c985712cc1d3415335d
+    extra-fine:
+      source: https://cdn.shopify.com/s/files/1/0681/1054/9240/files/Titan_Arts_Acrilic-1.pdf?v=1759324370
+      sourceSha256: 20e34476f1380259f9c52e2a503e578abf6fd923c8c63637751383d2d8ed5354
+  colours:
+    Alba Blue|Aqua Arts|849: {hex: '#3EAEBD', method: grid-image, chart: aqua-arts, page: 1}
+    Banana Yellow|Aqua Arts|802: {hex: '#D8E261', method: grid-image, chart: aqua-arts, page: 1}
+    Black|Aqua Arts|811: {hex: '#000001', method: grid-image, chart: aqua-arts, page: 1}
+    Brown|Aqua Arts|856: {hex: '#5E2915', method: grid-image, chart: aqua-arts, page: 1}
+    Burnt Cinnabar Green|Extra Fine Acrylic|89: {hex: '#60681F', method: grid-image, chart: extra-fine, page: 0}
+    Burnt Sienna|Extra Fine Acrylic|96: {hex: '#721B23', method: grid-image, chart: extra-fine, page: 0}
+    Burnt Umber|Extra Fine Acrylic|78: {hex: '#48271A', method: grid-image, chart: extra-fine, page: 0}
+    Cadmium Red Deep|Extra Fine Acrylic|24: {hex: '#9B133B', method: grid-image, chart: extra-fine, page: 0}
+    Cadmium Red Light|Extra Fine Acrylic|20: {hex: '#CF282E', method: grid-image, chart: extra-fine, page: 0}
+    Cadmium Red Medium|Extra Fine Acrylic|22: {hex: '#C80531', method: grid-image, chart: extra-fine, page: 0}
+    Cadmium Yellow Deep|Extra Fine Acrylic|15: {hex: '#EBA100', method: grid-image, chart: extra-fine, page: 0}
+    Cadmium Yellow Lemon|Extra Fine Acrylic|11: {hex: '#F0E100', method: grid-image, chart: extra-fine, page: 0}
+    Cadmium Yellow Light|Extra Fine Acrylic|12: {hex: '#F7CE00', method: grid-image, chart: extra-fine, page: 0}
+    Cadmium Yellow Medium|Extra Fine Acrylic|14: {hex: '#F4B900', method: grid-image, chart: extra-fine, page: 0}
+    Cadmium Yellow Orange|Extra Fine Acrylic|18: {hex: '#E07800', method: grid-image, chart: extra-fine, page: 0}
+    Carmine Red Permanent|Extra Fine Acrylic|37: {hex: '#A2142C', method: grid-image, chart: extra-fine, page: 0}
+    Chocolate|Aqua Arts|815: {hex: '#654722', method: grid-image, chart: aqua-arts, page: 1}
+    Cinnabar Green|Extra Fine Acrylic|67: {hex: '#587C17', method: grid-image, chart: extra-fine, page: 0}
+    Cobalt Blue Deep|Extra Fine Acrylic|52: {hex: '#051D53', method: grid-image, chart: extra-fine, page: 0}
+    Cotton White|Aqua Arts|870: {hex: '#F4F6ED', method: grid-image, chart: aqua-arts-pastel, page: 1}
+    Cyan Blue|Aqua Arts|839: {hex: '#4889B4', method: grid-image, chart: aqua-arts, page: 1}
+    Cyan Blue|Extra Fine Acrylic|55: {hex: '#0065A5', method: grid-image, chart: extra-fine, page: 0}
+    Deep Taupe|Aqua Arts|877: {hex: '#928A7F', method: grid-image, chart: aqua-arts-pastel, page: 1}
+    Dusty Blue|Aqua Arts|875: {hex: '#80969B', method: grid-image, chart: aqua-arts-pastel, page: 1}
+    Dusty Green|Aqua Arts|876: {hex: '#8EB997', method: grid-image, chart: aqua-arts-pastel, page: 1}
+    Dusty Pink|Aqua Arts|874: {hex: '#D0AAB6', method: grid-image, chart: aqua-arts-pastel, page: 1}
+    English Red Deep|Extra Fine Acrylic|102: {hex: '#721B23', method: grid-image, chart: extra-fine, page: 0}
+    English Red|Aqua Arts|806: {hex: '#BA5A51', method: grid-image, chart: aqua-arts, page: 1}
+    Fuchsia|Aqua Arts|834: {hex: '#E366A2', method: grid-image, chart: aqua-arts, page: 1}
+    Gold Ochre Transparent|Extra Fine Acrylic|94: {hex: '#845325', method: grid-image, chart: extra-fine, page: 0}
+    Grass Green|Aqua Arts|857: {hex: '#1F9858', method: grid-image, chart: aqua-arts, page: 1}
+    Indian Yellow|Extra Fine Acrylic|25: {hex: '#E68500', method: grid-image, chart: extra-fine, page: 0}
+    Ivory Black|Extra Fine Acrylic|82: {hex: '#33302C', method: grid-image, chart: extra-fine, page: 0}
+    Ivory|Aqua Arts|822: {hex: '#EBEAC9', method: grid-image, chart: aqua-arts, page: 1}
+    Lamp Black|Extra Fine Acrylic|84: {hex: '#272621', method: grid-image, chart: extra-fine, page: 0}
+    Madder Carmine Solid Deep|Extra Fine Acrylic|39: {hex: '#642938', method: grid-image, chart: extra-fine, page: 0}
+    Magenta|Aqua Arts|825: {hex: '#E03B96', method: grid-image, chart: aqua-arts, page: 1}
+    Magenta|Extra Fine Acrylic|43: {hex: '#951363', method: grid-image, chart: extra-fine, page: 0}
+    Marine Blue|Aqua Arts|809: {hex: '#4468A4', method: grid-image, chart: aqua-arts, page: 1}
+    Mars Yellow|Extra Fine Acrylic|87: {hex: '#AA6D23', method: grid-image, chart: extra-fine, page: 0}
+    Naphthol Red|Extra Fine Acrylic|33: {hex: '#CB1E19', method: grid-image, chart: extra-fine, page: 0}
+    Naples Yellow Reddish|Extra Fine Acrylic|10: {hex: '#EEB279', method: grid-image, chart: extra-fine, page: 0}
+    Naples Yellow|Extra Fine Acrylic|8: {hex: '#ECD467', method: grid-image, chart: extra-fine, page: 0}
+    Nude|Aqua Arts|836: {hex: '#E1CEB5', method: grid-image, chart: aqua-arts, page: 1}
+    Ochre|Aqua Arts|804: {hex: '#DBA053', method: grid-image, chart: aqua-arts, page: 1}
+    Olive Green|Aqua Arts|807: {hex: '#4A8653', method: grid-image, chart: aqua-arts, page: 1}
+    Olive Green|Extra Fine Acrylic|173: {hex: '#393F23', method: grid-image, chart: extra-fine, page: 0}
+    Orange|Aqua Arts|803: {hex: '#E47B5E', method: grid-image, chart: aqua-arts, page: 1}
+    Oxide Black|Extra Fine Acrylic|83: {hex: '#292522', method: grid-image, chart: extra-fine, page: 0}
+    Oxide Brown|Extra Fine Acrylic|75: {hex: '#622E22', method: grid-image, chart: extra-fine, page: 0}
+    Pale Pink|Aqua Arts|831: {hex: '#EDB8C8', method: grid-image, chart: aqua-arts, page: 1}
+    Pastel Pink|Aqua Arts|873: {hex: '#E0C5C0', method: grid-image, chart: aqua-arts-pastel, page: 1}
+    Payne's Grey|Extra Fine Acrylic|81: {hex: '#28353E', method: grid-image, chart: extra-fine, page: 0}
+    Pine Green|Aqua Arts|853: {hex: '#116F45', method: grid-image, chart: aqua-arts, page: 1}
+    Pistachio Green|Aqua Arts|864: {hex: '#B1D354', method: grid-image, chart: aqua-arts, page: 1}
+    Primary Yellow|Aqua Arts|801: {hex: '#D9E256', method: grid-image, chart: aqua-arts, page: 1}
+    Prussian Blue|Extra Fine Acrylic|47: {hex: '#162B4B', method: grid-image, chart: extra-fine, page: 0}
+    Raw Sienna|Extra Fine Acrylic|90: {hex: '#694524', method: grid-image, chart: extra-fine, page: 0}
+    Raw Umber|Extra Fine Acrylic|74: {hex: '#42292D', method: grid-image, chart: extra-fine, page: 0}
+    Royal Blue|Extra Fine Acrylic|45: {hex: '#3D87C0', method: grid-image, chart: extra-fine, page: 0}
+    Royal Yellow|Extra Fine Acrylic|9: {hex: '#E99800', method: grid-image, chart: extra-fine, page: 0}
+    Sand Beige|Aqua Arts|872: {hex: '#CDC3B0', method: grid-image, chart: aqua-arts-pastel, page: 1}
+    Sap Green|Extra Fine Acrylic|69: {hex: '#0F2E1F', method: grid-image, chart: extra-fine, page: 0}
+    Silver Grey|Aqua Arts|843: {hex: '#B0B3B3', method: grid-image, chart: aqua-arts, page: 1}
+    Sky-Blue|Extra Fine Acrylic|49: {hex: '#0088C2', method: grid-image, chart: extra-fine, page: 0}
+    Sweet Vanilla|Aqua Arts|871: {hex: '#E1EAA4', method: grid-image, chart: aqua-arts-pastel, page: 1}
+    Titan Blue|Extra Fine Acrylic|46: {hex: '#0E3353', method: grid-image, chart: extra-fine, page: 0}
+    Titan Green Deep|Extra Fine Acrylic|71: {hex: '#0D4A45', method: grid-image, chart: extra-fine, page: 0}
+    Titan Green Light|Extra Fine Acrylic|66: {hex: '#007B35', method: grid-image, chart: extra-fine, page: 0}
+    Titan Red Deep|Extra Fine Acrylic|36: {hex: '#99162B', method: grid-image, chart: extra-fine, page: 0}
+    Titan Red Scarlet|Extra Fine Acrylic|32: {hex: '#C2222A', method: grid-image, chart: extra-fine, page: 0}
+    Titan Rose|Extra Fine Acrylic|44: {hex: '#86123B', method: grid-image, chart: extra-fine, page: 0}
+    Titan Violet|Extra Fine Acrylic|62: {hex: '#292154', method: grid-image, chart: extra-fine, page: 0}
+    Titan White|Extra Fine Acrylic|4: {hex: '#F7F7F7', method: grid-image, chart: extra-fine, page: 0}
+    Titan Yellow Lemon|Extra Fine Acrylic|26: {hex: '#F1E200', method: grid-image, chart: extra-fine, page: 0}
+    Titan Yellow Medium|Extra Fine Acrylic|28: {hex: '#F5D800', method: grid-image, chart: extra-fine, page: 0}
+    Titan Yellow Orange|Extra Fine Acrylic|30: {hex: '#E04508', method: grid-image, chart: extra-fine, page: 0}
+    Tobacco Brown|Aqua Arts|865: {hex: '#AA6347', method: grid-image, chart: aqua-arts, page: 1}
+    Turquoise Blue|Aqua Arts|848: {hex: '#3AA8B2', method: grid-image, chart: aqua-arts, page: 1}
+    Turquoise Blue|Extra Fine Acrylic|48: {hex: '#0B3452', method: grid-image, chart: extra-fine, page: 0}
+    Ultramarine Blue|Aqua Arts|847: {hex: '#4975AE', method: grid-image, chart: aqua-arts, page: 1}
+    Ultramarine Deep|Extra Fine Acrylic|56: {hex: '#25285F', method: grid-image, chart: extra-fine, page: 0}
+    Ultramarine Light|Extra Fine Acrylic|54: {hex: '#133866', method: grid-image, chart: extra-fine, page: 0}
+    Vermilion|Aqua Arts|805: {hex: '#E3524A', method: grid-image, chart: aqua-arts, page: 1}
+    Vermilion|Extra Fine Acrylic|35: {hex: '#D9212F', method: grid-image, chart: extra-fine, page: 0}
+    Violet|Aqua Arts|820: {hex: '#6A3A96', method: grid-image, chart: aqua-arts, page: 1}
+    Viridian|Extra Fine Acrylic|70: {hex: '#014E3C', method: grid-image, chart: extra-fine, page: 0}
+    White|Aqua Arts|800: {hex: '#F4F6ED', method: grid-image, chart: aqua-arts, page: 1}
+    Yellow Ochre|Extra Fine Acrylic|88: {hex: '#A87A00', method: grid-image, chart: extra-fine, page: 0}
+    Zinc White|Extra Fine Acrylic|6: {hex: '#F7F2E4', method: grid-image, chart: extra-fine, page: 0}
