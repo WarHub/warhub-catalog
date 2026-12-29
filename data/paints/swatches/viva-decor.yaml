@@ -5,3442 +5,1503 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 viva-decor:
-  Anthracite|Metallic Acrylic Paint|128090709:
-    hex: '#38393C'
-    code: '128090709'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#252629'
-        - pos: 0.3
-          hex: '#2E2F33'
-        - pos: 0.5
-          hex: '#38393C'
-        - pos: 0.7
-          hex: '#4A4B4F'
-        - pos: 0.9
-          hex: '#A6A6A9'
-  Anthracite|Window Color|126380212:
-    hex: '#929191'
-    code: '126380212'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Apple Green|Maya Gold|123270234:
-    hex: '#7BB364'
-    code: '123270234'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#428934'
-        - pos: 0.3
-          hex: '#5FA04E'
-        - pos: 0.5
-          hex: '#7BB364'
-        - pos: 0.7
-          hex: '#9ECB7F'
-        - pos: 0.9
-          hex: '#E0F2B7'
-  Apricot|Inka-Gold|120493136:
-    hex: '#EEBCAB'
-    code: '120493136'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#E0A283'
-        - pos: 0.3
-          hex: '#EBB49E'
-        - pos: 0.5
-          hex: '#EEBCAB'
-        - pos: 0.7
-          hex: '#F7D1B4'
-        - pos: 0.9
-          hex: '#FCDFC4'
-  Aqua|ZEN Pen|115860101:
-    hex: '#ADCBD0'
-    code: '115860101'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: high
-  Avocado|Maya Gold|123270634:
-    hex: '#BBBF83'
-    code: '123270634'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#6A722D'
-        - pos: 0.3
-          hex: '#909658'
-        - pos: 0.5
-          hex: '#BBBF83'
-        - pos: 0.7
-          hex: '#E8E8B1'
-        - pos: 0.9
-          hex: '#FEFEF7'
-  Azure Blue|Window Color|126360712:
-    hex: '#293174'
-    code: '126360712'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Bamboo|ZEN Pen|115870501:
-    hex: '#A5B53A'
-    code: '115870501'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: high
-  Beige|Acrylic Paint|125910213:
-    hex: '#EBD4B0'
-    code: '125910213'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Beige|Pouring All in One|131710113:
-    hex: '#B28A66'
-    code: '131710113'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Berry|Window Color|126350212:
-    hex: '#AF1E55'
-    code: '126350212'
-    method: item-image
-    chart: window-color
-    source: catalog imageUrl
-    confidence: high
-  Black|3D Stamp- and Paperpaint|119380036:
-    hex: '#323131'
-    code: '119380036'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: high
-  Black|Acrylic Paint|125980013:
-    hex: '#1A1F1E'
-    code: '125980013'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Black|Blob Paint|131980010:
-    hex: '#000000'
-    code: '131980010'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Black|Crackling-Color|112280050:
-    hex: '#102329'
-    code: '112280050'
-    method: item-image
-    chart: crackling-color
-    source: catalog imageUrl
-    confidence: medium
-  Black|Pearl-Pen|116280001:
-    hex: '#151412'
-    code: '116280001'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-  Black|Pouring All in One|131780013:
-    hex: '#171717'
-    code: '131780013'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Black|Window Color Outline Paint|126380112:
-    hex: '#363D4B'
-    code: '126380112'
-    method: item-image
-    chart: window-color-outline
-    source: catalog imageUrl
-    confidence: medium
-  Black|Window Color|126380312:
-    hex: '#262722'
-    code: '126380312'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Blue Feather|Chalk Paint|124060350:
-    hex: '#164A80'
-    code: '124060350'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Blue-Grey|Metallic Acrylic Paint|128060209:
-    hex: '#7D9097'
-    code: '128060209'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#687980'
-        - pos: 0.3
-          hex: '#72858C'
-        - pos: 0.5
-          hex: '#7D9097'
-        - pos: 0.7
-          hex: '#8C9EA5'
-        - pos: 0.9
-          hex: '#AEB9BD'
-  Blue|Acrylic Paint|125960013:
-    hex: '#014B9F'
-    code: '125960013'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Blue|Blob Paint|131960010:
-    hex: '#031F5A'
-    code: '131960010'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Blue|Candle Wax Pen|318060001:
-    hex: '#13153E'
-    code: '318060001'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Blue|Maya Gold|123260034:
-    hex: '#2A6CA0'
-    code: '123260034'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#0A2954'
-        - pos: 0.3
-          hex: '#12457A'
-        - pos: 0.5
-          hex: '#2A6CA0'
-        - pos: 0.7
-          hex: '#599DC7'
-        - pos: 0.9
-          hex: '#BAE4F2'
-  Blue|Pearl-Pen|116260001:
-    hex: '#01397B'
-    code: '116260001'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-  Blue|Pouring All in One|131760013:
-    hex: '#232D93'
-    code: '131760013'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Bordeaux|Acrylic Paint|125940213:
-    hex: '#753138'
-    code: '125940213'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Bordeaux|Maya Gold|123240534:
-    hex: '#703136'
-    code: '123240534'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#320C0A'
-        - pos: 0.3
-          hex: '#501B1C'
-        - pos: 0.5
-          hex: '#703136'
-        - pos: 0.7
-          hex: '#995863'
-        - pos: 0.9
-          hex: '#E3B9C8'
-  Bronze|Blob Paint Glitter|131992310:
-    hex: '#AE7D63'
-    code: '131992310'
-    method: item-image
-    chart: blob-paint-glitter
-    source: catalog imageUrl
-    confidence: medium
-  Bronze|Candle Wax Pen|318090301:
-    hex: '#984521'
-    code: '318090301'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Bronze|Crackling-Color|112290550:
-    hex: '#82463D'
-    code: '112290550'
-    method: item-image
-    chart: crackling-color
-    source: catalog imageUrl
-    confidence: medium
-  Bronze|Inka-Gold Premium|123590570:
-    hex: '#D68F69'
-    code: '123590570'
-    method: item-image
-    chart: inka-gold-premium
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#AA5B3A'
-        - pos: 0.3
-          hex: '#C57954'
-        - pos: 0.5
-          hex: '#D68F69'
-        - pos: 0.7
-          hex: '#E6A67D'
-        - pos: 0.9
-          hex: '#FABF8D'
-  Bronze|Maya Gold|123290334:
-    hex: '#BC872B'
-    code: '123290334'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#673F02'
-        - pos: 0.3
-          hex: '#996609'
-        - pos: 0.5
-          hex: '#BC872B'
-        - pos: 0.7
-          hex: '#DCA756'
-        - pos: 0.9
-          hex: '#FCDB8A'
-  Bronze|Metallic Acrylic Paint|128090509:
-    hex: '#7C4A1B'
-    code: '128090509'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#653812'
-        - pos: 0.3
-          hex: '#704117'
-        - pos: 0.5
-          hex: '#7C4A1B'
-        - pos: 0.7
-          hex: '#956027'
-        - pos: 0.9
-          hex: '#E0B791'
-  Bronze|Pearl-Pen|116290301:
-    hex: '#825D44'
-    code: '116290301'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#654735'
-        - pos: 0.3
-          hex: '#75533D'
-        - pos: 0.5
-          hex: '#825D44'
-        - pos: 0.7
-          hex: '#956F54'
-        - pos: 0.9
-          hex: '#CFAF93'
-  Brown Gold|Inka-Gold|120493536:
-    hex: '#8B6843'
-    code: '120493536'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#7E5939'
-        - pos: 0.3
-          hex: '#876440'
-        - pos: 0.5
-          hex: '#8B6843'
-        - pos: 0.7
-          hex: '#946E45'
-        - pos: 0.9
-          hex: '#9B7648'
-  Cacao|Maya Gold|123245034:
-    hex: '#6D523C'
-    code: '123245034'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#301E07'
-        - pos: 0.3
-          hex: '#4D351A'
-        - pos: 0.5
-          hex: '#6D523C'
-        - pos: 0.7
-          hex: '#957A6D'
-        - pos: 0.9
-          hex: '#D0B8B6'
-  Carbon Black|Chalk Paint|124080050:
-    hex: '#121A1C'
-    code: '124080050'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Carmine Red|Acrylic Paint|125940113:
-    hex: '#B32A27'
-    code: '125940113'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Carmine Red|Window Color|126340112:
-    hex: '#BA0F18'
-    code: '126340112'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Champagne-Gold|Metallic Acrylic Paint|128090409:
-    hex: '#8F6E2E'
-    code: '128090409'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#7A5A25'
-        - pos: 0.3
-          hex: '#846429'
-        - pos: 0.5
-          hex: '#8F6E2E'
-        - pos: 0.7
-          hex: '#A68639'
-        - pos: 0.9
-          hex: '#E1C895'
-  Champagne|Blob Paint Metallic|131990310:
-    hex: '#E4BC90'
-    code: '131990310'
-    method: item-image
-    chart: blob-paint-metallic
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#CC9970'
-        - pos: 0.3
-          hex: '#D9AA7F'
-        - pos: 0.5
-          hex: '#E4BC90'
-        - pos: 0.7
-          hex: '#EED2AC'
-        - pos: 0.9
-          hex: '#F8ECD9'
-  Chili Red|German Glitter|122840101:
-    hex: '#6A0602'
-    code: '122840101'
-    method: item-image
-    chart: german-glitter
-    source: catalog imageUrl
-    confidence: medium
-  Chocolate Brown|Window Color|126345012:
-    hex: '#6F4537'
-    code: '126345012'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Copper|3D Stamp- and Paperpaint|119390436:
-    hex: '#C87A4D'
-    code: '119390436'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#B76334'
-        - pos: 0.3
-          hex: '#C17043'
-        - pos: 0.5
-          hex: '#C87A4D'
-        - pos: 0.7
-          hex: '#D18659'
-        - pos: 0.9
-          hex: '#E19B71'
-  Copper|Blob Paint Glitter|131992410:
-    hex: '#A86556'
-    code: '131992410'
-    method: item-image
-    chart: blob-paint-glitter
-    source: catalog imageUrl
-    confidence: medium
-  Copper|Blob Paint Metallic|131990510:
-    hex: '#C24A1A'
-    code: '131990510'
-    method: item-image
-    chart: blob-paint-metallic
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#AC350A'
-        - pos: 0.3
-          hex: '#B83F12'
-        - pos: 0.5
-          hex: '#C24A1A'
-        - pos: 0.7
-          hex: '#D45D2A'
-        - pos: 0.9
-          hex: '#E87F4C'
-  Copper|Candle Wax Pen|318090401:
-    hex: '#994621'
-    code: '318090401'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Copper|German Glitter|122890401:
-    hex: '#BC6F5A'
-    code: '122890401'
-    method: item-image
-    chart: german-glitter-2
-    source: catalog imageUrl
-    confidence: medium
-  Copper|Inka-Gold Premium|123590370:
-    hex: '#D77650'
-    code: '123590370'
-    method: item-image
-    chart: inka-gold-premium
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#B75C3F'
-        - pos: 0.3
-          hex: '#C56A4B'
-        - pos: 0.5
-          hex: '#D77650'
-        - pos: 0.7
-          hex: '#EB8354'
-        - pos: 0.9
-          hex: '#FEA86D'
-  Copper|Inka-Gold|120490336:
-    hex: '#CF7847'
-    code: '120490336'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#C1673A'
-        - pos: 0.3
-          hex: '#CC7341'
-        - pos: 0.5
-          hex: '#CF7847'
-        - pos: 0.7
-          hex: '#D47E4B'
-        - pos: 0.9
-          hex: '#D98651'
-  Copper|Maya Gold|123291034:
-    hex: '#D2583D'
-    code: '123291034'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A7230B'
-        - pos: 0.3
-          hex: '#C13C1F'
-        - pos: 0.5
-          hex: '#D2583D'
-        - pos: 0.7
-          hex: '#E57D72'
-        - pos: 0.9
-          hex: '#F7C3CA'
-  Copper|Metallic Acrylic Paint|128090609:
-    hex: '#71370D'
-    code: '128090609'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#521F00'
-        - pos: 0.3
-          hex: '#622B06'
-        - pos: 0.5
-          hex: '#71370D'
-        - pos: 0.7
-          hex: '#8D4E1D'
-        - pos: 0.9
-          hex: '#DCAE92'
-  Copper|Modeling-Cream|117090450:
-    hex: '#C9744B'
-    code: '117090450'
-    method: item-image
-    chart: modeling-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#BB5C34'
-        - pos: 0.3
-          hex: '#C3683F'
-        - pos: 0.5
-          hex: '#C9744B'
-        - pos: 0.7
-          hex: '#CF835A'
-        - pos: 0.9
-          hex: '#DFB991'
-  Copper|Pearl-Pen|116290401:
-    hex: '#BF5634'
-    code: '116290401'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A73F2A'
-        - pos: 0.3
-          hex: '#B64A30'
-        - pos: 0.5
-          hex: '#BF5634'
-        - pos: 0.7
-          hex: '#CA693F'
-        - pos: 0.9
-          hex: '#E4A588'
-  Coral Reef|Chalk Paint|124040250:
-    hex: '#FE8575'
-    code: '124040250'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Cream|Blob Paint|131910210:
-    hex: '#FFEBBB'
-    code: '131910210'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Cream|Metallic Acrylic Paint|128020109:
-    hex: '#BAB3A0'
-    code: '128020109'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A7A08D'
-        - pos: 0.3
-          hex: '#B1AB96'
-        - pos: 0.5
-          hex: '#BAB3A0'
-        - pos: 0.7
-          hex: '#C4BDAB'
-        - pos: 0.9
-          hex: '#D4D0C7'
-  Cream|Pearl-Pen|116210201:
-    hex: '#E2D4B5'
-    code: '116210201'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: high
-  Curry|Blob Paint|131920110:
-    hex: '#E4C34D'
-    code: '131920110'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Dahlia|ZEN Pen|115840901:
-    hex: '#A46181'
-    code: '115840901'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: medium
-  Dark Green|Acrylic Paint|125970213:
-    hex: '#084B46'
-    code: '125970213'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Dove Wing|Chalk Paint|124060250:
-    hex: '#7190A1'
-    code: '124060250'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Dusty Pink|Window Color|126340212:
-    hex: '#E4D4D5'
-    code: '126340212'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Emerald|German Glitter|122870201:
-    hex: '#03743B'
-    code: '122870201'
-    method: item-image
-    chart: german-glitter-2
-    source: catalog imageUrl
-    confidence: medium
-  Emerald|Inka-Gold|120492136:
-    hex: '#419568'
-    code: '120492136'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#2C733F'
-        - pos: 0.3
-          hex: '#3B8A57'
-        - pos: 0.5
-          hex: '#419568'
-        - pos: 0.7
-          hex: '#50A269'
-        - pos: 0.9
-          hex: '#61AC64'
-  Emerald|Maya Gold|123270134:
-    hex: '#2C9B6E'
-    code: '123270134'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#024332'
-        - pos: 0.3
-          hex: '#0D6D4D'
-        - pos: 0.5
-          hex: '#2C9B6E'
-        - pos: 0.7
-          hex: '#54CB91'
-        - pos: 0.9
-          hex: '#AEF8D5'
-  Emerald|Pearl-Pen|116270201:
-    hex: '#014A2D'
-    code: '116270201'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-  Emerald|Window Color|126365212:
-    hex: '#008B70'
-    code: '126365212'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Emerald|ZEN Pen|115870201:
-    hex: '#03593B'
-    code: '115870201'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: high
-  Fire Red|Maya Gold|123240134:
-    hex: '#E8656D'
-    code: '123240134'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#CB3A27'
-        - pos: 0.3
-          hex: '#DB4E48'
-        - pos: 0.5
-          hex: '#E8656D'
-        - pos: 0.7
-          hex: '#F58594'
-        - pos: 0.9
-          hex: '#FEC0D3'
-  Fire Red|Window Color|126340012:
-    hex: '#B8240A'
-    code: '126340012'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Forest Camouflage|Chalk Paint|124045250:
-    hex: '#736A61'
-    code: '124045250'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Fuchsia|Candle Wax Pen|318040201:
-    hex: '#70071E'
-    code: '318040201'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Fuchsia|German Glitter|122850101:
-    hex: '#4C012E'
-    code: '122850101'
-    method: item-image
-    chart: german-glitter
-    source: catalog imageUrl
-    confidence: medium
-  Glitter Gold|Window Color|126391212:
-    hex: '#B1A584'
-    code: '126391212'
-    method: item-image
-    chart: window-color
-    source: catalog imageUrl
-    confidence: medium
-  Glitter Hologram|Window Color|126391312:
-    hex: '#D8D7D2'
-    code: '126391312'
-    method: item-image
-    chart: window-color
-    source: catalog imageUrl
-    confidence: high
-  Glitter Silver|Window Color|126391112:
-    hex: '#C1C8C5'
-    code: '126391112'
-    method: item-image
-    chart: window-color
-    source: catalog imageUrl
-    confidence: medium
-  Gold|3D Stamp- and Paperpaint|119390136:
-    hex: '#DDB646'
-    code: '119390136'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#CCA22B'
-        - pos: 0.3
-          hex: '#D6AE3E'
-        - pos: 0.5
-          hex: '#DDB646'
-        - pos: 0.7
-          hex: '#E2BD50'
-        - pos: 0.9
-          hex: '#EDC85F'
-  Gold|Crackling-Color|112290350:
-    hex: '#E6BA2B'
-    code: '112290350'
-    method: item-image
-    chart: crackling-color
-    source: catalog imageUrl
-    confidence: medium
-  Gold|German Glitter|122890101:
-    hex: '#745207'
-    code: '122890101'
-    method: item-image
-    chart: german-glitter
-    source: catalog imageUrl
-    confidence: medium
-  Gold|Inka-Gold Premium|123590170:
-    hex: '#DFBE58'
-    code: '123590170'
-    method: item-image
-    chart: inka-gold-premium
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#D29E42'
-        - pos: 0.3
-          hex: '#D7AA4B'
-        - pos: 0.5
-          hex: '#DFBE58'
-        - pos: 0.7
-          hex: '#EACE63'
-        - pos: 0.9
-          hex: '#F7DE6A'
-  Gold|Maya Gold|123290234:
-    hex: '#DDB05D'
-    code: '123290234'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#905C07'
-        - pos: 0.3
-          hex: '#B6862D'
-        - pos: 0.5
-          hex: '#DDB05D'
-        - pos: 0.7
-          hex: '#F6D785'
-        - pos: 0.9
-          hex: '#FEFCC8'
-  Gold|Metallic Acrylic Paint|128090309:
-    hex: '#956D1C'
-    code: '128090309'
-    method: item-image
-    chart: metallic-acrylic-gold
-    source: https://www.viva-decor.com/media/image/42/23/cf/VD_Metallic-Acrylfarbe_Produkt-farbkreise.jpg
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#775113'
-        - pos: 0.3
-          hex: '#845D17'
-        - pos: 0.5
-          hex: '#956D1C'
-        - pos: 0.7
-          hex: '#BC9536'
-        - pos: 0.9
-          hex: '#F0D5A3'
-  Gold|Pearl-Pen|116290101:
-    hex: '#C39338'
-    code: '116290101'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#BB7F29'
-        - pos: 0.3
-          hex: '#C08B30'
-        - pos: 0.5
-          hex: '#C39338'
-        - pos: 0.7
-          hex: '#C99E49'
-        - pos: 0.9
-          hex: '#D5B56B'
-  Gold|Window Color Outline Paint|126390512:
-    hex: '#CEA02E'
-    code: '126390512'
-    method: item-image
-    chart: window-color-outline
-    source: catalog imageUrl
-    confidence: high
-  Gold|Window Color|126390212:
-    hex: '#DB801A'
-    code: '126390212'
-    method: item-image
-    chart: window-color
-    source: catalog imageUrl
-    confidence: medium
-  Granite Stone|Chalk Paint|124080550:
-    hex: '#9D9BA1'
-    code: '124080550'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Graphite|Inka-Gold|120491036:
-    hex: '#5A5A5A'
-    code: '120491036'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#424242'
-        - pos: 0.3
-          hex: '#505050'
-        - pos: 0.5
-          hex: '#5A5A5A'
-        - pos: 0.7
-          hex: '#626262'
-        - pos: 0.9
-          hex: '#6F6F6F'
-  Grass Green|Window Color|126370112:
-    hex: '#A1C96C'
-    code: '126370112'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Grassgreen Metallic|3D Stamp- and Paperpaint|119391336:
-    hex: '#617B20'
-    code: '119391336'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#4A6715'
-        - pos: 0.3
-          hex: '#56711B'
-        - pos: 0.5
-          hex: '#617B20'
-        - pos: 0.7
-          hex: '#6F872C'
-        - pos: 0.9
-          hex: '#889E43'
-  Grass|ZEN Pen|115870001:
-    hex: '#327742'
-    code: '115870001'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: medium
-  Green Memories|Chalk Paint|124070850:
-    hex: '#709784'
-    code: '124070850'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Green Petrol|Chalk Paint|124071050:
-    hex: '#295D61'
-    code: '124071050'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Greeny Yellow|Inka-Gold|120490636:
-    hex: '#B3B057'
-    code: '120490636'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A7A650'
-        - pos: 0.3
-          hex: '#ADAC56'
-        - pos: 0.5
-          hex: '#B3B057'
-        - pos: 0.7
-          hex: '#B8B358'
-        - pos: 0.9
-          hex: '#BBB86F'
-  Green|Acrylic Paint|125970013:
-    hex: '#068751'
-    code: '125970013'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Green|Blob Paint|131970010:
-    hex: '#006327'
-    code: '131970010'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Green|Candle Wax Pen|318070001:
-    hex: '#10633F'
-    code: '318070001'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Green|Pearl-Pen|116270001:
-    hex: '#2A6D3D'
-    code: '116270001'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-  Green|Pouring All in One|131770013:
-    hex: '#003900'
-    code: '131770013'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Grey|Blob Paint|131980110:
-    hex: '#898381'
-    code: '131980110'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Grey|Maya Gold|123280134:
-    hex: '#938773'
-    code: '123280134'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#372F1D'
-        - pos: 0.3
-          hex: '#665B46'
-        - pos: 0.5
-          hex: '#938773'
-        - pos: 0.7
-          hex: '#C7BCB3'
-        - pos: 0.9
-          hex: '#F8F5F3'
-  Grey|Pouring All in One|131780113:
-    hex: '#515054'
-    code: '131780113'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Haematite|Maya Gold|123280034:
-    hex: '#47433C'
-    code: '123280034'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#1A1711'
-        - pos: 0.3
-          hex: '#2A2620'
-        - pos: 0.5
-          hex: '#47433C'
-        - pos: 0.7
-          hex: '#73716C'
-        - pos: 0.9
-          hex: '#D0D0D1'
-  Honey Yellow|Window Color|126310212:
-    hex: '#FFEAA9'
-    code: '126310212'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Ice Blue|Maya Gold|123260334:
-    hex: '#66C5D7'
-    code: '123260334'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#146984'
-        - pos: 0.3
-          hex: '#3997AC'
-        - pos: 0.5
-          hex: '#66C5D7'
-        - pos: 0.7
-          hex: '#9DECF8'
-        - pos: 0.9
-          hex: '#F3FEFE'
-  Ice White|Pearl-Pen|116210101:
-    hex: '#E6E4D9'
-    code: '116210101'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: high
-  Kiwi|Pearl-Pen|116270501:
-    hex: '#8B9C1D'
-    code: '116270501'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-  Lagoon|ZEN Pen|115865001:
-    hex: '#00849C'
-    code: '115865001'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: medium
-  Lapis Lazuli|ZEN Pen|115860001:
-    hex: '#01387A'
-    code: '115860001'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: medium
-  Lava Red|Inka-Gold|120491536:
-    hex: '#D35C4B'
-    code: '120491536'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#C95048'
-        - pos: 0.3
-          hex: '#CF5548'
-        - pos: 0.5
-          hex: '#D35C4B'
-        - pos: 0.7
-          hex: '#D4614E'
-        - pos: 0.9
-          hex: '#D6644F'
-  Lavender Mood|Chalk Paint|124040550:
-    hex: '#A14D8A'
-    code: '124040550'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Lemon Yellow|Window Color|126320012:
-    hex: '#FFDB00'
-    code: '126320012'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Light Blue Metallic|3D Stamp- and Paperpaint|119390836:
-    hex: '#7694A1'
-    code: '119390836'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#587989'
-        - pos: 0.3
-          hex: '#698897'
-        - pos: 0.5
-          hex: '#7694A1'
-        - pos: 0.7
-          hex: '#84A1AD'
-        - pos: 0.9
-          hex: '#9BB9C5'
-  Light Blue|ABS Sock-Stop|121860010:
-    hex: '#79B8FE'
-    code: '121860010'
-    method: item-image
-    chart: abs-sock-stop
-    source: catalog imageUrl
-    confidence: high
-  Light Blue|Blob Paint|131960110:
-    hex: '#132CAC'
-    code: '131960110'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Light Blue|Pearl-Pen|116260101:
-    hex: '#ADCAD0'
-    code: '116260101'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: high
-  Light Green|ABS Sock-Stop|121870010:
-    hex: '#A4C539'
-    code: '121870010'
-    method: item-image
-    chart: abs-sock-stop
-    source: catalog imageUrl
-    confidence: medium
-  Light Green|Blob Paint|131970110:
-    hex: '#6F9F1B'
-    code: '131970110'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Light Green|Metallic Acrylic Paint|128070209:
-    hex: '#A2B49F'
-    code: '128070209'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#8FA08C'
-        - pos: 0.3
-          hex: '#99AB95'
-        - pos: 0.5
-          hex: '#A2B49F'
-        - pos: 0.7
-          hex: '#AEBEAB'
-        - pos: 0.9
-          hex: '#C7D0C6'
-  Light Green|Pearl-Pen|116270101:
-    hex: '#B7D4C0'
-    code: '116270101'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: high
-  Lilac|Candle Wax Pen|318050101:
-    hex: '#480A6D'
-    code: '318050101'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Lilac|Metallic Acrylic Paint|128050109:
-    hex: '#A492B9'
-    code: '128050109'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#907FA7'
-        - pos: 0.3
-          hex: '#9A89B0'
-        - pos: 0.5
-          hex: '#A492B9'
-        - pos: 0.7
-          hex: '#B09FC4'
-        - pos: 0.9
-          hex: '#C7BDD9'
-  Lilac|Pearl-Pen|116250101:
-    hex: '#BC9BAE'
-    code: '116250101'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-  Lilac|Window Color|126350612:
-    hex: '#886FB0'
-    code: '126350612'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Lime Green Metallic|3D Stamp- and Paperpaint|119390736:
-    hex: '#668E84'
-    code: '119390736'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#47736C'
-        - pos: 0.3
-          hex: '#59837A'
-        - pos: 0.5
-          hex: '#668E84'
-        - pos: 0.7
-          hex: '#73988E'
-        - pos: 0.9
-          hex: '#83A89D'
-  Lotus|ZEN Pen|115850101:
-    hex: '#DBBDCC'
-    code: '115850101'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: high
-  Magenta Metallic|3D Stamp- and Paperpaint|119391436:
-    hex: '#9A4B81'
-    code: '119391436'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#6A2356'
-        - pos: 0.3
-          hex: '#894072'
-        - pos: 0.5
-          hex: '#9A4B81'
-        - pos: 0.7
-          hex: '#AA578F'
-        - pos: 0.9
-          hex: '#C06BA4'
-  Magenta|Blob Paint|131940210:
-    hex: '#9F055E'
-    code: '131940210'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Magenta|Inka-Gold|120492336:
-    hex: '#C597BB'
-    code: '120492336'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#B88292'
-        - pos: 0.3
-          hex: '#BD8CAA'
-        - pos: 0.5
-          hex: '#C597BB'
-        - pos: 0.7
-          hex: '#D5A8C6'
-        - pos: 0.9
-          hex: '#E6BDD1'
-  Magenta|Maya Gold|123240334:
-    hex: '#E464A7'
-    code: '123240334'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#8F1B50'
-        - pos: 0.3
-          hex: '#C03C7D'
-        - pos: 0.5
-          hex: '#E464A7'
-        - pos: 0.7
-          hex: '#FC95D4'
-        - pos: 0.9
-          hex: '#FEE1FC'
-  Mango|ZEN Pen|115830001:
-    hex: '#DF6F2A'
-    code: '115830001'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: high
-  Mauve|Metallic Acrylic Paint|128050209:
-    hex: '#B0A2A9'
-    code: '128050209'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#9C8F96'
-        - pos: 0.3
-          hex: '#A799A0'
-        - pos: 0.5
-          hex: '#B0A2A9'
-        - pos: 0.7
-          hex: '#BBAEB5'
-        - pos: 0.9
-          hex: '#CEC8CB'
-  Medium Gray|Candle Wax Pen|318080101:
-    hex: '#A4A4A4'
-    code: '318080101'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Melted Vanilla|Chalk Paint|124020050:
-    hex: '#FFFEA6'
-    code: '124020050'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Middle Blue|Acrylic Paint|125960113:
-    hex: '#69B1EB'
-    code: '125960113'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Middle Blue|Candle Wax Pen|318060201:
-    hex: '#17229C'
-    code: '318060201'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Middle Blue|Pouring All in One|131760213:
-    hex: '#4290D9'
-    code: '131760213'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Middle Brown|Acrylic Paint|125945013:
-    hex: '#634030'
-    code: '125945013'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Midnight Sky|Chalk Paint|124080350:
-    hex: '#394345'
-    code: '124080350'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Mint Green|Inka-Gold|120493336:
-    hex: '#B8BFA0'
-    code: '120493336'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#AEB389'
-        - pos: 0.3
-          hex: '#B4BC9D'
-        - pos: 0.5
-          hex: '#B8BFA0'
-        - pos: 0.7
-          hex: '#BDC2A0'
-        - pos: 0.9
-          hex: '#C2C8AF'
-  Mint Green|Window Color|126370412:
-    hex: '#9BC2AE'
-    code: '126370412'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Mint|ZEN Pen|115870101:
-    hex: '#B6D3BE'
-    code: '115870101'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: high
-  Misty Forest|Chalk Paint|124060150:
-    hex: '#AECDD2'
-    code: '124060150'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Misty Green|Chalk Paint|124070950:
-    hex: '#5C746B'
-    code: '124070950'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Mocha|Window Color|126345112:
-    hex: '#513C32'
-    code: '126345112'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Moss Green Metallic|3D Stamp- and Paperpaint|119390636:
-    hex: '#525133'
-    code: '119390636'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#3C3B22'
-        - pos: 0.3
-          hex: '#49482C'
-        - pos: 0.5
-          hex: '#525133'
-        - pos: 0.7
-          hex: '#5C5A3A'
-        - pos: 0.9
-          hex: '#6D6949'
-  Mother Of Pearl|Modeling-Cream|117010250:
-    hex: '#E2E1E0'
-    code: '117010250'
-    method: item-image
-    chart: modeling-cream
-    source: catalog imageUrl
-    confidence: high
-    hasSheen: false
-  Mother-Of-Pearl|Metallic Acrylic Paint|128090809:
-    hex: '#BFBAB5'
-    code: '128090809'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#AEAAA4'
-        - pos: 0.3
-          hex: '#B7B3AD'
-        - pos: 0.5
-          hex: '#BFBAB5'
-        - pos: 0.7
-          hex: '#C7C3BE'
-        - pos: 0.9
-          hex: '#D7D5D4'
-  Mustard|Acrylic Paint|125920113:
-    hex: '#CC9E24'
-    code: '125920113'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Nature|Acrylic Paint|125945113:
-    hex: '#F0B8A0'
-    code: '125945113'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Night Blue|Acrylic Paint|125960213:
-    hex: '#063958'
-    code: '125960213'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Night Blue|Pouring All in One|131760113:
-    hex: '#0E1935'
-    code: '131760113'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Night|ZEN Pen|115880001:
-    hex: '#131210'
-    code: '115880001'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: medium
-  Nordic Blue|Blob Paint|131960210:
-    hex: '#99BED1'
-    code: '131960210'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Nude|Metallic Acrylic Paint|128045109:
-    hex: '#9D8B81'
-    code: '128045109'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#87766B'
-        - pos: 0.3
-          hex: '#938176'
-        - pos: 0.5
-          hex: '#9D8B81'
-        - pos: 0.7
-          hex: '#AA998F'
-        - pos: 0.9
-          hex: '#C1B7B0'
-  Ocean Blue|Window Color|126360312:
-    hex: '#0091CE'
-    code: '126360312'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Old Gold|Inka-Gold Premium|123590870:
-    hex: '#CFAA52'
-    code: '123590870'
-    method: item-image
-    chart: inka-gold-premium
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A4833B'
-        - pos: 0.3
-          hex: '#BB9A4A'
-        - pos: 0.5
-          hex: '#CFAA52'
-        - pos: 0.7
-          hex: '#E9C05C'
-        - pos: 0.9
-          hex: '#FEEE69'
-  Old Gold|Inka-Gold|120491836:
-    hex: '#CFAC39'
-    code: '120491836'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#C39B21'
-        - pos: 0.3
-          hex: '#C9A431'
-        - pos: 0.5
-          hex: '#CFAC39'
-        - pos: 0.7
-          hex: '#D9BA40'
-        - pos: 0.9
-          hex: '#DFC34B'
-  Old Silver|Inka-Gold Premium|123590670:
-    hex: '#D7C4A5'
-    code: '123590670'
-    method: item-image
-    chart: inka-gold-premium
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#CBAD8B'
-        - pos: 0.3
-          hex: '#D1B999'
-        - pos: 0.5
-          hex: '#D7C4A5'
-        - pos: 0.7
-          hex: '#E0CCA5'
-        - pos: 0.9
-          hex: '#F2E2BA'
-  Old Silver|Inka-Gold|120490936:
-    hex: '#E0D4BA'
-    code: '120490936'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#D5C6A6'
-        - pos: 0.3
-          hex: '#DDCFB3'
-        - pos: 0.5
-          hex: '#E0D4BA'
-        - pos: 0.7
-          hex: '#E3D9C1'
-        - pos: 0.9
-          hex: '#E6DEC8'
-  Orange Gold|Maya Gold|123290634:
-    hex: '#CF6C1B'
-    code: '123290634'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#933F19'
-        - pos: 0.3
-          hex: '#B25417'
-        - pos: 0.5
-          hex: '#CF6C1B'
-        - pos: 0.7
-          hex: '#EB9142'
-        - pos: 0.9
-          hex: '#FDDCB2'
-  Orange|Acrylic Paint|125930013:
-    hex: '#FF6620'
-    code: '125930013'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Orange|Blob Paint|131930010:
-    hex: '#F06000'
-    code: '131930010'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Orange|Candle Wax Pen|318030001:
-    hex: '#CF4C07'
-    code: '318030001'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Orange|Inka-Gold|120490736:
-    hex: '#DE9C4B'
-    code: '120490736'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#D58D40'
-        - pos: 0.3
-          hex: '#DB9848'
-        - pos: 0.5
-          hex: '#DE9C4B'
-        - pos: 0.7
-          hex: '#E2A34E'
-        - pos: 0.9
-          hex: '#E3AC52'
-  Orange|Pearl-Pen|116230001:
-    hex: '#DF702B'
-    code: '116230001'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: high
-  Orange|Pouring All in One|131730013:
-    hex: '#EB2500'
-    code: '131730013'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Orange|Window Color|126330212:
-    hex: '#E0580A'
-    code: '126330212'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Orchid|ZEN Pen|115850601:
-    hex: '#6E2C4B'
-    code: '115850601'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: medium
-  Pastel Blue|Candle Wax Pen|318060301:
-    hex: '#AAC5D6'
-    code: '318060301'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Pastel Green|Candle Wax Pen|318070601:
-    hex: '#D7E463'
-    code: '318070601'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Pastel Pink|Candle Wax Pen|318040301:
-    hex: '#EBC5D0'
-    code: '318040301'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Pastel Purple|Candle Wax Pen|318050301:
-    hex: '#C2A8D7'
-    code: '318050301'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Pastel Turquoise|Candle Wax Pen|318065101:
-    hex: '#A8C3BE'
-    code: '318065101'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Pastel Yellow|Candle Wax Pen|318020101:
-    hex: '#EBDA95'
-    code: '318020101'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Pastel Yellow|Pearl-Pen|116220201:
-    hex: '#F0E19F'
-    code: '116220201'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: high
-  Pea Green|Acrylic Paint|125970113:
-    hex: '#9AB141'
-    code: '125970113'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Pea Green|German Glitter|122870101:
-    hex: '#42660E'
-    code: '122870101'
-    method: item-image
-    chart: german-glitter
-    source: catalog imageUrl
-    confidence: medium
-  Pea Green|Pouring All in One|131770313:
-    hex: '#6C9100'
-    code: '131770313'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Pea Green|Window Color|126370212:
-    hex: '#52AF32'
-    code: '126370212'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Peach Melba|Chalk Paint|124030150:
-    hex: '#FEE8BD'
-    code: '124030150'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Peach|Candle Wax Pen|318030101:
-    hex: '#DEC1AF'
-    code: '318030101'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Pearl Grey|ABS Sock-Stop|121880010:
-    hex: '#C6CED1'
-    code: '121880010'
-    method: item-image
-    chart: abs-sock-stop
-    source: catalog imageUrl
-    confidence: high
-  Pearl Pink|Pearl-Pen|116240901:
-    hex: '#AC6C8D'
-    code: '116240901'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#8C4568'
-        - pos: 0.3
-          hex: '#9A4E72'
-        - pos: 0.5
-          hex: '#AC6C8D'
-        - pos: 0.7
-          hex: '#B981A2'
-        - pos: 0.9
-          hex: '#DAC0D8'
-  Petrol|Acrylic Paint|125970313:
-    hex: '#22747E'
-    code: '125970313'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Petrol|Blob Paint|131970210:
-    hex: '#074646'
-    code: '131970210'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Petrol|Inka-Gold|120494936:
-    hex: '#347079'
-    code: '120494936'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#2C5151'
-        - pos: 0.3
-          hex: '#316469'
-        - pos: 0.5
-          hex: '#347079'
-        - pos: 0.7
-          hex: '#3F767D'
-        - pos: 0.9
-          hex: '#568082'
-  Petrol|Pouring All in One|131770113:
-    hex: '#003734'
-    code: '131770113'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Pink|ABS Sock-Stop|121840110:
-    hex: '#D53E97'
-    code: '121840110'
-    method: item-image
-    chart: abs-sock-stop
-    source: catalog imageUrl
-    confidence: high
-  Pink|Acrylic Paint|125940413:
-    hex: '#DF4589'
-    code: '125940413'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Pink|Pouring All in One|131740113:
-    hex: '#DE0E65'
-    code: '131740113'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Pistachio|Metallic Acrylic Paint|128070109:
-    hex: '#81987D'
-    code: '128070109'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#6B7F68'
-        - pos: 0.3
-          hex: '#768D72'
-        - pos: 0.5
-          hex: '#81987D'
-        - pos: 0.7
-          hex: '#8FA58B'
-        - pos: 0.9
-          hex: '#B0BDAE'
-  Platinum Grey|Chalk Paint|124080950:
-    hex: '#989C9B'
-    code: '124080950'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Platinum|Inka-Gold Premium|123590470:
-    hex: '#C4C4C1'
-    code: '123590470'
-    method: item-image
-    chart: inka-gold-premium
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#B0ABA5'
-        - pos: 0.3
-          hex: '#BCBAB5'
-        - pos: 0.5
-          hex: '#C4C4C1'
-        - pos: 0.7
-          hex: '#CFCFCC'
-        - pos: 0.9
-          hex: '#E3E3E2'
-  Platinum|Inka-Gold|120490436:
-    hex: '#EDEDE8'
-    code: '120490436'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    hasSheen: false
-  Poppy Red|Chalk Paint|124040050:
-    hex: '#EC273E'
-    code: '124040050'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Poppy|ZEN Pen|115840001:
-    hex: '#D9001B'
-    code: '115840001'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: high
-  Powder Blue|Window Color|126360512:
-    hex: '#9DC4D5'
-    code: '126360512'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Powder Pink|Chalk Paint|124040150:
-    hex: '#DCBEBC'
-    code: '124040150'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Purple Night|Chalk Paint|124040350:
-    hex: '#BF4085'
-    code: '124040350'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Purple|Blob Paint|131950110:
-    hex: '#7908B0'
-    code: '131950110'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Purple|Pouring All in One|131750013:
-    hex: '#432E73'
-    code: '131750013'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Red-Gold|Metallic Acrylic Paint|128090909:
-    hex: '#885818'
-    code: '128090909'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#744712'
-        - pos: 0.3
-          hex: '#7D4F15'
-        - pos: 0.5
-          hex: '#885818'
-        - pos: 0.7
-          hex: '#9E6C20'
-        - pos: 0.9
-          hex: '#D8B37F'
-  Red|ABS Sock-Stop|121840010:
-    hex: '#F53641'
-    code: '121840010'
-    method: item-image
-    chart: abs-sock-stop
-    source: catalog imageUrl
-    confidence: high
-  Red|Acrylic Paint|125940013:
-    hex: '#F80721'
-    code: '125940013'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Red|Blob Paint|131940010:
-    hex: '#BD0122'
-    code: '131940010'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Red|Candle Wax Pen|318040001:
-    hex: '#A90103'
-    code: '318040001'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Red|Pearl-Pen|116240001:
-    hex: '#DA001B'
-    code: '116240001'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: high
-  Red|Pouring All in One|131740013:
-    hex: '#BC1800'
-    code: '131740013'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Rose Gold|Inka-Gold Premium|123590770:
-    hex: '#E6AE9D'
-    code: '123590770'
-    method: item-image
-    chart: inka-gold-premium
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#D99986'
-        - pos: 0.3
-          hex: '#E0A593'
-        - pos: 0.5
-          hex: '#E6AE9D'
-        - pos: 0.7
-          hex: '#EDB9AB'
-        - pos: 0.9
-          hex: '#FDCFB9'
-  Rose Metallic|3D Stamp- and Paperpaint|119391036:
-    hex: '#C06E9B'
-    code: '119391036'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#9F547F'
-        - pos: 0.3
-          hex: '#B1638F'
-        - pos: 0.5
-          hex: '#C06E9B'
-        - pos: 0.7
-          hex: '#CE7BA9'
-        - pos: 0.9
-          hex: '#E390BE'
-  Rose Quartz|Inka-Gold|120492636:
-    hex: '#C8B4BF'
-    code: '120492636'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#BEA9B7'
-        - pos: 0.3
-          hex: '#C5AFBB'
-        - pos: 0.5
-          hex: '#C8B4BF'
-        - pos: 0.7
-          hex: '#CFC2D0'
-        - pos: 0.9
-          hex: '#DED5DF'
-  Rosegold|Blob Paint Glitter|131992510:
-    hex: '#965C62'
-    code: '131992510'
-    method: item-image
-    chart: blob-paint-glitter
-    source: catalog imageUrl
-    confidence: medium
-  Rosegold|Blob Paint Metallic|131990410:
-    hex: '#DAAEA2'
-    code: '131990410'
-    method: item-image
-    chart: blob-paint-metallic
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#C18E82'
-        - pos: 0.3
-          hex: '#CE9E91'
-        - pos: 0.5
-          hex: '#DAAEA2'
-        - pos: 0.7
-          hex: '#E6C4B8'
-        - pos: 0.9
-          hex: '#F1DFDA'
-  Rosewood Dream|Chalk Paint|124040750:
-    hex: '#947778'
-    code: '124040750'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Rosewood|Blob Paint|131940310:
-    hex: '#E3B4BA'
-    code: '131940310'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Rosewood|Metallic Acrylic Paint|128040209:
-    hex: '#BA9E99'
-    code: '128040209'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A68B86'
-        - pos: 0.3
-          hex: '#B1948F'
-        - pos: 0.5
-          hex: '#BA9E99'
-        - pos: 0.7
-          hex: '#C4AAA5'
-        - pos: 0.9
-          hex: '#D4C5C3'
-  Rose|Acrylic Paint|125940313:
-    hex: '#FCA8B9'
-    code: '125940313'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Rose|Blob Paint|131940110:
-    hex: '#F688E3'
-    code: '131940110'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Rose|Maya Gold|123240234:
-    hex: '#CF8FBB'
-    code: '123240234'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#94396E'
-        - pos: 0.3
-          hex: '#B26395'
-        - pos: 0.5
-          hex: '#CF8FBB'
-        - pos: 0.7
-          hex: '#EEBFE2'
-        - pos: 0.9
-          hex: '#FEF7FD'
-  Rose|Metallic Acrylic Paint|128040109:
-    hex: '#C0ABA5'
-    code: '128040109'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#B29C95'
-        - pos: 0.3
-          hex: '#BAA49D'
-        - pos: 0.5
-          hex: '#C0ABA5'
-        - pos: 0.7
-          hex: '#C8B5B0'
-        - pos: 0.9
-          hex: '#D7CBC9'
-  Rose|Pouring All in One|131740213:
-    hex: '#F18495'
-    code: '131740213'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Rose|Window Color|126350112:
-    hex: '#EA76B3'
-    code: '126350112'
-    method: item-image
-    chart: window-color
-    source: catalog imageUrl
-    confidence: high
-  Rust Red|Chalk Paint|124040850:
-    hex: '#844752'
-    code: '124040850'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Sage|Blob Paint|131970310:
-    hex: '#90A57E'
-    code: '131970310'
-    method: item-image
-    chart: blob-paint
-    source: catalog imageUrl
-    confidence: high
-  Sage|Candle Wax Pen|318070501:
-    hex: '#8BAF93'
-    code: '318070501'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Salmon|Candle Wax Pen|318030201:
-    hex: '#DDADA1'
-    code: '318030201'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Sea Soul|Chalk Paint|124070250:
-    hex: '#0299A9'
-    code: '124070250'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Searose|ZEN Pen|115820201:
-    hex: '#EBD882'
-    code: '115820201'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: medium
-  Shadow Grey|Chalk Paint|124080250:
-    hex: '#60696C'
-    code: '124080250'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Shell|ZEN Pen|115810201:
-    hex: '#ECE1C7'
-    code: '115810201'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: high
-  Silver Chrome|Pearl-Pen|116290501:
-    hex: '#ABAAA6'
-    code: '116290501'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#86837D'
-        - pos: 0.3
-          hex: '#9C9B96'
-        - pos: 0.5
-          hex: '#ABAAA6'
-        - pos: 0.7
-          hex: '#BDBDB9'
-        - pos: 0.9
-          hex: '#EFEEEB'
-  Silver Gray|Metallic Acrylic Paint|128090209:
-    hex: '#5E5E5E'
-    code: '128090209'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#424242'
-        - pos: 0.3
-          hex: '#505050'
-        - pos: 0.5
-          hex: '#5E5E5E'
-        - pos: 0.7
-          hex: '#7B7B7B'
-        - pos: 0.9
-          hex: '#CACACA'
-  Silver Luster|ZEN Pen|115890501:
-    hex: '#B5B5B0'
-    code: '115890501'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#9D9C96'
-        - pos: 0.3
-          hex: '#ADACA8'
-        - pos: 0.5
-          hex: '#B5B5B0'
-        - pos: 0.7
-          hex: '#BFBFBB'
-        - pos: 0.9
-          hex: '#DADBD9'
-  Silver Moon|Chalk Paint|124080150:
-    hex: '#D1D7D1'
-    code: '124080150'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Silvergold Metallic|3D Stamp- and Paperpaint|119391636:
-    hex: '#A08F6A'
-    code: '119391636'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#887C5A'
-        - pos: 0.3
-          hex: '#958763'
-        - pos: 0.5
-          hex: '#A08F6A'
-        - pos: 0.7
-          hex: '#AA9873'
-        - pos: 0.9
-          hex: '#BEAA84'
-  Silver|3D Stamp- and Paperpaint|119390236:
-    hex: '#BEBDB8'
-    code: '119390236'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A3A4A0'
-        - pos: 0.3
-          hex: '#B4B4B0'
-        - pos: 0.5
-          hex: '#BEBDB8'
-        - pos: 0.7
-          hex: '#C8C6C1'
-        - pos: 0.9
-          hex: '#D7D3CF'
-  Silver|Blob Paint Glitter|131992110:
-    hex: '#9F9C94'
-    code: '131992110'
-    method: item-image
-    chart: blob-paint-glitter
-    source: catalog imageUrl
-    confidence: medium
-  Silver|Blob Paint Metallic|131990110:
-    hex: '#BDB5B0'
-    code: '131990110'
-    method: item-image
-    chart: blob-paint-metallic
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#9C9692'
-        - pos: 0.3
-          hex: '#AEA7A2'
-        - pos: 0.5
-          hex: '#BDB5B0'
-        - pos: 0.7
-          hex: '#CDC6C0'
-        - pos: 0.9
-          hex: '#E2DDD9'
-  Silver|Crackling-Color|112290450:
-    hex: '#C1C4C8'
-    code: '112290450'
-    method: item-image
-    chart: crackling-color
-    source: catalog imageUrl
-    confidence: medium
-  Silver|German Glitter|122890201:
-    hex: '#828088'
-    code: '122890201'
-    method: item-image
-    chart: german-glitter
-    source: catalog imageUrl
-    confidence: medium
-  Silver|Inka-Gold Premium|123590270:
-    hex: '#B5C1C8'
-    code: '123590270'
-    method: item-image
-    chart: inka-gold-premium
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#929193'
-        - pos: 0.3
-          hex: '#A7ABB0'
-        - pos: 0.5
-          hex: '#B5C1C8'
-        - pos: 0.7
-          hex: '#CAD8E1'
-        - pos: 0.9
-          hex: '#E2ECF2'
-  Silver|Inka-Gold|120490236:
-    hex: '#DCD8D1'
-    code: '120490236'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#CECAC1'
-        - pos: 0.3
-          hex: '#DAD5CF'
-        - pos: 0.5
-          hex: '#DCD8D1'
-        - pos: 0.7
-          hex: '#E1DED8'
-        - pos: 0.9
-          hex: '#E8E5E0'
-  Silver|Metallic Acrylic Paint|128090109:
-    hex: '#878787'
-    code: '128090109'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#6C6C6C'
-        - pos: 0.3
-          hex: '#7A7A7A'
-        - pos: 0.5
-          hex: '#878787'
-        - pos: 0.7
-          hex: '#A0A0A0'
-        - pos: 0.9
-          hex: '#DCDCDC'
-  Silver|Modeling-Cream|117090250:
-    hex: '#9BA3A4'
-    code: '117090250'
-    method: item-image
-    chart: modeling-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#90999A'
-        - pos: 0.3
-          hex: '#969FA0'
-        - pos: 0.5
-          hex: '#9BA3A4'
-        - pos: 0.7
-          hex: '#A1A9A9'
-        - pos: 0.9
-          hex: '#B8BEBD'
-  Silver|Pearl-Pen|116290201:
-    hex: '#B6B6B2'
-    code: '116290201'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A1A09C'
-        - pos: 0.3
-          hex: '#AEAEAA'
-        - pos: 0.5
-          hex: '#B6B6B2'
-        - pos: 0.7
-          hex: '#C2C2BE'
-        - pos: 0.9
-          hex: '#DFE2DF'
-  Silver|Window Color Outline Paint|126390312:
-    hex: '#979896'
-    code: '126390312'
-    method: item-image
-    chart: window-color-outline
-    source: catalog imageUrl
-    confidence: high
-  Silver|Window Color|126390112:
-    hex: '#BABCB7'
-    code: '126390112'
-    method: item-image
-    chart: window-color
-    source: catalog imageUrl
-    confidence: medium
-  Skin Blush|Chalk Paint|124040650:
-    hex: '#B97C79'
-    code: '124040650'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Skin|Window Color|126330312:
-    hex: '#DA9A6E'
-    code: '126330312'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Sky Blue|Metallic Acrylic Paint|128060109:
-    hex: '#9EAEB4'
-    code: '128060109'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#8C9BA1'
-        - pos: 0.3
-          hex: '#95A5AC'
-        - pos: 0.5
-          hex: '#9EAEB4'
-        - pos: 0.7
-          hex: '#ABB9BF'
-        - pos: 0.9
-          hex: '#C5CDD1'
-  Sky Blue|Window Color|126360212:
-    hex: '#34BEEB'
-    code: '126360212'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Smoky Blue|Candle Wax Pen|318060401:
-    hex: '#668499'
-    code: '318060401'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Smoky Blue|Chalk Paint|124070450:
-    hex: '#2D798E'
-    code: '124070450'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Snow White|Window Color|126310012:
-    hex: '#FBF9F6'
-    code: '126310012'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Soft Mint|Chalk Paint|124070150:
-    hex: '#B7E2DA'
-    code: '124070150'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Spring Queen|Chalk Paint|124020150:
-    hex: '#FFFA22'
-    code: '124020150'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Steel Blue|Inka-Gold|120491436:
-    hex: '#538BC2'
-    code: '120491436'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#467FB9'
-        - pos: 0.3
-          hex: '#5185BE'
-        - pos: 0.5
-          hex: '#538BC2'
-        - pos: 0.7
-          hex: '#638CC1'
-        - pos: 0.9
-          hex: '#7398C8'
-  Steel Metallic|3D Stamp- and Paperpaint|119391536:
-    hex: '#77726C'
-    code: '119391536'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#453F3C'
-        - pos: 0.3
-          hex: '#66605B'
-        - pos: 0.5
-          hex: '#77726C'
-        - pos: 0.7
-          hex: '#88827D'
-        - pos: 0.9
-          hex: '#A39D97'
-  Steel|Blob Paint Metallic|131990610:
-    hex: '#908C87'
-    code: '131990610'
-    method: item-image
-    chart: blob-paint-metallic
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#64605F'
-        - pos: 0.3
-          hex: '#7C7874'
-        - pos: 0.5
-          hex: '#908C87'
-        - pos: 0.7
-          hex: '#A49F9B'
-        - pos: 0.9
-          hex: '#C0BCB8'
-  Sun Yellow|Pearl-Pen|116220101:
-    hex: '#ECB641'
-    code: '116220101'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-  Sunlight Green|Chalk Paint|124070350:
-    hex: '#D1DABB'
-    code: '124070350'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Sunny Yellow|Window Color|126320112:
-    hex: '#FFE500'
-    code: '126320112'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Sun|ZEN Pen|115820101:
-    hex: '#EDB741'
-    code: '115820101'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: medium
-  Taupe|Blob Paint|131945110:
-    hex: '#A89E9D'
-    code: '131945110'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Taupe|Metallic Acrylic Paint|128070309:
-    hex: '#999785'
-    code: '128070309'
-    method: item-image
-    chart: metallic-acrylic-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#83816F'
-        - pos: 0.3
-          hex: '#8F8D7A'
-        - pos: 0.5
-          hex: '#999785'
-        - pos: 0.7
-          hex: '#A6A493'
-        - pos: 0.9
-          hex: '#BFBEB2'
-  Transparent|3D Stamp- and Paperpaint|119300036:
-    hex: '#C6C8C9'
-    code: '119300036'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: high
-  Transparent|Window Color Outline Paint|126300112:
-    hex: '#6F767F'
-    code: '126300112'
-    method: item-image
-    chart: window-color-outline
-    source: catalog imageUrl
-    confidence: high
-  Turquoise Metallic|3D Stamp- and Paperpaint|119390936:
-    hex: '#045B82'
-    code: '119390936'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#02436C'
-        - pos: 0.3
-          hex: '#035078'
-        - pos: 0.5
-          hex: '#045B82'
-        - pos: 0.7
-          hex: '#07678F'
-        - pos: 0.9
-          hex: '#1582AB'
-  Turquoise|Acrylic Paint|125965013:
-    hex: '#82B6AA'
-    code: '125965013'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Turquoise|Blob Paint|131965010:
-    hex: '#0B6C6D'
-    code: '131965010'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Turquoise|Candle Wax Pen|318065001:
-    hex: '#046373'
-    code: '318065001'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Turquoise|Inka-Gold|120492236:
-    hex: '#5BBFCF'
-    code: '120492236'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#52A0A0'
-        - pos: 0.3
-          hex: '#55B2BF'
-        - pos: 0.5
-          hex: '#5BBFCF'
-        - pos: 0.7
-          hex: '#74C5CE'
-        - pos: 0.9
-          hex: '#94D0CE'
-  Turquoise|Maya Gold|123265034:
-    hex: '#61ABAC'
-    code: '123265034'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#1D4B5F'
-        - pos: 0.3
-          hex: '#377782'
-        - pos: 0.5
-          hex: '#61ABAC'
-        - pos: 0.7
-          hex: '#92DED4'
-        - pos: 0.9
-          hex: '#DDFEF7'
-  Turquoise|Pearl-Pen|116265001:
-    hex: '#00859D'
-    code: '116265001'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-  Umbra|Acrylic Paint|125945213:
-    hex: '#503629'
-    code: '125945213'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Viola|ZEN Pen|115850001:
-    hex: '#412258'
-    code: '115850001'
-    method: item-image
-    chart: zen-pen
-    source: catalog imageUrl
-    confidence: medium
-  Violet Melody|Chalk Paint|124050150:
-    hex: '#ECE3EB'
-    code: '124050150'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Violet Metallic|3D Stamp- and Paperpaint|119391136:
-    hex: '#4B2784'
-    code: '119391136'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#2B0967'
-        - pos: 0.3
-          hex: '#3E1B76'
-        - pos: 0.5
-          hex: '#4B2784'
-        - pos: 0.7
-          hex: '#5D3595'
-        - pos: 0.9
-          hex: '#7C51B4'
-  Violet|Acrylic Paint|125950013:
-    hex: '#38316F'
-    code: '125950013'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Violet|Blob Paint|131950010:
-    hex: '#25034E'
-    code: '131950010'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Violet|Candle Wax Pen|318050201:
-    hex: '#7C4185'
-    code: '318050201'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Violet|German Glitter|122850001:
-    hex: '#210254'
-    code: '122850001'
-    method: item-image
-    chart: german-glitter-2
-    source: catalog imageUrl
-    confidence: medium
-  Violet|Inka-Gold|120490836:
-    hex: '#8771A9'
-    code: '120490836'
-    method: item-image
-    chart: inka-gold
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#735596'
-        - pos: 0.3
-          hex: '#8168A1'
-        - pos: 0.5
-          hex: '#8771A9'
-        - pos: 0.7
-          hex: '#9478AB'
-        - pos: 0.9
-          hex: '#A982B1'
-  Violet|Maya Gold|123250034:
-    hex: '#6E3DB7'
-    code: '123250034'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#240A59'
-        - pos: 0.3
-          hex: '#461E86'
-        - pos: 0.5
-          hex: '#6E3DB7'
-        - pos: 0.7
-          hex: '#9E76E1'
-        - pos: 0.9
-          hex: '#E4D4FC'
-  Violet|Pearl-Pen|116250001:
-    hex: '#43245A'
-    code: '116250001'
-    method: item-image
-    chart: pearl-pen
-    source: catalog imageUrl
-    confidence: medium
-  Walnut Brown|Window Color|126345212:
-    hex: '#B0966A'
-    code: '126345212'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Walnutbrown Metallic|3D Stamp- and Paperpaint|119390536:
-    hex: '#46332A'
-    code: '119390536'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#332117'
-        - pos: 0.3
-          hex: '#3D2C23'
-        - pos: 0.5
-          hex: '#46332A'
-        - pos: 0.7
-          hex: '#533D34'
-        - pos: 0.9
-          hex: '#6C544A'
-  Warm Taupe|Chalk Paint|124080450:
-    hex: '#AC9B8C'
-    code: '124080450'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  White Chocolate|Chalk Paint|124010150:
-    hex: '#FFFFF4'
-    code: '124010150'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  White|3D Stamp- and Paperpaint|119310036:
-    hex: '#EAE4DC'
-    code: '119310036'
-    method: item-image
-    chart: stamp-paint
-    source: catalog imageUrl
-    confidence: high
-  White|ABS Sock-Stop|121810010:
-    hex: '#EDEFEC'
-    code: '121810010'
-    method: item-image
-    chart: abs-sock-stop
-    source: catalog imageUrl
-    confidence: high
-  White|Crackling-Color|112210050:
-    hex: '#F3F5F5'
-    code: '112210050'
-    method: item-image
-    chart: crackling-color
-    source: catalog imageUrl
-    confidence: medium
-  White|Window Color Outline Paint|126310312:
-    hex: '#EEE7D8'
-    code: '126310312'
-    method: item-image
-    chart: window-color-outline
-    source: catalog imageUrl
-    confidence: high
-  Wool White|Window Color|126310112:
-    hex: '#FBF8EC'
-    code: '126310112'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Yellow Orange|Acrylic Paint|125920213:
-    hex: '#FBB703'
-    code: '125920213'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Yellow Orange|Pouring All in One|131720213:
-    hex: '#EB7300'
-    code: '131720213'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
-  Yellowgold|Maya Gold|123291334:
-    hex: '#E3BA6F'
-    code: '123291334'
-    method: item-image
-    chart: maya-gold
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#AA7E2A'
-        - pos: 0.3
-          hex: '#C39A4A'
-        - pos: 0.5
-          hex: '#E3BA6F'
-        - pos: 0.7
-          hex: '#F9DC8C'
-        - pos: 0.9
-          hex: '#FFFBC1'
-  Yellow|ABS Sock-Stop|121820010:
-    hex: '#DCCE03'
-    code: '121820010'
-    method: item-image
-    chart: abs-sock-stop
-    source: catalog imageUrl
-    confidence: high
-  Yellow|Acrylic Paint|125920013:
-    hex: '#FCE904'
-    code: '125920013'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Yellow|Blob Paint|131920010:
-    hex: '#EBD200'
-    code: '131920010'
-    method: stated
-    chart: colour-list
-    source: https://www.viva-decor.com/en/paints-texture-paste/
-    confidence: high
-  Yellow|Candle Wax Pen|318020001:
-    hex: '#EDB201'
-    code: '318020001'
-    method: item-image
-    chart: candle-wax-pen
-    source: catalog imageUrl
-    confidence: high
-  Yellow|Pouring All in One|131720013:
-    hex: '#EAC200'
-    code: '131720013'
-    method: item-image
-    chart: pouring
-    source: catalog imageUrl
-    confidence: high
+  colours:
+    Anthracite|Metallic Acrylic Paint|128090709:
+      hex: '#38393C'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#252629'}
+          - {pos: 0.3, hex: '#2E2F33'}
+          - {pos: 0.5, hex: '#38393C'}
+          - {pos: 0.7, hex: '#4A4B4F'}
+          - {pos: 0.9, hex: '#A6A6A9'}
+    Anthracite|Window Color|126380212: {hex: '#929191', method: stated, chart: colour-list}
+    Apple Green|Maya Gold|123270234:
+      hex: '#7BB364'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#428934'}
+          - {pos: 0.3, hex: '#5FA04E'}
+          - {pos: 0.5, hex: '#7BB364'}
+          - {pos: 0.7, hex: '#9ECB7F'}
+          - {pos: 0.9, hex: '#E0F2B7'}
+    Apricot|Inka-Gold|120493136:
+      hex: '#EEBCAB'
+      method: item-image
+      chart: inka-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#E0A283'}
+          - {pos: 0.3, hex: '#EBB49E'}
+          - {pos: 0.5, hex: '#EEBCAB'}
+          - {pos: 0.7, hex: '#F7D1B4'}
+          - {pos: 0.9, hex: '#FCDFC4'}
+    Aqua|ZEN Pen|115860101: {hex: '#ADCBD0', method: item-image, chart: zen-pen}
+    Avocado|Maya Gold|123270634:
+      hex: '#BBBF83'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#6A722D'}
+          - {pos: 0.3, hex: '#909658'}
+          - {pos: 0.5, hex: '#BBBF83'}
+          - {pos: 0.7, hex: '#E8E8B1'}
+          - {pos: 0.9, hex: '#FEFEF7'}
+    Azure Blue|Window Color|126360712: {hex: '#293174', method: stated, chart: colour-list}
+    Bamboo|ZEN Pen|115870501: {hex: '#A5B53A', method: item-image, chart: zen-pen}
+    Beige|Acrylic Paint|125910213: {hex: '#EBD4B0', method: stated, chart: colour-list}
+    Beige|Pouring All in One|131710113: {hex: '#B28A66', method: item-image, chart: pouring}
+    Berry|Window Color|126350212: {hex: '#AF1E55', method: item-image, chart: window-color}
+    Black|3D Stamp- and Paperpaint|119380036: {hex: '#323131', method: item-image, chart: stamp-paint}
+    Black|Acrylic Paint|125980013: {hex: '#1A1F1E', method: stated, chart: colour-list}
+    Black|Blob Paint|131980010: {hex: '#000000', method: stated, chart: colour-list}
+    Black|Crackling-Color|112280050: {hex: '#102329', method: item-image, chart: crackling-color, confidence: medium}
+    Black|Pearl-Pen|116280001: {hex: '#151412', method: item-image, chart: pearl-pen, confidence: medium}
+    Black|Pouring All in One|131780013: {hex: '#171717', method: item-image, chart: pouring}
+    Black|Window Color Outline Paint|126380112: {hex: '#363D4B', method: item-image, chart: window-color-outline, confidence: medium}
+    Black|Window Color|126380312: {hex: '#262722', method: stated, chart: colour-list}
+    Blue Feather|Chalk Paint|124060350: {hex: '#164A80', method: stated, chart: colour-list}
+    Blue-Grey|Metallic Acrylic Paint|128060209:
+      hex: '#7D9097'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#687980'}
+          - {pos: 0.3, hex: '#72858C'}
+          - {pos: 0.5, hex: '#7D9097'}
+          - {pos: 0.7, hex: '#8C9EA5'}
+          - {pos: 0.9, hex: '#AEB9BD'}
+    Blue|Acrylic Paint|125960013: {hex: '#014B9F', method: stated, chart: colour-list}
+    Blue|Blob Paint|131960010: {hex: '#031F5A', method: stated, chart: colour-list}
+    Blue|Candle Wax Pen|318060001: {hex: '#13153E', method: item-image, chart: candle-wax-pen}
+    Blue|Maya Gold|123260034:
+      hex: '#2A6CA0'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#0A2954'}
+          - {pos: 0.3, hex: '#12457A'}
+          - {pos: 0.5, hex: '#2A6CA0'}
+          - {pos: 0.7, hex: '#599DC7'}
+          - {pos: 0.9, hex: '#BAE4F2'}
+    Blue|Pearl-Pen|116260001: {hex: '#01397B', method: item-image, chart: pearl-pen, confidence: medium}
+    Blue|Pouring All in One|131760013: {hex: '#232D93', method: item-image, chart: pouring}
+    Bordeaux|Acrylic Paint|125940213: {hex: '#753138', method: stated, chart: colour-list}
+    Bordeaux|Maya Gold|123240534:
+      hex: '#703136'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#320C0A'}
+          - {pos: 0.3, hex: '#501B1C'}
+          - {pos: 0.5, hex: '#703136'}
+          - {pos: 0.7, hex: '#995863'}
+          - {pos: 0.9, hex: '#E3B9C8'}
+    Bronze|Blob Paint Glitter|131992310: {hex: '#AE7D63', method: item-image, chart: blob-paint-glitter, confidence: medium}
+    Bronze|Candle Wax Pen|318090301: {hex: '#984521', method: item-image, chart: candle-wax-pen}
+    Bronze|Crackling-Color|112290550: {hex: '#82463D', method: item-image, chart: crackling-color, confidence: medium}
+    Bronze|Inka-Gold Premium|123590570:
+      hex: '#D68F69'
+      method: item-image
+      chart: inka-gold-premium
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#AA5B3A'}
+          - {pos: 0.3, hex: '#C57954'}
+          - {pos: 0.5, hex: '#D68F69'}
+          - {pos: 0.7, hex: '#E6A67D'}
+          - {pos: 0.9, hex: '#FABF8D'}
+    Bronze|Maya Gold|123290334:
+      hex: '#BC872B'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#673F02'}
+          - {pos: 0.3, hex: '#996609'}
+          - {pos: 0.5, hex: '#BC872B'}
+          - {pos: 0.7, hex: '#DCA756'}
+          - {pos: 0.9, hex: '#FCDB8A'}
+    Bronze|Metallic Acrylic Paint|128090509:
+      hex: '#7C4A1B'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#653812'}
+          - {pos: 0.3, hex: '#704117'}
+          - {pos: 0.5, hex: '#7C4A1B'}
+          - {pos: 0.7, hex: '#956027'}
+          - {pos: 0.9, hex: '#E0B791'}
+    Bronze|Pearl-Pen|116290301:
+      hex: '#825D44'
+      method: item-image
+      chart: pearl-pen
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#654735'}
+          - {pos: 0.3, hex: '#75533D'}
+          - {pos: 0.5, hex: '#825D44'}
+          - {pos: 0.7, hex: '#956F54'}
+          - {pos: 0.9, hex: '#CFAF93'}
+    Brown Gold|Inka-Gold|120493536:
+      hex: '#8B6843'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#7E5939'}
+          - {pos: 0.3, hex: '#876440'}
+          - {pos: 0.5, hex: '#8B6843'}
+          - {pos: 0.7, hex: '#946E45'}
+          - {pos: 0.9, hex: '#9B7648'}
+    Cacao|Maya Gold|123245034:
+      hex: '#6D523C'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#301E07'}
+          - {pos: 0.3, hex: '#4D351A'}
+          - {pos: 0.5, hex: '#6D523C'}
+          - {pos: 0.7, hex: '#957A6D'}
+          - {pos: 0.9, hex: '#D0B8B6'}
+    Carbon Black|Chalk Paint|124080050: {hex: '#121A1C', method: stated, chart: colour-list}
+    Carmine Red|Acrylic Paint|125940113: {hex: '#B32A27', method: stated, chart: colour-list}
+    Carmine Red|Window Color|126340112: {hex: '#BA0F18', method: stated, chart: colour-list}
+    Champagne-Gold|Metallic Acrylic Paint|128090409:
+      hex: '#8F6E2E'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#7A5A25'}
+          - {pos: 0.3, hex: '#846429'}
+          - {pos: 0.5, hex: '#8F6E2E'}
+          - {pos: 0.7, hex: '#A68639'}
+          - {pos: 0.9, hex: '#E1C895'}
+    Champagne|Blob Paint Metallic|131990310:
+      hex: '#E4BC90'
+      method: item-image
+      chart: blob-paint-metallic
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#CC9970'}
+          - {pos: 0.3, hex: '#D9AA7F'}
+          - {pos: 0.5, hex: '#E4BC90'}
+          - {pos: 0.7, hex: '#EED2AC'}
+          - {pos: 0.9, hex: '#F8ECD9'}
+    Chili Red|German Glitter|122840101: {hex: '#6A0602', method: item-image, chart: german-glitter, confidence: medium}
+    Chocolate Brown|Window Color|126345012: {hex: '#6F4537', method: stated, chart: colour-list}
+    Copper|3D Stamp- and Paperpaint|119390436:
+      hex: '#C87A4D'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B76334'}
+          - {pos: 0.3, hex: '#C17043'}
+          - {pos: 0.5, hex: '#C87A4D'}
+          - {pos: 0.7, hex: '#D18659'}
+          - {pos: 0.9, hex: '#E19B71'}
+    Copper|Blob Paint Glitter|131992410: {hex: '#A86556', method: item-image, chart: blob-paint-glitter, confidence: medium}
+    Copper|Blob Paint Metallic|131990510:
+      hex: '#C24A1A'
+      method: item-image
+      chart: blob-paint-metallic
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#AC350A'}
+          - {pos: 0.3, hex: '#B83F12'}
+          - {pos: 0.5, hex: '#C24A1A'}
+          - {pos: 0.7, hex: '#D45D2A'}
+          - {pos: 0.9, hex: '#E87F4C'}
+    Copper|Candle Wax Pen|318090401: {hex: '#994621', method: item-image, chart: candle-wax-pen}
+    Copper|German Glitter|122890401: {hex: '#BC6F5A', method: item-image, chart: german-glitter-2, confidence: medium}
+    Copper|Inka-Gold Premium|123590370:
+      hex: '#D77650'
+      method: item-image
+      chart: inka-gold-premium
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B75C3F'}
+          - {pos: 0.3, hex: '#C56A4B'}
+          - {pos: 0.5, hex: '#D77650'}
+          - {pos: 0.7, hex: '#EB8354'}
+          - {pos: 0.9, hex: '#FEA86D'}
+    Copper|Inka-Gold|120490336:
+      hex: '#CF7847'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#C1673A'}
+          - {pos: 0.3, hex: '#CC7341'}
+          - {pos: 0.5, hex: '#CF7847'}
+          - {pos: 0.7, hex: '#D47E4B'}
+          - {pos: 0.9, hex: '#D98651'}
+    Copper|Maya Gold|123291034:
+      hex: '#D2583D'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A7230B'}
+          - {pos: 0.3, hex: '#C13C1F'}
+          - {pos: 0.5, hex: '#D2583D'}
+          - {pos: 0.7, hex: '#E57D72'}
+          - {pos: 0.9, hex: '#F7C3CA'}
+    Copper|Metallic Acrylic Paint|128090609:
+      hex: '#71370D'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#521F00'}
+          - {pos: 0.3, hex: '#622B06'}
+          - {pos: 0.5, hex: '#71370D'}
+          - {pos: 0.7, hex: '#8D4E1D'}
+          - {pos: 0.9, hex: '#DCAE92'}
+    Copper|Modeling-Cream|117090450:
+      hex: '#C9744B'
+      method: item-image
+      chart: modeling-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#BB5C34'}
+          - {pos: 0.3, hex: '#C3683F'}
+          - {pos: 0.5, hex: '#C9744B'}
+          - {pos: 0.7, hex: '#CF835A'}
+          - {pos: 0.9, hex: '#DFB991'}
+    Copper|Pearl-Pen|116290401:
+      hex: '#BF5634'
+      method: item-image
+      chart: pearl-pen
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A73F2A'}
+          - {pos: 0.3, hex: '#B64A30'}
+          - {pos: 0.5, hex: '#BF5634'}
+          - {pos: 0.7, hex: '#CA693F'}
+          - {pos: 0.9, hex: '#E4A588'}
+    Coral Reef|Chalk Paint|124040250: {hex: '#FE8575', method: stated, chart: colour-list}
+    Cream|Blob Paint|131910210: {hex: '#FFEBBB', method: stated, chart: colour-list}
+    Cream|Metallic Acrylic Paint|128020109:
+      hex: '#BAB3A0'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A7A08D'}
+          - {pos: 0.3, hex: '#B1AB96'}
+          - {pos: 0.5, hex: '#BAB3A0'}
+          - {pos: 0.7, hex: '#C4BDAB'}
+          - {pos: 0.9, hex: '#D4D0C7'}
+    Cream|Pearl-Pen|116210201: {hex: '#E2D4B5', method: item-image, chart: pearl-pen}
+    Curry|Blob Paint|131920110: {hex: '#E4C34D', method: stated, chart: colour-list}
+    Dahlia|ZEN Pen|115840901: {hex: '#A46181', method: item-image, chart: zen-pen, confidence: medium}
+    Dark Green|Acrylic Paint|125970213: {hex: '#084B46', method: stated, chart: colour-list}
+    Dove Wing|Chalk Paint|124060250: {hex: '#7190A1', method: stated, chart: colour-list}
+    Dusty Pink|Window Color|126340212: {hex: '#E4D4D5', method: stated, chart: colour-list}
+    Emerald|German Glitter|122870201: {hex: '#03743B', method: item-image, chart: german-glitter-2, confidence: medium}
+    Emerald|Inka-Gold|120492136:
+      hex: '#419568'
+      method: item-image
+      chart: inka-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#2C733F'}
+          - {pos: 0.3, hex: '#3B8A57'}
+          - {pos: 0.5, hex: '#419568'}
+          - {pos: 0.7, hex: '#50A269'}
+          - {pos: 0.9, hex: '#61AC64'}
+    Emerald|Maya Gold|123270134:
+      hex: '#2C9B6E'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#024332'}
+          - {pos: 0.3, hex: '#0D6D4D'}
+          - {pos: 0.5, hex: '#2C9B6E'}
+          - {pos: 0.7, hex: '#54CB91'}
+          - {pos: 0.9, hex: '#AEF8D5'}
+    Emerald|Pearl-Pen|116270201: {hex: '#014A2D', method: item-image, chart: pearl-pen, confidence: medium}
+    Emerald|Window Color|126365212: {hex: '#008B70', method: stated, chart: colour-list}
+    Emerald|ZEN Pen|115870201: {hex: '#03593B', method: item-image, chart: zen-pen}
+    Fire Red|Maya Gold|123240134:
+      hex: '#E8656D'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#CB3A27'}
+          - {pos: 0.3, hex: '#DB4E48'}
+          - {pos: 0.5, hex: '#E8656D'}
+          - {pos: 0.7, hex: '#F58594'}
+          - {pos: 0.9, hex: '#FEC0D3'}
+    Fire Red|Window Color|126340012: {hex: '#B8240A', method: stated, chart: colour-list}
+    Forest Camouflage|Chalk Paint|124045250: {hex: '#736A61', method: stated, chart: colour-list}
+    Fuchsia|Candle Wax Pen|318040201: {hex: '#70071E', method: item-image, chart: candle-wax-pen}
+    Fuchsia|German Glitter|122850101: {hex: '#4C012E', method: item-image, chart: german-glitter, confidence: medium}
+    Glitter Gold|Window Color|126391212: {hex: '#B1A584', method: item-image, chart: window-color, confidence: medium}
+    Glitter Hologram|Window Color|126391312: {hex: '#D8D7D2', method: item-image, chart: window-color}
+    Glitter Silver|Window Color|126391112: {hex: '#C1C8C5', method: item-image, chart: window-color, confidence: medium}
+    Gold|3D Stamp- and Paperpaint|119390136:
+      hex: '#DDB646'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#CCA22B'}
+          - {pos: 0.3, hex: '#D6AE3E'}
+          - {pos: 0.5, hex: '#DDB646'}
+          - {pos: 0.7, hex: '#E2BD50'}
+          - {pos: 0.9, hex: '#EDC85F'}
+    Gold|Crackling-Color|112290350: {hex: '#E6BA2B', method: item-image, chart: crackling-color, confidence: medium}
+    Gold|German Glitter|122890101: {hex: '#745207', method: item-image, chart: german-glitter, confidence: medium}
+    Gold|Inka-Gold Premium|123590170:
+      hex: '#DFBE58'
+      method: item-image
+      chart: inka-gold-premium
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#D29E42'}
+          - {pos: 0.3, hex: '#D7AA4B'}
+          - {pos: 0.5, hex: '#DFBE58'}
+          - {pos: 0.7, hex: '#EACE63'}
+          - {pos: 0.9, hex: '#F7DE6A'}
+    Gold|Maya Gold|123290234:
+      hex: '#DDB05D'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#905C07'}
+          - {pos: 0.3, hex: '#B6862D'}
+          - {pos: 0.5, hex: '#DDB05D'}
+          - {pos: 0.7, hex: '#F6D785'}
+          - {pos: 0.9, hex: '#FEFCC8'}
+    Gold|Metallic Acrylic Paint|128090309:
+      hex: '#956D1C'
+      method: item-image
+      chart: metallic-acrylic-gold
+      source: https://www.viva-decor.com/media/image/42/23/cf/VD_Metallic-Acrylfarbe_Produkt-farbkreise.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#775113'}
+          - {pos: 0.3, hex: '#845D17'}
+          - {pos: 0.5, hex: '#956D1C'}
+          - {pos: 0.7, hex: '#BC9536'}
+          - {pos: 0.9, hex: '#F0D5A3'}
+    Gold|Pearl-Pen|116290101:
+      hex: '#C39338'
+      method: item-image
+      chart: pearl-pen
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#BB7F29'}
+          - {pos: 0.3, hex: '#C08B30'}
+          - {pos: 0.5, hex: '#C39338'}
+          - {pos: 0.7, hex: '#C99E49'}
+          - {pos: 0.9, hex: '#D5B56B'}
+    Gold|Window Color Outline Paint|126390512: {hex: '#CEA02E', method: item-image, chart: window-color-outline}
+    Gold|Window Color|126390212: {hex: '#DB801A', method: item-image, chart: window-color, confidence: medium}
+    Granite Stone|Chalk Paint|124080550: {hex: '#9D9BA1', method: stated, chart: colour-list}
+    Graphite|Inka-Gold|120491036:
+      hex: '#5A5A5A'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#424242'}
+          - {pos: 0.3, hex: '#505050'}
+          - {pos: 0.5, hex: '#5A5A5A'}
+          - {pos: 0.7, hex: '#626262'}
+          - {pos: 0.9, hex: '#6F6F6F'}
+    Grass Green|Window Color|126370112: {hex: '#A1C96C', method: stated, chart: colour-list}
+    Grassgreen Metallic|3D Stamp- and Paperpaint|119391336:
+      hex: '#617B20'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#4A6715'}
+          - {pos: 0.3, hex: '#56711B'}
+          - {pos: 0.5, hex: '#617B20'}
+          - {pos: 0.7, hex: '#6F872C'}
+          - {pos: 0.9, hex: '#889E43'}
+    Grass|ZEN Pen|115870001: {hex: '#327742', method: item-image, chart: zen-pen, confidence: medium}
+    Green Memories|Chalk Paint|124070850: {hex: '#709784', method: stated, chart: colour-list}
+    Green Petrol|Chalk Paint|124071050: {hex: '#295D61', method: stated, chart: colour-list}
+    Greeny Yellow|Inka-Gold|120490636:
+      hex: '#B3B057'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A7A650'}
+          - {pos: 0.3, hex: '#ADAC56'}
+          - {pos: 0.5, hex: '#B3B057'}
+          - {pos: 0.7, hex: '#B8B358'}
+          - {pos: 0.9, hex: '#BBB86F'}
+    Green|Acrylic Paint|125970013: {hex: '#068751', method: stated, chart: colour-list}
+    Green|Blob Paint|131970010: {hex: '#006327', method: stated, chart: colour-list}
+    Green|Candle Wax Pen|318070001: {hex: '#10633F', method: item-image, chart: candle-wax-pen}
+    Green|Pearl-Pen|116270001: {hex: '#2A6D3D', method: item-image, chart: pearl-pen, confidence: medium}
+    Green|Pouring All in One|131770013: {hex: '#003900', method: item-image, chart: pouring}
+    Grey|Blob Paint|131980110: {hex: '#898381', method: stated, chart: colour-list}
+    Grey|Maya Gold|123280134:
+      hex: '#938773'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#372F1D'}
+          - {pos: 0.3, hex: '#665B46'}
+          - {pos: 0.5, hex: '#938773'}
+          - {pos: 0.7, hex: '#C7BCB3'}
+          - {pos: 0.9, hex: '#F8F5F3'}
+    Grey|Pouring All in One|131780113: {hex: '#515054', method: item-image, chart: pouring}
+    Haematite|Maya Gold|123280034:
+      hex: '#47433C'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#1A1711'}
+          - {pos: 0.3, hex: '#2A2620'}
+          - {pos: 0.5, hex: '#47433C'}
+          - {pos: 0.7, hex: '#73716C'}
+          - {pos: 0.9, hex: '#D0D0D1'}
+    Honey Yellow|Window Color|126310212: {hex: '#FFEAA9', method: stated, chart: colour-list}
+    Ice Blue|Maya Gold|123260334:
+      hex: '#66C5D7'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#146984'}
+          - {pos: 0.3, hex: '#3997AC'}
+          - {pos: 0.5, hex: '#66C5D7'}
+          - {pos: 0.7, hex: '#9DECF8'}
+          - {pos: 0.9, hex: '#F3FEFE'}
+    Ice White|Pearl-Pen|116210101: {hex: '#E6E4D9', method: item-image, chart: pearl-pen}
+    Kiwi|Pearl-Pen|116270501: {hex: '#8B9C1D', method: item-image, chart: pearl-pen, confidence: medium}
+    Lagoon|ZEN Pen|115865001: {hex: '#00849C', method: item-image, chart: zen-pen, confidence: medium}
+    Lapis Lazuli|ZEN Pen|115860001: {hex: '#01387A', method: item-image, chart: zen-pen, confidence: medium}
+    Lava Red|Inka-Gold|120491536:
+      hex: '#D35C4B'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#C95048'}
+          - {pos: 0.3, hex: '#CF5548'}
+          - {pos: 0.5, hex: '#D35C4B'}
+          - {pos: 0.7, hex: '#D4614E'}
+          - {pos: 0.9, hex: '#D6644F'}
+    Lavender Mood|Chalk Paint|124040550: {hex: '#A14D8A', method: stated, chart: colour-list}
+    Lemon Yellow|Window Color|126320012: {hex: '#FFDB00', method: stated, chart: colour-list}
+    Light Blue Metallic|3D Stamp- and Paperpaint|119390836:
+      hex: '#7694A1'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#587989'}
+          - {pos: 0.3, hex: '#698897'}
+          - {pos: 0.5, hex: '#7694A1'}
+          - {pos: 0.7, hex: '#84A1AD'}
+          - {pos: 0.9, hex: '#9BB9C5'}
+    Light Blue|ABS Sock-Stop|121860010: {hex: '#79B8FE', method: item-image, chart: abs-sock-stop}
+    Light Blue|Blob Paint|131960110: {hex: '#132CAC', method: stated, chart: colour-list}
+    Light Blue|Pearl-Pen|116260101: {hex: '#ADCAD0', method: item-image, chart: pearl-pen}
+    Light Green|ABS Sock-Stop|121870010: {hex: '#A4C539', method: item-image, chart: abs-sock-stop, confidence: medium}
+    Light Green|Blob Paint|131970110: {hex: '#6F9F1B', method: stated, chart: colour-list}
+    Light Green|Metallic Acrylic Paint|128070209:
+      hex: '#A2B49F'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#8FA08C'}
+          - {pos: 0.3, hex: '#99AB95'}
+          - {pos: 0.5, hex: '#A2B49F'}
+          - {pos: 0.7, hex: '#AEBEAB'}
+          - {pos: 0.9, hex: '#C7D0C6'}
+    Light Green|Pearl-Pen|116270101: {hex: '#B7D4C0', method: item-image, chart: pearl-pen}
+    Lilac|Candle Wax Pen|318050101: {hex: '#480A6D', method: item-image, chart: candle-wax-pen}
+    Lilac|Metallic Acrylic Paint|128050109:
+      hex: '#A492B9'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#907FA7'}
+          - {pos: 0.3, hex: '#9A89B0'}
+          - {pos: 0.5, hex: '#A492B9'}
+          - {pos: 0.7, hex: '#B09FC4'}
+          - {pos: 0.9, hex: '#C7BDD9'}
+    Lilac|Pearl-Pen|116250101: {hex: '#BC9BAE', method: item-image, chart: pearl-pen, confidence: medium}
+    Lilac|Window Color|126350612: {hex: '#886FB0', method: stated, chart: colour-list}
+    Lime Green Metallic|3D Stamp- and Paperpaint|119390736:
+      hex: '#668E84'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#47736C'}
+          - {pos: 0.3, hex: '#59837A'}
+          - {pos: 0.5, hex: '#668E84'}
+          - {pos: 0.7, hex: '#73988E'}
+          - {pos: 0.9, hex: '#83A89D'}
+    Lotus|ZEN Pen|115850101: {hex: '#DBBDCC', method: item-image, chart: zen-pen}
+    Magenta Metallic|3D Stamp- and Paperpaint|119391436:
+      hex: '#9A4B81'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#6A2356'}
+          - {pos: 0.3, hex: '#894072'}
+          - {pos: 0.5, hex: '#9A4B81'}
+          - {pos: 0.7, hex: '#AA578F'}
+          - {pos: 0.9, hex: '#C06BA4'}
+    Magenta|Blob Paint|131940210: {hex: '#9F055E', method: stated, chart: colour-list}
+    Magenta|Inka-Gold|120492336:
+      hex: '#C597BB'
+      method: item-image
+      chart: inka-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B88292'}
+          - {pos: 0.3, hex: '#BD8CAA'}
+          - {pos: 0.5, hex: '#C597BB'}
+          - {pos: 0.7, hex: '#D5A8C6'}
+          - {pos: 0.9, hex: '#E6BDD1'}
+    Magenta|Maya Gold|123240334:
+      hex: '#E464A7'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#8F1B50'}
+          - {pos: 0.3, hex: '#C03C7D'}
+          - {pos: 0.5, hex: '#E464A7'}
+          - {pos: 0.7, hex: '#FC95D4'}
+          - {pos: 0.9, hex: '#FEE1FC'}
+    Mango|ZEN Pen|115830001: {hex: '#DF6F2A', method: item-image, chart: zen-pen}
+    Mauve|Metallic Acrylic Paint|128050209:
+      hex: '#B0A2A9'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#9C8F96'}
+          - {pos: 0.3, hex: '#A799A0'}
+          - {pos: 0.5, hex: '#B0A2A9'}
+          - {pos: 0.7, hex: '#BBAEB5'}
+          - {pos: 0.9, hex: '#CEC8CB'}
+    Medium Gray|Candle Wax Pen|318080101: {hex: '#A4A4A4', method: item-image, chart: candle-wax-pen}
+    Melted Vanilla|Chalk Paint|124020050: {hex: '#FFFEA6', method: stated, chart: colour-list}
+    Middle Blue|Acrylic Paint|125960113: {hex: '#69B1EB', method: stated, chart: colour-list}
+    Middle Blue|Candle Wax Pen|318060201: {hex: '#17229C', method: item-image, chart: candle-wax-pen}
+    Middle Blue|Pouring All in One|131760213: {hex: '#4290D9', method: item-image, chart: pouring}
+    Middle Brown|Acrylic Paint|125945013: {hex: '#634030', method: stated, chart: colour-list}
+    Midnight Sky|Chalk Paint|124080350: {hex: '#394345', method: stated, chart: colour-list}
+    Mint Green|Inka-Gold|120493336:
+      hex: '#B8BFA0'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#AEB389'}
+          - {pos: 0.3, hex: '#B4BC9D'}
+          - {pos: 0.5, hex: '#B8BFA0'}
+          - {pos: 0.7, hex: '#BDC2A0'}
+          - {pos: 0.9, hex: '#C2C8AF'}
+    Mint Green|Window Color|126370412: {hex: '#9BC2AE', method: stated, chart: colour-list}
+    Mint|ZEN Pen|115870101: {hex: '#B6D3BE', method: item-image, chart: zen-pen}
+    Misty Forest|Chalk Paint|124060150: {hex: '#AECDD2', method: stated, chart: colour-list}
+    Misty Green|Chalk Paint|124070950: {hex: '#5C746B', method: stated, chart: colour-list}
+    Mocha|Window Color|126345112: {hex: '#513C32', method: stated, chart: colour-list}
+    Moss Green Metallic|3D Stamp- and Paperpaint|119390636:
+      hex: '#525133'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#3C3B22'}
+          - {pos: 0.3, hex: '#49482C'}
+          - {pos: 0.5, hex: '#525133'}
+          - {pos: 0.7, hex: '#5C5A3A'}
+          - {pos: 0.9, hex: '#6D6949'}
+    Mother Of Pearl|Modeling-Cream|117010250: {hex: '#E2E1E0', method: item-image, chart: modeling-cream, hasSheen: false}
+    Mother-Of-Pearl|Metallic Acrylic Paint|128090809:
+      hex: '#BFBAB5'
+      method: item-image
+      chart: metallic-acrylic-paint
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#AEAAA4'}
+          - {pos: 0.3, hex: '#B7B3AD'}
+          - {pos: 0.5, hex: '#BFBAB5'}
+          - {pos: 0.7, hex: '#C7C3BE'}
+          - {pos: 0.9, hex: '#D7D5D4'}
+    Mustard|Acrylic Paint|125920113: {hex: '#CC9E24', method: stated, chart: colour-list}
+    Nature|Acrylic Paint|125945113: {hex: '#F0B8A0', method: stated, chart: colour-list}
+    Night Blue|Acrylic Paint|125960213: {hex: '#063958', method: stated, chart: colour-list}
+    Night Blue|Pouring All in One|131760113: {hex: '#0E1935', method: item-image, chart: pouring}
+    Night|ZEN Pen|115880001: {hex: '#131210', method: item-image, chart: zen-pen, confidence: medium}
+    Nordic Blue|Blob Paint|131960210: {hex: '#99BED1', method: stated, chart: colour-list}
+    Nude|Metallic Acrylic Paint|128045109:
+      hex: '#9D8B81'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#87766B'}
+          - {pos: 0.3, hex: '#938176'}
+          - {pos: 0.5, hex: '#9D8B81'}
+          - {pos: 0.7, hex: '#AA998F'}
+          - {pos: 0.9, hex: '#C1B7B0'}
+    Ocean Blue|Window Color|126360312: {hex: '#0091CE', method: stated, chart: colour-list}
+    Old Gold|Inka-Gold Premium|123590870:
+      hex: '#CFAA52'
+      method: item-image
+      chart: inka-gold-premium
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A4833B'}
+          - {pos: 0.3, hex: '#BB9A4A'}
+          - {pos: 0.5, hex: '#CFAA52'}
+          - {pos: 0.7, hex: '#E9C05C'}
+          - {pos: 0.9, hex: '#FEEE69'}
+    Old Gold|Inka-Gold|120491836:
+      hex: '#CFAC39'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#C39B21'}
+          - {pos: 0.3, hex: '#C9A431'}
+          - {pos: 0.5, hex: '#CFAC39'}
+          - {pos: 0.7, hex: '#D9BA40'}
+          - {pos: 0.9, hex: '#DFC34B'}
+    Old Silver|Inka-Gold Premium|123590670:
+      hex: '#D7C4A5'
+      method: item-image
+      chart: inka-gold-premium
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#CBAD8B'}
+          - {pos: 0.3, hex: '#D1B999'}
+          - {pos: 0.5, hex: '#D7C4A5'}
+          - {pos: 0.7, hex: '#E0CCA5'}
+          - {pos: 0.9, hex: '#F2E2BA'}
+    Old Silver|Inka-Gold|120490936:
+      hex: '#E0D4BA'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#D5C6A6'}
+          - {pos: 0.3, hex: '#DDCFB3'}
+          - {pos: 0.5, hex: '#E0D4BA'}
+          - {pos: 0.7, hex: '#E3D9C1'}
+          - {pos: 0.9, hex: '#E6DEC8'}
+    Orange Gold|Maya Gold|123290634:
+      hex: '#CF6C1B'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#933F19'}
+          - {pos: 0.3, hex: '#B25417'}
+          - {pos: 0.5, hex: '#CF6C1B'}
+          - {pos: 0.7, hex: '#EB9142'}
+          - {pos: 0.9, hex: '#FDDCB2'}
+    Orange|Acrylic Paint|125930013: {hex: '#FF6620', method: stated, chart: colour-list}
+    Orange|Blob Paint|131930010: {hex: '#F06000', method: stated, chart: colour-list}
+    Orange|Candle Wax Pen|318030001: {hex: '#CF4C07', method: item-image, chart: candle-wax-pen}
+    Orange|Inka-Gold|120490736:
+      hex: '#DE9C4B'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#D58D40'}
+          - {pos: 0.3, hex: '#DB9848'}
+          - {pos: 0.5, hex: '#DE9C4B'}
+          - {pos: 0.7, hex: '#E2A34E'}
+          - {pos: 0.9, hex: '#E3AC52'}
+    Orange|Pearl-Pen|116230001: {hex: '#DF702B', method: item-image, chart: pearl-pen}
+    Orange|Pouring All in One|131730013: {hex: '#EB2500', method: item-image, chart: pouring}
+    Orange|Window Color|126330212: {hex: '#E0580A', method: stated, chart: colour-list}
+    Orchid|ZEN Pen|115850601: {hex: '#6E2C4B', method: item-image, chart: zen-pen, confidence: medium}
+    Pastel Blue|Candle Wax Pen|318060301: {hex: '#AAC5D6', method: item-image, chart: candle-wax-pen}
+    Pastel Green|Candle Wax Pen|318070601: {hex: '#D7E463', method: item-image, chart: candle-wax-pen}
+    Pastel Pink|Candle Wax Pen|318040301: {hex: '#EBC5D0', method: item-image, chart: candle-wax-pen}
+    Pastel Purple|Candle Wax Pen|318050301: {hex: '#C2A8D7', method: item-image, chart: candle-wax-pen}
+    Pastel Turquoise|Candle Wax Pen|318065101: {hex: '#A8C3BE', method: item-image, chart: candle-wax-pen}
+    Pastel Yellow|Candle Wax Pen|318020101: {hex: '#EBDA95', method: item-image, chart: candle-wax-pen}
+    Pastel Yellow|Pearl-Pen|116220201: {hex: '#F0E19F', method: item-image, chart: pearl-pen}
+    Pea Green|Acrylic Paint|125970113: {hex: '#9AB141', method: stated, chart: colour-list}
+    Pea Green|German Glitter|122870101: {hex: '#42660E', method: item-image, chart: german-glitter, confidence: medium}
+    Pea Green|Pouring All in One|131770313: {hex: '#6C9100', method: item-image, chart: pouring}
+    Pea Green|Window Color|126370212: {hex: '#52AF32', method: stated, chart: colour-list}
+    Peach Melba|Chalk Paint|124030150: {hex: '#FEE8BD', method: stated, chart: colour-list}
+    Peach|Candle Wax Pen|318030101: {hex: '#DEC1AF', method: item-image, chart: candle-wax-pen}
+    Pearl Grey|ABS Sock-Stop|121880010: {hex: '#C6CED1', method: item-image, chart: abs-sock-stop}
+    Pearl Pink|Pearl-Pen|116240901:
+      hex: '#AC6C8D'
+      method: item-image
+      chart: pearl-pen
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#8C4568'}
+          - {pos: 0.3, hex: '#9A4E72'}
+          - {pos: 0.5, hex: '#AC6C8D'}
+          - {pos: 0.7, hex: '#B981A2'}
+          - {pos: 0.9, hex: '#DAC0D8'}
+    Petrol|Acrylic Paint|125970313: {hex: '#22747E', method: stated, chart: colour-list}
+    Petrol|Blob Paint|131970210: {hex: '#074646', method: stated, chart: colour-list}
+    Petrol|Inka-Gold|120494936:
+      hex: '#347079'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#2C5151'}
+          - {pos: 0.3, hex: '#316469'}
+          - {pos: 0.5, hex: '#347079'}
+          - {pos: 0.7, hex: '#3F767D'}
+          - {pos: 0.9, hex: '#568082'}
+    Petrol|Pouring All in One|131770113: {hex: '#003734', method: item-image, chart: pouring}
+    Pink|ABS Sock-Stop|121840110: {hex: '#D53E97', method: item-image, chart: abs-sock-stop}
+    Pink|Acrylic Paint|125940413: {hex: '#DF4589', method: stated, chart: colour-list}
+    Pink|Pouring All in One|131740113: {hex: '#DE0E65', method: item-image, chart: pouring}
+    Pistachio|Metallic Acrylic Paint|128070109:
+      hex: '#81987D'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#6B7F68'}
+          - {pos: 0.3, hex: '#768D72'}
+          - {pos: 0.5, hex: '#81987D'}
+          - {pos: 0.7, hex: '#8FA58B'}
+          - {pos: 0.9, hex: '#B0BDAE'}
+    Platinum Grey|Chalk Paint|124080950: {hex: '#989C9B', method: stated, chart: colour-list}
+    Platinum|Inka-Gold Premium|123590470:
+      hex: '#C4C4C1'
+      method: item-image
+      chart: inka-gold-premium
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B0ABA5'}
+          - {pos: 0.3, hex: '#BCBAB5'}
+          - {pos: 0.5, hex: '#C4C4C1'}
+          - {pos: 0.7, hex: '#CFCFCC'}
+          - {pos: 0.9, hex: '#E3E3E2'}
+    Platinum|Inka-Gold|120490436: {hex: '#EDEDE8', method: item-image, chart: inka-gold, hasSheen: false}
+    Poppy Red|Chalk Paint|124040050: {hex: '#EC273E', method: stated, chart: colour-list}
+    Poppy|ZEN Pen|115840001: {hex: '#D9001B', method: item-image, chart: zen-pen}
+    Powder Blue|Window Color|126360512: {hex: '#9DC4D5', method: stated, chart: colour-list}
+    Powder Pink|Chalk Paint|124040150: {hex: '#DCBEBC', method: stated, chart: colour-list}
+    Purple Night|Chalk Paint|124040350: {hex: '#BF4085', method: stated, chart: colour-list}
+    Purple|Blob Paint|131950110: {hex: '#7908B0', method: stated, chart: colour-list}
+    Purple|Pouring All in One|131750013: {hex: '#432E73', method: item-image, chart: pouring}
+    Red-Gold|Metallic Acrylic Paint|128090909:
+      hex: '#885818'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#744712'}
+          - {pos: 0.3, hex: '#7D4F15'}
+          - {pos: 0.5, hex: '#885818'}
+          - {pos: 0.7, hex: '#9E6C20'}
+          - {pos: 0.9, hex: '#D8B37F'}
+    Red|ABS Sock-Stop|121840010: {hex: '#F53641', method: item-image, chart: abs-sock-stop}
+    Red|Acrylic Paint|125940013: {hex: '#F80721', method: stated, chart: colour-list}
+    Red|Blob Paint|131940010: {hex: '#BD0122', method: stated, chart: colour-list}
+    Red|Candle Wax Pen|318040001: {hex: '#A90103', method: item-image, chart: candle-wax-pen}
+    Red|Pearl-Pen|116240001: {hex: '#DA001B', method: item-image, chart: pearl-pen}
+    Red|Pouring All in One|131740013: {hex: '#BC1800', method: item-image, chart: pouring}
+    Rose Gold|Inka-Gold Premium|123590770:
+      hex: '#E6AE9D'
+      method: item-image
+      chart: inka-gold-premium
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#D99986'}
+          - {pos: 0.3, hex: '#E0A593'}
+          - {pos: 0.5, hex: '#E6AE9D'}
+          - {pos: 0.7, hex: '#EDB9AB'}
+          - {pos: 0.9, hex: '#FDCFB9'}
+    Rose Metallic|3D Stamp- and Paperpaint|119391036:
+      hex: '#C06E9B'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#9F547F'}
+          - {pos: 0.3, hex: '#B1638F'}
+          - {pos: 0.5, hex: '#C06E9B'}
+          - {pos: 0.7, hex: '#CE7BA9'}
+          - {pos: 0.9, hex: '#E390BE'}
+    Rose Quartz|Inka-Gold|120492636:
+      hex: '#C8B4BF'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#BEA9B7'}
+          - {pos: 0.3, hex: '#C5AFBB'}
+          - {pos: 0.5, hex: '#C8B4BF'}
+          - {pos: 0.7, hex: '#CFC2D0'}
+          - {pos: 0.9, hex: '#DED5DF'}
+    Rosegold|Blob Paint Glitter|131992510: {hex: '#965C62', method: item-image, chart: blob-paint-glitter, confidence: medium}
+    Rosegold|Blob Paint Metallic|131990410:
+      hex: '#DAAEA2'
+      method: item-image
+      chart: blob-paint-metallic
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#C18E82'}
+          - {pos: 0.3, hex: '#CE9E91'}
+          - {pos: 0.5, hex: '#DAAEA2'}
+          - {pos: 0.7, hex: '#E6C4B8'}
+          - {pos: 0.9, hex: '#F1DFDA'}
+    Rosewood Dream|Chalk Paint|124040750: {hex: '#947778', method: stated, chart: colour-list}
+    Rosewood|Blob Paint|131940310: {hex: '#E3B4BA', method: stated, chart: colour-list}
+    Rosewood|Metallic Acrylic Paint|128040209:
+      hex: '#BA9E99'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A68B86'}
+          - {pos: 0.3, hex: '#B1948F'}
+          - {pos: 0.5, hex: '#BA9E99'}
+          - {pos: 0.7, hex: '#C4AAA5'}
+          - {pos: 0.9, hex: '#D4C5C3'}
+    Rose|Acrylic Paint|125940313: {hex: '#FCA8B9', method: stated, chart: colour-list}
+    Rose|Blob Paint|131940110: {hex: '#F688E3', method: stated, chart: colour-list}
+    Rose|Maya Gold|123240234:
+      hex: '#CF8FBB'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#94396E'}
+          - {pos: 0.3, hex: '#B26395'}
+          - {pos: 0.5, hex: '#CF8FBB'}
+          - {pos: 0.7, hex: '#EEBFE2'}
+          - {pos: 0.9, hex: '#FEF7FD'}
+    Rose|Metallic Acrylic Paint|128040109:
+      hex: '#C0ABA5'
+      method: item-image
+      chart: metallic-acrylic-paint
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B29C95'}
+          - {pos: 0.3, hex: '#BAA49D'}
+          - {pos: 0.5, hex: '#C0ABA5'}
+          - {pos: 0.7, hex: '#C8B5B0'}
+          - {pos: 0.9, hex: '#D7CBC9'}
+    Rose|Pouring All in One|131740213: {hex: '#F18495', method: item-image, chart: pouring}
+    Rose|Window Color|126350112: {hex: '#EA76B3', method: item-image, chart: window-color}
+    Rust Red|Chalk Paint|124040850: {hex: '#844752', method: stated, chart: colour-list}
+    Sage|Blob Paint|131970310: {hex: '#90A57E', method: item-image, chart: blob-paint}
+    Sage|Candle Wax Pen|318070501: {hex: '#8BAF93', method: item-image, chart: candle-wax-pen}
+    Salmon|Candle Wax Pen|318030201: {hex: '#DDADA1', method: item-image, chart: candle-wax-pen}
+    Sea Soul|Chalk Paint|124070250: {hex: '#0299A9', method: stated, chart: colour-list}
+    Searose|ZEN Pen|115820201: {hex: '#EBD882', method: item-image, chart: zen-pen, confidence: medium}
+    Shadow Grey|Chalk Paint|124080250: {hex: '#60696C', method: stated, chart: colour-list}
+    Shell|ZEN Pen|115810201: {hex: '#ECE1C7', method: item-image, chart: zen-pen}
+    Silver Chrome|Pearl-Pen|116290501:
+      hex: '#ABAAA6'
+      method: item-image
+      chart: pearl-pen
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#86837D'}
+          - {pos: 0.3, hex: '#9C9B96'}
+          - {pos: 0.5, hex: '#ABAAA6'}
+          - {pos: 0.7, hex: '#BDBDB9'}
+          - {pos: 0.9, hex: '#EFEEEB'}
+    Silver Gray|Metallic Acrylic Paint|128090209:
+      hex: '#5E5E5E'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#424242'}
+          - {pos: 0.3, hex: '#505050'}
+          - {pos: 0.5, hex: '#5E5E5E'}
+          - {pos: 0.7, hex: '#7B7B7B'}
+          - {pos: 0.9, hex: '#CACACA'}
+    Silver Luster|ZEN Pen|115890501:
+      hex: '#B5B5B0'
+      method: item-image
+      chart: zen-pen
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#9D9C96'}
+          - {pos: 0.3, hex: '#ADACA8'}
+          - {pos: 0.5, hex: '#B5B5B0'}
+          - {pos: 0.7, hex: '#BFBFBB'}
+          - {pos: 0.9, hex: '#DADBD9'}
+    Silver Moon|Chalk Paint|124080150: {hex: '#D1D7D1', method: stated, chart: colour-list}
+    Silvergold Metallic|3D Stamp- and Paperpaint|119391636:
+      hex: '#A08F6A'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#887C5A'}
+          - {pos: 0.3, hex: '#958763'}
+          - {pos: 0.5, hex: '#A08F6A'}
+          - {pos: 0.7, hex: '#AA9873'}
+          - {pos: 0.9, hex: '#BEAA84'}
+    Silver|3D Stamp- and Paperpaint|119390236:
+      hex: '#BEBDB8'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A3A4A0'}
+          - {pos: 0.3, hex: '#B4B4B0'}
+          - {pos: 0.5, hex: '#BEBDB8'}
+          - {pos: 0.7, hex: '#C8C6C1'}
+          - {pos: 0.9, hex: '#D7D3CF'}
+    Silver|Blob Paint Glitter|131992110: {hex: '#9F9C94', method: item-image, chart: blob-paint-glitter, confidence: medium}
+    Silver|Blob Paint Metallic|131990110:
+      hex: '#BDB5B0'
+      method: item-image
+      chart: blob-paint-metallic
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#9C9692'}
+          - {pos: 0.3, hex: '#AEA7A2'}
+          - {pos: 0.5, hex: '#BDB5B0'}
+          - {pos: 0.7, hex: '#CDC6C0'}
+          - {pos: 0.9, hex: '#E2DDD9'}
+    Silver|Crackling-Color|112290450: {hex: '#C1C4C8', method: item-image, chart: crackling-color, confidence: medium}
+    Silver|German Glitter|122890201: {hex: '#828088', method: item-image, chart: german-glitter, confidence: medium}
+    Silver|Inka-Gold Premium|123590270:
+      hex: '#B5C1C8'
+      method: item-image
+      chart: inka-gold-premium
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#929193'}
+          - {pos: 0.3, hex: '#A7ABB0'}
+          - {pos: 0.5, hex: '#B5C1C8'}
+          - {pos: 0.7, hex: '#CAD8E1'}
+          - {pos: 0.9, hex: '#E2ECF2'}
+    Silver|Inka-Gold|120490236:
+      hex: '#DCD8D1'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#CECAC1'}
+          - {pos: 0.3, hex: '#DAD5CF'}
+          - {pos: 0.5, hex: '#DCD8D1'}
+          - {pos: 0.7, hex: '#E1DED8'}
+          - {pos: 0.9, hex: '#E8E5E0'}
+    Silver|Metallic Acrylic Paint|128090109:
+      hex: '#878787'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#6C6C6C'}
+          - {pos: 0.3, hex: '#7A7A7A'}
+          - {pos: 0.5, hex: '#878787'}
+          - {pos: 0.7, hex: '#A0A0A0'}
+          - {pos: 0.9, hex: '#DCDCDC'}
+    Silver|Modeling-Cream|117090250:
+      hex: '#9BA3A4'
+      method: item-image
+      chart: modeling-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#90999A'}
+          - {pos: 0.3, hex: '#969FA0'}
+          - {pos: 0.5, hex: '#9BA3A4'}
+          - {pos: 0.7, hex: '#A1A9A9'}
+          - {pos: 0.9, hex: '#B8BEBD'}
+    Silver|Pearl-Pen|116290201:
+      hex: '#B6B6B2'
+      method: item-image
+      chart: pearl-pen
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A1A09C'}
+          - {pos: 0.3, hex: '#AEAEAA'}
+          - {pos: 0.5, hex: '#B6B6B2'}
+          - {pos: 0.7, hex: '#C2C2BE'}
+          - {pos: 0.9, hex: '#DFE2DF'}
+    Silver|Window Color Outline Paint|126390312: {hex: '#979896', method: item-image, chart: window-color-outline}
+    Silver|Window Color|126390112: {hex: '#BABCB7', method: item-image, chart: window-color, confidence: medium}
+    Skin Blush|Chalk Paint|124040650: {hex: '#B97C79', method: stated, chart: colour-list}
+    Skin|Window Color|126330312: {hex: '#DA9A6E', method: stated, chart: colour-list}
+    Sky Blue|Metallic Acrylic Paint|128060109:
+      hex: '#9EAEB4'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#8C9BA1'}
+          - {pos: 0.3, hex: '#95A5AC'}
+          - {pos: 0.5, hex: '#9EAEB4'}
+          - {pos: 0.7, hex: '#ABB9BF'}
+          - {pos: 0.9, hex: '#C5CDD1'}
+    Sky Blue|Window Color|126360212: {hex: '#34BEEB', method: stated, chart: colour-list}
+    Smoky Blue|Candle Wax Pen|318060401: {hex: '#668499', method: item-image, chart: candle-wax-pen}
+    Smoky Blue|Chalk Paint|124070450: {hex: '#2D798E', method: stated, chart: colour-list}
+    Snow White|Window Color|126310012: {hex: '#FBF9F6', method: stated, chart: colour-list}
+    Soft Mint|Chalk Paint|124070150: {hex: '#B7E2DA', method: stated, chart: colour-list}
+    Spring Queen|Chalk Paint|124020150: {hex: '#FFFA22', method: stated, chart: colour-list}
+    Steel Blue|Inka-Gold|120491436:
+      hex: '#538BC2'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#467FB9'}
+          - {pos: 0.3, hex: '#5185BE'}
+          - {pos: 0.5, hex: '#538BC2'}
+          - {pos: 0.7, hex: '#638CC1'}
+          - {pos: 0.9, hex: '#7398C8'}
+    Steel Metallic|3D Stamp- and Paperpaint|119391536:
+      hex: '#77726C'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#453F3C'}
+          - {pos: 0.3, hex: '#66605B'}
+          - {pos: 0.5, hex: '#77726C'}
+          - {pos: 0.7, hex: '#88827D'}
+          - {pos: 0.9, hex: '#A39D97'}
+    Steel|Blob Paint Metallic|131990610:
+      hex: '#908C87'
+      method: item-image
+      chart: blob-paint-metallic
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#64605F'}
+          - {pos: 0.3, hex: '#7C7874'}
+          - {pos: 0.5, hex: '#908C87'}
+          - {pos: 0.7, hex: '#A49F9B'}
+          - {pos: 0.9, hex: '#C0BCB8'}
+    Sun Yellow|Pearl-Pen|116220101: {hex: '#ECB641', method: item-image, chart: pearl-pen, confidence: medium}
+    Sunlight Green|Chalk Paint|124070350: {hex: '#D1DABB', method: stated, chart: colour-list}
+    Sunny Yellow|Window Color|126320112: {hex: '#FFE500', method: stated, chart: colour-list}
+    Sun|ZEN Pen|115820101: {hex: '#EDB741', method: item-image, chart: zen-pen, confidence: medium}
+    Taupe|Blob Paint|131945110: {hex: '#A89E9D', method: stated, chart: colour-list}
+    Taupe|Metallic Acrylic Paint|128070309:
+      hex: '#999785'
+      method: item-image
+      chart: metallic-acrylic-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#83816F'}
+          - {pos: 0.3, hex: '#8F8D7A'}
+          - {pos: 0.5, hex: '#999785'}
+          - {pos: 0.7, hex: '#A6A493'}
+          - {pos: 0.9, hex: '#BFBEB2'}
+    Transparent|3D Stamp- and Paperpaint|119300036: {hex: '#C6C8C9', method: item-image, chart: stamp-paint}
+    Transparent|Window Color Outline Paint|126300112: {hex: '#6F767F', method: item-image, chart: window-color-outline}
+    Turquoise Metallic|3D Stamp- and Paperpaint|119390936:
+      hex: '#045B82'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#02436C'}
+          - {pos: 0.3, hex: '#035078'}
+          - {pos: 0.5, hex: '#045B82'}
+          - {pos: 0.7, hex: '#07678F'}
+          - {pos: 0.9, hex: '#1582AB'}
+    Turquoise|Acrylic Paint|125965013: {hex: '#82B6AA', method: stated, chart: colour-list}
+    Turquoise|Blob Paint|131965010: {hex: '#0B6C6D', method: stated, chart: colour-list}
+    Turquoise|Candle Wax Pen|318065001: {hex: '#046373', method: item-image, chart: candle-wax-pen}
+    Turquoise|Inka-Gold|120492236:
+      hex: '#5BBFCF'
+      method: item-image
+      chart: inka-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#52A0A0'}
+          - {pos: 0.3, hex: '#55B2BF'}
+          - {pos: 0.5, hex: '#5BBFCF'}
+          - {pos: 0.7, hex: '#74C5CE'}
+          - {pos: 0.9, hex: '#94D0CE'}
+    Turquoise|Maya Gold|123265034:
+      hex: '#61ABAC'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#1D4B5F'}
+          - {pos: 0.3, hex: '#377782'}
+          - {pos: 0.5, hex: '#61ABAC'}
+          - {pos: 0.7, hex: '#92DED4'}
+          - {pos: 0.9, hex: '#DDFEF7'}
+    Turquoise|Pearl-Pen|116265001: {hex: '#00859D', method: item-image, chart: pearl-pen, confidence: medium}
+    Umbra|Acrylic Paint|125945213: {hex: '#503629', method: stated, chart: colour-list}
+    Viola|ZEN Pen|115850001: {hex: '#412258', method: item-image, chart: zen-pen, confidence: medium}
+    Violet Melody|Chalk Paint|124050150: {hex: '#ECE3EB', method: stated, chart: colour-list}
+    Violet Metallic|3D Stamp- and Paperpaint|119391136:
+      hex: '#4B2784'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#2B0967'}
+          - {pos: 0.3, hex: '#3E1B76'}
+          - {pos: 0.5, hex: '#4B2784'}
+          - {pos: 0.7, hex: '#5D3595'}
+          - {pos: 0.9, hex: '#7C51B4'}
+    Violet|Acrylic Paint|125950013: {hex: '#38316F', method: stated, chart: colour-list}
+    Violet|Blob Paint|131950010: {hex: '#25034E', method: stated, chart: colour-list}
+    Violet|Candle Wax Pen|318050201: {hex: '#7C4185', method: item-image, chart: candle-wax-pen}
+    Violet|German Glitter|122850001: {hex: '#210254', method: item-image, chart: german-glitter-2, confidence: medium}
+    Violet|Inka-Gold|120490836:
+      hex: '#8771A9'
+      method: item-image
+      chart: inka-gold
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#735596'}
+          - {pos: 0.3, hex: '#8168A1'}
+          - {pos: 0.5, hex: '#8771A9'}
+          - {pos: 0.7, hex: '#9478AB'}
+          - {pos: 0.9, hex: '#A982B1'}
+    Violet|Maya Gold|123250034:
+      hex: '#6E3DB7'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#240A59'}
+          - {pos: 0.3, hex: '#461E86'}
+          - {pos: 0.5, hex: '#6E3DB7'}
+          - {pos: 0.7, hex: '#9E76E1'}
+          - {pos: 0.9, hex: '#E4D4FC'}
+    Violet|Pearl-Pen|116250001: {hex: '#43245A', method: item-image, chart: pearl-pen, confidence: medium}
+    Walnut Brown|Window Color|126345212: {hex: '#B0966A', method: stated, chart: colour-list}
+    Walnutbrown Metallic|3D Stamp- and Paperpaint|119390536:
+      hex: '#46332A'
+      method: item-image
+      chart: stamp-paint
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#332117'}
+          - {pos: 0.3, hex: '#3D2C23'}
+          - {pos: 0.5, hex: '#46332A'}
+          - {pos: 0.7, hex: '#533D34'}
+          - {pos: 0.9, hex: '#6C544A'}
+    Warm Taupe|Chalk Paint|124080450: {hex: '#AC9B8C', method: stated, chart: colour-list}
+    White Chocolate|Chalk Paint|124010150: {hex: '#FFFFF4', method: stated, chart: colour-list}
+    White|3D Stamp- and Paperpaint|119310036: {hex: '#EAE4DC', method: item-image, chart: stamp-paint}
+    White|ABS Sock-Stop|121810010: {hex: '#EDEFEC', method: item-image, chart: abs-sock-stop}
+    White|Crackling-Color|112210050: {hex: '#F3F5F5', method: item-image, chart: crackling-color, confidence: medium}
+    White|Window Color Outline Paint|126310312: {hex: '#EEE7D8', method: item-image, chart: window-color-outline}
+    Wool White|Window Color|126310112: {hex: '#FBF8EC', method: stated, chart: colour-list}
+    Yellow Orange|Acrylic Paint|125920213: {hex: '#FBB703', method: stated, chart: colour-list}
+    Yellow Orange|Pouring All in One|131720213: {hex: '#EB7300', method: item-image, chart: pouring}
+    Yellowgold|Maya Gold|123291334:
+      hex: '#E3BA6F'
+      method: item-image
+      chart: maya-gold
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#AA7E2A'}
+          - {pos: 0.3, hex: '#C39A4A'}
+          - {pos: 0.5, hex: '#E3BA6F'}
+          - {pos: 0.7, hex: '#F9DC8C'}
+          - {pos: 0.9, hex: '#FFFBC1'}
+    Yellow|ABS Sock-Stop|121820010: {hex: '#DCCE03', method: item-image, chart: abs-sock-stop}
+    Yellow|Acrylic Paint|125920013: {hex: '#FCE904', method: stated, chart: colour-list}
+    Yellow|Blob Paint|131920010: {hex: '#EBD200', method: stated, chart: colour-list}
+    Yellow|Candle Wax Pen|318020001: {hex: '#EDB201', method: item-image, chart: candle-wax-pen}
+    Yellow|Pouring All in One|131720013: {hex: '#EAC200', method: item-image, chart: pouring}

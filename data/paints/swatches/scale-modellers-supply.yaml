@@ -5,2992 +5,638 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 scale-modellers-supply:
-  AN Green|Premium|PL207:
-    hex: '#37915E'
-    code: PL207
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  AN Grey|Premium|PL209:
-    hex: '#C0C2C1'
-    code: PL209
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  AN Yellow|Premium|PL208:
-    hex: '#F8DE49'
-    code: PL208
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Absinth Yellow|Auto Colour|PA17:
-    hex: '#FCFB3F'
-    code: PA17
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Abyss|Colour Shift Extreme|CN14:
-    hex: '#121B92'
-    code: CN14
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#620685'
-        - pos: 0.3
-          hex: '#25178D'
-        - pos: 0.5
-          hex: '#121B92'
-        - pos: 0.7
-          hex: '#141B90'
-        - pos: 0.9
-          hex: '#6F4342'
-  Acid Rain|Colour Shift|CN05:
-    hex: '#4D7858'
-    code: CN05
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#9F9A3F'
-        - pos: 0.3
-          hex: '#818E4F'
-        - pos: 0.5
-          hex: '#4D7858'
-        - pos: 0.7
-          hex: '#316D5B'
-        - pos: 0.9
-          hex: '#15625B'
-  Aggressor Blue FS35109|Premium|PL102:
-    hex: '#4E93BC'
-    code: PL102
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Aggressor Grey FS36251|Premium|PL103:
-    hex: '#C0C9C4'
-    code: PL103
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Aggressor White Grey FS36628|Premium|PL104:
-    hex: '#EBEFEE'
-    code: PL104
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Air Superiority Blue FS35450|Premium|PL101:
-    hex: '#BEDEE9'
-    code: PL101
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Alien|Colour Shift|CN07:
-    hex: '#2C4D4E'
-    code: CN07
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#51237D'
-        - pos: 0.3
-          hex: '#43346A'
-        - pos: 0.5
-          hex: '#2C4D4E'
-        - pos: 0.7
-          hex: '#196237'
-        - pos: 0.9
-          hex: '#0B7127'
-  Aluminium|Metallic|PMT09:
-    hex: '#CDD7D9'
-    code: PMT09
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Anti Fouling Red|Premium|PL99:
-    hex: '#A74135'
-    code: PL99
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Aotaki Blue|Premium|PL198:
-    hex: '#32B0AF'
-    code: PL198
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Apple Green|Pearl|PRL01:
-    hex: '#9EEA6C'
-    code: PRL01
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Aqua Marine|Auto Colour|PA09:
-    hex: '#018EA2'
-    code: PA09
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Arctic Glow|Effects|EFF07:
-    hex: '#F8F9FD'
-    code: EFF07
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Armour White|Mecha Colour|MC01:
-    hex: '#FBFBFB'
-    code: MC01
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Asteroid Silver|Auto Colour|PA53:
-    hex: '#EBEBEB'
-    code: PA53
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Azure Blue FS35231|Premium|PL74:
-    hex: '#7189AD'
-    code: PL74
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Banana Yellow|Pearl|PRL13:
-    hex: '#F0E869'
-    code: PRL13
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Barbados Green|Auto Colour|PA01:
-    hex: '#CDFF00'
-    code: PA01
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Barley Grey RAL7001|Premium|PL54:
-    hex: '#C3D1D4'
-    code: PL54
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Black Hole|Colour Shift Extreme|CN10:
-    hex: '#4C0278'
-    code: CN10
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#530078'
-        - pos: 0.3
-          hex: '#530078'
-        - pos: 0.5
-          hex: '#4C0278'
-        - pos: 0.7
-          hex: '#340683'
-        - pos: 0.9
-          hex: '#1D098F'
-  Black Umber|Wildlife Colour|WC06:
-    hex: '#373634'
-    code: WC06
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Blackcurrant|Pearl|PRL17:
-    hex: '#3F2028'
-    code: PRL17
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Black|Premium|PL01:
-    hex: '#000000'
-    code: PL01
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Black|Wash|PLW02:
-    hex: '#181617'
-    code: PLW02
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Blaster Brown (Brown Bess)|Premium|PL219:
-    hex: '#5D544D'
-    code: PL219
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Blonde|Wildlife Colour|WC14:
-    hex: '#F6F0D6'
-    code: WC14
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Blood Orange|Pearl|PRL29:
-    hex: '#DD743D'
-    code: PRL29
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Blue Angels Blue FS15050|Premium|PL174:
-    hex: '#16469A'
-    code: PL174
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Blue Angels Yellow FS13655|Premium|PL175:
-    hex: '#FCE732'
-    code: PL175
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Blue Berry|Pearl|PRL11:
-    hex: '#34599F'
-    code: PRL11
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Blue Black SCC No.14|Premium|PL150:
-    hex: '#393E41'
-    code: PL150
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Blue Grey FS35237|Premium|PL60:
-    hex: '#C2D3DA'
-    code: PL60
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Blue|Premium|PL04:
-    hex: '#1320A2'
-    code: PL04
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Boeing Grey FS16515|Premium|PL173:
-    hex: '#E7E7E9'
-    code: PL173
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Brass|Metallic|PMT13:
-    hex: '#C39A26'
-    code: PMT13
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Braunviolett RLM81|Premium|PL192:
-    hex: '#6C302F'
-    code: PL192
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Bright Blue FS15187|Premium|PL37:
-    hex: '#2F91DC'
-    code: PL37
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Bright Gold|Metallic|PMT16:
-    hex: '#F9E401'
-    code: PMT16
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  British Brown SCC No.2|Premium|PL149:
-    hex: '#7E5F31'
-    code: PL149
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  British Dark Olive|Premium|PL141:
-    hex: '#4C513D'
-    code: PL141
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  British Green SCC No.7|Premium|PL153:
-    hex: '#545B39'
-    code: PL153
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  British Interior FS34226|Premium|PL100:
-    hex: '#8BA67B'
-    code: PL100
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  British Light Mud|Premium|PL140:
-    hex: '#ACA682'
-    code: PL140
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  British Light Stone BSC No.61|Premium|PL144:
-    hex: '#C6B468'
-    code: PL144
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  British Racing Green|Premium|PL50:
-    hex: '#1F473F'
-    code: PL50
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  British Silver Grey BSC No.28|Premium|PL143:
-    hex: '#CAD5B5'
-    code: PL143
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  British Slate|Premium|PL142:
-    hex: '#606C54'
-    code: PL142
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Bronze Wine|Auto Colour|PA39:
-    hex: '#6B271C'
-    code: PA39
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Brown|Premium|PL07:
-    hex: '#AE6320'
-    code: PL07
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Brown|Wash|PLW01:
-    hex: '#60421C'
-    code: PLW01
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Brunswick Green|Premium|PL214:
-    hex: '#3A5F3E'
-    code: PL214
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Bubblegum|Pearl|PRL28:
-    hex: '#F985D0'
-    code: PRL28
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Buff FS13613|Premium|PL66:
-    hex: '#F9F1CC'
-    code: PL66
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Burnt Sienna|Wildlife Colour|WC09:
-    hex: '#4B241D'
-    code: WC09
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Burnt Umber|Wildlife Colour|WC08:
-    hex: '#31241E'
-    code: WC08
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  CARC Black FS37030|Premium|PL123:
-    hex: '#212727'
-    code: PL123
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  CARC Brown FS30051|Premium|PL68:
-    hex: '#4B372C'
-    code: PL68
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  CARC Green FS34094|Premium|PL67:
-    hex: '#3A5D1B'
-    code: PL67
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  CARC Middle Stone FS33531|Premium|PL122:
-    hex: '#E4D4BA'
-    code: PL122
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  CARC Tan FS33446|Premium|PL107:
-    hex: '#E6E0AC'
-    code: PL107
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Camo Black FS37038|Premium|PL33:
-    hex: '#212226'
-    code: PL33
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Camo Brown FS30219|Premium|PL32:
-    hex: '#D7B788'
-    code: PL32
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Camo Green FS34088|Premium|PL31:
-    hex: '#515232'
-    code: PL31
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Candy Apple Red|Auto Colour|PA24:
-    hex: '#A60704'
-    code: PA24
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Candy Silver Base|Effects|EFF06:
-    hex: '#DADADA'
-    code: EFF06
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Carbon Black|Mecha Colour|MC09:
-    hex: '#3E3E3E'
-    code: MC09
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Cardinal Red|Auto Colour|PA49:
-    hex: '#961205'
-    code: PA49
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Casino Blue|Auto Colour|PA18:
-    hex: '#4C7895'
-    code: PA18
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Chamois|Auto Colour|PA19:
-    hex: '#EAE7D4'
-    code: PA19
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Champagne Gold|Auto Colour|PA03:
-    hex: '#CBA97C'
-    code: PA03
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Charcoal|Premium|PL216:
-    hex: '#474E54'
-    code: PL216
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Chardonnay Gold|Auto Colour|PA52:
-    hex: '#D1B47A'
-    code: PA52
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Chassis Black|Premium|PL178:
-    hex: '#101010'
-    code: PL178
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Cherry Red|Pearl|PRL25:
-    hex: '#A63F3A'
-    code: PRL25
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Chocolate Brown|Pearl|PRL21:
-    hex: '#664D37'
-    code: PRL21
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Chrome Yellow|Auto Colour|PA05:
-    hex: '#EEBF27'
-    code: PA05
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Citronella|Premium|PL63:
-    hex: '#E9EB66'
-    code: PL63
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Clear Aqua|Premium|PL112:
-    hex: '#309C9E'
-    code: PL112
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Clear Black|Premium|PL23:
-    hex: '#141517'
-    code: PL23
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Clear Blue|Premium|PL19:
-    hex: '#03296A'
-    code: PL19
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Clear Brown|Premium|PL24:
-    hex: '#402419'
-    code: PL24
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Clear Green|Premium|PL20:
-    hex: '#00682D'
-    code: PL20
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Clear Orange|Premium|PL22:
-    hex: '#FD5900'
-    code: PL22
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Clear Pink|Premium|PL111:
-    hex: '#FF5F71'
-    code: PL111
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Clear Purple|Premium|PL25:
-    hex: '#4A3290'
-    code: PL25
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Clear Red|Premium|PL18:
-    hex: '#A51401'
-    code: PL18
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Clear Yellow|Premium|PL21:
-    hex: '#E5EC00'
-    code: PL21
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Cold Tone|HyperChrome|CHM01:
-    hex: '#C7C7C7'
-    code: CHM01
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Commander Maroon|Mecha Colour|MC11:
-    hex: '#9A0441'
-    code: MC11
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Commander Pink|Mecha Colour|MC10:
-    hex: '#FFD1B7'
-    code: MC10
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Common Protective ZO|Premium|PL83:
-    hex: '#474C36'
-    code: PL83
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Cool Black|Wildlife Colour|WC01:
-    hex: '#13161B'
-    code: WC01
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Copper|Metallic|PMT07:
-    hex: '#BE6B1B'
-    code: PMT07
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Core Red|Mecha Colour|MC02:
-    hex: '#E73A29'
-    code: MC02
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Cosmic Dust|Colour Shift Extreme|CN12:
-    hex: '#EC940C'
-    code: CN12
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#D9D801'
-        - pos: 0.3
-          hex: '#EBC307'
-        - pos: 0.5
-          hex: '#EC940C'
-        - pos: 0.7
-          hex: '#D5640A'
-        - pos: 0.9
-          hex: '#A93303'
-  Cosmos|Colour Shift Extreme|CN16:
-    hex: '#C8E840'
-    code: CN16
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#70E115'
-        - pos: 0.3
-          hex: '#AEE827'
-        - pos: 0.5
-          hex: '#C8E840'
-        - pos: 0.7
-          hex: '#B1C781'
-        - pos: 0.9
-          hex: '#789DCA'
-  D1 Deep Green|Premium|PL197:
-    hex: '#2F6557'
-    code: PL197
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Blue Grey (Modern Russian)|Premium|PL90:
-    hex: '#C1D1D1'
-    code: PL90
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Bronze|Metallic|PMT11:
-    hex: '#30312B'
-    code: PMT11
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Brown 6K|Premium|PL115:
-    hex: '#8C4F3D'
-    code: PL115
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Brown|Premium|PL13:
-    hex: '#573627'
-    code: PL13
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Brown|Wash|PLW04:
-    hex: '#262418'
-    code: PLW04
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Chocolate|Wildlife Colour|WC10:
-    hex: '#351E0C'
-    code: WC10
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Earth FS30118|Premium|PL85:
-    hex: '#7E6115'
-    code: PL85
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Ghost Grey FS36320|Premium|PL165:
-    hex: '#A5AEB3'
-    code: PL165
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Green G4|Premium|PL138:
-    hex: '#1B251C'
-    code: PL138
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Grey Brown|Wildlife Colour|WC03:
-    hex: '#413F40'
-    code: WC03
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Grey|Premium|PL59:
-    hex: '#91969A'
-    code: PL59
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Ocean Blue FS35042|Premium|PL157:
-    hex: '#333D3F'
-    code: PL157
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Sea Blue FS25042|Premium|PL163:
-    hex: '#27334D'
-    code: PL163
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Sea Grey RAL7031|Premium|PL56:
-    hex: '#8A9E9D'
-    code: PL56
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Tone|HyperChrome|CHM03:
-    hex: '#7E7C7D'
-    code: CHM03
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dark Z-Green|Mecha Colour|MC08:
-    hex: '#657663'
-    code: MC08
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Deep Blue|Pearl|PRL26:
-    hex: '#0126BF'
-    code: PRL26
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Deep Bronze Green BSC No.24|Premium|PL136:
-    hex: '#2A2D1C'
-    code: PL136
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Deep Brunswick|Premium|PL215:
-    hex: '#394A40'
-    code: PL215
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Deep Indian Red (Australian Rail)|Premium|PL203:
-    hex: '#89301E'
-    code: PL203
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Desert Cream|Wildlife Colour|WC13:
-    hex: '#E8DFB8'
-    code: WC13
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Desert Pink ZI|Premium|PL146:
-    hex: '#E6DBC7'
-    code: PL146
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Desert Sage FS34201|Premium|PL172:
-    hex: '#AA9D71'
-    code: PL172
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Diamond White|Auto Colour|PA23:
-    hex: '#F7F7F7'
-    code: PA23
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dublin Green|Auto Colour|PA11:
-    hex: '#5D5B32'
-    code: PA11
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Duck Egg Green FS34583|Premium|PL87:
-    hex: '#E8F1E0'
-    code: PL87
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dunkelbraun RLM61|Premium|PL181:
-    hex: '#4A2D27'
-    code: PL181
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dunkelgrau RLM74|Premium|PL187:
-    hex: '#7A7E7F'
-    code: PL187
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dunkelgrun RLM71|Premium|PL186:
-    hex: '#586329'
-    code: PL186
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dunkelgrun RLM83 Late War|Premium|PL194:
-    hex: '#469D28'
-    code: PL194
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Dynasty Gold|Auto Colour|PA41:
-    hex: '#E5A333'
-    code: PA41
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Ear Tan|Wildlife Colour|WC12:
-    hex: '#E6D087'
-    code: WC12
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Eclipse|Colour Shift Extreme|CN13:
-    hex: '#A70529'
-    code: CN13
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#400013'
-        - pos: 0.3
-          hex: '#7D0025'
-        - pos: 0.5
-          hex: '#A70529'
-        - pos: 0.7
-          hex: '#CB351E'
-        - pos: 0.9
-          hex: '#E27009'
-  Electric Blue|Pearl|PRL09:
-    hex: '#18339C'
-    code: PRL09
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Extra Dark Sea Grey BS640|Premium|PL222:
-    hex: '#4D545A'
-    code: PL222
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Federation Blue|Mecha Colour|MC03:
-    hex: '#2D6BC0'
-    code: MC03
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Field Blue RAL5008|Premium|PL36:
-    hex: '#485E6C'
-    code: PL36
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Flamenco Red|Auto Colour|PA42:
-    hex: '#F52906'
-    code: PA42
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Flesh Pink|Premium|PL17:
-    hex: '#FAF1E2'
-    code: PL17
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Flesh|Wildlife Colour|WC18:
-    hex: '#FADAC5'
-    code: WC18
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Fluro Blue|Premium|PL45:
-    hex: '#1A24FF'
-    code: PL45
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Fluro Green|Premium|PL43:
-    hex: '#3EEB5E'
-    code: PL43
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Fluro Orange|Premium|PL46:
-    hex: '#FE6023'
-    code: PL46
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Fluro Pink|Premium|PL44:
-    hex: '#FF008A'
-    code: PL44
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Fluro Red|Premium|PL47:
-    hex: '#FD351E'
-    code: PL47
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Fluro Yellow|Premium|PL42:
-    hex: '#FEFF01'
-    code: PL42
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Foliage Green FS34092|Premium|PL78:
-    hex: '#406343'
-    code: PL78
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Ford Electric Blue|Auto Colour|PA28:
-    hex: '#2E72BD'
-    code: PA28
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Forest Green FS34079|Premium|PL77:
-    hex: '#4D5C33'
-    code: PL77
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Freight Rail Blue|Premium|PL213:
-    hex: '#393B52'
-    code: PL213
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Galaxy|Colour Shift|CN01:
-    hex: '#430491'
-    code: CN01
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#1E068F'
-        - pos: 0.3
-          hex: '#340590'
-        - pos: 0.5
-          hex: '#430491'
-        - pos: 0.7
-          hex: '#510491'
-        - pos: 0.9
-          hex: '#5B0491'
-  Gelb RLM04|Premium|PL180:
-    hex: '#ECD432'
-    code: PL180
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Gerbera Pink|Pearl|PRL12:
-    hex: '#D67CB9'
-    code: PRL12
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  German Basalt Grey RAL7012|Premium|PL135:
-    hex: '#4E4F49'
-    code: PL135
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  German Beige RAL1001|Premium|PL131:
-    hex: '#D7CA9E'
-    code: PL131
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  German Brown RAL8020|Premium|PL127:
-    hex: '#C1AA5A'
-    code: PL127
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  German Cream RAL9001|Premium|PL132:
-    hex: '#F7F3EA'
-    code: PL132
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  German Dark Brown RAL8017|Premium|PL126:
-    hex: '#4F2B1F'
-    code: PL126
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  German Field Grey RAL6006|Premium|PL134:
-    hex: '#393319'
-    code: PL134
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  German Grey RAL7021 / RLM66|Premium|PL38:
-    hex: '#3D4748'
-    code: PL38
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  German Khaki Grey RAL7008|Premium|PL133:
-    hex: '#88721D'
-    code: PL133
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  German Olive RAL6003|Premium|PL128:
-    hex: '#526231'
-    code: PL128
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  German Red Brown RAL8010|Premium|PL125:
-    hex: '#832B1D'
-    code: PL125
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  German Sand Yellow RAL7028 (Late War)|Premium|PL130:
-    hex: '#E4B52B'
-    code: PL130
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  German Yellow Green RAL7028 (Variant - Early War)|Premium|PL129:
-    hex: '#D1C770'
-    code: PL129
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Glacier White|Auto Colour|PA04:
-    hex: '#F7F7F7'
-    code: PA04
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Gold|Metallic|PMT02:
-    hex: '#DDCC40'
-    code: PMT02
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Grau RLM02|Premium|PL179:
-    hex: '#B2B2AA'
-    code: PL179
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Grauviolett RLM75|Premium|PL188:
-    hex: '#9CA1A4'
-    code: PL188
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Grecian Gold|Auto Colour|PA37:
-    hex: '#CFA769'
-    code: PA37
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Green|Premium|PL06:
-    hex: '#409240'
-    code: PL06
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Grey Green|Premium|PL94:
-    hex: '#D0D4C3'
-    code: PL94
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Grey|Wash|PLW03:
-    hex: '#7F7F7F'
-    code: PLW03
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Grun RLM62|Premium|PL182:
-    hex: '#9FAD93'
-    code: PL182
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Gunmetal|Metallic|PMT08:
-    hex: '#47504F'
-    code: PMT08
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Gunship Grey FS36118|Premium|PL121:
-    hex: '#67797B'
-    code: PL121
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  HK Rocket Red|Auto Colour|PA12:
-    hex: '#D92E26'
-    code: PA12
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Have Glass Grey FS36170|Premium|PL69:
-    hex: '#858A83'
-    code: PL69
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Haze Grey FS36270|Premium|PL119:
-    hex: '#A7A39A'
-    code: PL119
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Hellblau RLM65|Premium|PL184:
-    hex: '#9BB4B1'
-    code: PL184
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Hellblau RLM78 Late War|Premium|PL190:
-    hex: '#B3D0CE'
-    code: PL190
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Holden Engine Red|Auto Colour|PA14:
-    hex: '#95432B'
-    code: PA14
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Hull Red FS30075|Premium|PL35:
-    hex: '#5F3536'
-    code: PL35
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Hyper Space|Colour Shift Extreme|CN11:
-    hex: '#217F7F'
-    code: CN11
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#3A891E'
-        - pos: 0.3
-          hex: '#348843'
-        - pos: 0.5
-          hex: '#217F7F'
-        - pos: 0.7
-          hex: '#155A95'
-        - pos: 0.9
-          hex: '#092A9A'
-  IJN Deck Tan|Premium|PL98:
-    hex: '#E5E4C8'
-    code: PL98
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Ice Blue|Pearl|PRL22:
-    hex: '#5EC2DC'
-    code: PRL22
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Imperial Blue|Auto Colour|PA54:
-    hex: '#103049'
-    code: PA54
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Inca Gold|Metallic|PMT14:
-    hex: '#E4A927'
-    code: PMT14
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Inner Frame Grey|Mecha Colour|MC05:
-    hex: '#8D9798'
-    code: MC05
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Insignia Blue FS15044|Premium|PL71:
-    hex: '#0E1F33'
-    code: PL71
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Insignia Red FS11136|Premium|PL70:
-    hex: '#A80A01'
-    code: PL70
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Insignia White FS17875|Premium|PL72:
-    hex: '#F2F2F2'
-    code: PL72
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Intermediate Blue FS35164|Premium|PL164:
-    hex: '#94A8A9'
-    code: PL164
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  International Orange FS12197|Premium|PL223:
-    hex: '#E85510'
-    code: PL223
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Italian Red RAL3002|Premium|PL49:
-    hex: '#B92F2D'
-    code: PL49
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Ivory|Wildlife Colour|WC16:
-    hex: '#FAF8EC'
-    code: WC16
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  J3 Amber Grey|Premium|PL200:
-    hex: '#D7D0A2'
-    code: PL200
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Jade Green|Pearl|PRL05:
-    hex: '#0C3318'
-    code: PRL05
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Jamaica Lime|Auto Colour|PA21:
-    hex: '#B6DE63'
-    code: PA21
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Jasmine Yellow|Auto Colour|PA43:
-    hex: '#F0E089'
-    code: PA43
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Jet Black|Premium|PL30:
-    hex: '#000000'
-    code: PL30
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Khaki Green G3|Premium|PL137:
-    hex: '#534A23'
-    code: PL137
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Kure Grey (IJN)|Premium|PL95:
-    hex: '#7D97A6'
-    code: PL95
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Lava|Colour Shift|CN06:
-    hex: '#DEBF03'
-    code: CN06
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#CF8706'
-        - pos: 0.3
-          hex: '#D49D05'
-        - pos: 0.5
-          hex: '#DEBF03'
-        - pos: 0.7
-          hex: '#E4D602'
-        - pos: 0.9
-          hex: '#E4D601'
-  Lead|Metallic|PMT20:
-    hex: '#A8A8A8'
-    code: PMT20
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Lettuce Alone|Auto Colour|PA29:
-    hex: '#C5D348'
-    code: PA29
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Lichtblau RLM76|Premium|PL189:
-    hex: '#DAE1E7'
-    code: PL189
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Lichtgrau RLM63|Premium|PL183:
-    hex: '#DADFE2'
-    code: PL183
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Lichtgrun RLM82|Premium|PL193:
-    hex: '#578650'
-    code: PL193
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Light Admiralty Grey BSC 697|Premium|PL169:
-    hex: '#A8BCBB'
-    code: PL169
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Light Bronze|Metallic|PMT10:
-    hex: '#4F504A'
-    code: PMT10
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Light Brown (Modern Russian)|Premium|PL92:
-    hex: '#CFCEB2'
-    code: PL92
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Light Gold|Metallic|PMT15:
-    hex: '#FCDB74'
-    code: PMT15
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Light Green G5|Premium|PL139:
-    hex: '#495F30'
-    code: PL139
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Light Grey Brown|Wildlife Colour|WC04:
-    hex: '#7A6F51'
-    code: WC04
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Light Grey FS36495|Premium|PL177:
-    hex: '#F5F5F7'
-    code: PL177
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Light Gull Grey RAL7032|Premium|PL55:
-    hex: '#DBDDCF'
-    code: PL55
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Light Indian Red|Premium|PL211:
-    hex: '#81473C'
-    code: PL211
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Light Khaki 4BG|Premium|PL113:
-    hex: '#A49C1D'
-    code: PL113
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Light Purple Brown BSC No.49|Premium|PL147:
-    hex: '#482426'
-    code: PL147
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Light Stone FS36415|Premium|PL91:
-    hex: '#E0DFC1'
-    code: PL91
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Light Z-Green|Mecha Colour|MC06:
-    hex: '#E7F7CA'
-    code: MC06
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Lilac Purple|Pearl|PRL04:
-    hex: '#D8C2E6'
-    code: PRL04
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Lilac|Premium|PL26:
-    hex: '#CAC7DC'
-    code: PL26
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  M3 Mitsubishi Interior|Premium|PL199:
-    hex: '#B2AE43'
-    code: PL199
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Magenta RAL4010|Premium|PL64:
-    hex: '#ED6DC4'
-    code: PL64
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Magenta Rose|Pearl|PRL03:
-    hex: '#A73884'
-    code: PRL03
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Mandarin Red|Auto Colour|PA22:
-    hex: '#FF6F33'
-    code: PA22
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Marigold Orange|Premium|PL62:
-    hex: '#F0A60F'
-    code: PL62
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Medium Blue (Modern Russian)|Premium|PL79:
-    hex: '#96BECA'
-    code: PL79
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Medium Sea Grey|Premium|PL108:
-    hex: '#A9B7B8'
-    code: PL108
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Medium Z-Green|Mecha Colour|MC07:
-    hex: '#96A48B'
-    code: MC07
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  MiG Radome Grey|Premium|PL80:
-    hex: '#BDC5B6'
-    code: PL80
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Mid Grey|Wildlife Colour|WC05:
-    hex: '#677075'
-    code: WC05
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Mid Stone FS30266|Premium|PL75:
-    hex: '#D8A822'
-    code: PL75
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Midnight Blue FS35043|Premium|PL57:
-    hex: '#181A27'
-    code: PL57
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Milk Chocolate|Wildlife Colour|WC11:
-    hex: '#58463A'
-    code: WC11
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Mint Green RAL6019|Premium|PL48:
-    hex: '#EAF4EB'
-    code: PL48
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Mint Julep|Auto Colour|PA33:
-    hex: '#70EA0D'
-    code: PA33
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Mod Eagle Grey FS36176|Premium|PL117:
-    hex: '#85969D'
-    code: PL117
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Monterey Green|Auto Colour|PA16:
-    hex: '#4B6B3C'
-    code: PA16
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Moss Green|Pearl|PRL24:
-    hex: '#324237'
-    code: PRL24
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  NZ Dark Green FS14062|Premium|PL170:
-    hex: '#4F7F4F'
-    code: PL170
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Nebula|Colour Shift|CN02:
-    hex: '#262A8C'
-    code: CN02
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#09598D'
-        - pos: 0.3
-          hex: '#13418C'
-        - pos: 0.5
-          hex: '#262A8C'
-        - pos: 0.7
-          hex: '#46148F'
-        - pos: 0.9
-          hex: '#560A90'
-  Neo Red|Mecha Colour|MC12:
-    hex: '#FF4F42'
-    code: MC12
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Neutral Grey|Premium|PL27:
-    hex: '#D8DEDA'
-    code: PL27
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Nobel's Tarmac|Premium|PL151:
-    hex: '#5E6367'
-    code: PL151
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Nose Grey|Wildlife Colour|WC02:
-    hex: '#303135'
-    code: WC02
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Obsidian|Metallic|PMT18:
-    hex: '#252525'
-    code: PMT18
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Ocean Grey FS36152|Premium|PL86:
-    hex: '#97A6A1'
-    code: PL86
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Old Gold|Metallic|PMT17:
-    hex: '#E8C104'
-    code: PMT17
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Olive Drab SCC No.15|Premium|PL152:
-    hex: '#7B7953'
-    code: PL152
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Olive|Premium|PL12:
-    hex: '#797129'
-    code: PL12
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Olive|Wash|PLW08:
-    hex: '#5C6603'
-    code: PLW08
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Opaline Blue|Auto Colour|PA34:
-    hex: '#D5FFFE'
-    code: PA34
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Orange|Premium|PL08:
-    hex: '#EB9033'
-    code: PL08
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Orchid|Auto Colour|PA02:
-    hex: '#BB7688'
-    code: PA02
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  PN Blue (Australian Rail)|Premium|PL204:
-    hex: '#3D4EB6'
-    code: PL204
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  PN Yellow (Australian Rail)|Premium|PL205:
-    hex: '#FFDC44'
-    code: PL205
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  PRU Blue|Premium|PL73:
-    hex: '#526A76'
-    code: PL73
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Palais White|Auto Colour|PA45:
-    hex: '#FBFCF6'
-    code: PA45
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Pale Blue Grey (Modern Russian)|Premium|PL89:
-    hex: '#E1E9EC'
-    code: PL89
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Pale Gold|Metallic|PMT12:
-    hex: '#C6A137'
-    code: PMT12
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Panama Green|Auto Colour|PA44:
-    hex: '#92E14A'
-    code: PA44
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Panorama Silver|Auto Colour|PA48:
-    hex: '#9ABDD1'
-    code: PA48
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Petal Pink|Pearl|PRL02:
-    hex: '#EACBDB'
-    code: PRL02
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Phantom Grey|Auto Colour|PA32:
-    hex: '#868581'
-    code: PA32
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Pilbara FS30109|Premium|PL34:
-    hex: '#BF8057'
-    code: PL34
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Platinum Gold|Auto Colour|PA51:
-    hex: '#E2C49E'
-    code: PA51
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Platinum|Metallic|PMT19:
-    hex: '#4C5059'
-    code: PMT19
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Polar White|Auto Colour|PA36:
-    hex: '#F8FAEF'
-    code: PA36
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Portland Stone BSC No.64|Premium|PL145:
-    hex: '#C8C2A0'
-    code: PL145
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Protective 4BO|Premium|PL84:
-    hex: '#53532D'
-    code: PL84
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Protective Green|Premium|PL82:
-    hex: '#59674E'
-    code: PL82
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Purple Grape|Pearl|PRL07:
-    hex: '#5341B9'
-    code: PRL07
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Purple|Premium|PL11:
-    hex: '#C174C6'
-    code: PL11
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Purr Pull|Auto Colour|PA31:
-    hex: '#7E3D75'
-    code: PA31
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Q1 Anti Glare|Premium|PL196:
-    hex: '#3B5063'
-    code: PL196
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Quasar|Colour Shift Extreme|CN15:
-    hex: '#11A464'
-    code: CN15
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#582C84'
-        - pos: 0.3
-          hex: '#416473'
-        - pos: 0.5
-          hex: '#11A464'
-        - pos: 0.7
-          hex: '#02C297'
-        - pos: 0.9
-          hex: '#02C2CB'
-  RAAF Dark Green FS34102|Premium|PL159:
-    hex: '#41601A'
-    code: PL159
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  RAAF Dark Grey FS36099|Premium|PL220:
-    hex: '#657076'
-    code: PL220
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  RAAF Dark Slate FS34096|Premium|PL158:
-    hex: '#404910'
-    code: PL158
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  RAAF Earth FS30099|Premium|PL155:
-    hex: '#77583C'
-    code: PL155
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  RAAF Marking Grey|Premium|PL230:
-    hex: '#7E7C7D'
-    code: PL230
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  RAAF Red FS11105|Premium|PL217:
-    hex: '#9F3A40'
-    code: PL217
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  RAAF Sky Blue FS25550|Premium|PL156:
-    hex: '#EEF8F9'
-    code: PL156
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  RAAF Sky Grey FS36463|Premium|PL160:
-    hex: '#DCE1E7'
-    code: PL160
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  RAF Dark Earth|Premium|PL228:
-    hex: '#897655'
-    code: PL228
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  RAF Dark Green|Premium|PL227:
-    hex: '#474838'
-    code: PL227
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  RAF Night|Premium|PL229:
-    hex: '#3F3F3F'
-    code: PL229
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  RAF Sky FS34424|Premium|PL124:
-    hex: '#E4ECE1'
-    code: PL124
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Radome Tan FS33613|Premium|PL76:
-    hex: '#E4E1BE'
-    code: PL76
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Raspberry Red|Pearl|PRL16:
-    hex: '#9B2728'
-    code: PRL16
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Raw Sienna|Wildlife Colour|WC17:
-    hex: '#CE7D3E'
-    code: WC17
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Raw Umber|Wildlife Colour|WC07:
-    hex: '#41342B'
-    code: WC07
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Red Gold|Metallic|PMT03:
-    hex: '#CD9002'
-    code: PMT03
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Red Oxide|Premium|PL15:
-    hex: '#953F28'
-    code: PL15
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Red|Premium|PL03:
-    hex: '#E9210A'
-    code: PL03
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Reef Green|Auto Colour|PA25:
-    hex: '#5E6241'
-    code: PA25
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Reflective Green FS34082|Premium|PL171:
-    hex: '#5A7854'
-    code: PL171
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Rocket Red MkII|Auto Colour|PA13:
-    hex: '#F15234'
-    code: PA13
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Rose Pink|Premium|PL65:
-    hex: '#F8B2BC'
-    code: PL65
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Royal Plum|Auto Colour|PA20:
-    hex: '#6F6B90'
-    code: PA20
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Russian Blue Grey|Premium|PL93:
-    hex: '#D1DCD6'
-    code: PL93
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Russian Interior|Premium|PL88:
-    hex: '#A2E2D2'
-    code: PL88
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Russian Sand|Premium|PL81:
-    hex: '#DCD7AD'
-    code: PL81
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  SAC Bomber Green|Premium|PL218:
-    hex: '#AEB08B'
-    code: PL218
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Saffron|Auto Colour|PA08:
-    hex: '#DA7339'
-    code: PA08
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Salamanca Red|Auto Colour|PA07:
-    hex: '#D8342A'
-    code: PA07
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Sandgelb RLM79|Premium|PL191:
-    hex: '#DCCB97'
-    code: PL191
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Sand|Premium|PL16:
-    hex: '#EAE7BA'
-    code: PL16
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Sand|Wash|PLW06:
-    hex: '#DBBA51'
-    code: PLW06
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Sasebo Grey (IJN)|Premium|PL97:
-    hex: '#4D5F69'
-    code: PL97
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  School Bus Yellow|Premium|PL51:
-    hex: '#E2D224'
-    code: PL51
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Schwartzgrun RLM70|Premium|PL185:
-    hex: '#314220'
-    code: PL185
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Seafoam Green FS24533|Premium|PL154:
-    hex: '#D2DCB7'
-    code: PL154
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Signal Red|Premium|PL29:
-    hex: '#D74329'
-    code: PL29
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Silver|Metallic|PMT01:
-    hex: '#C3CDCE'
-    code: PMT01
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Sky Green|Premium|PL14:
-    hex: '#D5F3B7'
-    code: PL14
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Solar Flare|Colour Shift Extreme|CN19:
-    hex: '#FE9700'
-    code: CN19
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#C64C01'
-        - pos: 0.3
-          hex: '#E97601'
-        - pos: 0.5
-          hex: '#FE9700'
-        - pos: 0.7
-          hex: '#FFC101'
-        - pos: 0.9
-          hex: '#FFE700'
-  Spearmint Green|Pearl|PRL15:
-    hex: '#2DC1B3'
-    code: PRL15
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Spruce Green|Premium|PL53:
-    hex: '#187A61'
-    code: PL53
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Stainless Steel|Metallic|PMT05:
-    hex: '#A1A1A1'
-    code: PMT05
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Starlight Blue|Auto Colour|PA35:
-    hex: '#123B67'
-    code: PA35
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Steel|Metallic|PMT06:
-    hex: '#4A5050'
-    code: PMT06
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Storm Grey|Premium|PL166:
-    hex: '#CFCFCD'
-    code: PL166
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Strawberry Red|Pearl|PRL14:
-    hex: '#D43428'
-    code: PRL14
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Strike Me Pink|Auto Colour|PA30:
-    hex: '#F8A4BC'
-    code: PA30
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Sunburst Yellow|Auto Colour|PA10:
-    hex: '#BC9222'
-    code: PA10
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Sunset|Colour Shift|CN03:
-    hex: '#51095B'
-    code: CN03
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#6A012C'
-        - pos: 0.3
-          hex: '#4B014E'
-        - pos: 0.5
-          hex: '#51095B'
-        - pos: 0.7
-          hex: '#823044'
-        - pos: 0.9
-          hex: '#CA641D'
-  Super Silver|Metallic|PMT04:
-    hex: '#D9D9D9'
-    code: PMT04
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Supernova|Colour Shift Extreme|CN09:
-    hex: '#698B59'
-    code: CN09
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#8AAE11'
-        - pos: 0.3
-          hex: '#6CAC30'
-        - pos: 0.5
-          hex: '#698B59'
-        - pos: 0.7
-          hex: '#A05595'
-        - pos: 0.9
-          hex: '#DA20C9'
-  Surfacer Black|Primer|PLP02:
-    hex: '#1A1F22'
-    code: PLP02
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Surfacer Grey|Primer|PLP01:
-    hex: '#BAC5C1'
-    code: PLP01
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Surfacer White|Primer|PLP03:
-    hex: '#FFFFFF'
-    code: PLP03
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Tan FS20400|Premium|PL116:
-    hex: '#FAD294'
-    code: PL116
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Tangerine Orange|Auto Colour|PA06:
-    hex: '#FD662F'
-    code: PA06
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Teal|Premium|PL61:
-    hex: '#29545B'
-    code: PL61
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  The Lone O'Ranger|Auto Colour|PA15:
-    hex: '#FF9F3E'
-    code: PA15
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Toxic Spill|Colour Shift|CN04:
-    hex: '#C0B8C0'
-    code: CN04
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#437C44'
-        - pos: 0.3
-          hex: '#9CB49C'
-        - pos: 0.5
-          hex: '#C0B8C0'
-        - pos: 0.7
-          hex: '#A488AC'
-        - pos: 0.9
-          hex: '#6F3A7E'
-  Track Red|Auto Colour|PA38:
-    hex: '#EF3A29'
-    code: PA38
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Trainer Yellow FS33538|Premium|PL162:
-    hex: '#F8CF13'
-    code: PL162
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Tropical Blue|Pearl|PRL27:
-    hex: '#098FE8'
-    code: PRL27
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Turquoise|Premium|PL41:
-    hex: '#83E2E6'
-    code: PL41
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Tuscan|Premium|PL212:
-    hex: '#7A3D3C'
-    code: PL212
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  US Dark Gull Grey FS36231|Premium|PL118:
-    hex: '#9DAFAF'
-    code: PL118
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  US Desert Sand FS30279|Premium|PL105:
-    hex: '#E2B999'
-    code: PL105
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  US Earth Red FS30117|Premium|PL224:
-    hex: '#8D5941'
-    code: PL224
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  US Earth Yellow FS30257|Premium|PL225:
-    hex: '#CCA153'
-    code: PL225
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  US Helo Drab FS34031|Premium|PL176:
-    hex: '#3A4534'
-    code: PL176
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  US Interior Green|Premium|PL39:
-    hex: '#93933D'
-    code: PL39
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  US Light Gull Grey FS36440|Premium|PL221:
-    hex: '#DBDCCC'
-    code: PL221
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  US Medium Grey FS36375|Premium|PL120:
-    hex: '#BBCAC7'
-    code: PL120
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  US Olive Drab FS33070|Premium|PL167:
-    hex: '#646023'
-    code: PL167
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  US Pale Brown FS30140|Premium|PL106:
-    hex: '#8B562E'
-    code: PL106
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  US Sand Brown FS30277|Premium|PL226:
-    hex: '#B9A87D'
-    code: PL226
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Ultra Blue|Auto Colour|PA46:
-    hex: '#3EB3E8'
-    code: PA46
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Umber|Wash|PLW07:
-    hex: '#9B5611'
-    code: PLW07
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Under Belly|Wildlife Colour|WC15:
-    hex: '#FAF1E0'
-    code: WC15
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  V/Line Grey (Australian Rail)|Premium|PL109:
-    hex: '#71888E'
-    code: PL109
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  V/Line Orange (Australian Rail)|Premium|PL110:
-    hex: '#EE5205'
-    code: PL110
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  VR Blue (Australian Rail)|Premium|PL201:
-    hex: '#353245'
-    code: PL201
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  VR Red|Premium|PL206:
-    hex: '#BC3249'
-    code: PL206
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  VR Yellow (Australian Rail)|Premium|PL202:
-    hex: '#ECD16A'
-    code: PL202
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Valencia Orange|Auto Colour|PA47:
-    hex: '#FC7535'
-    code: PA47
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Vanguard Yellow|Mecha Colour|MC04:
-    hex: '#FFE72B'
-    code: MC04
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Venetian Red|Auto Colour|PA50:
-    hex: '#720C00'
-    code: PA50
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Vermillion Fire|Auto Colour|PA26:
-    hex: '#FF662C'
-    code: PA26
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Very Dark Brown SCC No.1A|Premium|PL148:
-    hex: '#55432B'
-    code: PL148
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Violet|Premium|PL40:
-    hex: '#744394'
-    code: PL40
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Void|Colour Shift Extreme|CN18:
-    hex: '#526ADB'
-    code: CN18
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#2C3966'
-        - pos: 0.3
-          hex: '#495EAE'
-        - pos: 0.5
-          hex: '#526ADB'
-        - pos: 0.7
-          hex: '#3F51F1'
-        - pos: 0.9
-          hex: '#1C20F2'
-  Vortex|Colour Shift|CN08:
-    hex: '#5C9749'
-    code: CN08
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#93AC12'
-        - pos: 0.3
-          hex: '#7DAA28'
-        - pos: 0.5
-          hex: '#5C9749'
-        - pos: 0.7
-          hex: '#436F60'
-        - pos: 0.9
-          hex: '#2E4274'
-  Wagon Oxide|Premium|PL210:
-    hex: '#8B4931'
-    code: PL210
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Warm Tone|HyperChrome|CHM02:
-    hex: '#8C8B86'
-    code: CHM02
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  White Pearl|Premium|PL28:
-    hex: '#FFFFFF'
-    code: PL28
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  White Snow|Pearl|PRL30:
-    hex: '#FFFFFF'
-    code: PRL30
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  White|Premium|PL02:
-    hex: '#FFFFFF'
-    code: PL02
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  White|Wash|PLW05:
-    hex: '#FFFFFF'
-    code: PLW05
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Wild Violet|Auto Colour|PA40:
-    hex: '#2B1D37'
-    code: PA40
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Wine Red RAL3005|Premium|PL52:
-    hex: '#903230'
-    code: PL52
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Wormhole|Colour Shift Extreme|CN17:
-    hex: '#516DDB'
-    code: CN17
-    method: item-image
-    chart: tile-shift
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: shift
-      stops:
-        - pos: 0.1
-          hex: '#7932C9'
-        - pos: 0.3
-          hex: '#6951D2'
-        - pos: 0.5
-          hex: '#516DDB'
-        - pos: 0.7
-          hex: '#3299E8'
-        - pos: 0.9
-          hex: '#13C3F5'
-  Yellow Earth 7K|Premium|PL114:
-    hex: '#EAEBC1'
-    code: PL114
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Yellow Green RLM84 Late War|Premium|PL195:
-    hex: '#E8EADD'
-    code: PL195
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Yellow Ochre|Auto Colour|PA27:
-    hex: '#FED259'
-    code: PA27
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Yellow Olive RAL6014|Premium|PL161:
-    hex: '#4C4825'
-    code: PL161
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Yellow|Premium|PL05:
-    hex: '#FFF710'
-    code: PL05
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Yokosuka Grey (IJN)|Premium|PL96:
-    hex: '#7A8B9F'
-    code: PL96
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
-  Zinc Chromate FS33481|Premium|PL168:
-    hex: '#E4CD43'
-    code: PL168
-    method: item-image
-    chart: tile
-    source: catalog imageUrl
-    confidence: high
+  colours:
+    AN Green|Premium|PL207: {hex: '#37915E', method: item-image, chart: tile}
+    AN Grey|Premium|PL209: {hex: '#C0C2C1', method: item-image, chart: tile}
+    AN Yellow|Premium|PL208: {hex: '#F8DE49', method: item-image, chart: tile}
+    Absinth Yellow|Auto Colour|PA17: {hex: '#FCFB3F', method: item-image, chart: tile}
+    Abyss|Colour Shift Extreme|CN14:
+      hex: '#121B92'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#620685'}
+          - {pos: 0.3, hex: '#25178D'}
+          - {pos: 0.5, hex: '#121B92'}
+          - {pos: 0.7, hex: '#141B90'}
+          - {pos: 0.9, hex: '#6F4342'}
+    Acid Rain|Colour Shift|CN05:
+      hex: '#4D7858'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#9F9A3F'}
+          - {pos: 0.3, hex: '#818E4F'}
+          - {pos: 0.5, hex: '#4D7858'}
+          - {pos: 0.7, hex: '#316D5B'}
+          - {pos: 0.9, hex: '#15625B'}
+    Aggressor Blue FS35109|Premium|PL102: {hex: '#4E93BC', method: item-image, chart: tile}
+    Aggressor Grey FS36251|Premium|PL103: {hex: '#C0C9C4', method: item-image, chart: tile}
+    Aggressor White Grey FS36628|Premium|PL104: {hex: '#EBEFEE', method: item-image, chart: tile}
+    Air Superiority Blue FS35450|Premium|PL101: {hex: '#BEDEE9', method: item-image, chart: tile}
+    Alien|Colour Shift|CN07:
+      hex: '#2C4D4E'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#51237D'}
+          - {pos: 0.3, hex: '#43346A'}
+          - {pos: 0.5, hex: '#2C4D4E'}
+          - {pos: 0.7, hex: '#196237'}
+          - {pos: 0.9, hex: '#0B7127'}
+    Aluminium|Metallic|PMT09: {hex: '#CDD7D9', method: item-image, chart: tile}
+    Anti Fouling Red|Premium|PL99: {hex: '#A74135', method: item-image, chart: tile}
+    Aotaki Blue|Premium|PL198: {hex: '#32B0AF', method: item-image, chart: tile}
+    Apple Green|Pearl|PRL01: {hex: '#9EEA6C', method: item-image, chart: tile}
+    Aqua Marine|Auto Colour|PA09: {hex: '#018EA2', method: item-image, chart: tile}
+    Arctic Glow|Effects|EFF07: {hex: '#F8F9FD', method: item-image, chart: tile}
+    Armour White|Mecha Colour|MC01: {hex: '#FBFBFB', method: item-image, chart: tile}
+    Asteroid Silver|Auto Colour|PA53: {hex: '#EBEBEB', method: item-image, chart: tile}
+    Azure Blue FS35231|Premium|PL74: {hex: '#7189AD', method: item-image, chart: tile}
+    Banana Yellow|Pearl|PRL13: {hex: '#F0E869', method: item-image, chart: tile}
+    Barbados Green|Auto Colour|PA01: {hex: '#CDFF00', method: item-image, chart: tile}
+    Barley Grey RAL7001|Premium|PL54: {hex: '#C3D1D4', method: item-image, chart: tile}
+    Black Hole|Colour Shift Extreme|CN10:
+      hex: '#4C0278'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#530078'}
+          - {pos: 0.3, hex: '#530078'}
+          - {pos: 0.5, hex: '#4C0278'}
+          - {pos: 0.7, hex: '#340683'}
+          - {pos: 0.9, hex: '#1D098F'}
+    Black Umber|Wildlife Colour|WC06: {hex: '#373634', method: item-image, chart: tile}
+    Blackcurrant|Pearl|PRL17: {hex: '#3F2028', method: item-image, chart: tile}
+    Black|Premium|PL01: {hex: '#000000', method: item-image, chart: tile}
+    Black|Wash|PLW02: {hex: '#181617', method: item-image, chart: tile}
+    Blaster Brown (Brown Bess)|Premium|PL219: {hex: '#5D544D', method: item-image, chart: tile}
+    Blonde|Wildlife Colour|WC14: {hex: '#F6F0D6', method: item-image, chart: tile}
+    Blood Orange|Pearl|PRL29: {hex: '#DD743D', method: item-image, chart: tile}
+    Blue Angels Blue FS15050|Premium|PL174: {hex: '#16469A', method: item-image, chart: tile}
+    Blue Angels Yellow FS13655|Premium|PL175: {hex: '#FCE732', method: item-image, chart: tile}
+    Blue Berry|Pearl|PRL11: {hex: '#34599F', method: item-image, chart: tile}
+    Blue Black SCC No.14|Premium|PL150: {hex: '#393E41', method: item-image, chart: tile}
+    Blue Grey FS35237|Premium|PL60: {hex: '#C2D3DA', method: item-image, chart: tile}
+    Blue|Premium|PL04: {hex: '#1320A2', method: item-image, chart: tile}
+    Boeing Grey FS16515|Premium|PL173: {hex: '#E7E7E9', method: item-image, chart: tile}
+    Brass|Metallic|PMT13: {hex: '#C39A26', method: item-image, chart: tile}
+    Braunviolett RLM81|Premium|PL192: {hex: '#6C302F', method: item-image, chart: tile}
+    Bright Blue FS15187|Premium|PL37: {hex: '#2F91DC', method: item-image, chart: tile}
+    Bright Gold|Metallic|PMT16: {hex: '#F9E401', method: item-image, chart: tile}
+    British Brown SCC No.2|Premium|PL149: {hex: '#7E5F31', method: item-image, chart: tile}
+    British Dark Olive|Premium|PL141: {hex: '#4C513D', method: item-image, chart: tile}
+    British Green SCC No.7|Premium|PL153: {hex: '#545B39', method: item-image, chart: tile}
+    British Interior FS34226|Premium|PL100: {hex: '#8BA67B', method: item-image, chart: tile}
+    British Light Mud|Premium|PL140: {hex: '#ACA682', method: item-image, chart: tile}
+    British Light Stone BSC No.61|Premium|PL144: {hex: '#C6B468', method: item-image, chart: tile}
+    British Racing Green|Premium|PL50: {hex: '#1F473F', method: item-image, chart: tile}
+    British Silver Grey BSC No.28|Premium|PL143: {hex: '#CAD5B5', method: item-image, chart: tile}
+    British Slate|Premium|PL142: {hex: '#606C54', method: item-image, chart: tile}
+    Bronze Wine|Auto Colour|PA39: {hex: '#6B271C', method: item-image, chart: tile}
+    Brown|Premium|PL07: {hex: '#AE6320', method: item-image, chart: tile}
+    Brown|Wash|PLW01: {hex: '#60421C', method: item-image, chart: tile}
+    Brunswick Green|Premium|PL214: {hex: '#3A5F3E', method: item-image, chart: tile}
+    Bubblegum|Pearl|PRL28: {hex: '#F985D0', method: item-image, chart: tile}
+    Buff FS13613|Premium|PL66: {hex: '#F9F1CC', method: item-image, chart: tile}
+    Burnt Sienna|Wildlife Colour|WC09: {hex: '#4B241D', method: item-image, chart: tile}
+    Burnt Umber|Wildlife Colour|WC08: {hex: '#31241E', method: item-image, chart: tile}
+    CARC Black FS37030|Premium|PL123: {hex: '#212727', method: item-image, chart: tile}
+    CARC Brown FS30051|Premium|PL68: {hex: '#4B372C', method: item-image, chart: tile}
+    CARC Green FS34094|Premium|PL67: {hex: '#3A5D1B', method: item-image, chart: tile}
+    CARC Middle Stone FS33531|Premium|PL122: {hex: '#E4D4BA', method: item-image, chart: tile}
+    CARC Tan FS33446|Premium|PL107: {hex: '#E6E0AC', method: item-image, chart: tile}
+    Camo Black FS37038|Premium|PL33: {hex: '#212226', method: item-image, chart: tile}
+    Camo Brown FS30219|Premium|PL32: {hex: '#D7B788', method: item-image, chart: tile}
+    Camo Green FS34088|Premium|PL31: {hex: '#515232', method: item-image, chart: tile}
+    Candy Apple Red|Auto Colour|PA24: {hex: '#A60704', method: item-image, chart: tile}
+    Candy Silver Base|Effects|EFF06: {hex: '#DADADA', method: item-image, chart: tile}
+    Carbon Black|Mecha Colour|MC09: {hex: '#3E3E3E', method: item-image, chart: tile}
+    Cardinal Red|Auto Colour|PA49: {hex: '#961205', method: item-image, chart: tile}
+    Casino Blue|Auto Colour|PA18: {hex: '#4C7895', method: item-image, chart: tile}
+    Chamois|Auto Colour|PA19: {hex: '#EAE7D4', method: item-image, chart: tile}
+    Champagne Gold|Auto Colour|PA03: {hex: '#CBA97C', method: item-image, chart: tile}
+    Charcoal|Premium|PL216: {hex: '#474E54', method: item-image, chart: tile}
+    Chardonnay Gold|Auto Colour|PA52: {hex: '#D1B47A', method: item-image, chart: tile}
+    Chassis Black|Premium|PL178: {hex: '#101010', method: item-image, chart: tile}
+    Cherry Red|Pearl|PRL25: {hex: '#A63F3A', method: item-image, chart: tile}
+    Chocolate Brown|Pearl|PRL21: {hex: '#664D37', method: item-image, chart: tile}
+    Chrome Yellow|Auto Colour|PA05: {hex: '#EEBF27', method: item-image, chart: tile}
+    Citronella|Premium|PL63: {hex: '#E9EB66', method: item-image, chart: tile}
+    Clear Aqua|Premium|PL112: {hex: '#309C9E', method: item-image, chart: tile}
+    Clear Black|Premium|PL23: {hex: '#141517', method: item-image, chart: tile}
+    Clear Blue|Premium|PL19: {hex: '#03296A', method: item-image, chart: tile}
+    Clear Brown|Premium|PL24: {hex: '#402419', method: item-image, chart: tile}
+    Clear Green|Premium|PL20: {hex: '#00682D', method: item-image, chart: tile}
+    Clear Orange|Premium|PL22: {hex: '#FD5900', method: item-image, chart: tile}
+    Clear Pink|Premium|PL111: {hex: '#FF5F71', method: item-image, chart: tile}
+    Clear Purple|Premium|PL25: {hex: '#4A3290', method: item-image, chart: tile}
+    Clear Red|Premium|PL18: {hex: '#A51401', method: item-image, chart: tile}
+    Clear Yellow|Premium|PL21: {hex: '#E5EC00', method: item-image, chart: tile}
+    Cold Tone|HyperChrome|CHM01: {hex: '#C7C7C7', method: item-image, chart: tile}
+    Commander Maroon|Mecha Colour|MC11: {hex: '#9A0441', method: item-image, chart: tile}
+    Commander Pink|Mecha Colour|MC10: {hex: '#FFD1B7', method: item-image, chart: tile}
+    Common Protective ZO|Premium|PL83: {hex: '#474C36', method: item-image, chart: tile}
+    Cool Black|Wildlife Colour|WC01: {hex: '#13161B', method: item-image, chart: tile}
+    Copper|Metallic|PMT07: {hex: '#BE6B1B', method: item-image, chart: tile}
+    Core Red|Mecha Colour|MC02: {hex: '#E73A29', method: item-image, chart: tile}
+    Cosmic Dust|Colour Shift Extreme|CN12:
+      hex: '#EC940C'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#D9D801'}
+          - {pos: 0.3, hex: '#EBC307'}
+          - {pos: 0.5, hex: '#EC940C'}
+          - {pos: 0.7, hex: '#D5640A'}
+          - {pos: 0.9, hex: '#A93303'}
+    Cosmos|Colour Shift Extreme|CN16:
+      hex: '#C8E840'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#70E115'}
+          - {pos: 0.3, hex: '#AEE827'}
+          - {pos: 0.5, hex: '#C8E840'}
+          - {pos: 0.7, hex: '#B1C781'}
+          - {pos: 0.9, hex: '#789DCA'}
+    D1 Deep Green|Premium|PL197: {hex: '#2F6557', method: item-image, chart: tile}
+    Dark Blue Grey (Modern Russian)|Premium|PL90: {hex: '#C1D1D1', method: item-image, chart: tile}
+    Dark Bronze|Metallic|PMT11: {hex: '#30312B', method: item-image, chart: tile}
+    Dark Brown 6K|Premium|PL115: {hex: '#8C4F3D', method: item-image, chart: tile}
+    Dark Brown|Premium|PL13: {hex: '#573627', method: item-image, chart: tile}
+    Dark Brown|Wash|PLW04: {hex: '#262418', method: item-image, chart: tile}
+    Dark Chocolate|Wildlife Colour|WC10: {hex: '#351E0C', method: item-image, chart: tile}
+    Dark Earth FS30118|Premium|PL85: {hex: '#7E6115', method: item-image, chart: tile}
+    Dark Ghost Grey FS36320|Premium|PL165: {hex: '#A5AEB3', method: item-image, chart: tile}
+    Dark Green G4|Premium|PL138: {hex: '#1B251C', method: item-image, chart: tile}
+    Dark Grey Brown|Wildlife Colour|WC03: {hex: '#413F40', method: item-image, chart: tile}
+    Dark Grey|Premium|PL59: {hex: '#91969A', method: item-image, chart: tile}
+    Dark Ocean Blue FS35042|Premium|PL157: {hex: '#333D3F', method: item-image, chart: tile}
+    Dark Sea Blue FS25042|Premium|PL163: {hex: '#27334D', method: item-image, chart: tile}
+    Dark Sea Grey RAL7031|Premium|PL56: {hex: '#8A9E9D', method: item-image, chart: tile}
+    Dark Tone|HyperChrome|CHM03: {hex: '#7E7C7D', method: item-image, chart: tile}
+    Dark Z-Green|Mecha Colour|MC08: {hex: '#657663', method: item-image, chart: tile}
+    Deep Blue|Pearl|PRL26: {hex: '#0126BF', method: item-image, chart: tile}
+    Deep Bronze Green BSC No.24|Premium|PL136: {hex: '#2A2D1C', method: item-image, chart: tile}
+    Deep Brunswick|Premium|PL215: {hex: '#394A40', method: item-image, chart: tile}
+    Deep Indian Red (Australian Rail)|Premium|PL203: {hex: '#89301E', method: item-image, chart: tile}
+    Desert Cream|Wildlife Colour|WC13: {hex: '#E8DFB8', method: item-image, chart: tile}
+    Desert Pink ZI|Premium|PL146: {hex: '#E6DBC7', method: item-image, chart: tile}
+    Desert Sage FS34201|Premium|PL172: {hex: '#AA9D71', method: item-image, chart: tile}
+    Diamond White|Auto Colour|PA23: {hex: '#F7F7F7', method: item-image, chart: tile}
+    Dublin Green|Auto Colour|PA11: {hex: '#5D5B32', method: item-image, chart: tile}
+    Duck Egg Green FS34583|Premium|PL87: {hex: '#E8F1E0', method: item-image, chart: tile}
+    Dunkelbraun RLM61|Premium|PL181: {hex: '#4A2D27', method: item-image, chart: tile}
+    Dunkelgrau RLM74|Premium|PL187: {hex: '#7A7E7F', method: item-image, chart: tile}
+    Dunkelgrun RLM71|Premium|PL186: {hex: '#586329', method: item-image, chart: tile}
+    Dunkelgrun RLM83 Late War|Premium|PL194: {hex: '#469D28', method: item-image, chart: tile}
+    Dynasty Gold|Auto Colour|PA41: {hex: '#E5A333', method: item-image, chart: tile}
+    Ear Tan|Wildlife Colour|WC12: {hex: '#E6D087', method: item-image, chart: tile}
+    Eclipse|Colour Shift Extreme|CN13:
+      hex: '#A70529'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#400013'}
+          - {pos: 0.3, hex: '#7D0025'}
+          - {pos: 0.5, hex: '#A70529'}
+          - {pos: 0.7, hex: '#CB351E'}
+          - {pos: 0.9, hex: '#E27009'}
+    Electric Blue|Pearl|PRL09: {hex: '#18339C', method: item-image, chart: tile}
+    Extra Dark Sea Grey BS640|Premium|PL222: {hex: '#4D545A', method: item-image, chart: tile}
+    Federation Blue|Mecha Colour|MC03: {hex: '#2D6BC0', method: item-image, chart: tile}
+    Field Blue RAL5008|Premium|PL36: {hex: '#485E6C', method: item-image, chart: tile}
+    Flamenco Red|Auto Colour|PA42: {hex: '#F52906', method: item-image, chart: tile}
+    Flesh Pink|Premium|PL17: {hex: '#FAF1E2', method: item-image, chart: tile}
+    Flesh|Wildlife Colour|WC18: {hex: '#FADAC5', method: item-image, chart: tile}
+    Fluro Blue|Premium|PL45: {hex: '#1A24FF', method: item-image, chart: tile}
+    Fluro Green|Premium|PL43: {hex: '#3EEB5E', method: item-image, chart: tile}
+    Fluro Orange|Premium|PL46: {hex: '#FE6023', method: item-image, chart: tile}
+    Fluro Pink|Premium|PL44: {hex: '#FF008A', method: item-image, chart: tile}
+    Fluro Red|Premium|PL47: {hex: '#FD351E', method: item-image, chart: tile}
+    Fluro Yellow|Premium|PL42: {hex: '#FEFF01', method: item-image, chart: tile}
+    Foliage Green FS34092|Premium|PL78: {hex: '#406343', method: item-image, chart: tile}
+    Ford Electric Blue|Auto Colour|PA28: {hex: '#2E72BD', method: item-image, chart: tile}
+    Forest Green FS34079|Premium|PL77: {hex: '#4D5C33', method: item-image, chart: tile}
+    Freight Rail Blue|Premium|PL213: {hex: '#393B52', method: item-image, chart: tile}
+    Galaxy|Colour Shift|CN01:
+      hex: '#430491'
+      method: item-image
+      chart: tile-shift
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#1E068F'}
+          - {pos: 0.3, hex: '#340590'}
+          - {pos: 0.5, hex: '#430491'}
+          - {pos: 0.7, hex: '#510491'}
+          - {pos: 0.9, hex: '#5B0491'}
+    Gelb RLM04|Premium|PL180: {hex: '#ECD432', method: item-image, chart: tile}
+    Gerbera Pink|Pearl|PRL12: {hex: '#D67CB9', method: item-image, chart: tile}
+    German Basalt Grey RAL7012|Premium|PL135: {hex: '#4E4F49', method: item-image, chart: tile}
+    German Beige RAL1001|Premium|PL131: {hex: '#D7CA9E', method: item-image, chart: tile}
+    German Brown RAL8020|Premium|PL127: {hex: '#C1AA5A', method: item-image, chart: tile}
+    German Cream RAL9001|Premium|PL132: {hex: '#F7F3EA', method: item-image, chart: tile}
+    German Dark Brown RAL8017|Premium|PL126: {hex: '#4F2B1F', method: item-image, chart: tile}
+    German Field Grey RAL6006|Premium|PL134: {hex: '#393319', method: item-image, chart: tile}
+    German Grey RAL7021 / RLM66|Premium|PL38: {hex: '#3D4748', method: item-image, chart: tile}
+    German Khaki Grey RAL7008|Premium|PL133: {hex: '#88721D', method: item-image, chart: tile}
+    German Olive RAL6003|Premium|PL128: {hex: '#526231', method: item-image, chart: tile}
+    German Red Brown RAL8010|Premium|PL125: {hex: '#832B1D', method: item-image, chart: tile}
+    German Sand Yellow RAL7028 (Late War)|Premium|PL130: {hex: '#E4B52B', method: item-image, chart: tile}
+    German Yellow Green RAL7028 (Variant - Early War)|Premium|PL129: {hex: '#D1C770', method: item-image, chart: tile}
+    Glacier White|Auto Colour|PA04: {hex: '#F7F7F7', method: item-image, chart: tile}
+    Gold|Metallic|PMT02: {hex: '#DDCC40', method: item-image, chart: tile}
+    Grau RLM02|Premium|PL179: {hex: '#B2B2AA', method: item-image, chart: tile}
+    Grauviolett RLM75|Premium|PL188: {hex: '#9CA1A4', method: item-image, chart: tile}
+    Grecian Gold|Auto Colour|PA37: {hex: '#CFA769', method: item-image, chart: tile}
+    Green|Premium|PL06: {hex: '#409240', method: item-image, chart: tile}
+    Grey Green|Premium|PL94: {hex: '#D0D4C3', method: item-image, chart: tile}
+    Grey|Wash|PLW03: {hex: '#7F7F7F', method: item-image, chart: tile}
+    Grun RLM62|Premium|PL182: {hex: '#9FAD93', method: item-image, chart: tile}
+    Gunmetal|Metallic|PMT08: {hex: '#47504F', method: item-image, chart: tile}
+    Gunship Grey FS36118|Premium|PL121: {hex: '#67797B', method: item-image, chart: tile}
+    HK Rocket Red|Auto Colour|PA12: {hex: '#D92E26', method: item-image, chart: tile}
+    Have Glass Grey FS36170|Premium|PL69: {hex: '#858A83', method: item-image, chart: tile}
+    Haze Grey FS36270|Premium|PL119: {hex: '#A7A39A', method: item-image, chart: tile}
+    Hellblau RLM65|Premium|PL184: {hex: '#9BB4B1', method: item-image, chart: tile}
+    Hellblau RLM78 Late War|Premium|PL190: {hex: '#B3D0CE', method: item-image, chart: tile}
+    Holden Engine Red|Auto Colour|PA14: {hex: '#95432B', method: item-image, chart: tile}
+    Hull Red FS30075|Premium|PL35: {hex: '#5F3536', method: item-image, chart: tile}
+    Hyper Space|Colour Shift Extreme|CN11:
+      hex: '#217F7F'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#3A891E'}
+          - {pos: 0.3, hex: '#348843'}
+          - {pos: 0.5, hex: '#217F7F'}
+          - {pos: 0.7, hex: '#155A95'}
+          - {pos: 0.9, hex: '#092A9A'}
+    IJN Deck Tan|Premium|PL98: {hex: '#E5E4C8', method: item-image, chart: tile}
+    Ice Blue|Pearl|PRL22: {hex: '#5EC2DC', method: item-image, chart: tile}
+    Imperial Blue|Auto Colour|PA54: {hex: '#103049', method: item-image, chart: tile}
+    Inca Gold|Metallic|PMT14: {hex: '#E4A927', method: item-image, chart: tile}
+    Inner Frame Grey|Mecha Colour|MC05: {hex: '#8D9798', method: item-image, chart: tile}
+    Insignia Blue FS15044|Premium|PL71: {hex: '#0E1F33', method: item-image, chart: tile}
+    Insignia Red FS11136|Premium|PL70: {hex: '#A80A01', method: item-image, chart: tile}
+    Insignia White FS17875|Premium|PL72: {hex: '#F2F2F2', method: item-image, chart: tile}
+    Intermediate Blue FS35164|Premium|PL164: {hex: '#94A8A9', method: item-image, chart: tile}
+    International Orange FS12197|Premium|PL223: {hex: '#E85510', method: item-image, chart: tile}
+    Italian Red RAL3002|Premium|PL49: {hex: '#B92F2D', method: item-image, chart: tile}
+    Ivory|Wildlife Colour|WC16: {hex: '#FAF8EC', method: item-image, chart: tile}
+    J3 Amber Grey|Premium|PL200: {hex: '#D7D0A2', method: item-image, chart: tile}
+    Jade Green|Pearl|PRL05: {hex: '#0C3318', method: item-image, chart: tile}
+    Jamaica Lime|Auto Colour|PA21: {hex: '#B6DE63', method: item-image, chart: tile}
+    Jasmine Yellow|Auto Colour|PA43: {hex: '#F0E089', method: item-image, chart: tile}
+    Jet Black|Premium|PL30: {hex: '#000000', method: item-image, chart: tile}
+    Khaki Green G3|Premium|PL137: {hex: '#534A23', method: item-image, chart: tile}
+    Kure Grey (IJN)|Premium|PL95: {hex: '#7D97A6', method: item-image, chart: tile}
+    Lava|Colour Shift|CN06:
+      hex: '#DEBF03'
+      method: item-image
+      chart: tile-shift
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#CF8706'}
+          - {pos: 0.3, hex: '#D49D05'}
+          - {pos: 0.5, hex: '#DEBF03'}
+          - {pos: 0.7, hex: '#E4D602'}
+          - {pos: 0.9, hex: '#E4D601'}
+    Lead|Metallic|PMT20: {hex: '#A8A8A8', method: item-image, chart: tile}
+    Lettuce Alone|Auto Colour|PA29: {hex: '#C5D348', method: item-image, chart: tile}
+    Lichtblau RLM76|Premium|PL189: {hex: '#DAE1E7', method: item-image, chart: tile}
+    Lichtgrau RLM63|Premium|PL183: {hex: '#DADFE2', method: item-image, chart: tile}
+    Lichtgrun RLM82|Premium|PL193: {hex: '#578650', method: item-image, chart: tile}
+    Light Admiralty Grey BSC 697|Premium|PL169: {hex: '#A8BCBB', method: item-image, chart: tile}
+    Light Bronze|Metallic|PMT10: {hex: '#4F504A', method: item-image, chart: tile}
+    Light Brown (Modern Russian)|Premium|PL92: {hex: '#CFCEB2', method: item-image, chart: tile}
+    Light Gold|Metallic|PMT15: {hex: '#FCDB74', method: item-image, chart: tile}
+    Light Green G5|Premium|PL139: {hex: '#495F30', method: item-image, chart: tile}
+    Light Grey Brown|Wildlife Colour|WC04: {hex: '#7A6F51', method: item-image, chart: tile}
+    Light Grey FS36495|Premium|PL177: {hex: '#F5F5F7', method: item-image, chart: tile}
+    Light Gull Grey RAL7032|Premium|PL55: {hex: '#DBDDCF', method: item-image, chart: tile}
+    Light Indian Red|Premium|PL211: {hex: '#81473C', method: item-image, chart: tile}
+    Light Khaki 4BG|Premium|PL113: {hex: '#A49C1D', method: item-image, chart: tile}
+    Light Purple Brown BSC No.49|Premium|PL147: {hex: '#482426', method: item-image, chart: tile}
+    Light Stone FS36415|Premium|PL91: {hex: '#E0DFC1', method: item-image, chart: tile}
+    Light Z-Green|Mecha Colour|MC06: {hex: '#E7F7CA', method: item-image, chart: tile}
+    Lilac Purple|Pearl|PRL04: {hex: '#D8C2E6', method: item-image, chart: tile}
+    Lilac|Premium|PL26: {hex: '#CAC7DC', method: item-image, chart: tile}
+    M3 Mitsubishi Interior|Premium|PL199: {hex: '#B2AE43', method: item-image, chart: tile}
+    Magenta RAL4010|Premium|PL64: {hex: '#ED6DC4', method: item-image, chart: tile}
+    Magenta Rose|Pearl|PRL03: {hex: '#A73884', method: item-image, chart: tile}
+    Mandarin Red|Auto Colour|PA22: {hex: '#FF6F33', method: item-image, chart: tile}
+    Marigold Orange|Premium|PL62: {hex: '#F0A60F', method: item-image, chart: tile}
+    Medium Blue (Modern Russian)|Premium|PL79: {hex: '#96BECA', method: item-image, chart: tile}
+    Medium Sea Grey|Premium|PL108: {hex: '#A9B7B8', method: item-image, chart: tile}
+    Medium Z-Green|Mecha Colour|MC07: {hex: '#96A48B', method: item-image, chart: tile}
+    MiG Radome Grey|Premium|PL80: {hex: '#BDC5B6', method: item-image, chart: tile}
+    Mid Grey|Wildlife Colour|WC05: {hex: '#677075', method: item-image, chart: tile}
+    Mid Stone FS30266|Premium|PL75: {hex: '#D8A822', method: item-image, chart: tile}
+    Midnight Blue FS35043|Premium|PL57: {hex: '#181A27', method: item-image, chart: tile}
+    Milk Chocolate|Wildlife Colour|WC11: {hex: '#58463A', method: item-image, chart: tile}
+    Mint Green RAL6019|Premium|PL48: {hex: '#EAF4EB', method: item-image, chart: tile}
+    Mint Julep|Auto Colour|PA33: {hex: '#70EA0D', method: item-image, chart: tile}
+    Mod Eagle Grey FS36176|Premium|PL117: {hex: '#85969D', method: item-image, chart: tile}
+    Monterey Green|Auto Colour|PA16: {hex: '#4B6B3C', method: item-image, chart: tile}
+    Moss Green|Pearl|PRL24: {hex: '#324237', method: item-image, chart: tile}
+    NZ Dark Green FS14062|Premium|PL170: {hex: '#4F7F4F', method: item-image, chart: tile}
+    Nebula|Colour Shift|CN02:
+      hex: '#262A8C'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#09598D'}
+          - {pos: 0.3, hex: '#13418C'}
+          - {pos: 0.5, hex: '#262A8C'}
+          - {pos: 0.7, hex: '#46148F'}
+          - {pos: 0.9, hex: '#560A90'}
+    Neo Red|Mecha Colour|MC12: {hex: '#FF4F42', method: item-image, chart: tile}
+    Neutral Grey|Premium|PL27: {hex: '#D8DEDA', method: item-image, chart: tile}
+    Nobel's Tarmac|Premium|PL151: {hex: '#5E6367', method: item-image, chart: tile}
+    Nose Grey|Wildlife Colour|WC02: {hex: '#303135', method: item-image, chart: tile}
+    Obsidian|Metallic|PMT18: {hex: '#252525', method: item-image, chart: tile}
+    Ocean Grey FS36152|Premium|PL86: {hex: '#97A6A1', method: item-image, chart: tile}
+    Old Gold|Metallic|PMT17: {hex: '#E8C104', method: item-image, chart: tile}
+    Olive Drab SCC No.15|Premium|PL152: {hex: '#7B7953', method: item-image, chart: tile}
+    Olive|Premium|PL12: {hex: '#797129', method: item-image, chart: tile}
+    Olive|Wash|PLW08: {hex: '#5C6603', method: item-image, chart: tile}
+    Opaline Blue|Auto Colour|PA34: {hex: '#D5FFFE', method: item-image, chart: tile}
+    Orange|Premium|PL08: {hex: '#EB9033', method: item-image, chart: tile}
+    Orchid|Auto Colour|PA02: {hex: '#BB7688', method: item-image, chart: tile}
+    PN Blue (Australian Rail)|Premium|PL204: {hex: '#3D4EB6', method: item-image, chart: tile}
+    PN Yellow (Australian Rail)|Premium|PL205: {hex: '#FFDC44', method: item-image, chart: tile}
+    PRU Blue|Premium|PL73: {hex: '#526A76', method: item-image, chart: tile}
+    Palais White|Auto Colour|PA45: {hex: '#FBFCF6', method: item-image, chart: tile}
+    Pale Blue Grey (Modern Russian)|Premium|PL89: {hex: '#E1E9EC', method: item-image, chart: tile}
+    Pale Gold|Metallic|PMT12: {hex: '#C6A137', method: item-image, chart: tile}
+    Panama Green|Auto Colour|PA44: {hex: '#92E14A', method: item-image, chart: tile}
+    Panorama Silver|Auto Colour|PA48: {hex: '#9ABDD1', method: item-image, chart: tile}
+    Petal Pink|Pearl|PRL02: {hex: '#EACBDB', method: item-image, chart: tile}
+    Phantom Grey|Auto Colour|PA32: {hex: '#868581', method: item-image, chart: tile}
+    Pilbara FS30109|Premium|PL34: {hex: '#BF8057', method: item-image, chart: tile}
+    Platinum Gold|Auto Colour|PA51: {hex: '#E2C49E', method: item-image, chart: tile}
+    Platinum|Metallic|PMT19: {hex: '#4C5059', method: item-image, chart: tile}
+    Polar White|Auto Colour|PA36: {hex: '#F8FAEF', method: item-image, chart: tile}
+    Portland Stone BSC No.64|Premium|PL145: {hex: '#C8C2A0', method: item-image, chart: tile}
+    Protective 4BO|Premium|PL84: {hex: '#53532D', method: item-image, chart: tile}
+    Protective Green|Premium|PL82: {hex: '#59674E', method: item-image, chart: tile}
+    Purple Grape|Pearl|PRL07: {hex: '#5341B9', method: item-image, chart: tile}
+    Purple|Premium|PL11: {hex: '#C174C6', method: item-image, chart: tile}
+    Purr Pull|Auto Colour|PA31: {hex: '#7E3D75', method: item-image, chart: tile}
+    Q1 Anti Glare|Premium|PL196: {hex: '#3B5063', method: item-image, chart: tile}
+    Quasar|Colour Shift Extreme|CN15:
+      hex: '#11A464'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#582C84'}
+          - {pos: 0.3, hex: '#416473'}
+          - {pos: 0.5, hex: '#11A464'}
+          - {pos: 0.7, hex: '#02C297'}
+          - {pos: 0.9, hex: '#02C2CB'}
+    RAAF Dark Green FS34102|Premium|PL159: {hex: '#41601A', method: item-image, chart: tile}
+    RAAF Dark Grey FS36099|Premium|PL220: {hex: '#657076', method: item-image, chart: tile}
+    RAAF Dark Slate FS34096|Premium|PL158: {hex: '#404910', method: item-image, chart: tile}
+    RAAF Earth FS30099|Premium|PL155: {hex: '#77583C', method: item-image, chart: tile}
+    RAAF Marking Grey|Premium|PL230: {hex: '#7E7C7D', method: item-image, chart: tile}
+    RAAF Red FS11105|Premium|PL217: {hex: '#9F3A40', method: item-image, chart: tile}
+    RAAF Sky Blue FS25550|Premium|PL156: {hex: '#EEF8F9', method: item-image, chart: tile}
+    RAAF Sky Grey FS36463|Premium|PL160: {hex: '#DCE1E7', method: item-image, chart: tile}
+    RAF Dark Earth|Premium|PL228: {hex: '#897655', method: item-image, chart: tile}
+    RAF Dark Green|Premium|PL227: {hex: '#474838', method: item-image, chart: tile}
+    RAF Night|Premium|PL229: {hex: '#3F3F3F', method: item-image, chart: tile}
+    RAF Sky FS34424|Premium|PL124: {hex: '#E4ECE1', method: item-image, chart: tile}
+    Radome Tan FS33613|Premium|PL76: {hex: '#E4E1BE', method: item-image, chart: tile}
+    Raspberry Red|Pearl|PRL16: {hex: '#9B2728', method: item-image, chart: tile}
+    Raw Sienna|Wildlife Colour|WC17: {hex: '#CE7D3E', method: item-image, chart: tile}
+    Raw Umber|Wildlife Colour|WC07: {hex: '#41342B', method: item-image, chart: tile}
+    Red Gold|Metallic|PMT03: {hex: '#CD9002', method: item-image, chart: tile}
+    Red Oxide|Premium|PL15: {hex: '#953F28', method: item-image, chart: tile}
+    Red|Premium|PL03: {hex: '#E9210A', method: item-image, chart: tile}
+    Reef Green|Auto Colour|PA25: {hex: '#5E6241', method: item-image, chart: tile}
+    Reflective Green FS34082|Premium|PL171: {hex: '#5A7854', method: item-image, chart: tile}
+    Rocket Red MkII|Auto Colour|PA13: {hex: '#F15234', method: item-image, chart: tile}
+    Rose Pink|Premium|PL65: {hex: '#F8B2BC', method: item-image, chart: tile}
+    Royal Plum|Auto Colour|PA20: {hex: '#6F6B90', method: item-image, chart: tile}
+    Russian Blue Grey|Premium|PL93: {hex: '#D1DCD6', method: item-image, chart: tile}
+    Russian Interior|Premium|PL88: {hex: '#A2E2D2', method: item-image, chart: tile}
+    Russian Sand|Premium|PL81: {hex: '#DCD7AD', method: item-image, chart: tile}
+    SAC Bomber Green|Premium|PL218: {hex: '#AEB08B', method: item-image, chart: tile}
+    Saffron|Auto Colour|PA08: {hex: '#DA7339', method: item-image, chart: tile}
+    Salamanca Red|Auto Colour|PA07: {hex: '#D8342A', method: item-image, chart: tile}
+    Sandgelb RLM79|Premium|PL191: {hex: '#DCCB97', method: item-image, chart: tile}
+    Sand|Premium|PL16: {hex: '#EAE7BA', method: item-image, chart: tile}
+    Sand|Wash|PLW06: {hex: '#DBBA51', method: item-image, chart: tile}
+    Sasebo Grey (IJN)|Premium|PL97: {hex: '#4D5F69', method: item-image, chart: tile}
+    School Bus Yellow|Premium|PL51: {hex: '#E2D224', method: item-image, chart: tile}
+    Schwartzgrun RLM70|Premium|PL185: {hex: '#314220', method: item-image, chart: tile}
+    Seafoam Green FS24533|Premium|PL154: {hex: '#D2DCB7', method: item-image, chart: tile}
+    Signal Red|Premium|PL29: {hex: '#D74329', method: item-image, chart: tile}
+    Silver|Metallic|PMT01: {hex: '#C3CDCE', method: item-image, chart: tile}
+    Sky Green|Premium|PL14: {hex: '#D5F3B7', method: item-image, chart: tile}
+    Solar Flare|Colour Shift Extreme|CN19:
+      hex: '#FE9700'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#C64C01'}
+          - {pos: 0.3, hex: '#E97601'}
+          - {pos: 0.5, hex: '#FE9700'}
+          - {pos: 0.7, hex: '#FFC101'}
+          - {pos: 0.9, hex: '#FFE700'}
+    Spearmint Green|Pearl|PRL15: {hex: '#2DC1B3', method: item-image, chart: tile}
+    Spruce Green|Premium|PL53: {hex: '#187A61', method: item-image, chart: tile}
+    Stainless Steel|Metallic|PMT05: {hex: '#A1A1A1', method: item-image, chart: tile}
+    Starlight Blue|Auto Colour|PA35: {hex: '#123B67', method: item-image, chart: tile}
+    Steel|Metallic|PMT06: {hex: '#4A5050', method: item-image, chart: tile}
+    Storm Grey|Premium|PL166: {hex: '#CFCFCD', method: item-image, chart: tile}
+    Strawberry Red|Pearl|PRL14: {hex: '#D43428', method: item-image, chart: tile}
+    Strike Me Pink|Auto Colour|PA30: {hex: '#F8A4BC', method: item-image, chart: tile}
+    Sunburst Yellow|Auto Colour|PA10: {hex: '#BC9222', method: item-image, chart: tile}
+    Sunset|Colour Shift|CN03:
+      hex: '#51095B'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#6A012C'}
+          - {pos: 0.3, hex: '#4B014E'}
+          - {pos: 0.5, hex: '#51095B'}
+          - {pos: 0.7, hex: '#823044'}
+          - {pos: 0.9, hex: '#CA641D'}
+    Super Silver|Metallic|PMT04: {hex: '#D9D9D9', method: item-image, chart: tile}
+    Supernova|Colour Shift Extreme|CN09:
+      hex: '#698B59'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#8AAE11'}
+          - {pos: 0.3, hex: '#6CAC30'}
+          - {pos: 0.5, hex: '#698B59'}
+          - {pos: 0.7, hex: '#A05595'}
+          - {pos: 0.9, hex: '#DA20C9'}
+    Surfacer Black|Primer|PLP02: {hex: '#1A1F22', method: item-image, chart: tile}
+    Surfacer Grey|Primer|PLP01: {hex: '#BAC5C1', method: item-image, chart: tile}
+    Surfacer White|Primer|PLP03: {hex: '#FFFFFF', method: item-image, chart: tile}
+    Tan FS20400|Premium|PL116: {hex: '#FAD294', method: item-image, chart: tile}
+    Tangerine Orange|Auto Colour|PA06: {hex: '#FD662F', method: item-image, chart: tile}
+    Teal|Premium|PL61: {hex: '#29545B', method: item-image, chart: tile}
+    The Lone O'Ranger|Auto Colour|PA15: {hex: '#FF9F3E', method: item-image, chart: tile}
+    Toxic Spill|Colour Shift|CN04:
+      hex: '#C0B8C0'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#437C44'}
+          - {pos: 0.3, hex: '#9CB49C'}
+          - {pos: 0.5, hex: '#C0B8C0'}
+          - {pos: 0.7, hex: '#A488AC'}
+          - {pos: 0.9, hex: '#6F3A7E'}
+    Track Red|Auto Colour|PA38: {hex: '#EF3A29', method: item-image, chart: tile}
+    Trainer Yellow FS33538|Premium|PL162: {hex: '#F8CF13', method: item-image, chart: tile}
+    Tropical Blue|Pearl|PRL27: {hex: '#098FE8', method: item-image, chart: tile}
+    Turquoise|Premium|PL41: {hex: '#83E2E6', method: item-image, chart: tile}
+    Tuscan|Premium|PL212: {hex: '#7A3D3C', method: item-image, chart: tile}
+    US Dark Gull Grey FS36231|Premium|PL118: {hex: '#9DAFAF', method: item-image, chart: tile}
+    US Desert Sand FS30279|Premium|PL105: {hex: '#E2B999', method: item-image, chart: tile}
+    US Earth Red FS30117|Premium|PL224: {hex: '#8D5941', method: item-image, chart: tile}
+    US Earth Yellow FS30257|Premium|PL225: {hex: '#CCA153', method: item-image, chart: tile}
+    US Helo Drab FS34031|Premium|PL176: {hex: '#3A4534', method: item-image, chart: tile}
+    US Interior Green|Premium|PL39: {hex: '#93933D', method: item-image, chart: tile}
+    US Light Gull Grey FS36440|Premium|PL221: {hex: '#DBDCCC', method: item-image, chart: tile}
+    US Medium Grey FS36375|Premium|PL120: {hex: '#BBCAC7', method: item-image, chart: tile}
+    US Olive Drab FS33070|Premium|PL167: {hex: '#646023', method: item-image, chart: tile}
+    US Pale Brown FS30140|Premium|PL106: {hex: '#8B562E', method: item-image, chart: tile}
+    US Sand Brown FS30277|Premium|PL226: {hex: '#B9A87D', method: item-image, chart: tile}
+    Ultra Blue|Auto Colour|PA46: {hex: '#3EB3E8', method: item-image, chart: tile}
+    Umber|Wash|PLW07: {hex: '#9B5611', method: item-image, chart: tile}
+    Under Belly|Wildlife Colour|WC15: {hex: '#FAF1E0', method: item-image, chart: tile}
+    V/Line Grey (Australian Rail)|Premium|PL109: {hex: '#71888E', method: item-image, chart: tile}
+    V/Line Orange (Australian Rail)|Premium|PL110: {hex: '#EE5205', method: item-image, chart: tile}
+    VR Blue (Australian Rail)|Premium|PL201: {hex: '#353245', method: item-image, chart: tile}
+    VR Red|Premium|PL206: {hex: '#BC3249', method: item-image, chart: tile}
+    VR Yellow (Australian Rail)|Premium|PL202: {hex: '#ECD16A', method: item-image, chart: tile}
+    Valencia Orange|Auto Colour|PA47: {hex: '#FC7535', method: item-image, chart: tile}
+    Vanguard Yellow|Mecha Colour|MC04: {hex: '#FFE72B', method: item-image, chart: tile}
+    Venetian Red|Auto Colour|PA50: {hex: '#720C00', method: item-image, chart: tile}
+    Vermillion Fire|Auto Colour|PA26: {hex: '#FF662C', method: item-image, chart: tile}
+    Very Dark Brown SCC No.1A|Premium|PL148: {hex: '#55432B', method: item-image, chart: tile}
+    Violet|Premium|PL40: {hex: '#744394', method: item-image, chart: tile}
+    Void|Colour Shift Extreme|CN18:
+      hex: '#526ADB'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#2C3966'}
+          - {pos: 0.3, hex: '#495EAE'}
+          - {pos: 0.5, hex: '#526ADB'}
+          - {pos: 0.7, hex: '#3F51F1'}
+          - {pos: 0.9, hex: '#1C20F2'}
+    Vortex|Colour Shift|CN08:
+      hex: '#5C9749'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#93AC12'}
+          - {pos: 0.3, hex: '#7DAA28'}
+          - {pos: 0.5, hex: '#5C9749'}
+          - {pos: 0.7, hex: '#436F60'}
+          - {pos: 0.9, hex: '#2E4274'}
+    Wagon Oxide|Premium|PL210: {hex: '#8B4931', method: item-image, chart: tile}
+    Warm Tone|HyperChrome|CHM02: {hex: '#8C8B86', method: item-image, chart: tile}
+    White Pearl|Premium|PL28: {hex: '#FFFFFF', method: item-image, chart: tile}
+    White Snow|Pearl|PRL30: {hex: '#FFFFFF', method: item-image, chart: tile}
+    White|Premium|PL02: {hex: '#FFFFFF', method: item-image, chart: tile}
+    White|Wash|PLW05: {hex: '#FFFFFF', method: item-image, chart: tile}
+    Wild Violet|Auto Colour|PA40: {hex: '#2B1D37', method: item-image, chart: tile}
+    Wine Red RAL3005|Premium|PL52: {hex: '#903230', method: item-image, chart: tile}
+    Wormhole|Colour Shift Extreme|CN17:
+      hex: '#516DDB'
+      method: item-image
+      chart: tile-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#7932C9'}
+          - {pos: 0.3, hex: '#6951D2'}
+          - {pos: 0.5, hex: '#516DDB'}
+          - {pos: 0.7, hex: '#3299E8'}
+          - {pos: 0.9, hex: '#13C3F5'}
+    Yellow Earth 7K|Premium|PL114: {hex: '#EAEBC1', method: item-image, chart: tile}
+    Yellow Green RLM84 Late War|Premium|PL195: {hex: '#E8EADD', method: item-image, chart: tile}
+    Yellow Ochre|Auto Colour|PA27: {hex: '#FED259', method: item-image, chart: tile}
+    Yellow Olive RAL6014|Premium|PL161: {hex: '#4C4825', method: item-image, chart: tile}
+    Yellow|Premium|PL05: {hex: '#FFF710', method: item-image, chart: tile}
+    Yokosuka Grey (IJN)|Premium|PL96: {hex: '#7A8B9F', method: item-image, chart: tile}
+    Zinc Chromate FS33481|Premium|PL168: {hex: '#E4CD43', method: item-image, chart: tile}

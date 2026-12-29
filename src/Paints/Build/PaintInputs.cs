@@ -13,7 +13,7 @@ public sealed record PaintInputs
     public required IReadOnlyDictionary<string, string> Arcturus { get; init; }
     public required IReadOnlyDictionary<string, RosterFile> Rosters { get; init; }
     public required IReadOnlyDictionary<string, HarvestFile> Harvests { get; init; }
-    public required IReadOnlyDictionary<string, IReadOnlyDictionary<string, SwatchEntry>> Swatches { get; init; }
+    public required IReadOnlyDictionary<string, SwatchFile> Swatches { get; init; }
     public IReadOnlyDictionary<string, ColourStandard> Standards { get; init; } = ReadOnlyDictionary<string, ColourStandard>.Empty;
     public required PaintOverrides Overrides { get; init; }
     /// <summary>The catalog as it was published. No paint ever leaves it, and it alone knows the ids.</summary>

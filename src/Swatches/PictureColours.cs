@@ -42,7 +42,7 @@ internal static partial class PictureColours
                 Code = paint.ProductCode,
                 Method = "item-image",
                 Chart = chart.Id,
-                Source = chart.UrlTemplate is null ? "catalog imageUrl" : url,
+                Source = chart.UrlTemplate is null ? null : url,
                 Confidence = reading.Confidence,
                 Gradient = Sheen.GradientOf(reading, paint, chart),
                 HasSheen = chart.ShowsSheen && Sheen.IsOn(paint) && reading.Stops.Count == 0 ? false : null,

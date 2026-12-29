@@ -86,8 +86,7 @@ public sealed class DataFolder(string root)
 
     public IReadOnlyDictionary<string, HarvestFile> Harvests => field ??= UnderSlug<HarvestFile>(HarvestFolder);
 
-    /// <summary>By brand and the text of a <see cref="PaintKey"/>.</summary>
-    public IReadOnlyDictionary<string, IReadOnlyDictionary<string, SwatchEntry>> Swatches => field ??= UnderSlug<IReadOnlyDictionary<string, SwatchEntry>>(SwatchesFolder);
+    public IReadOnlyDictionary<string, SwatchFile> Swatches => field ??= UnderSlug<SwatchFile>(SwatchesFolder);
 
     public IReadOnlyDictionary<string, StoreFile> Stores => field ??= UnderSlug<StoreFile>(StoresFolder);
 

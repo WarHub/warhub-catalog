@@ -5,2622 +5,647 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 tommy-art:
-  Abyss|Ink Extreme|IK580:
-    hex: '#41405B'
-    code: IK580
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  African Ochre Yellow|Pigmenti|2072:
-    hex: '#BF8522'
-    code: '2072'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  African Red Ochre|Pigmenti|4098:
-    hex: '#A44E1E'
-    code: '4098'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Aloe|Ink Extreme|IK730:
-    hex: '#8AA368'
-    code: IK730
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Aluminium|Metal Color|MT070:
-    hex: '#C8C7C2'
-    code: MT070
-    method: item-image
-    chart: metal-color
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#BBBAB3'
-        - pos: 0.3
-          hex: '#C4C3BE'
-        - pos: 0.5
-          hex: '#C8C7C2'
-        - pos: 0.7
-          hex: '#CBCAC5'
-        - pos: 0.9
-          hex: '#D0CEC9'
-  Anise Popsicle|Perla Cream|PC600:
-    hex: '#8CC0CA'
-    code: PC600
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#67ABB7'
-        - pos: 0.3
-          hex: '#7EB6C1'
-        - pos: 0.5
-          hex: '#8CC0CA'
-        - pos: 0.7
-          hex: '#9CCAD3'
-        - pos: 0.9
-          hex: '#BFDFE4'
-  Anthracite|Ink Extreme|IK960:
-    hex: '#5C7471'
-    code: IK960
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Anthracite|Metal Color|MT120:
-    hex: '#4B4B4A'
-    code: MT120
-    method: item-image
-    chart: metal-color
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#31312F'
-        - pos: 0.3
-          hex: '#3E3E3C'
-        - pos: 0.5
-          hex: '#4B4B4A'
-        - pos: 0.7
-          hex: '#585858'
-        - pos: 0.9
-          hex: '#5D5E5F'
-  Antique Green|Stoffa Soft|FC750:
-    hex: '#848E70'
-    code: FC750
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Antique Pink|Chalk Color|SH420:
-    hex: '#E1B5BA'
-    code: SH420
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Antique Pink|Country Colors|CC380:
-    hex: '#E1B0B1'
-    code: CC380
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Antique White|Chalk Color|SH125:
-    hex: '#F6F5ED'
-    code: SH125
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Antique White|Chalk Spray|CHS125:
-    hex: '#F6F5ED'
-    code: CHS125
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/cataloghi/
-    confidence: high
-  Apricot|Chalk Color|SH340:
-    hex: '#FCC75F'
-    code: SH340
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Apricot|Country Colors|CC260:
-    hex: '#F9B133'
-    code: CC260
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Aquamarine|Ink Extreme|IK705:
-    hex: '#01BA96'
-    code: IK705
-    method: item-image
-    chart: ink-extreme
-    source: catalog imageUrl
-    confidence: high
-  Aquamarine|Stoffa Soft|FC740:
-    hex: '#C2D5A2'
-    code: FC740
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Avocado|Chalk Color|SH04L:
-    hex: '#AABC92'
-    code: SH04L
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Avocado|Country Colors|CC720:
-    hex: '#2E3F00'
-    code: CC720
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Blackberry|Stoffa Soft|FC450:
-    hex: '#5C4049'
-    code: FC450
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Black|Country Colors|CC990:
-    hex: '#000000'
-    code: CC990
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Black|Ink Extreme|IK990:
-    hex: '#000000'
-    code: IK990
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Black|Sfumotti|SF908:
-    hex: '#000000'
-    code: SF908
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/sfumotti/
-    confidence: high
-  Black|Stoffa Soft|FC990:
-    hex: '#353337'
-    code: FC990
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Blue Grey|Country Colors|CC930:
-    hex: '#446B7D'
-    code: CC930
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Blue-Green Light|Brilli Gel|BG680:
-    hex: '#245453'
-    code: BG680
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Blue|Ink Extreme|IK640:
-    hex: '#183860'
-    code: IK640
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Blue|Sfumotti|SF606:
-    hex: '#30699C'
-    code: SF606
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/sfumotti/
-    confidence: high
-  Blue|Stoffa Soft|FC620:
-    hex: '#183860'
-    code: FC620
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Blush Pink|Metal Color|MT090:
-    hex: '#D4C8BC'
-    code: MT090
-    method: item-image
-    chart: metal-color
-    source: catalog imageUrl
-    confidence: high
-    hasSheen: false
-  Bone’s Black|Pigmenti|9022:
-    hex: '#282828'
-    code: '9022'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Bordeaux|Ink Extreme|IK480:
-    hex: '#71414B'
-    code: IK480
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Bordeaux|Sfumotti|SF408:
-    hex: '#91515C'
-    code: SF408
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/sfumotti/
-    confidence: high
-  Bordeaux|Stoffa Soft|FC460:
-    hex: '#71414B'
-    code: FC460
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Briar Rose|Brilli Gel|BG400:
-    hex: '#C57F82'
-    code: BG400
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Brick|Country Colors|CC440:
-    hex: '#550F02'
-    code: CC440
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Brick|Ink Extreme|IK460:
-    hex: '#C0444A'
-    code: IK460
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Brick|Stoffa Soft|FC240:
-    hex: '#824A4A'
-    code: FC240
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Bright Magenta|Pigmenti|F019:
-    hex: '#F70382'
-    code: F019
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Bright Orange|Pigmenti|F006:
-    hex: '#FA5E02'
-    code: F006
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Bright Pink|Pigmenti|F010:
-    hex: '#F30255'
-    code: F010
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Bronze|Brilli Gel|BG220:
-    hex: '#977E4A'
-    code: BG220
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Bronze|Metal Color|MT040:
-    hex: '#79622A'
-    code: MT040
-    method: item-image
-    chart: metal-color
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#57441C'
-        - pos: 0.3
-          hex: '#655021'
-        - pos: 0.5
-          hex: '#79622A'
-        - pos: 0.7
-          hex: '#957C39'
-        - pos: 0.9
-          hex: '#BC9D4D'
-  Brown Black|Chalk Color|SH970:
-    hex: '#3C3537'
-    code: SH970
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Brown Black|Chalk Spray|CHS970:
-    hex: '#3C3537'
-    code: CHS970
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/cataloghi/
-    confidence: high
-  Brown Black|Country Colors|CC960:
-    hex: '#2E1400'
-    code: CC960
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Brown Black|Stoffa Soft|FC890:
-    hex: '#3C3537'
-    code: FC890
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Brown|Ink Extreme|IK880:
-    hex: '#C46949'
-    code: IK880
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Brown|Sfumotti|SF806:
-    hex: '#664A47'
-    code: SF806
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/sfumotti/
-    confidence: high
-  Burgundy|Ink Extreme|IK470:
-    hex: '#9F4C5A'
-    code: IK470
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Burnt Sienna Earth|Country Colors|CC840:
-    hex: '#603000'
-    code: CC840
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Burnt Sienna Earth|Pigmenti|2008:
-    hex: '#7C3312'
-    code: '2008'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Burnt Umber Earth|Country Colors|CC860:
-    hex: '#3A1C05'
-    code: CC860
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Burnt Umber Earth|Pigmenti|8004:
-    hex: '#7C2B04'
-    code: '8004'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Bush|Country Colors|CC760:
-    hex: '#002F14'
-    code: CC760
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Buttercream|Perla Cream|PC200:
-    hex: '#E7E3C5'
-    code: PC200
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#D8D4A7'
-        - pos: 0.3
-          hex: '#E0DCB9'
-        - pos: 0.5
-          hex: '#E7E3C5'
-        - pos: 0.7
-          hex: '#ECEAD2'
-        - pos: 0.9
-          hex: '#F9F9EF'
-  Butter|Country Colors|CC120:
-    hex: '#F5F1DB'
-    code: CC120
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Candy Pink|Chalk Color|SH410:
-    hex: '#DAC4D6'
-    code: SH410
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Caput Mortum (English Brown)|Pigmenti|4057:
-    hex: '#360E07'
-    code: '4057'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Carbon Black|Pigmenti|9020:
-    hex: '#0F0F0F'
-    code: '9020'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Cardinal Red|Pigmenti|4086:
-    hex: '#740615'
-    code: '4086'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Cashmere|Chalk Color|SH140:
-    hex: '#E8DBD1'
-    code: SH140
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Cashmere|Chalk Spray|CHS140:
-    hex: '#E8DBD1'
-    code: CHS140
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/cataloghi/
-    confidence: high
-  Cashmere|Stoffa Soft|FC800:
-    hex: '#E8DBD1'
-    code: FC800
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Champagne|Metal Color|MT060:
-    hex: '#CDB584'
-    code: MT060
-    method: item-image
-    chart: metal-color
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A99166'
-        - pos: 0.3
-          hex: '#C3AC7B'
-        - pos: 0.5
-          hex: '#CDB584'
-        - pos: 0.7
-          hex: '#D4BC8E'
-        - pos: 0.9
-          hex: '#E4CD9C'
-  Charmed Cascade|Brilli Gel|BG640:
-    hex: '#3B8A9D'
-    code: BG640
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Chocolate Nuggets|Brilli Gel|BG800:
-    hex: '#635051'
-    code: BG800
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Chocolate|Stoffa Soft|FC850:
-    hex: '#784F45'
-    code: FC850
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Clay|Chalk Color|SH790:
-    hex: '#A8A393'
-    code: SH790
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Clay|Ink Extreme|IK830:
-    hex: '#C3B9A9'
-    code: IK830
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Clay|Stoffa Soft|FC900:
-    hex: '#A8A393'
-    code: FC900
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Cloud Grey|Country Colors|CC910:
-    hex: '#BDCED8'
-    code: CC910
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Coal Crystals|Brilli Gel|BG900:
-    hex: '#202731'
-    code: BG900
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Cobalt Turquoise|Pigmenti|6009:
-    hex: '#03B2C9'
-    code: '6009'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Coffee|Ink Extreme|IK860:
-    hex: '#5C4239'
-    code: IK860
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Coffee|Stoffa Soft|FC860:
-    hex: '#5F4F4C'
-    code: FC860
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Copper|Metal Color|MT050:
-    hex: '#895B34'
-    code: MT050
-    method: item-image
-    chart: metal-color
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#4F3118'
-        - pos: 0.3
-          hex: '#744927'
-        - pos: 0.5
-          hex: '#895B34'
-        - pos: 0.7
-          hex: '#CB9C6D'
-        - pos: 0.9
-          hex: '#EEC7A3'
-  Copper|Stoffa Soft|FC040:
-    hex: '#CDA173'
-    code: FC040
-    method: item-image
-    chart: stoffa-soft
-    source: catalog imageUrl
-    confidence: medium
-  Coral Pink|Ink Extreme|IK400:
-    hex: '#F0848F'
-    code: IK400
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Coral Red|Chalk Color|SH430:
-    hex: '#EB5F71'
-    code: SH430
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Cotton Candy|Perla Cream|PC100:
-    hex: '#CDCED0'
-    code: PC100
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#BEBFC0'
-        - pos: 0.3
-          hex: '#C5C6C8'
-        - pos: 0.5
-          hex: '#CDCED0'
-        - pos: 0.7
-          hex: '#D6D7D8'
-        - pos: 0.9
-          hex: '#E5E6E6'
-  Country Red|Country Colors|CC420:
-    hex: '#AE2B12'
-    code: CC420
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Cream|Chalk Color|SH120:
-    hex: '#EFE3D8'
-    code: SH120
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Cream|Stoffa Soft|FC120:
-    hex: '#E1BD6D'
-    code: FC120
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Cyclamen|Country Colors|CC540:
-    hex: '#7D334D'
-    code: CC540
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Cyprus Natural Umber Earth|Pigmenti|8034:
-    hex: '#80510D'
-    code: '8034'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Dark Grey|Chalk Color|SH965:
-    hex: '#9D9C9C'
-    code: SH965
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Dark Walnut|Chalk Color|SH880:
-    hex: '#5B3F27'
-    code: SH880
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Diamond Stone|Brilli Gel|BG160:
-    hex: '#73767C'
-    code: BG160
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Dove-Grey|Chalk Color|SH150:
-    hex: '#BCA594'
-    code: SH150
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Dove-Grey|Chalk Spray|CHS150:
-    hex: '#BCA594'
-    code: CHS150
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/cataloghi/
-    confidence: high
-  Dove-Grey|Stoffa Soft|FC810:
-    hex: '#BCA594'
-    code: FC810
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Dragon Breath|Brilli Gel|BG720:
-    hex: '#A3482E'
-    code: BG720
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Ducat|Perla Cream|PC060:
-    hex: '#E8BA9E'
-    code: PC060
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#B87955'
-        - pos: 0.3
-          hex: '#DBA686'
-        - pos: 0.5
-          hex: '#E8BA9E'
-        - pos: 0.7
-          hex: '#F4D2B8'
-        - pos: 0.9
-          hex: '#FEF0E1'
-  Emerald City|Brilli Gel|BG740:
-    hex: '#01919E'
-    code: BG740
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Emerald Green|Pigmenti|7038:
-    hex: '#2B765D'
-    code: '7038'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Emerald|Ink Extreme|IK720:
-    hex: '#4FA287'
-    code: IK720
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  English Blue|Chalk Color|SH630:
-    hex: '#183860'
-    code: SH630
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  English Red|Pigmenti|4002:
-    hex: '#6D2911'
-    code: '4002'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Ercolano Blue|Pigmenti|6042:
-    hex: '#058AC0'
-    code: '6042'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Ercolano Orange|Pigmenti|3010:
-    hex: '#CE5913'
-    code: '3010'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Extra Vite Black|Pigmenti|9004:
-    hex: '#191919'
-    code: '9004'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Fairy Dust|Brilli Gel|BG140:
-    hex: '#BEB3A0'
-    code: BG140
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Fashion Witch|Brilli Gel|BG540:
-    hex: '#605387'
-    code: BG540
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Fig|Country Colors|CC560:
-    hex: '#271200'
-    code: CC560
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Flesh Pink|Country Colors|CC390:
-    hex: '#C2A68E'
-    code: CC390
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Flesh Pink|Ink Extreme|IK360:
-    hex: '#F4A487'
-    code: IK360
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Forest|Ink Extreme|IK790:
-    hex: '#3B4D10'
-    code: IK790
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Forest|Stoffa Soft|FC730:
-    hex: '#455942'
-    code: FC730
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Fresco Green Earth|Pigmenti|7010:
-    hex: '#435932'
-    code: '7010'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Fuchsia|Chalk Color|SH490:
-    hex: '#E5007D'
-    code: SH490
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Fuchsia|Ink Extreme|IK450:
-    hex: '#E5007D'
-    code: IK450
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Gold Ochre Yellow|Pigmenti|2050:
-    hex: '#B5681B'
-    code: '2050'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Gold Yellow|Country Colors|CC240:
-    hex: '#E1AC00'
-    code: CC240
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Gold|Brilli Gel|BG200:
-    hex: '#C0903A'
-    code: BG200
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Gold|Metal Color|MT030:
-    hex: '#9C820F'
-    code: MT030
-    method: item-image
-    chart: metal-color
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#7C6304'
-        - pos: 0.3
-          hex: '#8C7309'
-        - pos: 0.5
-          hex: '#9C820F'
-        - pos: 0.7
-          hex: '#C6AB20'
-        - pos: 0.9
-          hex: '#D7BC2C'
-  Gold|Stoffa Soft|FC030:
-    hex: '#DEB15D'
-    code: FC030
-    method: item-image
-    chart: stoffa-soft
-    source: catalog imageUrl
-    confidence: medium
-  Grapes|Country Colors|CC550:
-    hex: '#4D3062'
-    code: CC550
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Grapes|Stoffa Soft|FC440:
-    hex: '#805C78'
-    code: FC440
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Grassland|Country Colors|CC740:
-    hex: '#88A641'
-    code: CC740
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Grassland|Ink Extreme|IK750:
-    hex: '#679B26'
-    code: IK750
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Green Pine|Chalk Color|SH780:
-    hex: '#99A375'
-    code: SH780
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Green|Ink Extreme|IK760:
-    hex: '#3FA435'
-    code: IK760
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Green|Sfumotti|SF708:
-    hex: '#54705A'
-    code: SF708
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/sfumotti/
-    confidence: high
-  Grey|Ink Extreme|IK910:
-    hex: '#9D9C9C'
-    code: IK910
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Hazelnut|Ink Extreme|IK840:
-    hex: '#BA8650'
-    code: IK840
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Hazelnut|Sfumotti|SF802:
-    hex: '#B9846B'
-    code: SF802
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/sfumotti/
-    confidence: high
-  Hazelnut|Stoffa Soft|FC840:
-    hex: '#CA8D3E'
-    code: FC840
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Heart of the Ocean|Brilli Gel|BG660:
-    hex: '#0A4263'
-    code: BG660
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Holly|Brilli Gel|BG760:
-    hex: '#207856'
-    code: BG760
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Honey|Chalk Color|SH820:
-    hex: '#C48E4E'
-    code: SH820
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Honey|Country Colors|CC820:
-    hex: '#996332'
-    code: CC820
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Honey|Ink Extreme|IK810:
-    hex: '#F7BE08'
-    code: IK810
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Indian Orange|Chalk Color|SH300:
-    hex: '#F08100'
-    code: SH300
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Italian Warm Ochre|Pigmenti|2056:
-    hex: '#771F0A'
-    code: '2056'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Ivory|Perla Cream|PC020:
-    hex: '#E3DCD0'
-    code: PC020
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#C6BCA3'
-        - pos: 0.3
-          hex: '#DBD3C2'
-        - pos: 0.5
-          hex: '#E3DCD0'
-        - pos: 0.7
-          hex: '#EBE6D8'
-        - pos: 0.9
-          hex: '#FCFAF4'
-  Jade Green|Chalk Color|SH05L:
-    hex: '#B4CEBD'
-    code: SH05L
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Jade Green|Country Colors|CC710:
-    hex: '#8EA963'
-    code: CC710
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Jungle|Ink Extreme|IK770:
-    hex: '#21594A'
-    code: IK770
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Kassel Dark Brown|Pigmenti|8002:
-    hex: '#130E0D'
-    code: '8002'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Lapis Lazuli|Brilli Gel|BG700:
-    hex: '#075775'
-    code: BG700
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Lavender|Chalk Color|SH560:
-    hex: '#AA84A2'
-    code: SH560
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Lavender|Stoffa Soft|FC430:
-    hex: '#AA84A2'
-    code: FC430
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Lead|Perla Cream|PC090:
-    hex: '#727879'
-    code: PC090
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#424546'
-        - pos: 0.3
-          hex: '#5B6062'
-        - pos: 0.5
-          hex: '#727879'
-        - pos: 0.7
-          hex: '#8F9596'
-        - pos: 0.9
-          hex: '#C9CDCD'
-  Leaf|Country Colors|CC750:
-    hex: '#556D46'
-    code: CC750
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Leaf|Stoffa Soft|FC720:
-    hex: '#59754A'
-    code: FC720
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Lemon Chrome Yellow|Pigmenti|2020:
-    hex: '#FECA03'
-    code: '2020'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Light Blue Grey|Chalk Color|SH920:
-    hex: '#4D7886'
-    code: SH920
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Light Blue Grey|Country Colors|CC920:
-    hex: '#739FB6'
-    code: CC920
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Light Blue Grey|Ink Extreme|IK930:
-    hex: '#73A0B6'
-    code: IK930
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Light Blue Grey|Stoffa Soft|FC630:
-    hex: '#77828E'
-    code: FC630
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Light Blue|Ink Extreme|IK620:
-    hex: '#00A7E7'
-    code: IK620
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Light Blue|Stoffa Soft|FC610:
-    hex: '#608CB5'
-    code: FC610
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Light Cream|Stoffa Soft|FC110:
-    hex: '#EFE3D8'
-    code: FC110
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Light Orange|Ink Extreme|IK310:
-    hex: '#F69903'
-    code: IK310
-    method: item-image
-    chart: ink-extreme
-    source: catalog imageUrl
-    confidence: high
-  Light Permanent Red|Pigmenti|4066:
-    hex: '#751113'
-    code: '4066'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Light Pink|Country Colors|CC370:
-    hex: '#FADFED'
-    code: CC370
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Light Turquoise|Ink Extreme|IK715:
-    hex: '#2CD4D3'
-    code: IK715
-    method: item-image
-    chart: ink-extreme
-    source: catalog imageUrl
-    confidence: high
-  Light Wisteria|Ink Extreme|IK505:
-    hex: '#CA85D3'
-    code: IK505
-    method: item-image
-    chart: ink-extreme
-    source: catalog imageUrl
-    confidence: high
-  Light Yellow|Ink Extreme|IK220:
-    hex: '#EEDC48'
-    code: IK220
-    method: item-image
-    chart: ink-extreme
-    source: catalog imageUrl
-    confidence: high
-  Light|Brilli Gel|BG100:
-    hex: '#E9EBEB'
-    code: BG100
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: high
-  Lilac Light|Brilli Gel|BG500:
-    hex: '#7F6B97'
-    code: BG500
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Lime|Chalk Color|SH710:
-    hex: '#B4C959'
-    code: SH710
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Lime|Ink Extreme|IK740:
-    hex: '#B4C959'
-    code: IK740
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Lime|Stoffa Soft|FC700:
-    hex: '#B4C959'
-    code: FC700
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Magenta Red|Pigmenti|4034:
-    hex: '#9D035E'
-    code: '4034'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Magic Strawberry|Brilli Gel|BG420:
-    hex: '#923265'
-    code: BG420
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Mahogany|Country Colors|CC850:
-    hex: '#4D2A00'
-    code: CC850
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Mahogany|Ink Extreme|IK870:
-    hex: '#8A5640'
-    code: IK870
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Mandarin|Ink Extreme|IK340:
-    hex: '#EF6924'
-    code: IK340
-    method: item-image
-    chart: ink-extreme
-    source: catalog imageUrl
-    confidence: high
-  Mandarin|Stoffa Soft|FC220:
-    hex: '#E58E58'
-    code: FC220
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Manganese Violet|Pigmenti|5006:
-    hex: '#751172'
-    code: '5006'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Mars Black|Pigmenti|9024:
-    hex: '#101010'
-    code: '9024'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Mauve|Chalk Color|SH520:
-    hex: '#AD9EAA'
-    code: SH520
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Mauve|Ink Extreme|IK540:
-    hex: '#89328C'
-    code: IK540
-    method: item-image
-    chart: ink-extreme
-    source: catalog imageUrl
-    confidence: high
-  Mauve|Stoffa Soft|FC420:
-    hex: '#AD9EAA'
-    code: FC420
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Medium Cadmium Red|Pigmenti|4030:
-    hex: '#C91120'
-    code: '4030'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Medium Cadmium Yellow|Pigmenti|2014:
-    hex: '#EEB82F'
-    code: '2014'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Milk Chocolate|Country Colors|CC830:
-    hex: '#844528'
-    code: CC830
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Mink|Metal Color|MT080:
-    hex: '#AD9E94'
-    code: MT080
-    method: item-image
-    chart: metal-color-2
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#88786C'
-        - pos: 0.3
-          hex: '#9F8F83'
-        - pos: 0.5
-          hex: '#AD9E94'
-        - pos: 0.7
-          hex: '#B6A79C'
-        - pos: 0.9
-          hex: '#BDADA1'
-  Mint|Ink Extreme|IK745:
-    hex: '#98DEA1'
-    code: IK745
-    method: item-image
-    chart: ink-extreme
-    source: catalog imageUrl
-    confidence: high
-  Mint|Metal Color|MT110:
-    hex: '#BAC6BD'
-    code: MT110
-    method: item-image
-    chart: metal-color
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#AEBBB1'
-        - pos: 0.3
-          hex: '#B6C2B9'
-        - pos: 0.5
-          hex: '#BAC6BD'
-        - pos: 0.7
-          hex: '#BEC9C0'
-        - pos: 0.9
-          hex: '#CBD3C9'
-  Mole|Country Colors|CC170:
-    hex: '#95685C'
-    code: CC170
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Mou|Stoffa Soft|FC130:
-    hex: '#CB9960'
-    code: FC130
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Mud|Chalk Color|SH160:
-    hex: '#7D6963'
-    code: SH160
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Mud|Chalk Spray|CHS160:
-    hex: '#7D6963'
-    code: CHS160
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/cataloghi/
-    confidence: high
-  Mud|Country Colors|CC180:
-    hex: '#7C756C'
-    code: CC180
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Mud|Stoffa Soft|FC820:
-    hex: '#7D6963'
-    code: FC820
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Mustard|Chalk Color|SH240:
-    hex: '#EBCA7A'
-    code: SH240
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Mustard|Ink Extreme|IK820:
-    hex: '#EABA33'
-    code: IK820
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Natural Dark Green Earth|Pigmenti|7008:
-    hex: '#1E642F'
-    code: '7008'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Natural Greenish Umber Earth|Pigmenti|8010:
-    hex: '#44392C'
-    code: '8010'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Natural Sienna Earth|Pigmenti|2010:
-    hex: '#D38706'
-    code: '2010'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Natural Umber Earth|Pigmenti|8008:
-    hex: '#3E2413'
-    code: '8008'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Navy Blue|Chalk Color|SH03L:
-    hex: '#1F598B'
-    code: SH03L
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Neon Green|Pigmenti|F018:
-    hex: '#05DC0A'
-    code: F018
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Neon Orange|Pigmenti|F008:
-    hex: '#F94912'
-    code: F008
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Neon Red|Pigmenti|F014:
-    hex: '#FC2C4E'
-    code: F014
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Neon Yellow|Pigmenti|F002:
-    hex: '#E9E501'
-    code: F002
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Night Blue|Country Colors|CC630:
-    hex: '#00253B'
-    code: CC630
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Night|Ink Extreme|IK680:
-    hex: '#002F3A'
-    code: IK680
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Old Linen|Chalk Color|SH910:
-    hex: '#DFDED2'
-    code: SH910
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Old Linen|Chalk Spray|CHS910:
-    hex: '#DFDED2'
-    code: CHS910
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/cataloghi/
-    confidence: high
-  Olive Green|Country Colors|CC730:
-    hex: '#B1B600'
-    code: CC730
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Olive Green|Ink Extreme|IK780:
-    hex: '#AFAA00'
-    code: IK780
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Orange|Ink Extreme|IK300:
-    hex: '#EC6607'
-    code: IK300
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Orange|Sfumotti|SF304:
-    hex: '#D57758'
-    code: SF304
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/sfumotti/
-    confidence: high
-  Orchid|Country Colors|CC510:
-    hex: '#865296'
-    code: CC510
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Pale Blue|Chalk Color|SH610:
-    hex: '#DCEEF1'
-    code: SH610
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Pansy Icecream|Perla Cream|PC500:
-    hex: '#C4AAC4'
-    code: PC500
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#B88EB0'
-        - pos: 0.3
-          hex: '#BD9FBB'
-        - pos: 0.5
-          hex: '#C4AAC4'
-        - pos: 0.7
-          hex: '#CCB5CD'
-        - pos: 0.9
-          hex: '#DAC2D8'
-  Paolo Veronese Green|Pigmenti|7030:
-    hex: '#005546'
-    code: '7030'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Paris Grey|Chalk Color|SH940:
-    hex: '#D8D6D7'
-    code: SH940
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Payne’s Grey|Country Colors|CC950:
-    hex: '#211C0C'
-    code: CC950
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Peach Pie|Perla Cream|PC300:
-    hex: '#D5C0B8'
-    code: PC300
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#CAA896'
-        - pos: 0.3
-          hex: '#CFB6AB'
-        - pos: 0.5
-          hex: '#D5C0B8'
-        - pos: 0.7
-          hex: '#DDC9C3'
-        - pos: 0.9
-          hex: '#E5D5CD'
-  Peach|Stoffa Soft|FC210:
-    hex: '#E2C7B2'
-    code: FC210
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Pearl|Metal Color|MT010:
-    hex: '#CDCCC5'
-    code: MT010
-    method: item-image
-    chart: metal-color-2
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#B2B0A4'
-        - pos: 0.3
-          hex: '#BEBCB0'
-        - pos: 0.5
-          hex: '#CDCCC5'
-        - pos: 0.7
-          hex: '#D9D8D2'
-        - pos: 0.9
-          hex: '#DEDED8'
-  Pearl|Stoffa Soft|FC010:
-    hex: '#EFEFEC'
-    code: FC010
-    method: item-image
-    chart: stoffa-soft
-    source: catalog imageUrl
-    confidence: high
-  Periwinkle|Ink Extreme|IK550:
-    hex: '#5D5290'
-    code: IK550
-    method: item-image
-    chart: ink-extreme
-    source: catalog imageUrl
-    confidence: high
-  Petroleum|Chalk Color|SH02L:
-    hex: '#719CBF'
-    code: SH02L
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Petroleum|Ink Extreme|IK660:
-    hex: '#307186'
-    code: IK660
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Phthalo Blue|Pigmenti|6038:
-    hex: '#001849'
-    code: '6038'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Pigment Blue C (Indigo)|Pigmenti|6022:
-    hex: '#061022'
-    code: '6022'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Pink Sugar|Perla Cream|PC340:
-    hex: '#D9C3CD'
-    code: PC340
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#CBA2AC'
-        - pos: 0.3
-          hex: '#D3B7BF'
-        - pos: 0.5
-          hex: '#D9C3CD'
-        - pos: 0.7
-          hex: '#E2CDD5'
-        - pos: 0.9
-          hex: '#EFE0E2'
-  Pink|Ink Extreme|IK380:
-    hex: '#F4B4D2'
-    code: IK380
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Pink|Stoffa Soft|FC410:
-    hex: '#DAC4D6'
-    code: FC410
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Pistachio|Chalk Color|SH740:
-    hex: '#BFB78C'
-    code: SH740
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Pistachio|Ink Extreme|IK735:
-    hex: '#80C503'
-    code: IK735
-    method: item-image
-    chart: ink-extreme
-    source: catalog imageUrl
-    confidence: high
-  Pistachio|Stoffa Soft|FC710:
-    hex: '#BFB78C'
-    code: FC710
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Platinum|Perla Cream|PC010:
-    hex: '#D3D3D2'
-    code: PC010
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#B2B2B1'
-        - pos: 0.3
-          hex: '#C7C7C4'
-        - pos: 0.5
-          hex: '#D3D3D2'
-        - pos: 0.7
-          hex: '#DFDFDD'
-        - pos: 0.9
-          hex: '#F8F8F6'
-  Plumbago Graphite|Pigmenti|9012:
-    hex: '#282828'
-    code: '9012'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Plum|Chalk Color|SH540:
-    hex: '#572238'
-    code: SH540
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Plum|Ink Extreme|IK530:
-    hex: '#61458E'
-    code: IK530
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Pompei Red|Pigmenti|4004:
-    hex: '#943010'
-    code: '4004'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Powder|Chalk Color|SH930:
-    hex: '#C7C7C7'
-    code: SH930
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Powder|Stoffa Soft|FC910:
-    hex: '#C7C7C7'
-    code: FC910
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Primary Black|Pigmenti|PR900:
-    hex: '#0A0A0A'
-    code: PR900
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Primary Blue Cyan|Pigmenti|PR600:
-    hex: '#00246A'
-    code: PR600
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Primary Red Magenta|Pigmenti|PR400:
-    hex: '#741024'
-    code: PR400
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Primary White|Pigmenti|PR100:
-    hex: '#E4E4E3'
-    code: PR100
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Primary Yellow|Pigmenti|PR200:
-    hex: '#F9CD06'
-    code: PR200
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Pumpkin Bewitched|Brilli Gel|BG300:
-    hex: '#C17C3A'
-    code: BG300
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Pumpkin|Country Colors|CC320:
-    hex: '#AD3527'
-    code: CC320
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Pumpkin|Ink Extreme|IK320:
-    hex: '#F0855A'
-    code: IK320
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Pumpkin|Stoffa Soft|FC230:
-    hex: '#C9745B'
-    code: FC230
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Pure Cobalt Blue|Pigmenti|6008:
-    hex: '#045EC1'
-    code: '6008'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Pure Green Chrome Oxide|Pigmenti|7012:
-    hex: '#41612D'
-    code: '7012'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Pure Prussian Blue|Pigmenti|6012:
-    hex: '#020F2D'
-    code: '6012'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Pure Ultramarine Blue M|Pigmenti|6018:
-    hex: '#014AAC'
-    code: '6018'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Queen of Hearts|Brilli Gel|BG440:
-    hex: '#AB3F34'
-    code: BG440
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Red Ochre|Pigmenti|4068:
-    hex: '#762A18'
-    code: '4068'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Red|Ink Extreme|IK420:
-    hex: '#E53212'
-    code: IK420
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Red|Stoffa Soft|FC400:
-    hex: '#C0444A'
-    code: FC400
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Reindeer|Stoffa Soft|FC830:
-    hex: '#B4975E'
-    code: FC830
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  River Rock|Country Colors|CC150:
-    hex: '#C2B9AA'
-    code: CC150
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Rock Grey|Chalk Color|SH950:
-    hex: '#938B8E'
-    code: SH950
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Rock Grey|Chalk Spray|CHS950:
-    hex: '#938B8E'
-    code: CHS950
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/cataloghi/
-    confidence: high
-  Rock Grey|Country Colors|CC940:
-    hex: '#575656'
-    code: CC940
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Rock Grey|Stoffa Soft|FC920:
-    hex: '#938B8E'
-    code: FC920
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Rope|Chalk Color|SH135:
-    hex: '#C6BCAC'
-    code: SH135
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Rope|Chalk Spray|CHS135:
-    hex: '#C6BCAC'
-    code: CHS135
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/cataloghi/
-    confidence: high
-  Rose Gold|Metal Color|MT100:
-    hex: '#D1BAA8'
-    code: MT100
-    method: item-image
-    chart: metal-color
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#C8AF97'
-        - pos: 0.3
-          hex: '#CDB69F'
-        - pos: 0.5
-          hex: '#D1BAA8'
-        - pos: 0.7
-          hex: '#D3BDAC'
-        - pos: 0.9
-          hex: '#D5C1B0'
-  Rose Quartz|Brilli Gel|BG410:
-    hex: '#673E3F'
-    code: BG410
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Rose Steel|Perla Cream|PC040:
-    hex: '#DFCFC6'
-    code: PC040
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#AD9082'
-        - pos: 0.3
-          hex: '#D1BDB1'
-        - pos: 0.5
-          hex: '#DFCFC6'
-        - pos: 0.7
-          hex: '#EDE2D9'
-        - pos: 0.9
-          hex: '#FDF9F4'
-  Ruby|Chalk Color|SH450:
-    hex: '#C0444A'
-    code: SH450
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Rust|Country Colors|CC340:
-    hex: '#871309'
-    code: CC340
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Rust|Ink Extreme|IK410:
-    hex: '#D93B2E'
-    code: IK410
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Rutile Titanium|Pigmenti|1032:
-    hex: '#EBEBEB'
-    code: '1032'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Sage Green|Chalk Color|SH770:
-    hex: '#5E8050'
-    code: SH770
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Salmon|Country Colors|CC360:
-    hex: '#AF7F72'
-    code: CC360
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Salmon|Ink Extreme|IK440:
-    hex: '#F39B9B'
-    code: IK440
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Salmon|Stoffa Soft|FC300:
-    hex: '#AF7F72'
-    code: FC300
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Sand|Chalk Color|SH130:
-    hex: '#C4AE92'
-    code: SH130
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Sap Green|Pigmenti|7048:
-    hex: '#0B2312'
-    code: '7048'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Scarab|Brilli Gel|BG780:
-    hex: '#4F6251'
-    code: BG780
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Sea Breeze|Brilli Gel|BG620:
-    hex: '#73AEA2'
-    code: BG620
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Shade of Copper|Brilli Gel|BG320:
-    hex: '#70452C'
-    code: BG320
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Shiny Gold|Brilli Gel|BG210:
-    hex: '#AD9B66'
-    code: BG210
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Silver Graphite|Pigmenti|9010:
-    hex: '#2D2D2D'
-    code: '9010'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Silver|Brilli Gel|BG120:
-    hex: '#C0C0C5'
-    code: BG120
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Silver|Metal Color|MT020:
-    hex: '#939A99'
-    code: MT020
-    method: item-image
-    chart: metal-color
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#626462'
-        - pos: 0.3
-          hex: '#757A79'
-        - pos: 0.5
-          hex: '#939A99'
-        - pos: 0.7
-          hex: '#B1B9B9'
-        - pos: 0.9
-          hex: '#C2C9C7'
-  Silver|Stoffa Soft|FC020:
-    hex: '#CECFD4'
-    code: FC020
-    method: item-image
-    chart: stoffa-soft
-    source: catalog imageUrl
-    confidence: medium
-  Sky Blue|Pigmenti|F016:
-    hex: '#059CCB'
-    code: F016
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Sky|Country Colors|CC600:
-    hex: '#AFDEF9'
-    code: CC600
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Sky|Ink Extreme|IK630:
-    hex: '#01A2CA'
-    code: IK630
-    method: item-image
-    chart: ink-extreme
-    source: catalog imageUrl
-    confidence: high
-  Sky|Stoffa Soft|FC600:
-    hex: '#DCEEF1'
-    code: FC600
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Smoke|Chalk Color|SH960:
-    hex: '#A7A0A2'
-    code: SH960
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Strawberry Red|Stoffa Soft|FC405:
-    hex: '#E73363'
-    code: FC405
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Strawberry|Ink Extreme|IK430:
-    hex: '#E52F5F'
-    code: IK430
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Straw|Country Colors|CC810:
-    hex: '#C89A68'
-    code: CC810
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Sugar Paper|Country Colors|CC620:
-    hex: '#3C809D'
-    code: CC620
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Sun Yellow|Country Colors|CC220:
-    hex: '#FFE192'
-    code: CC220
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Sunflower|Chalk Color|SH200:
-    hex: '#F9B133'
-    code: SH200
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Sunset Orange|Pigmenti|3012:
-    hex: '#D53C1D'
-    code: '3012'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Sweet Mint|Perla Cream|PC700:
-    hex: '#BFD7BA'
-    code: PC700
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#ABC7A4'
-        - pos: 0.3
-          hex: '#B6D0B1'
-        - pos: 0.5
-          hex: '#BFD7BA'
-        - pos: 0.7
-          hex: '#C8DEC5'
-        - pos: 0.9
-          hex: '#DFECDB'
-  Terracotta|Sfumotti|SF404:
-    hex: '#7D6963'
-    code: SF404
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/sfumotti/
-    confidence: high
-  Tiffany|Chalk Color|SH705:
-    hex: '#A5D5CB'
-    code: SH705
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Tiffany|Ink Extreme|IK700:
-    hex: '#A5D5CB'
-    code: IK700
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Toffee|Country Colors|CC160:
-    hex: '#CB9960'
-    code: CC160
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Turquoise|Chalk Color|SH700:
-    hex: '#0093B1'
-    code: SH700
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Turquoise|Country Colors|CC700:
-    hex: '#4ABDD1'
-    code: CC700
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Turquoise|Ink Extreme|IK710:
-    hex: '#009781'
-    code: IK710
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Turquoise|Stoffa Soft|FC690:
-    hex: '#8EBCA7'
-    code: FC690
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Umbria’s Earth (Brunum)|Pigmenti|8028:
-    hex: '#73340A'
-    code: '8028'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Van Dyck Brown Oxide|Pigmenti|8016:
-    hex: '#250A04'
-    code: '8016'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: high
-  Vanilla|Country Colors|CC130:
-    hex: '#DCCE93'
-    code: CC130
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Vintage Green|Chalk Color|SH720:
-    hex: '#B5DCD2'
-    code: SH720
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Violet 2R|Pigmenti|5010:
-    hex: '#37166D'
-    code: '5010'
-    method: item-image
-    chart: pigmenti
-    source: catalog imageUrl
-    confidence: medium
-  Violet|Country Colors|CC520:
-    hex: '#270A42'
-    code: CC520
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Violet|Ink Extreme|IK520:
-    hex: '#3E3973'
-    code: IK520
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Walnut|Chalk Color|SH860:
-    hex: '#7F5536'
-    code: SH860
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Warm Yellow|Ink Extreme|IK240:
-    hex: '#FFE192'
-    code: IK240
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Wheat|Chalk Color|SH170:
-    hex: '#E1BD6D'
-    code: SH170
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  White Sand|Country Colors|CC140:
-    hex: '#F7F7F7'
-    code: CC140
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Winter Sky|Brilli Gel|BG600:
-    hex: '#6C98AA'
-    code: BG600
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Winter Sky|Country Colors|CC610:
-    hex: '#6CC1ED'
-    code: CC610
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/country-colors/
-    confidence: high
-  Wisteria|Chalk Color|SH01L:
-    hex: '#A777B2'
-    code: SH01L
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/home-decor/chalk-color/
-    confidence: high
-  Wisteria|Ink Extreme|IK510:
-    hex: '#A61580'
-    code: IK510
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Wizard Land|Brilli Gel|BG820:
-    hex: '#4E3832'
-    code: BG820
-    method: item-image
-    chart: brilli-gel
-    source: catalog imageUrl
-    confidence: medium
-  Woodland|Ink Extreme|IK755:
-    hex: '#047226'
-    code: IK755
-    method: item-image
-    chart: ink-extreme
-    source: catalog imageUrl
-    confidence: high
-  Yellow Gold|Perla Cream|PC030:
-    hex: '#EBC5A3'
-    code: PC030
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#CD9566'
-        - pos: 0.3
-          hex: '#E1B58F'
-        - pos: 0.5
-          hex: '#EBC5A3'
-        - pos: 0.7
-          hex: '#F4D9BC'
-        - pos: 0.9
-          hex: '#FEF3E4'
-  Yellow|Ink Extreme|IK200:
-    hex: '#FDC400'
-    code: IK200
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/scrapbooking/ink-extreme/ink-extreme-2/
-    confidence: high
-  Yellow|Sfumotti|SF202:
-    hex: '#E8C172'
-    code: SF202
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/sfumotti/
-    confidence: high
-  Yellow|Stoffa Soft|FC200:
-    hex: '#EFC459'
-    code: FC200
-    method: stated
-    chart: colour-list
-    source: https://www.tommyart.it/product-category/craft/stoffa-soft/colori-craft/
-    confidence: high
-  Zinc|Perla Cream|PC050:
-    hex: '#C2B5A9'
-    code: PC050
-    method: item-image
-    chart: perla-cream
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#887768'
-        - pos: 0.3
-          hex: '#B0A192'
-        - pos: 0.5
-          hex: '#C2B5A9'
-        - pos: 0.7
-          hex: '#D2C6B9'
-        - pos: 0.9
-          hex: '#F6F1E8'
+  colours:
+    Abyss|Ink Extreme|IK580: {hex: '#41405B', method: stated, chart: colour-list}
+    African Ochre Yellow|Pigmenti|2072: {hex: '#BF8522', method: item-image, chart: pigmenti, confidence: medium}
+    African Red Ochre|Pigmenti|4098: {hex: '#A44E1E', method: item-image, chart: pigmenti, confidence: medium}
+    Aloe|Ink Extreme|IK730: {hex: '#8AA368', method: stated, chart: colour-list}
+    Aluminium|Metal Color|MT070:
+      hex: '#C8C7C2'
+      method: item-image
+      chart: metal-color
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#BBBAB3'}
+          - {pos: 0.3, hex: '#C4C3BE'}
+          - {pos: 0.5, hex: '#C8C7C2'}
+          - {pos: 0.7, hex: '#CBCAC5'}
+          - {pos: 0.9, hex: '#D0CEC9'}
+    Anise Popsicle|Perla Cream|PC600:
+      hex: '#8CC0CA'
+      method: item-image
+      chart: perla-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#67ABB7'}
+          - {pos: 0.3, hex: '#7EB6C1'}
+          - {pos: 0.5, hex: '#8CC0CA'}
+          - {pos: 0.7, hex: '#9CCAD3'}
+          - {pos: 0.9, hex: '#BFDFE4'}
+    Anthracite|Ink Extreme|IK960: {hex: '#5C7471', method: stated, chart: colour-list}
+    Anthracite|Metal Color|MT120:
+      hex: '#4B4B4A'
+      method: item-image
+      chart: metal-color
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#31312F'}
+          - {pos: 0.3, hex: '#3E3E3C'}
+          - {pos: 0.5, hex: '#4B4B4A'}
+          - {pos: 0.7, hex: '#585858'}
+          - {pos: 0.9, hex: '#5D5E5F'}
+    Antique Green|Stoffa Soft|FC750: {hex: '#848E70', method: stated, chart: colour-list}
+    Antique Pink|Chalk Color|SH420: {hex: '#E1B5BA', method: stated, chart: colour-list}
+    Antique Pink|Country Colors|CC380: {hex: '#E1B0B1', method: stated, chart: colour-list}
+    Antique White|Chalk Color|SH125: {hex: '#F6F5ED', method: stated, chart: colour-list}
+    Antique White|Chalk Spray|CHS125: {hex: '#F6F5ED', method: stated, chart: colour-list}
+    Apricot|Chalk Color|SH340: {hex: '#FCC75F', method: stated, chart: colour-list}
+    Apricot|Country Colors|CC260: {hex: '#F9B133', method: stated, chart: colour-list}
+    Aquamarine|Ink Extreme|IK705: {hex: '#01BA96', method: item-image, chart: ink-extreme}
+    Aquamarine|Stoffa Soft|FC740: {hex: '#C2D5A2', method: stated, chart: colour-list}
+    Avocado|Chalk Color|SH04L: {hex: '#AABC92', method: stated, chart: colour-list}
+    Avocado|Country Colors|CC720: {hex: '#2E3F00', method: stated, chart: colour-list}
+    Blackberry|Stoffa Soft|FC450: {hex: '#5C4049', method: stated, chart: colour-list}
+    Black|Country Colors|CC990: {hex: '#000000', method: stated, chart: colour-list}
+    Black|Ink Extreme|IK990: {hex: '#000000', method: stated, chart: colour-list}
+    Black|Sfumotti|SF908: {hex: '#000000', method: stated, chart: colour-list}
+    Black|Stoffa Soft|FC990: {hex: '#353337', method: stated, chart: colour-list}
+    Blue Grey|Country Colors|CC930: {hex: '#446B7D', method: stated, chart: colour-list}
+    Blue-Green Light|Brilli Gel|BG680: {hex: '#245453', method: item-image, chart: brilli-gel, confidence: medium}
+    Blue|Ink Extreme|IK640: {hex: '#183860', method: stated, chart: colour-list}
+    Blue|Sfumotti|SF606: {hex: '#30699C', method: stated, chart: colour-list}
+    Blue|Stoffa Soft|FC620: {hex: '#183860', method: stated, chart: colour-list}
+    Blush Pink|Metal Color|MT090: {hex: '#D4C8BC', method: item-image, chart: metal-color, hasSheen: false}
+    Bone’s Black|Pigmenti|9022: {hex: '#282828', method: item-image, chart: pigmenti, confidence: medium}
+    Bordeaux|Ink Extreme|IK480: {hex: '#71414B', method: stated, chart: colour-list}
+    Bordeaux|Sfumotti|SF408: {hex: '#91515C', method: stated, chart: colour-list}
+    Bordeaux|Stoffa Soft|FC460: {hex: '#71414B', method: stated, chart: colour-list}
+    Briar Rose|Brilli Gel|BG400: {hex: '#C57F82', method: item-image, chart: brilli-gel, confidence: medium}
+    Brick|Country Colors|CC440: {hex: '#550F02', method: stated, chart: colour-list}
+    Brick|Ink Extreme|IK460: {hex: '#C0444A', method: stated, chart: colour-list}
+    Brick|Stoffa Soft|FC240: {hex: '#824A4A', method: stated, chart: colour-list}
+    Bright Magenta|Pigmenti|F019: {hex: '#F70382', method: item-image, chart: pigmenti, confidence: medium}
+    Bright Orange|Pigmenti|F006: {hex: '#FA5E02', method: item-image, chart: pigmenti}
+    Bright Pink|Pigmenti|F010: {hex: '#F30255', method: item-image, chart: pigmenti}
+    Bronze|Brilli Gel|BG220: {hex: '#977E4A', method: item-image, chart: brilli-gel, confidence: medium}
+    Bronze|Metal Color|MT040:
+      hex: '#79622A'
+      method: item-image
+      chart: metal-color
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#57441C'}
+          - {pos: 0.3, hex: '#655021'}
+          - {pos: 0.5, hex: '#79622A'}
+          - {pos: 0.7, hex: '#957C39'}
+          - {pos: 0.9, hex: '#BC9D4D'}
+    Brown Black|Chalk Color|SH970: {hex: '#3C3537', method: stated, chart: colour-list}
+    Brown Black|Chalk Spray|CHS970: {hex: '#3C3537', method: stated, chart: colour-list}
+    Brown Black|Country Colors|CC960: {hex: '#2E1400', method: stated, chart: colour-list}
+    Brown Black|Stoffa Soft|FC890: {hex: '#3C3537', method: stated, chart: colour-list}
+    Brown|Ink Extreme|IK880: {hex: '#C46949', method: stated, chart: colour-list}
+    Brown|Sfumotti|SF806: {hex: '#664A47', method: stated, chart: colour-list}
+    Burgundy|Ink Extreme|IK470: {hex: '#9F4C5A', method: stated, chart: colour-list}
+    Burnt Sienna Earth|Country Colors|CC840: {hex: '#603000', method: stated, chart: colour-list}
+    Burnt Sienna Earth|Pigmenti|2008: {hex: '#7C3312', method: item-image, chart: pigmenti, confidence: medium}
+    Burnt Umber Earth|Country Colors|CC860: {hex: '#3A1C05', method: stated, chart: colour-list}
+    Burnt Umber Earth|Pigmenti|8004: {hex: '#7C2B04', method: item-image, chart: pigmenti, confidence: medium}
+    Bush|Country Colors|CC760: {hex: '#002F14', method: stated, chart: colour-list}
+    Buttercream|Perla Cream|PC200:
+      hex: '#E7E3C5'
+      method: item-image
+      chart: perla-cream
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#D8D4A7'}
+          - {pos: 0.3, hex: '#E0DCB9'}
+          - {pos: 0.5, hex: '#E7E3C5'}
+          - {pos: 0.7, hex: '#ECEAD2'}
+          - {pos: 0.9, hex: '#F9F9EF'}
+    Butter|Country Colors|CC120: {hex: '#F5F1DB', method: stated, chart: colour-list}
+    Candy Pink|Chalk Color|SH410: {hex: '#DAC4D6', method: stated, chart: colour-list}
+    Caput Mortum (English Brown)|Pigmenti|4057: {hex: '#360E07', method: item-image, chart: pigmenti}
+    Carbon Black|Pigmenti|9020: {hex: '#0F0F0F', method: item-image, chart: pigmenti}
+    Cardinal Red|Pigmenti|4086: {hex: '#740615', method: item-image, chart: pigmenti}
+    Cashmere|Chalk Color|SH140: {hex: '#E8DBD1', method: stated, chart: colour-list}
+    Cashmere|Chalk Spray|CHS140: {hex: '#E8DBD1', method: stated, chart: colour-list}
+    Cashmere|Stoffa Soft|FC800: {hex: '#E8DBD1', method: stated, chart: colour-list}
+    Champagne|Metal Color|MT060:
+      hex: '#CDB584'
+      method: item-image
+      chart: metal-color
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A99166'}
+          - {pos: 0.3, hex: '#C3AC7B'}
+          - {pos: 0.5, hex: '#CDB584'}
+          - {pos: 0.7, hex: '#D4BC8E'}
+          - {pos: 0.9, hex: '#E4CD9C'}
+    Charmed Cascade|Brilli Gel|BG640: {hex: '#3B8A9D', method: item-image, chart: brilli-gel, confidence: medium}
+    Chocolate Nuggets|Brilli Gel|BG800: {hex: '#635051', method: item-image, chart: brilli-gel, confidence: medium}
+    Chocolate|Stoffa Soft|FC850: {hex: '#784F45', method: stated, chart: colour-list}
+    Clay|Chalk Color|SH790: {hex: '#A8A393', method: stated, chart: colour-list}
+    Clay|Ink Extreme|IK830: {hex: '#C3B9A9', method: stated, chart: colour-list}
+    Clay|Stoffa Soft|FC900: {hex: '#A8A393', method: stated, chart: colour-list}
+    Cloud Grey|Country Colors|CC910: {hex: '#BDCED8', method: stated, chart: colour-list}
+    Coal Crystals|Brilli Gel|BG900: {hex: '#202731', method: item-image, chart: brilli-gel, confidence: medium}
+    Cobalt Turquoise|Pigmenti|6009: {hex: '#03B2C9', method: item-image, chart: pigmenti, confidence: medium}
+    Coffee|Ink Extreme|IK860: {hex: '#5C4239', method: stated, chart: colour-list}
+    Coffee|Stoffa Soft|FC860: {hex: '#5F4F4C', method: stated, chart: colour-list}
+    Copper|Metal Color|MT050:
+      hex: '#895B34'
+      method: item-image
+      chart: metal-color
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#4F3118'}
+          - {pos: 0.3, hex: '#744927'}
+          - {pos: 0.5, hex: '#895B34'}
+          - {pos: 0.7, hex: '#CB9C6D'}
+          - {pos: 0.9, hex: '#EEC7A3'}
+    Copper|Stoffa Soft|FC040: {hex: '#CDA173', method: item-image, chart: stoffa-soft, confidence: medium}
+    Coral Pink|Ink Extreme|IK400: {hex: '#F0848F', method: stated, chart: colour-list}
+    Coral Red|Chalk Color|SH430: {hex: '#EB5F71', method: stated, chart: colour-list}
+    Cotton Candy|Perla Cream|PC100:
+      hex: '#CDCED0'
+      method: item-image
+      chart: perla-cream
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#BEBFC0'}
+          - {pos: 0.3, hex: '#C5C6C8'}
+          - {pos: 0.5, hex: '#CDCED0'}
+          - {pos: 0.7, hex: '#D6D7D8'}
+          - {pos: 0.9, hex: '#E5E6E6'}
+    Country Red|Country Colors|CC420: {hex: '#AE2B12', method: stated, chart: colour-list}
+    Cream|Chalk Color|SH120: {hex: '#EFE3D8', method: stated, chart: colour-list}
+    Cream|Stoffa Soft|FC120: {hex: '#E1BD6D', method: stated, chart: colour-list}
+    Cyclamen|Country Colors|CC540: {hex: '#7D334D', method: stated, chart: colour-list}
+    Cyprus Natural Umber Earth|Pigmenti|8034: {hex: '#80510D', method: item-image, chart: pigmenti, confidence: medium}
+    Dark Grey|Chalk Color|SH965: {hex: '#9D9C9C', method: stated, chart: colour-list}
+    Dark Walnut|Chalk Color|SH880: {hex: '#5B3F27', method: stated, chart: colour-list}
+    Diamond Stone|Brilli Gel|BG160: {hex: '#73767C', method: item-image, chart: brilli-gel, confidence: medium}
+    Dove-Grey|Chalk Color|SH150: {hex: '#BCA594', method: stated, chart: colour-list}
+    Dove-Grey|Chalk Spray|CHS150: {hex: '#BCA594', method: stated, chart: colour-list}
+    Dove-Grey|Stoffa Soft|FC810: {hex: '#BCA594', method: stated, chart: colour-list}
+    Dragon Breath|Brilli Gel|BG720: {hex: '#A3482E', method: item-image, chart: brilli-gel, confidence: medium}
+    Ducat|Perla Cream|PC060:
+      hex: '#E8BA9E'
+      method: item-image
+      chart: perla-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B87955'}
+          - {pos: 0.3, hex: '#DBA686'}
+          - {pos: 0.5, hex: '#E8BA9E'}
+          - {pos: 0.7, hex: '#F4D2B8'}
+          - {pos: 0.9, hex: '#FEF0E1'}
+    Emerald City|Brilli Gel|BG740: {hex: '#01919E', method: item-image, chart: brilli-gel, confidence: medium}
+    Emerald Green|Pigmenti|7038: {hex: '#2B765D', method: item-image, chart: pigmenti, confidence: medium}
+    Emerald|Ink Extreme|IK720: {hex: '#4FA287', method: stated, chart: colour-list}
+    English Blue|Chalk Color|SH630: {hex: '#183860', method: stated, chart: colour-list}
+    English Red|Pigmenti|4002: {hex: '#6D2911', method: item-image, chart: pigmenti, confidence: medium}
+    Ercolano Blue|Pigmenti|6042: {hex: '#058AC0', method: item-image, chart: pigmenti, confidence: medium}
+    Ercolano Orange|Pigmenti|3010: {hex: '#CE5913', method: item-image, chart: pigmenti, confidence: medium}
+    Extra Vite Black|Pigmenti|9004: {hex: '#191919', method: item-image, chart: pigmenti, confidence: medium}
+    Fairy Dust|Brilli Gel|BG140: {hex: '#BEB3A0', method: item-image, chart: brilli-gel, confidence: medium}
+    Fashion Witch|Brilli Gel|BG540: {hex: '#605387', method: item-image, chart: brilli-gel, confidence: medium}
+    Fig|Country Colors|CC560: {hex: '#271200', method: stated, chart: colour-list}
+    Flesh Pink|Country Colors|CC390: {hex: '#C2A68E', method: stated, chart: colour-list}
+    Flesh Pink|Ink Extreme|IK360: {hex: '#F4A487', method: stated, chart: colour-list}
+    Forest|Ink Extreme|IK790: {hex: '#3B4D10', method: stated, chart: colour-list}
+    Forest|Stoffa Soft|FC730: {hex: '#455942', method: stated, chart: colour-list}
+    Fresco Green Earth|Pigmenti|7010: {hex: '#435932', method: item-image, chart: pigmenti, confidence: medium}
+    Fuchsia|Chalk Color|SH490: {hex: '#E5007D', method: stated, chart: colour-list}
+    Fuchsia|Ink Extreme|IK450: {hex: '#E5007D', method: stated, chart: colour-list}
+    Gold Ochre Yellow|Pigmenti|2050: {hex: '#B5681B', method: item-image, chart: pigmenti, confidence: medium}
+    Gold Yellow|Country Colors|CC240: {hex: '#E1AC00', method: stated, chart: colour-list}
+    Gold|Brilli Gel|BG200: {hex: '#C0903A', method: item-image, chart: brilli-gel, confidence: medium}
+    Gold|Metal Color|MT030:
+      hex: '#9C820F'
+      method: item-image
+      chart: metal-color
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#7C6304'}
+          - {pos: 0.3, hex: '#8C7309'}
+          - {pos: 0.5, hex: '#9C820F'}
+          - {pos: 0.7, hex: '#C6AB20'}
+          - {pos: 0.9, hex: '#D7BC2C'}
+    Gold|Stoffa Soft|FC030: {hex: '#DEB15D', method: item-image, chart: stoffa-soft, confidence: medium}
+    Grapes|Country Colors|CC550: {hex: '#4D3062', method: stated, chart: colour-list}
+    Grapes|Stoffa Soft|FC440: {hex: '#805C78', method: stated, chart: colour-list}
+    Grassland|Country Colors|CC740: {hex: '#88A641', method: stated, chart: colour-list}
+    Grassland|Ink Extreme|IK750: {hex: '#679B26', method: stated, chart: colour-list}
+    Green Pine|Chalk Color|SH780: {hex: '#99A375', method: stated, chart: colour-list}
+    Green|Ink Extreme|IK760: {hex: '#3FA435', method: stated, chart: colour-list}
+    Green|Sfumotti|SF708: {hex: '#54705A', method: stated, chart: colour-list}
+    Grey|Ink Extreme|IK910: {hex: '#9D9C9C', method: stated, chart: colour-list}
+    Hazelnut|Ink Extreme|IK840: {hex: '#BA8650', method: stated, chart: colour-list}
+    Hazelnut|Sfumotti|SF802: {hex: '#B9846B', method: stated, chart: colour-list}
+    Hazelnut|Stoffa Soft|FC840: {hex: '#CA8D3E', method: stated, chart: colour-list}
+    Heart of the Ocean|Brilli Gel|BG660: {hex: '#0A4263', method: item-image, chart: brilli-gel, confidence: medium}
+    Holly|Brilli Gel|BG760: {hex: '#207856', method: item-image, chart: brilli-gel, confidence: medium}
+    Honey|Chalk Color|SH820: {hex: '#C48E4E', method: stated, chart: colour-list}
+    Honey|Country Colors|CC820: {hex: '#996332', method: stated, chart: colour-list}
+    Honey|Ink Extreme|IK810: {hex: '#F7BE08', method: stated, chart: colour-list}
+    Indian Orange|Chalk Color|SH300: {hex: '#F08100', method: stated, chart: colour-list}
+    Italian Warm Ochre|Pigmenti|2056: {hex: '#771F0A', method: item-image, chart: pigmenti, confidence: medium}
+    Ivory|Perla Cream|PC020:
+      hex: '#E3DCD0'
+      method: item-image
+      chart: perla-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#C6BCA3'}
+          - {pos: 0.3, hex: '#DBD3C2'}
+          - {pos: 0.5, hex: '#E3DCD0'}
+          - {pos: 0.7, hex: '#EBE6D8'}
+          - {pos: 0.9, hex: '#FCFAF4'}
+    Jade Green|Chalk Color|SH05L: {hex: '#B4CEBD', method: stated, chart: colour-list}
+    Jade Green|Country Colors|CC710: {hex: '#8EA963', method: stated, chart: colour-list}
+    Jungle|Ink Extreme|IK770: {hex: '#21594A', method: stated, chart: colour-list}
+    Kassel Dark Brown|Pigmenti|8002: {hex: '#130E0D', method: item-image, chart: pigmenti}
+    Lapis Lazuli|Brilli Gel|BG700: {hex: '#075775', method: item-image, chart: brilli-gel, confidence: medium}
+    Lavender|Chalk Color|SH560: {hex: '#AA84A2', method: stated, chart: colour-list}
+    Lavender|Stoffa Soft|FC430: {hex: '#AA84A2', method: stated, chart: colour-list}
+    Lead|Perla Cream|PC090:
+      hex: '#727879'
+      method: item-image
+      chart: perla-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#424546'}
+          - {pos: 0.3, hex: '#5B6062'}
+          - {pos: 0.5, hex: '#727879'}
+          - {pos: 0.7, hex: '#8F9596'}
+          - {pos: 0.9, hex: '#C9CDCD'}
+    Leaf|Country Colors|CC750: {hex: '#556D46', method: stated, chart: colour-list}
+    Leaf|Stoffa Soft|FC720: {hex: '#59754A', method: stated, chart: colour-list}
+    Lemon Chrome Yellow|Pigmenti|2020: {hex: '#FECA03', method: item-image, chart: pigmenti}
+    Light Blue Grey|Chalk Color|SH920: {hex: '#4D7886', method: stated, chart: colour-list}
+    Light Blue Grey|Country Colors|CC920: {hex: '#739FB6', method: stated, chart: colour-list}
+    Light Blue Grey|Ink Extreme|IK930: {hex: '#73A0B6', method: stated, chart: colour-list}
+    Light Blue Grey|Stoffa Soft|FC630: {hex: '#77828E', method: stated, chart: colour-list}
+    Light Blue|Ink Extreme|IK620: {hex: '#00A7E7', method: stated, chart: colour-list}
+    Light Blue|Stoffa Soft|FC610: {hex: '#608CB5', method: stated, chart: colour-list}
+    Light Cream|Stoffa Soft|FC110: {hex: '#EFE3D8', method: stated, chart: colour-list}
+    Light Orange|Ink Extreme|IK310: {hex: '#F69903', method: item-image, chart: ink-extreme}
+    Light Permanent Red|Pigmenti|4066: {hex: '#751113', method: item-image, chart: pigmenti, confidence: medium}
+    Light Pink|Country Colors|CC370: {hex: '#FADFED', method: stated, chart: colour-list}
+    Light Turquoise|Ink Extreme|IK715: {hex: '#2CD4D3', method: item-image, chart: ink-extreme}
+    Light Wisteria|Ink Extreme|IK505: {hex: '#CA85D3', method: item-image, chart: ink-extreme}
+    Light Yellow|Ink Extreme|IK220: {hex: '#EEDC48', method: item-image, chart: ink-extreme}
+    Light|Brilli Gel|BG100: {hex: '#E9EBEB', method: item-image, chart: brilli-gel}
+    Lilac Light|Brilli Gel|BG500: {hex: '#7F6B97', method: item-image, chart: brilli-gel, confidence: medium}
+    Lime|Chalk Color|SH710: {hex: '#B4C959', method: stated, chart: colour-list}
+    Lime|Ink Extreme|IK740: {hex: '#B4C959', method: stated, chart: colour-list}
+    Lime|Stoffa Soft|FC700: {hex: '#B4C959', method: stated, chart: colour-list}
+    Magenta Red|Pigmenti|4034: {hex: '#9D035E', method: item-image, chart: pigmenti, confidence: medium}
+    Magic Strawberry|Brilli Gel|BG420: {hex: '#923265', method: item-image, chart: brilli-gel, confidence: medium}
+    Mahogany|Country Colors|CC850: {hex: '#4D2A00', method: stated, chart: colour-list}
+    Mahogany|Ink Extreme|IK870: {hex: '#8A5640', method: stated, chart: colour-list}
+    Mandarin|Ink Extreme|IK340: {hex: '#EF6924', method: item-image, chart: ink-extreme}
+    Mandarin|Stoffa Soft|FC220: {hex: '#E58E58', method: stated, chart: colour-list}
+    Manganese Violet|Pigmenti|5006: {hex: '#751172', method: item-image, chart: pigmenti, confidence: medium}
+    Mars Black|Pigmenti|9024: {hex: '#101010', method: item-image, chart: pigmenti}
+    Mauve|Chalk Color|SH520: {hex: '#AD9EAA', method: stated, chart: colour-list}
+    Mauve|Ink Extreme|IK540: {hex: '#89328C', method: item-image, chart: ink-extreme}
+    Mauve|Stoffa Soft|FC420: {hex: '#AD9EAA', method: stated, chart: colour-list}
+    Medium Cadmium Red|Pigmenti|4030: {hex: '#C91120', method: item-image, chart: pigmenti, confidence: medium}
+    Medium Cadmium Yellow|Pigmenti|2014: {hex: '#EEB82F', method: item-image, chart: pigmenti, confidence: medium}
+    Milk Chocolate|Country Colors|CC830: {hex: '#844528', method: stated, chart: colour-list}
+    Mink|Metal Color|MT080:
+      hex: '#AD9E94'
+      method: item-image
+      chart: metal-color-2
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#88786C'}
+          - {pos: 0.3, hex: '#9F8F83'}
+          - {pos: 0.5, hex: '#AD9E94'}
+          - {pos: 0.7, hex: '#B6A79C'}
+          - {pos: 0.9, hex: '#BDADA1'}
+    Mint|Ink Extreme|IK745: {hex: '#98DEA1', method: item-image, chart: ink-extreme}
+    Mint|Metal Color|MT110:
+      hex: '#BAC6BD'
+      method: item-image
+      chart: metal-color
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#AEBBB1'}
+          - {pos: 0.3, hex: '#B6C2B9'}
+          - {pos: 0.5, hex: '#BAC6BD'}
+          - {pos: 0.7, hex: '#BEC9C0'}
+          - {pos: 0.9, hex: '#CBD3C9'}
+    Mole|Country Colors|CC170: {hex: '#95685C', method: stated, chart: colour-list}
+    Mou|Stoffa Soft|FC130: {hex: '#CB9960', method: stated, chart: colour-list}
+    Mud|Chalk Color|SH160: {hex: '#7D6963', method: stated, chart: colour-list}
+    Mud|Chalk Spray|CHS160: {hex: '#7D6963', method: stated, chart: colour-list}
+    Mud|Country Colors|CC180: {hex: '#7C756C', method: stated, chart: colour-list}
+    Mud|Stoffa Soft|FC820: {hex: '#7D6963', method: stated, chart: colour-list}
+    Mustard|Chalk Color|SH240: {hex: '#EBCA7A', method: stated, chart: colour-list}
+    Mustard|Ink Extreme|IK820: {hex: '#EABA33', method: stated, chart: colour-list}
+    Natural Dark Green Earth|Pigmenti|7008: {hex: '#1E642F', method: item-image, chart: pigmenti, confidence: medium}
+    Natural Greenish Umber Earth|Pigmenti|8010: {hex: '#44392C', method: item-image, chart: pigmenti, confidence: medium}
+    Natural Sienna Earth|Pigmenti|2010: {hex: '#D38706', method: item-image, chart: pigmenti, confidence: medium}
+    Natural Umber Earth|Pigmenti|8008: {hex: '#3E2413', method: item-image, chart: pigmenti, confidence: medium}
+    Navy Blue|Chalk Color|SH03L: {hex: '#1F598B', method: stated, chart: colour-list}
+    Neon Green|Pigmenti|F018: {hex: '#05DC0A', method: item-image, chart: pigmenti, confidence: medium}
+    Neon Orange|Pigmenti|F008: {hex: '#F94912', method: item-image, chart: pigmenti}
+    Neon Red|Pigmenti|F014: {hex: '#FC2C4E', method: item-image, chart: pigmenti, confidence: medium}
+    Neon Yellow|Pigmenti|F002: {hex: '#E9E501', method: item-image, chart: pigmenti}
+    Night Blue|Country Colors|CC630: {hex: '#00253B', method: stated, chart: colour-list}
+    Night|Ink Extreme|IK680: {hex: '#002F3A', method: stated, chart: colour-list}
+    Old Linen|Chalk Color|SH910: {hex: '#DFDED2', method: stated, chart: colour-list}
+    Old Linen|Chalk Spray|CHS910: {hex: '#DFDED2', method: stated, chart: colour-list}
+    Olive Green|Country Colors|CC730: {hex: '#B1B600', method: stated, chart: colour-list}
+    Olive Green|Ink Extreme|IK780: {hex: '#AFAA00', method: stated, chart: colour-list}
+    Orange|Ink Extreme|IK300: {hex: '#EC6607', method: stated, chart: colour-list}
+    Orange|Sfumotti|SF304: {hex: '#D57758', method: stated, chart: colour-list}
+    Orchid|Country Colors|CC510: {hex: '#865296', method: stated, chart: colour-list}
+    Pale Blue|Chalk Color|SH610: {hex: '#DCEEF1', method: stated, chart: colour-list}
+    Pansy Icecream|Perla Cream|PC500:
+      hex: '#C4AAC4'
+      method: item-image
+      chart: perla-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B88EB0'}
+          - {pos: 0.3, hex: '#BD9FBB'}
+          - {pos: 0.5, hex: '#C4AAC4'}
+          - {pos: 0.7, hex: '#CCB5CD'}
+          - {pos: 0.9, hex: '#DAC2D8'}
+    Paolo Veronese Green|Pigmenti|7030: {hex: '#005546', method: item-image, chart: pigmenti, confidence: medium}
+    Paris Grey|Chalk Color|SH940: {hex: '#D8D6D7', method: stated, chart: colour-list}
+    Payne’s Grey|Country Colors|CC950: {hex: '#211C0C', method: stated, chart: colour-list}
+    Peach Pie|Perla Cream|PC300:
+      hex: '#D5C0B8'
+      method: item-image
+      chart: perla-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#CAA896'}
+          - {pos: 0.3, hex: '#CFB6AB'}
+          - {pos: 0.5, hex: '#D5C0B8'}
+          - {pos: 0.7, hex: '#DDC9C3'}
+          - {pos: 0.9, hex: '#E5D5CD'}
+    Peach|Stoffa Soft|FC210: {hex: '#E2C7B2', method: stated, chart: colour-list}
+    Pearl|Metal Color|MT010:
+      hex: '#CDCCC5'
+      method: item-image
+      chart: metal-color-2
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B2B0A4'}
+          - {pos: 0.3, hex: '#BEBCB0'}
+          - {pos: 0.5, hex: '#CDCCC5'}
+          - {pos: 0.7, hex: '#D9D8D2'}
+          - {pos: 0.9, hex: '#DEDED8'}
+    Pearl|Stoffa Soft|FC010: {hex: '#EFEFEC', method: item-image, chart: stoffa-soft}
+    Periwinkle|Ink Extreme|IK550: {hex: '#5D5290', method: item-image, chart: ink-extreme}
+    Petroleum|Chalk Color|SH02L: {hex: '#719CBF', method: stated, chart: colour-list}
+    Petroleum|Ink Extreme|IK660: {hex: '#307186', method: stated, chart: colour-list}
+    Phthalo Blue|Pigmenti|6038: {hex: '#001849', method: item-image, chart: pigmenti}
+    Pigment Blue C (Indigo)|Pigmenti|6022: {hex: '#061022', method: item-image, chart: pigmenti}
+    Pink Sugar|Perla Cream|PC340:
+      hex: '#D9C3CD'
+      method: item-image
+      chart: perla-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#CBA2AC'}
+          - {pos: 0.3, hex: '#D3B7BF'}
+          - {pos: 0.5, hex: '#D9C3CD'}
+          - {pos: 0.7, hex: '#E2CDD5'}
+          - {pos: 0.9, hex: '#EFE0E2'}
+    Pink|Ink Extreme|IK380: {hex: '#F4B4D2', method: stated, chart: colour-list}
+    Pink|Stoffa Soft|FC410: {hex: '#DAC4D6', method: stated, chart: colour-list}
+    Pistachio|Chalk Color|SH740: {hex: '#BFB78C', method: stated, chart: colour-list}
+    Pistachio|Ink Extreme|IK735: {hex: '#80C503', method: item-image, chart: ink-extreme}
+    Pistachio|Stoffa Soft|FC710: {hex: '#BFB78C', method: stated, chart: colour-list}
+    Platinum|Perla Cream|PC010:
+      hex: '#D3D3D2'
+      method: item-image
+      chart: perla-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B2B2B1'}
+          - {pos: 0.3, hex: '#C7C7C4'}
+          - {pos: 0.5, hex: '#D3D3D2'}
+          - {pos: 0.7, hex: '#DFDFDD'}
+          - {pos: 0.9, hex: '#F8F8F6'}
+    Plumbago Graphite|Pigmenti|9012: {hex: '#282828', method: item-image, chart: pigmenti, confidence: medium}
+    Plum|Chalk Color|SH540: {hex: '#572238', method: stated, chart: colour-list}
+    Plum|Ink Extreme|IK530: {hex: '#61458E', method: stated, chart: colour-list}
+    Pompei Red|Pigmenti|4004: {hex: '#943010', method: item-image, chart: pigmenti, confidence: medium}
+    Powder|Chalk Color|SH930: {hex: '#C7C7C7', method: stated, chart: colour-list}
+    Powder|Stoffa Soft|FC910: {hex: '#C7C7C7', method: stated, chart: colour-list}
+    Primary Black|Pigmenti|PR900: {hex: '#0A0A0A', method: item-image, chart: pigmenti}
+    Primary Blue Cyan|Pigmenti|PR600: {hex: '#00246A', method: item-image, chart: pigmenti}
+    Primary Red Magenta|Pigmenti|PR400: {hex: '#741024', method: item-image, chart: pigmenti, confidence: medium}
+    Primary White|Pigmenti|PR100: {hex: '#E4E4E3', method: item-image, chart: pigmenti}
+    Primary Yellow|Pigmenti|PR200: {hex: '#F9CD06', method: item-image, chart: pigmenti}
+    Pumpkin Bewitched|Brilli Gel|BG300: {hex: '#C17C3A', method: item-image, chart: brilli-gel, confidence: medium}
+    Pumpkin|Country Colors|CC320: {hex: '#AD3527', method: stated, chart: colour-list}
+    Pumpkin|Ink Extreme|IK320: {hex: '#F0855A', method: stated, chart: colour-list}
+    Pumpkin|Stoffa Soft|FC230: {hex: '#C9745B', method: stated, chart: colour-list}
+    Pure Cobalt Blue|Pigmenti|6008: {hex: '#045EC1', method: item-image, chart: pigmenti, confidence: medium}
+    Pure Green Chrome Oxide|Pigmenti|7012: {hex: '#41612D', method: item-image, chart: pigmenti, confidence: medium}
+    Pure Prussian Blue|Pigmenti|6012: {hex: '#020F2D', method: item-image, chart: pigmenti}
+    Pure Ultramarine Blue M|Pigmenti|6018: {hex: '#014AAC', method: item-image, chart: pigmenti, confidence: medium}
+    Queen of Hearts|Brilli Gel|BG440: {hex: '#AB3F34', method: item-image, chart: brilli-gel, confidence: medium}
+    Red Ochre|Pigmenti|4068: {hex: '#762A18', method: item-image, chart: pigmenti, confidence: medium}
+    Red|Ink Extreme|IK420: {hex: '#E53212', method: stated, chart: colour-list}
+    Red|Stoffa Soft|FC400: {hex: '#C0444A', method: stated, chart: colour-list}
+    Reindeer|Stoffa Soft|FC830: {hex: '#B4975E', method: stated, chart: colour-list}
+    River Rock|Country Colors|CC150: {hex: '#C2B9AA', method: stated, chart: colour-list}
+    Rock Grey|Chalk Color|SH950: {hex: '#938B8E', method: stated, chart: colour-list}
+    Rock Grey|Chalk Spray|CHS950: {hex: '#938B8E', method: stated, chart: colour-list}
+    Rock Grey|Country Colors|CC940: {hex: '#575656', method: stated, chart: colour-list}
+    Rock Grey|Stoffa Soft|FC920: {hex: '#938B8E', method: stated, chart: colour-list}
+    Rope|Chalk Color|SH135: {hex: '#C6BCAC', method: stated, chart: colour-list}
+    Rope|Chalk Spray|CHS135: {hex: '#C6BCAC', method: stated, chart: colour-list}
+    Rose Gold|Metal Color|MT100:
+      hex: '#D1BAA8'
+      method: item-image
+      chart: metal-color
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#C8AF97'}
+          - {pos: 0.3, hex: '#CDB69F'}
+          - {pos: 0.5, hex: '#D1BAA8'}
+          - {pos: 0.7, hex: '#D3BDAC'}
+          - {pos: 0.9, hex: '#D5C1B0'}
+    Rose Quartz|Brilli Gel|BG410: {hex: '#673E3F', method: item-image, chart: brilli-gel, confidence: medium}
+    Rose Steel|Perla Cream|PC040:
+      hex: '#DFCFC6'
+      method: item-image
+      chart: perla-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#AD9082'}
+          - {pos: 0.3, hex: '#D1BDB1'}
+          - {pos: 0.5, hex: '#DFCFC6'}
+          - {pos: 0.7, hex: '#EDE2D9'}
+          - {pos: 0.9, hex: '#FDF9F4'}
+    Ruby|Chalk Color|SH450: {hex: '#C0444A', method: stated, chart: colour-list}
+    Rust|Country Colors|CC340: {hex: '#871309', method: stated, chart: colour-list}
+    Rust|Ink Extreme|IK410: {hex: '#D93B2E', method: stated, chart: colour-list}
+    Rutile Titanium|Pigmenti|1032: {hex: '#EBEBEB', method: item-image, chart: pigmenti}
+    Sage Green|Chalk Color|SH770: {hex: '#5E8050', method: stated, chart: colour-list}
+    Salmon|Country Colors|CC360: {hex: '#AF7F72', method: stated, chart: colour-list}
+    Salmon|Ink Extreme|IK440: {hex: '#F39B9B', method: stated, chart: colour-list}
+    Salmon|Stoffa Soft|FC300: {hex: '#AF7F72', method: stated, chart: colour-list}
+    Sand|Chalk Color|SH130: {hex: '#C4AE92', method: stated, chart: colour-list}
+    Sap Green|Pigmenti|7048: {hex: '#0B2312', method: item-image, chart: pigmenti, confidence: medium}
+    Scarab|Brilli Gel|BG780: {hex: '#4F6251', method: item-image, chart: brilli-gel, confidence: medium}
+    Sea Breeze|Brilli Gel|BG620: {hex: '#73AEA2', method: item-image, chart: brilli-gel, confidence: medium}
+    Shade of Copper|Brilli Gel|BG320: {hex: '#70452C', method: item-image, chart: brilli-gel, confidence: medium}
+    Shiny Gold|Brilli Gel|BG210: {hex: '#AD9B66', method: item-image, chart: brilli-gel, confidence: medium}
+    Silver Graphite|Pigmenti|9010: {hex: '#2D2D2D', method: item-image, chart: pigmenti}
+    Silver|Brilli Gel|BG120: {hex: '#C0C0C5', method: item-image, chart: brilli-gel, confidence: medium}
+    Silver|Metal Color|MT020:
+      hex: '#939A99'
+      method: item-image
+      chart: metal-color
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#626462'}
+          - {pos: 0.3, hex: '#757A79'}
+          - {pos: 0.5, hex: '#939A99'}
+          - {pos: 0.7, hex: '#B1B9B9'}
+          - {pos: 0.9, hex: '#C2C9C7'}
+    Silver|Stoffa Soft|FC020: {hex: '#CECFD4', method: item-image, chart: stoffa-soft, confidence: medium}
+    Sky Blue|Pigmenti|F016: {hex: '#059CCB', method: item-image, chart: pigmenti, confidence: medium}
+    Sky|Country Colors|CC600: {hex: '#AFDEF9', method: stated, chart: colour-list}
+    Sky|Ink Extreme|IK630: {hex: '#01A2CA', method: item-image, chart: ink-extreme}
+    Sky|Stoffa Soft|FC600: {hex: '#DCEEF1', method: stated, chart: colour-list}
+    Smoke|Chalk Color|SH960: {hex: '#A7A0A2', method: stated, chart: colour-list}
+    Strawberry Red|Stoffa Soft|FC405: {hex: '#E73363', method: stated, chart: colour-list}
+    Strawberry|Ink Extreme|IK430: {hex: '#E52F5F', method: stated, chart: colour-list}
+    Straw|Country Colors|CC810: {hex: '#C89A68', method: stated, chart: colour-list}
+    Sugar Paper|Country Colors|CC620: {hex: '#3C809D', method: stated, chart: colour-list}
+    Sun Yellow|Country Colors|CC220: {hex: '#FFE192', method: stated, chart: colour-list}
+    Sunflower|Chalk Color|SH200: {hex: '#F9B133', method: stated, chart: colour-list}
+    Sunset Orange|Pigmenti|3012: {hex: '#D53C1D', method: item-image, chart: pigmenti, confidence: medium}
+    Sweet Mint|Perla Cream|PC700:
+      hex: '#BFD7BA'
+      method: item-image
+      chart: perla-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#ABC7A4'}
+          - {pos: 0.3, hex: '#B6D0B1'}
+          - {pos: 0.5, hex: '#BFD7BA'}
+          - {pos: 0.7, hex: '#C8DEC5'}
+          - {pos: 0.9, hex: '#DFECDB'}
+    Terracotta|Sfumotti|SF404: {hex: '#7D6963', method: stated, chart: colour-list}
+    Tiffany|Chalk Color|SH705: {hex: '#A5D5CB', method: stated, chart: colour-list}
+    Tiffany|Ink Extreme|IK700: {hex: '#A5D5CB', method: stated, chart: colour-list}
+    Toffee|Country Colors|CC160: {hex: '#CB9960', method: stated, chart: colour-list}
+    Turquoise|Chalk Color|SH700: {hex: '#0093B1', method: stated, chart: colour-list}
+    Turquoise|Country Colors|CC700: {hex: '#4ABDD1', method: stated, chart: colour-list}
+    Turquoise|Ink Extreme|IK710: {hex: '#009781', method: stated, chart: colour-list}
+    Turquoise|Stoffa Soft|FC690: {hex: '#8EBCA7', method: stated, chart: colour-list}
+    Umbria’s Earth (Brunum)|Pigmenti|8028: {hex: '#73340A', method: item-image, chart: pigmenti, confidence: medium}
+    Van Dyck Brown Oxide|Pigmenti|8016: {hex: '#250A04', method: item-image, chart: pigmenti}
+    Vanilla|Country Colors|CC130: {hex: '#DCCE93', method: stated, chart: colour-list}
+    Vintage Green|Chalk Color|SH720: {hex: '#B5DCD2', method: stated, chart: colour-list}
+    Violet 2R|Pigmenti|5010: {hex: '#37166D', method: item-image, chart: pigmenti, confidence: medium}
+    Violet|Country Colors|CC520: {hex: '#270A42', method: stated, chart: colour-list}
+    Violet|Ink Extreme|IK520: {hex: '#3E3973', method: stated, chart: colour-list}
+    Walnut|Chalk Color|SH860: {hex: '#7F5536', method: stated, chart: colour-list}
+    Warm Yellow|Ink Extreme|IK240: {hex: '#FFE192', method: stated, chart: colour-list}
+    Wheat|Chalk Color|SH170: {hex: '#E1BD6D', method: stated, chart: colour-list}
+    White Sand|Country Colors|CC140: {hex: '#F7F7F7', method: stated, chart: colour-list}
+    Winter Sky|Brilli Gel|BG600: {hex: '#6C98AA', method: item-image, chart: brilli-gel, confidence: medium}
+    Winter Sky|Country Colors|CC610: {hex: '#6CC1ED', method: stated, chart: colour-list}
+    Wisteria|Chalk Color|SH01L: {hex: '#A777B2', method: stated, chart: colour-list}
+    Wisteria|Ink Extreme|IK510: {hex: '#A61580', method: stated, chart: colour-list}
+    Wizard Land|Brilli Gel|BG820: {hex: '#4E3832', method: item-image, chart: brilli-gel, confidence: medium}
+    Woodland|Ink Extreme|IK755: {hex: '#047226', method: item-image, chart: ink-extreme}
+    Yellow Gold|Perla Cream|PC030:
+      hex: '#EBC5A3'
+      method: item-image
+      chart: perla-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#CD9566'}
+          - {pos: 0.3, hex: '#E1B58F'}
+          - {pos: 0.5, hex: '#EBC5A3'}
+          - {pos: 0.7, hex: '#F4D9BC'}
+          - {pos: 0.9, hex: '#FEF3E4'}
+    Yellow|Ink Extreme|IK200: {hex: '#FDC400', method: stated, chart: colour-list}
+    Yellow|Sfumotti|SF202: {hex: '#E8C172', method: stated, chart: colour-list}
+    Yellow|Stoffa Soft|FC200: {hex: '#EFC459', method: stated, chart: colour-list}
+    Zinc|Perla Cream|PC050:
+      hex: '#C2B5A9'
+      method: item-image
+      chart: perla-cream
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#887768'}
+          - {pos: 0.3, hex: '#B0A192'}
+          - {pos: 0.5, hex: '#C2B5A9'}
+          - {pos: 0.7, hex: '#D2C6B9'}
+          - {pos: 0.9, hex: '#F6F1E8'}

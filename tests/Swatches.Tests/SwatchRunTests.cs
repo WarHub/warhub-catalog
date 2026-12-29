@@ -26,7 +26,7 @@ public sealed class SwatchRunTests : IDisposable
         Assert.Equal(0, await shop.Run());
 
         var (key, entry) = Assert.Single(shop.Swatches("acme"));
-        Assert.Equal(("One|Base|A1", Red.Hex, "A1", "grid-image", "cells", Chart, 0, Confidence.High), (key, entry.Hex, entry.Code, entry.Method, entry.Chart, entry.Source, entry.Page, entry.Confidence));
+        Assert.Equal(("One|Base|A1", Red.Hex, "A1", "grid-image", "cells", Chart, 0, (Confidence?)null), (key, entry.Hex, entry.Code, entry.Method, entry.Chart, entry.Source, entry.Page, entry.Confidence));
         Assert.Equal((Convert.ToHexStringLower(SHA256.HashData(shop.Files[Chart])), null), (entry.SourceSha256, entry.Gradient));
         Assert.Contains("Two|Base|A2 is #00783C here and #123456 in the catalog", shop.Log, StringComparison.Ordinal);
         Assert.NotNull(shop.Read("review/swatches/acme-cells.jpg"));
@@ -133,7 +133,7 @@ public sealed class SwatchRunTests : IDisposable
         Assert.Equal(0, await shop.Run());
 
         var (key, entry) = Assert.Single(shop.Swatches("acme"));
-        Assert.Equal(("Tin|Enamel Flat|A1", Green.Hex, "catalog imageUrl", Confidence.High), (key, entry.Hex, entry.Source, entry.Confidence));
+        Assert.Equal(("Tin|Enamel Flat|A1", Green.Hex, null, null), (key, entry.Hex, entry.Source, entry.Confidence));
         Assert.Equal("green green gone page", string.Join(" ", shop.Asked.Select(url => url.Split('/')[^1])));
         Assert.Contains("/tins: 2 pictures read, 1 for paints without a colour, 0 compared", shop.Log, StringComparison.Ordinal);
         Assert.Contains("tins: A4: not a picture (http://maker.test/page)", shop.Log, StringComparison.Ordinal);
@@ -173,6 +173,43 @@ public sealed class SwatchRunTests : IDisposable
         Charts("{id: chips, type: item-image, urlTemplate: 'http://maker.test/{name}.png', region: {}, spellings: {Dissenter: disseneter}}");
         await shop.Run();
         Assert.Equal([(Red.Hex, "http://maker.test/blood-red.png"), (Green.Hex, "http://maker.test/disseneter.png")], shop.Swatches("acme").Values.Select(entry => (entry.Hex!, entry.Source!)));
+    }
+
+    [Fact]
+    public async Task What_is_true_of_a_whole_chart_stands_once_and_a_colour_from_another_file_or_an_unknown_one_keeps_its_word()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "")}", $"name: Two, productCode: A2, {Details("Base", "")}", $"name: Old, productCode: A7, {Details("Base", "#111111")}", $"name: Shop, {Details("Base", "#222222")}",
+            $"name: Half, productCode: A8, {Details("Base", "#333333")}", $"name: Mute, {Details("Base", "#444444")}", $"name: Told, {Details("Base", "#555555")}");
+        Earlier("Old|Base|A7: {hex: '#111111', method: grid-image, chart: cells, page: 3, confidence: medium}", "Half|Base|A8: {hex: '#333333', method: grid-image, chart: cells, source: 'http://maker.test/2024'}",
+            "Mute|Base|: {hex: '#444444', method: item-image, chart: mixed}", "Told|Base|: {hex: '#555555', method: item-image, chart: mixed, source: 'http://maker.test/told', sourceSha256: def}", "Shop|Base|: {hex: '#222222', code: S1, method: stated, chart: list}");
+        shop.Write("paints/swatches/acme.yaml", shop.Read("paints/swatches/acme.yaml") + "  charts: {cells: {source: 'http://maker.test/2025', sourceSha256: abc}}\n");
+        Charts($"{{id: cells, {TwoCells}, codes: {{prefix: A, start: 1, maxCount: 2}}}}");
+        foreach (var _ in (int[])[1, 2])
+        {
+            await shop.Run();
+            var file = shop.Read("paints/swatches/acme.yaml")!;
+            Assert.Equal($$"""
+                acme:
+                  charts:
+                    cells: {source: {{Chart}}, sourceSha256: {{Convert.ToHexStringLower(SHA256.HashData(shop.Files[Chart]))}}}
+                  colours:
+                    Half|Base|A8: {hex: '#333333', method: grid-image, chart: cells, source: http://maker.test/2024}
+                    Mute|Base|: {hex: '#444444', method: item-image, chart: mixed}
+                    Old|Base|A7:
+                      hex: '#111111'
+                      method: grid-image
+                      chart: cells
+                      source: http://maker.test/2025
+                      sourceSha256: abc
+                      page: 3
+                      confidence: medium
+                    One|Base|A1: {hex: '{{Red.Hex}}', method: grid-image, chart: cells, page: 0}
+                    Shop|Base|: {hex: '#222222', code: S1, method: stated, chart: list}
+                    Told|Base|: {hex: '#555555', method: item-image, chart: mixed, source: http://maker.test/told, sourceSha256: def}
+                    Two|Base|A2: {hex: '#00783C', method: grid-image, chart: cells, page: 0}
+
+                """.ReplaceLineEndings("\n"), file[file.IndexOf("acme:", StringComparison.Ordinal)..]);
+        }
     }
 
     [Fact]
@@ -255,7 +292,7 @@ public sealed class SwatchRunTests : IDisposable
         Charts("{id: list, type: stated, source: mfr-acme}");
         Assert.Equal(0, await shop.Run(offline: true));
         var (key, entry) = Assert.Single(shop.Swatches("acme"));
-        Assert.Equal(("One|Base|A1", "#AABBCC", "http://maker.test/1", "stated", Confidence.High), (key, entry.Hex, entry.Source, entry.Method, entry.Confidence));
+        Assert.Equal(("One|Base|A1", "#AABBCC", null, "stated"), (key, entry.Hex, entry.Source, entry.Method));
         Assert.Contains("1 readings not usable" + Environment.NewLine + "  list: A3 is no paint of the catalog", shop.Log, StringComparison.Ordinal);
     }
 
@@ -275,7 +312,7 @@ public sealed class SwatchRunTests : IDisposable
         Charts("{id: list, type: stated, source: acme-list}");
         Assert.Equal(0, await shop.Run(offline: true));
         var (key, entry) = Assert.Single(shop.Swatches("acme"));
-        Assert.Equal(("One|Tins|1", "#AABBCC", "T1", "http://maker.test/list", "stated"), (key, entry.Hex, entry.Code, entry.Source, entry.Method));
+        Assert.Equal(("One|Tins|1", "#AABBCC", "T1", null, "stated"), (key, entry.Hex, entry.Code, entry.Source, entry.Method));
         Assert.Contains("  list: Gone|Tins|T3 is no paint of the catalog", shop.Log, StringComparison.Ordinal);
     }
 
@@ -412,7 +449,7 @@ public sealed class SwatchRunTests : IDisposable
 
     private void Charts(params string[] charts) => shop.Write("paints/swatch-sources.yaml", $"acme: {{charts: [{string.Join(", ", charts)}]}}\n");
 
-    private void Earlier(params string[] entries) => shop.Write("paints/swatches/acme.yaml", "acme:\n" + string.Concat(entries.Select(entry => $"  {entry}\n")));
+    private void Earlier(params string[] entries) => shop.Write("paints/swatches/acme.yaml", "acme:\n  colours:\n" + string.Concat(entries.Select(entry => $"    {entry}\n")));
 
     private void AddPictures()
     {

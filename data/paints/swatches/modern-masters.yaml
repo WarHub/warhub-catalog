@@ -5,1703 +5,916 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 modern-masters:
-  Aged Nickel|Exterior Metallic Paint|337162:
-    hex: '#7C6F5D'
-    code: '337162'
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#5D5242'
-        - pos: 0.3
-          hex: '#716553'
-        - pos: 0.5
-          hex: '#7C6F5D'
-        - pos: 0.7
-          hex: '#867967'
-        - pos: 0.9
-          hex: '#A29582'
-  Amethyst|Metallic Paint Collection|ME798:
-    hex: '#503C5C'
-    code: ME798
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#2E1836'
-        - pos: 0.3
-          hex: '#3F2B4A'
-        - pos: 0.5
-          hex: '#503C5C'
-        - pos: 0.7
-          hex: '#5D496C'
-        - pos: 0.9
-          hex: '#6F597E'
-  Antique Bronze|Metallic Paint Collection|ME204:
-    hex: '#80593D'
-    code: ME204
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#59371F'
-        - pos: 0.3
-          hex: '#714C31'
-        - pos: 0.5
-          hex: '#80593D'
-        - pos: 0.7
-          hex: '#8F674A'
-        - pos: 0.9
-          hex: '#B48C6E'
-  Azo Yellow Medium|JWR Artist's Acrylics|109:
-    hex: '#FDDB06'
-    code: '109'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Black Cherry|Metallic Paint Collection|ME704:
-    hex: '#733E43'
-    code: ME704
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#462225'
-        - pos: 0.3
-          hex: '#633337'
-        - pos: 0.5
-          hex: '#733E43'
-        - pos: 0.7
-          hex: '#824B51'
-        - pos: 0.9
-          hex: '#A36B71'
-  Black Pearl|Metallic Paint Collection|ME700:
-    hex: '#2D3234'
-    code: ME700
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#121719'
-        - pos: 0.3
-          hex: '#212628'
-        - pos: 0.5
-          hex: '#2D3234'
-        - pos: 0.7
-          hex: '#363B3E'
-        - pos: 0.9
-          hex: '#3F4648'
-  Black Sapphire|Metallic Paint Collection|ME792:
-    hex: '#1F232F'
-    code: ME792
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#020511'
-        - pos: 0.3
-          hex: '#121622'
-        - pos: 0.5
-          hex: '#1F232F'
-        - pos: 0.7
-          hex: '#282C3B'
-        - pos: 0.9
-          hex: '#303545'
-  Blackened Bronze|Metallic Paint Collection|ME238:
-    hex: '#847154'
-    code: ME238
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#594934'
-        - pos: 0.3
-          hex: '#776549'
-        - pos: 0.5
-          hex: '#847154'
-        - pos: 0.7
-          hex: '#8E7C5E'
-        - pos: 0.9
-          hex: '#AB9A7D'
-  Brass Monkey|Exterior Metallic Paint|337165:
-    hex: '#9B7E4A'
-    code: '337165'
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#695335'
-        - pos: 0.3
-          hex: '#8D7140'
-        - pos: 0.5
-          hex: '#9B7E4A'
-        - pos: 0.7
-          hex: '#A68953'
-        - pos: 0.9
-          hex: '#BDA169'
-  Brass|Metallic Paint Collection|ME289:
-    hex: '#9B7E4A'
-    code: ME289
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#695335'
-        - pos: 0.3
-          hex: '#8D7140'
-        - pos: 0.5
-          hex: '#9B7E4A'
-        - pos: 0.7
-          hex: '#A68953'
-        - pos: 0.9
-          hex: '#BDA169'
-  Bright Green|Wildfire Visible Fluorescent Paint|WF143:
-    hex: '#2CC920'
-    code: WF143
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Bright Orange|Wildfire Visible Fluorescent Paint|WF140:
-    hex: '#FD4120'
-    code: WF140
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Bright Red|Wildfire Visible Fluorescent Paint|WF141:
-    hex: '#FB2B2F'
-    code: WF141
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Brilliant Yellow|Wildfire Visible Fluorescent Paint|WF144:
-    hex: '#DFE23E'
-    code: WF144
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Burnt Orange|Metallic Paint Collection|ME702:
-    hex: '#ED7E37'
-    code: ME702
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#C5520C'
-        - pos: 0.3
-          hex: '#E46F27'
-        - pos: 0.5
-          hex: '#ED7E37'
-        - pos: 0.7
-          hex: '#F48E4A'
-        - pos: 0.9
-          hex: '#FFB682'
-  Burnt Sienna|JWR Artist's Acrylics|105:
-    hex: '#6C2C1B'
-    code: '105'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Burnt Sienna|Theme Paint|TP10424:
-    hex: '#5B4036'
-    code: TP10424
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Burnt Umber|JWR Artist's Acrylics|104:
-    hex: '#43362B'
-    code: '104'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Burnt Umber|Theme Paint|TP10425:
-    hex: '#41332C'
-    code: TP10425
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Cadmium Orange Medium Hue|JWR Artist's Acrylics|213:
-    hex: '#F15E3A'
-    code: '213'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/aa
-    confidence: high
-  Café Bronze|Exterior Metallic Paint|337169:
-    hex: '#725D4F'
-    code: '337169'
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#4A3830'
-        - pos: 0.3
-          hex: '#624E41'
-        - pos: 0.5
-          hex: '#725D4F'
-        - pos: 0.7
-          hex: '#806A5C'
-        - pos: 0.9
-          hex: '#A18D7D'
-  Calbizol Violet|JWR Artist's Acrylics|121:
-    hex: '#3A3049'
-    code: '121'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Carbon Black|JWR Artist's Acrylics|211:
-    hex: '#11150E'
-    code: '211'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Carbon Black|Theme Paint|TP10426:
-    hex: '#343335'
-    code: TP10426
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Champagne|Metallic Paint Collection|ME206:
-    hex: '#C3B89B'
-    code: ME206
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A69571'
-        - pos: 0.3
-          hex: '#BAAD8F'
-        - pos: 0.5
-          hex: '#C3B89B'
-        - pos: 0.7
-          hex: '#CCC1A6'
-        - pos: 0.9
-          hex: '#DED5C0'
-  Chocolate Shimmer|Exterior Metallic Paint|337163:
-    hex: '#5F4F47'
-    code: '337163'
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#3B2F2B'
-        - pos: 0.3
-          hex: '#51423C'
-        - pos: 0.5
-          hex: '#5F4F47'
-        - pos: 0.7
-          hex: '#6C5B53'
-        - pos: 0.9
-          hex: '#8C7C73'
-  Cinnamon Sparkle|Exterior Metallic Paint|337167:
-    hex: '#AA7962'
-    code: '337167'
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#855340'
-        - pos: 0.3
-          hex: '#9F6B54'
-        - pos: 0.5
-          hex: '#AA7962'
-        - pos: 0.7
-          hex: '#B68972'
-        - pos: 0.9
-          hex: '#D1AF9D'
-  Cobalt Blue Medium Hue|JWR Artist's Acrylics|:
-    hex: '#34437C'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Cool Mint|Metallic Paint Collection|ME793:
-    hex: '#CBDEBE'
-    code: ME793
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#98B391'
-        - pos: 0.3
-          hex: '#B5CBA8'
-        - pos: 0.5
-          hex: '#CBDEBE'
-        - pos: 0.7
-          hex: '#D8EAD0'
-        - pos: 0.9
-          hex: '#E2EFD3'
-  Copper Penny|Metallic Paint Collection|ME579:
-    hex: '#C59288'
-    code: ME579
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#855246'
-        - pos: 0.3
-          hex: '#B07A6F'
-        - pos: 0.5
-          hex: '#C59288'
-        - pos: 0.7
-          hex: '#D8A59D'
-        - pos: 0.9
-          hex: '#F1C4C0'
-  Copper|Metallic Paint Collection|ME195:
-    hex: '#C7785F'
-    code: ME195
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#994A35'
-        - pos: 0.3
-          hex: '#B96A51'
-        - pos: 0.5
-          hex: '#C7785F'
-        - pos: 0.7
-          hex: '#D3846C'
-        - pos: 0.9
-          hex: '#EFA692'
-  Deep Blue|Wildfire Visible Fluorescent Paint|WF146:
-    hex: '#2953DE'
-    code: WF146
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Deep Violet|Wildfire Visible Fluorescent Paint|WF139:
-    hex: '#523D74'
-    code: WF139
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Deep Yellow|Wildfire Visible Fluorescent Paint|WF145:
-    hex: '#F9AE39'
-    code: WF145
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Dome Gold|Exterior Metallic Paint|337164:
-    hex: '#CBA65B'
-    code: '337164'
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#9F7836'
-        - pos: 0.3
-          hex: '#BC964C'
-        - pos: 0.5
-          hex: '#CBA65B'
-        - pos: 0.7
-          hex: '#D8B569'
-        - pos: 0.9
-          hex: '#EBCA84'
-  Emerald|Metallic Paint Collection|ME796:
-    hex: '#181F13'
-    code: ME796
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#000100'
-        - pos: 0.3
-          hex: '#0A1205'
-        - pos: 0.5
-          hex: '#181F13'
-        - pos: 0.7
-          hex: '#232A1E'
-        - pos: 0.9
-          hex: '#30392B'
-  Excalibur|Exterior Metallic Paint|337158:
-    hex: '#BFC1CA'
-    code: '337158'
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#8D8F94'
-        - pos: 0.3
-          hex: '#AAADB5'
-        - pos: 0.5
-          hex: '#BFC1CA'
-        - pos: 0.7
-          hex: '#CED1DA'
-        - pos: 0.9
-          hex: '#E2E4ED'
-  Fawn Bronze|Exterior Metallic Paint|337168:
-    hex: '#936A49'
-    code: '337168'
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#694427'
-        - pos: 0.3
-          hex: '#845C3C'
-        - pos: 0.5
-          hex: '#936A49'
-        - pos: 0.7
-          hex: '#A17A58'
-        - pos: 0.9
-          hex: '#C29F80'
-  Fire Orange|Theme Paint|TP10428:
-    hex: '#D34229'
-    code: TP10428
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Flash Blue|Metallic Paint Collection|ME657:
-    hex: '#CDCBCB'
-    code: ME657
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#AFA48E'
-        - pos: 0.3
-          hex: '#C1C0BD'
-        - pos: 0.5
-          hex: '#CDCBCB'
-        - pos: 0.7
-          hex: '#D7D5D5'
-        - pos: 0.9
-          hex: '#E2DFE0'
-  Flash Copper|Metallic Paint Collection|ME656:
-    hex: '#DACFCB'
-    code: ME656
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#BBB2AE'
-        - pos: 0.3
-          hex: '#CFC5C0'
-        - pos: 0.5
-          hex: '#DACFCB'
-        - pos: 0.7
-          hex: '#E0D7D3'
-        - pos: 0.9
-          hex: '#E9DEDB'
-  Flash Gold|Metallic Paint Collection|ME164:
-    hex: '#E4E3C5'
-    code: ME164
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#D8D7AE'
-        - pos: 0.3
-          hex: '#E0E0C0'
-        - pos: 0.5
-          hex: '#E4E3C5'
-        - pos: 0.7
-          hex: '#E7E6C9'
-        - pos: 0.9
-          hex: '#EFEDD1'
-  Glacier Blue|Metallic Paint Collection|ME791:
-    hex: '#68BDB7'
-    code: ME791
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#0A8A80'
-        - pos: 0.3
-          hex: '#47A69E'
-        - pos: 0.5
-          hex: '#68BDB7'
-        - pos: 0.7
-          hex: '#7CCCC7'
-        - pos: 0.9
-          hex: '#98D6D2'
-  Gold Rush|Metallic Paint Collection|ME658:
-    hex: '#C7A57D'
-    code: ME658
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#926D40'
-        - pos: 0.3
-          hex: '#B28F65'
-        - pos: 0.5
-          hex: '#C7A57D'
-        - pos: 0.7
-          hex: '#DBBC94'
-        - pos: 0.9
-          hex: '#F8DDB9'
-  Graphite Gray|JWR Artist's Acrylics|188:
-    hex: '#3D424E'
-    code: '188'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Gray Velvet|Exterior Metallic Paint|337161:
-    hex: '#747477'
-    code: '337161'
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#4C484B'
-        - pos: 0.3
-          hex: '#666569'
-        - pos: 0.5
-          hex: '#747477'
-        - pos: 0.7
-          hex: '#828386'
-        - pos: 0.9
-          hex: '#A9ACB0'
-  Green Apple|Metallic Paint Collection|ME706:
-    hex: '#7D9E3B'
-    code: ME706
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#5B7527'
-        - pos: 0.3
-          hex: '#719032'
-        - pos: 0.5
-          hex: '#7D9E3B'
-        - pos: 0.7
-          hex: '#89AB44'
-        - pos: 0.9
-          hex: '#A1C15F'
-  Ground Coffee|Metallic Paint Collection|ME525:
-    hex: '#5F4F47'
-    code: ME525
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#3B2F2B'
-        - pos: 0.3
-          hex: '#51423C'
-        - pos: 0.5
-          hex: '#5F4F47'
-        - pos: 0.7
-          hex: '#6B5B53'
-        - pos: 0.9
-          hex: '#8C7C73'
-  Hansa Yellow|JWR Artist's Acrylics|110:
-    hex: '#FAE318'
-    code: '110'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Hansa Yellow|Theme Paint|TP10442:
-    hex: '#E7D63B'
-    code: TP10442
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Hi-Hide White|Theme Paint|TP10453:
-    hex: '#FAFDFF'
-    code: TP10453
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Hot Pink|Wildfire Visible Fluorescent Paint|WF142:
-    hex: '#F9428B'
-    code: WF142
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Iridescent Gold|Metallic Paint Collection|ME194:
-    hex: '#F5D854'
-    code: ME194
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#E6BD12'
-        - pos: 0.3
-          hex: '#EFD043'
-        - pos: 0.5
-          hex: '#F5D854'
-        - pos: 0.7
-          hex: '#FADF64'
-        - pos: 0.9
-          hex: '#FFEF91'
-  Lilac|Metallic Paint Collection|ME427:
-    hex: '#9D839C'
-    code: ME427
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#6D516E'
-        - pos: 0.3
-          hex: '#8E748E'
-        - pos: 0.5
-          hex: '#9D839C'
-        - pos: 0.7
-          hex: '#AC93AB'
-        - pos: 0.9
-          hex: '#CEBACE'
-  Magenta|Theme Paint|TP10429:
-    hex: '#4E262F'
-    code: TP10429
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Magenta|Wildfire Visible Fluorescent Paint|WF147:
-    hex: '#CA1254'
-    code: WF147
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Manganese Blue Hue|JWR Artist's Acrylics|180:
-    hex: '#235197'
-    code: '180'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Medium Green|Theme Paint|TP10430:
-    hex: '#335941'
-    code: TP10430
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Medium Yellow|Theme Paint|TP10431:
-    hex: '#D6693C'
-    code: TP10431
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Mineral Orange|JWR Artist's Acrylics|111:
-    hex: '#EE4A23'
-    code: '111'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Moss Yellow|Theme Paint|TP10432:
-    hex: '#E4B91A'
-    code: TP10432
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Mystical Green|Metallic Paint Collection|ME434:
-    hex: '#608A6F'
-    code: ME434
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#3C5F4F'
-        - pos: 0.3
-          hex: '#547D64'
-        - pos: 0.5
-          hex: '#608A6F'
-        - pos: 0.7
-          hex: '#6D977A'
-        - pos: 0.9
-          hex: '#88B394'
-  Naphthol Red Light|JWR Artist's Acrylics|116:
-    hex: '#E02925'
-    code: '116'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Nickel|Metallic Paint Collection|ME708:
-    hex: '#8A7D6A'
-    code: ME708
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#6B5F4E'
-        - pos: 0.3
-          hex: '#7F7360'
-        - pos: 0.5
-          hex: '#8A7D6A'
-        - pos: 0.7
-          hex: '#948875'
-        - pos: 0.9
-          hex: '#AEA290'
-  Olive Green|JWR Artist's Acrylics|138:
-    hex: '#4C5A34'
-    code: '138'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Olympic Gold|Metallic Paint Collection|ME659:
-    hex: '#CBA65B'
-    code: ME659
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#9F7836'
-        - pos: 0.3
-          hex: '#BC964C'
-        - pos: 0.5
-          hex: '#CBA65B'
-        - pos: 0.7
-          hex: '#D8B469'
-        - pos: 0.9
-          hex: '#EBCA84'
-  Optical White|Wildfire Visible Fluorescent Paint|WF191:
-    hex: '#DEDED5'
-    code: WF191
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Organic Orange|JWR Artist's Acrylics|112:
-    hex: '#EE3F2A'
-    code: '112'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Organic Red|JWR Artist's Acrylics|118:
-    hex: '#D71E25'
-    code: '118'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Organic Yellow|JWR Artist's Acrylics|108:
-    hex: '#FAAB18'
-    code: '108'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Oxidizing Bronze Paint|Metal Effects|ME396:
-    hex: '#493630'
-    code: ME396
-    method: item-image
-    chart: metal-effects
-    source: catalog imageUrl
-    confidence: high
-  Oxidizing Copper Paint|Metal Effects|ME149:
-    hex: '#CE7B64'
-    code: ME149
-    method: item-image
-    chart: metal-effects
-    source: catalog imageUrl
-    confidence: medium
-  Oxidizing Iron Paint|Metal Effects|ME208:
-    hex: '#393433'
-    code: ME208
-    method: item-image
-    chart: metal-effects
-    source: catalog imageUrl
-    confidence: medium
-  Oyster|Metallic Paint Collection|ME705:
-    hex: '#CEC1A9'
-    code: ME705
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#B9A98C'
-        - pos: 0.3
-          hex: '#C7BAA1'
-        - pos: 0.5
-          hex: '#CEC1A9'
-        - pos: 0.7
-          hex: '#D5C9B2'
-        - pos: 0.9
-          hex: '#EDE2CE'
-  Pale Gold|Metallic Paint Collection|ME200:
-    hex: '#C0A87A'
-    code: ME200
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A5854E'
-        - pos: 0.3
-          hex: '#B79E6F'
-        - pos: 0.5
-          hex: '#C0A87A'
-        - pos: 0.7
-          hex: '#CBB588'
-        - pos: 0.9
-          hex: '#EBD8B1'
-  Pearl White|Metallic Paint Collection|ME196:
-    hex: '#EAECEA'
-    code: ME196
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: high
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#DCDCDA'
-        - pos: 0.3
-          hex: '#E5E6E5'
-        - pos: 0.5
-          hex: '#EAECEA'
-        - pos: 0.7
-          hex: '#EFF1F0'
-        - pos: 0.9
-          hex: '#F9FAFA'
-  Permanent Medium Green|JWR Artist's Acrylics|129:
-    hex: '#006A35'
-    code: '129'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Permanent Red|Theme Paint|TP10433:
-    hex: '#6E1D1A'
-    code: TP10433
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Pewter|Metallic Paint Collection|ME209:
-    hex: '#787477'
-    code: ME209
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#50484B'
-        - pos: 0.3
-          hex: '#6A6568'
-        - pos: 0.5
-          hex: '#787477'
-        - pos: 0.7
-          hex: '#868386'
-        - pos: 0.9
-          hex: '#ADACB0'
-  Pharaoh's Gold|Metallic Paint Collection|ME660:
-    hex: '#DFC060'
-    code: ME660
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#B7943F'
-        - pos: 0.3
-          hex: '#D2B254'
-        - pos: 0.5
-          hex: '#DFC060'
-        - pos: 0.7
-          hex: '#E9CC69'
-        - pos: 0.9
-          hex: '#F5DA7B'
-  Pink Topaz|Metallic Paint Collection|ME797:
-    hex: '#C1557A'
-    code: ME797
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#8B3B58'
-        - pos: 0.3
-          hex: '#A8496A'
-        - pos: 0.5
-          hex: '#C1557A'
-        - pos: 0.7
-          hex: '#D15E84'
-        - pos: 0.9
-          hex: '#DE658C'
-  Platinum|Metallic Paint Collection|ME591:
-    hex: '#BFC1CA'
-    code: ME591
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#8D8F94'
-        - pos: 0.3
-          hex: '#AAADB5'
-        - pos: 0.5
-          hex: '#BFC1CA'
-        - pos: 0.7
-          hex: '#CED1DA'
-        - pos: 0.9
-          hex: '#E2E4ED'
-  Quinacridone Magenta|JWR Artist's Acrylics|119:
-    hex: '#951F24'
-    code: '119'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Raw Sienna|JWR Artist's Acrylics|106:
-    hex: '#AC5233'
-    code: '106'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Raw Sienna|Theme Paint|TP10436:
-    hex: '#805B28'
-    code: TP10436
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Raw Umber|JWR Artist's Acrylics|103:
-    hex: '#3B3A2F'
-    code: '103'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Raw Umber|Theme Paint|TP10435:
-    hex: '#393533'
-    code: TP10435
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Restoration Nickel|Exterior Metallic Paint|337160:
-    hex: '#C5BFBB'
-    code: '337160'
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A79F98'
-        - pos: 0.3
-          hex: '#BBB6B1'
-        - pos: 0.5
-          hex: '#C5BFBB'
-        - pos: 0.7
-          hex: '#CCC7C4'
-        - pos: 0.9
-          hex: '#DDD9D6'
-  Rich Gold|Metallic Paint Collection|ME701:
-    hex: '#D8B24E'
-    code: ME701
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#AB8129'
-        - pos: 0.3
-          hex: '#C9A03E'
-        - pos: 0.5
-          hex: '#D8B24E'
-        - pos: 0.7
-          hex: '#E5C05C'
-        - pos: 0.9
-          hex: '#F7D476'
-  Rose Gold|Metallic Paint Collection|ME790:
-    hex: '#B18D7E'
-    code: ME790
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#755C52'
-        - pos: 0.3
-          hex: '#947367'
-        - pos: 0.5
-          hex: '#B18D7E'
-        - pos: 0.7
-          hex: '#C9A494'
-        - pos: 0.9
-          hex: '#DCB2A0'
-  Rose Quartz|Metallic Paint Collection|ME794:
-    hex: '#C7B4B4'
-    code: ME794
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#827275'
-        - pos: 0.3
-          hex: '#A99698'
-        - pos: 0.5
-          hex: '#C7B4B4'
-        - pos: 0.7
-          hex: '#D8C5C4'
-        - pos: 0.9
-          hex: '#E4D1CE'
-  Rose|Metallic Paint Collection|ME246:
-    hex: '#D3BCBF'
-    code: ME246
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A5868B'
-        - pos: 0.3
-          hex: '#C2A9AD'
-        - pos: 0.5
-          hex: '#D3BCBF'
-        - pos: 0.7
-          hex: '#E4CFD1'
-        - pos: 0.9
-          hex: '#FDF1F4'
-  Ruby|Metallic Paint Collection|ME795:
-    hex: '#850109'
-    code: ME795
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#580000'
-        - pos: 0.3
-          hex: '#6E0000'
-        - pos: 0.5
-          hex: '#850109'
-        - pos: 0.7
-          hex: '#990520'
-        - pos: 0.9
-          hex: '#AF101B'
-  Sapphire|Metallic Paint Collection|ME655:
-    hex: '#4C7D9E'
-    code: ME655
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#264356'
-        - pos: 0.3
-          hex: '#3A6684'
-        - pos: 0.5
-          hex: '#4C7D9E'
-        - pos: 0.7
-          hex: '#5E8FB2'
-        - pos: 0.9
-          hex: '#81AFD1'
-  Sashay Red|Metallic Paint Collection|ME513:
-    hex: '#B6303E'
-    code: ME513
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A2212F'
-        - pos: 0.3
-          hex: '#AF2B38'
-        - pos: 0.5
-          hex: '#B6303E'
-        - pos: 0.7
-          hex: '#BE3946'
-        - pos: 0.9
-          hex: '#D35562'
-  Shimmering Sky|Metallic Paint Collection|ME514:
-    hex: '#98A4B6'
-    code: ME514
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#748199'
-        - pos: 0.3
-          hex: '#8D9AAC'
-        - pos: 0.5
-          hex: '#98A4B6'
-        - pos: 0.7
-          hex: '#A3B0C1'
-        - pos: 0.9
-          hex: '#BECADA'
-  Silver|Metallic Paint Collection|ME150:
-    hex: '#C1C3C1'
-    code: ME150
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#9B9C9B'
-        - pos: 0.3
-          hex: '#B3B5B3'
-        - pos: 0.5
-          hex: '#C1C3C1'
-        - pos: 0.7
-          hex: '#CFD0CF'
-        - pos: 0.9
-          hex: '#EBECEC'
-  Smoke|Metallic Paint Collection|ME243:
-    hex: '#6B6450'
-    code: ME243
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#40392B'
-        - pos: 0.3
-          hex: '#5B5341'
-        - pos: 0.5
-          hex: '#6B6450'
-        - pos: 0.7
-          hex: '#7B745F'
-        - pos: 0.9
-          hex: '#9A9683'
-  Snowflake|Metallic Paint Collection|ME707:
-    hex: '#EDE9DD'
-    code: ME707
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#D4CDB7'
-        - pos: 0.3
-          hex: '#E6E1D4'
-        - pos: 0.5
-          hex: '#EDE9DD'
-        - pos: 0.7
-          hex: '#F5F1E6'
-        - pos: 0.9
-          hex: '#FEFBF4'
-  Stainless Steel|Exterior Metallic Paint|337159:
-    hex: '#CAC5B6'
-    code: '337159'
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#AFA691'
-        - pos: 0.3
-          hex: '#C2BBAB'
-        - pos: 0.5
-          hex: '#CAC5B6'
-        - pos: 0.7
-          hex: '#D2CCBF'
-        - pos: 0.9
-          hex: '#E1DDD3'
-  Statuary Bronze|Metallic Paint Collection|ME190:
-    hex: '#675043'
-    code: ME190
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#49352B'
-        - pos: 0.3
-          hex: '#5D463A'
-        - pos: 0.5
-          hex: '#675043'
-        - pos: 0.7
-          hex: '#725A4D'
-        - pos: 0.9
-          hex: '#8E7669'
-  Steel Gray|Metallic Paint Collection|ME244:
-    hex: '#73737A'
-    code: ME244
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#4B494E'
-        - pos: 0.3
-          hex: '#65656B'
-        - pos: 0.5
-          hex: '#73737A'
-        - pos: 0.7
-          hex: '#808289'
-        - pos: 0.9
-          hex: '#A7ABB2'
-  Teal|Metallic Paint Collection|ME249:
-    hex: '#81A28F'
-    code: ME249
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#527763'
-        - pos: 0.3
-          hex: '#70927E'
-        - pos: 0.5
-          hex: '#81A28F'
-        - pos: 0.7
-          hex: '#95B3A1'
-        - pos: 0.9
-          hex: '#BDD4C7'
-  Tequila Gold|Metallic Paint Collection|ME661:
-    hex: '#C07B3F'
-    code: ME661
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#884817'
-        - pos: 0.3
-          hex: '#AC652B'
-        - pos: 0.5
-          hex: '#C07B3F'
-        - pos: 0.7
-          hex: '#D49154'
-        - pos: 0.9
-          hex: '#F4B886'
-  Thalo Blue|JWR Artist's Acrylics|122:
-    hex: '#282946'
-    code: '122'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Thalo Blue|Theme Paint|TP10437:
-    hex: '#2C2D3C'
-    code: TP10437
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Thalo Green|JWR Artist's Acrylics|127:
-    hex: '#333D3E'
-    code: '127'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/aa
-    confidence: high
-  Thalo Green|Theme Paint|TP10438:
-    hex: '#143B36'
-    code: TP10438
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Titanium White|JWR Artist's Acrylics|101:
-    hex: '#F2F2EC'
-    code: '101'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/aa
-    confidence: high
-  Transparent Black Oxide|Theme Paint|TP10481:
-    hex: '#5B4037'
-    code: TP10481
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Transparent Carbon Black|Theme Paint|TP10495:
-    hex: '#404042'
-    code: TP10495
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Transparent Red Oxide|Theme Paint|TP10483:
-    hex: '#9B5A46'
-    code: TP10483
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Transparent Yellow Oxide|Theme Paint|TP10482:
-    hex: '#DF7C29'
-    code: TP10482
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Treasure Gold|Exterior Metallic Paint|337166:
-    hex: '#BDA576'
-    code: '337166'
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A2814A'
-        - pos: 0.3
-          hex: '#B49A6B'
-        - pos: 0.5
-          hex: '#BDA576'
-        - pos: 0.7
-          hex: '#C9B284'
-        - pos: 0.9
-          hex: '#EAD6AF'
-  Ultramarine Blue|JWR Artist's Acrylics|123:
-    hex: '#2B3494'
-    code: '123'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
-  Ultramarine Blue|Theme Paint|TP10499:
-    hex: '#2B2B60'
-    code: TP10499
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Venetian Blue|Metallic Paint Collection|ME429:
-    hex: '#3E5C98'
-    code: ME429
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#2A3D6B'
-        - pos: 0.3
-          hex: '#344F89'
-        - pos: 0.5
-          hex: '#3E5C98'
-        - pos: 0.7
-          hex: '#4869A8'
-        - pos: 0.9
-          hex: '#6D93CD'
-  Violet|Theme Paint|TP10440:
-    hex: '#332B4B'
-    code: TP10440
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/tp
-    confidence: high
-  Warm Silver|Metallic Paint Collection|ME221:
-    hex: '#D1BFAF'
-    code: ME221
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-    gradient:
-      axis: horizontal
-      shows: sheen
-      stops:
-        - pos: 0.1
-          hex: '#A38875'
-        - pos: 0.3
-          hex: '#C2AC9C'
-        - pos: 0.5
-          hex: '#D1BFAF'
-        - pos: 0.7
-          hex: '#E0D2C3'
-        - pos: 0.9
-          hex: '#F7F3E9'
-  Warm Tone Primer|Metallic Paint Primer|337171:
-    hex: '#E1D0C1'
-    code: '337171'
-    method: item-image
-    chart: mouldings
-    source: catalog imageUrl
-    confidence: medium
-  Yellow Ochre|JWR Artist's Acrylics|107:
-    hex: '#D49432'
-    code: '107'
-    method: stated
-    chart: colour-list
-    source: https://www.modernmasters.com/landing/professionals/brands/mpc
-    confidence: high
+  colours:
+    Aged Nickel|Exterior Metallic Paint|337162:
+      hex: '#7C6F5D'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#5D5242'}
+          - {pos: 0.3, hex: '#716553'}
+          - {pos: 0.5, hex: '#7C6F5D'}
+          - {pos: 0.7, hex: '#867967'}
+          - {pos: 0.9, hex: '#A29582'}
+    Amethyst|Metallic Paint Collection|ME798:
+      hex: '#503C5C'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#2E1836'}
+          - {pos: 0.3, hex: '#3F2B4A'}
+          - {pos: 0.5, hex: '#503C5C'}
+          - {pos: 0.7, hex: '#5D496C'}
+          - {pos: 0.9, hex: '#6F597E'}
+    Antique Bronze|Metallic Paint Collection|ME204:
+      hex: '#80593D'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#59371F'}
+          - {pos: 0.3, hex: '#714C31'}
+          - {pos: 0.5, hex: '#80593D'}
+          - {pos: 0.7, hex: '#8F674A'}
+          - {pos: 0.9, hex: '#B48C6E'}
+    Azo Yellow Medium|JWR Artist's Acrylics|109: {hex: '#FDDB06', method: stated, chart: colour-list}
+    Black Cherry|Metallic Paint Collection|ME704:
+      hex: '#733E43'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#462225'}
+          - {pos: 0.3, hex: '#633337'}
+          - {pos: 0.5, hex: '#733E43'}
+          - {pos: 0.7, hex: '#824B51'}
+          - {pos: 0.9, hex: '#A36B71'}
+    Black Pearl|Metallic Paint Collection|ME700:
+      hex: '#2D3234'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#121719'}
+          - {pos: 0.3, hex: '#212628'}
+          - {pos: 0.5, hex: '#2D3234'}
+          - {pos: 0.7, hex: '#363B3E'}
+          - {pos: 0.9, hex: '#3F4648'}
+    Black Sapphire|Metallic Paint Collection|ME792:
+      hex: '#1F232F'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#020511'}
+          - {pos: 0.3, hex: '#121622'}
+          - {pos: 0.5, hex: '#1F232F'}
+          - {pos: 0.7, hex: '#282C3B'}
+          - {pos: 0.9, hex: '#303545'}
+    Blackened Bronze|Metallic Paint Collection|ME238:
+      hex: '#847154'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#594934'}
+          - {pos: 0.3, hex: '#776549'}
+          - {pos: 0.5, hex: '#847154'}
+          - {pos: 0.7, hex: '#8E7C5E'}
+          - {pos: 0.9, hex: '#AB9A7D'}
+    Brass Monkey|Exterior Metallic Paint|337165:
+      hex: '#9B7E4A'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#695335'}
+          - {pos: 0.3, hex: '#8D7140'}
+          - {pos: 0.5, hex: '#9B7E4A'}
+          - {pos: 0.7, hex: '#A68953'}
+          - {pos: 0.9, hex: '#BDA169'}
+    Brass|Metallic Paint Collection|ME289:
+      hex: '#9B7E4A'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#695335'}
+          - {pos: 0.3, hex: '#8D7140'}
+          - {pos: 0.5, hex: '#9B7E4A'}
+          - {pos: 0.7, hex: '#A68953'}
+          - {pos: 0.9, hex: '#BDA169'}
+    Bright Green|Wildfire Visible Fluorescent Paint|WF143: {hex: '#2CC920', method: stated, chart: colour-list}
+    Bright Orange|Wildfire Visible Fluorescent Paint|WF140: {hex: '#FD4120', method: stated, chart: colour-list}
+    Bright Red|Wildfire Visible Fluorescent Paint|WF141: {hex: '#FB2B2F', method: stated, chart: colour-list}
+    Brilliant Yellow|Wildfire Visible Fluorescent Paint|WF144: {hex: '#DFE23E', method: stated, chart: colour-list}
+    Burnt Orange|Metallic Paint Collection|ME702:
+      hex: '#ED7E37'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#C5520C'}
+          - {pos: 0.3, hex: '#E46F27'}
+          - {pos: 0.5, hex: '#ED7E37'}
+          - {pos: 0.7, hex: '#F48E4A'}
+          - {pos: 0.9, hex: '#FFB682'}
+    Burnt Sienna|JWR Artist's Acrylics|105: {hex: '#6C2C1B', method: stated, chart: colour-list}
+    Burnt Sienna|Theme Paint|TP10424: {hex: '#5B4036', method: stated, chart: colour-list}
+    Burnt Umber|JWR Artist's Acrylics|104: {hex: '#43362B', method: stated, chart: colour-list}
+    Burnt Umber|Theme Paint|TP10425: {hex: '#41332C', method: stated, chart: colour-list}
+    Cadmium Orange Medium Hue|JWR Artist's Acrylics|213: {hex: '#F15E3A', method: stated, chart: colour-list}
+    Café Bronze|Exterior Metallic Paint|337169:
+      hex: '#725D4F'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#4A3830'}
+          - {pos: 0.3, hex: '#624E41'}
+          - {pos: 0.5, hex: '#725D4F'}
+          - {pos: 0.7, hex: '#806A5C'}
+          - {pos: 0.9, hex: '#A18D7D'}
+    Calbizol Violet|JWR Artist's Acrylics|121: {hex: '#3A3049', method: stated, chart: colour-list}
+    Carbon Black|JWR Artist's Acrylics|211: {hex: '#11150E', method: stated, chart: colour-list}
+    Carbon Black|Theme Paint|TP10426: {hex: '#343335', method: stated, chart: colour-list}
+    Champagne|Metallic Paint Collection|ME206:
+      hex: '#C3B89B'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A69571'}
+          - {pos: 0.3, hex: '#BAAD8F'}
+          - {pos: 0.5, hex: '#C3B89B'}
+          - {pos: 0.7, hex: '#CCC1A6'}
+          - {pos: 0.9, hex: '#DED5C0'}
+    Chocolate Shimmer|Exterior Metallic Paint|337163:
+      hex: '#5F4F47'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#3B2F2B'}
+          - {pos: 0.3, hex: '#51423C'}
+          - {pos: 0.5, hex: '#5F4F47'}
+          - {pos: 0.7, hex: '#6C5B53'}
+          - {pos: 0.9, hex: '#8C7C73'}
+    Cinnamon Sparkle|Exterior Metallic Paint|337167:
+      hex: '#AA7962'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#855340'}
+          - {pos: 0.3, hex: '#9F6B54'}
+          - {pos: 0.5, hex: '#AA7962'}
+          - {pos: 0.7, hex: '#B68972'}
+          - {pos: 0.9, hex: '#D1AF9D'}
+    Cobalt Blue Medium Hue|JWR Artist's Acrylics|: {hex: '#34437C', method: stated, chart: colour-list}
+    Cool Mint|Metallic Paint Collection|ME793:
+      hex: '#CBDEBE'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#98B391'}
+          - {pos: 0.3, hex: '#B5CBA8'}
+          - {pos: 0.5, hex: '#CBDEBE'}
+          - {pos: 0.7, hex: '#D8EAD0'}
+          - {pos: 0.9, hex: '#E2EFD3'}
+    Copper Penny|Metallic Paint Collection|ME579:
+      hex: '#C59288'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#855246'}
+          - {pos: 0.3, hex: '#B07A6F'}
+          - {pos: 0.5, hex: '#C59288'}
+          - {pos: 0.7, hex: '#D8A59D'}
+          - {pos: 0.9, hex: '#F1C4C0'}
+    Copper|Metallic Paint Collection|ME195:
+      hex: '#C7785F'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#994A35'}
+          - {pos: 0.3, hex: '#B96A51'}
+          - {pos: 0.5, hex: '#C7785F'}
+          - {pos: 0.7, hex: '#D3846C'}
+          - {pos: 0.9, hex: '#EFA692'}
+    Deep Blue|Wildfire Visible Fluorescent Paint|WF146: {hex: '#2953DE', method: stated, chart: colour-list}
+    Deep Violet|Wildfire Visible Fluorescent Paint|WF139: {hex: '#523D74', method: stated, chart: colour-list}
+    Deep Yellow|Wildfire Visible Fluorescent Paint|WF145: {hex: '#F9AE39', method: stated, chart: colour-list}
+    Dome Gold|Exterior Metallic Paint|337164:
+      hex: '#CBA65B'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#9F7836'}
+          - {pos: 0.3, hex: '#BC964C'}
+          - {pos: 0.5, hex: '#CBA65B'}
+          - {pos: 0.7, hex: '#D8B569'}
+          - {pos: 0.9, hex: '#EBCA84'}
+    Emerald|Metallic Paint Collection|ME796:
+      hex: '#181F13'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#000100'}
+          - {pos: 0.3, hex: '#0A1205'}
+          - {pos: 0.5, hex: '#181F13'}
+          - {pos: 0.7, hex: '#232A1E'}
+          - {pos: 0.9, hex: '#30392B'}
+    Excalibur|Exterior Metallic Paint|337158:
+      hex: '#BFC1CA'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#8D8F94'}
+          - {pos: 0.3, hex: '#AAADB5'}
+          - {pos: 0.5, hex: '#BFC1CA'}
+          - {pos: 0.7, hex: '#CED1DA'}
+          - {pos: 0.9, hex: '#E2E4ED'}
+    Fawn Bronze|Exterior Metallic Paint|337168:
+      hex: '#936A49'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#694427'}
+          - {pos: 0.3, hex: '#845C3C'}
+          - {pos: 0.5, hex: '#936A49'}
+          - {pos: 0.7, hex: '#A17A58'}
+          - {pos: 0.9, hex: '#C29F80'}
+    Fire Orange|Theme Paint|TP10428: {hex: '#D34229', method: stated, chart: colour-list}
+    Flash Blue|Metallic Paint Collection|ME657:
+      hex: '#CDCBCB'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#AFA48E'}
+          - {pos: 0.3, hex: '#C1C0BD'}
+          - {pos: 0.5, hex: '#CDCBCB'}
+          - {pos: 0.7, hex: '#D7D5D5'}
+          - {pos: 0.9, hex: '#E2DFE0'}
+    Flash Copper|Metallic Paint Collection|ME656:
+      hex: '#DACFCB'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#BBB2AE'}
+          - {pos: 0.3, hex: '#CFC5C0'}
+          - {pos: 0.5, hex: '#DACFCB'}
+          - {pos: 0.7, hex: '#E0D7D3'}
+          - {pos: 0.9, hex: '#E9DEDB'}
+    Flash Gold|Metallic Paint Collection|ME164:
+      hex: '#E4E3C5'
+      method: item-image
+      chart: mouldings
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#D8D7AE'}
+          - {pos: 0.3, hex: '#E0E0C0'}
+          - {pos: 0.5, hex: '#E4E3C5'}
+          - {pos: 0.7, hex: '#E7E6C9'}
+          - {pos: 0.9, hex: '#EFEDD1'}
+    Glacier Blue|Metallic Paint Collection|ME791:
+      hex: '#68BDB7'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#0A8A80'}
+          - {pos: 0.3, hex: '#47A69E'}
+          - {pos: 0.5, hex: '#68BDB7'}
+          - {pos: 0.7, hex: '#7CCCC7'}
+          - {pos: 0.9, hex: '#98D6D2'}
+    Gold Rush|Metallic Paint Collection|ME658:
+      hex: '#C7A57D'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#926D40'}
+          - {pos: 0.3, hex: '#B28F65'}
+          - {pos: 0.5, hex: '#C7A57D'}
+          - {pos: 0.7, hex: '#DBBC94'}
+          - {pos: 0.9, hex: '#F8DDB9'}
+    Graphite Gray|JWR Artist's Acrylics|188: {hex: '#3D424E', method: stated, chart: colour-list}
+    Gray Velvet|Exterior Metallic Paint|337161:
+      hex: '#747477'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#4C484B'}
+          - {pos: 0.3, hex: '#666569'}
+          - {pos: 0.5, hex: '#747477'}
+          - {pos: 0.7, hex: '#828386'}
+          - {pos: 0.9, hex: '#A9ACB0'}
+    Green Apple|Metallic Paint Collection|ME706:
+      hex: '#7D9E3B'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#5B7527'}
+          - {pos: 0.3, hex: '#719032'}
+          - {pos: 0.5, hex: '#7D9E3B'}
+          - {pos: 0.7, hex: '#89AB44'}
+          - {pos: 0.9, hex: '#A1C15F'}
+    Ground Coffee|Metallic Paint Collection|ME525:
+      hex: '#5F4F47'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#3B2F2B'}
+          - {pos: 0.3, hex: '#51423C'}
+          - {pos: 0.5, hex: '#5F4F47'}
+          - {pos: 0.7, hex: '#6B5B53'}
+          - {pos: 0.9, hex: '#8C7C73'}
+    Hansa Yellow|JWR Artist's Acrylics|110: {hex: '#FAE318', method: stated, chart: colour-list}
+    Hansa Yellow|Theme Paint|TP10442: {hex: '#E7D63B', method: stated, chart: colour-list}
+    Hi-Hide White|Theme Paint|TP10453: {hex: '#FAFDFF', method: stated, chart: colour-list}
+    Hot Pink|Wildfire Visible Fluorescent Paint|WF142: {hex: '#F9428B', method: stated, chart: colour-list}
+    Iridescent Gold|Metallic Paint Collection|ME194:
+      hex: '#F5D854'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#E6BD12'}
+          - {pos: 0.3, hex: '#EFD043'}
+          - {pos: 0.5, hex: '#F5D854'}
+          - {pos: 0.7, hex: '#FADF64'}
+          - {pos: 0.9, hex: '#FFEF91'}
+    Lilac|Metallic Paint Collection|ME427:
+      hex: '#9D839C'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#6D516E'}
+          - {pos: 0.3, hex: '#8E748E'}
+          - {pos: 0.5, hex: '#9D839C'}
+          - {pos: 0.7, hex: '#AC93AB'}
+          - {pos: 0.9, hex: '#CEBACE'}
+    Magenta|Theme Paint|TP10429: {hex: '#4E262F', method: stated, chart: colour-list}
+    Magenta|Wildfire Visible Fluorescent Paint|WF147: {hex: '#CA1254', method: stated, chart: colour-list}
+    Manganese Blue Hue|JWR Artist's Acrylics|180: {hex: '#235197', method: stated, chart: colour-list}
+    Medium Green|Theme Paint|TP10430: {hex: '#335941', method: stated, chart: colour-list}
+    Medium Yellow|Theme Paint|TP10431: {hex: '#D6693C', method: stated, chart: colour-list}
+    Mineral Orange|JWR Artist's Acrylics|111: {hex: '#EE4A23', method: stated, chart: colour-list}
+    Moss Yellow|Theme Paint|TP10432: {hex: '#E4B91A', method: stated, chart: colour-list}
+    Mystical Green|Metallic Paint Collection|ME434:
+      hex: '#608A6F'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#3C5F4F'}
+          - {pos: 0.3, hex: '#547D64'}
+          - {pos: 0.5, hex: '#608A6F'}
+          - {pos: 0.7, hex: '#6D977A'}
+          - {pos: 0.9, hex: '#88B394'}
+    Naphthol Red Light|JWR Artist's Acrylics|116: {hex: '#E02925', method: stated, chart: colour-list}
+    Nickel|Metallic Paint Collection|ME708:
+      hex: '#8A7D6A'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#6B5F4E'}
+          - {pos: 0.3, hex: '#7F7360'}
+          - {pos: 0.5, hex: '#8A7D6A'}
+          - {pos: 0.7, hex: '#948875'}
+          - {pos: 0.9, hex: '#AEA290'}
+    Olive Green|JWR Artist's Acrylics|138: {hex: '#4C5A34', method: stated, chart: colour-list}
+    Olympic Gold|Metallic Paint Collection|ME659:
+      hex: '#CBA65B'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#9F7836'}
+          - {pos: 0.3, hex: '#BC964C'}
+          - {pos: 0.5, hex: '#CBA65B'}
+          - {pos: 0.7, hex: '#D8B469'}
+          - {pos: 0.9, hex: '#EBCA84'}
+    Optical White|Wildfire Visible Fluorescent Paint|WF191: {hex: '#DEDED5', method: stated, chart: colour-list}
+    Organic Orange|JWR Artist's Acrylics|112: {hex: '#EE3F2A', method: stated, chart: colour-list}
+    Organic Red|JWR Artist's Acrylics|118: {hex: '#D71E25', method: stated, chart: colour-list}
+    Organic Yellow|JWR Artist's Acrylics|108: {hex: '#FAAB18', method: stated, chart: colour-list}
+    Oxidizing Bronze Paint|Metal Effects|ME396: {hex: '#493630', method: item-image, chart: metal-effects}
+    Oxidizing Copper Paint|Metal Effects|ME149: {hex: '#CE7B64', method: item-image, chart: metal-effects, confidence: medium}
+    Oxidizing Iron Paint|Metal Effects|ME208: {hex: '#393433', method: item-image, chart: metal-effects, confidence: medium}
+    Oyster|Metallic Paint Collection|ME705:
+      hex: '#CEC1A9'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B9A98C'}
+          - {pos: 0.3, hex: '#C7BAA1'}
+          - {pos: 0.5, hex: '#CEC1A9'}
+          - {pos: 0.7, hex: '#D5C9B2'}
+          - {pos: 0.9, hex: '#EDE2CE'}
+    Pale Gold|Metallic Paint Collection|ME200:
+      hex: '#C0A87A'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A5854E'}
+          - {pos: 0.3, hex: '#B79E6F'}
+          - {pos: 0.5, hex: '#C0A87A'}
+          - {pos: 0.7, hex: '#CBB588'}
+          - {pos: 0.9, hex: '#EBD8B1'}
+    Pearl White|Metallic Paint Collection|ME196:
+      hex: '#EAECEA'
+      method: item-image
+      chart: mouldings
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#DCDCDA'}
+          - {pos: 0.3, hex: '#E5E6E5'}
+          - {pos: 0.5, hex: '#EAECEA'}
+          - {pos: 0.7, hex: '#EFF1F0'}
+          - {pos: 0.9, hex: '#F9FAFA'}
+    Permanent Medium Green|JWR Artist's Acrylics|129: {hex: '#006A35', method: stated, chart: colour-list}
+    Permanent Red|Theme Paint|TP10433: {hex: '#6E1D1A', method: stated, chart: colour-list}
+    Pewter|Metallic Paint Collection|ME209:
+      hex: '#787477'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#50484B'}
+          - {pos: 0.3, hex: '#6A6568'}
+          - {pos: 0.5, hex: '#787477'}
+          - {pos: 0.7, hex: '#868386'}
+          - {pos: 0.9, hex: '#ADACB0'}
+    Pharaoh's Gold|Metallic Paint Collection|ME660:
+      hex: '#DFC060'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B7943F'}
+          - {pos: 0.3, hex: '#D2B254'}
+          - {pos: 0.5, hex: '#DFC060'}
+          - {pos: 0.7, hex: '#E9CC69'}
+          - {pos: 0.9, hex: '#F5DA7B'}
+    Pink Topaz|Metallic Paint Collection|ME797:
+      hex: '#C1557A'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#8B3B58'}
+          - {pos: 0.3, hex: '#A8496A'}
+          - {pos: 0.5, hex: '#C1557A'}
+          - {pos: 0.7, hex: '#D15E84'}
+          - {pos: 0.9, hex: '#DE658C'}
+    Platinum|Metallic Paint Collection|ME591:
+      hex: '#BFC1CA'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#8D8F94'}
+          - {pos: 0.3, hex: '#AAADB5'}
+          - {pos: 0.5, hex: '#BFC1CA'}
+          - {pos: 0.7, hex: '#CED1DA'}
+          - {pos: 0.9, hex: '#E2E4ED'}
+    Quinacridone Magenta|JWR Artist's Acrylics|119: {hex: '#951F24', method: stated, chart: colour-list}
+    Raw Sienna|JWR Artist's Acrylics|106: {hex: '#AC5233', method: stated, chart: colour-list}
+    Raw Sienna|Theme Paint|TP10436: {hex: '#805B28', method: stated, chart: colour-list}
+    Raw Umber|JWR Artist's Acrylics|103: {hex: '#3B3A2F', method: stated, chart: colour-list}
+    Raw Umber|Theme Paint|TP10435: {hex: '#393533', method: stated, chart: colour-list}
+    Restoration Nickel|Exterior Metallic Paint|337160:
+      hex: '#C5BFBB'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A79F98'}
+          - {pos: 0.3, hex: '#BBB6B1'}
+          - {pos: 0.5, hex: '#C5BFBB'}
+          - {pos: 0.7, hex: '#CCC7C4'}
+          - {pos: 0.9, hex: '#DDD9D6'}
+    Rich Gold|Metallic Paint Collection|ME701:
+      hex: '#D8B24E'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#AB8129'}
+          - {pos: 0.3, hex: '#C9A03E'}
+          - {pos: 0.5, hex: '#D8B24E'}
+          - {pos: 0.7, hex: '#E5C05C'}
+          - {pos: 0.9, hex: '#F7D476'}
+    Rose Gold|Metallic Paint Collection|ME790:
+      hex: '#B18D7E'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#755C52'}
+          - {pos: 0.3, hex: '#947367'}
+          - {pos: 0.5, hex: '#B18D7E'}
+          - {pos: 0.7, hex: '#C9A494'}
+          - {pos: 0.9, hex: '#DCB2A0'}
+    Rose Quartz|Metallic Paint Collection|ME794:
+      hex: '#C7B4B4'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#827275'}
+          - {pos: 0.3, hex: '#A99698'}
+          - {pos: 0.5, hex: '#C7B4B4'}
+          - {pos: 0.7, hex: '#D8C5C4'}
+          - {pos: 0.9, hex: '#E4D1CE'}
+    Rose|Metallic Paint Collection|ME246:
+      hex: '#D3BCBF'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A5868B'}
+          - {pos: 0.3, hex: '#C2A9AD'}
+          - {pos: 0.5, hex: '#D3BCBF'}
+          - {pos: 0.7, hex: '#E4CFD1'}
+          - {pos: 0.9, hex: '#FDF1F4'}
+    Ruby|Metallic Paint Collection|ME795:
+      hex: '#850109'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#580000'}
+          - {pos: 0.3, hex: '#6E0000'}
+          - {pos: 0.5, hex: '#850109'}
+          - {pos: 0.7, hex: '#990520'}
+          - {pos: 0.9, hex: '#AF101B'}
+    Sapphire|Metallic Paint Collection|ME655:
+      hex: '#4C7D9E'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#264356'}
+          - {pos: 0.3, hex: '#3A6684'}
+          - {pos: 0.5, hex: '#4C7D9E'}
+          - {pos: 0.7, hex: '#5E8FB2'}
+          - {pos: 0.9, hex: '#81AFD1'}
+    Sashay Red|Metallic Paint Collection|ME513:
+      hex: '#B6303E'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A2212F'}
+          - {pos: 0.3, hex: '#AF2B38'}
+          - {pos: 0.5, hex: '#B6303E'}
+          - {pos: 0.7, hex: '#BE3946'}
+          - {pos: 0.9, hex: '#D35562'}
+    Shimmering Sky|Metallic Paint Collection|ME514:
+      hex: '#98A4B6'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#748199'}
+          - {pos: 0.3, hex: '#8D9AAC'}
+          - {pos: 0.5, hex: '#98A4B6'}
+          - {pos: 0.7, hex: '#A3B0C1'}
+          - {pos: 0.9, hex: '#BECADA'}
+    Silver|Metallic Paint Collection|ME150:
+      hex: '#C1C3C1'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#9B9C9B'}
+          - {pos: 0.3, hex: '#B3B5B3'}
+          - {pos: 0.5, hex: '#C1C3C1'}
+          - {pos: 0.7, hex: '#CFD0CF'}
+          - {pos: 0.9, hex: '#EBECEC'}
+    Smoke|Metallic Paint Collection|ME243:
+      hex: '#6B6450'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#40392B'}
+          - {pos: 0.3, hex: '#5B5341'}
+          - {pos: 0.5, hex: '#6B6450'}
+          - {pos: 0.7, hex: '#7B745F'}
+          - {pos: 0.9, hex: '#9A9683'}
+    Snowflake|Metallic Paint Collection|ME707:
+      hex: '#EDE9DD'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#D4CDB7'}
+          - {pos: 0.3, hex: '#E6E1D4'}
+          - {pos: 0.5, hex: '#EDE9DD'}
+          - {pos: 0.7, hex: '#F5F1E6'}
+          - {pos: 0.9, hex: '#FEFBF4'}
+    Stainless Steel|Exterior Metallic Paint|337159:
+      hex: '#CAC5B6'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#AFA691'}
+          - {pos: 0.3, hex: '#C2BBAB'}
+          - {pos: 0.5, hex: '#CAC5B6'}
+          - {pos: 0.7, hex: '#D2CCBF'}
+          - {pos: 0.9, hex: '#E1DDD3'}
+    Statuary Bronze|Metallic Paint Collection|ME190:
+      hex: '#675043'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#49352B'}
+          - {pos: 0.3, hex: '#5D463A'}
+          - {pos: 0.5, hex: '#675043'}
+          - {pos: 0.7, hex: '#725A4D'}
+          - {pos: 0.9, hex: '#8E7669'}
+    Steel Gray|Metallic Paint Collection|ME244:
+      hex: '#73737A'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#4B494E'}
+          - {pos: 0.3, hex: '#65656B'}
+          - {pos: 0.5, hex: '#73737A'}
+          - {pos: 0.7, hex: '#808289'}
+          - {pos: 0.9, hex: '#A7ABB2'}
+    Teal|Metallic Paint Collection|ME249:
+      hex: '#81A28F'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#527763'}
+          - {pos: 0.3, hex: '#70927E'}
+          - {pos: 0.5, hex: '#81A28F'}
+          - {pos: 0.7, hex: '#95B3A1'}
+          - {pos: 0.9, hex: '#BDD4C7'}
+    Tequila Gold|Metallic Paint Collection|ME661:
+      hex: '#C07B3F'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#884817'}
+          - {pos: 0.3, hex: '#AC652B'}
+          - {pos: 0.5, hex: '#C07B3F'}
+          - {pos: 0.7, hex: '#D49154'}
+          - {pos: 0.9, hex: '#F4B886'}
+    Thalo Blue|JWR Artist's Acrylics|122: {hex: '#282946', method: stated, chart: colour-list}
+    Thalo Blue|Theme Paint|TP10437: {hex: '#2C2D3C', method: stated, chart: colour-list}
+    Thalo Green|JWR Artist's Acrylics|127: {hex: '#333D3E', method: stated, chart: colour-list}
+    Thalo Green|Theme Paint|TP10438: {hex: '#143B36', method: stated, chart: colour-list}
+    Titanium White|JWR Artist's Acrylics|101: {hex: '#F2F2EC', method: stated, chart: colour-list}
+    Transparent Black Oxide|Theme Paint|TP10481: {hex: '#5B4037', method: stated, chart: colour-list}
+    Transparent Carbon Black|Theme Paint|TP10495: {hex: '#404042', method: stated, chart: colour-list}
+    Transparent Red Oxide|Theme Paint|TP10483: {hex: '#9B5A46', method: stated, chart: colour-list}
+    Transparent Yellow Oxide|Theme Paint|TP10482: {hex: '#DF7C29', method: stated, chart: colour-list}
+    Treasure Gold|Exterior Metallic Paint|337166:
+      hex: '#BDA576'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A2814A'}
+          - {pos: 0.3, hex: '#B49A6B'}
+          - {pos: 0.5, hex: '#BDA576'}
+          - {pos: 0.7, hex: '#C9B284'}
+          - {pos: 0.9, hex: '#EAD6AF'}
+    Ultramarine Blue|JWR Artist's Acrylics|123: {hex: '#2B3494', method: stated, chart: colour-list}
+    Ultramarine Blue|Theme Paint|TP10499: {hex: '#2B2B60', method: stated, chart: colour-list}
+    Venetian Blue|Metallic Paint Collection|ME429:
+      hex: '#3E5C98'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#2A3D6B'}
+          - {pos: 0.3, hex: '#344F89'}
+          - {pos: 0.5, hex: '#3E5C98'}
+          - {pos: 0.7, hex: '#4869A8'}
+          - {pos: 0.9, hex: '#6D93CD'}
+    Violet|Theme Paint|TP10440: {hex: '#332B4B', method: stated, chart: colour-list}
+    Warm Silver|Metallic Paint Collection|ME221:
+      hex: '#D1BFAF'
+      method: item-image
+      chart: mouldings
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A38875'}
+          - {pos: 0.3, hex: '#C2AC9C'}
+          - {pos: 0.5, hex: '#D1BFAF'}
+          - {pos: 0.7, hex: '#E0D2C3'}
+          - {pos: 0.9, hex: '#F7F3E9'}
+    Warm Tone Primer|Metallic Paint Primer|337171: {hex: '#E1D0C1', method: item-image, chart: mouldings, confidence: medium}
+    Yellow Ochre|JWR Artist's Acrylics|107: {hex: '#D49432', method: stated, chart: colour-list}

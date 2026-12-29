@@ -5,275 +5,46 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 plasti-dip:
-  50s Aqua|Plasti Dip Classic Muscle|:
-    hex: '#8AD6BF'
-    method: item-image
-    chart: classic-muscle
-    source: catalog imageUrl
-    confidence: high
-  Armor|Plasti Dip Craft|11338-6:
-    hex: '#5D626D'
-    code: 11338-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-craft
-    confidence: high
-  Black Cherry|Plasti Dip Can|:
-    hex: '#3E2022'
-    method: stated-by-shop
-    chart: colour-list
-    source: https://www.plastidip.co.uk/product/junior-can-250ml
-    confidence: high
-  Black Cherry|Plasti Dip Spray|11254-6:
-    hex: '#3F201E'
-    code: 11254-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-spray
-    confidence: high
-  Black|Plasti Dip Can|11603-6:
-    hex: '#000000'
-    code: 11603-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-can
-    confidence: high
-  Black|Plasti Dip Spray|11203-6:
-    hex: '#000000'
-    code: 11203-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-spray
-    confidence: high
-  Blaze Blue|Plasti Dip Blaze|11219-6:
-    hex: '#02AACE'
-    code: 11219-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-blaze
-    confidence: high
-  Blaze Green|Plasti Dip Blaze|11224-6:
-    hex: '#60DD49'
-    code: 11224-6
-    method: stated-by-shop
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-blaze
-    confidence: high
-  Blaze Orange|Plasti Dip Blaze|11218-6:
-    hex: '#FF9338'
-    code: 11218-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-blaze
-    confidence: high
-  Blaze Pink|Plasti Dip Blaze|11223-6:
-    hex: '#FF0093'
-    code: 11223-6
-    method: stated-by-shop
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-blaze
-    confidence: high
-  Blaze Purple|Plasti Dip Blaze|:
-    hex: '#8C60C1'
-    method: stated-by-shop
-    chart: colour-list
-    source: https://www.plastidip.co.uk/product/aerosol-spray-2
-    confidence: high
-  Blaze Red|Plasti Dip Blaze|:
-    hex: '#F9423A'
-    method: stated-by-shop
-    chart: colour-list
-    source: https://www.plastidip.co.uk/product/aerosol-spray-2
-    confidence: high
-  Blaze Yellow|Plasti Dip Blaze|:
-    hex: '#FFE900'
-    method: stated-by-shop
-    chart: colour-list
-    source: https://www.plastidip.co.uk/product/aerosol-spray-2
-    confidence: high
-  Blue|Plasti Dip Can|11604-6:
-    hex: '#083DA3'
-    code: 11604-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-can
-    confidence: high
-  Blue|Plasti Dip Spray|:
-    hex: '#006298'
-    method: stated-by-shop
-    chart: colour-list
-    source: https://www.plastidip.co.uk/product/aerosol-spray
-    confidence: high
-  Blurple|Plasti Dip Spray|:
-    hex: '#384B97'
-    method: stated
-    chart: colour-list
-    source: https://plastidip.com/product/plastidip/
-    confidence: high
-  Brown|Plasti Dip Can|:
-    hex: '#3F2021'
-    method: stated-by-shop
-    chart: colour-list
-    source: https://www.plastidip.co.uk/product/junior-can-250ml
-    confidence: high
-  Brown|Plasti Dip Spray|:
-    hex: '#3F2021'
-    method: stated-by-shop
-    chart: colour-list
-    source: https://www.plastidip.co.uk/colour-swatches/
-    confidence: high
-  Camo Black|Plasti Dip Camo|11214-6:
-    hex: '#000000'
-    code: 11214-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/11oz-plasti-dip-camo
-    confidence: high
-  Camo Brown|Plasti Dip Camo|:
-    hex: '#3D3028'
-    method: stated
-    chart: colour-list
-    source: https://plastidip.com/product/plastidip-camo/
-    confidence: high
-  Camo Green|Plasti Dip Camo|11217-6:
-    hex: '#243A2D'
-    code: 11217-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/11oz-plasti-dip-camo
-    confidence: high
-  Camo Tan|Plasti Dip Camo|11215-6:
-    hex: '#B1AB9F'
-    code: 11215-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/11oz-plasti-dip-camo
-    confidence: high
-  Crisp White|Plasti Dip Craft|11330-6:
-    hex: '#FFFFFF'
-    code: 11330-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-craft
-    confidence: high
-  Daytona Yellow|Plasti Dip Classic Muscle|:
-    hex: '#F1CD2F'
-    method: item-image
-    chart: classic-muscle
-    source: catalog imageUrl
-    confidence: high
-  Flex Blue|Plasti Dip Spray|:
-    hex: '#083DA3'
-    method: stated
-    chart: colour-list
-    source: https://plastidip.com/product/plastidip/
-    confidence: high
-  Go Mango|Plasti Dip Classic Muscle|:
-    hex: '#E84708'
-    method: item-image
-    chart: classic-muscle
-    source: catalog imageUrl
-    confidence: high
-  Gunmetal Gray|Plasti Dip Spray|11221-6:
-    hex: '#676D70'
-    code: 11221-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-spray
-    confidence: high
-  Gunmetal Grey|Plasti Dip Can|:
-    hex: '#4B4F54'
-    method: stated-by-shop
-    chart: colour-list
-    source: https://www.plastidip.co.uk/product/junior-can-250ml
-    confidence: high
-  Hugger Orange|Plasti Dip Classic Muscle|:
-    hex: '#FF3611'
-    method: item-image
-    chart: classic-muscle
-    source: catalog imageUrl
-    confidence: high
-  Midnight Black|Plasti Dip Craft|11335-6:
-    hex: '#000000'
-    code: 11335-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-craft
-    confidence: high
-  Orange|Plasti Dip Can|:
-    hex: '#CF4520'
-    method: stated-by-shop
-    chart: colour-list
-    source: https://www.plastidip.co.uk/product/junior-can-250ml
-    confidence: high
-  Orange|Plasti Dip Spray|:
-    hex: '#CF4520'
-    method: stated-by-shop
-    chart: colour-list
-    source: https://www.plastidip.co.uk/product/aerosol-spray
-    confidence: high
-  Phoenician Yellow|Plasti Dip Classic Muscle|:
-    hex: '#E8D580'
-    method: item-image
-    chart: classic-muscle
-    source: catalog imageUrl
-    confidence: high
-  Plum Crazy|Plasti Dip Classic Muscle|11309-6:
-    hex: '#6B056B'
-    code: 11309-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/11oz-plasti-dip-classic-muscle
-    confidence: high
-  Red|Plasti Dip Can|11601-6:
-    hex: '#BE2D2D'
-    code: 11601-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-can
-    confidence: high
-  Red|Plasti Dip Spray|11201-6:
-    hex: '#C61F1F'
-    code: 11201-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-spray
-    confidence: high
-  Tangerine Orange|Plasti Dip Spray|:
-    hex: '#DC4405'
-    method: stated-by-shop
-    chart: colour-list
-    source: https://www.plastidip.co.uk/product/aerosol-spray
-    confidence: high
-  Tangerine|Plasti Dip Can|:
-    hex: '#DC4405'
-    method: stated-by-shop
-    chart: colour-list
-    source: https://www.plastidip.co.uk/product/junior-can-250ml
-    confidence: high
-  White|Plasti Dip Spray|11207-6:
-    hex: '#FFFFFF'
-    code: 11207-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-spray
-    confidence: high
-  Wimbeldon White|Plasti Dip Classic Muscle|:
-    hex: '#D7D0C0'
-    method: item-image
-    chart: classic-muscle
-    source: catalog imageUrl
-    confidence: high
-  Yellow|Plasti Dip Can|11602-6:
-    hex: '#F4E807'
-    code: 11602-6
-    method: stated
-    chart: colour-list
-    source: https://shop.plastidip.com/products/plasti-dip-can
-    confidence: high
-  Yellow|Plasti Dip Spray|:
-    hex: '#FFC72C'
-    method: stated-by-shop
-    chart: colour-list
-    source: https://www.plastidip.co.uk/product/aerosol-spray
-    confidence: high
+  colours:
+    50s Aqua|Plasti Dip Classic Muscle|: {hex: '#8AD6BF', method: item-image, chart: classic-muscle}
+    Armor|Plasti Dip Craft|11338-6: {hex: '#5D626D', method: stated, chart: colour-list}
+    Black Cherry|Plasti Dip Can|: {hex: '#3E2022', method: stated-by-shop, chart: colour-list}
+    Black Cherry|Plasti Dip Spray|11254-6: {hex: '#3F201E', method: stated, chart: colour-list}
+    Black|Plasti Dip Can|11603-6: {hex: '#000000', method: stated, chart: colour-list}
+    Black|Plasti Dip Spray|11203-6: {hex: '#000000', method: stated, chart: colour-list}
+    Blaze Blue|Plasti Dip Blaze|11219-6: {hex: '#02AACE', method: stated, chart: colour-list}
+    Blaze Green|Plasti Dip Blaze|11224-6: {hex: '#60DD49', method: stated-by-shop, chart: colour-list}
+    Blaze Orange|Plasti Dip Blaze|11218-6: {hex: '#FF9338', method: stated, chart: colour-list}
+    Blaze Pink|Plasti Dip Blaze|11223-6: {hex: '#FF0093', method: stated-by-shop, chart: colour-list}
+    Blaze Purple|Plasti Dip Blaze|: {hex: '#8C60C1', method: stated-by-shop, chart: colour-list}
+    Blaze Red|Plasti Dip Blaze|: {hex: '#F9423A', method: stated-by-shop, chart: colour-list}
+    Blaze Yellow|Plasti Dip Blaze|: {hex: '#FFE900', method: stated-by-shop, chart: colour-list}
+    Blue|Plasti Dip Can|11604-6: {hex: '#083DA3', method: stated, chart: colour-list}
+    Blue|Plasti Dip Spray|: {hex: '#006298', method: stated-by-shop, chart: colour-list}
+    Blurple|Plasti Dip Spray|: {hex: '#384B97', method: stated, chart: colour-list}
+    Brown|Plasti Dip Can|: {hex: '#3F2021', method: stated-by-shop, chart: colour-list}
+    Brown|Plasti Dip Spray|: {hex: '#3F2021', method: stated-by-shop, chart: colour-list}
+    Camo Black|Plasti Dip Camo|11214-6: {hex: '#000000', method: stated, chart: colour-list}
+    Camo Brown|Plasti Dip Camo|: {hex: '#3D3028', method: stated, chart: colour-list}
+    Camo Green|Plasti Dip Camo|11217-6: {hex: '#243A2D', method: stated, chart: colour-list}
+    Camo Tan|Plasti Dip Camo|11215-6: {hex: '#B1AB9F', method: stated, chart: colour-list}
+    Crisp White|Plasti Dip Craft|11330-6: {hex: '#FFFFFF', method: stated, chart: colour-list}
+    Daytona Yellow|Plasti Dip Classic Muscle|: {hex: '#F1CD2F', method: item-image, chart: classic-muscle}
+    Flex Blue|Plasti Dip Spray|: {hex: '#083DA3', method: stated, chart: colour-list}
+    Go Mango|Plasti Dip Classic Muscle|: {hex: '#E84708', method: item-image, chart: classic-muscle}
+    Gunmetal Gray|Plasti Dip Spray|11221-6: {hex: '#676D70', method: stated, chart: colour-list}
+    Gunmetal Grey|Plasti Dip Can|: {hex: '#4B4F54', method: stated-by-shop, chart: colour-list}
+    Hugger Orange|Plasti Dip Classic Muscle|: {hex: '#FF3611', method: item-image, chart: classic-muscle}
+    Midnight Black|Plasti Dip Craft|11335-6: {hex: '#000000', method: stated, chart: colour-list}
+    Orange|Plasti Dip Can|: {hex: '#CF4520', method: stated-by-shop, chart: colour-list}
+    Orange|Plasti Dip Spray|: {hex: '#CF4520', method: stated-by-shop, chart: colour-list}
+    Phoenician Yellow|Plasti Dip Classic Muscle|: {hex: '#E8D580', method: item-image, chart: classic-muscle}
+    Plum Crazy|Plasti Dip Classic Muscle|11309-6: {hex: '#6B056B', method: stated, chart: colour-list}
+    Red|Plasti Dip Can|11601-6: {hex: '#BE2D2D', method: stated, chart: colour-list}
+    Red|Plasti Dip Spray|11201-6: {hex: '#C61F1F', method: stated, chart: colour-list}
+    Tangerine Orange|Plasti Dip Spray|: {hex: '#DC4405', method: stated-by-shop, chart: colour-list}
+    Tangerine|Plasti Dip Can|: {hex: '#DC4405', method: stated-by-shop, chart: colour-list}
+    White|Plasti Dip Spray|11207-6: {hex: '#FFFFFF', method: stated, chart: colour-list}
+    Wimbeldon White|Plasti Dip Classic Muscle|: {hex: '#D7D0C0', method: item-image, chart: classic-muscle}
+    Yellow|Plasti Dip Can|11602-6: {hex: '#F4E807', method: stated, chart: colour-list}
+    Yellow|Plasti Dip Spray|: {hex: '#FFC72C', method: stated-by-shop, chart: colour-list}

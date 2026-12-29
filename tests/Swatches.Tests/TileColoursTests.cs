@@ -259,7 +259,7 @@ public sealed class TileColoursTests : IDisposable
         await shop.Run();
         Roster("acme", Release("a", "Dry", "colourless: true"), Release("moved", "A set without a layout"));
         shop.WriteBrand("acme", Known("a", "Dry", Red));
-        shop.Write(Swatches, shop.Read(Swatches) + "  'Name|Set|C1': {hex: '#000000', code: C1, method: x, chart: x}\n");
+        shop.Write(Swatches, shop.Read(Swatches) + "    'Name|Set|C1': {hex: '#000000', code: C1, method: x, chart: x}\n");
         shop.WriteBrand("acme", $"name: Name, productCode: C1, {Details("Set", "")}", $"name: The code of b, productCode: '99100000001', {Details("Set", "")}");
         await shop.Run();
         Assert.Equal("Name|Set|C1, release:moved", string.Join(", ", shop.Swatches("acme").Keys));

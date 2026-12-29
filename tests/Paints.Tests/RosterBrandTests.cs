@@ -103,7 +103,7 @@ public class RosterBrandTests
     {
         var inputs = new Small { New = [Release("n1/12ml", "Red"), Release("n1/24ml", "Red", code: "99100000002")] }.Inputs with
         {
-            Swatches = Yaml.Parse<Dictionary<string, IReadOnlyDictionary<string, SwatchEntry>>>("new: {'release:n1/24ml': {hex: '#EE0000', method: gw-tile, chart: c}}", "swatches"),
+            Swatches = Yaml.Parse<Dictionary<string, SwatchFile>>("new: {colours: {'release:n1/24ml': {hex: '#EE0000', method: gw-tile, chart: c}}}", "swatches"),
         };
         Assert.Equal(["n1/12ml  ", "n1/24ml #EE0000 GwTile"], PaintBuild.Run(inputs, Today, new Review()).Brands[0].Paints.Select(paint => $"{paint.ReleaseKey} {paint.Details.Hex} {paint.Details.HexBasis}").ToList());
     }

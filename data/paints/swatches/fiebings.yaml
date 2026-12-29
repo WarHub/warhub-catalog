@@ -5,948 +5,116 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 fiebings:
-  Aqua Blue|Pro Dye|LDPR08P004Z:
-    hex: '#015C6E'
-    code: LDPR08P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Aqua Green|Leather Dye|LDYE47P004Z:
-    hex: '#016C72'
-    code: LDYE47P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Aqua Green|LeatherColors|LDYI47P004Z:
-    hex: '#043B38'
-    code: LDYI47P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Army Green|Pro Dye|LDPR44P004Z:
-    hex: '#596221'
-    code: LDPR44P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Beige|Leather Dye|LDYE16P004Z:
-    hex: '#F19D23'
-    code: LDYE16P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Beige|LeatherColors|LDYI16P004Z:
-    hex: '#A0601F'
-    code: LDYI16P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Black Cherry|Pro Dye|LDPR72P004Z:
-    hex: '#54283F'
-    code: LDPR72P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Black|Acrylic Dye|ACRD01P002Z:
-    hex: '#363335'
-    code: ACRD01P002Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Black|Leather Dye|LDYE01P004Z:
-    hex: '#3A3132'
-    code: LDYE01P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Black|LeatherColors|LDYI01P004Z:
-    hex: '#463B37'
-    code: LDYI01P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Black|Low VOC Leather Dye|LCLR01P004Z:
-    hex: '#373335'
-    code: LCLR01P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Black|Pro Dye|LDPR01P004Z:
-    hex: '#3E343A'
-    code: LDPR01P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Blue|Acrylic Dye|ACRD07P002Z:
-    hex: '#4B3873'
-    code: ACRD07P002Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Blue|LeatherColors|LDYI07P004Z:
-    hex: '#444782'
-    code: LDYI07P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  British Tan|Leather Dye|LDYE17P004Z:
-    hex: '#D0592B'
-    code: LDYE17P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  British Tan|LeatherColors|LDYI17P004Z:
-    hex: '#8D1F0B'
-    code: LDYI17P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Buckskin|Leather Dye|LDYE33P004Z:
-    hex: '#E9931A'
-    code: LDYE33P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Buckskin|LeatherColors|LDYI33P004Z:
-    hex: '#95632C'
-    code: LDYI33P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Burgundy|Leather Dye|LDYE73P004Z:
-    hex: '#9B3146'
-    code: LDYE73P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Burgundy|LeatherColors|LDYI73P004Z:
-    hex: '#5E1A29'
-    code: LDYI73P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Chocolate|Leather Dye|LDYE30P004Z:
-    hex: '#794131'
-    code: LDYE30P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Chocolate|LeatherColors|LDYI30P004Z:
-    hex: '#593233'
-    code: LDYI30P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Chocolate|Low VOC Leather Dye|LCLR30P004Z:
-    hex: '#885044'
-    code: LCLR30P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Chocolate|Pro Dye|LDPR30P004Z:
-    hex: '#6B443A'
-    code: LDPR30P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Cordovan|Leather Dye|LDYE35P004Z:
-    hex: '#693F3F'
-    code: LDYE35P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Cordovan|Low VOC Leather Dye|LCLR35P004Z:
-    hex: '#834C37'
-    code: LCLR35P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Dark Brown|Acrylic Dye|ACRD28P002Z:
-    hex: '#542F2A'
-    code: ACRD28P002Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Dark Brown|Leather Dye|LDYE28P004Z:
-    hex: '#5C3127'
-    code: LDYE28P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Dark Brown|LeatherColors|LDYI28P004Z:
-    hex: '#884F33'
-    code: LDYI28P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Dark Brown|Low VOC Leather Dye|LCLR28P004Z:
-    hex: '#924836'
-    code: LCLR28P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Dark Brown|Pro Dye|LDPR28P004Z:
-    hex: '#90442D'
-    code: LDPR28P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Dark Chocolate|Low VOC Leather Dye|LCLR33P004Z:
-    hex: '#503A22'
-    code: LCLR33P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Dark Chocolate|Pro Dye|LDPR33P004Z:
-    hex: '#4A312C'
-    code: LDPR33P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Dark Red|Leather Dye|LDYE72P004Z:
-    hex: '#8F2846'
-    code: LDYE72P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Dark Red|LeatherColors|LDYI72P004Z:
-    hex: '#5A142C'
-    code: LDYI72P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Emerald Green|LeatherColors|LDYI44P004Z:
-    hex: '#003D1B'
-    code: LDYI44P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  English Bridle|Low VOC Leather Dye|LCLR16P004Z:
-    hex: '#7B4719'
-    code: LCLR16P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  English Bridle|Pro Dye|LDPR16P004Z:
-    hex: '#E66028'
-    code: LDPR16P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Golden Brown|Low VOC Leather Dye|LCLR21P004Z:
-    hex: '#7A4D2C'
-    code: LCLR21P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Golden Brown|Pro Dye|LDPR21P004Z:
-    hex: '#B95728'
-    code: LDPR21P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Green|Acrylic Dye|ACRD42P002Z:
-    hex: '#066F50'
-    code: ACRD42P002Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Green|Leather Dye|LDYE42P004Z:
-    hex: '#01854E'
-    code: LDYE42P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Green|LeatherColors|LDYI42P004Z:
-    hex: '#7DA333'
-    code: LDYI42P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Green|Low VOC Leather Dye|LCLR42P004Z:
-    hex: '#0FA47F'
-    code: LCLR42P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Green|Pro Dye|LDPR42P004Z:
-    hex: '#01856A'
-    code: LDPR42P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Kelly Green|Leather Dye|LDYE45P004Z:
-    hex: '#1D9C49'
-    code: LDYE45P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Kelly Green|LeatherColors|LDYI45P004Z:
-    hex: '#314E20'
-    code: LDYI45P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Light Blue|Acrylic Dye|ACRD06P002Z:
-    hex: '#6E92CA'
-    code: ACRD06P002Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Light Blue|Leather Dye|LDYE06P004Z:
-    hex: '#473583'
-    code: LDYE06P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Light Brown|Leather Dye|LDYE25P004Z:
-    hex: '#A94F29'
-    code: LDYE25P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Light Brown|LeatherColors|LDYI25P004Z:
-    hex: '#6B2C1B'
-    code: LDYI25P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Light Brown|Low VOC Leather Dye|LCLR25P004Z:
-    hex: '#D87B37'
-    code: LCLR25P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Light Brown|Pro Dye|LDPR25P004Z:
-    hex: '#D76F2D'
-    code: LDPR25P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Light Tan|Leather Dye|LDYE18P004Z:
-    hex: '#F4A864'
-    code: LDYE18P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Light Tan|LeatherColors|LDYI18P004Z:
-    hex: '#964E1F'
-    code: LDYI18P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Mahogany|Leather Dye|LDYE79P004Z:
-    hex: '#7A2B37'
-    code: LDYE79P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Mahogany|LeatherColors|LDYI79P004Z:
-    hex: '#481D26'
-    code: LDYI79P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Mahogany|Low VOC Leather Dye|LCLR79P004Z:
-    hex: '#943B2C'
-    code: LCLR79P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Mahogany|Pro Dye|LDPR79P004Z:
-    hex: '#A8432F'
-    code: LDPR79P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Maroon|Leather Dye|LDYE76P004Z:
-    hex: '#814D4D'
-    code: LDYE76P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Medium Brown|Acrylic Dye|ACRD27P002Z:
-    hex: '#8C3727'
-    code: ACRD27P002Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Medium Brown|Leather Dye|LDYE27P004Z:
-    hex: '#873F26'
-    code: LDYE27P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Medium Brown|LeatherColors|LDYI27P004Z:
-    hex: '#9F512E'
-    code: LDYI27P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Medium Brown|Low VOC Leather Dye|LCLR27P004Z:
-    hex: '#D25B30'
-    code: LCLR27P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Moccasin Brown|Leather Dye|LDYE29P004Z:
-    hex: '#762D1C'
-    code: LDYE29P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Moccasin Brown|LeatherColors|LDYI29P004Z:
-    hex: '#6C3129'
-    code: LDYI29P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Navy Blue|Leather Dye|LDYE10P004Z:
-    hex: '#363567'
-    code: LDYE10P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Orange|Acrylic Dye|ACRD51P002Z:
-    hex: '#ED784D'
-    code: ACRD51P002Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Orange|Leather Dye|LDYE51P004Z:
-    hex: '#EA6627'
-    code: LDYE51P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Orange|LeatherColors|LDYI51P004Z:
-    hex: '#E55325'
-    code: LDYI51P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Oxblood|Leather Dye|LDYE71P004Z:
-    hex: '#B42551'
-    code: LDYE71P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Oxblood|LeatherColors|LDYI71P004Z:
-    hex: '#6C253B'
-    code: LDYI71P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Purple|Leather Dye|LDYE60P004Z:
-    hex: '#443272'
-    code: LDYE60P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Purple|LeatherColors|LDYI60P004Z:
-    hex: '#392354'
-    code: LDYI60P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Red|Acrylic Dye|ACRD68P002Z:
-    hex: '#DF4028'
-    code: ACRD68P002Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Red|Leather Dye|LDYE68P004Z:
-    hex: '#E63F6F'
-    code: LDYE68P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Red|LeatherColors|LDYI68P004Z:
-    hex: '#E34134'
-    code: LDYI68P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Red|Low VOC Leather Dye|LCLR68P004Z:
-    hex: '#D52D33'
-    code: LCLR68P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Red|Pro Dye|LDPR68P004Z:
-    hex: '#E14735'
-    code: LDPR68P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Rose|Pro Dye|LDPR67P004Z:
-    hex: '#991126'
-    code: LDPR67P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Royal Blue|Low VOC Leather Dye|LCLR11P004Z:
-    hex: '#31639A'
-    code: LCLR11P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Royal Blue|Pro Dye|LDPR11P004Z:
-    hex: '#334B8C'
-    code: LDPR11P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Russet|Leather Dye|LDYE22P004Z:
-    hex: '#924927'
-    code: LDYE22P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Russet|LeatherColors|LDYI22P004Z:
-    hex: '#6E3C35'
-    code: LDYI22P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Saddle Tan|Low VOC Leather Dye|LCLR19P004Z:
-    hex: '#EB9847'
-    code: LCLR19P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Saddle Tan|Pro Dye|LDPR19P004Z:
-    hex: '#D76F2D'
-    code: LDPR19P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Show Brown|Low VOC Leather Dye|LCLR24P004Z:
-    hex: '#452816'
-    code: LCLR24P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Show Brown|Pro Dye|LDPR24P004Z:
-    hex: '#5E3B2E'
-    code: LDPR24P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Spanish Brown|Low VOC Leather Dye|LCLR23P004Z:
-    hex: '#784727'
-    code: LCLR23P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Spanish Brown|Pro Dye|LDPR23P004Z:
-    hex: '#E88532'
-    code: LDPR23P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Tan|Leather Dye|LDYE20P004Z:
-    hex: '#C96E22'
-    code: LDYE20P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Tan|LeatherColors|LDYI20P004Z:
-    hex: '#E88D33'
-    code: LDYI20P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: medium
-  Texas Tan|Pro Dye|LDPR55P004Z:
-    hex: '#923013'
-    code: LDPR55P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Turquoise|Acrylic Dye|ACRD13P002Z:
-    hex: '#019BD5'
-    code: ACRD13P002Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Turquoise|Leather Dye|LDYE13P004Z:
-    hex: '#4CA4CA'
-    code: LDYE13P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Turquoise|LeatherColors|LDYI13P004Z:
-    hex: '#004C3F'
-    code: LDYI13P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Violet|LeatherColors|LDYI65P004Z:
-    hex: '#55233C'
-    code: LDYI65P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Walnut|Low VOC Leather Dye|LCLR32P004Z:
-    hex: '#73503A'
-    code: LCLR32P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Walnut|Pro Dye|LDPR32P004Z:
-    hex: '#A35A26'
-    code: LDPR32P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  White|Acrylic Dye|ACRD97P002Z:
-    hex: '#FAFCFB'
-    code: ACRD97P002Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Yellow|Acrylic Dye|ACRD81P002Z:
-    hex: '#FAC62A'
-    code: ACRD81P002Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Yellow|Leather Dye|LDYE81P004Z:
-    hex: '#F4B630'
-    code: LDYE81P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
-  Yellow|LeatherColors|LDYI81P004Z:
-    hex: '#F6B643'
-    code: LDYI81P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Yellow|Low VOC Leather Dye|LCLR81P004Z:
-    hex: '#F3B43D'
-    code: LCLR81P004Z
-    method: grid-image
-    chart: water-chart
-    source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
-    sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
-    page: 0
-    confidence: high
-  Yellow|Pro Dye|LDPR81P004Z:
-    hex: '#FCCD41'
-    code: LDPR81P004Z
-    method: grid-image
-    chart: pro-chart
-    source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
-    sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
-    page: 0
-    confidence: high
+  charts:
+    pro-chart:
+      source: https://fiebing.com/wp-content/uploads/2026/03/2026_PRO.jpg
+      sourceSha256: 5c0560cc226b555944b4c6b7a68223c1b5d3a8f3c20520e326099a5506d8e94e
+    water-chart:
+      source: https://fiebing.com/wp-content/uploads/2024/12/Fiebings-Dye-Color-Charts-2023-v6-3.jpg
+      sourceSha256: e204747c0ee81db605b00f1636c12d02c93cd78fbbdcfe55da6e5bfee8aaef38
+  colours:
+    Aqua Blue|Pro Dye|LDPR08P004Z: {hex: '#015C6E', method: grid-image, chart: pro-chart, page: 0}
+    Aqua Green|Leather Dye|LDYE47P004Z: {hex: '#016C72', method: grid-image, chart: pro-chart, page: 0}
+    Aqua Green|LeatherColors|LDYI47P004Z: {hex: '#043B38', method: grid-image, chart: water-chart, page: 0}
+    Army Green|Pro Dye|LDPR44P004Z: {hex: '#596221', method: grid-image, chart: pro-chart, page: 0}
+    Beige|Leather Dye|LDYE16P004Z: {hex: '#F19D23', method: grid-image, chart: pro-chart, page: 0}
+    Beige|LeatherColors|LDYI16P004Z: {hex: '#A0601F', method: grid-image, chart: water-chart, page: 0}
+    Black Cherry|Pro Dye|LDPR72P004Z: {hex: '#54283F', method: grid-image, chart: pro-chart, page: 0}
+    Black|Acrylic Dye|ACRD01P002Z: {hex: '#363335', method: grid-image, chart: water-chart, page: 0}
+    Black|Leather Dye|LDYE01P004Z: {hex: '#3A3132', method: grid-image, chart: pro-chart, page: 0}
+    Black|LeatherColors|LDYI01P004Z: {hex: '#463B37', method: grid-image, chart: water-chart, page: 0}
+    Black|Low VOC Leather Dye|LCLR01P004Z: {hex: '#373335', method: grid-image, chart: water-chart, page: 0}
+    Black|Pro Dye|LDPR01P004Z: {hex: '#3E343A', method: grid-image, chart: pro-chart, page: 0}
+    Blue|Acrylic Dye|ACRD07P002Z: {hex: '#4B3873', method: grid-image, chart: water-chart, page: 0}
+    Blue|LeatherColors|LDYI07P004Z: {hex: '#444782', method: grid-image, chart: water-chart, page: 0}
+    British Tan|Leather Dye|LDYE17P004Z: {hex: '#D0592B', method: grid-image, chart: pro-chart, page: 0}
+    British Tan|LeatherColors|LDYI17P004Z: {hex: '#8D1F0B', method: grid-image, chart: water-chart, page: 0}
+    Buckskin|Leather Dye|LDYE33P004Z: {hex: '#E9931A', method: grid-image, chart: pro-chart, page: 0}
+    Buckskin|LeatherColors|LDYI33P004Z: {hex: '#95632C', method: grid-image, chart: water-chart, page: 0}
+    Burgundy|Leather Dye|LDYE73P004Z: {hex: '#9B3146', method: grid-image, chart: pro-chart, page: 0}
+    Burgundy|LeatherColors|LDYI73P004Z: {hex: '#5E1A29', method: grid-image, chart: water-chart, page: 0}
+    Chocolate|Leather Dye|LDYE30P004Z: {hex: '#794131', method: grid-image, chart: pro-chart, page: 0}
+    Chocolate|LeatherColors|LDYI30P004Z: {hex: '#593233', method: grid-image, chart: water-chart, page: 0}
+    Chocolate|Low VOC Leather Dye|LCLR30P004Z: {hex: '#885044', method: grid-image, chart: water-chart, page: 0}
+    Chocolate|Pro Dye|LDPR30P004Z: {hex: '#6B443A', method: grid-image, chart: pro-chart, page: 0}
+    Cordovan|Leather Dye|LDYE35P004Z: {hex: '#693F3F', method: grid-image, chart: pro-chart, page: 0}
+    Cordovan|Low VOC Leather Dye|LCLR35P004Z: {hex: '#834C37', method: grid-image, chart: water-chart, page: 0}
+    Dark Brown|Acrylic Dye|ACRD28P002Z: {hex: '#542F2A', method: grid-image, chart: water-chart, page: 0}
+    Dark Brown|Leather Dye|LDYE28P004Z: {hex: '#5C3127', method: grid-image, chart: pro-chart, page: 0}
+    Dark Brown|LeatherColors|LDYI28P004Z: {hex: '#884F33', method: grid-image, chart: water-chart, page: 0}
+    Dark Brown|Low VOC Leather Dye|LCLR28P004Z: {hex: '#924836', method: grid-image, chart: water-chart, page: 0}
+    Dark Brown|Pro Dye|LDPR28P004Z: {hex: '#90442D', method: grid-image, chart: pro-chart, page: 0}
+    Dark Chocolate|Low VOC Leather Dye|LCLR33P004Z: {hex: '#503A22', method: grid-image, chart: water-chart, page: 0}
+    Dark Chocolate|Pro Dye|LDPR33P004Z: {hex: '#4A312C', method: grid-image, chart: pro-chart, page: 0}
+    Dark Red|Leather Dye|LDYE72P004Z: {hex: '#8F2846', method: grid-image, chart: pro-chart, page: 0}
+    Dark Red|LeatherColors|LDYI72P004Z: {hex: '#5A142C', method: grid-image, chart: water-chart, page: 0}
+    Emerald Green|LeatherColors|LDYI44P004Z: {hex: '#003D1B', method: grid-image, chart: water-chart, page: 0}
+    English Bridle|Low VOC Leather Dye|LCLR16P004Z: {hex: '#7B4719', method: grid-image, chart: water-chart, page: 0}
+    English Bridle|Pro Dye|LDPR16P004Z: {hex: '#E66028', method: grid-image, chart: pro-chart, page: 0}
+    Golden Brown|Low VOC Leather Dye|LCLR21P004Z: {hex: '#7A4D2C', method: grid-image, chart: water-chart, page: 0}
+    Golden Brown|Pro Dye|LDPR21P004Z: {hex: '#B95728', method: grid-image, chart: pro-chart, page: 0}
+    Green|Acrylic Dye|ACRD42P002Z: {hex: '#066F50', method: grid-image, chart: water-chart, page: 0}
+    Green|Leather Dye|LDYE42P004Z: {hex: '#01854E', method: grid-image, chart: pro-chart, page: 0}
+    Green|LeatherColors|LDYI42P004Z: {hex: '#7DA333', method: grid-image, chart: water-chart, page: 0}
+    Green|Low VOC Leather Dye|LCLR42P004Z: {hex: '#0FA47F', method: grid-image, chart: water-chart, page: 0}
+    Green|Pro Dye|LDPR42P004Z: {hex: '#01856A', method: grid-image, chart: pro-chart, page: 0}
+    Kelly Green|Leather Dye|LDYE45P004Z: {hex: '#1D9C49', method: grid-image, chart: pro-chart, page: 0}
+    Kelly Green|LeatherColors|LDYI45P004Z: {hex: '#314E20', method: grid-image, chart: water-chart, page: 0}
+    Light Blue|Acrylic Dye|ACRD06P002Z: {hex: '#6E92CA', method: grid-image, chart: water-chart, page: 0}
+    Light Blue|Leather Dye|LDYE06P004Z: {hex: '#473583', method: grid-image, chart: pro-chart, page: 0}
+    Light Brown|Leather Dye|LDYE25P004Z: {hex: '#A94F29', method: grid-image, chart: pro-chart, page: 0}
+    Light Brown|LeatherColors|LDYI25P004Z: {hex: '#6B2C1B', method: grid-image, chart: water-chart, page: 0}
+    Light Brown|Low VOC Leather Dye|LCLR25P004Z: {hex: '#D87B37', method: grid-image, chart: water-chart, page: 0}
+    Light Brown|Pro Dye|LDPR25P004Z: {hex: '#D76F2D', method: grid-image, chart: pro-chart, page: 0}
+    Light Tan|Leather Dye|LDYE18P004Z: {hex: '#F4A864', method: grid-image, chart: pro-chart, page: 0}
+    Light Tan|LeatherColors|LDYI18P004Z: {hex: '#964E1F', method: grid-image, chart: water-chart, page: 0}
+    Mahogany|Leather Dye|LDYE79P004Z: {hex: '#7A2B37', method: grid-image, chart: pro-chart, page: 0}
+    Mahogany|LeatherColors|LDYI79P004Z: {hex: '#481D26', method: grid-image, chart: water-chart, page: 0}
+    Mahogany|Low VOC Leather Dye|LCLR79P004Z: {hex: '#943B2C', method: grid-image, chart: water-chart, page: 0}
+    Mahogany|Pro Dye|LDPR79P004Z: {hex: '#A8432F', method: grid-image, chart: pro-chart, page: 0}
+    Maroon|Leather Dye|LDYE76P004Z: {hex: '#814D4D', method: grid-image, chart: pro-chart, page: 0}
+    Medium Brown|Acrylic Dye|ACRD27P002Z: {hex: '#8C3727', method: grid-image, chart: water-chart, page: 0}
+    Medium Brown|Leather Dye|LDYE27P004Z: {hex: '#873F26', method: grid-image, chart: pro-chart, page: 0}
+    Medium Brown|LeatherColors|LDYI27P004Z: {hex: '#9F512E', method: grid-image, chart: water-chart, page: 0}
+    Medium Brown|Low VOC Leather Dye|LCLR27P004Z: {hex: '#D25B30', method: grid-image, chart: water-chart, page: 0}
+    Moccasin Brown|Leather Dye|LDYE29P004Z: {hex: '#762D1C', method: grid-image, chart: pro-chart, page: 0}
+    Moccasin Brown|LeatherColors|LDYI29P004Z: {hex: '#6C3129', method: grid-image, chart: water-chart, page: 0}
+    Navy Blue|Leather Dye|LDYE10P004Z: {hex: '#363567', method: grid-image, chart: pro-chart, page: 0}
+    Orange|Acrylic Dye|ACRD51P002Z: {hex: '#ED784D', method: grid-image, chart: water-chart, page: 0}
+    Orange|Leather Dye|LDYE51P004Z: {hex: '#EA6627', method: grid-image, chart: pro-chart, page: 0}
+    Orange|LeatherColors|LDYI51P004Z: {hex: '#E55325', method: grid-image, chart: water-chart, page: 0}
+    Oxblood|Leather Dye|LDYE71P004Z: {hex: '#B42551', method: grid-image, chart: pro-chart, page: 0}
+    Oxblood|LeatherColors|LDYI71P004Z: {hex: '#6C253B', method: grid-image, chart: water-chart, page: 0}
+    Purple|Leather Dye|LDYE60P004Z: {hex: '#443272', method: grid-image, chart: pro-chart, page: 0}
+    Purple|LeatherColors|LDYI60P004Z: {hex: '#392354', method: grid-image, chart: water-chart, page: 0}
+    Red|Acrylic Dye|ACRD68P002Z: {hex: '#DF4028', method: grid-image, chart: water-chart, page: 0}
+    Red|Leather Dye|LDYE68P004Z: {hex: '#E63F6F', method: grid-image, chart: pro-chart, page: 0}
+    Red|LeatherColors|LDYI68P004Z: {hex: '#E34134', method: grid-image, chart: water-chart, page: 0}
+    Red|Low VOC Leather Dye|LCLR68P004Z: {hex: '#D52D33', method: grid-image, chart: water-chart, page: 0}
+    Red|Pro Dye|LDPR68P004Z: {hex: '#E14735', method: grid-image, chart: pro-chart, page: 0}
+    Rose|Pro Dye|LDPR67P004Z: {hex: '#991126', method: grid-image, chart: pro-chart, page: 0}
+    Royal Blue|Low VOC Leather Dye|LCLR11P004Z: {hex: '#31639A', method: grid-image, chart: water-chart, page: 0}
+    Royal Blue|Pro Dye|LDPR11P004Z: {hex: '#334B8C', method: grid-image, chart: pro-chart, page: 0}
+    Russet|Leather Dye|LDYE22P004Z: {hex: '#924927', method: grid-image, chart: pro-chart, page: 0}
+    Russet|LeatherColors|LDYI22P004Z: {hex: '#6E3C35', method: grid-image, chart: water-chart, page: 0}
+    Saddle Tan|Low VOC Leather Dye|LCLR19P004Z: {hex: '#EB9847', method: grid-image, chart: water-chart, page: 0}
+    Saddle Tan|Pro Dye|LDPR19P004Z: {hex: '#D76F2D', method: grid-image, chart: pro-chart, page: 0}
+    Show Brown|Low VOC Leather Dye|LCLR24P004Z: {hex: '#452816', method: grid-image, chart: water-chart, page: 0}
+    Show Brown|Pro Dye|LDPR24P004Z: {hex: '#5E3B2E', method: grid-image, chart: pro-chart, page: 0}
+    Spanish Brown|Low VOC Leather Dye|LCLR23P004Z: {hex: '#784727', method: grid-image, chart: water-chart, page: 0}
+    Spanish Brown|Pro Dye|LDPR23P004Z: {hex: '#E88532', method: grid-image, chart: pro-chart, page: 0}
+    Tan|Leather Dye|LDYE20P004Z: {hex: '#C96E22', method: grid-image, chart: pro-chart, page: 0}
+    Tan|LeatherColors|LDYI20P004Z: {hex: '#E88D33', method: grid-image, chart: water-chart, page: 0, confidence: medium}
+    Texas Tan|Pro Dye|LDPR55P004Z: {hex: '#923013', method: grid-image, chart: pro-chart, page: 0}
+    Turquoise|Acrylic Dye|ACRD13P002Z: {hex: '#019BD5', method: grid-image, chart: water-chart, page: 0}
+    Turquoise|Leather Dye|LDYE13P004Z: {hex: '#4CA4CA', method: grid-image, chart: pro-chart, page: 0}
+    Turquoise|LeatherColors|LDYI13P004Z: {hex: '#004C3F', method: grid-image, chart: water-chart, page: 0}
+    Violet|LeatherColors|LDYI65P004Z: {hex: '#55233C', method: grid-image, chart: water-chart, page: 0}
+    Walnut|Low VOC Leather Dye|LCLR32P004Z: {hex: '#73503A', method: grid-image, chart: water-chart, page: 0}
+    Walnut|Pro Dye|LDPR32P004Z: {hex: '#A35A26', method: grid-image, chart: pro-chart, page: 0}
+    White|Acrylic Dye|ACRD97P002Z: {hex: '#FAFCFB', method: grid-image, chart: water-chart, page: 0}
+    Yellow|Acrylic Dye|ACRD81P002Z: {hex: '#FAC62A', method: grid-image, chart: water-chart, page: 0}
+    Yellow|Leather Dye|LDYE81P004Z: {hex: '#F4B630', method: grid-image, chart: pro-chart, page: 0}
+    Yellow|LeatherColors|LDYI81P004Z: {hex: '#F6B643', method: grid-image, chart: water-chart, page: 0}
+    Yellow|Low VOC Leather Dye|LCLR81P004Z: {hex: '#F3B43D', method: grid-image, chart: water-chart, page: 0}
+    Yellow|Pro Dye|LDPR81P004Z: {hex: '#FCCD41', method: grid-image, chart: pro-chart, page: 0}

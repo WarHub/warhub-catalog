@@ -98,7 +98,7 @@ public sealed class SheenTests : IDisposable
     public async Task A_run_added_later_leaves_the_rest_of_the_entry_as_it_was()
     {
         shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Base", "#5A5A5A", ", effects: [metallic]")}");
-        shop.Write("paints/swatches/acme.yaml", "acme:\n  'One|Base|1': {hex: '#5A5A5A', code: '1', method: stated, chart: list}\n");
+        shop.Write("paints/swatches/acme.yaml", "acme:\n  colours:\n    'One|Base|1': {hex: '#5A5A5A', code: '1', method: stated, chart: list}\n");
         shop.Files[Picture] = Brushed.ToPng();
         await Read();
         var entry = shop.Swatches("acme")["One|Base|1"];

@@ -105,8 +105,6 @@ internal static class ChartColours
                     Code = row.Sku,
                     Method = Stated,
                     Chart = chart.Id,
-                    Source = row.Url,
-                    Confidence = Confidence.High,
                 });
         }
         brand.Log($"/{chart.Id}: {rows.Count} colours stated");
@@ -127,8 +125,6 @@ internal static class ChartColours
                 Code = paint.Code,
                 Method = method,
                 Chart = chart.Id,
-                Source = range.Url ?? list.Lists[0].Url,
-                Confidence = Confidence.High,
             });
         }
         brand.Log($"/{chart.Id}: {stated.Count} colours stated");
