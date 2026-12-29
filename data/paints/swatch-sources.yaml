@@ -3619,7 +3619,8 @@ decoart:
     # The paint in the see-through bottles and jars, read where no label is: on the shoulder, or where a jar has its glass free. The
     # labels are printed in a colour like the paint's and with foil, which shows no sheen of the paint. Not read: Enchanted,
     # Enchanted Shimmer, Holographic Illusions and SoSoft Glitters, white or grey in the bottle; Fluid Art, Stylin', Eye Candy, Outdoor
-    # Living and Crafter's Multi-Surface, whose known colours come out wrong; and the mediums, varnishes and clear waxes.
+    # Living and Crafter's Multi-Surface, whose known colours come out wrong; Extreme Sheen and Matte
+    # Metallics, much darker in the bottle than the metals of the same names in the jars; and the mediums, varnishes and clear waxes.
     - id: americana
       type: item-image
       set: Americana Acrylics
@@ -3649,31 +3650,21 @@ decoart:
       region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
       maxSpread: 90
       rejectBackdrop: false
+      skipCodes: ['DCT2'] # so is the silver here
     - id: crafters-acrylic
       type: item-image
       set: "Crafter's Acrylic"
       region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
       rejectBackdrop: false
       showsSheen: true
+      skipCodes: ['DCA146'] # a gold, far too dark
     - id: dazzling-metallics
       type: item-image
       set: Dazzling Metallics
       region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
       rejectBackdrop: false
       showsSheen: true
-      skipCodes: ['DA245']
-    - id: extreme-sheen
-      type: item-image
-      set: Extreme Sheen
-      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
-      rejectBackdrop: false
-      showsSheen: true
-    - id: matte-metallics
-      type: item-image
-      set: Matte Metallics
-      region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.265 }
-      rejectBackdrop: false
-      showsSheen: true
+      skipCodes: ['DA245', 'DAO70', 'DA339'] # the silver and the zinc are nearly black in the bottle
     - id: galaxy-glitter
       type: item-image
       set: Galaxy Glitter
@@ -3744,18 +3735,13 @@ decoart:
       region: { x0: 0.4, y0: 0.243, x1: 0.6, y1: 0.27 }
       maxSpread: 90
       rejectBackdrop: false
-    - id: jelly-drops
-      type: item-image
-      set: "Love, Color 3D Jelly Drops"
-      region: { x0: 0.44, y0: 0.385, x1: 0.56, y1: 0.415 }
-      rejectBackdrop: false
     - id: media-fluid
       type: item-image
       set: Media Fluid Acrylics
       region: { x0: 0.42, y0: 0.958, x1: 0.58, y1: 0.972 }
       rejectBackdrop: false
       showsSheen: true
-      skipCodes: ['Blue Interference', 'Green Interference', 'DMFA105', 'DMFA102']
+      skipCodes: ['Blue Interference', 'Green Interference', 'DMFA105', 'DMFA102', 'DMFA48', 'DMFA49'] # the last two are the silver and the gold, far too dark
     - id: sosoft-fabric
       type: item-image
       set: SoSoft Fabric Acrylics
@@ -5128,19 +5114,11 @@ hobby-mio:
       showsSheen: true
       regions: [{ x0: 0.5, y0: 0.58, x1: 0.62, y1: 0.9 }]
     # The cap, which has the colour of the painted piece beside it.
-    - id: mecha-markers-1
+    - id: mecha-markers
       type: item-image
       set: Mecha Marker
       maxSpread: 150
       rejectBackdrop: false
-      skipCodes: [MC03, MC04, MC05, MC06, MC07, MC08]
-      regions: [{ x0: 0.61, y0: 0.22, x1: 0.66, y1: 0.42 }]
-    - id: mecha-markers-2
-      type: item-image
-      set: Mecha Marker
-      maxSpread: 150
-      rejectBackdrop: false
-      skipCodes: [MC01, MC02]
       regions: [{ x0: 0.715, y0: 0.22, x1: 0.735, y1: 0.42 }]
     - id: super-metallic
       type: grid-image
