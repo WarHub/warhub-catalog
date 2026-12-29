@@ -21,21 +21,28 @@ public class CalculatedBarcodesTests
         Assert.Empty(Run([Brand("plain", First)]));
 
     [Fact]
-    public void A_product_a_harvest_a_shop_or_a_page_that_states_it_is_a_witness()
+    public void A_barcode_of_another_block_was_not_made_of_the_number() =>
+        Assert.Empty(Run([Brand("ruled", "9900001010019")]));
+
+    [Fact]
+    public void A_product_a_harvest_a_list_a_shop_or_a_page_that_states_it_is_a_witness()
     {
         IReadOnlyList<BrandFile> brands = [Brand("ruled", First, Second)];
         Assert.Equal(Second, Run(brands, products: [new() { Id = "ruled/1", Name = "Red", Status = Status.Current, Evidence = [], Ean = First }]));
         Assert.Equal(Second, Run(brands, harvest: $"enrich: {{Red|Base: {{ean: '{First}'}}}}"));
         Assert.Equal(First, Run(brands, harvest: $"enrich: {{Red|Base: {{additionalEans: ['{Second}']}}}}"));
         Assert.Equal(First, Run(brands, harvest: $"additions: [{{name: Blue, set: Base, source: s, sourceUrl: https://a, ean: '{Second}'}}]"));
+        Assert.Equal(Second, Run(brands, list: First));
+        Assert.Equal($"{First} {Second}", Run(brands, list: "9900000010011")); // a wrong check digit
         Assert.Equal(Second, Run(brands, shop: new("1001", First, "Red", "https://a", "shop")));
         Assert.Equal(First, Run(brands, page: Second));
         Assert.Equal(Second, Run(brands, decided: $"ruled: {{Red|Base: {{ean: '{First}'}}}}"));
         Assert.Equal(First, Run(brands, decided: $"additions: {{ruled: [{{name: Blue, set: Base, ean: '{Second}'}}]}}"));
     }
 
-    private static string Run(IReadOnlyList<BrandFile> brands, IReadOnlyList<Product>? products = null, string? harvest = null, StoreItem? shop = null, string? page = null, string decided = "{}") =>
+    private static string Run(IReadOnlyList<BrandFile> brands, IReadOnlyList<Product>? products = null, string? harvest = null, string? list = null, StoreItem? shop = null, string? page = null, string decided = "{}") =>
         string.Join(' ', CalculatedBarcodes.Run(brands, Makers, products ?? [], harvest is null ? [] : [Yaml.Parse<HarvestFile>(harvest, "harvest")],
+            list is null ? [] : [Yaml.Parse<MakerList>($"{{source: s, lists: [], ranges: [{{set: Base, paints: {{'1001': {{name: Red, barcode: '{list}'}}}}}}]}}", "list")],
             shop is null ? [] : [new() { Stores = new Dictionary<string, StoreSnapshot>(StringComparer.Ordinal), Items = [shop] }],
             page is null ? [] : [new() { Title = "A page", Url = "https://a", Read = Small.Today, Barcodes = [page] }], Yaml.Parse<PaintOverrides>(decided, "overrides.yaml")).Order(StringComparer.Ordinal));
 

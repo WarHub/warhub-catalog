@@ -29,7 +29,7 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     /// </summary>
     public string? BarcodeBlock { get; init; }
     /// <summary>
-    /// A pattern for the whole codes of the ranges in which a source confirms that rule and none contradicts it. A barcode is
+    /// A pattern for the whole codes of the ranges in which a source confirms that rule and none refutes it. A barcode is
     /// never taken back, so a paint with another code gets one only when somebody states it. Left out: no code.
     /// </summary>
     public string? BarcodeCodes { get; init; }

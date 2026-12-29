@@ -9,5 +9,6 @@ internal static class ReleaseInputs
 {
     public static PublishInputs Of(DataFolder data, Review review) => new(
         data.Products, data.Brands, BoxedSets.Run(data.Products, data.Brands, data.PaintMakers, data.SetRefs, review), Equivalences.Run(data.Brands, data.PaintMakers),
-        CalculatedBarcodes.Run(data.Brands, data.PaintMakers, data.Products, data.Harvests.Values, data.Stores.Values, data.ConfirmedBarcodes, data.PaintOverrides), data.Taxonomy);
+        CalculatedBarcodes.Run(data.Brands, data.PaintMakers, data.Products, data.Harvests.Values, data.MakerLists.Values, data.Stores.Values, data.ConfirmedBarcodes,
+            data.PaintOverrides), data.Taxonomy);
 }

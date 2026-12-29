@@ -525,6 +525,7 @@ public class ListedBrandTests
             Enrich = "{Pink|Base: {ean: '9900000210027', source: mfr-acme, sourceUrl: https://a}}",
         };
         Assert.Equal(("9900000010010", null, "9900000210027", null), (small["acme/red"].Ean, small["acme/blue"].Ean, small["acme/pink"].Ean, small["acme/grey"].Ean));
+        Assert.Null(new Small { Maker = "barcodeBlock: '9900000'", Upstream = ["Red|1001|Base|#FF0000"] }.Paint.Ean);
     }
 
     [Fact]

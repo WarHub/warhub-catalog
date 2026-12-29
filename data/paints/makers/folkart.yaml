@@ -3,9 +3,10 @@
 name: FolkArt
 maker: plaid
 madeFor: craft
-# Most of Plaid's bottles have the item number in their barcode, with noughts before it: 905 is 028995009051. A dealer confirms it in
-# 22 ranges of FolkArt. Of the Outdoor Acrylic Colors it has three, 1610, 1614 and 1640, all with another number there. A number
-# does not tell which range breaks the rule, so no more barcodes are made of it. Those that were stay, as `calculatedEans`.
+# Most of Plaid's bottles have the item number in their barcode, with noughts before it: 6363 is 028995063633. That was first read
+# on eleven bottles of four of its brands, but nobody wrote down which. A dealer confirms it in 22 ranges of FolkArt. Of the
+# Outdoor Acrylic Colors it has three, 1610, 1614 and 1640, all with another number there. A number does not tell which range
+# breaks the rule, so no more barcodes are made of it. The ones already made stay, as `calculatedEans`.
 barcodeBlock: '0028995'
 ranges:
   Acrylic Colors: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
