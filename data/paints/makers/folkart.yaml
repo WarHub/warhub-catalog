@@ -51,6 +51,9 @@ ranges:
   Drizzle: {type: Standard, container: bottle, finish: Gloss}
   Pouring Paint: {type: Standard, container: bottle}
   Super Thick: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
+  Milk Paint: {type: Standard, finish: Matte}
+  Texture Paint: {type: Technical, role: texture}
+  Stains: {type: Dye, volumeMl: 59, container: bottle}
   Terra Cotta: {type: Standard, volumeMl: 59, container: bottle, finish: Matte}
   # Chips of dry paint, to be strewn into a sealer.
   Terrazzo Flakes: {type: Technical, role: texture, container: jar}
@@ -77,4 +80,12 @@ names:
 - {role: varnish, range: Mediums, name: 'Seal(er)?\b'}
 - {role: medium, type: Technical, name: '^(Clear|Flow) Medium$'}
 - {role: varnish, type: Wax, range: Home Decor Wax, name: '^Clear$'}
+- {type: Metallic, range: Enamels, name: '^(Pure Gold|Sterling Silver|Pearl White)$'}
+- {type: Metallic, range: Outdoor Acrylic Colors, name: '^Metallic '}
+- {type: Metallic, range: Home Decor Chalk, name: '^Metallic '}
+- {type: Metallic, range: Drizzle, name: 'Metallic$|^(Gold Rush|Heart Of Gold|Silver Bank)$'}
+- {type: Metallic, range: Pouring Paint, name: '^(Gold|Silver)$'}
+- {type: Metallic, range: Design Creme, name: '^(Copper|Gold|Silver)$'}
+- {type: Varnish, role: varnish, range: Milk Paint, name: '^Finishing Oil$'}
+- {type: Standard, range: Acrylic Colors, name: '^Blue Ink$'}
 harvest: {isOnlySource: true}

@@ -1,15 +1,19 @@
 # The paints of Apple Barrel, the craft paint of Plaid Enterprises: what the maker's shop sells, and what the lists of item
 # numbers in its safety data sheets have besides. The sheets are of 2 June 2022 and later. What only they have is not in the
-# shop any more (2026-12-28), so it is discontinued.
+# shop any more (2026-12-28), so it is discontinued. Denim Blue, Raspberry and Pinwheel Blue are known from the addresses that
+# their pages had in the shop in 2015 and 2016, as web.archive.org lists them.
 #
-# The maker writes 20504E on the bottle's label and in the shop and 20504 into the barcode; E, EX and CA say for which country the
-# bottle was packed. A colour in several sizes is one paint, with the number of the smallest bottle that the shop has.
+# The maker writes 20504E on the bottle's label and in the shop and 20504 into the barcode; E, EX and CA say for which country
+# the bottle was packed. A colour in several sizes is one paint, with the number of the smallest bottle that the shop has.
 # Paints of 8 and 16 oz with a colour of their own stand here with that size.
 apple-barrel:
   source: apple-barrel-shop
   lists:
     - title: Apple Barrel in the shop of Plaid
       url: https://plaidonline.com/brands/apple-barrel
+      read: '2026-12-28'
+    - title: 'Pages of single paints in the old shop of Plaid, by their addresses'
+      url: https://web.archive.org/web/*/plaidonline.com/apple-barrel*
       read: '2026-12-28'
     - title: 'Safety data sheet, Apple Barrel Matte Acrylic'
       url: https://plaidonline.com/media/safety-data-sheets/AppleBarrel/AB_MATTE/APPLE-BARREL-MATTE-Acrylic_DUKE-SDS_20200-700_6-2-22.pdf
@@ -269,6 +273,7 @@ apple-barrel:
         '21347': {name: Wintergreen}
         '21348': {name: Reef Blue}
         '21349': {name: Crystal Blue}
+        '21354': {name: Denim Blue}
         '21376': {name: Dogwood Blossom}
         '21378': {name: Vanilla Ice Cream}
         '21388': {name: Lilac Mist}
@@ -347,8 +352,10 @@ apple-barrel:
         '20290': {name: Fiesta}
         '20364': {name: Light Blue}
         '20627': {name: Purple Velvet}
+        '20629': {name: Raspberry}
         '20646': {name: Dandelion Yellow}
         '20652': {name: Spring Green}
+        '20657': {name: Pinwheel Blue}
         '21362': {name: Cobalt Hue}
         '21395': {name: Golden Yellow}
     - set: Multi-Surface Satin

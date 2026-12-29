@@ -3,6 +3,10 @@
 # any more (2026-12-28), so it is discontinued. Several sheets hold the numbers of many brands and ranges; a number whose
 # range no source tells is left out (2839-2844, 4466, 4468, 5158, 5166, 5167, 6374, 7149-7158, 7203, 13273, 16905 and others).
 #
+# Some more are known from the addresses that the pages of single paints had in Plaid's shop between 2011 and 2026, with
+# number, name and size, as web.archive.org lists them. They are not in the shop any more either. Where an address is cut
+# before the end of the name (2963, 1663), the paint is left out.
+#
 # A colour in several sizes is one paint, with the number of the smallest bottle that the shop has. A size stands here where
 # it is not the usual 2 oz. The numbers from 2850 on in "Neon" and "Glow" were given anew when the labels changed.
 folkart:
@@ -10,6 +14,9 @@ folkart:
   lists:
     - title: FolkArt in the shop of Plaid
       url: https://plaidonline.com/brands/folkart
+      read: '2026-12-28'
+    - title: 'Pages of single paints in the old shop of Plaid, by their addresses'
+      url: https://web.archive.org/web/*/plaidonline.com/folkart*
       read: '2026-12-28'
     - title: 'Safety data sheet, FolkArt Matte Acrylics'
       url: https://plaidonline.com/media/safety-data-sheets/FolkArt/FA_MATTE/FA-MATTE-ACRYLICS_DUKE-SDS_200-900_2-27-23.pdf
@@ -162,7 +169,7 @@ folkart:
         '917': {name: Yellow Ochre}
         '923': {name: Clover}
         '924': {name: Thicket}
-        '925': {name: Wrought Iron}
+        '925': {name: Wrought Iron, metallic: false}
         '927': {name: Old Ivy}
         '936': {name: Barn Wood}
         '938': {name: Licorice}
@@ -240,8 +247,8 @@ folkart:
         '6460': {name: Adrift}
         '6462': {name: Iced Coffee}
         '6463': {name: Pale Gray}
-        '6465': {name: Silver Marlin}
-        '6467': {name: Starlight Gold}
+        '6465': {name: Silver Marlin, metallic: false}
+        '6467': {name: Starlight Gold, metallic: false}
         '6470': {name: Victorian Violet}
         '6472': {name: Classic French Gray}
         '6473': {name: Peppercorn}
@@ -297,9 +304,11 @@ folkart:
         '426': {name: Dark Gray}
         '429': {name: Winter White}
         '435': {name: Naphthol Crimson}
+        '439': {name: Purple Lilac}
         '441': {name: Sterling Blue}
         '442': {name: Baby Blue}
         '443': {name: Night Sky}
+        '448': {name: Green Forest}
         '453': {name: Butler Magenta}
         '459': {name: Green Light}
         '460': {name: Green Medium}
@@ -402,7 +411,9 @@ folkart:
         '957': {name: Burgundy}
         '959': {name: English Mustard}
         '966': {name: Sherbet}
+        '2226': {name: Sugar Plum}
         '2233': {name: Parisian Pink, volumeMl: 236}
+        '2243': {name: Sheer Blossom}
         '2248': {name: Turner Pink}
         '2250': {name: Spanish Olive}
         '2251': {name: Pebble Brook}
@@ -416,10 +427,12 @@ folkart:
         '2435': {name: Gentle Violet}
         '2486': {name: Seamist}
         '2490': {name: Sawgrass}
+        '2491': {name: Belle Blush}
         '2494': {name: Red Velvet}
         '2495': {name: Gilded Oak}
         '2504': {name: Graffiti Pink}
         '2545': {name: Pink Balloon}
+        '2549': {name: Summer Peach}
         '2555': {name: Deep Ocean Blue}
         '2556': {name: Medium Blue}
         '2566': {name: Spun Sugar}
@@ -612,7 +625,7 @@ folkart:
         '50932': {name: Grapevine}
         '50935': {name: Dark Truffle}
         '50936': {name: Crushed Stone}
-        '50939': {name: Flat Iron}
+        '50939': {name: Flat Iron, metallic: false}
     - set: Multi-Surface Satin
       paints:
         '2386': {name: Juneberry}
@@ -692,11 +705,15 @@ folkart:
         '2626': {name: Teaberry}
         '2740': {name: Fire Coral}
         '2897': {name: Pink Melon}
+        '2905': {name: Cinnamon}
+        '2919': {name: Turf}
         '2922': {name: Deep Ocean Blue}
         '2943': {name: Autumn Leaves}
+        '2947': {name: Sunflower}
         '2984': {name: Midnight}
         '2985': {name: Sap Green}
         '2989': {name: Teddy Bear}
+        '2990': {name: Sky Blue}
         '99233': {name: Cherry Frost}
         '99234': {name: Silvery Green}
         '99235': {name: Blue Cascade}
@@ -763,23 +780,23 @@ folkart:
         '1609': {name: Metallic Blue Sapphire}
         '1610': {name: Wicker White}
         '1611': {name: Baby Pink}
-        '1614': {name: Engine Red, hex: '#8D021D'}
+        '1614': {name: Engine Red}
         '1615': {name: Pure Orange}
-        '1617': {name: Maple Syrup, hex: '#693C2B'}
-        '1618': {name: Burnt Umber, hex: '#382E29'}
+        '1617': {name: Maple Syrup}
+        '1618': {name: Burnt Umber}
         '1620': {name: Linen}
         '1626': {name: Grass Green}
         '1628': {name: Thicket}
-        '1631': {name: Cobalt, hex: '#253783'}
-        '1633': {name: Light Blue, hex: '#A5BCC8'}
+        '1631': {name: Cobalt}
+        '1633': {name: Light Blue}
         '1637': {name: Violet Pansy}
-        '1640': {name: Licorice, hex: '#1D1D1D'}
-        '1641': {name: Barnwood, hex: '#827A69'}
+        '1640': {name: Licorice}
+        '1641': {name: Barnwood}
         '1642': {name: Metallic Silver Sterling}
         '1654': {name: Metallic Pure Gold}
         '1656': {name: Warm White}
-        '1657': {name: Magenta, hex: '#B5023D'}
-        '1661': {name: Lemon Custard, hex: '#FCCA47'}
+        '1657': {name: Magenta}
+        '1661': {name: Lemon Custard}
         '1666': {name: Metallic Amethyst}
         '1949': {name: Flow Medium}
         '2471': {name: Yellow Citron}
@@ -841,7 +858,9 @@ folkart:
       paints:
         '2799': {name: Glitter Silver}
         '4004': {name: Butler Magenta}
+        '4005': {name: Autumn Leaves}
         '4012': {name: Burnt Umber}
+        '4014': {name: Burnt Sienna}
         '4015': {name: Yellow Ochre}
         '4016': {name: School Bus Yellow}
         '4018': {name: Sunflower}
@@ -849,10 +868,17 @@ folkart:
         '4023': {name: Italian Sage}
         '4028': {name: Purple Lilac}
         '4034': {name: Sterling Silver}
+        '4038': {name: Magenta}
+        '4039': {name: Calypso Sky}
+        '4041': {name: Hauser Green Medium}
         '4056': {name: Frost White}
+        '4060': {name: Flow Medium}
         '4066': {name: Turquoise}
+        '4119': {name: Yellow Citron}
+        '4120': {name: Soft Apple}
         '4121': {name: Forest Moss}
         '4132': {name: Parisian Pink}
+        '4138': {name: Lime Green}
         '4142': {name: Perfect Purple}
         '11946': {name: Pearl White}
         '11948': {name: Camellia Rose}
@@ -963,9 +989,10 @@ folkart:
         '34157': {name: Irish, volumeMl: 236}
         '34174': {name: Pioneer Red, volumeMl: 236}
         '34176': {name: Hazy, volumeMl: 236}
-        '34178': {name: Silver Shadow, volumeMl: 236}
+        '34178': {name: Silver Shadow, volumeMl: 236, metallic: false}
         '34800': {name: Cinnamon, volumeMl: 236}
         '34806': {name: Metallic Copper, volumeMl: 236}
+        '34930': {name: River Walk, volumeMl: 236}
         '34931': {name: Cathedral Door, volumeMl: 236}
         '34997': {name: Pine, volumeMl: 236}
         '36026': {name: Bordeaux, volumeMl: 236}
@@ -1178,6 +1205,7 @@ folkart:
         '2837': {name: Fuchsia}
         '2838': {name: Aqua}
         '2857': {name: Royal Blue}
+        '2878': {name: Pumpkin Orange}
         '2879': {name: New Chick Yellow}
         '99248': {name: Golden Treasure}
         '99249': {name: Pink Pizzazz}
@@ -1409,6 +1437,13 @@ folkart:
         '49938': {name: Teal Multi, volumeMl: 73}
         '49939': {name: Blue Multi, volumeMl: 73}
         '49941': {name: Grey Multi, volumeMl: 73}
+    - set: Terrazzo Flakes
+      status: discontinued
+      paints:
+        '49934': {name: Red Multi}
+        '49935': {name: Yellow Multi}
+        '49937': {name: Green Multi}
+        '49940': {name: Brown Multi}
     - set: Painted Finishes
       status: discontinued
       paints:
@@ -1520,6 +1555,8 @@ folkart:
         '813': {name: 'Antiquing Medium - Country Bluein'''}
         '815': {name: Antiquing Medium - Blacksmith Black}
         '819': {name: Antiquing Medium - Apple Butter Brown}
+        '947': {name: Extender}
+        '50599': {name: Tintable Glazing Medium, volumeMl: 236}
     - set: Finishes
       paints:
         '861': {name: Outdoor Sealer - Gloss, volumeMl: 236}
@@ -1531,7 +1568,11 @@ folkart:
     - set: Finishes
       status: discontinued
       paints:
+        '773': {name: Aerosol Lacquer - Matte, volumeMl: 325, container: spray}
+        '775': {name: Aerosol Lacquer - Gloss, volumeMl: 325, container: spray}
+        '882': {name: Artists Varnish - Gloss}
         '891': {name: Outdoor Sealer - Satin}
+        '7597': {name: Select Seal - Matte, volumeMl: 236}
         '34862': {name: Home Decor Satin Varnish}
         '49952': {name: Terrazzo Matte Finish}
     - set: Home Decor Wax
@@ -1588,3 +1629,21 @@ folkart:
         '34855': {name: Oak}
         '34856': {name: Grey}
         '34857': {name: Cascade}
+    - set: Stains
+      status: discontinued
+      paints:
+        '2802': {name: Oak}
+        '2803': {name: Maple}
+        '2804': {name: Walnut}
+        '2806': {name: Mahogany}
+    - set: Texture Paint
+      status: discontinued
+      paints:
+        '2860': {name: White, volumeMl: 118}
+        '2863': {name: Glow in the Dark, volumeMl: 118}
+    - set: Milk Paint
+      status: discontinued
+      paints:
+        '38906': {name: Pink Dogwood, volumeMl: 201}
+        '38925': {name: 'Cabinet Maker''s Blue', volumeMl: 201}
+        '38938': {name: Finishing Oil, volumeMl: 109}

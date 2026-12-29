@@ -4,6 +4,13 @@ name: Craft Smart
 maker: plaid
 madeFor: craft
 ranges:
+  Acrylic Paint: {type: Standard, volumeMl: 59, container: bottle}
+  Gloss Acrylic Paint: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss}
+  Satin Acrylic Paint: {type: Standard, volumeMl: 59, container: bottle, finish: Satin}
+  Outdoor Acrylic Paint: {type: Standard, volumeMl: 59, container: bottle}
+  Metallic Paint: {type: Metallic, volumeMl: 59, container: bottle}
+  # Glitter in a clear medium.
+  Glitter Paint: {type: Technical, typeIsFixed: true, volumeMl: 59, container: bottle}
   Multi-Surface Premium Satin: {type: Standard, container: bottle, finish: Satin}
   Multi-Surface Premium Metallic: {type: Metallic, container: bottle}
   # Glitter in a clear medium.
