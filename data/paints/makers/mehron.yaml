@@ -1,0 +1,28 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Cakes, sticks and greasepaints are sold by weight and have no size in ml. The gem powders have "sheen and luster", Clown White a matte
+# finish, says the shop.
+name: Mehron
+maker: mehron
+madeFor: body
+ranges:
+  Paradise Makeup AQ: {type: Face Paint, container: jar}
+  Paradise FX: {type: Face Paint, container: jar}
+  Paradise Air FX: {type: Face Paint, volumeMl: 60, container: bottle}
+  Liquid Makeup: {type: Face Paint, volumeMl: 30, container: bottle}
+  StarBlend Cake Makeup: {type: Face Paint, container: jar}
+  CreamBlend Stick Makeup: {type: Face Paint}
+  Color Cups Greasepaint: {type: Face Paint, container: jar}
+  Foundation Greasepaint: {type: Face Paint, container: jar}
+  Fantasy FX: {type: Face Paint, volumeMl: 30, container: tube}
+  Mehron Edge: {type: Face Paint, container: jar}
+  Clown Makeup: {type: Face Paint, container: jar}
+  Tooth FX: {type: Face Paint, volumeMl: 4, container: bottle}
+  Hair Makeup: {type: Face Paint, volumeMl: 30, container: bottle}
+  Artist Pigment Metallic FX: {type: Technical, role: pigment, container: jar, finish: Metallic}
+  Precious Gem Powders: {type: Technical, role: pigment, container: jar, finish: Metallic}
+  Mixing Liquid: {type: Technical, role: medium, volumeMl: 30, container: bottle}
+names:
+- {range: Clown Makeup, name: '^Clown White$', finish: Matte}
+harvest:
+  isOnlySource: true

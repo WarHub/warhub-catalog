@@ -5150,3 +5150,17 @@ permaset:
     - id: colour-list
       type: stated
       source: permaset-shop
+mehron:
+  # The buttons of the maker's shop have the colour as a number; the list has them. Six newer sticks have a flat picture instead,
+  # with the word NEW in its upper part.
+  charts:
+    - id: colour-list
+      type: stated
+      source: mehron-shop
+    - id: new-sticks
+      type: item-image
+      set: CreamBlend Stick Makeup
+      urlPrefix: https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_value_images/
+      region: { x0: 0.2, y0: 0.45, x1: 0.8, y1: 0.9 }
+      maxSpread: 15
+      rejectBackdrop: false
