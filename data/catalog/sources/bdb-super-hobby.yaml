@@ -1,0 +1,29 @@
+id: bdb-super-hobby
+# A shop, but it keeps the page of what it no longer sells. So it is read as a database of barcodes, which founds no product and
+# does not say that one is on sale.
+kind: barcode-db
+strategy: sitemap-barcodes
+baseUrl: https://www.super-hobby.com
+scope:
+  # An address begins with the maker's number, and the page states the barcode. Only the page of a product that has none is
+  # read. robots.txt (read 2026-12-29) keeps bots out of its searches, its carts and its accounts only.
+  sitemaps: [/sitemap.xml]
+  # Makers whose own sites leave the barcodes of their boxed sets out. An address with `uszkodz` is a damaged piece.
+  makers:
+    AK Interactive: '/products/(?!.*uszkodz)(?<sku>AK-?[0-9]+[A-Z]?|RCS?-?[0-9]+|ABT-?[0-9]+)-'
+    AMMO by Mig Jimenez: '/products/(?!.*uszkodz)(?<sku>A\.?MIG-?[0-9]+|ATOM-?[0-9]+)-'
+    Hataka Hobby: '/products/(?!.*uszkodz)(?<sku>HTK-[A-Z]+[0-9]+)-'
+    Hornby: '/products/(?!.*uszkodz)(?<sku>DB[0-9]{4})-'
+    Italeri: '/products/(?!.*uszkodz)(?<sku>4[0-9]{2}AP)-'
+    Lifecolor: '/products/(?!.*uszkodz)(?<sku>(?:C[SEFT]|ES|LP|MS|SMLP|SPG|XS)[0-9]{2,3})-'
+    Mr Hobby: '/products/(?!.*uszkodz)(?<sku>(?:AMS|CS|GMS|HS|HUG|TMS|XGMS)-?[0-9]+)-'
+    Vallejo: '/products/(?!.*uszkodz)(?<sku>(?:[67][0-9]|80)\.?[0-9]{3})-'
+politeness:
+  rps: 0.3
+  timeoutSeconds: 60
+contract:
+  # Read for what lacks a barcode only, so there is no least count.
+  minCount: 0
+  requiredFieldRates:
+    ean: 1.0
+    sku: 1.0

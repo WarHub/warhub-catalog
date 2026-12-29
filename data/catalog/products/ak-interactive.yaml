@@ -372,6 +372,8 @@ products:
   - id: ak-interactive/ABT116
     name: Purifier Hand Cleaner
     productCode: ABT116
+    ean: '8436535579346'
+    eanConfidence: provisional
     category: paint
     role: cleaner
     status: current
@@ -381,7 +383,7 @@ products:
     priceDate: '2026-07-23'
     url: https://ak-interactive.com/product/purifier-hand-cleanser/
     imageUrl: https://ak-interactive.com/wp-content/uploads/2017/02/ABT116_web.jpg
-    evidence: [mfr-ak-interactive:40722]
+    evidence: [bdb-super-hobby:/products/ABT116-Purifier-Hand-Cleanser.html, mfr-ak-interactive:40722]
   - id: ak-interactive/ABT611
     name: Combat Vehicles of WWII V1 (English)
     productCode: ABT611
@@ -1778,6 +1780,8 @@ products:
   - id: ak-interactive/AK10029
     name: Watercolor Pencil Buff
     productCode: AK10029
+    ean: '8436564929303'
+    eanConfidence: provisional
     category: paint
     role: colour
     status: current
@@ -1785,7 +1789,7 @@ products:
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://radaddel.de/products/watercolor-pencil-buff
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/119654-watercolor-pencil-buff-ak10029-5-1.webp?v=1781195128
-    evidence: [ret-radaddel:watercolor-pencil-buff]
+    evidence: [bdb-super-hobby:/products/AK10029-Buff.html, ret-radaddel:watercolor-pencil-buff]
   - id: ak-interactive/AK10030
     name: Watercolor Pencil Streaking Dirt
     productCode: AK10030
@@ -2250,15 +2254,17 @@ products:
   - id: ak-interactive/AK1014
     name: Semi-Gloss Varnish 400ml
     productCode: AK1014
+    ean: '8436564926371'
+    eanConfidence: provisional
     category: paint
     role: varnish
     volumeMl: 400
     status: current
     availability: out_of_stock
-    basis: {status: retailer, category: mapped, role: lexicon, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/semi-gloss-varnish-400ml
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/118506-semi-gloss-varnish-400ml-ak1014-1.webp?v=1781193044
-    evidence: [ret-radaddel:semi-gloss-varnish-400ml]
+    evidence: [bdb-super-hobby:/products/AK1014-Semi-Gloss-Varnish-Spray-25101528.html, ret-radaddel:semi-gloss-varnish-400ml]
   - id: ak-interactive/AK1015
     name: Protective Varnish 400ml
     productCode: AK1015
@@ -2334,14 +2340,17 @@ products:
   - id: ak-interactive/AK1020
     name: Rust Basecoat 150ml
     productCode: AK1020
+    ean: '8436564926432'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 150
     status: current
     availability: in_stock
-    basis: {status: retailer, category: lexicon, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: paint-barcode, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/rust-basecoat-150ml
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/118496-rust-basecoat-150ml-ak1020-1.webp?v=1781193026
-    evidence: [ret-radaddel:rust-basecoat-150ml]
+    evidence: [bdb-super-hobby:/products/AK1020-Rust-Basecoat-Spray-25101698.html, ret-radaddel:rust-basecoat-150ml]
   - id: ak-interactive/AK1021
     name: Flesh Base 150ml
     productCode: AK1021
@@ -2373,14 +2382,17 @@ products:
   - id: ak-interactive/AK1024
     name: Sand Yellow Color 150ml
     productCode: AK1024
+    ean: '8436564926470'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 150
     status: current
     availability: in_stock
-    basis: {status: retailer, category: lexicon, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: paint-barcode, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/sand-yellow-color-150ml
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/118500-sand-yellow-color-150ml-ak1024-1.webp?v=1781193032
-    evidence: [ret-radaddel:sand-yellow-color-150ml]
+    evidence: [bdb-super-hobby:/products/AK1024-Sand-Yellow-Color-Spray-25101692.html, ret-radaddel:sand-yellow-color-150ml]
   - id: ak-interactive/AK1025
     name: Olive Drab Color 150ml
     productCode: AK1025
@@ -2398,14 +2410,17 @@ products:
   - id: ak-interactive/AK1026
     name: Russian Green Color 150ml
     productCode: AK1026
+    ean: '8436564926494'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 150
     status: current
     availability: in_stock
-    basis: {status: retailer, category: lexicon, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: paint-barcode, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/russian-green-color-150ml
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/118502-russian-green-color-150ml-ak1026-1.webp?v=1781193036
-    evidence: [ret-radaddel:russian-green-color-150ml]
+    evidence: [bdb-super-hobby:/products/AK1026-Russian-Green-Color-Spray-25101543.html, ret-radaddel:russian-green-color-150ml]
   - id: ak-interactive/AK1027
     name: Panzergrey (Dunkelgrau) Color 150 ml
     productCode: AK1027
@@ -15366,47 +15381,63 @@ products:
   - id: ak-interactive/AK14002
     name: Ochre Rust - Liquid Pigment 35 ml (100)
     productCode: AK14002
+    ean: '8435568334533'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 35
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/ochre-rust-liquid-pigment-35-ml-100
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126872-ochre-rust-liquid-pigment-35-ml-100-ak14002-1.webp?v=1781209035
-    evidence: [ret-radaddel:ochre-rust-liquid-pigment-35-ml-100]
+    evidence:
+      - bdb-super-hobby:/products/AK14002-Liquid-Pigment-Ochre-Rust-Enamel.html
+      - ret-radaddel:ochre-rust-liquid-pigment-35-ml-100
   - id: ak-interactive/AK14003
     name: Old Rust - Liquid Pigment 35 ml (101)
     productCode: AK14003
+    ean: '8435568334540'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 35
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/old-rust-liquid-pigment-35-ml-101
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126873-old-rust-liquid-pigment-35-ml-101-ak14003-1.webp?v=1781209036
-    evidence: [ret-radaddel:old-rust-liquid-pigment-35-ml-101]
+    evidence: [bdb-super-hobby:/products/AK14003-Liquid-Pigment-Old-Rust-Enamel.html, ret-radaddel:old-rust-liquid-pigment-35-ml-101]
   - id: ak-interactive/AK14004
     name: Dark Earth - Liquid Pigment 35 ml (102)
     productCode: AK14004
+    ean: '8435568334557'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 35
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/dark-earth-liquid-pigment-35-ml-102
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126874-dark-earth-liquid-pigment-35-ml-102-ak14004-1.webp?v=1781209038
-    evidence: [ret-radaddel:dark-earth-liquid-pigment-35-ml-102]
+    evidence:
+      - bdb-super-hobby:/products/AK14004-Liquid-Pigment-Dark-Earth-Enamel.html
+      - ret-radaddel:dark-earth-liquid-pigment-35-ml-102
   - id: ak-interactive/AK14006
     name: Concrete - Liquid Pigment 35 ml (104)
     productCode: AK14006
+    ean: '8435568334571'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 35
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/concrete-liquid-pigment-35-ml-104
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126876-concrete-liquid-pigment-35-ml-104-ak14006-1.webp?v=1781209040
-    evidence: [ret-radaddel:concrete-liquid-pigment-35-ml-104]
+    evidence: [bdb-super-hobby:/products/AK14006-Liquid-Pigment-Concrete-Enamel.html, ret-radaddel:concrete-liquid-pigment-35-ml-104]
   - id: ak-interactive/AK14007
     name: Beach Sand - Liquid Pigment 35 ml (105)
     productCode: AK14007
@@ -15424,36 +15455,51 @@ products:
   - id: ak-interactive/AK14008
     name: Vietnam Earth - Liquid Pigment 35 ml (106)
     productCode: AK14008
+    ean: '8435568334595'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 35
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/vietnam-earth-liquid-pigment-35-ml-106
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126878-vietnam-earth-liquid-pigment-35-ml-106-ak14008-1.webp?v=1781209043
-    evidence: [ret-radaddel:vietnam-earth-liquid-pigment-35-ml-106]
+    evidence:
+      - bdb-super-hobby:/products/AK14008-Liquid-Pigment-Vietnam-Earth-Enamel.html
+      - ret-radaddel:vietnam-earth-liquid-pigment-35-ml-106
   - id: ak-interactive/AK14009
     name: Light European Earth - Liquid Pigment 35 ml (107)
     productCode: AK14009
+    ean: '8435568334601'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 35
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/light-european-earth-liquid-pigment-35-ml-107
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126879-light-european-earth-liquid-pigment-35-ml-107-ak14009-1.webp?v=1781209046
-    evidence: [ret-radaddel:light-european-earth-liquid-pigment-35-ml-107]
+    evidence:
+      - bdb-super-hobby:/products/AK14009-Liquid-Pigment-Light-European-Earth-Enamel.html
+      - ret-radaddel:light-european-earth-liquid-pigment-35-ml-107
   - id: ak-interactive/AK14010
     name: Ochre Earth - Liquid Pigment 35 ml (108)
     productCode: AK14010
+    ean: '8435568334618'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 35
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/ochre-earth-liquid-pigment-35-ml-108
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126880-ochre-earth-liquid-pigment-35-ml-108-ak14010-1.webp?v=1781209047
-    evidence: [ret-radaddel:ochre-earth-liquid-pigment-35-ml-108]
+    evidence:
+      - bdb-super-hobby:/products/AK14010-Liquid-Pigment-Ochre-Earth-Enamel.html
+      - ret-radaddel:ochre-earth-liquid-pigment-35-ml-108
   - id: ak-interactive/AK14011
     name: Brick Dust - Liquid Pigment 35 ml (109)
     productCode: AK14011
@@ -15471,39 +15517,50 @@ products:
   - id: ak-interactive/AK14012
     name: Dry Mud - Liquid Pigment 35 ml (110)
     productCode: AK14012
+    ean: '8435568334632'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 35
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/dry-mud-liquid-pigment-35-ml-110
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126882-dry-mud-liquid-pigment-35-ml-110-ak14012-1.webp?v=1781209051
-    evidence: [ret-radaddel:dry-mud-liquid-pigment-35-ml-110]
+    evidence: [bdb-super-hobby:/products/AK14012-Liquid-Pigment-Dry-Mud-Enamel.html, ret-radaddel:dry-mud-liquid-pigment-35-ml-110]
   - id: ak-interactive/AK14013
     name: Dark Mud - Liquid Pigment 35 ml (111)
     productCode: AK14013
+    ean: '8435568334649'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 35
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/dark-mud-liquid-pigment-35-ml-111
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126883-dark-mud-liquid-pigment-35-ml-111-ak14013-1.webp?v=1781209053
-    evidence: [ret-radaddel:dark-mud-liquid-pigment-35-ml-111]
+    evidence: [bdb-super-hobby:/products/AK14013-Liquid-Pigment-Dark-Mud-Enamel.html, ret-radaddel:dark-mud-liquid-pigment-35-ml-111]
   - id: ak-interactive/AK14014
     name: Dust - Liquid Pigment 35 ml (112)
     productCode: AK14014
+    ean: '8435568334656'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 35
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/dust-liquid-pigment-35-ml-112
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126884-dust-liquid-pigment-35-ml-112-ak14014-1.webp?v=1781209054
-    evidence: [ret-radaddel:dust-liquid-pigment-35-ml-112]
+    evidence: [bdb-super-hobby:/products/AK14014-Liquid-Pigment-Dust-Enamel.html, ret-radaddel:dust-liquid-pigment-35-ml-112]
   - id: ak-interactive/AK14032
     name: Urban Set – Enamel Liquid Pigment – Pigmento Líquido
     productCode: AK14032
+    ean: '8435568334922'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -15518,7 +15575,10 @@ products:
       - {code: AK14006, name: CONCRETE}
       - {code: AK14011, name: BRICK DUST}
     contentsFrom: description
-    evidence: [mfr-ak-interactive:400380, ret-radaddel:urban-set-liquid-pigment-3x]
+    evidence:
+      - bdb-super-hobby:/products/AK14032-Liquid-Pigment-Urban-Enamel-Set.html
+      - mfr-ak-interactive:400380
+      - ret-radaddel:urban-set-liquid-pigment-3x
   - id: ak-interactive/AK141
     name: Vietnam Earth (96)
     productCode: AK141
@@ -21786,6 +21846,8 @@ products:
   - id: ak-interactive/AK4180
     name: Decay & Abandoned Weathering Set
     productCode: AK4180
+    ean: '8436535576864'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -21800,7 +21862,7 @@ products:
       - {code: AK676, name: Moss Deposit}
       - {code: AK148, name: Faded Green Pigment}
     contentsFrom: description
-    evidence: [mfr-ak-interactive:29064]
+    evidence: [bdb-super-hobby:/products/AK4180-Decay-Abandoned-Weathering-Set.html, mfr-ak-interactive:29064]
   - id: ak-interactive/AK4270
     name: Winter Weathering Set
     productCode: AK4270
@@ -21823,13 +21885,17 @@ products:
   - id: ak-interactive/AK450
     name: True Metal Gold
     productCode: AK450
+    ean: '8436535574501'
+    eanConfidence: provisional
     category: paint
+    role: colour
+    volumeMl: 20
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/true-metal-gold
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/113678-true-metal-gold-ak450-1.webp?v=1781190326
-    evidence: [ret-radaddel:true-metal-gold]
+    evidence: [bdb-super-hobby:/products/AK450-True-Metal-Gold.html, ret-radaddel:true-metal-gold]
   - id: ak-interactive/AK453
     name: True Metal Old Bronze
     productCode: AK453
@@ -21847,13 +21913,17 @@ products:
   - id: ak-interactive/AK454
     name: True Metal Copper
     productCode: AK454
+    ean: '8436535574549'
+    eanConfidence: provisional
     category: paint
+    role: colour
+    volumeMl: 20
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/true-metal-copper
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/113680-true-metal-copper-ak454-1.webp?v=1781190329
-    evidence: [ret-radaddel:true-metal-copper]
+    evidence: [bdb-super-hobby:/products/AK454-True-Metal-Copper.html, ret-radaddel:true-metal-copper]
   - id: ak-interactive/AK455
     name: True Metal Aluminium
     productCode: AK455
@@ -21923,13 +21993,17 @@ products:
   - id: ak-interactive/AK460
     name: True Metal Brass
     productCode: AK460
+    ean: '8436535574600'
+    eanConfidence: provisional
     category: paint
+    role: colour
+    volumeMl: 20
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/true-metal-brass
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/113686-true-metal-brass-ak460-1.webp?v=1781190339
-    evidence: [ret-radaddel:true-metal-brass]
+    evidence: [bdb-super-hobby:/products/AK460-True-Metal-Brass.html, ret-radaddel:true-metal-brass]
   - id: ak-interactive/AK461
     name: True Metal Gun Metal
     productCode: AK461
@@ -21947,14 +22021,17 @@ products:
   - id: ak-interactive/AK465
     name: Pure Black 20 ml
     productCode: AK465
+    ean: '8435568337374'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 20
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     url: https://radaddel.de/products/pure-black-20-ml
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126870-pure-black-20-ml-ak465-1.webp?v=1781209031
-    evidence: [ret-radaddel:pure-black-20-ml]
+    evidence: [bdb-super-hobby:/products/AK465-Pure-Black.html, ret-radaddel:pure-black-20-ml]
   - id: ak-interactive/AK470
     name: Xtreme Cleaner & Thinner 100ml
     productCode: AK470
@@ -22875,6 +22952,8 @@ products:
   - id: ak-interactive/AK7000
     name: Trains locomotive & wagon
     productCode: AK7000
+    ean: '8436535576970'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -22889,10 +22968,12 @@ products:
       - {code: AK013, name: / AK7002 Rust Streaks}
       - {code: AK677, name: / AK7003 Neutral Grey Wash}
     contentsFrom: description
-    evidence: [mfr-ak-interactive:31733]
+    evidence: [bdb-super-hobby:/products/AK7000-Trains-locomotive-wagon-Weathering-Set.html, mfr-ak-interactive:31733]
   - id: ak-interactive/AK7010
     name: Trains undercarriage Weathering
     productCode: AK7010
+    ean: '8436535576987'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -22907,7 +22988,7 @@ products:
       - {code: AK2032, name: / AK7012 Shafts and Bearings Grease}
       - {code: AK4062, name: / AK7013 Light Dust Deposit}
     contentsFrom: description
-    evidence: [mfr-ak-interactive:31737]
+    evidence: [bdb-super-hobby:/products/AK7010-Weathering-Set-Trains-Undercarriage.html, mfr-ak-interactive:31737]
   - id: ak-interactive/AK7020
     name: Basic Dirt Effects Weathering Set
     productCode: AK7020
