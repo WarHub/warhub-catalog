@@ -4338,9 +4338,53 @@ liquitex:
       maxSpread: 24
       rejectBackdrop: false
 jumpwind:
-  # The flat chips on the maker's cards, measured in the middle: data/paints/lists/jumpwind.yaml.
+  # The flat chips on the maker's cards, measured in the middle: data/paints/lists/jumpwind.yaml. The cards of the other ranges show
+  # "Actual Spray result": a ball, a spoon or a clear dome that is painted with it.
+  rps: 0.5
   charts:
     - {id: colour-list, type: stated, source: jumpwind-shops}
+    # Metals from here on, over black. The coloured ones, from EM21, have a smaller ball.
+    - id: extra-metal
+      type: item-image
+      set: Extra Metal
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      skipCodes: [EM21, EM22, EM23, EM24, EM25, EM26, EM27, EM28, EM29, EM30, EM31, EM32]
+      regions: [{ x0: 0.64, y0: 0.52, x1: 0.83, y1: 0.71 }]
+    - id: extra-metal-chroma
+      type: item-image
+      set: Extra Metal
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      skipCodes: [EM01, EM02, EM03, EM04, EM05, EM06, EM07, EM08, EM09, EM10, EM11, EM12, EM13, EM14, EM15, EM16]
+      regions: [{ x0: 0.655, y0: 0.585, x1: 0.765, y1: 0.695 }]
+    - id: prime-metal
+      type: item-image
+      set: Prime Metal
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.725, y0: 0.46, x1: 0.8, y1: 0.64 }]
+    # Two balls for each pearl, over white and over black: the one over white. GC01 to GC07 are left out: they have their hue over
+    # black alone.
+    - id: glaze-color
+      type: item-image
+      set: Glaze Color
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      skipCodes: [GC01, GC02, GC03, GC04, GC05, GC06, GC07]
+      regions: [{ x0: 0.77, y0: 0.64, x1: 0.83, y1: 0.7 }]
+    # On white, below the ring in the middle. Left out: PC11, a clear white.
+    - id: pura-color
+      type: item-image
+      set: Pura Color
+      maxSpread: 150
+      rejectBackdrop: false
+      skipCodes: [PC11]
+      regions: [{ x0: 0.72, y0: 0.555, x1: 0.82, y1: 0.59 }]
 hobby-mio:
   # The maker's own pictures, where shops show them: data/paints/lists/hobby-mio.yaml. Next to the bottle stands a spoon, a cat or a
   # coin that is painted with it. Not read: the caps of the other pens and the cats of Basic Color, which are far from the maker's
