@@ -20,6 +20,21 @@ testors:
   - title: Model Master color charts of 1997, as a reader kept them
     url: https://inp.nsk.su/~bolkhov/sky_public_html/tmp/Testors/ALL.html
     read: '2026-12-28'
+  - title: 'testors.com, CreateFX: acrylic washes, 2015'
+    url: https://web.archive.org/web/20150105193142id_/http://www.testors.com:80/product-catalog/testors-brands/createfx/acrylic-paint/washes
+    read: '2026-12-28'
+  - title: 'testors.com, CreateFX: enamel stain, 2015'
+    url: https://web.archive.org/web/20150114000618id_/http://www.testors.com:80/product-catalog/testors-brands/createfx/enamel-paint/stain
+    read: '2026-12-28'
+  - title: 'testors.com, CreateFX: enamel bottles, 2015'
+    url: https://web.archive.org/web/20150524040930id_/http://www.testors.com:80/en/product-catalog/testors-brands/createfx/enamel-paint/bottles
+    read: '2026-12-28'
+  - title: 'testors.com, CreateFX: enamel sprays, 2015'
+    url: https://web.archive.org/web/20150106221452id_/http://www.testors.com:80/product-catalog/testors-brands/createfx/enamel-paint/sprays
+    read: '2026-12-28'
+  - title: 'testors.com, CreateFX: specialty texture-spray, 2014'
+    url: https://web.archive.org/web/20141031172731id_/http://www.testors.com:80/product-catalog/testors-brands/createfx/specialty-paint/texture-spray
+    read: '2026-12-28'
   ranges:
   - set: Enamel
     paints:
@@ -873,18 +888,6 @@ testors:
       '52975': {name: '#44 Hot Wheels Metallic Blue', metallic: true}
       '52976': {name: '#24 Dupont Blue'}
       '52977': {name: '#24 Dupont Red'}
-  - set: CreateFX Acrylic Wash
-    statedBy: shop
-    url: https://walthers.com/collections/paint-paint-supplies
-    paints:
-      '79406': {name: Mahogany}
-      '79407': {name: Olive Green}
-      '79413': {name: Black}
-  - set: CreateFX Textured Spray
-    statedBy: shop
-    url: https://walthers.com/collections/paint-paint-supplies
-    paints:
-      '79604': {name: Moss Green}
   - set: Model Master Weathering Marker
     statedBy: shop
     url: https://walthers.com/collections/paint-paint-supplies
@@ -892,3 +895,238 @@ testors:
       '342892': {name: Earth}
       '342894': {name: Mud}
       '342895': {name: Grime}
+  - set: CreateFX Acrylic Wash
+    status: discontinued
+    paints:
+      '79400': {name: Teak}
+      '79401': {name: Walnut}
+      '79402': {name: Barn Red}
+      '79403': {name: Basswood}
+      '79404': {name: Redwood}
+      '79405': {name: Hickory}
+      '79406': {name: Mahogany}
+      '79407': {name: Olive Green}
+      '79408': {name: Driftwood}
+      '79409': {name: Oak}
+      '79410': {name: Pine}
+      '79411': {name: Maple}
+      '79412': {name: Blue}
+      '79413': {name: Black}
+  # The same 14 stand under 2822xx with a label in English and French.
+  - set: CreateFX Enamel Stain
+    status: discontinued
+    paints:
+      '79300': {name: Gray}
+      '79301': {name: Winter}
+      '79302': {name: Wet Effect}
+      '79303': {name: 'Oil & Grease'}
+      '79304': {name: Green}
+      '79305': {name: Concrete}
+      '79306': {name: Mud}
+      '79307': {name: Natural}
+      '79308': {name: 'Rust #1'}
+      '79309': {name: Brown}
+      '79310': {name: Driftwood}
+      '79311': {name: Dark Gray}
+      '79312': {name: Black}
+      '79313': {name: 'Rust #2'}
+  - set: CreateFX Enamel
+    status: discontinued
+    paints:
+      '79200': {name: Black, finish: Gloss}
+      '79201': {name: Flat Dust, finish: Matte}
+      '79202': {name: White, finish: Gloss}
+      '79203': {name: Flat Skin Tone Light, finish: Matte}
+      '79204': {name: Flat Black, finish: Matte}
+      '79205': {name: Flat Steel, metallic: true}
+      '79206': {name: Flat White, finish: Matte}
+      '79207': {name: Red, finish: Gloss}
+      '79208': {name: Yellow, finish: Gloss}
+      '79209': {name: Blue, finish: Gloss}
+      '79210': {name: Brown, finish: Gloss}
+      '79211': {name: Gold, metallic: true}
+      '79212': {name: Silver, metallic: true}
+      '79213': {name: Flat Aluminum, metallic: true}
+      '79214': {name: Green, finish: Gloss}
+  - set: CreateFX Enamel Spray
+    status: discontinued
+    paints:
+      '79606': {name: Flat Black, finish: Matte}
+      '79607': {name: Flat White, finish: Matte}
+      '79608': {name: Red, finish: Gloss}
+      '79609': {name: Blue, finish: Gloss}
+      '79610': {name: Yellow, finish: Gloss}
+      '79611': {name: Brown, finish: Gloss}
+      '79612': {name: Gray, finish: Gloss}
+      '79613': {name: White, finish: Gloss}
+      '79614': {name: Green, finish: Gloss}
+      '79615': {name: Wood, finish: Gloss}
+      '79616': {name: Flat Dark Green, finish: Matte}
+      '79617': {name: Flat Dark Gray, finish: Matte}
+      '79618': {name: Dark Blue, finish: Satin}
+      '79619': {name: Flat Camo Gray, finish: Matte}
+      '79620': {name: Silver, metallic: true}
+      '79621': {name: Gold, metallic: true}
+  # The same six stand under 2822xx with a label in English and French.
+  - set: CreateFX Textured Spray
+    status: discontinued
+    paints:
+      '79600': {name: Dirt}
+      '79601': {name: Sand}
+      '79602': {name: Snow Cap}
+      '79603': {name: Gravel Gray}
+      '79604': {name: Moss Green}
+      '79605': {name: Black}
+  - set: Enamel
+    statedBy: shop
+    url: https://walthers.com/pages/archive
+    status: discontinued
+    paints:
+      '1119': {name: Honey}
+      '1120': {name: Caramel}
+      '1188': {name: Hot Pink}
+      '1190': {name: Lilac}
+      '1194': {name: Hunter Green}
+      '1195': {name: Split Pea}
+      '1196': {name: Grapefruit}
+  - set: Enamel Spray
+    statedBy: shop
+    url: https://walthers.com/pages/archive
+    status: discontinued
+    paints:
+      '1257': {name: Transparent Blue, type: Transparent}
+      '1607': {name: Hot Rod Red}
+      '1631': {name: Burgundy Purple, metallic: true}
+      '1642': {name: Lime Gold, metallic: true}
+      '1801': {name: Cherry Red}
+  - set: Extreme Lacquer
+    statedBy: shop
+    url: https://walthers.com/pages/archive
+    status: discontinued
+    paints:
+      '1839': {name: Inca Gold, metallic: true}
+  - set: Model Master Enamel
+    statedBy: shop
+    url: https://walthers.com/pages/archive
+    status: discontinued
+    paints:
+      '2148': {name: Field Gray RAL 6006}
+      '2151': {name: Oily Steel, metallic: true}
+      '2153': {name: US Navy Natural Haze Gray}
+      '2156': {name: US Navy 5-H Haze Gray}
+      '2177': {name: Light Rust}
+  - set: Model Master Acryl
+    statedBy: shop
+    url: https://walthers.com/pages/archive
+    status: discontinued
+    paints:
+      '4636': {name: Flat Clear Coat, type: Varnish, finish: Matte, volumeMl: 30}
+      '4637': {name: Semi-Gloss Clear Coat, type: Varnish, finish: Satin, volumeMl: 30}
+      '4638': {name: Gloss Clear Coat, type: Varnish, finish: Gloss, volumeMl: 30}
+      '4683': {name: Chrome Yellow FS 13538, finish: Gloss}
+  - set: Model Master Automotive Lacquer Spray
+    statedBy: shop
+    url: https://walthers.com/pages/archive
+    status: discontinued
+    paints:
+      '28101': {name: Citrus Yellow Metallic, metallic: true}
+      '28102': {name: Ford Phoenician Yellow}
+      '28103': {name: Chevrolet Daytona Yellow}
+      '28104': {name: Chrysler Yellow}
+      '28105': {name: Ford Grabber Orange}
+      '28106': {name: Dodge Go Mango Orange}
+      '28107': {name: Dodge Hemi Orange}
+      '28108': {name: Chevrolet Hugger Orange}
+      '28109': {name: Italian Red}
+      '28110': {name: Chevrolet Flame Red}
+      '28111': {name: Dodge Dark Bronze Metallic, metallic: true}
+      '28112': {name: Chevrolet Honduras Maroon}
+      '28113': {name: Chevrolet Dark Cherry Pearl, metallic: true}
+      '28114': {name: Chevrolet Tropical Turquoise}
+      '28115': {name: Chevrolet Bright Aqua Pearl, metallic: true}
+      '28116': {name: Ford Grabber Green}
+      '28117': {name: Dodge Sublime Green}
+      '28118': {name: Dodge Green-Go}
+      '28119': {name: Chevrolet Emerald Green Metallic, metallic: true}
+      '28120': {name: Chevrolet Fathom Green Metallic, metallic: true}
+      '28121': {name: Plymouth Plum Crazy Metallic, metallic: true}
+      '28122': {name: Ford Ultraviolet Pearl, metallic: true}
+      '28123': {name: Plymouth Prowler Purple Metallic, metallic: true}
+      '28124': {name: Dodge Panther Pink}
+      '28125': {name: Ford Sunrise Red Pearl, metallic: true}
+      '28126': {name: Chevrolet Light Gray Metallic, metallic: true}
+      '28127': {name: AMC Big Bad Blue}
+      '28128': {name: Chevrolet Nassau Blue Metallic, metallic: true}
+      '28129': {name: Dodge GTS Blue Pearl, metallic: true}
+      '28130': {name: Ford Royal Blue Pearl, metallic: true}
+      '28131': {name: Classic White}
+      '28132': {name: Wimbledon White}
+      '28133': {name: Black}
+      '28134': {name: Flat Black, finish: Matte}
+      '28135': {name: Fabric Gray}
+      '28136': {name: Fabric Tan}
+      '28140': {name: Plymouth Bright Platinum Metallic, metallic: true}
+      '28141': {name: AMC Sterling Silver Metallic, metallic: true}
+      '28143': {name: Fabric Blue}
+      '28145': {name: Chevrolet Silver Blue Metallic, metallic: true}
+      '28156': {name: Semi-Gloss Black, finish: Satin}
+  - set: Model Master Lacquer Top Coat
+    statedBy: shop
+    url: https://walthers.com/pages/archive
+    status: discontinued
+    paints:
+      '196003': {name: Lusterless Flat Clear, type: Varnish, finish: Matte}
+      '196109': {name: Gloss Clear, type: Varnish, finish: Gloss}
+  - set: Aztek Acrylic
+    statedBy: shop
+    url: https://walthers.com/pages/archive
+    status: discontinued
+    paints:
+      '9440': {name: Opaque White}
+      '9441': {name: Opaque Black}
+      '9442': {name: Opaque Yellow}
+      '9443': {name: Opaque Orange}
+      '9444': {name: Opaque Peach}
+      '9445': {name: Opaque Brown}
+      '9446': {name: Opaque Red}
+      '9447': {name: Opaque Pink}
+      '9448': {name: Opaque Purple}
+      '9449': {name: Opaque Blue}
+      '9450': {name: Opaque Turquoise}
+      '9451': {name: Opaque Green}
+      '9452': {name: Opaque Dark Gray}
+      '9460': {name: Fluorescent Violet}
+      '9461': {name: Fluorescent Magenta}
+      '9462': {name: Fluorescent Hot Pink}
+      '9463': {name: Fluorescent Orange}
+      '9464': {name: Fluorescent Yellow}
+      '9465': {name: Fluorescent Green}
+      '9470': {name: Pearl White, metallic: true}
+      '9471': {name: Pearl Silver, metallic: true}
+      '9472': {name: Pearl Gold, metallic: true}
+      '9473': {name: Pearl Copper, metallic: true}
+      '9474': {name: Pearl Red, metallic: true}
+      '9475': {name: Pearl Purple, metallic: true}
+      '9476': {name: Pearl Blue, metallic: true}
+      '9477': {name: Pearl Green, metallic: true}
+      '9480': {name: Transparent Daisy, type: Transparent}
+      '9481': {name: Transparent Orange, type: Transparent}
+      '9482': {name: Transparent Mocha, type: Transparent}
+      '9483': {name: Transparent Chocolate, type: Transparent}
+      '9484': {name: Transparent Cherry Red, type: Transparent}
+      '9485': {name: Transparent Rose, type: Transparent}
+      '9486': {name: Transparent Royal Blue, type: Transparent}
+      '9487': {name: Transparent Sky Blue, type: Transparent}
+      '9488': {name: Transparent Green, type: Transparent}
+      '9489': {name: Transparent Dark Green, type: Transparent}
+      '9490': {name: Transparent Neutral Gray, type: Transparent}
+      '9495': {name: Top Coat Clear Matte, type: Varnish, finish: Matte}
+      '9496': {name: Top Coat Clear Gloss, type: Varnish, finish: Gloss}
+  - set: CreateFX Acrylic Clear Finish
+    statedBy: shop
+    url: https://walthers.com/pages/archive
+    status: discontinued
+    paints:
+      '79500': {name: Clear Gloss, type: Varnish, finish: Gloss}
+      '79501': {name: Clear Satin, type: Varnish, finish: Satin}
+      '79502': {name: Clear Flat, type: Varnish, finish: Matte}
