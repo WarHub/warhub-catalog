@@ -5,6 +5,13 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 mission-models:
+  Aluminum|Mission Models|MMM-003:
+    code: MMM-003
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
   Aqua|Mission Models RC|MMRC-011:
     hex: '#269A97'
     code: MMRC-011
@@ -26,6 +33,26 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+  Brass|Mission Models|MMC-002:
+    code: MMC-002
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#A07A49'
+        - pos: 0.3
+          hex: '#A47F4E'
+        - pos: 0.5
+          hex: '#A88452'
+        - pos: 0.7
+          hex: '#AA8956'
+        - pos: 0.9
+          hex: '#AE905C'
   Brown|Mission Models RC|MMRC-007:
     hex: '#612411'
     code: MMRC-007
@@ -40,6 +67,40 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+  Cold Rolled Steel|Mission Models|MMM-002:
+    code: MMM-002
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#414040'
+        - pos: 0.3
+          hex: '#464546'
+        - pos: 0.5
+          hex: '#4A494A'
+        - pos: 0.7
+          hex: '#504E4F'
+        - pos: 0.9
+          hex: '#575556'
+  Copper|Mission Models|MMM-004:
+    code: MMM-004
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
+  Dark Aluminum|Mission Models|MMM-007:
+    code: MMM-007
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
   Dark Brown|Mission Models RC|MMRC-014:
     hex: '#612411'
     code: MMRC-014
@@ -47,6 +108,13 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+  Duraluminum|Mission Models|MMM-005:
+    code: MMM-005
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
   Fluorescent Racing Berry|Mission Models RC|MMRC-044:
     hex: '#BE2679'
     code: MMRC-044
@@ -110,6 +178,13 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+  Gold|Mission Models|MMC-003:
+    code: MMC-003
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
   Gray|Mission Models RC|MMRC-010:
     hex: '#6B7670'
     code: MMRC-010
@@ -124,6 +199,13 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+  Gun Metal|Mission Models|MMM-010:
+    code: MMM-010
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
   Iridescent Blue|Mission Models RC|MMRC-030:
     hex: '#0045B8'
     code: MMRC-030
@@ -131,6 +213,14 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    hasSheen: false
+  Iridescent Blue|Mission Models|MMP-156:
+    code: MMP-156
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
   Iridescent Candy Red|Mission Models RC|MMRC-032:
     hex: '#BE243C'
     code: MMRC-032
@@ -138,6 +228,68 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    hasSheen: false
+  Iridescent Candy Red|Mission Models|MMP-158:
+    code: MMP-158
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
+  Iridescent Cherry|Mission Models|MMP-155:
+    code: MMP-155
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
+  Iridescent Duck Teal|Mission Models|MMP-160:
+    code: MMP-160
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#029F9A'
+        - pos: 0.3
+          hex: '#05ABA5'
+        - pos: 0.5
+          hex: '#08B5AE'
+        - pos: 0.7
+          hex: '#0FC1BA'
+        - pos: 0.9
+          hex: '#1FDBD4'
+  Iridescent Lemon Yellow|Mission Models|MMP-159:
+    code: MMP-159
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
+  Iridescent Plum Purple|Mission Models|MMP-157:
+    code: MMP-157
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#1A1157'
+        - pos: 0.3
+          hex: '#1F155C'
+        - pos: 0.5
+          hex: '#241762'
+        - pos: 0.7
+          hex: '#291A69'
+        - pos: 0.9
+          hex: '#331F73'
   Iridescent Purple|Mission Models RC|MMRC-031:
     hex: '#240F64'
     code: MMRC-031
@@ -145,6 +297,20 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#150A59'
+        - pos: 0.3
+          hex: '#1D0D5F'
+        - pos: 0.5
+          hex: '#240F64'
+        - pos: 0.7
+          hex: '#2A136B'
+        - pos: 0.9
+          hex: '#361876'
   Iridescent Red|Mission Models RC|MMRC-029:
     hex: '#BC0014'
     code: MMRC-029
@@ -152,6 +318,7 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    hasSheen: false
   Iridescent Teal|Mission Models RC|MMRC-034:
     hex: '#08B4AE'
     code: MMRC-034
@@ -159,6 +326,20 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#029F9A'
+        - pos: 0.3
+          hex: '#05ABA5'
+        - pos: 0.5
+          hex: '#07B5AE'
+        - pos: 0.7
+          hex: '#0DC1BA'
+        - pos: 0.9
+          hex: '#1DDCD4'
   Iridescent Turquoise|Mission Models RC|MMRC-035:
     hex: '#006785'
     code: MMRC-035
@@ -166,6 +347,40 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#005879'
+        - pos: 0.3
+          hex: '#00607F'
+        - pos: 0.5
+          hex: '#006785'
+        - pos: 0.7
+          hex: '#016F8B'
+        - pos: 0.9
+          hex: '#038097'
+  Iridescent Turquoise|Mission Models|MMP-161:
+    code: MMP-161
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#015875'
+        - pos: 0.3
+          hex: '#055F7C'
+        - pos: 0.5
+          hex: '#096682'
+        - pos: 0.7
+          hex: '#0E6F89'
+        - pos: 0.9
+          hex: '#1A7F98'
   Iridescent Yellow|Mission Models RC|MMRC-033:
     hex: '#FFC801'
     code: MMRC-033
@@ -173,6 +388,14 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    hasSheen: false
+  Metallic Burnt Iron 1|Mission Models|MMM-001:
+    code: MMM-001
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
   Night Glow|Mission Models RC|MMRC-016:
     hex: '#A5FE4B'
     code: MMRC-016
@@ -194,6 +417,20 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#920044'
+        - pos: 0.3
+          hex: '#9F0151'
+        - pos: 0.5
+          hex: '#A9065B'
+        - pos: 0.7
+          hex: '#B6116A'
+        - pos: 0.9
+          hex: '#D22C87'
   Pearl Black|Mission Models RC|MMRC-025:
     hex: '#1A1A21'
     code: MMRC-025
@@ -201,6 +438,20 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#0B0B13'
+        - pos: 0.3
+          hex: '#13131B'
+        - pos: 0.5
+          hex: '#1A1A21'
+        - pos: 0.7
+          hex: '#23232B'
+        - pos: 0.9
+          hex: '#36363D'
   Pearl Blue|Mission Models RC|MMRC-022:
     hex: '#0045B9'
     code: MMRC-022
@@ -208,6 +459,7 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    hasSheen: false
   Pearl Charcoal|Mission Models RC|MMRC-021:
     hex: '#242429'
     code: MMRC-021
@@ -215,6 +467,20 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#191A1F'
+        - pos: 0.3
+          hex: '#1E1F24'
+        - pos: 0.5
+          hex: '#242429'
+        - pos: 0.7
+          hex: '#2A2B30'
+        - pos: 0.9
+          hex: '#39383D'
   Pearl Copper|Mission Models RC|MMRC-024:
     hex: '#8B3E2B'
     code: MMRC-024
@@ -222,6 +488,94 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#6F2D22'
+        - pos: 0.3
+          hex: '#7D3528'
+        - pos: 0.5
+          hex: '#8C3E2B'
+        - pos: 0.7
+          hex: '#9E4930'
+        - pos: 0.9
+          hex: '#BD5D3E'
+  Pearl Copper|Mission Models|MMP-149:
+    code: MMP-149
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#623027'
+        - pos: 0.3
+          hex: '#6E382B'
+        - pos: 0.5
+          hex: '#7B4030'
+        - pos: 0.7
+          hex: '#8B4A35'
+        - pos: 0.9
+          hex: '#A75E43'
+  Pearl Deep Black|Mission Models|MMP-150:
+    code: MMP-150
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#121219'
+        - pos: 0.3
+          hex: '#1A1920'
+        - pos: 0.5
+          hex: '#202026'
+        - pos: 0.7
+          hex: '#29292F'
+        - pos: 0.9
+          hex: '#3A3A3F'
+  Pearl Deep Blue|Mission Models|MMP-147:
+    code: MMP-147
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
+  Pearl Deep Charcoal|Mission Models|MMP-146:
+    code: MMP-146
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#19191E'
+        - pos: 0.3
+          hex: '#1E1F24'
+        - pos: 0.5
+          hex: '#242429'
+        - pos: 0.7
+          hex: '#2B2B30'
+        - pos: 0.9
+          hex: '#39393D'
+  Pearl Deep Green|Mission Models|MMP-144:
+    code: MMP-144
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
   Pearl Gold|Mission Models RC|MMRC-020:
     hex: '#A7973D'
     code: MMRC-020
@@ -229,6 +583,20 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#988839'
+        - pos: 0.3
+          hex: '#A2933F'
+        - pos: 0.5
+          hex: '#A7973F'
+        - pos: 0.7
+          hex: '#B19E3D'
+        - pos: 0.9
+          hex: '#B9A441'
   Pearl Green|Mission Models RC|MMRC-019:
     hex: '#228F56'
     code: MMRC-019
@@ -236,6 +604,27 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    hasSheen: false
+  Pearl Kiwi Lime|Mission Models|MMP-153:
+    code: MMP-153
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7BB001'
+        - pos: 0.3
+          hex: '#83B503'
+        - pos: 0.5
+          hex: '#89B904'
+        - pos: 0.7
+          hex: '#90BD06'
+        - pos: 0.9
+          hex: '#9DC40A'
   Pearl Lime|Mission Models RC|MMRC-028:
     hex: '#6EBA00'
     code: MMRC-028
@@ -243,6 +632,20 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#57B200'
+        - pos: 0.3
+          hex: '#66B700'
+        - pos: 0.5
+          hex: '#6EBB00'
+        - pos: 0.7
+          hex: '#7ABE00'
+        - pos: 0.9
+          hex: '#8DC502'
   Pearl Orange|Mission Models RC|MMRC-026:
     hex: '#F95301'
     code: MMRC-026
@@ -250,6 +653,20 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#F44600'
+        - pos: 0.3
+          hex: '#F74D00'
+        - pos: 0.5
+          hex: '#F95300'
+        - pos: 0.7
+          hex: '#FB5B01'
+        - pos: 0.9
+          hex: '#FF6904'
   Pearl Red|Mission Models RC|MMRC-023:
     hex: '#BC0014'
     code: MMRC-023
@@ -257,6 +674,74 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    hasSheen: false
+  Pearl Red|Mission Models|MMP-148:
+    code: MMP-148
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
+  Pearl Root Beer Brown|Mission Models|MMP-154:
+    code: MMP-154
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#24130A'
+        - pos: 0.3
+          hex: '#2D1B12'
+        - pos: 0.5
+          hex: '#352318'
+        - pos: 0.7
+          hex: '#402D20'
+        - pos: 0.9
+          hex: '#543E2F'
+  Pearl Solid Gold|Mission Models|MMP-145:
+    code: MMP-145
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#988739'
+        - pos: 0.3
+          hex: '#A3933E'
+        - pos: 0.5
+          hex: '#A7973F'
+        - pos: 0.7
+          hex: '#B19E3E'
+        - pos: 0.9
+          hex: '#B8A441'
+  Pearl Tropical Orange|Mission Models|MMP-151:
+    code: MMP-151
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#D3480E'
+        - pos: 0.3
+          hex: '#D74D0D'
+        - pos: 0.5
+          hex: '#DA530B'
+        - pos: 0.7
+          hex: '#DE5B0B'
+        - pos: 0.9
+          hex: '#E66911'
   Pearl White|Mission Models RC|MMRC-018:
     hex: '#E5DEDB'
     code: MMRC-018
@@ -264,6 +749,34 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+    hasSheen: false
+  Pearl Wild Berry|Mission Models|MMP-152:
+    code: MMP-152
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7C0145'
+        - pos: 0.3
+          hex: '#870650'
+        - pos: 0.5
+          hex: '#900D5A'
+        - pos: 0.7
+          hex: '#9C1868'
+        - pos: 0.9
+          hex: '#B53083'
+  RAF High Speed Silver|Mission Models|MMM-009:
+    code: MMM-009
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
   Racing Blue|Mission Models RC|MMRC-005:
     hex: '#014A7F'
     code: MMRC-005
@@ -278,6 +791,20 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#50545F'
+        - pos: 0.3
+          hex: '#5A5F69'
+        - pos: 0.5
+          hex: '#636771'
+        - pos: 0.7
+          hex: '#6E727A'
+        - pos: 0.9
+          hex: '#83868D'
   Red|Mission Models RC|MMRC-003:
     hex: '#CF2437'
     code: MMRC-003
@@ -285,6 +812,13 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+  Silver|Mission Models|MMM-006:
+    code: MMM-006
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
   Sky|Mission Models RC|MMRC-012:
     hex: '#6FACC9'
     code: MMRC-012
@@ -348,6 +882,13 @@ mission-models:
     chart: shop-tiles-rc
     source: catalog imageUrl
     confidence: high
+  White Aluminum|Mission Models|MMM-008:
+    code: MMM-008
+    method: item-image
+    chart: shop-tiles
+    source: catalog imageUrl
+    confidence: high
+    hasSheen: false
   White|Mission Models RC|MMRC-001:
     hex: '#FFFFFF'
     code: MMRC-001

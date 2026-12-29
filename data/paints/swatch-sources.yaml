@@ -1380,17 +1380,20 @@ kimera-kolors:
       names: [Parchment, Platinum, Oyster, Pale Mauve, Aurora, Blue Grey]
 mission-models:
   # The shop's picture of a paint is a tile of its colour. The Color Change paints are shown as bottles,
-  # which look white, and have no one colour.
+  # which look white, and have no one colour. The pearls are photographs of the paint as it is stirred, in light and shade.
+  # Two metals have a bottle and lettering in the picture, which are not read.
   charts:
     - id: shop-tiles
       type: item-image
       set: Mission Models
+      showsSheen: true
       rejectBackdrop: false
-      skipCodes: [MMP-162, MMP-163, MMP-164, MMP-165, MMP-166]
+      skipCodes: [MMP-162, MMP-163, MMP-164, MMP-165, MMP-166, MMP-143, MMC-001]
       region: { x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.9 }
     - id: shop-tiles-rc
       type: item-image
       set: Mission Models RC
+      showsSheen: true
       rejectBackdrop: false
       skipCodes: [MMRC-036, MMRC-037, MMRC-038, MMRC-039, MMRC-040]
       region: { x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.9 }
