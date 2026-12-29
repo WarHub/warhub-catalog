@@ -1,0 +1,16 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The maker calls the Designer Accents a paint and a dye. They soak in, so they are dyes here.
+name: Simply Spray
+maker: simply-spray
+madeFor: fabric
+ranges:
+  Designer Accents: {type: Dye, container: spray}
+  Soft Fabric Paint: {type: Fabric, container: spray}
+  Upholstery Fabric Paint: {type: Fabric, container: spray}
+  Stencil Paint: {type: Fabric, container: spray}
+  Puff Paint: {type: Fabric, container: spray}
+  Project Paint: {type: Spray, container: spray, madeFor: craft}
+  Paint it Black: {type: Fabric, container: spray}
+harvest:
+  isOnlySource: true
