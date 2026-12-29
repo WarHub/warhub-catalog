@@ -77,6 +77,17 @@ createx:
       vendors: [Createx Colors, Wicked Colors]
       titleMatches: ', 2 oz\.(?! Bottles)' # that is a set
 
+badger:
+  # The maker's price list has the barcodes of the first six tones of Stynylrez. These are the later ones.
+  stores:
+    # As for Hataka.
+    - id: super-hobby
+      platform: pages
+      baseUrl: https://www.super-hobby.com
+      rps: 0.3
+      sitemaps: [/sitemap.xml]
+      inAddress: '/products/(?i:badger)-(?<sku>SNR-2(?:0[7-9]|1[1-9]|20))-(?!.*uszkodz)'
+
 dspiae:
   # The maker's site states no barcode.
   stores:

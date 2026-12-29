@@ -6085,6 +6085,8 @@ micro-mark:
   # Left out: Ghost Gray and Radar Absorbing Light Gray, which have one and the same picture.
   rps: 0.3
   charts:
+    # A square of the colour stands beside the bottle.
+    - { id: square-microlux, type: item-image, set: MicroLux, region: { x0: 0.15, y0: 0.2, x1: 0.5, y1: 0.75 } }
     # The splash of Buff is that of Yellow Ochre once more. The maker's palette has it right.
     - id: palette
       type: grid-image

@@ -25,6 +25,16 @@ public class CodeBarcodesTests
         Assert.Equal(("5060843100102", "https://one/X-A1", "one"), (paint.Ean, paint.SourceUrl, paint.Source));
     }
 
+    [Theory]
+    [InlineData("12345678905", "0012345678905", null)]
+    [InlineData("12345678904", null, "rejected barcode 0012345678904")]
+    [InlineData("22345678902", null, "rejected barcode 22345678902")]
+    public void A_barcode_of_the_maker_gets_back_the_zero_that_a_spreadsheet_dropped(string printed, string? barcode, string? reason)
+    {
+        var harvest = Read("article: '(A.*)', begin: '0012345'", "{name: Black, set: Colors, code: A1}", Item("A1", printed));
+        Assert.Equal((barcode, reason), (harvest.Enrich.GetValueOrDefault("Black|Colors")?.Ean, harvest.Candidates.SingleOrDefault()?.Reason));
+    }
+
     [Fact]
     public void A_shop_that_says_what_the_makers_list_says_adds_nothing_to_it()
     {
