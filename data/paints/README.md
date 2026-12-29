@@ -160,7 +160,7 @@ missing from that:
 
 | field | says | show it as |
 |---|---|---|
-| `effects: metallic` | metal flakes: bright in the light, dark beside it | the `gradient` with `shows: sheen`, laid dark, bright, dark across the area like light on a tube; without one, the `hex` with a label |
+| `effects: metallic` | metal flakes: bright in the light, dark beside it | the `gradient` with `shows: sheen`, laid dark, bright, dark across the area like light on a tube; without one, a run made from the `hex` (below) |
 | `effects: chrome` | a mirror; always with `metallic` | the same |
 | `effects: pearl` | a sheen of mica over a hue that stays (pearl, iridescent) | the same |
 | `effects: colour-shift` | the hue changes with the angle (chameleon, interference, holographic) | the `gradient` with `shows: shift`, its hues side by side; without one, the `hex` and, as a label, the maker's words in `shiftColours` ("tin", "cold blue": not to be looked up as colours) |
@@ -174,11 +174,17 @@ A paint can have several effects. `effects` is absent when nothing says that the
 `finish: Metallic` and the types `Metallic` and `Colorshift` are older and coarser, stay for readers that know them, and may
 say less.
 
+Many metals and pearls have a `hex` and no gradient, because no picture shows them in the light. They can still be drawn
+as what they are. In OKLCH keep the hue and the chroma of the `hex`, and for the stops at 10, 30, 50, 70 and 90 percent
+change its lightness: a metal by -0.11, -0.04, 0, +0.05 and +0.12, a pearl by two thirds of that, never beyond 1. In CSS the dark
+end is `oklch(from #B58B3A calc(l - .11) c h)`. These are the medians of the sheens that were read, so it is the
+picture of a usual metal in this colour and no measurement of this paint.
+
 A sheen is read off the maker's chart or picture: its pixels in order from dark to bright, at 10, 30, 50, 70 and 90
 percent. So it says how far the paint goes from shadow to light, and nothing about where the light came from: its `axis`
 means nothing. Only charts with `showsSheen` in `swatch-sources.yaml` are read so. It is set after a look at the
-contact sheet: the chart shows the metals themselves and no drawing of a shine. A chip in one even colour gives the `hex` alone. A gradient never changes a
-`hex` that was there, so the `hex` need not be the middle stop.
+contact sheet: the chart shows the metals themselves and no drawing of a shine. A chip in one even colour gives the `hex`
+alone. A gradient never changes a `hex` that was there, so the `hex` need not be the middle stop.
 
 ## Equivalents
 
