@@ -334,6 +334,195 @@ ak-interactive:
         AK1058: { x: 426.9, y: 683 }
         AK1059: { x: 506.2, y: 683 }
       sample: { x0: 0.1, y0: 0.1, x1: 0.35, y1: 0.9 }
+    # AK's picture of each weathering pencil, which a shop shows. The cap at its lower end has the colour of the lead.
+    - id: pencil-caps
+      type: item-image
+      set: Weathering Pencils
+      urlTemplate: https://www.coloursofwarriors.com/user/shop/big/{name}.jpg
+      spellings:
+        Black: 45457_pencils--watercolor-pencil-black
+        Rubber: 45460_pencils--watercolor-pencil-rubber
+        Smoke: 45463_pencils--watercolor-pencil-smoke
+        White: 45466_pencils--watercolor-pencil-white
+        Dirty White: 45469_pencils--watercolor-pencil-dirty-white
+        Olive Green: 45472_pencils--watercolor-pencil-olive-green
+        Light Green: 45475_pencils--watercolor-pencil-light-green
+        Dark Green: 45478_pencils--watercolor-pencil-dark-green
+        Sand: 45481_pencils--watercolor-pencil-sand
+        Sepia: 45484_pencils--watercolor-pencil-sepia
+        Light Rust: 45487_pencils--watercolor-pencil-light-rust
+        Medium Rust: 45490_pencils--watercolor-pencil-medium-rust
+        Dark Rust: 45493_pencils--watercolor-pencil-dark-rust
+        Strong Ocher: 45496_pencils--watercolor-pencil-strong-ocher
+        Vivid Orange: 45499_pencils--watercolor-pencil-vivid-orange
+        Light Chipping for Wood: 45502_pencils--watercolor-pencil-light-chipping-for-wood
+        Dark Chipping for Wood: 45505_pencils--watercolor-pencil-dark-chipping-for-wood
+        Gun Metal (Graphite): 45508_pencils--watercolor-pencil-gun-metal--graphite
+        Chipping Color: 45511_pencils--watercolor-pencil-chipping-color
+        Red Primer: 45514_pencils--watercolor-pencil-red-primer
+        Green Blue: 45517_pencils--watercolor-pencil-green-blue
+        Dark Blue: 45520_pencils--watercolor-pencil-dark-blue
+        Light Blue: 45523_pencils--watercolor-pencil-light-blue
+        Dark Grey: 45526_pencils--watercolor-pencil-dark-grey
+        Neutral Grey: 45529_pencils--watercolor-pencil-neutral-grey
+        Dust / Rainmarks: 45532_pencils--watercolor-pencil-dust-rainmarks
+        Concrete Marks: 45535_pencils--watercolor-pencil-concrete-marks
+        Earth Brown: 45538_pencils--watercolor-pencil-earth-brown
+        Buff: 45541_pencils--watercolor-pencil-buff
+        Streaking Dirt: 45544_pencils--watercolor-pencil-streaking-dirt
+        Red: 45547_pencils--watercolor-pencil-red
+        Yellow: 45550_pencils--watercolor-pencil-yellow
+        Aluminum: 45553_pencils--watercolor-pencil-aluminum
+        Gold: 45556_pencils--watercolor-pencil-gold
+        Dark Aluminum: 45559_pencils--watercolor-pencil-dark-aluminum
+        Bronze: 45562_pencils--watercolor-pencil-bronze
+        Copper: 45565_pencils--watercolor-pencil-copper
+      rejectBackdrop: false
+      region: { x0: 0.746, y0: 0.90, x1: 0.767, y1: 0.935 }
+    # The stroke behind each tube, to the right of it, on AK's pictures. A shop shows them.
+    - id: gouache-strokes
+      type: item-image
+      set: AK Gouache
+      urlTemplate: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/{name}
+      onlyCodes: [AKG01, AKG02, AKG03, AKG04, AKG05, AKG06, AKG07, AKG08, AKG09, AKG10, AKG11, AKG12]
+      spellings:
+        Snow White: 130478-ak-gouache-snow-white-20-ml-akg01-1.webp
+        Black: 130479-ak-gouache-black-20-ml-akg02-1.webp
+        Sand: 130480-ak-gouache-sand-20-ml-akg03-1.webp
+        Earth (Dry): 130481-ak-gouache-earth-dry-20-ml-akg04-1.webp
+        Dark Earth: 130482-ak-gouache-dark-earth-20-ml-akg05-1.webp
+        Dry Mud: 130483-ak-gouache-dry-mud-20-ml-akg06-1.webp
+        Dust: 130484-ak-gouache-dust-20-ml-akg07-1.webp
+        Moss Green: 130485-ak-gouache-moss-green-20-ml-akg08-1.webp
+        Fresh Rust: 130486-ak-gouache-fresh-rust-20-ml-akg09-1.webp
+        Old Rust: 130487-ak-gouache-old-rust-20-ml-akg10-1.webp
+        Medium Rust: 130488-ak-gouache-medium-rust-20-ml-akg11-1.webp
+        Grime: 130489-ak-gouache-grime-20-ml-akg12-1.webp
+      region: { x0: 0.59, y0: 0.47, x1: 0.63, y1: 0.53 }
+    # The paint in AK's jars, seen through the strip of glass between the lid and the label. The jars stand at four heights.
+    # The Deposits are left out: their pigment has sunk, and the glass is much darker than the colours that AK prints for two of them.
+    - id: jar-glass-high
+      type: item-image
+      set: Weathering Effects
+      urlTemplate: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/{name}
+      onlyCodes: [AK078, AK080, AK093, AK262, AK2029, AK2039, AK4162]
+      spellings:
+        Damp Earth: 113114-damp-earth-47-ak078-1.webp
+        Kursk Earth: 113116-summer-kursk-earth-48-ak080-1.webp
+        Interior Wash: 113118-interior-wash-22-ak093-1.webp
+        Red Brown Filter (filter For Wood): 113130-filter-for-brown-wood-57-ak262-1.webp
+        Landing Gear Wash: 119477-landing-gear-wash-30-ak2029-1.webp
+        Kerosene Leaks And Stains: 119482-kerosine-leaks-and-stains-15-ak2039-1.webp
+        Blue Green For Green Camo Filter: 119473-blue-green-for-green-camo-58-ak4162-1.webp
+      region: { x0: 0.505, y0: 0.417, x1: 0.53, y1: 0.429 }
+    - id: jar-glass-middle
+      type: item-image
+      set: Weathering Effects
+      urlTemplate: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/{name}
+      onlyCodes: [AK016, AK022, AK023, AK024, AK026, AK027, AK045, AK046, AK075, AK094, AK121, AK261, AK263, AK301, AK304, AK306, AK677, AK2019, AK2031, AK2032, AK2033, AK2040, AK2071, AK2073, AK2074, AK4161]
+      spellings:
+        Fresh Mud: 113098-fresh-mud-43-ak016-1.webp
+        Africa Dust Effects: 113100-africa-dust-effects-45-ak022-1.webp
+        Dark Mud Effect: 113101-dark-mud-46-ak023-1.webp
+        Dark Streaking Grime: 113102-dark-streaking-grime-4-ak024-1.webp
+        Slimy Grime Dark: 113104-ak-slimy-grime-dark-5-ak026-1.webp
+        Slimy Grime Light: 113105-ak-slimy-grime-light-6-ak027-1.webp
+        Dark Brown Wash For Green Vehicles: 113106-dark-brown-wash-16-ak045-1.webp
+        Light Rust Wash: 113107-light-rust-wash-17-ak046-1.webp
+        Wash For Nato Tanks: 113113-wash-for-nato-camo-vehicles-20-ak075-1.webp
+        Streaking Grime For Interiors: 113119-streaking-grime-for-interiors-10-ak094-1.webp
+        'Oif & Oef – Us Vehicles Wash': 113127-oif-and-oef-u_s_vehicles-wash-23-ak121-1.webp
+        Ocher For Sand / Light Filter For Wood: 113129-light-filter-for-woodocher-for-sand-56-ak261-1.webp
+        Wash For Wood: 113131-wash-for-wood-24-ak263-1.webp
+        Dark Wash For Wood Deck: 113169-dark-wash-for-wood-deck-26-ak301-1.webp
+        Brown Streaking Grime For Red Hulls: 113172-brown-streaking-grime-for-red-hulls-12-ak304-1.webp
+        Salt Streaks For Ships: 113174-salt-streaks-for-ships-14-ak306-1.webp
+        Neutral Grey Wash: 118816-neutral-grey-wash-29-ak677-1.webp
+        Aircraft Engine Oil: 119479-aircraft-engine-oil-41-ak2019-1.webp
+        Landing Gear Dust: 119475-landing-gear-dust-49-ak2031-1.webp
+        Shafts And Bearings Grease: 119481-shafts-and-bearings-31-ak2032-1.webp
+        Aircraft Engine Wash: 119480-aircraft-engine-wash-32-ak2033-1.webp
+        Exhaust Wash: 119487-exhaust-wash-33-ak2040-1.webp
+        Paneliner For Brown And Green Camouflage: 119491-paneliner-for-brown-and-green-camouflage-67-ak2071-1.webp
+        Paneliner For Sand And Desert Camouflage: 119488-paneliner-for-sand-and-desert-camouflage-69-ak2073-1.webp
+        Paneliner For White And Winter Camouflage: 119485-paneliner-for-white-and-winter-camouflage-70-ak2074-1.webp
+        Neutral Grey Filter: 117303-neutral-grey-filter-ak4161-1.webp
+      rejectBackdrop: false
+      region: { x0: 0.505, y0: 0.431, x1: 0.53, y1: 0.443 }
+    - id: jar-glass-low
+      type: item-image
+      set: Weathering Effects
+      urlTemplate: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/{name}
+      onlyCodes: [AK014, AK017, AK067, AK069, AK074, AK082, AK123, AK300, AK302, AK305]
+      spellings:
+        Winter Streaking Grime: 113096-winter-streaking-grime-3-ak014-1.webp
+        Earth Effects: 113099-earth-effects-44-ak017-1.webp
+        Streaking Grime For Dak Vehicles: 113109-streaking-grime-for-afrika-korps-7-ak067-1.webp
+        Streaking Grime For Panzer Grey: 113110-streaking-grime-for-panzer-grey-8-ak069-1.webp
+        Rain Marks For Nato Tanks: 113112-rainmarks-for-nato-tanks-9-ak074-1.webp
+        Engine Grime: 113117-ak-engine-grime-39-ak082-1.webp
+        'Oif & Oef – Us Vehicles Streaking Effects': 113128-oif-oef-streaking-effects-11-ak123-1.webp
+        Dark Yellow Wash: 113132-dark-yellow-wash-25-ak300-1.webp
+        Wash For Grey Decks: 113170-wash-for-grey-decks-27-ak302-1.webp
+        Streaking Grime For Light Grey Ships: 113173-streaking-grime-for-light-grey-ships-13-ak305-1.webp
+      region: { x0: 0.505, y0: 0.447, x1: 0.53, y1: 0.455 }
+    - id: jar-glass-lowest
+      type: item-image
+      set: Weathering Effects
+      urlTemplate: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/{name}
+      onlyCodes: [AK303]
+      spellings:
+        Grey Wash For Kriegsmarine Ships: 113171-grey-wash-for-kriegsmarine-ships-28-ak303-1.webp
+      region: { x0: 0.505, y0: 0.466, x1: 0.53, y1: 0.482 }
+    # The shoulder of the clear bottle, between the cap and the label.
+    - id: liner-shoulders
+      type: item-image
+      set: Weathering Effects
+      urlTemplate: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/{name}
+      onlyCodes: [AK12101, AK12102, AK12103, AK12104, AK12106, AK12107]
+      spellings:
+        Light Grey Precision Panel Liner: 132390-precision-panel-liner-light-grey-30ml-ak12101-1.webp
+        Black Precision Panel Liner: 132391-precision-panel-liner-black-30ml-ak12102-1.webp
+        Sepia Precision Panel Liner: 132392-precision-panel-liner-sepia-30ml-ak12103-1.webp
+        Dark Brown Precision Panel Liner: 132393-precision-panel-liner-dark-brown-30ml-ak12104-1.webp
+        Dark Rust Precision Panel Liner: 132395-precision-panel-liner-dark-rust-30ml-ak12106-1.webp
+        Raw Umber Greenish Precision Panel Liner: 132396-precision-panel-liner-raw-umber-greenish-30ml-ak12107-1.webp
+      region: { x0: 0.46, y0: 0.445, x1: 0.54, y1: 0.455 }
+    # The foot of the label, under the name, is printed in the colour of the pigment.
+    - id: wargame-pigment-labels
+      type: item-image
+      set: Wargame Liquid Pigments
+      urlTemplate: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/{name}
+      onlyCodes: [AK1202, AK1205, AK1216]
+      spellings:
+        Battle Ashes: 123919-battle-ashes-35-ml_-124-ak1202-1.webp
+        Greenskin Soil: 123922-greenskin-soil-35-ml_-127-ak1205-1.webp
+        Light Soil: 123933-light-soil-35-ml_-138-ak1216-1.webp
+      region: { x0: 0.47, y0: 0.67, x1: 0.52, y1: 0.679 }
+    # Two bottles stand lower on their pictures.
+    - id: wargame-pigment-labels-low
+      type: item-image
+      set: Wargame Liquid Pigments
+      urlTemplate: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/{name}
+      onlyCodes: [AK1211, AK1213]
+      spellings:
+        Dark Grit: 123928-dark-grit-35-ml_-133-ak1211-1.webp
+        Orange Blizzard: 123930-orange-blizzard-35ml_-135-ak1213-1.webp
+      region: { x0: 0.44, y0: 0.686, x1: 0.49, y1: 0.694 }
+    # The clear cone at the tip of each metallic marker, which has the paint in it. AK's list shows none of them.
+    - id: playmarker-cones
+      type: item-image
+      set: Playmarkers
+      urlTemplate: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/{name}
+      onlyCodes: [AKM001, AKM030, AKM031, AKM032, AKM033, AKM034]
+      spellings:
+        Gun Metal: AKM001_01-scaled.jpg
+        Silver: AKM030_01-scaled.jpg
+        Gold: AKM031_01-scaled.jpg
+        Bronze: AKM032_01-scaled.jpg
+        Copper: AKM033_01-scaled.jpg
+        Brass: AKM034_01-scaled.jpg
+      region: { x0: 0.31, y0: 0.71, x1: 0.33, y1: 0.73 }
 army-painter:
   # No TAP chart PDF is code-anchored (posters/naming charts are name-keyed or raster-text;
   # /pages/downloads inventoried 2026-07-24), so the product photos are the source. Warpaints Air's
