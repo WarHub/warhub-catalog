@@ -1,6 +1,5 @@
 using System.Text.Json;
 using System.Xml.Linq;
-using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Acquire.Tests;
 
@@ -246,30 +245,5 @@ public class TradeSheetsTests
         // The second has lost its last digit instead, as the third shows.
         Assert.Equal("09910000002<09910000003, 9910000001<99100000004, 99100000015<, 9910000001506<, <",
             string.Join(", ", TradeSheets.WithLostZeros(rows).Select(row => $"{row.Code}<{row.OldCode}")));
-    }
-
-    [Fact]
-    public void An_extract_gives_the_rows_of_its_workbook()
-    {
-        object?[] header = ["Product Code", "SS Code", "Barcode", "Description", "Date"];
-        object?[][] rows =
-        [
-            [Code, null, Barcode, "KNIGHTS", new DateOnly(2026, 9, 1)],
-            [99100000002, "10-02", null, "LORDS", Today.AddDays(1)],
-            [99100000003, "10-03", null, "GUARD", Today],
-        ];
-        // No single row has every column of the header, because an extract leaves empty cells out.
-        var extract = rows.Select(row => new ExtractLine
-        {
-            Workbook = "Book.xlsx",
-            Sheet = "Insertions",
-            Row = header.Zip(row).Where(cell => cell.Second is not null)
-                .ToDictionary(cell => (string)cell.First!, cell => JsonSerializer.SerializeToElement(cell.Second), StringComparer.Ordinal),
-        });
-
-        var read = TradeSheets.Read(extract, Today);
-        Assert.Equal(2, read.Count);
-        var workbook = new TestWorkbook().Sheet("Insertions", [header, .. rows]);
-        Assert.Equal(JsonSerializer.Serialize(Read(workbook).Single().Rows), JsonSerializer.Serialize(read));
     }
 }

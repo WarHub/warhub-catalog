@@ -22,8 +22,6 @@ public sealed class SourceRun(Source source, SiteClient site, DataFolder data, D
     public DateOnly Today { get; } = today;
     /// <summary>How many pages it may read from its queue.</summary>
     public int? Budget { get; init; }
-    /// <summary>The files are the committed ones, so there is nothing new to say about them.</summary>
-    public bool FromSnapshot { get; init; }
 
     public T Scope<T>() where T : class => (T)Source.ScopeAs(typeof(T));
 

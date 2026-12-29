@@ -28,17 +28,11 @@ public static partial class TradeSite
         var maker = run.Maker(run.Scope<Options>().Manufacturer);
         var sideFiles = new Dictionary<string, string>(StringComparer.Ordinal);
         var counts = new Tally();
-        IReadOnlyList<TradeRow> rows;
-        if (run.FromSnapshot) rows = TradeSheets.Read(run.Data.GwExtract, run.Today);
-        else
-        {
-            var files = await ReadFiles(run, stop);
-            rows = [.. files.SelectMany(file => file.Rows)];
-            sideFiles["inventory.yaml"] = Yaml.Write(files.Select(file => file.Line), AboutInventory);
-            foreach (var file in files) counts[$"files_{file.Line.Status}".ToLowerInvariant()]++;
-        }
+        var files = await ReadFiles(run, stop);
+        sideFiles["inventory.yaml"] = Yaml.Write(files.Select(file => file.Line), AboutInventory);
+        foreach (var file in files) counts[$"files_{file.Line.Status}".ToLowerInvariant()]++;
 
-        rows = TradeSheets.WithLostZeros(rows);
+        var rows = TradeSheets.WithLostZeros([.. files.SelectMany(file => file.Rows)]);
         var events = Register.EventsIn(rows);
         sideFiles["register.jsonl"] = JsonLines.Write(Register.Fold([.. run.Data.GwRegister, .. events]));
         var products = TradeProducts.Of(rows, events, maker);

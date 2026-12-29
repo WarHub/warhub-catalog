@@ -158,23 +158,4 @@ public class TradeSiteTests
         var server = new TradeServer([], []) { Files = { ["/resources/"] = "Are you a robot?"u8.ToArray() } };
         await Assert.ThrowsAsync<JsonException>(() => Read(server, folder));
     }
-
-    [Fact]
-    public async Task The_saved_extract_is_read_without_the_site_and_says_nothing_of_its_files()
-    {
-        using var folder = new TestFolder();
-        folder.Write("snapshots/mfr-gw-trade/sheets.jsonl",
-            $$$"""{"row":{"Product Code":"{{{A}}}","SS Code":"10-01","Barcode":"{{{Barcode}}}","Description":"KNIGHTS","Date":"2026-09-15"},"""
-            + """
-            "sheet":"Insertions","workbook":"One.xlsx"}
-
-            """);
-        var server = new TradeServer();
-        var sweep = await TradeSite.Read(new(Trade, server.Client(), folder.Data, Today) { FromSnapshot = true }, Stop);
-        Assert.Equal((A, 0), (sweep.Rows.Single().Id, server.Asked.Count));
-        Assert.Equal(("register.jsonl", $$"""
-            {"date":"2026-09-15","description":"KNIGHTS","ean":"{{Barcode}}","event":"insert","ssc":"10-01","unitCode":"{{A}}","workbook":"One.xlsx"}
-
-            """.ReplaceLineEndings("\n")), (sweep.SideFiles!.Single().Key, sweep.SideFiles!.Single().Value));
-    }
 }

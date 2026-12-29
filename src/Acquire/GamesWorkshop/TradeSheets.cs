@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using WarHub.Catalog.Core;
 
@@ -68,20 +67,6 @@ public static partial class TradeSheets
     public static IReadOnlyList<TradeSheet> Read(byte[] workbook, string name, string uploaded, DateOnly today) =>
         [.. Xlsx.Read(workbook, name).Select(sheet => Read(sheet, name, uploaded, today))];
 
-    /// <summary>The rows of the saved extract. It has no headers, so a sheet has every column that one of its rows has.</summary>
-    public static IReadOnlyList<TradeRow> Read(IEnumerable<ExtractLine> extract, DateOnly today)
-    {
-        var rows = new List<TradeRow>();
-        foreach (var sheet in extract.GroupBy(line => (line.Workbook, line.Sheet)))
-        {
-            var (workbook, title) = sheet.Key;
-            var columns = sheet.SelectMany(line => line.Row.Keys).Select(ColumnName).ToHashSet(StringComparer.Ordinal);
-            if (SheetKind.Of(columns, title) is not { } kind) continue;
-            rows.AddRange(Rows(workbook, "", title, kind, today, sheet.Select(ToCells)));
-        }
-        return rows;
-    }
-
     /// <summary>
     /// Excel takes a zero from the front of a code. It is put back where 11 digits are missing one, unless a code of these
     /// rows begins with the same ten: then it is the last digit that somebody lost, and nobody can tell which.
@@ -119,15 +104,6 @@ public static partial class TradeSheets
             $"{workbook}, sheet '{sheet.Title}', row {row.Number}",
             column => columns.TryGetValue(column, out var index) ? row.Cells.ElementAtOrDefault(index) : null));
         return new TradeSheet(sheet.Title, sheet.State, kind, Texts(header), [.. Rows(workbook, uploaded, sheet.Title, kind, today, rows)]);
-    }
-
-    private static RowCells ToCells(ExtractLine line)
-    {
-        var cells = line.Row.ToDictionary(cell => ColumnName(cell.Key), cell => cell.Value, StringComparer.Ordinal);
-        return new RowCells($"extract of {line.Workbook}, sheet '{line.Sheet}'", column =>
-            !cells.TryGetValue(column, out var value) ? null
-            : value.ValueKind == JsonValueKind.Number ? Xlsx.Cell.Of(value.GetDouble())
-            : new Xlsx.Cell(Xlsx.CellType.Text, value.GetString()!));
     }
 
     /// <summary>The rows of a sheet that may be used on the day of the run.</summary>

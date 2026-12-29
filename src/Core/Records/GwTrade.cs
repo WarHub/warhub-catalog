@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 namespace WarHub.Catalog.Core;
 
 /// <summary>
@@ -52,12 +50,3 @@ public sealed record InventoryLine
 public enum FileFate { Parsed, Unrecognised, Duplicate, Error }
 
 public sealed record SheetFate(string Kind, string State, IReadOnlyList<string>? Header = null);
-
-/// <summary>One row of the permitted columns of a trade file: a line of <c>snapshots/mfr-gw-trade/sheets.jsonl</c>.</summary>
-public sealed record ExtractLine
-{
-    /// <summary>By column: text or number.</summary>
-    public required IReadOnlyDictionary<string, JsonElement> Row { get; init; }
-    public required string Sheet { get; init; }
-    public required string Workbook { get; init; }
-}

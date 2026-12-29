@@ -11,7 +11,6 @@ public sealed record RunSettings(DateOnly Today, Func<Errand, HttpMessageHandler
 {
     /// <summary>For all sources together. After it nothing is asked for any more, and what was read is kept.</summary>
     public TimeSpan? TimeLimit { get; init; }
-    public bool FromSnapshot { get; init; }
     /// <summary>False for a recording, which has nobody to spare.</summary>
     public bool Waits { get; init; } = true;
 }
@@ -61,7 +60,7 @@ public static class Runner
             var lastFullCount = data.LastReading(source.Id)?.LastFullCount;
             using var site = SiteClient.For(settings.Connect(errand), time, source.BaseUrl ?? "", source.Politeness, limit, settings.Waits);
             var delay = source.Politeness.IgnoreRobots ? null : await site.ObeyRobots(stop);
-            var sweep = await errand.Reader.Read(new(source, site, data, settings.Today) { Budget = errand.Budget, FromSnapshot = settings.FromSnapshot }, stop);
+            var sweep = await errand.Reader.Read(new(source, site, data, settings.Today) { Budget = errand.Budget }, stop);
             var read = sweep.Rows.DistinctBy(row => row.Id, StringComparer.Ordinal).ToList(); // what a site shows twice is the same item, a moment later
             var rows = read.Where(row => !source.ExcludeKeys.Contains(row.Id, StringComparer.Ordinal)).ToList();
 
