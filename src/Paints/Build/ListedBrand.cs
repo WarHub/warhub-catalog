@@ -78,7 +78,7 @@ internal static class ListedBrand
         var facts = new StatedFacts(brand, drafts);
         var codes = drafts.ConvertAll(draft => draft.Paint.ProductCode
             // The number a shop lists it under is no code of the maker.
-            ?? (facts.EntryOf(draft.Paint) is { } entry && entry.Source?.StartsWith("mfr-", StringComparison.Ordinal) == true ? entry.Sku : null));
+            ?? (facts.EntryOf(draft.Paint) is { } entry && IsMakers(entry.Source) ? entry.Sku : null));
         var claims = codes.OfType<string>().CountBy(code => code, StringComparer.OrdinalIgnoreCase).ToDictionary(StringComparer.OrdinalIgnoreCase);
         for (var i = 0; i < drafts.Count; i++)
             if (drafts[i].Paint is { ProductCode: null } paint && codes[i] is { } code && claims[code] == 1)
@@ -136,6 +136,7 @@ internal static class ListedBrand
             Ean = ean,
             AdditionalEans = Merge.Others(ean, [.. paint.AdditionalEans, .. entry?.AdditionalEans ?? []]),
             Skus = paint.Skus.Count > 0 ? paint.Skus : Skus(entry?.ItemNumber),
+            Url = paint.Url ?? MakersPage(entry?.Source, entry?.SourceUrl),
             ImageUrl = paint.ImageUrl ?? entry?.ImageUrl,
             PriceGbp = paint.PriceGbp ?? priced?.PriceGbp,
             PriceUsd = paint.PriceUsd ?? priced?.PriceUsd,
@@ -166,6 +167,7 @@ internal static class ListedBrand
         Ean = addition.Ean,
         AdditionalEans = addition.AdditionalEans,
         Skus = Skus(addition.ItemNumber, addition.AdditionalItemNumbers),
+        Url = MakersPage(addition.Source, addition.SourceUrl),
         ImageUrl = addition.ImageUrl,
         PriceGbp = addition.PriceGbp,
         PriceUsd = addition.PriceUsd,
@@ -181,6 +183,11 @@ internal static class ListedBrand
         SoldSeparately = addition.SoldSeparately,
         Ean = addition.Ean,
     };
+
+    /// <summary>A printed list is a document and no page of the paint, and what a shop says of a barcode is not the maker's word.</summary>
+    private static string? MakersPage(string? source, string? url) => IsMakers(source) && !string.IsNullOrEmpty(url) ? url : null;
+
+    private static bool IsMakers(string? source) => source?.StartsWith("mfr-", StringComparison.Ordinal) == true;
 
     private static IReadOnlyList<Sku> Skus(string? first, params IEnumerable<string> more) =>
         first is null ? [] : [.. more.Prepend(first).Select(code => new Sku { Code = code })];

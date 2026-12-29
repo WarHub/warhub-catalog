@@ -5,8 +5,9 @@ namespace WarHub.Catalog.Publish;
 /// <summary>What a release is made from. The equivalences and the boxed sets must be made of these products and brands.</summary>
 /// <param name="Sets">By the id of the product.</param>
 /// <param name="CalculatedEans">The barcodes of paints that no source states.</param>
+/// <param name="ShopPages">By barcode, the pages of shops that sell what carries it, the one to show first.</param>
 public sealed record PublishInputs(IReadOnlyList<Product> Products, IReadOnlyList<BrandFile> Brands, IReadOnlyDictionary<string, BoxedSet> Sets,
-    IReadOnlyList<Equivalence> Equivalences, IReadOnlySet<string> CalculatedEans, Taxonomy Taxonomy);
+    IReadOnlyList<Equivalence> Equivalences, IReadOnlySet<string> CalculatedEans, ILookup<string, string> ShopPages, Taxonomy Taxonomy);
 
 public sealed record GameWithProducts(Game Game, IReadOnlyList<PublishedProduct> Products);
 
@@ -39,7 +40,7 @@ public sealed record PublishedCatalog
             .GroupBy(entry => entry.Game, entry => entry.Published, StringComparer.Ordinal).OrderBy(game => game.Key, StringComparer.Ordinal);
         var lookalikes = Lookalikes(inputs);
         var brands = inputs.Brands.OrderBy(brand => brand.BrandSlug, StringComparer.Ordinal).Select(brand => new BrandWithPaints(Publish(brand, inputs.Brands),
-            [.. brand.Paints.OrderBy(paint => paint.Id, StringComparer.Ordinal).Select(paint => Publish(paint, brand.Brand, lookalikes[paint.Id], barcodes, inputs.CalculatedEans))])).ToList();
+            [.. brand.Paints.OrderBy(paint => paint.Id, StringComparer.Ordinal).Select(paint => Publish(paint, brand.Brand, lookalikes[paint.Id], barcodes, inputs))])).ToList();
         return new()
         {
             Products = ByName(products.Select(product => product.Published)),
@@ -111,7 +112,7 @@ public sealed record PublishedCatalog
         Scale = product.Scale,
     };
 
-    private static PublishedPaint Publish(Paint paint, string brand, IEnumerable<Equivalent> lookalikes, Barcodes barcodes, IReadOnlySet<string> calculated) => new()
+    private static PublishedPaint Publish(Paint paint, string brand, IEnumerable<Equivalent> lookalikes, Barcodes barcodes, PublishInputs inputs) => new()
     {
         Id = paint.Id,
         Brand = brand,
@@ -139,8 +140,11 @@ public sealed record PublishedCatalog
         ProductCode = paint.ProductCode,
         Ean = paint.Ean,
         AdditionalEans = paint.AdditionalEans,
-        CalculatedEans = [.. paint.Barcodes.Where(calculated.Contains)],
+        CalculatedEans = [.. paint.Barcodes.Where(inputs.CalculatedEans.Contains)],
         Skus = paint.Skus,
+        Url = paint.Url,
+        // The maker's own shop is no second place to buy it.
+        ShopUrl = paint.Barcodes.SelectMany(barcode => inputs.ShopPages[barcode]).FirstOrDefault(page => HostOf(page) != HostOf(paint.Url)),
         ImageUrl = paint.ImageUrl,
         PriceGbp = paint.PriceGbp,
         PriceUsd = paint.PriceUsd,
@@ -169,6 +173,8 @@ public sealed record PublishedCatalog
         Members = [.. set.Members.Select(member => new PublishedMember(member.PaintId, member.Ref, member.Quantity, member.ResolvedBy, member.StatedName))],
         Unresolved = set.Unresolved,
     };
+
+    private static string? HostOf(string? page) => page is null ? null : new Uri(page).Host;
 
     private static string Publish(string hex) => hex.ToLowerInvariant();
 

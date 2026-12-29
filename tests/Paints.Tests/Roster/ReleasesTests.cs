@@ -29,7 +29,7 @@ public class ReleasesTests
 
         Assert.Equal((Status.Current, StatusBasis.GwStorefront, null, Day("2026-03-09")), (now.Status, now.StatusBasis, now.StatusDate, now.Introduced));
         Assert.Equal([new() { Code = Japan, Ean = Ean(4), Region = "JUC" }, new() { Code = C, Ean = Ean(3), Region = "ROW", Introduced = Day("2026-03-09"), Listed = true }], now.Skus);
-        Assert.Equal((C, Ean(3), "https://a/red.png"), (now.ProductCode, now.Ean, now.ImageUrl));
+        Assert.Equal((C, Ean(3), $"https://a/{C}", "https://a/red.png"), (now.ProductCode, now.Ean, now.Url, now.ImageUrl));
         Assert.Equal([Ean(4)], now.AdditionalEans);
         Assert.Equal([new("citadel-colour", "gw:21-01/base/12ml", Succession.Relabel)], now.Supersedes);
         Assert.Equal(("gw:21-01", "Red", NameSource.Storefront), (old.Lineage, old.Name, old.NameSource));

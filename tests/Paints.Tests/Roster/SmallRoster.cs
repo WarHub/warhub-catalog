@@ -68,7 +68,7 @@ internal sealed class SmallRoster
         {
             ["lines"] = line.Split(" | "), ["colourFamily"] = family, ["volumeMl"] = ml, ["launchDate"] = launched, ["toneGroup"] = tone?.Group, ["tone"] = tone?.Tone,
             ["imageCodes"] = shown is null ? default : Hint.Of(new { row = shown[0], juc = shown[1] }),
-        }) with { MissStreak = missed, LastSeen = Day("2026-12-24").AddDays(-missed), ImageUrl = image };
+        }) with { MissStreak = missed, LastSeen = Day("2026-12-24").AddDays(-missed), Url = $"https://a/{code}", ImageUrl = image };
 
     /// <summary>A page of the shop that Games Workshop had before.</summary>
     public static Observation FormerPage(string code, string name, string[]? shelves = null, int? ml = null, string url = "https://a/pot") =>

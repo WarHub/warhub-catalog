@@ -37,6 +37,7 @@ internal static class RosterBrand
             Ean = release.Ean,
             AdditionalEans = release.AdditionalEans,
             Skus = [.. release.Skus.OrderBy(sku => sku.Code, StringComparer.Ordinal).Select(sku => sku with { Listed = null })],
+            Url = release.Url,
             ImageUrl = release.ImageUrl,
         };
         var details = paint.Details with { ColourFamily = release.ColourFamily, ColourGroup = release.ColourGroup, Tone = release.Tone, VolumeMl = release.VolumeMl };

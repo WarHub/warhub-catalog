@@ -24,6 +24,8 @@ internal static class Sample
             new("vale/zinc", "brightone/ash-grey", 2, Tier.Close), new("vale/zinc", "oldtone/ash", 4.25, Tier.Substitute),
         ],
         new HashSet<string>(StringComparer.Ordinal) { "2000000000060" },
+        // The first page of ash grey is the maker's own.
+        new[] { ("2000000000046", "https://brightone.example/shop/b-10"), ("2000000000046", "https://shop.example/ash"), ("2000000000053", "https://other-shop.example/ash") }.ToLookup(page => page.Item1, page => page.Item2, StringComparer.Ordinal),
         Data.Taxonomy);
 
     public static Provenance Provenance { get; } = new()
