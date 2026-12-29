@@ -1981,7 +1981,9 @@ kaleido:
   # The first picture of a paint has a rectangle of its colour at the top right. The longer the name beside it, the
   # further left it stands, so the first even strip that is not the picture's own white is read. That leaves over the five
   # white paints; data/paints/overrides.yaml has what their rectangles show.
-  # The metallic Auto Colors (K301 to K328) stay without a colour: their rectangle is a folded sheet in light and shade.
+  # The rectangle of the metallic Auto Colors (K301 to K328) is a folded sheet in light and shade, so the wall of their bottle is
+  # read, which of the other paints is as near to the rectangle as 4 (CIEDE2000, median). The bottle, the tube of the Metal
+  # Colors and the model car are one drawing in the colour of each paint, so none of them shows how a metal takes the light.
   rps: 0.4
   charts:
     - id: primary
@@ -2020,6 +2022,7 @@ kaleido:
         - { x0: 0.67, y0: 0.05, x1: 0.70, y1: 0.13 }
         - { x0: 0.70, y0: 0.05, x1: 0.73, y1: 0.13 }
         - { x0: 0.73, y0: 0.05, x1: 0.76, y1: 0.13 }
+    - { id: auto-bottle, type: item-image, set: Auto Colors, region: { x0: 0.285, y0: 0.836, x1: 0.32, y1: 0.857 } }
     - id: primers
       type: item-image
       set: Primers
