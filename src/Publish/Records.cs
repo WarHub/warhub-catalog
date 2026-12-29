@@ -118,6 +118,8 @@ public sealed record PublishedBrand
 {
     public required string Key { get; init; }
     public required string Label { get; init; }
+    /// <summary>1 is the brand that most people paint with.</summary>
+    public required int Rank { get; init; }
     public string? Website { get; init; }
     public MadeFor? MadeFor { get; init; }
     public IReadOnlyList<Hobby> Hobbies { get; init; } = [];

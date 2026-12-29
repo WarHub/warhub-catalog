@@ -115,6 +115,7 @@ vale/zinc|Välé|paint|colour|NULL|Metals|Zinc|NULL|NULL|#f7c0a2|NULL|NULL|NULL|
 CREATE TABLE brands (
   "key" TEXT PRIMARY KEY,
   "label" TEXT,
+  "rank" INTEGER,
   "website" TEXT,
   "madeFor" TEXT,
   "hobbies" TEXT,
@@ -123,9 +124,9 @@ CREATE TABLE brands (
   "succeededBy" TEXT,
   "predecessors" TEXT
 )
-brightone|Brightone Colour|https://www.brightone.example|NULL|["scale-models","miniatures"]|current|NULL|NULL|["oldtone"]
-oldtone|Old Tone|https://www.brightone.example|NULL|["miniatures"]|former|2026-03-06|brightone|NULL
-vale|Välé|NULL|art|NULL|current|NULL|NULL|NULL
+brightone|Brightone Colour|2|https://www.brightone.example|NULL|["scale-models","miniatures"]|current|NULL|NULL|["oldtone"]
+oldtone|Old Tone|3|https://www.brightone.example|NULL|["miniatures"]|former|2026-03-06|brightone|NULL
+vale|Välé|1|NULL|art|NULL|current|NULL|NULL|NULL
 CREATE TABLE barcodes (
   barcode TEXT NOT NULL,
   catalog TEXT NOT NULL,

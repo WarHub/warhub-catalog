@@ -5,11 +5,12 @@ namespace WarHub.Catalog.Publish;
 
 /// <summary>What a release is made from. The equivalences and the boxed sets must be made of these products and brands.</summary>
 /// <param name="Sets">By the id of the product.</param>
+/// <param name="BrandOrder">The slugs of the brands, the one that most people paint with first.</param>
 /// <param name="Makers">By the slug of the brand.</param>
 /// <param name="CalculatedEans">The barcodes of paints that no source states.</param>
 /// <param name="ShopPages">By barcode, the pages of shops that sell what carries it, the one to show first.</param>
-public sealed record PublishInputs(IReadOnlyList<Product> Products, IReadOnlyList<BrandFile> Brands, IReadOnlyDictionary<string, PaintMaker> Makers, IReadOnlyDictionary<string, BoxedSet> Sets,
-    IReadOnlyList<Equivalence> Equivalences, IReadOnlySet<string> CalculatedEans, ILookup<string, string> ShopPages, Taxonomy Taxonomy);
+public sealed record PublishInputs(IReadOnlyList<Product> Products, IReadOnlyList<BrandFile> Brands, IReadOnlyList<string> BrandOrder, IReadOnlyDictionary<string, PaintMaker> Makers,
+    IReadOnlyDictionary<string, BoxedSet> Sets, IReadOnlyList<Equivalence> Equivalences, IReadOnlySet<string> CalculatedEans, ILookup<string, string> ShopPages, Taxonomy Taxonomy);
 
 public sealed record GameWithProducts(Game Game, IReadOnlyList<PublishedProduct> Products);
 
@@ -193,6 +194,7 @@ public sealed partial record PublishedCatalog
     {
         Key = brand.BrandSlug,
         Label = brand.Brand,
+        Rank = 1 + inputs.BrandOrder.TakeWhile(slug => slug != brand.BrandSlug).Count(),
         Website = inputs.Makers[brand.BrandSlug].Website,
         MadeFor = inputs.Makers[brand.BrandSlug].MadeFor,
         Hobbies = inputs.Makers[brand.BrandSlug].Hobbies,

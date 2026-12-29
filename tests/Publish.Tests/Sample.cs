@@ -7,7 +7,7 @@ internal static class Sample
 {
     private static readonly DataFolder Data = new(Path.Combine(AppContext.BaseDirectory, "sample"));
 
-    public static PublishInputs Inputs { get; } = new(Data.Products, Data.Brands,
+    public static PublishInputs Inputs { get; } = new(Data.Products, Data.Brands, ["vale", "brightone", "oldtone"],
         Yaml.Parse<Dictionary<string, PaintMaker>>("""
             brightone: {name: Brightone Colour, maker: brightone, website: https://www.brightone.example, hobbies: [scale-models, miniatures]}
             oldtone: {name: Old Tone, maker: brightone, website: https://www.brightone.example, hobbies: [miniatures]}

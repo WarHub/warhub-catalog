@@ -44,8 +44,8 @@ public sealed record Origin(string Repo, ReleasePage? Release, string? PageUrl);
 public sealed record ReleasePage(string Tag, string Url);
 
 /// <summary>One partition in an index. A game has a setting; a brand has a life.</summary>
-public sealed record IndexEntry(string Key, string Label, int Records, string File, string? Setting = null, string? Website = null, MadeFor? MadeFor = null,
-    IReadOnlyList<Hobby>? Hobbies = null, string? Status = null, DateOnly? RenamedOn = null,
+public sealed record IndexEntry(string Key, string Label, int Records, string File, string? Setting = null, int? Rank = null, string? Website = null,
+    MadeFor? MadeFor = null, IReadOnlyList<Hobby>? Hobbies = null, string? Status = null, DateOnly? RenamedOn = null,
     string? SucceededBy = null, IReadOnlyList<string>? Predecessors = null);
 
 public sealed record LabelledKey(string Key, string Label);
@@ -115,8 +115,8 @@ public static class Documents
                 Paints = part.Paints,
             }),
             Index("paints/index.json", "paint-index", OfBrand, catalog.Paints.Count,
-                catalog.Brands.Select(part => new IndexEntry(part.Brand.Key, part.Brand.Label, part.Paints.Count, BrandFile(part.Brand), Website: part.Brand.Website, MadeFor: part.Brand.MadeFor,
-                    Hobbies: part.Brand.Hobbies, Status: part.Brand.Status,
+                catalog.Brands.Select(part => new IndexEntry(part.Brand.Key, part.Brand.Label, part.Paints.Count, BrandFile(part.Brand), Rank: part.Brand.Rank, Website: part.Brand.Website,
+                    MadeFor: part.Brand.MadeFor, Hobbies: part.Brand.Hobbies, Status: part.Brand.Status,
                     RenamedOn: part.Brand.RenamedOn, SucceededBy: part.Brand.SucceededBy, Predecessors: part.Brand.Predecessors))),
             New("barcodes.json", "barcode-index") with { Counts = catalog.Barcodes.Counts, Barcodes = catalog.Barcodes.Holders },
             New("set-contents.json", "set-contents") with { Counts = CountsOf(catalog.Sets), Sets = catalog.Sets },
