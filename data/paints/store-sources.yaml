@@ -198,6 +198,20 @@ tamiya:
       nextPage: strana-{n}/
       productLink: '<a href="([^"]+)" class="name"'
       urlMatches: '^/(?!sada)(?:farb|lak|riedidl|zakladn|textur|transparat|spomal|.*surfacer|.*top-coat|.*\d-?ml\b)'
+    # Its number is `tami` and the maker's item number.
+    - id: 1001hobbies
+      platform: pages
+      baseUrl: https://www.1001hobbies.fr
+      rps: 0.3
+      sitemaps: *1001hobbies
+      inAddress: '/\d+-tamiya-(?:tami)?(?<sku>8\d{4})-(?<name>.*)-(?<ean>\d{8,14})\.html$'
+    # The enamels, which the shops before it lack. Each page has the item number as the maker's.
+    - id: super-hobby
+      platform: pages
+      baseUrl: https://www.super-hobby.com
+      rps: 0.3
+      sitemaps: [/sitemap.xml]
+      urlMatches: '^/products/(?!.*uszkodz)Enamel-XF?-[0-9]'
 
 colour-forge:
   # The maker's own shop states no barcode. Its number for an article is the first store's sku.
