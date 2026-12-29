@@ -733,64 +733,64 @@ liquitex:
     - set: Liquitex Marker
       container: marker
       paints:
-      - {name: Aqua, barcode: '0887452065111'}
-      - {name: Black, barcode: '0887452065418'}
-      - {name: Blue Gray, barcode: '0887452065135'}
-      - {name: Bright Pink, barcode: '0887452065470'}
-      - {name: Bright Yellow, barcode: '0887452065463'}
-      - {name: Brown, barcode: '0887452065531'}
-      - {name: Coral, barcode: '0887452065364'}
-      - {name: Dark Blue, barcode: '0887452065036'}
-      - {name: Dark Olive, barcode: '0887452065067'}
-      - {name: Dusty Rose, barcode: '0887452065357'}
-      - {name: Fuchsia, barcode: '0887452065326'}
-      - {name: Grape, barcode: '0887452065401'}
-      - {name: Grass Green, barcode: '0887452065098'}
-      - {name: Gray, barcode: '0887452065296'}
-      - {name: Green, barcode: '0887452065050'}
-      - {name: Khaki, barcode: '0887452065456'}
-      - {name: Lavender, barcode: '0887452065371'}
-      - {name: Light Blue, barcode: '0887452065012'}
-      - {name: Light Green, barcode: '0887452065081'}
-      - {name: Light Orange, barcode: '0887452065487'}
+      - {name: Aqua, hex: '#00B485', barcode: '0887452065111'}
+      - {name: Black, hex: '#343434', barcode: '0887452065418'}
+      - {name: Blue Gray, hex: '#497170', barcode: '0887452065135'}
+      - {name: Bright Pink, hex: '#FF6192', barcode: '0887452065470'}
+      - {name: Bright Yellow, hex: '#FFD401', barcode: '0887452065463'}
+      - {name: Brown, hex: '#C16C29', barcode: '0887452065531'}
+      - {name: Coral, hex: '#FFA779', barcode: '0887452065364'}
+      - {name: Dark Blue, hex: '#394A82', barcode: '0887452065036'}
+      - {name: Dark Olive, hex: '#52883D', barcode: '0887452065067'}
+      - {name: Dusty Rose, hex: '#FEB4A7', barcode: '0887452065357'}
+      - {name: Fuchsia, hex: '#E775A6', barcode: '0887452065326'}
+      - {name: Grape, hex: '#7B387B', barcode: '0887452065401'}
+      - {name: Grass Green, hex: '#88D14B', barcode: '0887452065098'}
+      - {name: Gray, hex: '#97A1A0', barcode: '0887452065296'}
+      - {name: Green, hex: '#06A64E', barcode: '0887452065050'}
+      - {name: Khaki, hex: '#FBC751', barcode: '0887452065456'}
+      - {name: Lavender, hex: '#B986BE', barcode: '0887452065371'}
+      - {name: Light Blue, hex: '#7ECEF3', barcode: '0887452065012'}
+      - {name: Light Green, hex: '#7BD36D', barcode: '0887452065081'}
+      - {name: Light Orange, hex: '#FF8546', barcode: '0887452065487'}
       - {name: Lilac, barcode: '0887452065388'}
-      - {name: Metallic Aqua, barcode: '0887452065241', metallic: true}
-      - {name: Metallic Blue, barcode: '0887452065197', metallic: true}
-      - {name: Metallic Burnt Orange, barcode: '0887452065227', metallic: true}
-      - {name: Metallic Champagne Gold, barcode: '0887452065166', metallic: true}
-      - {name: Metallic Copper, barcode: '0887452065173', metallic: true}
-      - {name: Metallic Gold, barcode: '0887452065159', metallic: true}
+      - {name: Metallic Aqua, hex: '#088563', barcode: '0887452065241', metallic: true}
+      - {name: Metallic Blue, hex: '#38628C', barcode: '0887452065197', metallic: true}
+      - {name: Metallic Burnt Orange, hex: '#CD6B2E', barcode: '0887452065227', metallic: true}
+      - {name: Metallic Champagne Gold, hex: '#B99E57', barcode: '0887452065166', metallic: true}
+      - {name: Metallic Copper, hex: '#AC6E49', barcode: '0887452065173', metallic: true}
+      - {name: Metallic Gold, hex: '#CDAD32', barcode: '0887452065159', metallic: true}
       - {name: Metallic Green, barcode: '0887452065258', metallic: true}
-      - {name: Metallic Indigo, barcode: '0887452065203', metallic: true}
+      - {name: Metallic Indigo, hex: '#433D79', barcode: '0887452065203', metallic: true}
       - {name: Metallic Light Green, barcode: '0887452065265', metallic: true}
-      - {name: Metallic Mauve, barcode: '0887452065272', metallic: true}
+      - {name: Metallic Mauve, hex: '#AB4D68', barcode: '0887452065272', metallic: true}
       - {name: Metallic Purple, barcode: '0887452065234', metallic: true}
-      - {name: Metallic Rose, barcode: '0887452065180', metallic: true}
-      - {name: Metallic Silver, barcode: '0887452065210', metallic: true}
-      - {name: Metallic Teal, barcode: '0887452065289', metallic: true}
-      - {name: Mint, barcode: '0887452065128'}
-      - {name: Mocha, barcode: '0887452065524'}
-      - {name: Orange, barcode: '0887452065494'}
-      - {name: Peach, barcode: '0887452065500'}
-      - {name: Pink, barcode: '0887452065333'}
-      - {name: Purple, barcode: '0887452065395'}
-      - {name: Red, barcode: '0887452065302'}
-      - {name: Rose Red, barcode: '0887452065340'}
-      - {name: Royal Blue, barcode: '0887452064985'}
-      - {name: Sapphire, barcode: '0887452065029'}
-      - {name: Scarlet, barcode: '0887452065319'}
-      - {name: Sky Blue, barcode: '0887452065005'}
-      - {name: Slate Gray, barcode: '0887452065142'}
-      - {name: Stone Gray, barcode: '0887452065043'}
+      - {name: Metallic Rose, hex: '#AC5249', barcode: '0887452065180', metallic: true}
+      - {name: Metallic Silver, hex: '#B3AFAE', barcode: '0887452065210', metallic: true}
+      - {name: Metallic Teal, hex: '#017783', barcode: '0887452065289', metallic: true}
+      - {name: Mint, hex: '#55D28E', barcode: '0887452065128'}
+      - {name: Mocha, hex: '#7C5F4F', barcode: '0887452065524'}
+      - {name: Orange, hex: '#FE8127', barcode: '0887452065494'}
+      - {name: Peach, hex: '#FEA78C', barcode: '0887452065500'}
+      - {name: Pink, hex: '#FC869E', barcode: '0887452065333'}
+      - {name: Purple, hex: '#795696', barcode: '0887452065395'}
+      - {name: Red, hex: '#ED4224', barcode: '0887452065302'}
+      - {name: Rose Red, hex: '#95506D', barcode: '0887452065340'}
+      - {name: Royal Blue, hex: '#2D7CC1', barcode: '0887452064985'}
+      - {name: Sapphire, hex: '#1D57A0', barcode: '0887452065029'}
+      - {name: Scarlet, hex: '#E13447', barcode: '0887452065319'}
+      - {name: Sky Blue, hex: '#2E90CF', barcode: '0887452065005'}
+      - {name: Slate Gray, hex: '#485B61', barcode: '0887452065142'}
+      - {name: Stone Gray, hex: '#636051', barcode: '0887452065043'}
       - {name: Tan, barcode: '0887452065432'}
-      - {name: Taupe, barcode: '0887452065555'}
-      - {name: Teal, barcode: '0887452065074'}
-      - {name: Terracotta, barcode: '0887452065548'}
-      - {name: Toffee, barcode: '0887452065517'}
-      - {name: Turquoise, barcode: '0887452064992'}
-      - {name: Vivid Green, barcode: '0887452065104'}
-      - {name: White, barcode: '0887452065425'}
-      - {name: Yellow, barcode: '0887452065449'}
+      - {name: Taupe, hex: '#B9A479', barcode: '0887452065555'}
+      - {name: Teal, hex: '#1C8870', barcode: '0887452065074'}
+      - {name: Terracotta, hex: '#E4956C', barcode: '0887452065548'}
+      - {name: Toffee, hex: '#99553E', barcode: '0887452065517'}
+      - {name: Turquoise, hex: '#007994', barcode: '0887452064992'}
+      - {name: Vivid Green, hex: '#B4DF51', barcode: '0887452065104'}
+      - {name: White, hex: '#FFFFFF', barcode: '0887452065425'}
+      - {name: Yellow, hex: '#FFE700', barcode: '0887452065449'}
     - set: Substance
       volumeMl: 59
       container: tube
