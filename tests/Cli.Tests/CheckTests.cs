@@ -276,7 +276,7 @@ public sealed class CheckTests : IDisposable
     public void A_harvest_that_is_behind_stops_nobody()
     {
         repository.Change("paints/makers/acme.yaml", "ranges:", "harvest: {barcodes: {ofProducts: true}}, ranges:");
-        repository.Write("catalog/products/iron.yaml", "{manufacturer: iron, products: [{id: iron/a1, name: Red, manufacturer: iron, productCode: A1, ean: '9900000000028', status: current, firstSeen: '2026-01-01', evidence: ['shop:1']}]}\n");
+        repository.Write("catalog/products/iron.yaml", "{manufacturer: iron, products: [{id: iron/a1, name: Red, productCode: A1, ean: '9900000000028', status: current, firstSeen: '2026-01-01', evidence: ['shop:1']}]}\n");
         var report = Report();
         Assert.Contains("data/paints/harvest/acme.yaml", report.Notices.Select(found => found.File), StringComparer.Ordinal);
         Assert.DoesNotContain("data/paints/harvest/acme.yaml", report.Problems.Select(found => found.File), StringComparer.Ordinal);

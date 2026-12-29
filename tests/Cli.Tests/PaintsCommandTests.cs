@@ -31,7 +31,7 @@ public sealed class PaintsCommandTests : IDisposable
     public void What_the_shops_say_is_read_first_and_in_the_brands_of_the_same_run()
     {
         repository.Change("paints/makers/acme.yaml", "ranges:", "harvest: {barcodes: {ofProducts: true}}, ranges:");
-        repository.Write("catalog/products/iron.yaml", "{manufacturer: iron, products: [{id: iron/a1, name: Red, manufacturer: iron, productCode: A1, ean: '9900000000028', status: current, firstSeen: '2026-01-01', evidence: ['shop:1']}]}\n");
+        repository.Write("catalog/products/iron.yaml", "{manufacturer: iron, products: [{id: iron/a1, name: Red, productCode: A1, ean: '9900000000028', status: current, firstSeen: '2026-01-01', evidence: ['shop:1']}]}\n");
         Assert.Equal(0, repository.Warhub("paints").Code);
         Assert.Equal("""
             # Written by `warhub paints`: what the maker's shop and printed list say of its paints, and the barcodes that others state for them.

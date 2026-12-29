@@ -228,6 +228,12 @@ public class RecordsTests
         Assert.Equal((true, false), (Of("kind: archive, makes: [m]").IsMakersOwn("m"), Of("kind: archive").IsMakersOwn("m")));
     }
 
+    [Theory]
+    [InlineData("manufacturer: a")]
+    [InlineData("categoryBasis: stated")] // it stands in `basis`
+    public void What_follows_from_another_key_is_no_key(string line) =>
+        Assert.Contains("there is no such key", Assert.Throws<DataException>(() => Yaml.Parse<Product>($"{{id: a/1, name: x, status: current, evidence: [], {line}}}", "f")).Message, StringComparison.Ordinal);
+
     private sealed record Scope(string Collection, int Pages = 1);
 
     [Fact]

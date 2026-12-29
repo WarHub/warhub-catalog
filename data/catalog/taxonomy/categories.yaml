@@ -52,7 +52,7 @@ categories:
       Bases sold on their own are `hobby-auxiliary`, not `miniatures`: a blank base is a component
       of the hobby, not a model. Bases included IN a kit are simply part of that kit.
     measured: >-
-      28,793 published today -- but see `categoryBasis`, only 1,954 of the whole catalog's
+      28,793 published today -- but see `basis.category`, only 1,954 of the whole catalog's
       categories rest on evidence at all.
 
   - slug: paint
@@ -301,8 +301,8 @@ packaging:
 # each record, and there it is held to an invariant that stops `warhub paints` when it is broken: a
 # `varnish`, `medium` or `cleaner` must be `colourless: true`, and a `colourless` record must not
 # be a `colour`. Through the barcode join that gives the product side a role for every joined pot;
-# the rest are decided by a source's shelf, a maker's range or the product's name, and `roleBasis`
-# says which -- the same words `categoryBasis` uses, plus `paint-archive` for the join.
+# the rest are decided by a source's shelf, a maker's range or the product's name, and `basis.role`
+# says which -- the same words `basis.category` uses, plus `paint-archive` for the join.
 #
 # THE FINER GRAIN OF A COLOUR -- wash, contrast, metallic, air -- IS NOT A ROLE. The paint archive
 # publishes it as `type` and `finish`, and stating it here too would give one fact two homes that
