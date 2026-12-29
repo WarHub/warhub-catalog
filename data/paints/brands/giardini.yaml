@@ -5806,6 +5806,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Green Fluo
     id: giardini/green-fluo
     category: paint
@@ -5824,6 +5826,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Hot Pink Fluo
     id: giardini/hot-pink-fluo
     category: paint
@@ -5842,6 +5846,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Orange Fluo
     id: giardini/orange-fluo
     category: paint
@@ -5860,6 +5866,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Yellow Fluo
     id: giardini/yellow-fluo
     category: paint
@@ -5878,6 +5886,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Green-Blue
     id: giardini/green-blue
     category: paint
@@ -5897,6 +5907,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - green
+        - blue
   - name: Green-Bronze
     id: giardini/green-bronze
     category: paint
@@ -5916,6 +5931,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - green
+        - bronze
   - name: Green-Violet
     id: giardini/green-violet
     category: paint
@@ -5935,6 +5955,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - green
+        - violet
   - name: Purple-Green
     id: giardini/purple-green
     category: paint
@@ -5954,6 +5979,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - purple
+        - green
   - name: Leather Dye Fixative
     id: giardini/leather-dye-fixative
     category: paint
@@ -6551,6 +6581,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Bronze Metal
     id: giardini/bronze-metal
     category: paint
@@ -6570,6 +6602,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gold Metal
     id: giardini/gold-metal
     category: paint
@@ -6589,6 +6623,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Green Metal
     id: giardini/green-metal
     category: paint
@@ -6608,6 +6644,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Silver Metal
     id: giardini/silver-metal
     category: paint
@@ -6627,6 +6665,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Violet Metal
     id: giardini/violet-metal
     category: paint
@@ -6646,3 +6686,5 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic

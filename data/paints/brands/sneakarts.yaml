@@ -22,6 +22,12 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - blue
+        - green
+        - purple
   - name: Blue / Purple
     id: sneakarts/blue-purple
     category: paint
@@ -40,6 +46,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - blue
+        - purple
   - name: Blue / Red
     id: sneakarts/blue-red
     category: paint
@@ -58,6 +69,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - blue
+        - red
   - name: Cyan / Grey
     id: sneakarts/cyan-grey
     category: paint
@@ -76,6 +92,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - cyan
+        - grey
   - name: Green / Blue
     id: sneakarts/green-blue
     category: paint
@@ -94,6 +115,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - green
+        - blue
   - name: Green / Orange
     id: sneakarts/green-orange
     category: paint
@@ -112,6 +138,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - green
+        - orange
   - name: Green / Red / Blue
     id: sneakarts/green-red-blue
     category: paint
@@ -130,6 +161,12 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - green
+        - red
+        - blue
   - name: Holographic Paint
     id: sneakarts/holographic-paint
     category: paint
@@ -148,6 +185,8 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Pink / Green
     id: sneakarts/pink-green
     category: paint
@@ -166,6 +205,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - pink
+        - green
   - name: Yellow / Green
     id: sneakarts/yellow-green
     category: paint
@@ -184,6 +228,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - yellow
+        - green
   - name: Yellow / Red / Green
     id: sneakarts/yellow-red-green
     category: paint
@@ -202,6 +251,12 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - yellow
+        - red
+        - green
   - name: Black
     id: sneakarts/black-leather-goods-paint
     category: paint
@@ -235,6 +290,8 @@ paints:
       hex: ''
       container: bottle
       type: Transparent
+      effects:
+        - glow
   - name: Glow Light Blue
     id: sneakarts/glow-light-blue
     category: paint
@@ -251,6 +308,8 @@ paints:
       hex: ''
       container: bottle
       type: Transparent
+      effects:
+        - glow
   - name: Black
     id: sneakarts/black-marker
     category: paint
@@ -456,6 +515,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Dark Silver
     id: sneakarts/dark-silver
     category: paint
@@ -474,6 +535,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gold
     id: sneakarts/gold
     category: paint
@@ -493,6 +556,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Light Silver
     id: sneakarts/light-silver
     category: paint
@@ -511,6 +576,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Blue
     id: sneakarts/metallic-blue
     category: paint
@@ -529,6 +596,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Green
     id: sneakarts/metallic-green
     category: paint
@@ -547,6 +616,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Orange
     id: sneakarts/metallic-orange
     category: paint
@@ -565,6 +636,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Pink
     id: sneakarts/metallic-pink
     category: paint
@@ -583,6 +656,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Purple
     id: sneakarts/metallic-purple
     category: paint
@@ -601,6 +676,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Red
     id: sneakarts/metallic-red
     category: paint
@@ -619,6 +696,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: White Silver
     id: sneakarts/white-silver
     category: paint
@@ -637,6 +716,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Neon Blue
     id: sneakarts/neon-blue
     category: paint
@@ -655,6 +736,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Neon Cyan
     id: sneakarts/neon-cyan
     category: paint
@@ -673,6 +756,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Neon Green
     id: sneakarts/neon-green
     category: paint
@@ -691,6 +776,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Neon Magenta
     id: sneakarts/neon-magenta
     category: paint
@@ -709,6 +796,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Neon Orange
     id: sneakarts/neon-orange
     category: paint
@@ -727,6 +816,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Neon Pink
     id: sneakarts/neon-pink
     category: paint
@@ -745,6 +836,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Neon Purple
     id: sneakarts/neon-purple
     category: paint
@@ -763,6 +856,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Neon Red
     id: sneakarts/neon-red
     category: paint
@@ -781,6 +876,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Neon White
     id: sneakarts/neon-white
     category: paint
@@ -799,6 +896,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Neon Yellow
     id: sneakarts/neon-yellow
     category: paint
@@ -817,6 +916,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Fabric Primer White
     id: sneakarts/fabric-primer-white
     category: paint

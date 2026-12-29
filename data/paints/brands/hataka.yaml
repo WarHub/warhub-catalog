@@ -44,6 +44,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Wash
+      opacity: transparent
   - name: Light Grey Wash
     id: hataka/light-grey-wash
     category: paint
@@ -64,6 +65,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Wash
+      opacity: transparent
   - name: Paint Exfoliation Activator
     id: hataka/paint-exfoliation-activator
     category: paint
@@ -103,6 +105,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Dark Blue
     id: hataka/dark-blue-acrylic-inks
     category: paint
@@ -122,6 +125,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Dark Red
     id: hataka/dark-red
     category: paint
@@ -141,6 +145,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Earth Brown
     id: hataka/earth-brown
     category: paint
@@ -160,6 +165,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Green
     id: hataka/green-acrylic-inks
     category: paint
@@ -179,6 +185,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Ice Blue
     id: hataka/ice-blue
     category: paint
@@ -199,6 +206,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Ice Yellow
     id: hataka/ice-yellow
     category: paint
@@ -219,6 +227,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Magenta
     id: hataka/magenta-acrylic-inks
     category: paint
@@ -239,6 +248,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Orange
     id: hataka/orange-acrylic-inks
     category: paint
@@ -259,6 +269,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Purple
     id: hataka/purple-acrylic-inks
     category: paint
@@ -278,6 +289,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Toxic Green
     id: hataka/toxic-green
     category: paint
@@ -298,6 +310,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Turquoise Blue
     id: hataka/turquoise-blue
     category: paint
@@ -318,6 +331,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Turquoise
     id: hataka/turquoise-acrylic-inks
     category: paint
@@ -338,6 +352,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Violet
     id: hataka/violet
     category: paint
@@ -358,6 +373,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Warm Yellow
     id: hataka/warm-yellow-acrylic-inks
     category: paint
@@ -377,6 +393,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: White
     id: hataka/white-acrylic-inks
     category: paint
@@ -396,6 +413,7 @@ paints:
       volumeMl: 17
       container: dropper
       type: Ink
+      opacity: transparent
   - name: Gloss Lacquer Clear Coat
     id: hataka/gloss-lacquer-clear-coat
     category: paint
@@ -712,6 +730,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: AMT-11 Blue-Grey
     id: hataka/amt-11-blue-grey-blue-line
     category: paint
@@ -1612,6 +1632,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Cream (RAL 9001)
     id: hataka/cream-ral-9001-blue-line
     category: paint
@@ -2380,6 +2402,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Green (FS34258)
     id: hataka/green-fs34258-blue-line
     category: paint
@@ -2733,6 +2757,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gunship Grey (FS36118, ANA 603)
     id: hataka/gunship-grey-fs36118-ana-603-blue-line
     category: paint
@@ -3416,6 +3442,8 @@ paints:
       volumeMl: 10
       container: dropper
       type: Standard
+      effects:
+        - fluorescent
   - name: Luminous Red (RAL 3024)
     id: hataka/luminous-red-ral-3024-blue-line
     category: paint
@@ -3436,6 +3464,8 @@ paints:
       volumeMl: 10
       container: dropper
       type: Standard
+      effects:
+        - fluorescent
   - name: Luminous Yellow (RAL 1026)
     id: hataka/luminous-yellow-ral-1026-blue-line
     category: paint
@@ -3455,6 +3485,8 @@ paints:
       volumeMl: 10
       container: dropper
       type: Standard
+      effects:
+        - fluorescent
   - name: Medium Brown (FS30215, RLM79b)
     id: hataka/medium-brown-fs30215-rlm79b-blue-line
     category: paint
@@ -4499,6 +4531,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Signal Blue (RAL 5005)
     id: hataka/signal-blue-ral-5005-blue-line
     category: paint
@@ -4595,6 +4629,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Sky "Type S"
     id: hataka/sky-type-s-blue-line
     category: paint
@@ -5115,6 +5151,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Willow Green (FS14187, ANA 503)
     id: hataka/willow-green-fs14187-ana-503-blue-line
     category: paint
@@ -5511,6 +5549,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: AMT-11 Blue-Grey
     id: hataka/amt-11-blue-grey-orange-line
     category: paint
@@ -8104,6 +8144,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gunship Grey (FS36118, ANA 603)
     id: hataka/gunship-grey-fs36118-ana-603-orange-line
     category: paint
@@ -8911,6 +8953,8 @@ paints:
       volumeMl: 17
       container: dropper
       type: Standard
+      effects:
+        - fluorescent
   - name: Luminous Red (RAL 3024)
     id: hataka/luminous-red-ral-3024-orange-line
     category: paint
@@ -8931,6 +8975,8 @@ paints:
       volumeMl: 17
       container: dropper
       type: Standard
+      effects:
+        - fluorescent
   - name: Luminous Yellow (RAL 1026)
     id: hataka/luminous-yellow-ral-1026-orange-line
     category: paint
@@ -8950,6 +8996,8 @@ paints:
       volumeMl: 17
       container: dropper
       type: Standard
+      effects:
+        - fluorescent
   - name: Medium Brown (FS30215, RLM79b)
     id: hataka/medium-brown-fs30215-rlm79b-orange-line
     category: paint
@@ -9592,6 +9640,8 @@ paints:
       container: dropper
       type: Standard
       finish: Metallic
+      effects:
+        - pearl
   - name: Pigeon Blue (RAL 5014)
     id: hataka/pigeon-blue-ral-5014-orange-line
     category: paint
@@ -10248,6 +10298,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Signal Blue (RAL 5005)
     id: hataka/signal-blue-ral-5005-orange-line
     category: paint
@@ -10368,6 +10420,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Sky "Type S"
     id: hataka/sky-type-s-orange-line
     category: paint
@@ -11050,6 +11104,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: White Grey (FS36628)
     id: hataka/white-grey-fs36628-orange-line
     category: paint
@@ -11575,6 +11631,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: AMT-11 Blue Grey
     id: hataka/amt-11-blue-grey-red-line
     category: paint
@@ -14619,6 +14677,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gunship Grey (FS36118, ANA 603)
     id: hataka/gunship-grey-fs36118-ana-603-red-line
     category: paint
@@ -15418,6 +15478,8 @@ paints:
       volumeMl: 17
       container: dropper
       type: Air
+      effects:
+        - fluorescent
   - name: Luminous Red (RAL 3024)
     id: hataka/luminous-red-ral-3024-red-line
     category: paint
@@ -15438,6 +15500,8 @@ paints:
       volumeMl: 17
       container: dropper
       type: Air
+      effects:
+        - fluorescent
   - name: Luminous Yellow (RAL 1026)
     id: hataka/luminous-yellow-ral-1026-red-line
     category: paint
@@ -15457,6 +15521,8 @@ paints:
       volumeMl: 17
       container: dropper
       type: Air
+      effects:
+        - fluorescent
   - name: Mecha Black-Grey
     id: hataka/mecha-black-grey
     category: paint
@@ -15572,6 +15638,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Mecha Red Oxide
     id: hataka/mecha-red-oxide
     category: paint
@@ -16422,6 +16490,8 @@ paints:
       container: dropper
       type: Air
       finish: Metallic
+      effects:
+        - pearl
   - name: Pigeon Blue (RAL 5014)
     id: hataka/pigeon-blue-ral-5014-red-line
     category: paint
@@ -17315,6 +17385,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Semtex (early WW2)
     id: hataka/semtex-early-ww2
     category: paint
@@ -17491,6 +17563,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Sky "Type S"
     id: hataka/sky-type-s-red-line
     category: paint
@@ -18335,6 +18409,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: White Grey (FS36628)
     id: hataka/white-grey-fs36628-red-line
     category: paint

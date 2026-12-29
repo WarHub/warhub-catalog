@@ -143,6 +143,7 @@ paints:
       volumeMl: 17
       container: bottle
       type: Ink
+      opacity: transparent
   - name: Blue-Grey
     id: mr-paint/blue-grey
     category: paint
@@ -223,6 +224,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Brick Red
     id: mr-paint/brick-red
     category: paint
@@ -303,6 +306,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Brown Ink
     id: mr-paint/brown-ink
     category: paint
@@ -322,6 +327,7 @@ paints:
       volumeMl: 17
       container: bottle
       type: Ink
+      opacity: transparent
   - name: Brown Leather
     id: mr-paint/brown-leather
     category: paint
@@ -402,6 +408,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Caribbean Blue
     id: mr-paint/caribbean-blue
     category: paint
@@ -482,6 +490,9 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - chrome
   - name: Copper
     id: mr-paint/copper-aqua-colors-for-figure
     category: paint
@@ -502,6 +513,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Cyan Ink
     id: mr-paint/cyan-ink
     category: paint
@@ -521,6 +534,7 @@ paints:
       volumeMl: 17
       container: bottle
       type: Ink
+      opacity: transparent
   - name: Cyan
     id: mr-paint/cyan
     category: paint
@@ -881,6 +895,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Grass Green
     id: mr-paint/grass-green
     category: paint
@@ -920,6 +936,7 @@ paints:
       volumeMl: 17
       container: bottle
       type: Ink
+      opacity: transparent
   - name: Green-Grey
     id: mr-paint/green-grey
     category: paint
@@ -960,6 +977,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Jade Green
     id: mr-paint/jade-green
     category: paint
@@ -1099,6 +1118,7 @@ paints:
       volumeMl: 17
       container: bottle
       type: Ink
+      opacity: transparent
   - name: Magenta
     id: mr-paint/magenta
     category: paint
@@ -1298,6 +1318,7 @@ paints:
       volumeMl: 17
       container: bottle
       type: Ink
+      opacity: transparent
   - name: Pale Skin
     id: mr-paint/pale-skin
     category: paint
@@ -1457,6 +1478,7 @@ paints:
       volumeMl: 17
       container: bottle
       type: Ink
+      opacity: transparent
   - name: Purple Shadow
     id: mr-paint/purple-shadow
     category: paint
@@ -1576,6 +1598,7 @@ paints:
       volumeMl: 17
       container: bottle
       type: Ink
+      opacity: transparent
   - name: Silver Grey
     id: mr-paint/silver-grey
     category: paint
@@ -1616,6 +1639,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Sky Blue
     id: mr-paint/sky-blue
     category: paint
@@ -1695,6 +1720,7 @@ paints:
       volumeMl: 17
       container: bottle
       type: Ink
+      opacity: transparent
   - name: Steel
     id: mr-paint/steel-aqua-colors-for-figure
     category: paint
@@ -1715,6 +1741,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Stone Grey
     id: mr-paint/stone-grey
     category: paint
@@ -1974,6 +2002,7 @@ paints:
       volumeMl: 17
       container: bottle
       type: Ink
+      opacity: transparent
   - name: Yellow Ochre
     id: mr-paint/yellow-ochre
     category: paint
@@ -2095,6 +2124,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Aotake Blue
     id: mr-paint/aotake-blue
     category: paint
@@ -2116,6 +2147,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Aotake Green
     id: mr-paint/aotake-green
     category: paint
@@ -2137,6 +2170,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Azure Blue
     id: mr-paint/azure-blue-aqua-colors
     category: paint
@@ -2218,6 +2253,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Bronze
     id: mr-paint/bronze-aqua-colors
     category: paint
@@ -2239,6 +2276,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Burnt Metal Blue
     id: mr-paint/burnt-metal-blue-aqua-colors
     category: paint
@@ -2260,6 +2299,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Burnt Metal Violet
     id: mr-paint/burnt-metal-violet-aqua-colors
     category: paint
@@ -2281,6 +2322,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Chipping Dark Brown Matt
     id: mr-paint/chipping-dark-brown-matt
     category: paint
@@ -2323,6 +2366,9 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - chrome
   - name: Copper
     id: mr-paint/copper-aqua-colors
     category: paint
@@ -2344,6 +2390,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Cream RAL 9001
     id: mr-paint/cream-ral-9001-aqua-colors
     category: paint
@@ -2505,6 +2553,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Extra Dark Sea Grey
     id: mr-paint/extra-dark-sea-grey
     category: paint
@@ -2546,6 +2596,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Gray RAL 7000
     id: mr-paint/gray-ral-7000
     category: paint
@@ -2647,6 +2699,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Gunship Grey FS36118
     id: mr-paint/gunship-grey-fs36118
     category: paint
@@ -4048,6 +4102,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Sky
     id: mr-paint/sky
     category: paint
@@ -4109,6 +4165,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Sukhoi Cockpit
     id: mr-paint/sukhoi-cockpit-aqua-colors
     category: paint
@@ -4170,6 +4228,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Traffic Red RAL 3020
     id: mr-paint/traffic-red-ral-3020
     category: paint
@@ -4432,6 +4492,8 @@ paints:
       container: bottle
       type: Primer
       finish: Metallic
+      effects:
+        - metallic
   - name: Aqua Primer White
     id: mr-paint/aqua-primer-white
     category: paint
@@ -4553,6 +4615,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: BBS Silver
     id: mr-paint/bbs-silver
     category: paint
@@ -4574,6 +4638,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Blue Metallic for Subaru BRZ
     id: mr-paint/blue-metallic-for-subaru-brz
     category: paint
@@ -4595,6 +4661,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Chameleon Gold-Green-Copper
     id: mr-paint/chameleon-gold-green-copper
     category: paint
@@ -4616,6 +4684,12 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - gold
+        - green
+        - copper
   - name: Chameleon Pink-Bronze
     id: mr-paint/chameleon-pink-bronze
     category: paint
@@ -4637,6 +4711,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - pink
+        - bronze
   - name: Chameleon Purple-Green
     id: mr-paint/chameleon-purple-green
     category: paint
@@ -4658,6 +4737,11 @@ paints:
       container: bottle
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
+      shiftColours:
+        - purple
+        - green
   - name: Ford GT Gulf Blue (Heritage Edition)
     id: mr-paint/ford-gt-gulf-blue-heritage-edition
     category: paint
@@ -4719,6 +4803,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Ford GT Liquid Gray
     id: mr-paint/ford-gt-liquid-gray
     category: paint
@@ -4740,6 +4826,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Ford GT Liquid Red
     id: mr-paint/ford-gt-liquid-red
     category: paint
@@ -4761,6 +4849,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Ford GT Med. Royal Blue
     id: mr-paint/ford-gt-med-royal-blue
     category: paint
@@ -4782,6 +4872,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Grabber Blue - Ford Mustang
     id: mr-paint/grabber-blue-ford-mustang
     category: paint
@@ -4843,6 +4935,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Highland Green - Ford Mustang Bullitt
     id: mr-paint/highland-green-ford-mustang-bullitt
     category: paint
@@ -4864,6 +4958,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Hyundai i20 WRC
     id: mr-paint/hyundai-i20-wrc
     category: paint
@@ -4925,6 +5021,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Need for Green - Ford Mustang
     id: mr-paint/need-for-green-ford-mustang
     category: paint
@@ -4966,6 +5064,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Porsche Acid Green
     id: mr-paint/porsche-acid-green
     category: paint
@@ -5307,6 +5407,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Toyota GR Supra Lightning Yellow
     id: mr-paint/toyota-gr-supra-lightning-yellow
     category: paint
@@ -5348,6 +5450,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Toyota GR Supra Prominence Red
     id: mr-paint/toyota-gr-supra-prominence-red
     category: paint
@@ -5388,6 +5492,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Exhaust Soot
     id: mr-paint/exhaust-soot
     category: paint
@@ -5408,6 +5513,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Green Clear
     id: mr-paint/green-clear
     category: paint
@@ -5428,6 +5534,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Orange Clear
     id: mr-paint/orange-clear
     category: paint
@@ -5448,6 +5555,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Red Clear
     id: mr-paint/red-clear
     category: paint
@@ -5468,6 +5576,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Red-Brown Clear
     id: mr-paint/red-brown-clear
     category: paint
@@ -5488,6 +5597,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Smoke Clear
     id: mr-paint/smoke-clear
     category: paint
@@ -5508,6 +5618,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Violet Clear
     id: mr-paint/violet-clear
     category: paint
@@ -5528,6 +5639,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Yellow Clear
     id: mr-paint/yellow-clear
     category: paint
@@ -5548,6 +5660,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Yellow-Green Clear
     id: mr-paint/yellow-green-clear
     category: paint
@@ -5568,6 +5681,7 @@ paints:
       volumeMl: 30
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Fine Surface Primer Black
     id: mr-paint/fine-surface-primer-black
     category: paint
@@ -6089,6 +6203,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Anticorrosiva
     id: mr-paint/anticorrosiva
     category: paint
@@ -6130,6 +6246,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Aotake Green Primer
     id: mr-paint/aotake-green-primer
     category: paint
@@ -6151,6 +6269,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Army Forest Green FS34086
     id: mr-paint/army-forest-green-fs34086
     category: paint
@@ -6672,6 +6792,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Bronze
     id: mr-paint/bronze-lacquer
     category: paint
@@ -6693,6 +6815,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Brown Green ČSN 2250
     id: mr-paint/brown-green-sn-2250
     category: paint
@@ -6954,6 +7078,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Burnt Metal Blue
     id: mr-paint/burnt-metal-blue-lacquer
     category: paint
@@ -6975,6 +7101,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Burnt Metal Violet
     id: mr-paint/burnt-metal-violet-lacquer
     category: paint
@@ -6996,6 +7124,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Camouflage Beige BS389
     id: mr-paint/camouflage-beige-bs389
     category: paint
@@ -7237,6 +7367,9 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
+        - chrome
   - name: Cockpit Light Blue MiG 29 SMT
     id: mr-paint/cockpit-light-blue-mig-29-smt
     category: paint
@@ -7298,6 +7431,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Cream RAL 9001
     id: mr-paint/cream-ral-9001-lacquer
     category: paint
@@ -7359,6 +7494,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Dark Blue 438
     id: mr-paint/dark-blue-438
     category: paint
@@ -7940,6 +8077,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Dark Sea Grey BS 638
     id: mr-paint/dark-sea-grey-bs-638
     category: paint
@@ -8261,6 +8400,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Earth Red FS30117
     id: mr-paint/earth-red-fs30117
     category: paint
@@ -8342,6 +8483,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Extra Dark Rust
     id: mr-paint/extra-dark-rust
     category: paint
@@ -8584,6 +8727,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Graphite Metallic
     id: mr-paint/graphite-metallic
     category: paint
@@ -8605,6 +8750,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Gray Blue
     id: mr-paint/gray-blue
     category: paint
@@ -9046,6 +9193,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Gunship Green FS34092
     id: mr-paint/gunship-green-fs34092
     category: paint
@@ -10786,6 +10935,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Light Pastel Grey ČSN 1010
     id: mr-paint/light-pastel-grey-sn-1010
     category: paint
@@ -10906,6 +11057,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Luminous Red RAL 3024
     id: mr-paint/luminous-red-ral-3024
     category: paint
@@ -10926,6 +11079,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Luminous Yellow RAL 1026
     id: mr-paint/luminous-yellow-ral-1026
     category: paint
@@ -10946,6 +11101,8 @@ paints:
       volumeMl: 30
       container: bottle
       type: Standard
+      effects:
+        - fluorescent
   - name: Marking Blue - Czech & Slovak Insignia
     id: mr-paint/marking-blue-czech-slovak-insignia
     category: paint
@@ -11767,6 +11924,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Pale Green FS34424
     id: mr-paint/pale-green-fs34424
     category: paint
@@ -13288,6 +13447,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Signal Brown RAL 8002
     id: mr-paint/signal-brown-ral-8002-lacquer
     category: paint
@@ -13369,6 +13530,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Sky BS 210
     id: mr-paint/sky-bs-210
     category: paint
@@ -13490,6 +13653,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Sukhoi Cockpit
     id: mr-paint/sukhoi-cockpit-lacquer
     category: paint
@@ -13696,6 +13861,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Tan 507M
     id: mr-paint/tan-507m
     category: paint
@@ -13837,6 +14004,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: Traffic Grey MiG-31
     id: mr-paint/traffic-grey-mig-31
     category: paint
@@ -14279,6 +14448,8 @@ paints:
       container: bottle
       type: Standard
       finish: Metallic
+      effects:
+        - metallic
   - name: White/Basic White
     id: mr-paint/white-basic-white
     category: paint

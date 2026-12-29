@@ -488,6 +488,7 @@ paints:
       volumeMl: 10
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Clear Blue
     id: dspiae/clear-blue-acrylic-paint-clear
     category: paint
@@ -505,6 +506,7 @@ paints:
       volumeMl: 10
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Clear Green
     id: dspiae/clear-green-acrylic-paint-clear
     category: paint
@@ -522,6 +524,7 @@ paints:
       volumeMl: 10
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Clear Orange
     id: dspiae/clear-orange-acrylic-paint-clear
     category: paint
@@ -539,6 +542,7 @@ paints:
       volumeMl: 10
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Clear Purple
     id: dspiae/clear-purple-acrylic-paint-clear
     category: paint
@@ -556,6 +560,7 @@ paints:
       volumeMl: 10
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Clear Red
     id: dspiae/clear-red-acrylic-paint-clear
     category: paint
@@ -573,6 +578,7 @@ paints:
       volumeMl: 10
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Clear Yellow
     id: dspiae/clear-yellow-acrylic-paint-clear
     category: paint
@@ -590,6 +596,7 @@ paints:
       volumeMl: 10
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Fluorescent Amber
     id: dspiae/fluorescent-amber-acrylic-paint-fluorescent
     category: paint
@@ -607,6 +614,8 @@ paints:
       volumeMl: 10
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Blue
     id: dspiae/fluorescent-blue-acrylic-paint-fluorescent
     category: paint
@@ -624,6 +633,8 @@ paints:
       volumeMl: 10
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Green
     id: dspiae/fluorescent-green-acrylic-paint-fluorescent
     category: paint
@@ -641,6 +652,8 @@ paints:
       volumeMl: 10
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Orange
     id: dspiae/fluorescent-orange-acrylic-paint-fluorescent
     category: paint
@@ -658,6 +671,8 @@ paints:
       volumeMl: 10
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Pink
     id: dspiae/fluorescent-pink-acrylic-paint-fluorescent
     category: paint
@@ -675,6 +690,8 @@ paints:
       volumeMl: 10
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Red
     id: dspiae/fluorescent-red-acrylic-paint-fluorescent
     category: paint
@@ -692,6 +709,8 @@ paints:
       volumeMl: 10
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Yellow
     id: dspiae/fluorescent-yellow-acrylic-paint-fluorescent
     category: paint
@@ -709,6 +728,8 @@ paints:
       volumeMl: 10
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Black Iron
     id: dspiae/black-iron-acrylic-paint-metallic
     category: paint
@@ -727,6 +748,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Bronze
     id: dspiae/bronze-acrylic-paint-metallic
     category: paint
@@ -745,6 +768,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Champagne Gold
     id: dspiae/champagne-gold-acrylic-paint-metallic
     category: paint
@@ -763,6 +788,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Champagne Silver
     id: dspiae/champagne-silver-acrylic-paint-metallic
     category: paint
@@ -781,6 +808,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Dark Steel
     id: dspiae/dark-steel-acrylic-paint-metallic
     category: paint
@@ -799,6 +828,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Rose Gold
     id: dspiae/rose-gold-acrylic-paint-metallic
     category: paint
@@ -817,6 +848,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Stainless Steel
     id: dspiae/stainless-steel-acrylic-paint-metallic
     category: paint
@@ -835,6 +868,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Titanium Gold
     id: dspiae/titanium-gold-acrylic-paint-metallic
     category: paint
@@ -853,6 +888,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Turquoise Gold
     id: dspiae/turquoise-gold-acrylic-paint-metallic
     category: paint
@@ -871,6 +908,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: White Aluminum
     id: dspiae/white-aluminum-acrylic-paint-metallic
     category: paint
@@ -889,6 +928,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Surface Primer Black
     id: dspiae/surface-primer-black-acrylic-surface-primer
     category: paint
@@ -958,6 +999,9 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
+        - chrome
   - name: Chrome Silver
     id: dspiae/chrome-silver-chrome-silver-markers
     category: paint
@@ -976,6 +1020,9 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
+        - chrome
   - name: Amber Orange
     id: dspiae/amber-orange-lacquer-basic
     category: paint
@@ -1478,6 +1525,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Cosmic Blue
     id: dspiae/cosmic-blue
     category: paint
@@ -1496,6 +1545,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Dark Amethyst
     id: dspiae/dark-amethyst
     category: paint
@@ -1514,6 +1565,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Devil Green
     id: dspiae/devil-green
     category: paint
@@ -1532,6 +1585,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Electric Blue
     id: dspiae/electric-blue
     category: paint
@@ -1550,6 +1605,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Elegant Emerald
     id: dspiae/elegant-emerald
     category: paint
@@ -1568,6 +1625,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Galactic Purple
     id: dspiae/galactic-purple
     category: paint
@@ -1586,6 +1645,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Hellfire Gold
     id: dspiae/hellfire-gold
     category: paint
@@ -1604,6 +1665,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Lucky Shamrock
     id: dspiae/lucky-shamrock
     category: paint
@@ -1622,6 +1685,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Magical Magenta
     id: dspiae/magical-magenta
     category: paint
@@ -1640,6 +1705,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Midnight Red
     id: dspiae/midnight-red
     category: paint
@@ -1658,6 +1725,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Mystic Violet
     id: dspiae/mystic-violet
     category: paint
@@ -1676,6 +1745,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Regal Gold
     id: dspiae/regal-gold
     category: paint
@@ -1694,6 +1765,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Rocky Brown
     id: dspiae/rocky-brown
     category: paint
@@ -1712,6 +1785,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Tiger's Eye
     id: dspiae/tiger-s-eye
     category: paint
@@ -1730,6 +1805,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Void Purple
     id: dspiae/void-purple
     category: paint
@@ -1748,6 +1825,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Chrome Silver
     id: dspiae/chrome-silver
     category: paint
@@ -1766,6 +1845,9 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
+        - chrome
   - name: Clear Black
     id: dspiae/clear-black-lacquer-clear
     category: paint
@@ -1783,6 +1865,7 @@ paints:
       volumeMl: 18
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Clear Blue
     id: dspiae/clear-blue-lacquer-clear
     category: paint
@@ -1800,6 +1883,7 @@ paints:
       volumeMl: 18
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Clear Green
     id: dspiae/clear-green-lacquer-clear
     category: paint
@@ -1817,6 +1901,7 @@ paints:
       volumeMl: 18
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Clear Orange
     id: dspiae/clear-orange-lacquer-clear
     category: paint
@@ -1834,6 +1919,7 @@ paints:
       volumeMl: 18
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Clear Purple
     id: dspiae/clear-purple-lacquer-clear
     category: paint
@@ -1851,6 +1937,7 @@ paints:
       volumeMl: 18
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Clear Red
     id: dspiae/clear-red-lacquer-clear
     category: paint
@@ -1868,6 +1955,7 @@ paints:
       volumeMl: 18
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Clear Yellow
     id: dspiae/clear-yellow-lacquer-clear
     category: paint
@@ -1885,6 +1973,7 @@ paints:
       volumeMl: 18
       container: jar
       type: Transparent
+      opacity: transparent
   - name: Fluorescent Amber
     id: dspiae/fluorescent-amber-lacquer-fluorescent
     category: paint
@@ -1902,6 +1991,8 @@ paints:
       volumeMl: 18
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Blue
     id: dspiae/fluorescent-blue-lacquer-fluorescent
     category: paint
@@ -1919,6 +2010,8 @@ paints:
       volumeMl: 18
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Green
     id: dspiae/fluorescent-green-lacquer-fluorescent
     category: paint
@@ -1936,6 +2029,8 @@ paints:
       volumeMl: 18
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Orange
     id: dspiae/fluorescent-orange-lacquer-fluorescent
     category: paint
@@ -1953,6 +2048,8 @@ paints:
       volumeMl: 18
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Pink
     id: dspiae/fluorescent-pink-lacquer-fluorescent
     category: paint
@@ -1970,6 +2067,8 @@ paints:
       volumeMl: 18
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Red
     id: dspiae/fluorescent-red-lacquer-fluorescent
     category: paint
@@ -1987,6 +2086,8 @@ paints:
       volumeMl: 18
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent White
     id: dspiae/fluorescent-white
     category: paint
@@ -2004,6 +2105,8 @@ paints:
       volumeMl: 18
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Fluorescent Yellow
     id: dspiae/fluorescent-yellow-lacquer-fluorescent
     category: paint
@@ -2021,6 +2124,8 @@ paints:
       volumeMl: 18
       container: jar
       type: Standard
+      effects:
+        - fluorescent
   - name: Black Iron
     id: dspiae/black-iron-lacquer-metallic
     category: paint
@@ -2039,6 +2144,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Bronze
     id: dspiae/bronze-lacquer-metallic
     category: paint
@@ -2057,6 +2164,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Champagne Gold
     id: dspiae/champagne-gold-lacquer-metallic
     category: paint
@@ -2075,6 +2184,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Champagne Silver
     id: dspiae/champagne-silver-lacquer-metallic
     category: paint
@@ -2093,6 +2204,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Dark Steel
     id: dspiae/dark-steel-lacquer-metallic
     category: paint
@@ -2111,6 +2224,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Rose Gold
     id: dspiae/rose-gold-lacquer-metallic
     category: paint
@@ -2129,6 +2244,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Stainless Steel
     id: dspiae/stainless-steel-lacquer-metallic
     category: paint
@@ -2147,6 +2264,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Super Silver
     id: dspiae/super-silver
     category: paint
@@ -2165,6 +2284,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Titanium Gold
     id: dspiae/titanium-gold-lacquer-metallic
     category: paint
@@ -2183,6 +2304,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Turquoise Gold
     id: dspiae/turquoise-gold-lacquer-metallic
     category: paint
@@ -2201,6 +2324,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: White Aluminum
     id: dspiae/white-aluminum-lacquer-metallic
     category: paint
@@ -2219,6 +2344,8 @@ paints:
       container: jar
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Devil's Emerald
     id: dspiae/devil-s-emerald
     category: paint
@@ -2237,6 +2364,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Mirage Brown
     id: dspiae/mirage-brown
     category: paint
@@ -2255,6 +2384,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Ocean's Eye
     id: dspiae/ocean-s-eye
     category: paint
@@ -2273,6 +2404,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Prism Purple
     id: dspiae/prism-purple
     category: paint
@@ -2291,6 +2424,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Twilight Blue
     id: dspiae/twilight-blue
     category: paint
@@ -2309,6 +2444,8 @@ paints:
       container: jar
       type: Colorshift
       finish: Metallic
+      effects:
+        - colour-shift
   - name: Surface Primer Black
     id: dspiae/surface-primer-black-lacquer-surface-primer
     category: paint
@@ -2380,6 +2517,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Bronze
     id: dspiae/bronze-metallic-color-markers
     category: paint
@@ -2400,6 +2539,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Cyan
     id: dspiae/cyan
     category: paint
@@ -2418,6 +2559,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Green
     id: dspiae/green-metallic-color-markers
     category: paint
@@ -2438,6 +2581,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Knight Gold
     id: dspiae/knight-gold
     category: paint
@@ -2458,6 +2603,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Magenta
     id: dspiae/magenta
     category: paint
@@ -2478,6 +2625,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Orange
     id: dspiae/orange-metallic-color-markers
     category: paint
@@ -2498,6 +2647,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Purple
     id: dspiae/purple-metallic-color-markers
     category: paint
@@ -2518,6 +2669,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Red
     id: dspiae/red-metallic-color-markers
     category: paint
@@ -2538,6 +2691,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Silver
     id: dspiae/silver-metallic-color-markers
     category: paint
@@ -2558,6 +2713,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Yellow Green
     id: dspiae/yellow-green
     category: paint
@@ -2576,6 +2733,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Yellow
     id: dspiae/yellow-metallic-color-markers
     category: paint
@@ -2596,6 +2755,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Blue Black
     id: dspiae/blue-black
     category: paint
@@ -3371,6 +3532,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Black
     id: dspiae/clear-black-pre-mixed-paint-clear
     category: paint
@@ -3388,6 +3550,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Blue
     id: dspiae/clear-blue-pre-mixed-paint-clear
     category: paint
@@ -3405,6 +3568,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Caramel
     id: dspiae/clear-caramel
     category: paint
@@ -3422,6 +3586,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Crimson
     id: dspiae/clear-crimson
     category: paint
@@ -3439,6 +3604,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Electric Pink
     id: dspiae/clear-electric-pink
     category: paint
@@ -3456,6 +3622,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Green
     id: dspiae/clear-green-pre-mixed-paint-clear
     category: paint
@@ -3473,6 +3640,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Ice Blue
     id: dspiae/clear-ice-blue
     category: paint
@@ -3490,6 +3658,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Lemon Yellow
     id: dspiae/clear-lemon-yellow
     category: paint
@@ -3507,6 +3676,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Mandarin
     id: dspiae/clear-mandarin
     category: paint
@@ -3524,6 +3694,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Orange
     id: dspiae/clear-orange-pre-mixed-paint-clear
     category: paint
@@ -3541,6 +3712,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Pearl
     id: dspiae/clear-pearl
     category: paint
@@ -3559,6 +3731,8 @@ paints:
       container: bottle
       type: Transparent
       finish: Metallic
+      effects:
+        - pearl
   - name: Clear Purple
     id: dspiae/clear-purple-pre-mixed-paint-clear
     category: paint
@@ -3576,6 +3750,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Red
     id: dspiae/clear-red-pre-mixed-paint-clear
     category: paint
@@ -3593,6 +3768,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Smoke
     id: dspiae/clear-smoke
     category: paint
@@ -3610,6 +3786,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Turquoise
     id: dspiae/clear-turquoise
     category: paint
@@ -3627,6 +3804,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear White
     id: dspiae/clear-white
     category: paint
@@ -3644,6 +3822,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Clear Yellow
     id: dspiae/clear-yellow-pre-mixed-paint-clear
     category: paint
@@ -3661,6 +3840,7 @@ paints:
       volumeMl: 50
       container: bottle
       type: Transparent
+      opacity: transparent
   - name: Black Iron
     id: dspiae/black-iron-pre-mixed-paint-metallic
     category: paint
@@ -3679,6 +3859,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Brownish Gold
     id: dspiae/brownish-gold
     category: paint
@@ -3697,6 +3879,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Burnt Gold
     id: dspiae/burnt-gold
     category: paint
@@ -3715,6 +3899,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Burnt Iron
     id: dspiae/burnt-iron
     category: paint
@@ -3733,6 +3919,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Champagne Gold
     id: dspiae/champagne-gold-pre-mixed-paint-metallic
     category: paint
@@ -3751,6 +3939,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Cold Steel Metallic
     id: dspiae/cold-steel-metallic
     category: paint
@@ -3770,6 +3960,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Dark Steel
     id: dspiae/dark-steel-pre-mixed-paint-metallic
     category: paint
@@ -3788,6 +3980,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Elegant Gold
     id: dspiae/elegant-gold
     category: paint
@@ -3806,6 +4000,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gilded Gold
     id: dspiae/gilded-gold
     category: paint
@@ -3824,6 +4020,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Matt Metallic Gray
     id: dspiae/matt-metallic-gray
     category: paint
@@ -3843,6 +4041,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Blue
     id: dspiae/metallic-blue
     category: paint
@@ -3861,6 +4061,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Crimson
     id: dspiae/metallic-crimson
     category: paint
@@ -3879,6 +4081,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Deep Space Blue
     id: dspiae/metallic-deep-space-blue
     category: paint
@@ -3897,6 +4101,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Emerald
     id: dspiae/metallic-emerald
     category: paint
@@ -3915,6 +4121,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Ocean Blue
     id: dspiae/metallic-ocean-blue
     category: paint
@@ -3933,6 +4141,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Purple
     id: dspiae/metallic-purple
     category: paint
@@ -3951,6 +4161,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Red
     id: dspiae/metallic-red-pre-mixed-paint-metallic
     category: paint
@@ -3969,6 +4181,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Teal
     id: dspiae/metallic-teal
     category: paint
@@ -3987,6 +4201,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Meteoric Iron
     id: dspiae/meteoric-iron
     category: paint
@@ -4005,6 +4221,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Pearl Metallic Red
     id: dspiae/pearl-metallic-red
     category: paint
@@ -4024,6 +4242,9 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
+        - pearl
   - name: Shimmering Champagne Silver
     id: dspiae/shimmering-champagne-silver
     category: paint
@@ -4042,6 +4263,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Shimmering Copper
     id: dspiae/shimmering-copper
     category: paint
@@ -4060,6 +4283,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Shimmering Gold
     id: dspiae/shimmering-gold
     category: paint
@@ -4078,6 +4303,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Silver
     id: dspiae/silver
     category: paint
@@ -4096,6 +4323,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Titanium Gold
     id: dspiae/titanium-gold-pre-mixed-paint-metallic
     category: paint
@@ -4114,6 +4343,8 @@ paints:
       container: bottle
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gloss Black
     id: dspiae/gloss-black
     category: paint
@@ -4276,6 +4507,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Fluorescent Green
     id: dspiae/fluorescent-green-soft-tip-markers
     category: paint
@@ -4296,6 +4529,8 @@ paints:
       hexBasis: chart
       container: marker
       type: Marker
+      effects:
+        - fluorescent
   - name: Fluorescent Orange
     id: dspiae/fluorescent-orange-soft-tip-markers
     category: paint
@@ -4314,6 +4549,8 @@ paints:
       hexBasis: chart
       container: marker
       type: Marker
+      effects:
+        - fluorescent
   - name: Fluorescent Pink
     id: dspiae/fluorescent-pink-soft-tip-markers
     category: paint
@@ -4334,6 +4571,8 @@ paints:
       hexBasis: chart
       container: marker
       type: Marker
+      effects:
+        - fluorescent
   - name: Fluorescent Red
     id: dspiae/fluorescent-red-soft-tip-markers
     category: paint
@@ -4352,6 +4591,8 @@ paints:
       hexBasis: chart
       container: marker
       type: Marker
+      effects:
+        - fluorescent
   - name: Fluorescent Yellow
     id: dspiae/fluorescent-yellow-soft-tip-markers
     category: paint
@@ -4370,6 +4611,8 @@ paints:
       hexBasis: chart
       container: marker
       type: Marker
+      effects:
+        - fluorescent
   - name: Gilded Gold
     id: dspiae/gilded-gold-soft-tip-markers
     category: paint
@@ -4389,6 +4632,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Grey
     id: dspiae/grey-soft-tip-markers
     category: paint
@@ -4430,6 +4675,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Mecha Blue
     id: dspiae/mecha-blue
     category: paint
@@ -4549,6 +4796,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Blue
     id: dspiae/metallic-blue-soft-tip-markers
     category: paint
@@ -4570,6 +4819,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Green
     id: dspiae/metallic-green
     category: paint
@@ -4591,6 +4842,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Purple
     id: dspiae/metallic-purple-soft-tip-markers
     category: paint
@@ -4610,6 +4863,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Red
     id: dspiae/metallic-red-soft-tip-markers
     category: paint
@@ -4631,6 +4886,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Silver
     id: dspiae/metallic-silver
     category: paint
@@ -4652,6 +4909,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Metallic Yellow
     id: dspiae/metallic-yellow-soft-tip-markers
     category: paint
@@ -4673,6 +4932,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Midnight Blue
     id: dspiae/midnight-blue-soft-tip-markers
     category: paint
@@ -4823,6 +5084,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Chrome Silver
     id: dspiae/chrome-silver-super-metallic-markers
     category: paint
@@ -4843,6 +5106,9 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
+        - chrome
   - name: Titanium Gold
     id: dspiae/titanium-gold-super-metallic-markers
     category: paint
@@ -4863,6 +5129,8 @@ paints:
       container: marker
       type: Marker
       finish: Metallic
+      effects:
+        - metallic
   - name: Enamel Thinner
     id: dspiae/enamel-thinner
     category: paint

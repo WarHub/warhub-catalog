@@ -70,6 +70,7 @@ paints:
       container: pot
       type: Transparent
       finish: Gloss
+      opacity: transparent
   - name: Clear Gloss
     id: revell/clear-gloss-aqua-color-gloss
     category: paint
@@ -114,6 +115,7 @@ paints:
       container: pot
       type: Transparent
       finish: Gloss
+      opacity: transparent
   - name: Clear Red
     id: revell/clear-red-aqua-color-gloss
     category: paint
@@ -136,6 +138,7 @@ paints:
       container: pot
       type: Transparent
       finish: Gloss
+      opacity: transparent
   - name: Emerald Green
     id: revell/emerald-green-aqua-color-gloss
     category: paint
@@ -884,6 +887,8 @@ paints:
       container: pot
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Mouse Grey
     id: revell/mouse-grey-aqua-color-matt
     category: paint
@@ -1368,6 +1373,8 @@ paints:
       container: pot
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Brass
     id: revell/brass-aqua-color-metallic
     category: paint
@@ -1390,6 +1397,8 @@ paints:
       container: pot
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Bronze
     id: revell/bronze-aqua-color-metallic
     category: paint
@@ -1412,6 +1421,8 @@ paints:
       container: pot
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Copper
     id: revell/copper-aqua-color-metallic
     category: paint
@@ -1434,6 +1445,8 @@ paints:
       container: pot
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gold
     id: revell/gold-aqua-color-metallic
     category: paint
@@ -1456,6 +1469,8 @@ paints:
       container: pot
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Silver
     id: revell/silver-aqua-color-metallic
     category: paint
@@ -1478,6 +1493,8 @@ paints:
       container: pot
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Steel
     id: revell/steel-aqua-color-metallic
     category: paint
@@ -1500,6 +1517,8 @@ paints:
       container: pot
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Beige
     id: revell/beige-aqua-color-silk
     category: paint
@@ -1808,6 +1827,8 @@ paints:
       container: pot
       type: Standard
       finish: Satin
+      effects:
+        - fluorescent
   - name: Luminous Yellow
     id: revell/luminous-yellow-aqua-color-silk
     category: paint
@@ -1830,6 +1851,8 @@ paints:
       container: pot
       type: Standard
       finish: Satin
+      effects:
+        - fluorescent
   - name: Olive Green
     id: revell/olive-green-aqua-color-silk
     category: paint
@@ -2064,6 +2087,9 @@ paints:
       container: spray
       type: Technical
       finish: Metallic
+      effects:
+        - metallic
+        - chrome
   - name: Color Mix
     id: revell/color-mix
     category: paint
@@ -2257,6 +2283,7 @@ paints:
       container: tin
       type: Transparent
       finish: Gloss
+      opacity: transparent
   - name: Clear Gloss
     id: revell/clear-gloss-email-color-gloss
     category: paint
@@ -2301,6 +2328,7 @@ paints:
       container: tin
       type: Transparent
       finish: Gloss
+      opacity: transparent
   - name: Clear Red
     id: revell/clear-red-email-color-gloss
     category: paint
@@ -2323,6 +2351,7 @@ paints:
       container: tin
       type: Transparent
       finish: Gloss
+      opacity: transparent
   - name: Emerald Green
     id: revell/emerald-green-email-color-gloss
     category: paint
@@ -3071,6 +3100,8 @@ paints:
       container: tin
       type: Standard
       finish: Matte
+      effects:
+        - fluorescent
   - name: Mouse Grey
     id: revell/mouse-grey-email-color-matt
     category: paint
@@ -3555,6 +3586,8 @@ paints:
       container: tin
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Brass
     id: revell/brass-email-color-metallic
     category: paint
@@ -3577,6 +3610,8 @@ paints:
       container: tin
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Bronze
     id: revell/bronze-email-color-metallic
     category: paint
@@ -3599,6 +3634,8 @@ paints:
       container: tin
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Copper
     id: revell/copper-email-color-metallic
     category: paint
@@ -3621,6 +3658,8 @@ paints:
       container: tin
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Gold
     id: revell/gold-email-color-metallic
     category: paint
@@ -3643,6 +3682,8 @@ paints:
       container: tin
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Silver
     id: revell/silver-email-color-metallic
     category: paint
@@ -3665,6 +3706,8 @@ paints:
       container: tin
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Steel
     id: revell/steel-email-color-metallic
     category: paint
@@ -3687,6 +3730,8 @@ paints:
       container: tin
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: Beige
     id: revell/beige-email-color-silk
     category: paint
@@ -3995,6 +4040,8 @@ paints:
       container: tin
       type: Standard
       finish: Satin
+      effects:
+        - fluorescent
   - name: Luminous Yellow
     id: revell/luminous-yellow-email-color-silk
     category: paint
@@ -4017,6 +4064,8 @@ paints:
       container: tin
       type: Standard
       finish: Satin
+      effects:
+        - fluorescent
   - name: Olive Green
     id: revell/olive-green-email-color-silk
     category: paint
@@ -4145,6 +4194,8 @@ paints:
       container: dropper
       type: Metallic
       finish: Metallic
+      effects:
+        - metallic
   - name: British Airways Blue
     id: revell/british-airways-blue
     category: paint
@@ -4887,6 +4938,8 @@ paints:
       container: spray
       type: Spray
       finish: Matte
+      effects:
+        - fluorescent
   - name: NATO Olive
     id: revell/nato-olive-spray-color-matt
     category: paint
@@ -5063,6 +5116,8 @@ paints:
       container: spray
       type: Spray
       finish: Metallic
+      effects:
+        - metallic
   - name: Gold
     id: revell/gold-spray-color-metallic
     category: paint
@@ -5085,6 +5140,8 @@ paints:
       container: spray
       type: Spray
       finish: Metallic
+      effects:
+        - metallic
   - name: RBR Blue
     id: revell/rbr-blue
     category: paint
@@ -5107,6 +5164,8 @@ paints:
       container: spray
       type: Spray
       finish: Metallic
+      effects:
+        - metallic
   - name: Silver
     id: revell/silver-spray-color-metallic
     category: paint
@@ -5129,6 +5188,8 @@ paints:
       container: spray
       type: Spray
       finish: Metallic
+      effects:
+        - metallic
   - name: Steel
     id: revell/steel-spray-color-metallic
     category: paint
@@ -5151,6 +5212,8 @@ paints:
       container: spray
       type: Spray
       finish: Metallic
+      effects:
+        - metallic
   - name: Black
     id: revell/black-spray-color-silk
     category: paint
