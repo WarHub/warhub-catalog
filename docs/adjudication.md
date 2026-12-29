@@ -130,8 +130,8 @@ Ask first whether it was right.
 - It was never this product's: it belongs to another product that you can name, or a reseller made it up.
   Disbelieve it with `rejectEans`, and write it into
   [data/catalog/withdrawn-eans.yaml](../data/catalog/withdrawn-eans.yaml), under the id that the last release
-  had. That file removes nothing. It tells `check` that the removal was meant. A barcode of which nobody can
-  say what it is stays published.
+  had. That file removes nothing. It tells `check` that the removal was meant, and once that is on `main` the entry is
+  done: delete it. A barcode of which nobody can say what it is stays published.
 - A paint had it: give it to the paint or product that has it now, with `ean` or `additionalEans` in
   [data/paints/overrides.yaml](../data/paints/overrides.yaml).
 

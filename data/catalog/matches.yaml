@@ -519,8 +519,6 @@ rejectEans:
   'mfr-warlord-store:brown-dice-d10': ['5060200849668']
   # Mantic's Worms Standard edition has this barcode at Asmodee UK, the Collector's box ...983334 (2026-09-02).
   'mfr-manticgames:487743': ['5060924983327']
-  # Frostgrave Demons is 9781472897565 at Meeplemart and in the old import. Warlord's page has Wizards' (2026-09-02).
-  'mfr-warlord-store:frostgrave-demons': ['9781472897428']
   # Tistaminis gives both Norman command packs this barcode. 103013314 has ...5889, so it is 103013316's (2026-09-02).
   'ret-tistaminis:hail-caesar-norman-unarmoured-cavalry-command': ['5060572505902']
   # Warlord's Desert Fox bundle was copied from the page of the Desert Rats and kept its barcode (2026-09-02).
@@ -549,7 +547,6 @@ rejectEans:
   # not stock a web offer. The barcodes are those that Warlord's store gives to its web offers of Zulu!, Iron Coffins
   # and the Desert Rats (2026-09-02).
   'ret-radaddel:/zulu': ['5060200845752']
-  'ret-radaddel:/iron-coffins-achtung-panzer-supplement-englisch': ['5060917994958']
   'ret-radaddel:/a-gentleman-s-war-englisch': ['5060917995283']
   'ret-radaddel:a-gentlemans-war-englisch': ['5060917995283']
   # Tistaminis lists these under Warlord's old codes 458900601 and 458901201, with the barcodes that Warlord's store
@@ -558,14 +555,14 @@ rejectEans:
   'ret-tistaminis:konflikt-47-british-commonwealth-dice-bag': ['5060917996464']
   'ret-tistaminis:konflikt-47-empire-of-japan-dice-bag': ['5060917996488']
   # The old import has a reseller's barcodes on four products of Atomic Mass. Three are those of older products (CP02,
-  # SWL51, SWL53), and Asmodee UK confirms another one for each of the four. The evidence is in
-  # data/catalog/withdrawn-eans.yaml, which tells `warhub check` that they are gone (2026-08-27).
+  # SWL51, SWL53), and Asmodee UK confirms another one for each of the four. UPCitemdb has these as the listings of one
+  # seller at Walmart, from late 2022 (2026-08-27).
   'legacy-catalog:atomic-mass-games/marvel-crisis-protocol/general/dice-pack': ['0763473697909']
   'legacy-catalog:atomic-mass-games/star-wars-legion/general/upgrade-card-pack': ['0764538221565']
   'legacy-catalog:atomic-mass-games/star-wars-legion/general/rebel-troopers': ['0764563147281']
   'legacy-catalog:atomic-mass-games/star-wars-legion/general/din-djarin-and-grogu': ['0925453755058']
-  # The low wall H00133 has a barcode from the run of Warlord's basing tubs, like the other Normandy terrain below. No
-  # other product has it, so withdrawn-eans.yaml names it too (2026-08-27).
+  # The low wall H00133 has a barcode from the run of Warlord's basing tubs, like the other Normandy terrain below. It is
+  # that of the tub 849110024, which is not in the catalog. Tistaminis gives H00133 5907652563592 (2026-08-27).
   'legacy-catalog:warlord-games/bolt-action/general/pre-painted-ww2-normandy-walls-with-gate-low': ['5060917992084']
   # Mantic gives this barcode to MGVAF202 (Vanguard Centaur Chief) and MGKWN208 (Kings of War Centaur Chief), and
   # nothing says which it means. Game Nerdz gives MGVAF202 its own 5060469664040, so rejecting it here leaves each of
@@ -595,10 +592,9 @@ rejectEans:
   # Warlord's store has this barcode on the P40 and on the Humber armoured car (read 2026-08-27). Goblin Gaming has it
   # on the Humber too, and Tistaminis gives the P40 its own 5060917999298.
   'mfr-warlord-store:p40-medium-tank': ['5060917997751']
-  # Tistaminis has this barcode on three products of Armada, and it is right for Sea Monsters alone. The old import
+  # Tistaminis had this barcode on three products of Armada, and it is right for Sea Monsters alone. The old import
   # has three separate barcodes, and Goblin Gaming agrees on the ISBN of Seas of Dread (2026-08-27).
   'ret-tistaminis:mantic-armada-seas-of-dread-book': ['5060924982320']
-  'ret-tistaminis:mantic-armada-scenery-pack-fantasy-terrain': ['5060924982320']
   # The barcode is that of a figure, Soldier of Fortune 22 (403411002), in Warlord's own store, next to Soldier of
   # Fortune 20 (5060917994552). The book has the ISBN 9781472863874, also at Tistaminis and Radaddel (2026-08-27).
   'ret-goblingaming:armies-of-the-united-states-book-bolt-action': ['5060917994545']
@@ -775,13 +771,7 @@ rejectEansByCode:
 # `bundles` and `codeAliases`, when a record gets its id, and for the ids in withdrawn-eans.yaml. `preferEans`
 # and retained-eans.yaml need the id of now, and `warhub check` says when they have another. An entry does not
 # move anything: it records that a rename happened, so a pointer written against the old spelling still lands.
-aliases:
-  # withdrawn-eans.yaml names these by the id of the last release before they moved. Warlord resells Micro Art Studio's
-  # terrain and Wargames Illustrated's magazine, and the old import had both under Warlord until 2026-09-01. The page of
-  # White Dwarf 518 had no code until 2026-12-29.
-  games-workshop/white-dwarf-518-nov-25: games-workshop/60249999660
-  warlord-games/H00133: micro-art-studio/H00133
-  warlord-games/wargames-illustrated-wi432-december-2023-edition: wargames-illustrated/WI432
+aliases: {}
 
 # `{retired entity id: current entity id}`. Both records are published: the retired one keeps its
 # own productCode, its own primary `ean`, its own name/firstSeen and gains `supersededBy`; the
@@ -1634,7 +1624,6 @@ supersessions:
   games-workshop/99070109001: games-workshop/99070109007
   games-workshop/99070109003: games-workshop/99070109008
   games-workshop/99070110002: games-workshop/99070110005
-  games-workshop/99070111001: games-workshop/99070111004
   games-workshop/99070111002: games-workshop/99070111005
   games-workshop/99070112004: games-workshop/99070112007
   games-workshop/99070113004: games-workshop/99070113006
@@ -1927,7 +1916,6 @@ supersessions:
   games-workshop/99129915034: games-workshop/99129915068
   games-workshop/99129915037: games-workshop/99129915060
   games-workshop/99129915039: games-workshop/99129915061
-  games-workshop/99129915044: games-workshop/99129915062
   games-workshop/99129915048: games-workshop/99129915069
   games-workshop/99129915049: games-workshop/99129915073
   games-workshop/99129915051: games-workshop/99129915075
@@ -2269,7 +2257,6 @@ supersessions:
   games-workshop/99070104007: games-workshop/99070104013
   games-workshop/99070107001: games-workshop/99070107002
   games-workshop/99070110001: games-workshop/99070110004
-  games-workshop/99070116002: games-workshop/99070116006
   games-workshop/99070207010: games-workshop/99070207021
   games-workshop/99079915007: games-workshop/99079915011
   games-workshop/99120101058: games-workshop/99120101341
@@ -3060,9 +3047,6 @@ codeAliases:
   gamers-grass/GGSB-DRY: gamers-grass/GGSB-D
   gamers-grass/GGSB-GRE: gamers-grass/GGSB-G
   gamers-grass/GGBB-SC: gamers-grass/GGBB-SG
-  # Radaddel's "AdeptiCon Spray Team - 6 Paints (6x22ml)" is the maker's "AdeptiCon Paint Set", the box
-  # of S37-S42, by the number it has among the Signature Series sets.
-  monument-hobbies/MPA-SET-S07: monument-hobbies/MPA-SET-ACON
   # The Colour Forge's shop lists its pack of three brushes twice with one text: for hobbyists (52740), and marked
   # STORE ONLY for the shops that resell it (59476).
   colour-forge/59476: colour-forge/52740
