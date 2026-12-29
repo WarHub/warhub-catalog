@@ -7,6 +7,7 @@ public sealed record HarvestInputs
     /// <summary>By brand. Each of these brands is read.</summary>
     public required IReadOnlyDictionary<string, PaintMaker> Makers { get; init; }
     public required IReadOnlyDictionary<string, Source> Sources { get; init; }
+    public required MakerCodes Codes { get; init; }
     /// <summary>The rows of a source.</summary>
     public required Func<string, IReadOnlyList<Observation>> Evidence { get; init; }
     public required IReadOnlyList<BrandFile> Brands { get; init; }
@@ -23,6 +24,7 @@ public sealed record HarvestInputs
     {
         Makers = data.PaintMakers,
         Sources = data.Sources,
+        Codes = data.Taxonomy.Codes,
         Evidence = data.Evidence,
         Brands = data.Brands,
         Overrides = data.PaintOverrides,

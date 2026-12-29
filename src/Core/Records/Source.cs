@@ -33,6 +33,8 @@ public sealed record Source : IJsonOnDeserialized
     public bool IdOutlivesCode { get; init; }
     /// <summary>The shop's "manufacturer" is a shelf: rows whose code is another maker's go to that maker.</summary>
     public bool ManufacturerIsShelf { get; init; }
+    /// <summary>The shop takes away what is sold out until it has it again, so a page that is missing says nothing of the product.</summary>
+    public bool HidesSoldOut { get; init; }
     /// <summary>The makers this shop speaks for. For what others make it is one more retailer. Empty: all it lists is its own.</summary>
     public IReadOnlyList<string> Makes { get; init; } = [];
     /// <summary>Where the maker's shop says which of its ranges a product is in.</summary>

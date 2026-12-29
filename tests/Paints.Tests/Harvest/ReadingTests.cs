@@ -282,6 +282,16 @@ public class ReadingTests
         Assert.Equal([null, Status.SuspectedDiscontinued], harvest.Additions.Select(paint => paint.Status));
     }
 
+    [Theory]
+    [InlineData("false", Status.SuspectedDiscontinued)]
+    [InlineData("true", null)]
+    public void A_shop_that_hides_what_is_sold_out_says_nothing_with_a_missing_page(string hidesSoldOut, Status? expected) =>
+        Assert.Equal(expected, Assert.Single(SmallHarvest.Read("acme", $$"""
+            hidesSoldOut: {{hidesSoldOut}}
+            harvest: {shop: {source: mfr-acme}, ranges: [{set: Colors}]}
+            rows: {mfr-acme: [{name: Black, sku: A1, missStreak: 1}]}
+            """).Additions).Status);
+
     [Fact]
     public void An_old_page_of_a_product_that_moved_is_not_read()
     {
@@ -322,6 +332,7 @@ public class ReadingTests
         {
             Makers = new Dictionary<string, PaintMaker>(StringComparer.Ordinal) { ["andrea-color"] = new() { Name = "Andrea", Maker = "andrea" } },
             Sources = new Dictionary<string, Source>(StringComparer.Ordinal), Evidence = _ => [], Brands = [], Overrides = new() { Brands = new Dictionary<string, IReadOnlyDictionary<PaintKey, PaintOverride>>(StringComparer.Ordinal) }, Products = [],
+            Codes = new(new Dictionary<string, Maker>(StringComparer.Ordinal)),
             Stores = new Dictionary<string, StoreFile>(StringComparer.Ordinal), StoreSources = new Dictionary<string, BrandStores>(StringComparer.Ordinal), MakerLists = new Dictionary<string, MakerList>(StringComparer.Ordinal), Harvests = new Dictionary<string, HarvestFile>(StringComparer.Ordinal),
         };
         Assert.Contains("mfr-andrea", Assert.ThrowsAny<Exception>(() => PaintHarvest.Run(inputs)).ToString(), StringComparison.Ordinal);

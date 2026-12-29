@@ -137,10 +137,12 @@ public class PrintedPaintsTests
         Assert.Equal("B1", Assert.Single(harvest.Candidates).Sku);
     }
 
-    [Fact]
-    public void A_paint_that_the_shop_still_sells_is_not_gone()
+    [Theory]
+    [InlineData(0, null)]
+    [InlineData(1, Status.Discontinued)]
+    public void A_paint_that_the_shop_still_sells_is_not_gone(int misses, Status? status)
     {
-        var harvest = Read("ranges: []\n  withdrawn: {Old: New}", "rows: {mfr-andrea: [{name: Black, sku: B1}]}\narchive: [{name: Black, set: Old, code: B1}]");
-        Assert.Null(harvest.Enrich["Black|Old"].Status);
+        var harvest = Read("ranges: []\n  withdrawn: {Old: New}", $"rows: {{mfr-andrea: [{{name: Black, sku: B1, missStreak: {misses}}}]}}\narchive: [{{name: Black, set: Old, code: B1}}]");
+        Assert.Equal(status, harvest.Enrich["Black|Old"].Status);
     }
 }
