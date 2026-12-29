@@ -38,7 +38,7 @@ public class RosterBrandTests
     {
         var published = WasReleased("new/red", "Red", "n1/12ml") with
         {
-            Skus = [new() { Code = "99100000001" }], Details = Yaml.Parse<PaintDetails>($"{{set: Base, r: 0, g: 0, b: 0, hex: '', type: Base, colourFamily: Red, {held}}}", "published"),
+            Skus = [new() { Code = "99100000001" }], Details = Yaml.Parse<PaintDetails>($"{{set: Base, hex: '', type: Base, colourFamily: Red, {held}}}", "published"),
         };
         var paint = new Small { New = [Release("n1/12ml", "Red") with { VolumeMl = null, Skus = [] }], Published = [published] }.Paint;
         Assert.Equal((0, null, null, null), (paint.Skus.Count, paint.Details.ColourFamily, paint.Details.VolumeMl, paint.Details.WeightG));
@@ -55,41 +55,22 @@ public class RosterBrandTests
         Assert.Equal("""
             name: Red
             id: new/red
-            category: paint
             status: upcoming
             statusBasis: gw-register
             statusDate: '2026-12-24'
-            availability: unknown
             role: colour
             firstSeen: '2026-12-25'
             introduced: '2026-12-24'
             releaseKey: n1/12ml
             lineage: n1
-            formerNames:
-              - Rouge
+            formerNames: [Rouge]
             productCode: '99100000001'
             ean: '9900000000011'
-            additionalEans:
-              - '9900000000028'
+            additionalEans: ['9900000000028']
             skus:
-              - code: '99100000001'
-                ean: '9900000000011'
-                region: UK
-                introduced: '2026-12-24'
-                withdrawn: '2026-12-25'
+              - {code: '99100000001', ean: '9900000000011', region: UK, introduced: '2026-12-24', withdrawn: '2026-12-25'}
             imageUrl: https://a/1.png
-            details:
-              set: Base
-              r: 0
-              g: 0
-              b: 0
-              hex: ''
-              colourFamily: Red
-              colourGroup: Bright
-              tone: 3
-              volumeMl: 12
-              container: pot
-              type: Base
+            details: {set: Base, hex: '', colourFamily: Red, colourGroup: Bright, tone: 3, volumeMl: 12, container: pot, type: Base}
 
             """, Yaml.Write(new Small { New = [release] }.Paint));
         // A colour that was published for a medium goes when the maker says that it has none.

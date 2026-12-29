@@ -180,7 +180,7 @@ public sealed class CheckTests : IDisposable
     [Fact]
     public void A_retired_id_must_say_which_paint_it_was_or_that_it_was_none()
     {
-        repository.Change(Brand, "\npaints:", "\nretiredIds:\n  - acme/crimson\n  - acme/scarlet\npaints:");
+        repository.Change(Brand, "\npaints:", "\nretiredIds: [acme/crimson, acme/scarlet]\npaints:");
         repository.Change(PaintDecisions, "acme: {}", "acme: {}\nformerIds: {acme: {acme/scarlet: ~}}");
         Assert.StartsWith("data/paints/overrides.yaml: formerIds: acme: 'acme/crimson' is retired", Assert.Single(Report().Problems).ToString(), StringComparison.Ordinal);
     }

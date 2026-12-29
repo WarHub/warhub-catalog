@@ -209,7 +209,7 @@ public class ListedBrandTests
             Upstream = [$"Red|A1|{set}|#FF0000"], Published = [Was("acme/red", "Red", set, "A1") with { Status = published }],
             Enrich = $"{{Red|{set}: {{{stated}source: mfr-acme, sourceUrl: https://a}}}}", Overrides = $"{{acme: {{Red|{set}: {decided}}}}}",
         };
-        Assert.Equal((expected, null, expected == Status.Discontinued ? "out_of_stock" : "unknown"), (small.Paint.Status, small.Paint.StatusBasis, small.Paint.Availability));
+        Assert.Equal((expected, null), (small.Paint.Status, small.Paint.StatusBasis));
     }
 
     [Fact]
@@ -347,31 +347,20 @@ public class ListedBrandTests
         Assert.Equal("""
             name: Blue
             id: acme/blue
-            category: paint
             status: discontinued
-            availability: out_of_stock
             role: colour
             firstSeen: '2026-12-25'
             productCode: B1
             ean: '9900000000011'
-            additionalEans:
-              - '9900000000028'
+            additionalEans: ['9900000000028']
             skus:
-              - code: I-1
+              - {code: I-1}
             imageUrl: https://a/1.png
             priceGbp: 1.0
             priceUsd: 2.0
             priceEur: 3.0
             supersededBy: acme/red
-            details:
-              set: Sized
-              r: 0
-              g: 0
-              b: 0
-              hex: ''
-              weightG: 30
-              container: jar
-              type: Standard
+            details: {set: Sized, hex: '', weightG: 30, container: jar, type: Standard}
 
             """, added);
         Assert.Equal(added, Text(new() { Upstream = [Red, Blue], Enrich = Enriched(Facts(Ean, "")) }));
@@ -390,7 +379,7 @@ public class ListedBrandTests
         var published = Was("acme/red", "Red", code: "A1", ean: "9900000000011") with
         {
             AdditionalEans = ["9900000000028"], ImageUrl = "https://a/1.png", PriceGbp = 1, PriceUsd = 2, PriceEur = 3, PriceCad = 4, Skus = [new() { Code = "I-1" }],
-            Details = Was("", "").Details with { R = 1, G = 2, B = 3, Hex = "#010203", HexBasis = HexBasis.Chart, WeightG = 30, Container = Container.Jar },
+            Details = Was("", "").Details with { Hex = "#010203", HexBasis = HexBasis.Chart, WeightG = 30, Container = Container.Jar },
         };
         Assert.Equal(Yaml.Write(published), Yaml.Write(new Small { Additions = "[{name: Red, set: Base, productCode: A1, source: mfr-acme, sourceUrl: https://a}]", Published = [published] }.Paint));
     }
@@ -561,7 +550,7 @@ public class ListedBrandTests
             Swatches = $"{{Red|Base|A1: {{hex: '#EE0000', method: pdf-chart, {Rest}}}, Blue|Base|A2: {{hex: '#0000EE', method: svg-fill, {Rest}}}, Pink|Base: {{hex: '#EE00EE', method: pdf-chart, {Rest}}}}}",
         };
         Assert.Equal(("#FF0000", null), (small["acme/red"].Details.Hex, small["acme/red"].Details.HexBasis));
-        Assert.Equal(("#0000EE", HexBasis.SvgFill, 238), (small["acme/blue"].Details.Hex, small["acme/blue"].Details.HexBasis, small["acme/blue"].Details.B));
+        Assert.Equal(("#0000EE", HexBasis.SvgFill), (small["acme/blue"].Details.Hex, small["acme/blue"].Details.HexBasis));
         Assert.Equal("#00FF00", small["acme/green"].Details.Hex);
         Assert.Equal(HexBasis.Chart, small["acme/pink"].Details.HexBasis);
     }

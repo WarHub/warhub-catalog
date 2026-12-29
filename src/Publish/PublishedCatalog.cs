@@ -114,7 +114,7 @@ public sealed record PublishedCatalog
     {
         Id = paint.Id,
         Brand = brand,
-        Category = paint.Category,
+        Category = "paint",
         Role = paint.Role,
         MadeFor = paint.MadeFor,
         Range = paint.Details.Set,
@@ -149,7 +149,7 @@ public sealed record PublishedCatalog
         StatusDate = paint.StatusDate,
         StatedBy = paint.StatedBy,
         Introduced = paint.Introduced,
-        Availability = paint.Availability,
+        Availability = paint.Status == Status.Discontinued ? "out_of_stock" : "unknown", // no source of paints says more
         SoldSeparately = paint.SoldSeparately,
         Colourless = paint.Colourless,
         Supersedes = paint.Supersedes,

@@ -34,7 +34,7 @@ public static partial class TradeSite
         {
             var files = await ReadFiles(run, stop);
             rows = [.. files.SelectMany(file => file.Rows)];
-            sideFiles["inventory.yaml"] = Yaml.Write(files.Select(file => file.Line), AboutInventory, dense: true);
+            sideFiles["inventory.yaml"] = Yaml.Write(files.Select(file => file.Line), AboutInventory);
             foreach (var file in files) counts[$"files_{file.Line.Status}".ToLowerInvariant()]++;
         }
 

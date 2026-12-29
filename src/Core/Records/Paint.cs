@@ -22,13 +22,11 @@ public sealed record Paint
 {
     public required string Name { get; init; }
     public required string Id { get; init; }
-    public required string Category { get; init; }
     public required Status Status { get; init; }
     public StatusBasis? StatusBasis { get; init; }
     public DateOnly? StatusDate { get; init; }
     /// <summary>Left out where the maker, or the list that the brand is built from, names the paint.</summary>
     public StatedBy? StatedBy { get; init; }
-    public required string Availability { get; init; }
     /// <summary>Only ever false: the paint comes in a set and not alone.</summary>
     public bool? SoldSeparately { get; init; }
     /// <summary>Only ever true. It tells a medium or varnish from a paint whose colour nobody knows yet.</summary>
@@ -64,9 +62,6 @@ public sealed record Paint
 public sealed record PaintDetails
 {
     public required string Set { get; init; }
-    public required int R { get; init; }
-    public required int G { get; init; }
-    public required int B { get; init; }
     /// <summary><c>#RRGGBB</c>, or empty when nobody knows the colour or there is none.</summary>
     public required string Hex { get; init; }
     public HexBasis? HexBasis { get; init; }

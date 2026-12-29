@@ -10,11 +10,11 @@ internal sealed record Draft(Paint Paint)
     /// <summary>A source names it in this run.</summary>
     public bool IsSeen { get; init; }
 
-    /// <summary>A paint of which nothing else is known. Its role and type, its availability, id and first day come at the end.</summary>
+    /// <summary>A paint of which nothing else is known. Its role and type, its id and first day come at the end.</summary>
     public static Paint Blank(string name, string set, string? code, NetContents contents = default) => new()
     {
-        Name = name, Id = "", Category = "paint", Status = Status.Current, Availability = "", Role = Role.Colour, FirstSeen = default,
-        ProductCode = code, Details = new PaintDetails { Set = set, R = 0, G = 0, B = 0, Hex = "", Type = "" }.Holding(contents),
+        Name = name, Id = "", Status = Status.Current, Role = Role.Colour, FirstSeen = default,
+        ProductCode = code, Details = new PaintDetails { Set = set, Hex = "", Type = "" }.Holding(contents),
     };
 }
 

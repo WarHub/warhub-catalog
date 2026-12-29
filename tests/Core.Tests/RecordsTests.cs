@@ -362,11 +362,9 @@ public class RecordsTests
             ean: '07'
             eanConfidence: confirmed
             status: suspected-discontinued
-            basis:
-              category: paint-barcode
+            basis: {category: paint-barcode}
             priceGbp: 12.0
-            evidence:
-              - s:1
+            evidence: [s:1]
 
             """.ReplaceLineEndings("\n"), Yaml.Write(product));
     }

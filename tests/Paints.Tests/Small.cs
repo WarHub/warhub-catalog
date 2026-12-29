@@ -94,8 +94,8 @@ internal sealed class Small
     /// <summary>A paint as an earlier build left it.</summary>
     public static Paint Was(string id, string name, string set = "Base", string? code = null, string hex = "", string? ean = null) => new()
     {
-        Id = id, Name = name, Category = "paint", Status = Status.Current, Availability = "unknown", Role = Role.Colour, FirstSeen = Yesterday, ProductCode = code, Ean = ean,
-        Details = new() { Set = set, R = 0, G = 0, B = 0, Hex = hex, Type = "Standard" },
+        Id = id, Name = name, Status = Status.Current, Role = Role.Colour, FirstSeen = Yesterday, ProductCode = code, Ean = ean,
+        Details = new() { Set = set, Hex = hex, Type = "Standard" },
     };
 
     /// <summary>A release whose key ends in its size. Its code is made up.</summary>

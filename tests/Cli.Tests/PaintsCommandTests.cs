@@ -38,11 +38,7 @@ public sealed class PaintsCommandTests : IDisposable
             # A paint of data/paints/lists/ stands here only where more is known of it. What `candidates` lists went nowhere.
             acme:
               enrich:
-                Red|Base:
-                  sku: A1
-                  source: iron/a1
-                  ean: '9900000000028'
-                  eanFrom: iron/a1
+                Red|Base: {sku: A1, source: iron/a1, ean: '9900000000028', eanFrom: iron/a1}
 
             """.ReplaceLineEndings("\n"), repository.Read("paints/harvest/acme.yaml"));
         Assert.Contains("9900000000028", repository.Read(Acme), StringComparison.Ordinal);
@@ -120,7 +116,7 @@ public sealed class PaintsCommandTests : IDisposable
         foreach (var missed in (int[])[1, 2])
         {
             var said = repository.Warhub("paints --body @body.md").Said;
-            Assert.Contains($"missStreak: {missed}\n", repository.Read("state/paint-liveness.yaml"), StringComparison.Ordinal);
+            Assert.Contains($"missStreak: {missed}}}\n", repository.Read("state/paint-liveness.yaml"), StringComparison.Ordinal);
             foreach (var text in (string[])[said, repository.Read("../body.md")!])
             {
                 Assert.Contains("'Green|Base'", text, StringComparison.Ordinal);
@@ -132,7 +128,7 @@ public sealed class PaintsCommandTests : IDisposable
     [Fact]
     public void A_barcode_that_nothing_holds_any_more_is_2_and_the_files_are_written()
     {
-        repository.Write(Acme, repository.Read(Acme) + "  - {name: Oops, id: acme/oops, category: paint, status: current, availability: unknown, role: colour, firstSeen: '2026-01-01', ean: '9900000000035', details: {set: Base, r: 0, g: 0, b: 0, hex: '', type: Standard}}\n");
+        repository.Write(Acme, repository.Read(Acme) + "  - {name: Oops, id: acme/oops, status: current, role: colour, firstSeen: '2026-01-01', ean: '9900000000035', details: {set: Base, hex: '', type: Standard}}\n");
         repository.Write(Decisions, "{retract: {acme: ['Base|Oops||']}, formerIds: {acme: {acme/oops: null}}}\n");
         Assert.Equal(2, repository.Warhub("paints --body @body.md").Code);
         Assert.DoesNotContain("Oops", repository.Read(Acme), StringComparison.Ordinal);
@@ -142,7 +138,7 @@ public sealed class PaintsCommandTests : IDisposable
     [Fact]
     public void A_barcode_that_a_product_has_is_not_lost()
     {
-        repository.Write(Acme, repository.Read(Acme) + $"  - {{name: Oops, id: acme/oops, category: paint, status: current, availability: unknown, role: colour, firstSeen: '2026-01-01', ean: '{SmallCatalog.BookBarcode}', details: {{set: Base, r: 0, g: 0, b: 0, hex: '', type: Standard}}}}\n");
+        repository.Write(Acme, repository.Read(Acme) + $"  - {{name: Oops, id: acme/oops, status: current, role: colour, firstSeen: '2026-01-01', ean: '{SmallCatalog.BookBarcode}', details: {{set: Base, hex: '', type: Standard}}}}\n");
         repository.Write(Decisions, "{retract: {acme: ['Base|Oops||']}, formerIds: {acme: {acme/oops: null}}}\n");
         Assert.Equal(0, repository.Warhub("paints").Code);
     }

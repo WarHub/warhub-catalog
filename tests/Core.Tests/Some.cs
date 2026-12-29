@@ -5,8 +5,8 @@ internal static class Some
 {
     public static Paint Paint(string name, string set = "Base", string? code = null) => new()
     {
-        Name = name, Id = $"b/{Slug.Paint(name)}", Category = "paint", Status = Status.Current, Availability = "available", Role = Role.Colour, FirstSeen = new(2026, 1, 1), ProductCode = code,
-        Details = new() { Set = set, R = 0, G = 0, B = 0, Hex = "", Type = "acrylic" },
+        Name = name, Id = $"b/{Slug.Paint(name)}", Status = Status.Current, Role = Role.Colour, FirstSeen = new(2026, 1, 1), ProductCode = code,
+        Details = new() { Set = set, Hex = "", Type = "acrylic" },
     };
 
     public static Product Product(string id) =>

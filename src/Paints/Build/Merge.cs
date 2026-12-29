@@ -70,11 +70,7 @@ internal static class DetailsExtensions
         details with { VolumeMl = contents.VolumeMl, WeightG = contents.WeightG, Container = contents.Container };
 
     /// <param name="hex">As <c>#RRGGBB</c>, or empty.</param>
-    public static PaintDetails Coloured(this PaintDetails details, string hex, HexBasis? basis)
-    {
-        var (r, g, b) = hex.Length > 0 ? Colour.Rgb(hex) : default;
-        return details with { Hex = hex, R = r, G = g, B = b, HexBasis = basis };
-    }
+    public static PaintDetails Coloured(this PaintDetails details, string hex, HexBasis? basis) => details with { Hex = hex, HexBasis = basis };
 
     /// <summary>
     /// With the colour of another record of the same paint where it lacks one, or has only the word of a shop or a hobbyist, and

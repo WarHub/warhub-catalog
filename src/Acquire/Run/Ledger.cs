@@ -49,7 +49,7 @@ public static class Ledger
         var files = new OutputFiles(root);
         files.Text(DataFolder.EvidencePath(head.Source, DataFolder.Observations), EvidenceFile.Write(head, rows));
         foreach (var (name, text) in sweep.SideFiles?.OrderBy(file => file.Key, StringComparer.Ordinal).AsEnumerable() ?? []) files.Text(DataFolder.EvidencePath(head.Source, name), text);
-        if (sweep.Cursor is { } cursor) files.Yaml(DataFolder.EvidencePath(head.Source, Cursor), Json.Sorted(JsonSerializer.SerializeToNode(cursor, cursor.GetType(), Json.Strict)), dense: true);
+        if (sweep.Cursor is { } cursor) files.Yaml(DataFolder.EvidencePath(head.Source, Cursor), Json.Sorted(JsonSerializer.SerializeToNode(cursor, cursor.GetType(), Json.Strict)));
         files.OwnFolder($"{DataFolder.EvidenceFolder}/{head.Source}", Cursor);
         files.Save();
     }

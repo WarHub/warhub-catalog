@@ -31,10 +31,10 @@ internal sealed class Shop : IDisposable
     /// <param name="paints">Each in YAML's short form, without the keys that no swatch depends on.</param>
     public void WriteBrand(string brand, params string[] paints) => Write($"paints/brands/{brand}.yaml",
         $"brand: X\nbrandSlug: {brand}\nsource: x\nlicense: x\npaints:\n" + string.Concat(paints.Select((paint, i) =>
-            $"- {{id: p{i}, category: paint, status: current, availability: x, role: colour, firstSeen: 2026-01-01, {paint}}}\n")));
+            $"- {{id: p{i}, status: current, role: colour, firstSeen: 2026-01-01, {paint}}}\n")));
 
     /// <summary>The part of a paint that says its set and colour.</summary>
-    public static string Details(string set, string hex, string more = "") => $"details: {{set: {set}, r: 0, g: 0, b: 0, hex: '{hex}', type: x{more}}}";
+    public static string Details(string set, string hex, string more = "") => $"details: {{set: {set}, hex: '{hex}', type: x{more}}}";
 
     public void Remove(string path) => File.Delete(Path.Combine(folder.FullName, path));
 

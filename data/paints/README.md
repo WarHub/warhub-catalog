@@ -38,18 +38,13 @@ Commands write these. Do not edit them:
 ```yaml
 - name: Black
   id: vallejo/black-model-color
-  category: paint
   status: current          # or upcoming, suspected-discontinued, discontinued
-  availability: unknown
   role: colour
   firstSeen: '2026-07-10'
   productCode: '70.950'
   ean: '8429551709507'
   details:
     set: Model Color       # the range; published as `range`
-    r: 35
-    g: 29
-    b: 29
     hex: '#231D1D'
     volumeMl: 18
     container: dropper
@@ -86,7 +81,8 @@ Commands write these. Do not edit them:
 - A paint never leaves its file because it is no longer sold. Only `retract` in `overrides.yaml` takes one
   out.
 
-[src/Core/Records/Paint.cs](../../src/Core/Records/Paint.cs) has all fields.
+[src/Core/Records/Paint.cs](../../src/Core/Records/Paint.cs) has all fields. The published files also say what follows
+from these: `category`, which is always `paint`, `availability`, from the status, and which paints look alike.
 
 ## Where the values come from
 
@@ -106,7 +102,8 @@ maker's own shop or printed list has are added. What is missing in one place is 
 
 What a person writes into `overrides.yaml` wins over all of these.
 
-`data/state/paint-liveness.yaml` counts the missed runs, so every run of `warhub paints` counts.
+`data/state/paint-liveness.yaml` counts the missed runs, so every run of `warhub paints` counts. It names only the paints
+that the last run did not find.
 [AGENTS.md](../../AGENTS.md#running-things-by-hand) says what to do when you need several.
 
 ## The paints of Games Workshop
