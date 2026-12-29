@@ -42,6 +42,7 @@ public static class ProductBuild
         var (listings, joined) = JoinRows(inputs, review);
         var records = ProductRecords.Fill(joined, decisions, review);
         var (products, categories) = Categorize.Apply(records, joined.Entities, decisions.Taxonomy, inputs.Paints, decisions.Overrides);
+        products = BoxFacts.AddTo(products, joined.Entities, decisions.Taxonomy, decisions.Overrides);
         var proposals = Proposals.Of(products, listings, decisions.Matches.Current(decisions.Matches.Supersessions), decisions.Taxonomy.Codes);
         return new([.. products.Select(product => WithoutWhatFollows(product, decisions.Taxonomy))], review, categories, proposals);
     }

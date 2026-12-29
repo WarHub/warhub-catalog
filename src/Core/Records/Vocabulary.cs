@@ -52,6 +52,9 @@ public enum Witness
     Unverified,
 }
 
+/// <summary>What models are made of. Plastic of every kind is one, and so are the metals.</summary>
+public enum Material { Plastic, Resin, Metal, Mdf }
+
 public enum EanConfidence { Confirmed, Provisional, Conflicted }
 
 /// <summary>How surely a colour was read. High: off an even surface. Medium: off a texture or a gradient, of which the middle colour was taken.</summary>

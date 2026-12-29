@@ -105,6 +105,9 @@ public sealed record PublishedCatalog
         Range = product.Range,
         Language = product.Language,
         VariantOf = product.VariantOf,
+        Models = product.Models,
+        Materials = product.Materials,
+        Scale = product.Scale,
     };
 
     private static PublishedPaint Publish(Paint paint, string brand, IEnumerable<Equivalent> lookalikes, Barcodes barcodes) => new()

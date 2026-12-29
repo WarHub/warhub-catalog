@@ -20,7 +20,7 @@ public static partial class AtomicMass
         async Task<Dictionary<int, string>> Named(string kind) => (await List<Term>(run.Site, kind, "id,name", stop)).ToDictionary(term => term.Id, term => Html.Decode(term.Name));
         var words = new Words(await Named("game_line"), await Named("product_type"), await Named("faction"));
         var products = await List<AtomicMassProduct>(run.Site, "character", "slug,link,title,content,yoast_head_json.og_image,game_line,product_type,faction", stop);
-        var rows = products.Select(product => ToRow(product, maker, words)).OfType<Row>().ToList();
+        var rows = products.Select(product => ToRow(product, maker, words, run.Source)).OfType<Row>().ToList();
         return new(rows, Full: true) { Counts = new Tally { ["skipped_no_code"] = products.Count - rows.Count } };
     }
 
@@ -37,12 +37,21 @@ public static partial class AtomicMass
     }
 
     /// <summary>Null for a page without a number. It is none of a product, or of one that is not announced yet.</summary>
-    public static Row? ToRow(AtomicMassProduct product, string maker, Words words)
+    public static Row? ToRow(AtomicMassProduct product, string maker, Words words, Source source)
     {
         var banner = product.Content.Rendered.Split("</section>", 2)[0]; // further down are the numbers and buttons of other products
         if (ProductCode().Match(banner) is not { Success: true } code) return null;
         string[] Of(IReadOnlyDictionary<int, string> names, IReadOnlyList<int> numbers) => [.. numbers.Select(number => names[number]).Order(StringComparer.Ordinal)];
         var games = Of(words.Games, product.GameLine);
+        var hints = new Hints
+        {
+            ["game"] = games,
+            ["type"] = Of(words.Types, product.ProductType),
+            // "Star Wars: Legion Rebel Alliance"
+            ["factions"] = Of(words.Factions, product.Faction).Select(faction => games.FirstOrDefault(game => faction.StartsWith(game, StringComparison.Ordinal)) is { } game ? faction[game.Length..].Trim() : faction)
+                .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray(),
+        };
+        BoxText.AddTo(hints, source, maker, banner);
         return new(product.Slug, Html.Collapsed(product.Title.Rendered, ""))
         {
             Url = product.Link,
@@ -51,14 +60,7 @@ public static partial class AtomicMass
             ImageUrl = product.Yoast?.Pictures is [var picture, ..] ? picture.Url : null,
             // A button to order it before it is out says neither.
             Availability = Row.Stock(Button().Match(banner) is { Success: true } button ? button.Groups[1].Success : null),
-            Hints = new()
-            {
-                ["game"] = games,
-                ["type"] = Of(words.Types, product.ProductType),
-                // "Star Wars: Legion Rebel Alliance"
-                ["factions"] = Of(words.Factions, product.Faction).Select(faction => games.FirstOrDefault(game => faction.StartsWith(game, StringComparison.Ordinal)) is { } game ? faction[game.Length..].Trim() : faction)
-                    .Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray(),
-            },
+            Hints = hints,
         };
     }
 

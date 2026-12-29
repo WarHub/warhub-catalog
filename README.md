@@ -92,9 +92,11 @@ the site has changed or broken, and nothing of it is stored.
 `products` finds the rows that are one product: those of one maker with the same code or the same barcode.
 Then it chooses each field from the most trusted row that states it: a person, then the maker, then shops,
 then archives. What a product is, and which game and army it is for, comes from the shops' shelves, the
-maker's codes and at last the name. A product's `basis` says which, and who tells its status. A price is the
-maker's own and has its date; what a shop asks for another maker's product is left in the evidence. Where rows
-contradict each other and nothing decides, it guesses nothing and writes the case to `data/review/`.
+maker's codes and at last the name. A product's `basis` says which, and who tells its status. How many models a
+box holds, of what and in which scale is read from the maker's own shelves and text, and left open where they
+are not clear. A price is the maker's own and has its date; what a shop asks for another maker's product is left
+in the evidence. Where rows contradict each other and nothing decides, it guesses nothing and writes the case to
+`data/review/`.
 
 `paints` starts from the paint archive in `data/paints/brands/` and adds what is new. It never drops a paint.
 [data/paints/README.md](data/paints/README.md) says where names, colours, sizes and barcodes come from.
@@ -204,7 +206,8 @@ generated file: the next run writes it again.
    which a reading is wrong.
 6. If the shop has shelves for games or kinds of products, say what they mean in
    `data/catalog/taxonomy/category-rules/<id>.yaml`. `data/catalog/mappings/<id>.yaml` is for a product type of a
-   Shopify shop or a shelf of a WooCommerce shop that is a game or an army, word for word.
+   Shopify shop or a shelf of a WooCommerce shop that is a game or an army, and for any tag or shelf that is a
+   material or a scale, word for word.
 7. `warhub measure --axis category` says how often your rules agree with what others state, and how many
    products they would fill. Then run `warhub products` and `warhub check`, and read the diff.
 8. Set `schedule.group` to one of the groups in

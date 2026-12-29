@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 using WarHub.Catalog.Core;
@@ -34,7 +35,7 @@ internal sealed partial record StatedRecord(Product Product, Remark? BarcodeDoub
             Faction = rows.First("faction", row => taxonomy.KnownFaction(Statements.HintOf(row, "faction").Text)),
             Category = category, CategoryBasis = category is null ? Basis.Unknown : Basis.Stated,
             Role = role is null ? null : Json.ReadWord<Role>(role), RoleBasis = role is null ? null : Basis.Stated,
-            Packaging = rows.Hint("packaging").Text, Quantity = (int?)rows.Hint("quantity").Number,
+            Packaging = rows.Hint("packaging").Text, Quantity = PackIn(name),
             VolumeMl = (int?)rows.Hint("volumeMl").Number, WeightG = (int?)rows.Hint("weightG").Number,
             Status = status, StatusBasis = statusBasis,
             Availability = rows.First("availability", row => Lifecycle.IsOnSale(row) && row.Stated.Availability is { Length: > 0 } and not "unknown" ? row.Stated.Availability : null),
@@ -51,6 +52,8 @@ internal sealed partial record StatedRecord(Product Product, Remark? BarcodeDoub
         // A shop that has no price for an item says 0.
         static decimal? Price(decimal? amount) => amount > 0 ? amount : null;
     }
+
+    private static int? PackIn(string name) => Pack().Match(name) is { Success: true } pack ? int.Parse(pack.Groups["n"].Value, CultureInfo.InvariantCulture) : null;
 
     /// <summary>
     /// The name, whole and in the form that a search finds. A source that cuts long names is completed by another whose name
@@ -97,6 +100,8 @@ internal sealed partial record StatedRecord(Product Product, Remark? BarcodeDoub
 
     private static string? ArchivedAt(Listing row) => row.Stated.Hints["archiveTimestamp"].Text;
 
+    // "Abaddon Black (6-Pack)", "Bases (pack of 30)"
+    [GeneratedRegex(@"[(\[] *(pack of (?<n>[1-9][0-9]{0,2})|(?<n>[1-9][0-9]{0,2})[ -]?pack) *[)\]]", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase | RegexOptions.ExplicitCapture)] private static partial Regex Pack();
     [GeneratedRegex(@"\s*[-–,;:]+\z", RegexOptions.CultureInvariant)] private static partial Regex LooseEnd();
 
     // A note that there is none, the logo of a brand, the background of a page.

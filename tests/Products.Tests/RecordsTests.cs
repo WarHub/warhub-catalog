@@ -16,15 +16,23 @@ public class RecordsTests
             [
                 Row("shop:1", "Shop's name", "IW-001") with { ImageUrl = "shop.jpg", Url = "https://shop", Availability = "in_stock" },
                 Row("maker:1", "Name", "IW-001", seen: "2020-05-01/2020-12-31") with { ImageUrl = "", Url = "", Availability = "", Hints = new() { ["category"] = "miniatures", ["volumeMl"] = 17, ["packaging"] = "box" } },
-                Row("store:1", "Name of a page", "IW-001") with { Url = "https://store", Hints = new() { ["volumeMl"] = 18, ["quantity"] = 3, ["weightG"] = 12 } },
+                Row("store:1", "Name of a page", "IW-001") with { Url = "https://store", Hints = new() { ["volumeMl"] = 18, ["weightG"] = 12 } },
             ],
         };
         var product = small.Product;
         Assert.Equal(("Name", "shop.jpg", "https://shop", "in_stock"), (product.Name, product.ImageUrl, product.Url, product.Availability));
-        Assert.Equal(("miniatures", Basis.Stated, "box", 3, 17, 12), (product.Category, product.CategoryBasis, product.Packaging, product.Quantity, product.VolumeMl, product.WeightG));
+        Assert.Equal(("miniatures", Basis.Stated, "box", 17, 12), (product.Category, product.CategoryBasis, product.Packaging, product.VolumeMl, product.WeightG));
         Assert.Equal("IW-001", product.ProductCode);
         Assert.Equal(["maker:1", "shop:1", "store:1"], product.Evidence);
     }
+
+    [Theory]
+    [InlineData("Red (6-Pack)", 6)]
+    [InlineData("Bases [pack of 30]", 30)]
+    [InlineData("Dice (10 PACK)", 10)]
+    [InlineData("Red 6-Pack", null)]
+    [InlineData("Expansion (Pack 2)", null)]
+    public void A_name_can_tell_how_many_are_sold_together(string name, int? quantity) => Assert.Equal(quantity, new Small { Rows = [Row("shop:1", name, "IW-001")] }.Product.Quantity);
 
     [Fact]
     public void A_page_that_is_gone_a_copy_and_an_old_import_come_after_the_others()

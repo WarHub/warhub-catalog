@@ -7,17 +7,20 @@ public class GwSearchTests
 {
     private static CancellationToken Stop => TestContext.Current.CancellationToken;
 
+    private static readonly Source Shop = Yaml.Parse<Source>("{id: shop, kind: manufacturer, strategy: s, scope: {manufacturer: acme}}", "f");
+
     [Fact]
     public void A_hit_becomes_a_row()
     {
         var hit = JsonSerializer.Deserialize<GwHit>("""
             {"objectID":"P-1-99100000001","name":"Big  Box","sku":"P-1-99100000002","slug":"big-box","price":29,"isInStock":false,"images":["/a.jpg","/b.jpg"],
+             "description":"<p>A story.</p><p>This kit builds one box.</p>","material":["Plastic","15+ Resin"],
              "GameSystemsRoot":{"lvl0":["40k","AoS"],"lvl1":["40k > b","40k > a"],"lvl2":[],"lvl9":["x"]}}
             """, Json.Site)!;
-        var row = GwSearch.ToRow(hit, "acme", new() { GameSystem = new Map<string> { ["40k"] = "warhammer", ["AoS"] = "sigmar" } });
+        var row = GwSearch.ToRow(hit, "acme", new() { GameSystem = new Map<string> { ["40k"] = "warhammer", ["AoS"] = "sigmar" } }, Shop);
         Assert.Equal(("P-1-99100000001", "Big  Box", "https://www.warhammer.com/en-GB/shop/big-box", "acme", "99100000002"), (row.Id, row.Name, row.Url, row.Manufacturer, row.Sku));
         Assert.Equal(("https://www.warhammer.com/a.jpg", "out_of_stock", new Prices(Gbp: 29)), (row.ImageUrl, row.Availability, row.Prices));
-        Assert.Equal("""{"gameSystem":"warhammer","hierarchy":{"lvl0":["40k","AoS"],"lvl1":["40k \u003E a","40k \u003E b"]}}""".Replace("\\u003E", ">", StringComparison.Ordinal), JsonSerializer.Serialize(row.Hints, Json.Strict));
+        Assert.Equal("""{"boxText":["This kit builds one box."],"gameSystem":"warhammer","hierarchy":{"lvl0":["40k","AoS"],"lvl1":["40k \u003E a","40k \u003E b"]},"material":["Plastic","15\u002B Resin"]}""".Replace("\\u003E", ">", StringComparison.Ordinal).Replace("\\u002B", "+", StringComparison.Ordinal), JsonSerializer.Serialize(row.Hints, Json.Strict));
     }
 
     [Theory]
@@ -27,7 +30,7 @@ public class GwSearchTests
     [InlineData("-1", null)]
     public void Without_a_code_of_its_own_a_hit_has_the_end_of_its_id(string id, string? sku)
     {
-        var row = GwSearch.ToRow(new() { ObjectId = id, Name = "a" }, "acme", new());
+        var row = GwSearch.ToRow(new() { ObjectId = id, Name = "a" }, "acme", new(), Shop);
         Assert.Equal((sku, null, null, null, 0), (row.Sku, row.Url, row.ImageUrl, row.Availability, row.Hints.Names.Count()));
     }
 

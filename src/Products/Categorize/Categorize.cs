@@ -11,8 +11,8 @@ public static class Categorize
     // Hints that state a fact and are no shelf. A new source's shelves show up by themselves.
     private static readonly HashSet<string> Facts = new(StringComparer.Ordinal)
     {
-        "archiveTimestamp", "caseGtin", "category", "contentCodes", "contentLines", "contentNames", "contentSkus", "description", "eanCheckDigit", "eanSource",
-        "faction", "gameSystem", "grams", "launchDate", "legacyProductCode", "lineageDerived", "listedDate", "ml", "modified", "namedInSet", "namedOnlyInSets", "packCode", "packQuantity",
+        "archiveTimestamp", "boxText", "caseGtin", "category", "contentCodes", "contentLines", "contentNames", "contentSkus", "description", "eanCheckDigit", "eanSource",
+        "faction", "gameSystem", "grams", "launchDate", "legacyProductCode", "lineageDerived", "listedDate", "material", "ml", "modified", "namedInSet", "namedOnlyInSets", "packCode", "packQuantity",
         "packaging", "quantity", "reference", "registerOnly", "releaseDate", "rrp", "sscCode", "status", "supersedes", "volumeMl", "weightG", "withdrawnDate",
     };
 

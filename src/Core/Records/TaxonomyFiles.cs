@@ -114,12 +114,16 @@ public sealed record LexiconEntry : IJsonOnDeserialized
     }
 }
 
-/// <summary><c>catalog/mappings/&lt;source&gt;.yaml</c>: a site's own words for games, armies and kinds, and ours.</summary>
+/// <summary><c>catalog/mappings/&lt;source&gt;.yaml</c>: a site's own words for games, armies, kinds, materials and scales, and ours.</summary>
 public sealed record Mapping
 {
     public IReadOnlyDictionary<string, string> GameSystem { get; init; } = ReadOnlyDictionary<string, string>.Empty;
     public IReadOnlyDictionary<string, string> Faction { get; init; } = ReadOnlyDictionary<string, string>.Empty;
     public IReadOnlyDictionary<string, string> Category { get; init; } = ReadOnlyDictionary<string, string>.Empty;
+    /// <summary>By a tag, a shelf or any other hint of the site, what the models on it are made of.</summary>
+    public IReadOnlyDictionary<string, Material> Material { get; init; } = ReadOnlyDictionary<string, Material>.Empty;
+    /// <summary>By the same, their scale: <c>28mm</c> or <c>1:72</c>.</summary>
+    public IReadOnlyDictionary<string, string> Scale { get; init; } = ReadOnlyDictionary<string, string>.Empty;
 }
 
 /// <summary><c>catalog/taxonomy/armies/&lt;maker&gt;.yaml</c>: which army is part of which, and where sources file them.</summary>

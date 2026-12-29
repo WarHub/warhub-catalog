@@ -39,7 +39,7 @@ public static class Woo
         var counts = new Tally { ["products_seen"] = products.Count };
         var pages = options.GtinFromJsonLd ? await ReadPages(run, products, counts, stop) : new();
         var mapping = run.Data.Taxonomy.MappingOf(run.Source.Id);
-        return new([.. products.Select(product => ToRow(product, maker, pages, options, mapping))], Full: true) { Cursor = pages, Counts = counts };
+        return new([.. products.Select(product => ToRow(product, maker, pages, options, mapping, run.Source))], Full: true) { Cursor = pages, Counts = counts };
     }
 
     private static async Task<Pages> ReadPages(SourceRun run, IReadOnlyList<WooProduct> products, Tally counts, CancellationToken stop)
@@ -83,10 +83,18 @@ public static class Woo
         return [.. readable[true].OrderBy(product => known.DetailMisses.ContainsKey(Number(product))), .. readable[false].Where(HasItsTurn)];
     }
 
-    public static Row ToRow(WooProduct product, string maker, Pages pages, Options options, Mapping mapping)
+    public static Row ToRow(WooProduct product, string maker, Pages pages, Options options, Mapping mapping, Source source)
     {
         var shelves = product.CategorySlugs;
         var (name, sku) = NameAndCode(product, options.SkuInName);
+        var hints = new Hints
+        {
+            ["categories"] = shelves.ToArray(),
+            ["gameSystem"] = shelves.Select(shelf => mapping.GameSystem.GetValueOrDefault(shelf)).FirstOrDefault(game => game is not null),
+            ["faction"] = shelves.Select(shelf => mapping.Faction.GetValueOrDefault(shelf)).FirstOrDefault(army => army is not null),
+            ["pageGone"] = pages.Gone.GetValueOrDefault(Number(product)),
+        };
+        BoxText.AddTo(hints, source, maker, $"{product.ShortDescription}\n{product.Description}");
         return new(Number(product), name)
         {
             Url = product.Permalink,
@@ -96,13 +104,7 @@ public static class Woo
             ImageUrl = product.Picture,
             Availability = product.Availability,
             Prices = Prices.Of(options.Currency, product.Prices?.ListPrice),
-            Hints = new()
-            {
-                ["categories"] = shelves.ToArray(),
-                ["gameSystem"] = shelves.Select(shelf => mapping.GameSystem.GetValueOrDefault(shelf)).FirstOrDefault(game => game is not null),
-                ["faction"] = shelves.Select(shelf => mapping.Faction.GetValueOrDefault(shelf)).FirstOrDefault(army => army is not null),
-                ["pageGone"] = pages.Gone.GetValueOrDefault(Number(product)),
-            },
+            Hints = hints,
         };
     }
 

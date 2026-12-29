@@ -62,6 +62,7 @@ public static class Shopify
             ["listedDate"] = product.ListedOn,
         };
         BoxContents.AddTo(hints, source, product.Title, product.Sku, product.Description);
+        BoxText.AddTo(hints, source, maker, product.Description);
         return new(product.Handle, product.Title)
         {
             Url = $"{source.BaseUrl}/products/{product.Handle}",

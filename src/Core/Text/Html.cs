@@ -64,7 +64,7 @@ public static partial class Html
     [GeneratedRegex("<h1[^>]*>(.*?)</h1>", RegexOptions.CultureInvariant | RegexOptions.Singleline)] private static partial Regex FirstHeading();
     [GeneratedRegex("<title[^>]*>(.*?)</title>", RegexOptions.CultureInvariant | RegexOptions.Singleline)] private static partial Regex PageTitle();
     [GeneratedRegex("<[^>]+>", RegexOptions.CultureInvariant)] private static partial Regex Tag();
-    [GeneratedRegex(@"<br\b[^>]*>|</?(?:p|li|div|ul|ol|h[0-9]|tr|td|table)\b[^>]*>|\n", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)] private static partial Regex LineEnd();
+    [GeneratedRegex(@"</?(?:br|p|li|div|ul|ol|h[0-9]|tr|td|table)\b[^>]*>|\n", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)] private static partial Regex LineEnd();
     // With the four separators, which .NET does not count: the stored texts were trimmed of them.
     private const string White = @"[\s\x1C-\x1F]+";
 

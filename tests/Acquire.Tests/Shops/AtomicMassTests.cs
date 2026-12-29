@@ -9,6 +9,8 @@ public class AtomicMassTests
         new Dictionary<int, string> { [1] = "Star Wars: Legion", [2] = "Marvel" }, new Dictionary<int, string> { [9] = "Unit" },
         new Dictionary<int, string> { [5] = "Star Wars: Legion Scum & Villainy", [6] = "Star Wars: Legion Rebels", [7] = "Avengers", [8] = "Marvel Rebels", [4] = "Marvel Wakanda" });
 
+    private static readonly Source Shop = Yaml.Parse<Source>("{id: shop, kind: manufacturer, strategy: s, scope: {manufacturer: acme}}", "f");
+
     private static CancellationToken Stop => TestContext.Current.CancellationToken;
 
     private static AtomicMassProduct Product(string number, string button = "Buy Now", string more = "\"game_line\":[]") => JsonSerializer.Deserialize<AtomicMassProduct>($$"""
@@ -22,7 +24,7 @@ public class AtomicMassTests
     [Fact]
     public void A_product_becomes_a_row()
     {
-        var row = AtomicMass.ToRow(Product("<span class=\"product-code\"> SWQ164 </span>", more: """ "game_line":[1,2],"product_type":[9],"faction":[4,5,6,7,8] """), "acme", Words)!;
+        var row = AtomicMass.ToRow(Product("<span class=\"product-code\"> SWQ164 </span>", more: """ "game_line":[1,2],"product_type":[9],"faction":[4,5,6,7,8] """), "acme", Words, Shop)!;
         Assert.Equal(("wing", "X-Wing & Pilot", "https://shop.test/character/wing/", "acme", "SWQ164", "/wing.webp"), (row.Id, row.Name, row.Url, row.Manufacturer, row.Sku, row.ImageUrl));
         Assert.Equal("""{"factions":["Avengers","Rebels","Scum & Villainy","Wakanda"],"game":["Marvel","Star Wars: Legion"],"type":["Unit"]}""", JsonSerializer.Serialize(row.Hints, Json.Strict));
     }
@@ -33,10 +35,10 @@ public class AtomicMassTests
     [InlineData("Currently Unavailable", "out_of_stock")]
     [InlineData("Pre-Order Now", null)]
     public void The_button_in_the_banner_says_whether_it_can_be_bought(string button, string? availability) =>
-        Assert.Equal(availability, AtomicMass.ToRow(Product("<span class=\"product-code\">A1</span>", button), "acme", Words)!.Availability);
+        Assert.Equal(availability, AtomicMass.ToRow(Product("<span class=\"product-code\">A1</span>", button), "acme", Words, Shop)!.Availability);
 
     [Fact]
-    public void The_number_of_another_product_further_down_is_not_this_ones() => Assert.Null(AtomicMass.ToRow(Product(""), "acme", Words));
+    public void The_number_of_another_product_further_down_is_not_this_ones() => Assert.Null(AtomicMass.ToRow(Product(""), "acme", Words, Shop));
 
     [Fact]
     public async Task Every_page_is_read()
