@@ -2382,6 +2382,8 @@ products:
   - id: vallejo/62101
     name: Set of 5 Opaque Premium Colors - High Resistance
     productCode: '62101'
+    ean: '8429551621014'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -2398,10 +2400,12 @@ products:
       - {code: '62.010', name: Basic Blue}
       - {code: '62.020', name: Black}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:colores-basicos-opacos]
+    evidence: [bdb-super-hobby:/products/62101-Premium-RC-Opaque-Basics-Set.html, mfr-vallejo-shop:colores-basicos-opacos]
   - id: vallejo/62102
     name: Set of 5 Fluorescent Premium Colors - High Resistance
     productCode: '62102'
+    ean: '8429551621021'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -2418,10 +2422,12 @@ products:
       - {code: '62.038', name: Fluorescent Blue}
       - {code: '62.039', name: Fluorescent Green}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:colores-fluorescentes]
+    evidence: [bdb-super-hobby:/products/62102-Premium-RC-Fluo-Colors-Set.html, mfr-vallejo-shop:colores-fluorescentes]
   - id: vallejo/62103
     name: Set of 5 Metallic Premium Colors - High Resistance
     productCode: '62103'
+    ean: '8429551621038'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -2438,7 +2444,7 @@ products:
       - {code: '62.048', name: Silver}
       - {code: '62.053', name: Metallic Black}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:colores-metalizados]
+    evidence: [bdb-super-hobby:/products/62103-Premium-RC-Metallics-Set.html, mfr-vallejo-shop:colores-metalizados]
   - id: vallejo/62104
     name: Set of 5 Transparent Premium Colors - High Resistance
     productCode: '62104'
@@ -3812,6 +3818,8 @@ products:
   - id: vallejo/70141
     name: Set of 16 Paints for Natural Environments - Earth Tones
     productCode: '70141'
+    ean: '8429551701419'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -3839,7 +3847,7 @@ products:
       - {code: '70.856', name: Brown Ochre}
       - {code: '70.994', name: Dark Grey}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:earth-tones]
+    evidence: [bdb-super-hobby:/products/70141-Model-Color-Earthtones-Set.html, mfr-vallejo-shop:earth-tones]
   - id: vallejo/70142
     name: Set of 16 Paints for Medieval Themes - Medieval Colors
     productCode: '70142'
@@ -3984,6 +3992,8 @@ products:
   - id: vallejo/70180
     name: Set of 8 paints for Waffen-SS camouflage
     productCode: '70180'
+    ean: '8429551701808'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -4003,7 +4013,9 @@ products:
       - {code: '70.940', name: Leather Brown}
       - {code: '70.981', name: Orange Brown}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-camuflajes-waffen-ss]
+    evidence:
+      - bdb-super-hobby:/products/70180-Waffen-SS-Camouflage-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-camuflajes-waffen-ss
   - id: vallejo/70181
     name: Set of 8 paints for WWII German Field Grey uniforms
     productCode: '70181'
@@ -4972,6 +4984,8 @@ products:
   - id: vallejo/70263
     name: Set of 8 paints for winter weathering effects
     productCode: '70263'
+    ean: '8429551702638'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -4991,7 +5005,9 @@ products:
       - {code: '70.981', name: Orange Brown}
       - {code: '73.214', name: Chipping Medium}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-efectos-invernales-de-desgaste]
+    evidence:
+      - bdb-super-hobby:/products/70263-Effects-Color-Series-Winter-Weathering-8pcs.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-efectos-invernales-de-desgaste
   - id: vallejo/70264
     name: Set of 8 paints for railway weathering effects
     productCode: '70264'
@@ -5537,14 +5553,17 @@ products:
   - id: vallejo/70598
     name: Vallejo Model Color Crackle Medium
     productCode: '70598'
+    ean: '8429551705981'
+    eanConfidence: provisional
     category: paint
     role: medium
+    volumeMl: 18
     status: current
     availability: out_of_stock
     basis: {status: retailer, category: mapped, role: mapped, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-model-color-crackle-medium/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/crackle-medium-vallejo-70598-17ml-580x580.jpg
-    evidence: [mfr-manticgames:183466]
+    evidence: [bdb-super-hobby:/products/70598-Crackle-Medium-MC198.html, mfr-manticgames:183466]
   - id: vallejo/70600
     name: White 18ml - Primer
     productCode: '70600'
@@ -11070,6 +11089,8 @@ products:
   - id: vallejo/71144
     name: Set of 8 paints for RAF fighters of the Battle of Britain
     productCode: '71144'
+    ean: '8429551711449'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11089,10 +11110,14 @@ products:
       - {code: '71.126', name: Verde IDF/IAF}
       - {code: '71.305', name: Interior Gris Verde}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-cazas-raf-de-la-batalla-de-inglaterra]
+    evidence:
+      - bdb-super-hobby:/products/71144-Air-War-Color-Series-RAF-Colors-Special-Battle-of-Britain-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-cazas-raf-de-la-batalla-de-inglaterra
   - id: vallejo/71145
     name: Set of 8 paints for RAF bombers and training aircraft 1939-1945
     productCode: '71145'
+    ean: '8429551711456'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11112,7 +11137,9 @@ products:
       - {code: '71.126', name: Verde IDF/IAF}
       - {code: '71.078', name: RLM04 Gelb}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-bombarderos-y-aviones-de-entrenamiento-raf-1939-1945]
+    evidence:
+      - bdb-super-hobby:/products/71145-Air-War-Color-Series-RAF-Colors-Bomber-Training-Air-Command-1939-45-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-bombarderos-y-aviones-de-entrenamiento-raf-1939-1945
   - id: vallejo/71146
     name: Set of 8 paints for RAF SEAC aircraft 1942-1945
     productCode: '71146'
@@ -11141,6 +11168,8 @@ products:
   - id: vallejo/71147
     name: Set of 8 paints for Fleet Air Arm (FAA) aircraft 1939-1945
     productCode: '71147'
+    ean: '8429551711470'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11160,10 +11189,14 @@ products:
       - {code: '71.057', name: Black}
       - {code: '71.279', name: White Insignia}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-aviones-fleet-air-arm-faa-1939-1945]
+    evidence:
+      - bdb-super-hobby:/products/71147-Air-War-Color-Series-FAA-Fleet-Air-Arm-Colors-1939-45-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-aviones-fleet-air-arm-faa-1939-1945
   - id: vallejo/71148
     name: Set of 8 paints for RAF Coastal Command aircraft 1939-1945
     productCode: '71148'
+    ean: '8429551711487'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11183,10 +11216,14 @@ products:
       - {code: '71.057', name: Black}
       - {code: '71.279', name: White Insignia}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-aviones-raf-coastal-command-1939-1945]
+    evidence:
+      - bdb-super-hobby:/products/71148-Air-War-Color-Series-RAF-Colors-Coastal-Command-1939-45-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-aviones-raf-coastal-command-1939-1945
   - id: vallejo/71152
     name: Set of 8 paints for Imperial Japanese Army (IJA) aircraft
     productCode: '71152'
+    ean: '8429551711524'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11206,10 +11243,14 @@ products:
       - {code: '71.417', name: “AOTAKE” Verde Transparente}
       - {code: '71.062', name: Aluminio}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-aviones-del-ejercito-imperial-japones-ija]
+    evidence:
+      - bdb-super-hobby:/products/71152-Air-War-Color-Series-Imperial-Japanese-Army-IJA-Colors-Pre-War-to-1945-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-aviones-del-ejercito-imperial-japones-ija
   - id: vallejo/71155
     name: Set of 8 paints for US Navy and USMC aircraft from the 1970s onward
     productCode: '71155'
+    ean: '8429551711555'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11229,7 +11270,9 @@ products:
       - {code: '70.615', name: USN Light Grey}
       - {code: '71.276', name: Light Grey}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-aviones-us-navy-y-usmc-desde-los-anos-70]
+    evidence:
+      - bdb-super-hobby:/products/71155-Air-War-Color-Series-US-Navy-USMC-Colors-from-70-s-to-Present-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-aviones-us-navy-y-usmc-desde-los-anos-70
   - id: vallejo/71156
     name: Set of 8 paints for USAF grey schemes from the 1970s onward
     productCode: '71156'
@@ -11258,6 +11301,8 @@ products:
   - id: vallejo/71157
     name: Set of 8 paints for WWII US Navy and USMC aircraft
     productCode: '71157'
+    ean: '8429551711579'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11277,10 +11322,14 @@ products:
       - {code: '71.277', name: Gris Gaviota Oscuro}
       - {code: '71.300', name: Blue Mar Brillante}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-aviones-us-navy-y-usmc-de-la-wwii]
+    evidence:
+      - bdb-super-hobby:/products/71157-Air-War-Color-Series-US-Navy-USMC-Colors-1940-1945-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-aviones-us-navy-y-usmc-de-la-wwii
   - id: vallejo/71160
     name: Set of 8 paints for Imperial Japanese Army (IJA) camouflage
     productCode: '71160'
+    ean: '8429551711609'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11300,7 +11349,9 @@ products:
       - {code: '71.093', name: NATO Green}
       - {code: '71.042', name: RLM61 Dunkelbraun}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-camuflajes-del-ejercito-imperial-japones-ija]
+    evidence:
+      - bdb-super-hobby:/products/71160-Model-Air-IJA-Colors-Early-Late-1939-1945-Imperial-Japanese-Army-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-camuflajes-del-ejercito-imperial-japones-ija
   - id: vallejo/71161
     name: Airbrush Thinner 200ml - Auxiliaries
     productCode: '71161'
@@ -11349,6 +11400,8 @@ products:
   - id: vallejo/71163
     name: Set of 8 paints for RAF aircraft in desert and Mediterranean 1940-1945
     productCode: '71163'
+    ean: '8429551711630'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11368,10 +11421,14 @@ products:
       - {code: '71.302', name: Verde Cielo}
       - {code: '71.031', name: Piedra Medio}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-aviones-raf-en-desierto-y-mediterraneo-1940-1945]
+    evidence:
+      - bdb-super-hobby:/products/71163-Air-War-Color-Series-RAF-Colors-Desert-Scheme-M.T.O.-1940-1945-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-aviones-raf-en-desierto-y-mediterraneo-1940-1945
   - id: vallejo/71164
     name: Set of 8 paints for maritime and tropical Luftwaffe camouflage
     productCode: '71164'
+    ean: '8429551711647'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11391,10 +11448,14 @@ products:
       - {code: '71.044', name: RLM02 Grau}
       - {code: '71.055', name: RLM66 Schwarzgrau}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-camuflajes-maritimos-y-tropicales-luftwaffe]
+    evidence:
+      - bdb-super-hobby:/products/71164-Air-War-Color-Series-Luftwaffe-Maritime-Tropical-Colors-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-camuflajes-maritimos-y-tropicales-luftwaffe
   - id: vallejo/71165
     name: Set of 8 paints for Luftwaffe camouflage from pre-war to 1941
     productCode: '71165'
+    ean: '8429551711654'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11414,10 +11475,14 @@ products:
       - {code: '71.044', name: RLM02 Grau}
       - {code: '71.078', name: RLM04 Gelb}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-camuflajes-luftwaffe-de-preguerra-a-1941]
+    evidence:
+      - bdb-super-hobby:/products/71165-Air-War-Color-Series-Luftwaffe-Colors-Pre-War-to-1941-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-camuflajes-luftwaffe-de-preguerra-a-1941
   - id: vallejo/71166
     name: Set of 8 paints for Luftwaffe camouflage from 1941 to the end of the war
     productCode: '71166'
+    ean: '8429551711661'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11437,10 +11502,14 @@ products:
       - {code: '71.011', name: RLM83 Dunkelgrün}
       - {code: '71.103', name: RLM84 Graublau}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-camuflajes-luftwaffe-de-1941-al-final-de-la-guerra]
+    evidence:
+      - bdb-super-hobby:/products/71166-Air-War-Color-Series-Luftwaffe-Colors-1941-to-End-War-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-camuflajes-luftwaffe-de-1941-al-final-de-la-guerra
   - id: vallejo/71169
     name: Imperial Japanese Navy (IJN) colours pre-war to 1945
     productCode: '71169'
+    ean: '8429551711692'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11460,7 +11529,9 @@ products:
       - {code: '71.419', name: “AOTAKE” Transparent Blue}
       - {code: '71.062', name: Aluminium}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:imperial-japanese-navy-ijn-colors-pre-war-to-1945]
+    evidence:
+      - bdb-super-hobby:/products/71169-Air-War-Color-Series-Imperial-Japanese-Navy-IJN-Colors-Pre-War-to-1945-Set.html
+      - mfr-vallejo-shop:imperial-japanese-navy-ijn-colors-pre-war-to-1945
   - id: vallejo/71170
     name: Basic Range Paint Set - Model Air
     productCode: '71170'
@@ -11663,6 +11734,8 @@ products:
   - id: vallejo/71180
     name: Set of 16 paints for WWII Allied forces
     productCode: '71180'
+    ean: '8429551711807'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11690,7 +11763,9 @@ products:
       - {code: '71.051', name: Neutral Grey}
       - {code: '71.054', name: Dark Blue Grey}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-16-pinturas-para-fuerzas-aliadas-de-la-wwii]
+    evidence:
+      - bdb-super-hobby:/products/71180-Model-Air-WWII-Allied-Forces-Set.html
+      - mfr-vallejo-shop:set-de-16-pinturas-para-fuerzas-aliadas-de-la-wwii
   - id: vallejo/71181
     name: Set of 16 Metallic Effects paints
     productCode: '71181'
@@ -11730,6 +11805,8 @@ products:
   - id: vallejo/71182
     name: Set of 8 paints for US Army Air Corps aircraft in Europe
     productCode: '71182'
+    ean: '8429551711821'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11749,10 +11826,14 @@ products:
       - {code: '71.107', name: US Yellow Interior}
       - {code: '71.062', name: Aluminio}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-aviones-us-army-air-corps-en-europa]
+    evidence:
+      - bdb-super-hobby:/products/71182-Air-War-Color-Series-US-Army-Air-Corps-European-Theater-Operations-ETO-WWII-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-aviones-us-army-air-corps-en-europa
   - id: vallejo/71183
     name: Set of 8 paints for US Army Air Corps aircraft in the Mediterranean
     productCode: '71183'
+    ean: '8429551711838'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11772,7 +11853,9 @@ products:
       - {code: '71.139', name: US Green Brown}
       - {code: '71.107', name: US Yellow Interior}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-aviones-us-army-air-corps-en-el-mediterraneo]
+    evidence:
+      - bdb-super-hobby:/products/71183-Air-War-Color-Series-US-Army-Air-Corps-Mediterranean-Theater-Operations-MTO-WWII-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-aviones-us-army-air-corps-en-el-mediterraneo
   - id: vallejo/71184
     name: Set of 8 paints for US Army Air Corps aircraft in China-Burma-India and the Pacific
     productCode: '71184'
@@ -11891,6 +11974,8 @@ products:
   - id: vallejo/71188
     name: Set of 8 paints for Soviet vehicles from 1935 to 1945
     productCode: '71188'
+    ean: '8429551711883'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11910,7 +11995,9 @@ products:
       - {code: '71.057', name: Black}
       - {code: '71.119', name: RAL9002 Grauweiss}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-vehiculos-sovieticos-de-1935-a-1945]
+    evidence:
+      - bdb-super-hobby:/products/71188-Model-Air-Soviet-WWII-Camo-Colors-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-vehiculos-sovieticos-de-1935-a-1945
   - id: vallejo/71189
     name: Set of 16 paints for WWII British RAF and FAA aircraft
     productCode: '71189'
@@ -11949,6 +12036,8 @@ products:
   - id: vallejo/71190
     name: Set of 16 paints for WWII German and Allied vehicles
     productCode: '71190'
+    ean: '8429551711906'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -11976,7 +12065,9 @@ products:
       - {code: '71.081', name: Ochre}
       - {code: '71.096', name: Greyish Olive Green}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-16-pinturas-para-vehiculos-alemanes-y-aliados-de-la-wwii]
+    evidence:
+      - bdb-super-hobby:/products/71190-Model-Air-Extreme-Modelling-Tank-Set.html
+      - mfr-vallejo-shop:set-de-16-pinturas-para-vehiculos-alemanes-y-aliados-de-la-wwii
   - id: vallejo/71191
     name: Set of 16 paints Railway Colors (Europe) 16 x 18 ml - Model Air
     productCode: '71191'
@@ -12046,6 +12137,8 @@ products:
   - id: vallejo/71193
     name: Set of 16 RLM paints for German aircraft
     productCode: '71193'
+    ean: '8429551711937'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -12073,10 +12166,14 @@ products:
       - {code: '71.044', name: RLM02 Grau}
       - {code: '71.078', name: RLM04 Gelb}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-16-pinturas-rlm-para-aviones-alemanes]
+    evidence:
+      - bdb-super-hobby:/products/71193-Model-Air-RLM-Complete-Set.html
+      - mfr-vallejo-shop:set-de-16-pinturas-rlm-para-aviones-alemanes
   - id: vallejo/71194
     name: Set of 16 paints for Ageing effects
     productCode: '71194'
+    ean: '8429551711944'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -12104,7 +12201,7 @@ products:
       - {code: '71.080', name: Rust}
       - {code: '70.520', name: Matte Varnish}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:colores-de-envejecimiento]
+    evidence: [bdb-super-hobby:/products/71194-Model-Air-Weathering-Set.html, mfr-vallejo-shop:colores-de-envejecimiento]
   - id: vallejo/71199
     name: Airbrush Cleaner 200ml - Auxiliaries
     productCode: '71199'
@@ -12125,6 +12222,8 @@ products:
   - id: vallejo/71202
     name: Set of 8 paints for MERDC camouflage on US vehicles
     productCode: '71202'
+    ean: '8429551712026'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -12144,10 +12243,14 @@ products:
       - {code: '71.294', name: US Forest Green}
       - {code: '70.522', name: Satin Varnish}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-camuflajes-merdc-de-vehiculos-estadounidenses]
+    evidence:
+      - bdb-super-hobby:/products/71202-Model-Air-MERDC-Camo-Colors-Paint-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-camuflajes-merdc-de-vehiculos-estadounidenses
   - id: vallejo/71203
     name: Set of 8 paints for Israeli Air Force (IAF) aircraft
     productCode: '71203'
+    ean: '8429551712033'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -12167,7 +12270,9 @@ products:
       - {code: '71.120', name: Dark Grey USAF}
       - {code: '70.615', name: USN Light Grey}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-aviones-de-la-fuerza-aerea-israeli-iaf]
+    evidence:
+      - bdb-super-hobby:/products/71203-Air-War-Color-Series-Israeli-Air-Force-IAF-Colors-Post-1967-to-Present-set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-aviones-de-la-fuerza-aerea-israeli-iaf
   - id: vallejo/71204
     name: Set of 8 paints for USAF aircraft of the Vietnam War
     productCode: '71204'
@@ -12246,6 +12351,8 @@ products:
   - id: vallejo/71207
     name: Set of 6 paints for German Afrika Korps (DAK) vehicles 1941-1944
     productCode: '71207'
+    ean: '8429551712071'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -12263,7 +12370,9 @@ products:
       - {code: '71.092', name: RAL6003 Olivgrün}
       - {code: '71.056', name: RAL7021 Dunkelgrau}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-6-pinturas-para-vehiculos-del-afrika-korps-aleman-dak-1941-1944]
+    evidence:
+      - bdb-super-hobby:/products/71207-AFV-Color-Series-DAK-Colors-1941-44-set.html
+      - mfr-vallejo-shop:set-de-6-pinturas-para-vehiculos-del-afrika-korps-aleman-dak-1941-1944
   - id: vallejo/71208
     name: Set of 16 paints for WWII German vehicles in Europe and Africa
     productCode: '71208'
@@ -12326,6 +12435,8 @@ products:
   - id: vallejo/71210
     name: Set of 6 paints for Israel Defense Forces (IDF) vehicles
     productCode: '71210'
+    ean: '8429551712101'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -12343,10 +12454,14 @@ products:
       - {code: '71.023', name: Tan Green}
       - {code: '70.522', name: Satin Varnish}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-6-pinturas-para-vehiculos-de-las-fuerzas-de-defensa-de-israel-idf]
+    evidence:
+      - bdb-super-hobby:/products/71210-AFV-Color-Series-IDF-Colors-set.html
+      - mfr-vallejo-shop:set-de-6-pinturas-para-vehiculos-de-las-fuerzas-de-defensa-de-israel-idf
   - id: vallejo/71211
     name: Set of 6 paints for British Caunter camouflage
     productCode: '71211'
+    ean: '8429551712118'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -12364,10 +12479,14 @@ products:
       - {code: '71.330', name: Khaki Green Num. 3}
       - {code: '71.402', name: UK BSC 49 Light Purple Brown}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-6-pinturas-para-camuflaje-britanico-caunter]
+    evidence:
+      - bdb-super-hobby:/products/71211-AFV-Color-Series-Counter-British-set.html
+      - mfr-vallejo-shop:set-de-6-pinturas-para-camuflaje-britanico-caunter
   - id: vallejo/71212
     name: Set of 6 paints for MERDC Desert camouflage
     productCode: '71212'
+    ean: '8429551712125'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -12385,10 +12504,14 @@ products:
       - {code: '71.057', name: Black}
       - {code: '70.522', name: Satin Varnish}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-6-pinturas-para-camuflajes-merdc-desert]
+    evidence:
+      - bdb-super-hobby:/products/71212-AFV-Color-Series-MERDC-Desert-Colors-set.html
+      - mfr-vallejo-shop:set-de-6-pinturas-para-camuflajes-merdc-desert
   - id: vallejo/71213
     name: Wheels & Tracks
     productCode: '71213'
+    ean: '8429551712132'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -12406,7 +12529,7 @@ products:
       - {code: '71.057', name: Black}
       - {code: '71.072', name: Gunmetal}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:wheels-amp-tracks]
+    evidence: [bdb-super-hobby:/products/71213-AFV-Color-Series-Wheels-Trucks-set.html, mfr-vallejo-shop:wheels-amp-tracks]
   - id: vallejo/71214
     name: Ruins and Rubble - Set of 8 Model Air paints
     productCode: '71214'
@@ -14150,6 +14273,8 @@ products:
   - id: vallejo/71602
     name: Set of 8 paints for Soviet and Russian Sukhoi Su-27 Flanker
     productCode: '71602'
+    ean: '8429551716024'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -14169,7 +14294,9 @@ products:
       - {code: '71.344', name: Gris AF Ruso}
       - {code: '71.345', name: Gris N.8 AF Ruso}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-para-sukhoi-su-27-flanker-sovieticos-y-rusos]
+    evidence:
+      - bdb-super-hobby:/products/71602-Air-War-Color-Series-Soviet-Russian-Colors-Su-27-Flanker-From-80-s-to-present-set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-para-sukhoi-su-27-flanker-sovieticos-y-rusos
   - id: vallejo/71612
     name: Set of 8 paints for Spacecraft and Combat Fighters
     productCode: '71612'
@@ -14414,14 +14541,17 @@ products:
   - id: vallejo/72002
     name: Vallejo Game Color White Primer
     productCode: '72002'
+    ean: '8429551720021'
+    eanConfidence: provisional
     category: paint
     role: primer
+    volumeMl: 18
     status: current
     availability: out_of_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-color-white-primer/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-white-primer-72002-580x580.jpg
-    evidence: [mfr-manticgames:183477]
+    evidence: [bdb-super-hobby:/products/72002-Arctic-White-Matt.html, mfr-manticgames:183477]
   - id: vallejo/72003
     name: Vallejo Game Color Pale Flesh
     productCode: '72003'
@@ -14677,25 +14807,31 @@ products:
   - id: vallejo/72017
     name: Vallejo Game Color Dark Blue
     productCode: '72017'
+    ean: '8429551720175'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-color-dark-blue/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-dark-blue-72017.jpg
-    evidence: [mfr-manticgames:183535]
+    evidence: [bdb-super-hobby:/products/72017-Dark-Blue-Matt.html, mfr-manticgames:183535]
   - id: vallejo/72018
     name: Vallejo Game Color Stormy Blue
     productCode: '72018'
+    ean: '8429551720182'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo-game-colour-stormy-blue/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-stormy-blue-72018.jpg
-    evidence: [mfr-manticgames:183540]
+    evidence: [bdb-super-hobby:/products/72018-Stormy-Blue-Matt.html, mfr-manticgames:183540]
   - id: vallejo/72019
     name: Vallejo Game Color Night Blue
     productCode: '72019'
@@ -14951,14 +15087,17 @@ products:
   - id: vallejo/72033
     name: Vallejo Game Color Livery Green
     productCode: '72033'
+    ean: '8429551720335'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: out_of_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo-game-color-livery-green/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-livery-green-72033.jpg
-    evidence: [mfr-manticgames:183599]
+    evidence: [bdb-super-hobby:/products/72033-Livery-Green-Matt.html, mfr-manticgames:183599]
   - id: vallejo/72034
     name: Vallejo Game Color Bone White
     productCode: '72034'
@@ -15016,14 +15155,17 @@ products:
   - id: vallejo/72037
     name: Vallejo Game Color Filthy Brown
     productCode: '72037'
+    ean: '8429551720373'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-color-filthy-brown/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-filthy-brown-72037.jpg
-    evidence: [mfr-manticgames:183617]
+    evidence: [bdb-super-hobby:/products/72037-Filthy-Brown-Matt.html, mfr-manticgames:183617]
   - id: vallejo/72038
     name: Vallejo Game Color Scrofulous Brown
     productCode: '72038'
@@ -15081,14 +15223,17 @@ products:
   - id: vallejo/72041
     name: Vallejo Game Color Dwarf Skin
     productCode: '72041'
+    ean: '8429551720410'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: out_of_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-color-dwarf-skin/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-dwarf-skin-72041.jpg
-    evidence: [mfr-manticgames:183636]
+    evidence: [bdb-super-hobby:/products/72041-Dwarf-Skin-Matt.html, mfr-manticgames:183636]
   - id: vallejo/72042
     name: Vallejo Game Color Parasite Brown
     productCode: '72042'
@@ -15164,14 +15309,17 @@ products:
   - id: vallejo/72046
     name: Vallejo Game Color Ghost Grey
     productCode: '72046'
+    ean: '8429551720465'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: suspected-discontinued
     availability: out_of_stock
     basis: {status: dropped, category: code, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-color-ghost-grey/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-ghost-grey-72046.jpg
-    evidence: [mfr-manticgames:183662]
+    evidence: [bdb-super-hobby:/products/72046-Ghost-Grey-Matt.html, mfr-manticgames:183662]
   - id: vallejo/72047
     name: Vallejo Game Color Wolf Grey
     productCode: '72047'
@@ -15487,13 +15635,16 @@ products:
   - id: vallejo/72065
     name: Vallejo Game Color Terracotta
     productCode: '72065'
+    ean: '8429551720656'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: suspected-discontinued
     basis: {status: dropped, category: mapped, role: code, gameSystems: not-applicable}
-    url: https://www.manticgames.com/vallejo/vallejo-game-color-terracotta/
+    url: https://www.super-hobby.com/products/72065-Terracotta-Matt.html
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-terracotta-72065.jpg
-    evidence: [mfr-manticgames:184494]
+    evidence: [bdb-super-hobby:/products/72065-Terracotta-Matt.html, mfr-manticgames:184494]
   - id: vallejo/72066
     name: Vallejo Game Color Tan
     productCode: '72066'
@@ -15529,14 +15680,17 @@ products:
   - id: vallejo/72068
     name: Vallejo Game Color Smokey Ink
     productCode: '72068'
+    ean: '8429551720687'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-color-smokey-ink/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-smokey-ink-72068.jpg
-    evidence: [mfr-manticgames:184500]
+    evidence: [bdb-super-hobby:/products/72068-Smokey-Ink-Matt.html, mfr-manticgames:184500]
   - id: vallejo/72071
     name: Game Color Barbarian Skin 17ml
     productCode: '72071'
@@ -15731,14 +15885,17 @@ products:
   - id: vallejo/72092
     name: Vallejo Game Ink Inky Brown
     productCode: '72092'
+    ean: '8429551720922'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-ink-inky-brown/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-brown-ink-72092.jpg
-    evidence: [mfr-manticgames:184530]
+    evidence: [bdb-super-hobby:/products/72092-Brown.html, mfr-manticgames:184530]
   - id: vallejo/72093
     name: Vallejo Game Ink Inky Skin Wash
     productCode: '72093'
@@ -15810,14 +15967,17 @@ products:
   - id: vallejo/72097
     name: Vallejo Game Color Pale Yellow
     productCode: '72097'
+    ean: '8429551720977'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-color-pale-yellow/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-pale-yellow-72097.jpg
-    evidence: [mfr-manticgames:184559]
+    evidence: [bdb-super-hobby:/products/72097-Pale-Yellow-Matt.html, mfr-manticgames:184559]
   - id: vallejo/72098
     name: Vallejo Game Color Elfic Flesh
     productCode: '72098'
@@ -15943,14 +16103,17 @@ products:
   - id: vallejo/72105
     name: Vallejo Game Color Mutation Green
     productCode: '72105'
+    ean: '8429551721059'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: out_of_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-color-mutation-green/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-mutation-green-72105.jpg
-    evidence: [mfr-manticgames:184584]
+    evidence: [bdb-super-hobby:/products/72105-Mutation-Green-Matt.html, mfr-manticgames:184584]
   - id: vallejo/72106
     name: Vallejo Game Color Scarlett Blood
     productCode: '72106'
@@ -16278,79 +16441,100 @@ products:
   - id: vallejo/72130
     name: Vallejo Game Color Rotten White
     productCode: '72130'
+    ean: '8429551721301'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-color-rotten-white/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-rotten-white-72130.jpg
-    evidence: [mfr-manticgames:184588]
+    evidence: [bdb-super-hobby:/products/72130-Rotten-White-Matt-5721174.html, mfr-manticgames:184588]
   - id: vallejo/72131
     name: Vallejo Game Color Rust
     productCode: '72131'
+    ean: '8429551721318'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-color-rust/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-rust-72131.jpg
-    evidence: [mfr-manticgames:184591]
+    evidence: [bdb-super-hobby:/products/72131-OXIDO-RUST-Matt.html, mfr-manticgames:184591]
   - id: vallejo/72132
     name: Vallejo Game Color Flesh Blood
     productCode: '72132'
+    ean: '8429551721325'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: out_of_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-color-flesh-blood/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-fresh-blood-72132.jpg
-    evidence: [mfr-manticgames:184593]
+    evidence: [bdb-super-hobby:/products/72132-Fresh-Blood-5721180.html, mfr-manticgames:184593]
   - id: vallejo/72133
     name: Vallejo Game Color Dried Blood
     productCode: '72133'
+    ean: '8429551721332'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: out_of_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-color-dried-blood/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-dried-blood-72133.jpg
-    evidence: [mfr-manticgames:184595]
+    evidence: [bdb-super-hobby:/products/72133-Dried-Blood-5721183.html, mfr-manticgames:184595]
   - id: vallejo/72134
     name: Vallejo Game Color Vomit
     productCode: '72134'
+    ean: '8429551721349'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo-game-color-dried-blood-copy/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-vomit-72134.jpg
-    evidence: [mfr-manticgames:184600, ret-radaddel:vallejo-game-color-134-vomit-effect]
+    evidence: [bdb-super-hobby:/products/72134-VORMIT.html, mfr-manticgames:184600, ret-radaddel:vallejo-game-color-134-vomit-effect]
   - id: vallejo/72135
     name: Vallejo Game Color Verdigris
     productCode: '72135'
+    ean: '8429551721356'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: suspected-discontinued
     basis: {status: dropped, category: mapped, role: code, gameSystems: not-applicable}
-    url: https://www.manticgames.com/vallejo/vallejo-game-color-verdigris-2/
+    url: https://www.super-hobby.com/products/72135-Verdigris-5721189.html
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-verdigris-72135-1.jpg
-    evidence: [mfr-manticgames:184602]
+    evidence: [bdb-super-hobby:/products/72135-Verdigris-5721189.html, mfr-manticgames:184602]
   - id: vallejo/72136
     name: Vallejo Game Color Dry Rust
     productCode: '72136'
+    ean: '8429551721363'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: out_of_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-game-color-dry-rust/
     imageUrl: https://www.manticgames.com/wp-content/uploads/2020/04/game-color-vallejo-dry-rust-72136.jpg
-    evidence: [mfr-manticgames:184604]
+    evidence: [bdb-super-hobby:/products/72136-DRY-RUST.html, mfr-manticgames:184604]
   - id: vallejo/72140
     name: Vallejo Extra Opaque Heavy Skintone
     productCode: '72140'
@@ -17526,6 +17710,8 @@ products:
   - id: vallejo/72214
     name: Set of 8 Fluorescent paints
     productCode: '72214'
+    ean: '8429551722148'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -17545,10 +17731,14 @@ products:
       - {code: '72.104', name: Fluorescent Green}
       - {code: '72.161', name: Fluorescent Cool Green}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-fluorescentes]
+    evidence:
+      - bdb-super-hobby:/products/72214-Fantasy-Color-Series-Fluorescent-Color-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-fluorescentes
   - id: vallejo/72215
     name: Game Color Starter Value Set - Starter Set
     productCode: '72215'
+    ean: '8429551722155'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -17570,7 +17760,9 @@ products:
       - {code: '72.091', name: Sepia}
       - {code: '72.052', name: Silver}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:game-color-starter-value-set-set-de-iniciacion]
+    evidence:
+      - bdb-super-hobby:/products/72215-Game-Color-Starter-Value-Set-Paints-Brush-Mini.html
+      - mfr-vallejo-shop:game-color-starter-value-set-set-de-iniciacion
   - id: vallejo/72296
     name: Game Color Inks - Set of 8 transparent inks
     productCode: '72296'
@@ -18003,6 +18195,8 @@ products:
   - id: vallejo/72388
     name: Set of 4 Magenta Paints 18 ml - Game Color
     productCode: '72388'
+    ean: '8429551723886'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -18018,10 +18212,12 @@ products:
       - {code: '72.113', name: Deep Magenta}
       - {code: '72.112', name: Evil Red}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-4-pinturas-magentas-18-ml-game-color]
+    evidence: [bdb-super-hobby:/products/72388-Magenta-Color-Set.html, mfr-vallejo-shop:set-de-4-pinturas-magentas-18-ml-game-color]
   - id: vallejo/72389
     name: Set of 4 Paints for Ultramarines 18 ml - Game Color
     productCode: '72389'
+    ean: '8429551723893'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -18037,10 +18233,14 @@ products:
       - {code: '72.022', name: Ultramarine Blue}
       - {code: '72.016', name: Royal Purple}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-4-pinturas-para-ultramarines-18-ml-game-color]
+    evidence:
+      - bdb-super-hobby:/products/72389-Ultramarine-Color-Set.html
+      - mfr-vallejo-shop:set-de-4-pinturas-para-ultramarines-18-ml-game-color
   - id: vallejo/72390
     name: Set of 4 Turquoise Paints 18 ml - Game Color
     productCode: '72390'
+    ean: '8429551723909'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -18056,7 +18256,9 @@ products:
       - {code: '72.024', name: Halcón Milenario}
       - {code: '72.120', name: Turquesa Abisal}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-4-pinturas-turquesas-18-ml-game-color]
+    evidence:
+      - bdb-super-hobby:/products/72390-Turquoise-Color-Set.html
+      - mfr-vallejo-shop:set-de-4-pinturas-turquesas-18-ml-game-color
   - id: vallejo/72391
     name: Set of 4 Orc Skin Paints 18 ml - Game Color
     productCode: '72391'
@@ -18081,6 +18283,8 @@ products:
   - id: vallejo/72392
     name: Set of 4 Dead Flesh Paints 18 ml - Game Color
     productCode: '72392'
+    ean: '8429551723923'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -18096,7 +18300,9 @@ products:
       - {code: '72.067', name: Caiman Green}
       - {code: '72.028', name: Dark Green}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-4-pinturas-carne-muerta-18-ml-game-color]
+    evidence:
+      - bdb-super-hobby:/products/72392-Dead-Flesh-Color-Set.html
+      - mfr-vallejo-shop:set-de-4-pinturas-carne-muerta-18-ml-game-color
   - id: vallejo/72393
     name: Set of 4 Black Paints 18 ml - Game Color
     productCode: '72393'
@@ -19857,6 +20063,8 @@ products:
   - id: vallejo/73187
     name: Set of 4 Pigments for Weathering and Dirt Effects
     productCode: '73187'
+    ean: '8429551731874'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -19872,10 +20080,14 @@ products:
       - {code: '73.124', name: Middle East Dust}
       - {code: '73.128', name: Bluish Grey}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-4-pigmentos-para-efectos-de-desgaste-y-suciedad]
+    evidence:
+      - bdb-super-hobby:/products/73187-Pigment-FX-Set-AFV-Effects.html
+      - mfr-vallejo-shop:set-de-4-pigmentos-para-efectos-de-desgaste-y-suciedad
   - id: vallejo/73188
     name: Set of 4 Pigments for Mud, Dirt and Dust Effects
     productCode: '73188'
+    ean: '8429551731881'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -19891,7 +20103,9 @@ products:
       - {code: '73.127', name: Khaki Green}
       - {code: '73.129', name: Dry Leaf Brown}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-de-4-pigmentos-para-efectos-de-barro-suciedad-y-polvo]
+    evidence:
+      - bdb-super-hobby:/products/73188-Pigment-FX-Set-Soil-Nature.html
+      - mfr-vallejo-shop:set-de-4-pigmentos-para-efectos-de-barro-suciedad-y-polvo
   - id: vallejo/73189
     name: Set of 4 textures for Mud and Puddle effects
     productCode: '73189'
@@ -20057,13 +20271,16 @@ products:
   - id: vallejo/73202
     name: Vallejo Washes Pale Grey
     productCode: '73202'
+    ean: '8429551732024'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-washes-pale-grey/
-    evidence: [mfr-manticgames:184660]
+    evidence: [bdb-super-hobby:/products/73202-Pale-Grey-Shade-Wash.html, mfr-manticgames:184660]
   - id: vallejo/73203
     name: Vallejo Washes Umber
     productCode: '73203'
@@ -20103,13 +20320,16 @@ products:
   - id: vallejo/73205
     name: Vallejo Washes Green
     productCode: '73205'
+    ean: '8429551732055'
+    eanConfidence: provisional
     category: paint
     role: colour
+    volumeMl: 18
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, role: code, gameSystems: not-applicable}
     url: https://www.manticgames.com/vallejo/vallejo-washes-green/
-    evidence: [mfr-manticgames:184682]
+    evidence: [bdb-super-hobby:/products/73205-Green-Shade-Wash.html, mfr-manticgames:184682]
   - id: vallejo/73206
     name: Vallejo Washes Red
     productCode: '73206'
@@ -21099,6 +21319,8 @@ products:
   - id: vallejo/74101
     name: Fantasy Pro - Fairy Flesh Set (x8)
     productCode: '74101'
+    ean: '8429551741019'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -21106,7 +21328,9 @@ products:
     basis: {status: retailer, category: mapped, gameSystems: not-applicable}
     url: https://www.goblingaming.co.uk/products/vallejo-fantasy-pro-fairy-flesh-set-x8
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/VAL74101_cover_39d1.jpg?v=1729179345
-    evidence: [ret-goblingaming:vallejo-fantasy-pro-fairy-flesh-set-x8]
+    evidence:
+      - bdb-super-hobby:/products/74101-Fantasy-Pro-Fairy-Flesh-Set.html
+      - ret-goblingaming:vallejo-fantasy-pro-fairy-flesh-set-x8
   - id: vallejo/74104
     name: 'Model Color Set: Fantasy-Pro Imperial Purple'
     productCode: '74104'
@@ -25812,6 +26036,8 @@ products:
   - id: vallejo/77259
     name: Radiant Yellow Paint Set - 4 metallic paints for miniatures
     productCode: '77259'
+    ean: '8429551772594'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -25827,10 +26053,15 @@ products:
       - {code: '77.142', name: Radiant Yellow (Shade)}
       - {code: '77.162', name: Radiant Yellow (Airbrush)}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-amarillo-radiante-4-pinturas-metalicas-para-miniaturas, ret-radaddel:tmm-radiant-yellow-paint-set]
+    evidence:
+      - bdb-super-hobby:/products/77259-True-Metallic-Metal-Set-Radiant-Yellow.html
+      - mfr-vallejo-shop:set-amarillo-radiante-4-pinturas-metalicas-para-miniaturas
+      - ret-radaddel:tmm-radiant-yellow-paint-set
   - id: vallejo/77260
     name: Forged Red Paint Set - 4 metallic paints for miniatures
     productCode: '77260'
+    ean: '8429551772600'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -25846,10 +26077,15 @@ products:
       - {code: '77.145', name: Forged Red (Shade)}
       - {code: '77.165', name: Forged Red (Airbrush)}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-rojo-forjado-4-pinturas-metalicas-para-miniaturas, ret-radaddel:tmm-forged-red-paint-set]
+    evidence:
+      - bdb-super-hobby:/products/77260-True-Metallic-Metal-Set-Forged-Red.html
+      - mfr-vallejo-shop:set-rojo-forjado-4-pinturas-metalicas-para-miniaturas
+      - ret-radaddel:tmm-forged-red-paint-set
   - id: vallejo/77261
     name: Crimson Magenta Paint Set - 4 metallic paints for miniatures
     productCode: '77261'
+    ean: '8429551772617'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -25865,10 +26101,15 @@ products:
       - {code: '77.147', name: Crimson Magenta (Shade)}
       - {code: '77.167', name: Crimson Magenta (Airbrush)}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-magenta-carmesi-4-pinturas-metalicas-para-miniaturas, ret-radaddel:tmm-crimson-magenta-paint-set]
+    evidence:
+      - bdb-super-hobby:/products/77261-True-Metallic-Metal-Set-Crimson-Magenta.html
+      - mfr-vallejo-shop:set-magenta-carmesi-4-pinturas-metalicas-para-miniaturas
+      - ret-radaddel:tmm-crimson-magenta-paint-set
   - id: vallejo/77262
     name: Celestial Violet Paint Set - 4 metallic paints for miniatures
     productCode: '77262'
+    ean: '8429551772624'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -25885,11 +26126,14 @@ products:
       - {code: '77.169', name: Celestial Violet (Airbrush)}
     contentsFrom: description
     evidence:
+      - bdb-super-hobby:/products/77262-True-Metallic-Metal-Set-Celestial-Violet.html
       - mfr-vallejo-shop:set-violeta-celestial-4-pinturas-metalicas-para-miniaturas
       - ret-radaddel:tmm-celestial-violet-paint-set
   - id: vallejo/77263
     name: Ultramarine Blue Paint Set - 4 metallic paints for miniatures
     productCode: '77263'
+    ean: '8429551772631'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -25905,10 +26149,15 @@ products:
       - {code: '77.150', name: Ultramarine Blue (Shade)}
       - {code: '77.170', name: Ultramarine Blue (Airbrush)}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-azul-ultramar-4-pinturas-metalicas-para-miniaturas, ret-radaddel:tmm-ultramarine-blue-paint-set]
+    evidence:
+      - bdb-super-hobby:/products/77263-True-Metallic-Metal-Set-Ultramarine-Blue.html
+      - mfr-vallejo-shop:set-azul-ultramar-4-pinturas-metalicas-para-miniaturas
+      - ret-radaddel:tmm-ultramarine-blue-paint-set
   - id: vallejo/77264
     name: Hydra Turquoise Paint Set - 4 metallic paints for miniatures
     productCode: '77264'
+    ean: '8429551772648'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -25924,10 +26173,15 @@ products:
       - {code: '77.152', name: Hydra Turquoise (Shade)}
       - {code: '77.172', name: Hydra Turquoise (Airbrush)}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-turquesa-hidra-4-pinturas-metalicas-para-miniaturas, ret-radaddel:tmm-hydra-turquoise-paint-set]
+    evidence:
+      - bdb-super-hobby:/products/77264-True-Metallic-Metal-Set-Hydra-Turquoise.html
+      - mfr-vallejo-shop:set-turquesa-hidra-4-pinturas-metalicas-para-miniaturas
+      - ret-radaddel:tmm-hydra-turquoise-paint-set
   - id: vallejo/77265
     name: Beetle Green Paint Set - 4 metallic paints for miniatures
     productCode: '77265'
+    ean: '8429551772655'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -25943,10 +26197,15 @@ products:
       - {code: '77.153', name: Beetle Green (Shade)}
       - {code: '77.173', name: Beetle Green (Airbrush)}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-verde-escarabajo-4-pinturas-metalicas-para-miniaturas, ret-radaddel:tmm-beetle-green-paint-set]
+    evidence:
+      - bdb-super-hobby:/products/77265-True-Metallic-Metal-Set-Beetle-Green.html
+      - mfr-vallejo-shop:set-verde-escarabajo-4-pinturas-metalicas-para-miniaturas
+      - ret-radaddel:tmm-beetle-green-paint-set
   - id: vallejo/77266
     name: Amber Green Paint Set - 4 metallic paints for miniatures
     productCode: '77266'
+    ean: '8429551772662'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -25962,10 +26221,15 @@ products:
       - {code: '77.155', name: Amber Green (Shade)}
       - {code: '77.175', name: Amber Green (Airbrush)}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-verde-ambar-4-pinturas-metalicas-para-miniaturas, ret-radaddel:tmm-amber-green-paint-set]
+    evidence:
+      - bdb-super-hobby:/products/77266-True-Metallic-Metal-Set-Amber-Green.html
+      - mfr-vallejo-shop:set-verde-ambar-4-pinturas-metalicas-para-miniaturas
+      - ret-radaddel:tmm-amber-green-paint-set
   - id: vallejo/77267
     name: Greenish Gold Paint Set - 4 metallic paints for miniatures
     productCode: '77267'
+    ean: '8429551772679'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -25981,10 +26245,15 @@ products:
       - {code: '77.156', name: Greenish Gold (Shade)}
       - {code: '77.176', name: Greenish Gold (Airbrush)}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-oro-verde-4-pinturas-metalicas-para-miniaturas, ret-radaddel:tmm-greenish-gold-paint-set]
+    evidence:
+      - bdb-super-hobby:/products/77267-True-Metallic-Metal-Set-Greenish-Gold.html
+      - mfr-vallejo-shop:set-oro-verde-4-pinturas-metalicas-para-miniaturas
+      - ret-radaddel:tmm-greenish-gold-paint-set
   - id: vallejo/77268
     name: Arcane Gold Paint Set - 4 metallic paints for miniatures
     productCode: '77268'
+    ean: '8429551772686'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26000,10 +26269,15 @@ products:
       - {code: '77.157', name: Arcane Gold (Shade)}
       - {code: '77.177', name: Arcane Gold (Airbrush)}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-oro-arcano-4-pinturas-metalicas-para-miniaturas, ret-radaddel:tmm-arcane-gold-paint-set]
+    evidence:
+      - bdb-super-hobby:/products/77268-True-Metallic-Metal-Set-Arcane-Gold.html
+      - mfr-vallejo-shop:set-oro-arcano-4-pinturas-metalicas-para-miniaturas
+      - ret-radaddel:tmm-arcane-gold-paint-set
   - id: vallejo/77269
     name: Rusty Metal Paint Set - 4 metallic paints for miniatures
     productCode: '77269'
+    ean: '8429551772693'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26019,10 +26293,15 @@ products:
       - {code: '77.158', name: Rusty Metal (Shade)}
       - {code: '77.178', name: Rusty Metal (Airbrush)}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-metal-oxidado-4-pinturas-metalicas-para-miniaturas, ret-radaddel:tmm-rusty-metal-paint-set]
+    evidence:
+      - bdb-super-hobby:/products/77269-True-Metallic-Metal-Set-Rusty-Metal.html
+      - mfr-vallejo-shop:set-metal-oxidado-4-pinturas-metalicas-para-miniaturas
+      - ret-radaddel:tmm-rusty-metal-paint-set
   - id: vallejo/77270
     name: Obsidian Black Paint Set - 4 metallic paints for miniatures
     productCode: '77270'
+    ean: '8429551772709'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26038,10 +26317,15 @@ products:
       - {code: '77.160', name: Obsidian Black (Shade)}
       - {code: '77.180', name: Obsidian Black (Airbrush)}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:set-negro-obsidiana-4-pinturas-metalicas-para-miniaturas, ret-radaddel:tmm-obsidian-black-paint-set]
+    evidence:
+      - bdb-super-hobby:/products/77270-True-Metallic-Metal-Set-Obsidian-Black.html
+      - mfr-vallejo-shop:set-negro-obsidiana-4-pinturas-metalicas-para-miniaturas
+      - ret-radaddel:tmm-obsidian-black-paint-set
   - id: vallejo/77272
     name: True Metallic Metal Starter Set - Set of 12 Metallic Paints
     productCode: '77272'
+    ean: '8429551772723'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26065,10 +26349,15 @@ products:
       - {code: '77.132', name: Hydra Turquoise}
       - {code: '77.152', name: Hydra Turquoise}
     contentsFrom: stated
-    evidence: [mfr-vallejo-shop:true-metallic-metal-starter-set-set-de-12-pinturas-metalicas, ret-radaddel:tmm-starter-set]
+    evidence:
+      - bdb-super-hobby:/products/77272-True-Metallic-Metal-Starter-Set-Paints-Brush-Mini-Leaflet.html
+      - mfr-vallejo-shop:true-metallic-metal-starter-set-set-de-12-pinturas-metalicas
+      - ret-radaddel:tmm-starter-set
   - id: vallejo/77273
     name: True Metallic Metal Core Set - Set of 60 Metallic Paints
     productCode: '77273'
+    ean: '8429551772730'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26140,10 +26429,14 @@ products:
       - {code: '77.159', name: Aged Metal}
       - {code: '77.160', name: Obsidian Black}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:true-metallic-metal-core-set-set-de-60-pinturas-metalizadas]
+    evidence:
+      - bdb-super-hobby:/products/77273-True-Metallic-Metal-Core-Set-Paints-Brush-Guide.html
+      - mfr-vallejo-shop:true-metallic-metal-core-set-set-de-60-pinturas-metalizadas
   - id: vallejo/77601
     name: Set of 4 paints for painting aircraft - Metallic Panel
     productCode: '77601'
+    ean: '8429551776011'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26159,7 +26452,10 @@ products:
       - {code: '77.712', name: Steel}
       - {code: '77.724', name: Silver}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:metallic-panel, ret-radaddel:vallejo-metal-set-metallic-panel]
+    evidence:
+      - bdb-super-hobby:/products/77601-Metallic-Panel-Metal-Color-Set-4.html
+      - mfr-vallejo-shop:metallic-panel
+      - ret-radaddel:vallejo-metal-set-metallic-panel
   - id: vallejo/77602
     name: Set of 4 paints for painting nozzles - Jet Exhaust
     productCode: '77602'
@@ -26184,6 +26480,8 @@ products:
   - id: vallejo/77603
     name: Set of 4 paints for painting aircraft fuselages – Aluminium Dope
     productCode: '77603'
+    ean: '8429551776035'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26199,10 +26497,15 @@ products:
       - {code: '77.716', name: Satin Aluminium}
       - {code: '77.717', name: Matt Aluminium}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:aluminium-dope, ret-radaddel:vallejo-metal-set-aluminium-dope]
+    evidence:
+      - bdb-super-hobby:/products/77603-Aluminium-Dope-Metal-Color-Set-4.html
+      - mfr-vallejo-shop:aluminium-dope
+      - ret-radaddel:vallejo-metal-set-aluminium-dope
   - id: vallejo/77604
     name: Set of 4 paints for painting aircraft engines - Engine
     productCode: '77604'
+    ean: '8429551776042'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26218,7 +26521,10 @@ products:
       - {code: '77.720', name: Metallic Grey}
       - {code: '77.723', name: Exhaust Manifold}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:engine, ret-radaddel:vallejo-metal-set-engine]
+    evidence:
+      - bdb-super-hobby:/products/77604-Engine-Metal-Color-Set-4.html
+      - mfr-vallejo-shop:engine
+      - ret-radaddel:vallejo-metal-set-engine
   - id: vallejo/77657
     name: Gloss Metal Varnish 32ml - Auxiliaries
     productCode: '77657'
@@ -26515,6 +26821,8 @@ products:
   - id: vallejo/80250
     name: Set of 8 paints Champions of the Realm 8 x 8 ml - WizKids
     productCode: '80250'
+    ean: '8429551802505'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26534,10 +26842,14 @@ products:
       - {code: '80.200'}
       - {code: '80.201'}
     contentsFrom: stated
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-champions-of-the-realm-8-x-8-ml-wizkids]
+    evidence:
+      - bdb-super-hobby:/products/80250-Champions-of-the-Realm-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-champions-of-the-realm-8-x-8-ml-wizkids
   - id: vallejo/80251
     name: Set of 8 paints Dungeon Depths 8 x 8 ml - WizKids
     productCode: '80251'
+    ean: '8429551802512'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26557,10 +26869,14 @@ products:
       - {code: '80.200'}
       - {code: '80.201'}
     contentsFrom: stated
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-dungeon-depths-8-x-8-ml-wizkids]
+    evidence:
+      - bdb-super-hobby:/products/80251-Dungeon-Depths-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-dungeon-depths-8-x-8-ml-wizkids
   - id: vallejo/80252
     name: Set of 8 paints Protectors of Virtue 8 x 8 ml - WizKids
     productCode: '80252'
+    ean: '8429551802529'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26580,10 +26896,14 @@ products:
       - {code: '80.207'}
       - {code: '80.201'}
     contentsFrom: stated
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-protectors-of-virtue-8-x-8-ml-wizkids]
+    evidence:
+      - bdb-super-hobby:/products/80252-Protectors-of-Virtue-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-protectors-of-virtue-8-x-8-ml-wizkids
   - id: vallejo/80253
     name: Set of 8 paints Shadow Warriors 8 x 8 ml - WizKids
     productCode: '80253'
+    ean: '8429551802536'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26603,10 +26923,14 @@ products:
       - {code: '80.203'}
       - {code: '80.201'}
     contentsFrom: stated
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-shadow-warriors-8-x-8-ml-wizkids]
+    evidence:
+      - bdb-super-hobby:/products/80253-Shadow-Warriors-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-shadow-warriors-8-x-8-ml-wizkids
   - id: vallejo/80254
     name: Set of 8 paints Woodland Creatures 8 x 8 ml - WizKids
     productCode: '80254'
+    ean: '8429551802543'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26626,10 +26950,14 @@ products:
       - {code: '80.203'}
       - {code: '80.201'}
     contentsFrom: stated
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-woodland-creatures-8-x-8-ml-wizkids]
+    evidence:
+      - bdb-super-hobby:/products/80254-Woodland-Creatures-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-woodland-creatures-8-x-8-ml-wizkids
   - id: vallejo/80255
     name: Set of 8 paints Defenders of the Wild 8 x 8 ml - WizKids
     productCode: '80255'
+    ean: '8429551802550'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26649,10 +26977,14 @@ products:
       - {code: '80.200'}
       - {code: '80.201'}
     contentsFrom: stated
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-defenders-of-the-wild-8-x-8-ml-wizkids]
+    evidence:
+      - bdb-super-hobby:/products/80255-Defenders-of-the-Wild-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-defenders-of-the-wild-8-x-8-ml-wizkids
   - id: vallejo/80256
     name: Set of 8 paints Wood & Steel 8 x 8 ml - WizKids
     productCode: '80256'
+    ean: '8429551802567'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26672,10 +27004,12 @@ products:
       - {code: '80.054'}
       - {code: '80.201'}
     contentsFrom: stated
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-wood-steel-8-x-8-ml-wizkids]
+    evidence: [bdb-super-hobby:/products/80256-Wood-Steel-Set.html, mfr-vallejo-shop:set-de-8-pinturas-wood-steel-8-x-8-ml-wizkids]
   - id: vallejo/80257
     name: Set of 8 paints Masters of the Arcane 8 x 8 ml - WizKids
     productCode: '80257'
+    ean: '8429551802574'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26695,10 +27029,14 @@ products:
       - {code: '80.143'}
       - {code: '80.201'}
     contentsFrom: stated
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-masters-of-the-arcane-8-x-8-ml-wizkids]
+    evidence:
+      - bdb-super-hobby:/products/80257-Masters-of-the-Arcane-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-masters-of-the-arcane-8-x-8-ml-wizkids
   - id: vallejo/80258
     name: Set of 8 paints Arcane Elements 8 x 8 ml - WizKids
     productCode: '80258'
+    ean: '8429551802581'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26718,10 +27056,14 @@ products:
       - {code: '80.088'}
       - {code: '80.087'}
     contentsFrom: stated
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-arcane-elements-8-x-8-ml-wizkids]
+    evidence:
+      - bdb-super-hobby:/products/80258-Arcane-Elements-Set.html
+      - mfr-vallejo-shop:set-de-8-pinturas-arcane-elements-8-x-8-ml-wizkids
   - id: vallejo/80259
     name: Set of 8 paints Fleshtones 8 x 8 ml - WizKids
     productCode: '80259'
+    ean: '8429551802598'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26741,10 +27083,12 @@ products:
       - {code: '80.204'}
       - {code: '80.201'}
     contentsFrom: stated
-    evidence: [mfr-vallejo-shop:set-de-8-pinturas-fleshtones-8-x-8-ml-wizkids]
+    evidence: [bdb-super-hobby:/products/80259-Fleshtones.html, mfr-vallejo-shop:set-de-8-pinturas-fleshtones-8-x-8-ml-wizkids]
   - id: vallejo/80260
     name: 40-Paint Case for Wizkids Miniatures - Basic Level
     productCode: '80260'
+    ean: '8429551802604'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26796,10 +27140,14 @@ products:
       - {code: '80.207', name: Blue Wash}
       - {code: '80.201', name: Black Wash}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:maletin-de-40-pinturas-para-miniaturas-wizkids-nivel-basico]
+    evidence:
+      - bdb-super-hobby:/products/80260-Basic-Starter-Case-Set.html
+      - mfr-vallejo-shop:maletin-de-40-pinturas-para-miniaturas-wizkids-nivel-basico
   - id: vallejo/80261
     name: 40-Paint Case for Wizkids Miniatures – Advanced Level
     productCode: '80261'
+    ean: '8429551802611'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -26851,7 +27199,9 @@ products:
       - {code: '80.510', name: Gloss Varnish}
       - {code: '80.520', name: Matt Varnish}
     contentsFrom: description
-    evidence: [mfr-vallejo-shop:maletin-de-40-pinturas-para-miniaturas-wizkids-nivel-avanzado]
+    evidence:
+      - bdb-super-hobby:/products/80261-Wizkids-Intermediate-Case-Premium-Paints-Set.html
+      - mfr-vallejo-shop:maletin-de-40-pinturas-para-miniaturas-wizkids-nivel-avanzado
   - id: vallejo/90001
     name: Airbrush – Innovator
     productCode: '90001'

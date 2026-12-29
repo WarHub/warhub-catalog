@@ -1,6 +1,6 @@
 ## Acquisition health
 
-5 of 61 sources were not read by their latest run:
+5 of 62 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -19,6 +19,7 @@
 | arc-wargameportal | 2026-07-13 |  | 320 |  | ok 1 |  |
 | bdb-1001hobbies | 2026-12-29 | True | 1103 | 0 | ok 1 | skipped_unknown_code=3315 |
 | bdb-goupc | 2026-12-26 | False | 21 | 0 | ok 3 | corroborated=21, fetch_errors=20, mismatched_title=9, misses=0, queried=50, robots_crawl_delay_applied=10 |
+| bdb-super-hobby | 2026-12-29 | False | 471 | 0 | ok 1 | details_fetched=538, skipped_other_maker=1, skipped_unknown_code=4684, without_barcode=66 |
 | bdb-upcitemdb | 2026-12-26 | False | 41 | 0 | ok 3 | corroborated=41, fetch_errors=0, mismatched_title=10, misses=29, queried=80 |
 | mfr-ak-interactive | 2026-08-09 |  | 1253 |  | ok 1 |  |
 | mfr-ammo | 2026-12-29 | True | 2264 | 0 | ok 1 |  |

@@ -78,11 +78,11 @@ public static partial class SitemapPages
     private static string? Headline(string html) =>
         new[] { Html.Heading(html), Html.Title(html) }.Select(text => Html.Collapsed(text, "")).FirstOrDefault(text => text.Length > 0);
 
-    private static string? MakerOf(Facts facts, Taxonomy taxonomy) =>
+    public static string? MakerOf(Facts facts, Taxonomy taxonomy) =>
         (facts.Brand is { } brand ? taxonomy.MakerOfVendor(brand) : null) ?? (facts.Ean is { } ean ? taxonomy.MakerOfBarcode(ean) : null);
 
     /// <summary>The path as the site writes it, which is the id of the row. <see cref="Uri"/> would escape it in another way.</summary>
-    private static string PathOf(string address) => Path().Match(address).Groups[1].Value;
+    public static string PathOf(string address) => Path().Match(address).Groups[1].Value;
 
     /// <summary>The attributes of the product in <c>var BCData = {...};</c>.</summary>
     private static JsonElement? ScriptData(string html)
