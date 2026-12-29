@@ -8,6 +8,9 @@ list:
   lists: [{title: Chart, url: 'https://maker/chart.pdf', read: 2026-12-01}]
   finishes: {Gloss: ['1', H1], Matte: ['999']}
   ranges:
+  - set: Mr. Color Spray
+    paints:
+      SP2: {name: Orange}
   - set: Mr. Weathering Color
     paints:
       WC18: {name: Shade Brown}
@@ -27,6 +30,7 @@ archive:
 - {name: Brown, set: Mr. Color, code: '007'}
 - {name: White of old, set: Mr. Color, code: '001'}
 - {name: White, set: Mr. Color Spray, code: SP1}
+- {name: Orange, set: Mr. Color Spray, code: SP2}
 - {name: White, set: Aqueous, code: H1}
 - {name: Not C99, set: Another, code: '99'}
 stores:
@@ -38,6 +42,7 @@ stores:
 - {sku: WC19, ean: '4973028001037', name: a misprinted code, url: 'https://other/3', store: other}
 - {sku: S1, ean: '5060843100102', name: not Japanese, url: 'https://other/4', store: other}
 - {sku: S01, ean: '4973028001060', name: a wrong last digit, url: 'https://other/9', store: other}
+- {sku: S-02, ean: '4973028001075', name: a paint of the list, url: 'https://other/10', store: other}
 - {sku: PP201, ean: '4973028001044', name: a liner, url: 'https://other/5', store: other}
 - {sku: '4973028001068', ean: '4973028001068', name: an article with a barcode for its number, url: 'https://other/8', store: other}
 - {sku: MT606, ean: '4973028001051', name: a tool, url: 'https://other/6', store: other}
@@ -46,9 +51,10 @@ expected:
     White|Aqueous: {sku: H01, finish: Gloss, ean: '4973028001020', sourceUrl: 'https://other/2', source: other}
     White|Mr. Color: {sku: C1, finish: Gloss, ean: '4973028001013', additionalEans: ['4973028101010'], sourceUrl: 'https://maker/1', source: mfr-mr-hobby+aztoyhobby}
   additions:
+  - {name: Orange, set: Mr. Color Spray, productCode: SP2, ean: '4973028001075', sourceUrl: 'https://maker/chart.pdf', source: mr-hobby-chart}
   - {name: Shade Brown, set: Mr. Weathering Color, productCode: WC18, ean: '4973028001037', volumeMl: 40, sourceUrl: 'https://maker/3', source: mr-hobby-chart}
   candidates:
-  - {name: Mr.COLOR SPRAY, sku: S01-03, url: 'https://maker/2', source: mfr-mr-hobby, reason: 'codes of a known range absent from catalog: S02, S03'}
+  - {name: Mr.COLOR SPRAY, sku: S01-03, url: 'https://maker/2', source: mfr-mr-hobby, reason: 'codes of a known range absent from catalog: S03'}
   - {name: WEATHERING COLOR, sku: 'WC018,20', url: 'https://maker/3', source: mfr-mr-hobby, reason: 'codes of a known range absent from catalog: WC20'}
   - {name: WEATHERING LINER, sku: PP201-203, url: 'https://maker/4', source: mfr-mr-hobby, reason: manufacturer range absent from catalog (3 codes)}
   - {name: a liner, sku: PP201, url: 'https://other/5', source: other, reason: manufacturer range not in catalog}

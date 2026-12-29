@@ -52,6 +52,12 @@ public static partial class StoreBarcodes
         var items = new List<StoreItem>();
         foreach (var product in listed.Where(product => Takes(store, product)).DistinctBy(product => product.Handle, StringComparer.Ordinal))
         {
+            if (NumberIn(DataPattern.Find(store.TitleMatches ?? "").Match(product.Title)) is { } number)
+            {
+                // Of several variants the title does not say which one the number is.
+                if (product.Variants is [{ Sku: { } only }]) items.Add(new(number, only.Trim(), product.Title, $"{store.BaseUrl}/products/{product.Handle}", store.Id));
+                continue;
+            }
             var page = await ShopifyShop.Page(site, product.Handle, stop);
             foreach (var variant in page.Variants ?? [])
                 if (Html.Trimmed(variant.Sku) is { } sku && Html.Trimmed(variant.Barcode) is { } barcode)
@@ -70,6 +76,8 @@ public static partial class StoreBarcodes
     {
         var products = new List<string>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var sitemap in store.Sitemaps)
+            products.AddRange((await Sitemap.Addresses(site, sitemap, stop)).Select(address => Own(address, store)).Where(address => seen.Add(address) && IsProduct(address)));
         foreach (var listing in store.Listings)
             for (var page = 1; page == 1 || store.NextPage is not null; page++)
             {
@@ -79,12 +87,15 @@ public static partial class StoreBarcodes
                 seen.Add(address);
                 var links = LinksIn(html ?? "", store).Where(seen.Add).ToList();
                 if (links.Count == 0) break; // some shops repeat their last page, or show an empty one that links to itself
-                products.AddRange(links.Where(link => DataPattern.Find(store.UrlMatches ?? "").IsMatch(link)));
+                products.AddRange(links.Where(IsProduct));
             }
         var items = new List<StoreItem>();
         foreach (var product in products)
-            if (await PageIfThere(site, product, stop) is { } html && ItemOn(html, product, store) is { } item) items.Add(item);
-        return new(items, products.Count);
+            if (ItemIn(product, store) is { } item) items.Add(item);
+            else if (await PageIfThere(site, product, stop) is { } html) items.AddRange(ItemsOn(html, product, store));
+        return new(items, store.OnPage is null ? products.Count : items.Count);
+
+        bool IsProduct(string address) => DataPattern.Find(store.UrlMatches ?? "").IsMatch(address) && (store.InAddress is null || Said(address, store).Success);
     }
 
     private static async Task<string?> PageIfThere(SiteClient site, string address, CancellationToken stop)
@@ -102,13 +113,32 @@ public static partial class StoreBarcodes
     /// <summary>The addresses on a shelf, without the shop's own.</summary>
     private static IEnumerable<string> LinksIn(string html, Store store) =>
         (store.ProductLink is { } pattern ? DataPattern.Find(pattern) : Link()).Matches(html)
-            .Select(link => Html.Decode(link.Groups[1].Value)).Select(link => link.StartsWith(store.BaseUrl, StringComparison.Ordinal) ? link[store.BaseUrl.Length..] : link);
+            .Select(link => Own(Html.Decode(link.Groups[1].Value), store));
+
+    private static IEnumerable<StoreItem> ItemsOn(string html, string address, Store store) => store.OnPage is { } pattern
+        ? DataPattern.Find(pattern).Matches(html).Select(said => ItemOf(said, address, store)).OfType<StoreItem>()
+        : new[] { ItemOn(html, address, store) }.OfType<StoreItem>();
+
+    private static string Own(string address, Store store) => address.StartsWith(store.BaseUrl, StringComparison.Ordinal) ? address[store.BaseUrl.Length..] : address;
+
+    /// <summary>What a product's address states alone. Null when it lacks the number or the barcode.</summary>
+    private static StoreItem? ItemIn(string address, Store store) =>
+        ItemOf(Said(address, store), address, store) is { } item ? item with { Name = item.Name.Replace('-', ' ').Trim() } : null;
+
+    private static StoreItem? ItemOf(Match said, string address, Store store) =>
+        Html.Trimmed(said.Groups["ean"].Value) is { } barcode && NumberIn(said) is { } sku ? new(sku, barcode, said.Groups["name"].Value, store.BaseUrl + address, store.Id) : null;
+
+    private static Match Said(string address, Store store) => store.InAddress is { } pattern ? DataPattern.Find(pattern).Match(address) : Match.Empty;
+
+    /// <summary>Most shops write their addresses in small letters.</summary>
+    private static string? NumberIn(Match said) => Html.Trimmed(said.Groups["sku"].Value.ToUpperInvariant());
 
     /// <summary>What a product's page states for search engines, as JSON or else as attributes. Null when it lacks the number or the barcode.</summary>
     public static StoreItem? ItemOn(string html, string address, Store store)
     {
         var stated = JsonLd.Products(html).Select(product => (Sku: JsonLd.Text(product, "mpn") ?? JsonLd.Text(product, "sku"), Ean: JsonLd.Barcode(product), Name: JsonLd.Text(product, "name"))).FirstOrDefault();
         if (stated.Ean is null) stated = (Html.Trimmed(Sku().Match(html).Groups[1].Value), Html.Trimmed(Gtin().Match(html).Groups[1].Value), Html.Collapsed(Html.Heading(html), " "));
+        if (NumberIn(Said(address, store)) is { } number) stated.Sku = number;
         return stated is { Sku: { } sku, Ean: { } barcode } ? new(sku, barcode, stated.Name ?? "", store.BaseUrl + address, store.Id) : null;
     }
 

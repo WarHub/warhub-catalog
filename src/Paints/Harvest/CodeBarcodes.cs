@@ -64,52 +64,68 @@ internal static partial class CodeBarcodes
         var rows = Rows(brand, rule);
         var shops = rows.Select(row => (row.Code, row.Item.Ean, row.Item.Store)).Distinct().ToLookup(row => (row.Code, row.Ean));
         // A paint that was renamed kept its number. The barcode goes to the one that has its place.
-        var paints = brand.Archive.Paints.Where(paint => paint.ProductCode is not null).OrderBy(paint => paint.SupersededBy is null)
-            .GroupBy(paint => paint.ProductCode!, StringComparer.Ordinal).Select(same => same.Last()).ToList();
-        var byCode = paints.GroupBy(paint => Comparable(brand.Maker, paint.ProductCode!), StringComparer.Ordinal).ToDictionary(same => same.Key, same => same.Last(), StringComparer.Ordinal);
-        var stated = paints.ToDictionary(paint => paint.ProductCode!, _ => new List<StoreItem>(), StringComparer.Ordinal);
-        var holders = new Dictionary<string, string>(StringComparer.Ordinal);
-        foreach (var (item, code) in rows)
+        // Where one number is a colour in several ranges, shops name each pot by its item number.
+        var numbered = brand.Archive.Paints.OrderBy(paint => paint.SupersededBy is null)
+            .SelectMany(paint => paint.Skus.Select(sku => sku.Code).Prepend(paint.ProductCode).OfType<string>().Select(number => (Number: number, Paint: paint))).ToList();
+        var byCode = new Dictionary<string, Paint>(StringComparer.Ordinal);
+        foreach (var (number, paint) in numbered) byCode[Comparable(brand.Maker, number)] = paint;
+        foreach (var (number, paint) in numbered) byCode[number] = paint; // 57 and 057 may be two paints
+        var stated = new List<(Paint Paint, StoreItem Item)>();
+        foreach (var (item, article, code) in rows)
         {
             var barcode = item.Ean;
             // Outside the maker's own numbers two shops that say the same have read it from the bottle.
             var isConfirmed = brand.Maker.BarcodeBlock is not null ? barcode == code
                 : (rule.Begin is { } begin && DataPattern.Find($"^(?:{begin})").IsMatch(barcode)) || shops[(code, barcode)].Skip(1).Any();
-            var paint = byCode.GetValueOrDefault(code)?.ProductCode;
-            var refusal = !isConfirmed || Barcode.Canonical(barcode) is null ? $"rejected barcode {barcode}"
-                : paint is null ? "no paint of the catalog has this code"
-                : !holders.TryAdd(barcode, paint) && holders[barcode] != paint ? $"rejected barcode {barcode}: {holders[barcode]} has it" : null;
-            if (refusal is not null) brand.Refuse(item.Name, item.Sku, item.Url, item.Store, refusal);
-            else stated[paint!].Add(item);
+            if (!isConfirmed || Barcode.Canonical(barcode) is null) Refuse(item, $"rejected barcode {barcode}");
+            else if (byCode.GetValueOrDefault(article, byCode.GetValueOrDefault(code)!) is { } paint) stated.Add((paint, item));
+            else Refuse(item, "no paint of the catalog has this code");
         }
-        foreach (var paint in paints)
+        var holders = stated.ToLookup(row => row.Item.Ean, row => row.Paint, StringComparer.Ordinal);
+        foreach (var said in stated.Where(row => IsOnlyOf(row.Paint, row.Item)).GroupBy(row => row.Paint.Id, StringComparer.Ordinal))
         {
-            if (stated[paint.ProductCode!] is [var first, ..] said)
-            {
-                var entry = State(brand, paint, [.. said.Select(item => item.Ean)]);
-                entry.Paint = entry.Paint.Or(new() { Name = "", Set = "", SourceUrl = first.Url, Source = first.Store });
-            }
+            var (paint, first) = said.First();
+            var entry = State(brand, paint, [.. said.Select(row => row.Item.Ean)]);
+            entry.Paint = entry.Paint.Or(new() { Name = "", Set = "", SourceUrl = first.Url, Source = first.Store });
         }
+
+        bool IsOnlyOf(Paint paint, StoreItem item)
+        {
+            if (OtherWith(brand, item.Ean, paint, holders[item.Ean]) is not { } other) return true;
+            Refuse(item, $"rejected barcode {item.Ean}: {other.ProductCode} has it too");
+            return false;
+        }
+
+        void Refuse(StoreItem item, string reason) => brand.Refuse(item.Name, item.Sku, item.Url, item.Store, reason);
     }
 
+    /// <summary>
+    /// Another paint that shops or the archive give this barcode to: a mistake, and nobody can tell whose. Null when there is
+    /// none, or when the paint is published with it.
+    /// </summary>
+    public static Paint? OtherWith(BrandReading brand, string barcode, Paint paint, IEnumerable<Paint> holders) => paint.Barcodes.Contains(barcode, StringComparer.Ordinal) ? null
+        : holders.Concat(brand.Archive.WithBarcode(barcode)).FirstOrDefault(other => other.Id != paint.Id && other.SupersededBy != paint.Id);
+
     /// <summary>The rows whose article number holds a code of the maker.</summary>
-    private static List<(StoreItem Item, string Code)> Rows(BrandReading brand, BarcodeRule rule) =>
+    private static List<(StoreItem Item, string Article, string Code)> Rows(BrandReading brand, BarcodeRule rule) =>
         [.. from item in brand.StoreItems
             let article = DataPattern.Whole(rule.Article!).Match(item.Sku)
             where article.Success
-            select (item, Comparable(brand.Maker, article.Groups[1].Value))];
+            select (item, article.Groups[1].Value, Comparable(brand.Maker, article.Groups[1].Value))];
 
     /// <summary>
-    /// The barcode that is made of the code, or the code as shops write it: they leave out its dash, and the letters AK before those
-    /// of Abteilung 502.
+    /// The barcode that is made of the code, or the code as shops write it: they leave out its dash or the zeros before the
+    /// number or add some, write Ex as EX, and leave out the letters AK before those of Abteilung 502.
     /// </summary>
-    private static string Comparable(PaintMaker maker, string code) => maker.BarcodeOf(code) ?? AbteilungOnly().Replace(code.Replace("-", "", StringComparison.Ordinal), "AKABT");
+    private static string Comparable(PaintMaker maker, string code) =>
+        maker.BarcodeOf(code) ?? AbteilungOnly().Replace(FirstZeros().Replace(code.ToUpperInvariant().Replace("-", "", StringComparison.Ordinal), ""), "AKABT");
 
     /// <summary>The code has found the paint, so one word is enough, give or take its spelling: Ochre and Ocher, Viscera and Visceral.</summary>
     private static bool ShareWord(string name, string other) => Words(name).Any(word => Words(other).Any(otherWord => NameKey.Likeness(word, otherWord) >= 0.75));
 
     private static List<string> Words(string name) => [.. Word().Matches(name.ToLowerInvariant()).Select(word => word.Value)];
 
+    [GeneratedRegex("(?<![0-9])0+(?=[0-9])", RegexOptions.CultureInvariant)] private static partial Regex FirstZeros();
     [GeneratedRegex("^ABT", RegexOptions.CultureInvariant)] private static partial Regex AbteilungOnly();
     [GeneratedRegex(@"\p{L}{3,}|[0-9]+", RegexOptions.CultureInvariant)] private static partial Regex Word();
 }

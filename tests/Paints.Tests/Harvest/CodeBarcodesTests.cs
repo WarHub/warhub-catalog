@@ -41,11 +41,33 @@ public class CodeBarcodesTests
         Assert.Equal(reason, Assert.Single(Read(Begins, "{name: Black, set: Colors, code: A1}", Item(sku, ean)).Candidates).Reason);
 
     [Fact]
-    public void One_barcode_goes_to_one_paint()
+    public void A_barcode_that_two_paints_get_is_of_neither_unless_one_is_published_with_it()
     {
-        var harvest = Read(Begins, "{name: Black, set: Colors, code: A1}, {name: White, set: Colors, code: A2}", $"{Item("A1", "5060843100102")}, {Item("A2", "5060843100102")}");
-        Assert.Equal(["Black|Colors"], harvest.Enrich.Keys.ToList());
-        Assert.Equal("rejected barcode 5060843100102: A1 has it", Assert.Single(harvest.Candidates).Reason);
+        const string White = "{name: White, set: Colors, code: A2}";
+        var both = $"{Item("A1", "5060843100102")}, {Item("A2", "5060843100102")}";
+        var harvest = Read(Begins, $"{{name: Black, set: Colors, code: A1}}, {White}", both);
+        Assert.Empty(harvest.Enrich);
+        Assert.Equal(["rejected barcode 5060843100102: A1 has it too", "rejected barcode 5060843100102: A2 has it too"], harvest.Candidates.Select(row => row.Reason).ToList());
+
+        const string Published = "{name: Black, set: Colors, code: A1, ean: '5060843100102'}";
+        Assert.Equal(["Black|Colors"], Read(Begins, $"{Published}, {White}", both).Enrich.Keys.ToList());
+        Assert.Empty(Read(Begins, $"{Published}, {White}", Item("A2", "5060843100102")).Enrich);
+    }
+
+    [Fact]
+    public void A_number_that_ranges_share_is_told_apart_by_the_item_number()
+    {
+        var harvest = SmallHarvest.Read("acme", $$"""
+            harvest:
+              onlySourceOf: [Tins]
+              ranges: [{set: Tins}]
+              barcodes: {article: '(A.*)', begin: 506084}
+            list: {source: acme-list, lists: [{title: List, url: 'https://list', read: 2026-12-01}], ranges: [{set: Tins, paints: {AA0360: {name: Black, number: '33'} } }] }
+            archive: [{name: Black, set: Tins, code: '33', items: [AA0360]}, {name: Matt Black, set: Sprays, code: '33', items: [AD0033]}]
+            stores: [{{Item("AD0033", "5060843100102")}}, {{Item("AA0360", "5060843100119")}}]
+            """);
+        Assert.Equal("5060843100102", harvest.Enrich["Matt Black|Sprays"].Ean);
+        Assert.Equal(["AA0360 5060843100119"], harvest.Additions.Select(paint => $"{paint.ItemNumber} {paint.Ean}").ToList());
     }
 
     [Fact]
@@ -88,6 +110,17 @@ public class CodeBarcodesTests
     [Fact]
     public void Shops_leave_out_letters_of_a_code() =>
         Assert.Equal(["Sepia|Oils"], Read("article: '(ABT.+)', begin: 506084", "{name: Sepia, set: Oils, code: AKABT002}", Item("ABT002", "5060843100102")).Enrich.Keys.ToList());
+
+    [Fact]
+    public void Shops_write_a_number_with_more_zeros_or_fewer()
+    {
+        Assert.Equal(["Black|Enamels"], Read("article: '(.+)', begin: 506084", "{name: Black, set: Enamels, code: Ge-02}", Item("GE002", "5060843100102")).Enrich.Keys.ToList());
+        Assert.Equal(["Red|Colors"], Of("N57"));
+        Assert.Equal(["Blue|Colors"], Of("N057"));
+
+        static List<string> Of(string sku) =>
+            Read("article: 'N(.+)', begin: 506084", "{name: Red, set: Colors, code: '57'}, {name: Blue, set: Colors, code: '057'}", Item(sku, "5060843100102")).Enrich.Keys.ToList();
+    }
 
     [Fact]
     public void A_product_of_the_same_code_and_name_gives_its_barcodes()

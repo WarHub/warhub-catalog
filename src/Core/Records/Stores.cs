@@ -18,22 +18,32 @@ public sealed record Store : IJsonOnDeserialized
     public IReadOnlyList<string> Collections { get; init; } = [];
     public IReadOnlyList<string> Vendors { get; init; } = [];
     public IReadOnlyList<string> IncludeTypes { get; init; } = [];
+    /// <summary>Its group <c>sku</c>, if it has one, is the article number: the shop's own is then the barcode.</summary>
     public string? TitleMatches { get; init; }
 
     // Pages
+    /// <summary>Sitemaps, packed or not, or lists of sitemaps.</summary>
+    public IReadOnlyList<string> Sitemaps { get; init; } = [];
     public IReadOnlyList<string> Listings { get; init; } = [];
     /// <summary>What a listing's address ends with from the second page on; <c>{n}</c> is the number.</summary>
     public string? NextPage { get; init; }
     /// <summary>Group 1 is the address of a product.</summary>
     public string? ProductLink { get; init; }
     public string? UrlMatches { get; init; }
+    /// <summary>
+    /// What the address of a product says of it, in the groups <c>sku</c>, <c>ean</c> and <c>name</c>. An address that does not
+    /// fit is no product of the brand. The number comes before that of the page, and with a barcode no page is asked for.
+    /// </summary>
+    public string? InAddress { get; init; }
+    /// <summary>Each product that a page states, with the same groups, where a page sells several or states none for search engines.</summary>
+    public string? OnPage { get; init; }
 
     [JsonIgnore]
     public Politeness Politeness => new() { Rps = Rps, TimeoutSeconds = 60 };
 
     void IJsonOnDeserialized.OnDeserialized()
     {
-        foreach (var pattern in (string?[])[TitleMatches, ProductLink, UrlMatches]) DataPattern.Check(pattern);
+        foreach (var pattern in (string?[])[TitleMatches, ProductLink, UrlMatches, InAddress, OnPage]) DataPattern.Check(pattern);
     }
 }
 

@@ -211,7 +211,11 @@ internal sealed class BrandReading
     }
 
     /// <summary>What the harvest says of a paint so far: its addition, or else its entry, a new one if need be.</summary>
-    public Entry EntryOf(Paint paint) => AddedWith(paint.ProductCode) ?? HeldEntryOf(paint);
+    public Entry EntryOf(Paint paint) => (paint.Skus.Count > 0 ? Added.Find(entry => IsSold(entry.Paint, paint)) : AddedWith(paint.ProductCode)) ?? HeldEntryOf(paint);
+
+    /// <summary>Several ranges may share a code, so the item number tells more, where both have one.</summary>
+    private static bool IsSold(Addition added, Paint paint) => added.ItemNumber is null ? added.ProductCode is not null && added.ProductCode == paint.ProductCode
+        : paint.Skus.Any(sku => sku.Code == added.ItemNumber || added.AdditionalItemNumbers.Contains(sku.Code, StringComparer.Ordinal));
 
     /// <summary>The entry of a paint of the archive, a new one if need be.</summary>
     public Entry HeldEntryOf(Paint paint)
