@@ -153,6 +153,17 @@ public sealed class SwatchRunTests : IDisposable
     }
 
     [Fact]
+    public async Task A_chart_may_name_the_paints_whose_pictures_it_reads()
+    {
+        shop.WriteBrand("acme", $"name: Rust, imageUrl: 'http://maker.test/red', {Details("Base", "")}", $"name: Moss, productCode: A2, imageUrl: 'http://maker.test/green', {Details("Base", "")}");
+        AddPictures();
+        Charts($"{{id: balls, {ByPicture}, onlyCodes: [A2]}}");
+        await shop.Run();
+        Assert.Equal("Moss|Base|A2", Assert.Single(shop.Swatches("acme")).Key);
+        Assert.Equal(["http://maker.test/green"], shop.Asked);
+    }
+
+    [Fact]
     public async Task A_picture_may_be_found_by_the_paints_name()
     {
         shop.WriteBrand("acme", $"name: Blood Red!, productCode: A1, {Details("Base", "")}", $"name: Dissenter, productCode: A2, {Details("Base", "")}");
