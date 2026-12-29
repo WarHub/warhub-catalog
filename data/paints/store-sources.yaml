@@ -157,6 +157,20 @@ mr-hobby:
       nextPage: strana-{n}/
       productLink: '<a href="([^"]+)" class="name"'
       urlMatches: '^/(?!sada)(?:farb|lak|riedidl|zakladn|textur|transparat|spomal|.*surfacer|.*top-coat|.*\d-?ml\b)'
+    # Its number is `gunz` and the maker's code, filled with zeros (`gunzh052`).
+    - id: 1001hobbies
+      platform: pages
+      baseUrl: https://www.1001hobbies.fr
+      rps: 0.3
+      sitemaps: *1001hobbies
+      inAddress: '/\d+-(?:mr-hobby-)?gunze-(?:gunz|hb-)(?<sku>(?:b|c|ca|cl|cm|cr|cre|cv|g[hm]|gx|h|hcr|hdq|hgq|hms|hs[fm]|hug|lac|lg|n|nga|s|s[fgm]|svc|t|ug|um|wp|wt|xac|xc|xgc|xgm|xhug)-?\d+)-(?<name>.*)-(?<ean>\d{8,14})\.html$'
+    # Read for what the shops before it lack only.
+    - id: super-hobby
+      platform: pages
+      baseUrl: https://www.super-hobby.com
+      rps: 0.3
+      sitemaps: [/sitemap.xml]
+      inAddress: '/products/(?!.*uszkodz)(?<sku>HDQ[0-9]+|HGQ-0[1-7]|HUG10[678]|H-51[124]|H34[1-6]|B-612|BG675|XAC01|UG2[6-9]|GM-2[01]|CKA01|XGC0[123]|LG115|CL202|CMC[0-9]{2}|C03[89]|C040|S109|S030|S035|SJ00[12]|S063|S117|SM-08|SF-294|WTT111)-'
 
 tamiya:
   # tamiya.com lists every paint by its item number and prints no barcode.
