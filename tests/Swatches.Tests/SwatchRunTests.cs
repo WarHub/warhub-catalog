@@ -236,6 +236,28 @@ public sealed class SwatchRunTests : IDisposable
     }
 
     [Fact]
+    public async Task Only_a_paint_that_is_called_white_may_be_as_white_as_the_backdrop()
+    {
+        shop.WriteBrand("acme", $"name: Off-White 30 ml, productCode: A1, imageUrl: 'http://maker.test/paper', {Details("Base", "")}", $"name: White Gold, productCode: A2, imageUrl: 'http://maker.test/paper', {Details("Base", "")}", $"name: Snowwhite, productCode: A3, imageUrl: 'http://maker.test/paper', {Details("Base", "")}",
+            $"name: Brown for White, productCode: A4, imageUrl: 'http://maker.test/paper', {Details("Base", "")}");
+        shop.Files["http://maker.test/paper"] = Draw(20, 20, (_, _) => new(250, 250, 250)).ToPng();
+        Charts($"{{id: tins, {ByPicture}}}");
+        await shop.Run();
+        Assert.Equal(("Off-White 30 ml|Base|A1", "#FAFAFA"), (Assert.Single(shop.Swatches("acme")).Key, shop.Swatches("acme").Values.Single().Hex));
+        Assert.Contains("backdrop-white", shop.Log, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_white_paint_is_read_where_the_picture_shows_it_before_the_backdrop_is_taken_for_it()
+    {
+        shop.WriteBrand("acme", $"name: Old White, productCode: A1, imageUrl: 'http://maker.test/half', {Details("Base", "")}");
+        shop.Files["http://maker.test/half"] = Draw(40, 20, (x, _) => x < 20 ? new(250, 250, 250) : new(225, 220, 200)).ToPng();
+        Charts("{id: tins, type: item-image, regions: [{x0: 0, y0: 0, x1: 0.4, y1: 1}, {x0: 0.6, y0: 0, x1: 1, y1: 1}]}");
+        await shop.Run();
+        Assert.Equal("#E1DCC8", Assert.Single(shop.Swatches("acme")).Value.Hex);
+    }
+
+    [Fact]
     public async Task A_picture_at_another_address_than_the_chart_allows_is_not_asked_for()
     {
         shop.WriteBrand("acme", $"name: Old, productCode: A1, imageUrl: 'http://maker.test/red', {Details("Base", "")}", $"name: New, productCode: A2, imageUrl: 'http://refuses.test/green', {Details("Base", "")}");

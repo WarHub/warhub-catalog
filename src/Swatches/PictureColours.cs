@@ -28,7 +28,7 @@ internal static partial class PictureColours
         foreach (var paint in paints[true].Concat(coloured).OrderBy(LabelOf, StringComparer.Ordinal))
         {
             var (code, url) = (LabelOf(paint), AddressOf(paint, chart)!);
-            if (await TryRead(brand, chart, code, url, stop) is not { } picture) continue;
+            if (await TryRead(brand, chart, paint, url, stop) is not { } picture) continue;
             var reading = Shift.Of(Sheen.Of(picture, paint, chart), chart.GradientStops);
             readings.Add(reading);
             if (chart.SkipCodes.Contains(code, StringComparer.Ordinal))
@@ -64,11 +64,21 @@ internal static partial class PictureColours
         brand.Log($"/{chart.Id}: {readings.Count} pictures read, {filled} for paints without a colour, {distances.Count} compared{Agreement(distances)}");
     }
 
-    private static async Task<Reading?> TryRead(BrandReading brand, ItemImage chart, string code, string url, CancellationToken stop)
+    private static async Task<Reading?> TryRead(BrandReading brand, ItemImage chart, Paint paint, string url, CancellationToken stop)
     {
+        var code = LabelOf(paint);
         try
         {
-            return ItemImageReader.Read(await brand.Downloads.Get(url, stop), code, chart);
+            var picture = await brand.Downloads.Get(url, stop);
+            try
+            {
+                return ItemImageReader.Read(picture, code, chart);
+            }
+            catch (InvalidDataException) when (chart.RejectBackdrop && IsCalledWhite().IsMatch(paint.Name))
+            {
+                // A paint that is called white may be as white as what is behind it, but only where no region shows another colour.
+                return ItemImageReader.Read(picture, code, chart with { RejectBackdrop = false });
+            }
         }
         catch (FetchException error)
         {
@@ -106,6 +116,7 @@ internal static partial class PictureColours
     private static string Agreement(List<double> distances) => distances.Count == 0 ? "" : string.Create(CultureInfo.InvariantCulture,
         $": half of them within {distances.Order().ElementAt(distances.Count / 2):F1}, {100.0 * distances.Count(distance => distance <= Near) / distances.Count:F0} % within {Near}");
 
+    [GeneratedRegex(@"(?<![\p{L}\p{N}]|\bfor )white(?: [0-9]+ ?(?:g|gr|ml|oz))?\z", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)] private static partial Regex IsCalledWhite();
     [GeneratedRegex(@"[\p{Mn}'‘’]", RegexOptions.CultureInvariant)] private static partial Regex Mark();
     [GeneratedRegex(@"[^\p{L}\p{N}]+", RegexOptions.CultureInvariant)] private static partial Regex NotInWord();
 }
