@@ -1761,9 +1761,11 @@ createx:
         skipCodes: [W050],
         urlTemplate: 'https://cdn.shopify.com/s/files/1/0702/2942/6364/files/{code}.jpg',
         region: { x0: 0.32, y0: 0.48, x1: 0.45, y1: 0.58 } }
-    - { id: chip-wicked-pearl, type: item-image, set: Wicked Pearl & Metallic, rejectBackdrop: false,
+    # Photographs of the painted shape: its face, its dark upper side and the light at its edge. The tiles of the pearls for the
+    # airbrush are no such thing: they fade to the right because the paint lies thinner there.
+    - { id: chip-wicked-pearl, type: item-image, set: Wicked Pearl & Metallic, rejectBackdrop: false, showsSheen: true,
         urlTemplate: 'https://cdn.shopify.com/s/files/1/0702/2942/6364/files/{code}.jpg',
-        region: { x0: 0.32, y0: 0.48, x1: 0.45, y1: 0.58 } }
+        maxSpread: 100, region: { x0: 0.33, y0: 0.38, x1: 0.76, y1: 0.67 } }
     - { id: chip-airbrush, type: item-image, setPrefix: Airbrush, rejectBackdrop: false,
         urlTemplate: 'https://cdn.shopify.com/s/files/1/0702/2942/6364/files/{code}.jpg',
         region: { x0: 0.32, y0: 0.48, x1: 0.45, y1: 0.58 } }
