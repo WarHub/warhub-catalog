@@ -2399,9 +2399,9 @@ sunin7:
     # The flat chips on the later charts, measured in the middle: data/paints/lists/sunin7.yaml.
     - {id: colour-list, type: stated, source: sunin7-lists}
     # The maker's own pictures, as USA Gundam Store shows them: a ball that is painted with the paint. Not read: the clear and the
-    # fluorescent lacquers, whose ball is a metal under the paint; the pearls of the XC range, which have their hue over black alone; the
-    # painted cars; and what was photographed too dark (UG, JXF), where a light grey comes out nearly black. The balls of the
-    # Basic Color range do not agree with its chart.
+    # fluorescent lacquers, whose ball is a metal under the paint; the painted cars; the chameleons, on a plate with a relief; and
+    # what was photographed too dark (UG, JXF), where a light grey comes out nearly black. The balls of the Basic Color range do not
+    # agree with its chart.
     # The ball on the right, over white.
     - id: super-metal-balls
       type: item-image
@@ -2431,6 +2431,14 @@ sunin7:
       rejectBackdrop: false
       showsSheen: true
       regions: [{ x0: 0.6, y0: 0.5, x1: 0.672, y1: 0.62 }]
+    # The clear pearls have two balls, and nearly nothing to see on the white one: their hex is what they are over black. Without
+    # XC-03, Ruby Red, which is mauve there.
+    - id: pearl-balls-over-black
+      type: item-image
+      set: Pearl
+      onlyCodes: [XC-01, XC-02, XC-04, XC-05, XC-06, XC-07, XC-08]
+      rejectBackdrop: false
+      region: { x0: 0.13, y0: 0.6, x1: 0.2, y1: 0.74 }
     - id: electroplated-ball
       type: item-image
       set: Special
