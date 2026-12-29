@@ -4494,6 +4494,103 @@ jacquard:
       regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
       maxSpread: 15
       rejectBackdrop: false
+    # The shop has a drawn field of each colour too, with a grain where the paint is a metal: a colour, but no sheen. Of the paints
+    # shown over a light and a dark ground, the left half is over the light one.
+    - id: lumiere
+      type: item-image
+      set: Lumiere
+      urlPrefix: https://cdn.shopify.com/
+      region: { x0: 0.04, y0: 0.1, x1: 0.45, y1: 0.62 }
+      maxSpread: 90
+      rejectBackdrop: false
+    - id: professional-screen-ink-metallics
+      type: item-image
+      set: Professional Screen Ink
+      urlPrefix: https://cdn.shopify.com/
+      region: { x0: 0.04, y0: 0.1, x1: 0.45, y1: 0.62 }
+      maxSpread: 90
+      rejectBackdrop: false
+    - id: versatex-screen-ink-metallics
+      type: item-image
+      set: Versatex Screen Ink
+      urlPrefix: https://cdn.shopify.com/
+      region: { x0: 0.04, y0: 0.1, x1: 0.45, y1: 0.62 }
+      maxSpread: 90
+      rejectBackdrop: false
+    - id: super-fast-acid-dye
+      type: item-image
+      set: Super Fast Acid Dye for Wool
+      urlPrefix: https://cdn.shopify.com/
+      region: { x0: 0.04, y0: 0.1, x1: 0.45, y1: 0.62 }
+      rejectBackdrop: false
+    # The fields of the page of the powders. The Duo and Interference ones have two colours each, and wait for a reading of both.
+    - id: pearl-ex
+      type: item-image
+      set: Pearl Ex Powdered Pigments
+      urlTemplate: '{name}'
+      region: { x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.6 }
+      maxSpread: 90
+      rejectBackdrop: false
+      spellings:
+        Antique Bronze: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028994303-VOW67IZ256OP6BHSLGJI/JA_JPX660_antiquebronze.jpg
+        Antique Copper: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028994508-QWBSTXVABN6QY67OR49C/JA_JPX661_antiquecopper.jpg
+        Antique Gold: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028993473-5GOOE6J6373CGFYNDSMN/JA_JPX659_antiquegold.jpg
+        Antique Silver: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028995028-6NBM6EINIJLJA4P48FMT/JA_JPX662_antiquesliver.jpg
+        Apple Green: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028984279-H2JK0W8DRDBUNOIOGYC9/JA_JPX635_apple+green.jpg
+        Aztec Gold: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028993297-XYWTBE3WLONUUNOEZXAH/JA_JPX658_aztecgold.jpg
+        Blue Russet: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527029006630-Z107WKZ4AKMV65GGW3KU/JA_JPX689_bluerusset.jpg
+        Bright Yellow: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527029001556-NUO9M06LUWQLPA7AYIX1/JA_JPX683_brightyellow.jpg
+        Brilliant Gold: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028992179-U31KLJMVW5DGRR5NL6TK/JA_JPX656_brilliantgold.jpg
+        Carbon Black: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028985776-HTUYL19TFH4P4DF9QYHF/JA_JPX640_carbonblack.jpg
+        Citrine: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028981621-A419XC32XXFQTPG3WDL5/JA_JPX630_citrine.jpg
+        Dark Brown: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028985097-FH509SPLA7CRDERWWNM8/JA_JPX637_dark+brown.jpg
+        Emerald: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028985091-84X1BYV9WWBRL6SQ1YVE/JA_JPX636_emerald.jpg
+        Flamingo Pink: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527029001752-QW84RZBQXIKY7ZNINCWB/JA_JPX684_flamingopink.jpg
+        Grey Lavender: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028987538-OP9RFGEKRQWT41OBY90F/JA_JPX645_greylavendar.jpg
+        Hot Copper: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1591236730707-9FBAC99OKVTZ122N0DSW/JA_JPX697_Hot-Copper.jpg
+        Knox Gold: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1591236730822-UTQT2055RYNECQ50I56Y/JA_JPX690_Knox-Gold.jpg
+        Macropearl: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028989914-DS0TSL5500VFRXW44UIA/JA_JPX652_macropearl.jpg
+        Magenta: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028982772-H4QLYX19AGASCXYJHKM2/JA_JPX632_magenta.jpg
+        Magic White: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1786548239011-DVYEQAPHNZLXBSBETG3T/649_MagicWhite.jpg
+        Micropearl: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028988660-T9O5CI6KKAYLUJKB9GQC/JA_JPX650_micropearl.jpg
+        Mink: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028987716-UCKM5SBQNJXC25AD3C0V/JA_JPX646_mink.jpg
+        Misty Lavender: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527029005830-12T3RVXY4FPPHX4IJET4/JA_JPX688_mistylavendar.jpg
+        Pearl White: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028989156-A2MNRMZFXM10BL8SJVKF/JA_JPX651_pearlwhite.jpg
+        Pink Gold: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028986862-21NQB8B4KRSBF24LGSQT/JA_JPX643_pinkgold.jpg
+        Pumpkin Orange: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028986046-GSI6HWP4P8EGCZ1TUKCO/JA_JPX641_pumpkorange.jpg
+        Red Russet: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028990208-WQUU2HTZ85I7P0006WKA/JA_JPX653_redrusset.jpg
+        Reflex Violet: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028987143-Y2BC4K709IVPN34IJCDV/JA_JPX644_reflexviolet.jpg
+        Rose Gold: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527029009158-H07ZTWVH1JGLMC6JEKHH/JA_JPX694_rosegold.jpg
+        Salmon Pink: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028986551-TD5WKB9N8SPYWBEQ2MN4/JA_JPX642_salmonpink.jpg
+        Sapphire Blue: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028984183-LNO4H8H3TFUKVVQTVA5E/JA_JPX634_sapphire+blue.jpg
+        Scarlet: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028981525-CPLC6X9ECRK39ZFOAHF7/JA_JPX631_scarlet.jpg
+        Shimmer Violet: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028982766-L2DTJ67FCY8DZF3YS3G8/JA_JPX633_shimmer+violet.jpg
+        Silver: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028995295-0W6NGQS6LHEH13WMIBM9/JA_JPX663_silver.jpg
+        Sky Blue: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028988939-CWMBY1QOL5W3LSBP5JFG/JA_JPX647_skyblue.jpg
+        Solar Gold: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527029006669-FKLNLIDT57HJUNW2BV84/JA_JPX691_solargold.jpg
+        Sparkle Gold: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028992300-P3U5O4H1RVGF6KIRJNA5/JA_JPX657_sparklegold.jpg
+        Sunset Gold: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028996265-0NBUI6L17B9GVAVLA0R7/JA_JPX665_sunsetgold.jpg
+        Super Bronze: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028996150-TNPPI4ENY9Z66YHKGHJT/JA_JPX664_superbronze.jpg
+        Super Copper: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028990938-EJRG2I02YOYCG59V560G/JA_JPX655_supercopper.jpg
+        Super Russet: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028990729-1TYMWM6TLAKBA9WD0E2F/JA_JPX654_superrusset.jpg
+        Teal: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1786548239056-ZFACZM7WMIUXJ0TCDVCK/698_teal.jpg
+        True Blue: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527029005481-POOXD7N7JLI247YWSV2B/JA_JPX687_trueblue.jpg
+        Turquoise: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527029003257-V3J0OC4891119MY538OP/JA_JPX686_turquoise.jpg
+    # The next two are drawings of the bottle in the colour of the paint.
+    - id: airbrush-color-metallics
+      type: item-image
+      set: Airbrush Color
+      urlPrefix: https://cdn.shopify.com/
+      region: { x0: 0.44, y0: 0.3, x1: 0.56, y1: 0.34 }
+      maxSpread: 90
+      rejectBackdrop: false
+    - id: pinata-metallics
+      type: item-image
+      set: "Piñata Alcohol Ink"
+      urlPrefix: https://cdn.shopify.com/
+      region: { x0: 0.4, y0: 0.85, x1: 0.6, y1: 0.88 }
+      maxSpread: 90
+      rejectBackdrop: false
 giardini:
   # The colour chart of the shop: an even field for each colour, which holds for the edge paints alike. It is not read for the leather
   # dyes, which have the same numbers, because a dye takes its colour from the leather too.
