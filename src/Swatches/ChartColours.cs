@@ -40,7 +40,7 @@ internal static class ChartColours
 
         var sha256 = Convert.ToHexStringLower(SHA256.HashData(file));
         var (filled, compared) = (0, 0);
-        readings = [.. readings.Select(reading => Shown(reading.Label) is { } paint ? Sheen.Of(reading, paint, chart) : reading)];
+        readings = [.. readings.Select(reading => Shown(reading.Label) is { } paint ? RunOf(reading, paint, chart) : reading)];
         foreach (var reading in readings)
         {
             var paint = Shown(reading.Label);
@@ -71,6 +71,7 @@ internal static class ChartColours
             compared++;
             if (Rgb.Parse(paint.Details.Hex) != reading.Colour) brand.Differ(chart, paint, reading.Colour);
             if (chart.ShowsSheen) brand.AddSheen(paint, reading, entry);
+            if (Shift.IsOn(paint)) brand.AddShift(paint, entry);
         }
         // A maker's whole list repeats hundreds of paints that have their colour from elsewhere. They would hide the others.
         bool HasItsColourFromElsewhere(Reading reading) =>
@@ -79,6 +80,10 @@ internal static class ChartColours
         if (shown.Count > 0) brand.AddSheet(chart, ContactSheet.Of(shown, fullSize: chart is GridImage));
         brand.Log($"/{chart.Id}: {readings.Count} readings, {filled} for paints without a colour, {compared} compared");
     }
+
+    /// <summary>The sheen of a metal or pearl, the hues of a paint that shifts, or what the chart's reader found.</summary>
+    private static Reading RunOf(Reading reading, Paint paint, Chart chart) => chart is GridImage { GradientStops: { } hues } && Shift.IsOn(paint)
+        ? Shift.Of(reading with { Stops = [] }, hues) : Sheen.Of(reading, paint, chart);
 
     /// <summary>Such a colour is written also for a paint that has one: nothing was measured, so nothing can have gone wrong.</summary>
     public static void TakeStated(BrandReading brand, StatedColours chart)

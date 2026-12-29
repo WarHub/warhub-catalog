@@ -15,15 +15,14 @@
 #   codes lists them in `names` instead, in reading order, and needs `set`. Where the chips stand in no
 #   regular order, `places` says by code where the cell of each begins, and `grid` only how large it is. Where each cell is a run of
 #   tones instead of one colour, `gradientStops` says how many to read from left to right, and the paint
-#   gets them as its gradient.
+#   gets them as its gradient. The hues of a paint that shifts are read as on a picture of its own (below).
 # - type: item-image -- one picture for each paint, at its imageUrl or where `urlTemplate` says with
-#   the paint's {name} or {code}, and the part of it that shows the colour. With `urlPrefix` only
-#   pictures at addresses that begin so are read. With `gradientStops` it is for the paints whose hue shifts, and
-#   stands before a chart that reads the others of the set: so many hues are read across, down or from corner to
-#   corner, whichever way they change most. Set it only where the part shows them side by side, in an order.
 #   the paint's {name}, {Name} (its words with their capitals, joined by hyphens) or {code}, and the part of
 #   it that shows the colour. `spellings` has the names, or whole addresses, that the site writes otherwise.
-#   With `urlPrefix` only pictures at addresses that begin so are read.
+#   With `urlPrefix` only pictures at addresses that begin so are read, and with `onlyCodes` only those of the
+#   paints that it lists. With `gradientStops` it is for the paints whose hue shifts, and stands before a chart that
+#   reads the others of the set: so many hues are read across, down or from corner to corner, whichever way they
+#   change most. Set it only where the part shows them side by side, in an order.
 # - type: pdf-cells -- a PDF drawn as a table of cells: the chip's size in points, and the label is
 #   what is printed to its left. `barePrefix` names the pages that print bare numbers,
 #   and `badge` the colour of the NEW badge that covers a corner of some chips.

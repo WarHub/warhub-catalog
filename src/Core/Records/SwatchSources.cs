@@ -104,7 +104,7 @@ public sealed record GridImage : Chart
     public IReadOnlyList<int> SkipCells { get; init; } = [];
     public string? Set { get; init; }
     public required Region Sample { get; init; }
-    /// <summary>Each cell runs through so many tones.</summary>
+    /// <summary>Each cell runs through so many tones, from left to right; of a paint whose hue shifts, the way that it changes most.</summary>
     public int? GradientStops { get; init; }
 }
 
