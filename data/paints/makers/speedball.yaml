@@ -1,0 +1,47 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Block-printing and relief inks have the type of screen-printing inks: both are printed with.
+name: Speedball
+maker: speedball
+madeFor: print
+ranges:
+  Fabric Screen Printing Ink: {type: Screen Ink, volumeMl: 237, container: jar}
+  Flex Opaque Fabric Screen Printing Ink: {type: Screen Ink, volumeMl: 237, container: jar}
+  Shimmer Fabric Screen Printing Ink: {type: Screen Ink, volumeMl: 237, container: jar, finish: Metallic}
+  Fluorescent Fabric Screen Printing Inks: {type: Screen Ink, volumeMl: 237, container: jar}
+  Glow in the Dark Fabric Screen Printing Ink: {type: Screen Ink, volumeMl: 237, container: jar}
+  Acrylic Screen Printing Inks: {type: Screen Ink, volumeMl: 237, container: jar}
+  Fluorescent Acrylic Screen Printing Inks: {type: Screen Ink, volumeMl: 237, container: jar}
+  Iridescent Acrylic Screen Printing Inks: {type: Screen Ink, volumeMl: 237, container: jar, finish: Metallic}
+  Glow in the Dark Acrylic Screen Printing Inks: {type: Screen Ink, volumeMl: 237, container: jar}
+  Screen Printing Bases and Additives: {type: Technical, role: medium, volumeMl: 237}
+  Water-Soluble Block Printing Inks: {type: Screen Ink, volumeMl: 37, container: tube, finish: Satin}
+  Fluorescent Water-Soluble Block Printing Inks: {type: Screen Ink, volumeMl: 75, container: tube, finish: Satin}
+  Fabric Block Printing Inks: {type: Screen Ink, volumeMl: 75, container: tube}
+  Oil-Based Relief Inks: {type: Screen Ink, volumeMl: 37, container: tube}
+  Professional Relief Ink: {type: Screen Ink, volumeMl: 148, container: tube}
+  Akua Intaglio Inks: {type: Screen Ink, volumeMl: 59, container: jar}
+  Akua Liquid Pigment: {type: Screen Ink, volumeMl: 118, container: dropper}
+  Akua Modifiers: {type: Technical, role: medium}
+  India Ink: {type: Ink, madeFor: art, volumeMl: 30, container: bottle}
+  Drawing Inks: {type: Ink, madeFor: art, volumeMl: 59, container: jar}
+  Acrylic Calligraphy Ink: {type: Ink, madeFor: art, volumeMl: 59, container: bottle}
+  Metallic Acrylic Calligraphy Ink: {type: Ink, madeFor: art, volumeMl: 59, container: bottle, finish: Metallic}
+  Iridescent Acrylic Calligraphy Ink: {type: Ink, madeFor: art, volumeMl: 59, container: bottle, finish: Metallic}
+  Fountain Pen Ink: {type: Ink, madeFor: art, volumeMl: 59, container: bottle}
+  Iridescent Fountain Pen Ink: {type: Ink, madeFor: art, volumeMl: 59, container: bottle, finish: Metallic}
+  Underglazes: {type: Ceramic Glaze, madeFor: craft, volumeMl: 59, container: bottle}
+  Earthenware Glazes: {type: Ceramic Glaze, madeFor: craft, volumeMl: 473, container: jar}
+  Studio Plus Glaze: {type: Ceramic Glaze, madeFor: craft, volumeMl: 59, container: jar}
+  Mid-Fire Glaze: {type: Ceramic Glaze, madeFor: craft, volumeMl: 473, container: jar}
+  Mid-Fire Flux Glaze: {type: Ceramic Glaze, madeFor: craft, volumeMl: 473, container: jar}
+names:
+- {name: 'Overprint Varnish$', role: varnish, finish: Gloss}
+- {name: '^Puff Additive$', role: texture}
+- {name: '^(Transparent )?Extender$|^Retarder$|^(Pearlescent|Transparent) Base$', role: medium}
+- {range: Earthenware Glazes, name: '^Clear$', role: varnish}
+- {range: Mid-Fire Glaze, name: '^Clear$', role: varnish}
+- {name: 'Black Velvet', finish: Matte}
+- {name: '^Knockout White Ink$', finish: Matte}
+harvest:
+  isOnlySource: true
