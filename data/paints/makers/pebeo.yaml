@@ -82,7 +82,29 @@ ranges:
   Gédéo Gilding Wax: {type: Wax, volumeMl: 30, container: jar, role: colour}
   Gédéo Liquid Gilding: {type: Metallic, volumeMl: 30, container: jar}
   Gédéo Varnishes: {type: Varnish, finish: Gloss}
+  Setacolor 3D Phosphorescent: {type: Fabric, volumeMl: 20, container: tube, madeFor: fabric}
+  Deco Patinating Wax: {type: Wax, volumeMl: 37, role: colour}
+  Artist Acrylics Liquid: {type: Standard, volumeMl: 45, container: bottle, madeFor: art}
+  Deco Glazing Colour: {type: Glaze, volumeMl: 150, role: colour}
+  Deco Al Fresco Colour: {type: Standard, volumeMl: 150}
+  Deco Concrete Cream: {type: Technical, volumeMl: 110, role: colour}
+  Deco Stencil Cream: {type: Standard, volumeMl: 110}
+  Deco Cream of Colour: {type: Standard, volumeMl: 110}
+  Setacolor Soleil: {type: Fabric, volumeMl: 110, madeFor: fabric}
+  Touch Deco Metal: {type: Technical, volumeMl: 30, role: colour}
+  Touch Deco Crystal: {type: Technical, volumeMl: 30, role: colour}
+  Touch Deco Pearl: {type: Technical, volumeMl: 30, role: colour}
+  Touch Deco Gloss: {type: Technical, volumeMl: 30, role: colour, finish: Gloss}
+  Touch Deco Glitter: {type: Technical, volumeMl: 30, role: colour}
+  Touch Textile Pearl: {type: Fabric, volumeMl: 30, madeFor: fabric}
+  Touch Textile Metal: {type: Fabric, volumeMl: 30, madeFor: fabric}
+  Touch Textile Glitter: {type: Fabric, volumeMl: 30, madeFor: fabric}
+  Touch Textile Gloss: {type: Fabric, volumeMl: 30, madeFor: fabric, finish: Gloss}
+  Touch Textile Volume: {type: Fabric, volumeMl: 30, madeFor: fabric}
 names:
+- {isClear: true, role: medium, range: Deco Patinating Wax, name: '^Colourless\z'}
+- {role: colour, range: Touch Deco Glitter}
+- {finish: Matte, range: Vitrea 160, name: '^Frosted '}
 - {role: medium, code: '^(147001)\z'}
 - {role: texture, code: '^(818663|818673|818753|818723|818733|818743|524129|831115|524400|525002|525012|525022|525032|521900|521800|522700|523400|522500|522300|391016)\z'}
 - {role: colour, code: '^(349000|349100|089401|089402|089404)\z'}
