@@ -440,6 +440,38 @@ army-painter:
       # alternative if review prefers.
       regions:
         - { x0: 0.35, y0: 0.72, x1: 0.42, y1: 0.79 }
+    # The second picture of a metal shows a sculpture painted with it: of Speedpaint a head, read from the teeth to the beard,
+    # and of Air a bust, read at its flat neck, because the creases above are in shadow. That of Iron Wolf shows no bust.
+    - id: speedpaint-metal-heads
+      type: item-image
+      set: Speedpaint Set 2.0
+      urlTemplate: &second-picture https://cdn.shopify.com/s/files/1/0781/9850/5747/files/{code}_1.jpg
+      showsSheen: true
+      maxSpread: 100
+      onlyCodes: [WP2028P, WP2029P, WP2030P, WP2069P, WP2070P, WP2071P, WP2072P, WP2073P, WP2074P, WP2075P]
+      region: { x0: 0.64, y0: 0.47, x1: 0.88, y1: 0.75 }
+    - id: air-metal-busts
+      type: item-image
+      set: Warpaints Air
+      urlTemplate: *second-picture
+      showsSheen: true
+      maxSpread: 100
+      onlyCodes: [AW1129P, AW1130P, AW1131P, AW1132P, AW1133P, AW1144P, AW1467P, AW1468P, AW1482P, AW1483P, AW1485P, AW1486P, AW1487P, AW1488P,
+        AW1489P, AW1490P, AW1491P]
+      region: { x0: 0.735, y0: 0.45, x1: 0.85, y1: 0.545 }
+    # The fourth picture of a metallic primer shows a figure sprayed with it. Beside the gold one the first place is white.
+    - id: primer-metal-figures
+      type: item-image
+      set: Warpaints Primer
+      urlTemplate: '{name}'
+      spellings:
+        Greedy Gold: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/CP3028S_3.jpg
+        Gun Metal: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/CP3025S_3.jpg
+        Plate Mail Metal: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/CP3008S_3.jpg
+      showsSheen: true
+      regions:
+        - { x0: 0.14, y0: 0.50, x1: 0.21, y1: 0.61 }
+        - { x0: 0.15, y0: 0.60, x1: 0.205, y1: 0.70 }
 colour-forge:
   charts:
     # The maker's Colour Browser (thecolourforge.com/colour-browser) draws each can's colour as a flat
@@ -598,6 +630,23 @@ vallejo:
       urlPrefix: https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/
       rejectBackdrop: false
       region: { x0: 0.15, y0: 0.38, x1: 0.35, y1: 0.50 }
+    # The boxes of The Shifters. Each chip is drawn from the one hue to the other, with a pale glow in its middle, so it is read along
+    # its lower edge, where the glow is weakest.
+    - id: catalogue-2026-shifters
+      type: grid-image
+      url: *vallejo2026
+      page: 85
+      set: The Shifters
+      grid: { cellWidth: 25.2, cellHeight: 17 }
+      places:
+        { '77.001': { x: 109.8, y: 360 }, '77.002': { x: 109.8, y: 585.3 }, '77.003': { x: 372, y: 360 },
+          '77.004': { x: 401.4, y: 360 }, '77.005': { x: 430.8, y: 360 }, '77.006': { x: 139.2, y: 360 },
+          '77.007': { x: 168.6, y: 360 }, '77.008': { x: 139.2, y: 585.3 }, '77.009': { x: 168.6, y: 585.3 },
+          '77.010': { x: 198, y: 585.3 }, '77.011': { x: 198, y: 360 }, '77.012': { x: 227.4, y: 360 },
+          '77.013': { x: 460.2, y: 360 }, '77.014': { x: 489.6, y: 360 }, '77.015': { x: 256.8, y: 360 },
+          '77.016': { x: 519, y: 360 }, '77.017': { x: 227.4, y: 585.3 }, '77.018': { x: 256.8, y: 585.3 } }
+      gradientStops: 5
+      sample: { x0: 0.03, y0: 0.9, x1: 0.97, y1: 0.97 }
 monument-pro-acryl:
   # The maker's own swatch list, from its colour chart page (monumenthobbies.com/pages/color-brochure).
   # Each paint is a flat disc 104 px wide, read at its top edge, above the name and the big letter that
@@ -796,7 +845,8 @@ tamiya:
       type: item-image
       set: Polycarbonate Spray
       rejectBackdrop: false
-      # Two colours that shift with the light and a clear coat full of flakes: no one colour is theirs.
+      # Two colours that shift with the light and a clear coat full of flakes: no one colour is theirs. The tile of the first two has both
+      # hues, but a white streak is drawn between them and pales whatever part is read.
       skipCodes: [PS-46, PS-47, PS-53]
       region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
     - { id: tile-marker, type: item-image, set: Paint Markers, rejectBackdrop: false, region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 } }
@@ -809,6 +859,9 @@ tamiya:
     - { id: photo-figure-accent, type: item-image, set: Figure Accent Color, region: { x0: 0.48, y0: 0.45, x1: 0.62, y1: 0.475 } }
     - { id: photo-brush, type: item-image, set: Polycarbonate Brush Paint, region: { x0: 0.4, y0: 0.435, x1: 0.6, y1: 0.45 } }
     - { id: photo-mirror, type: item-image, set: Mirror Paint, region: { x0: 0.52, y0: 0.495, x1: 0.68, y1: 0.515 } }
+    # A car painted all over with it, read on its doors.
+    - { id: photo-mirror-car, type: item-image, set: Mirror Paint, urlTemplate: 'https://d7z22c0gz59ng.cloudfront.net/cms/img/usr/item/6/{code}/{code}_4c3.jpg',
+        showsSheen: true, maxSpread: 100, region: { x0: 0.57, y0: 0.4, x1: 0.72, y1: 0.6 } }
     # The metal primer (87204) is clear.
     - { id: photo-primer, type: item-image, set: Primer, rejectBackdrop: false, skipCodes: ['87204'], region: { x0: 0.4, y0: 0.445, x1: 0.6, y1: 0.475 } }
     # Three cans have a cap in the colour of the primer. The grey ones have the same pale cap, whatever their grey.
@@ -1120,6 +1173,16 @@ green-stuff-world:
   - {id: bottle-flexible, type: item-image, set: Flexible, onlyCodes: ['5677', '5678', '5679', '5680', '6366'], region: {x0: 0.4, y0: 0.925, x1: 0.6, y1: 0.945}}
   - {id: bottle-brown-ink, type: item-image, set: Acrylic Inks, onlyCodes: ['4292'], region: {x0: 0.12, y0: 0.88, x1: 0.36, y1: 0.92}}
   - {id: cloud-full-dip, type: item-image, set: Full Dip, region: {x0: 0.62, y0: 0.4, x1: 0.76, y1: 0.55}}
+  # Five pipes, each painted with one of the pigments, read where they are smooth. The label of the copper one repeats the number of
+  # the bronze. Of the other metals the shop shows one drawing or one photo in the colour of each, so they show no sheen.
+  - id: pipes-metal-pigments
+    type: grid-image
+    url: https://cdn.greenstuffworld.com/products/originals/36024.jpg
+    set: Pure Metal Pigments
+    grid: {cellWidth: 160, cellHeight: 190}
+    places: {'2434': {x: 185, y: 600}, '2435': {x: 505, y: 600}, '6709': {x: 815, y: 600}, '2436': {x: 1135, y: 600}, '2437': {x: 1480, y: 600}}
+    showsSheen: true
+    sample: {x0: 0, y0: 0, x1: 1, y1: 1}
 scale75:
   charts:
   # The maker's chart of the box Celestial Vault, from its campaign. It names no paint: its fields follow the numbers, but there is
@@ -1198,6 +1261,49 @@ scale75:
       y0: 0.86
       x1: 0.57
       y1: 0.92
+  # The second picture of these metals is a photo of a stroke of the paint, cut out: outside it the picture is smeared. Speed Metal and
+  # White Metal are not here, because with the paper half of their light was cut away.
+  - id: stroke-metal-n-alchemy
+    type: item-image
+    set: Metal N Alchemy Range
+    urlTemplate: '{name}'
+    spellings:
+      Black Metal: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4605.jpg
+      Thrash Metal: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4603.jpg
+      Heavy Metal: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4601.jpg
+      Cobalt Metal: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4595.jpg
+      Emerald Alchemy: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4593.jpg
+      Amethyst Alchemy: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4591.jpg
+      Necro Gold: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4589.jpg
+      Viking Gold: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4587.jpg
+      Dwarven Gold: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4585.jpg
+      Elven Gold: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4583.jpg
+      Citrine Alchemy: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4581.jpg
+      Tourmaline Alchemy: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4579.jpg
+      Kunzite Alchemy: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4577.jpg
+      Peridot Alchemy: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4575.jpg
+      Decayed Metal: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/7491.jpg
+      Old Copper: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4571.jpg
+      Garnet Alchemy: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4569.jpg
+      Ruby Alchemy: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4567.jpg
+      Pure Copper: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4565.jpg
+      Victorian Brass: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4563.jpg
+      Amber Alchemy: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4561.jpg
+      Moonstone Alchemy: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4559.jpg
+    showsSheen: true
+    rejectBackdrop: false
+    maxSpread: 100
+    region: &stroke { x0: 0.2, y0: 0.45, x1: 0.72, y1: 0.54 }
+  - id: stroke-fantasy-games
+    type: item-image
+    set: Fantasy & Games Range
+    urlTemplate: '{name}'
+    spellings:
+      Cokum Copper: https://cdn.shopify.com/s/files/1/0932/5975/9959/files/4674.jpg
+    showsSheen: true
+    rejectBackdrop: false
+    maxSpread: 100
+    region: *stroke
 mr-hobby:
   # The maker's own colour lists, the same two data/paints/lists/mr-hobby.yaml is read from.
   # The download links given there redirect to these files.
@@ -2205,7 +2311,7 @@ kaleido:
   # white paints; data/paints/overrides.yaml has what their rectangles show.
   # The rectangle of the metallic Auto Colors (K301 to K328) is a folded sheet in light and shade, so the wall of their bottle is
   # read, which of the other paints is as near to the rectangle as 4 (CIEDE2000, median). The bottle, the tube of the Metal
-  # Colors and the model car are one drawing in the colour of each paint, so none of them shows how a metal takes the light.
+  # Colors and the model car are one drawing in the colour of each paint. How a metal takes the light is on the charts at the end.
   rps: 0.4
   charts:
     - id: primary
@@ -2271,6 +2377,33 @@ kaleido:
       rejectBackdrop: false
       skipCodes: [KC009]
       region: { x0: 0.722, y0: 0.132, x1: 0.731, y1: 0.143 }
+    # Charts of small car bodies, sprayed with each paint and photographed, "in 5600K color temperature". Read from the roof to the
+    # bonnet, inside the flanks, because beside the dark ones the picture is black.
+    - id: cars-auto
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0728/5866/5281/files/09KaleidoColorWorksAutoColors_7f1ec933-1466-4bba-982e-44438363646f.jpg
+      set: Auto Colors
+      grid: { originX: 52.3, originY: 1044, cellWidth: 237.3, cellHeight: 380, cols: 8, rows: 2 }
+      codes: { prefix: K, start: 301, maxCount: 16 }
+      showsSheen: true
+      sample: { x0: 0.184, y0: 0.092, x1: 0.816, y1: 0.645 }
+    - id: cars-auto-newer
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0728/5866/5281/files/08KaleidoColorWorksAutoColorsB.jpg
+      set: Auto Colors
+      grid: { originX: 88, originY: 937, cellWidth: 225.9, cellHeight: 353, cols: 8, rows: 2 }
+      skipCells: [0, 1, 2, 3] # no metals
+      codes: { prefix: K, start: 317, maxCount: 12 }
+      showsSheen: true
+      sample: { x0: 0.168, y0: 0.099, x1: 0.832, y1: 0.694 }
+    - id: cars-metal
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0728/5866/5281/files/09KaleidoColorWorksMetalColors_37589d2c-31db-4630-b66e-6ed6a6564fd1.jpg
+      set: Metal Colors
+      grid: { originX: 161.8, originY: 757, cellWidth: 276.4, cellHeight: 459, cols: 6, rows: 2 }
+      codes: { prefix: KM, start: 1, pad: 3, maxCount: 12 }
+      showsSheen: true
+      sample: { x0: 0.2, y0: 0.084, x1: 0.8, y1: 0.587 }
 daler-rowney:
   # The catalogue that data/paints/lists/daler-rowney.yaml is read from. A chip fades from full strength at its left end
   # to a thin wash; the left fifth is read. The fluorescent inks print their name twice, so the part read is a low one.

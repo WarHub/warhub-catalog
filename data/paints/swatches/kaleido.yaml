@@ -7,13 +7,50 @@
 kaleido:
   colours:
     Abu Dhabi Blue|Auto Colors|K212: {hex: '#607A9F', method: item-image, chart: auto}
-    Acapulco Blue|Auto Colors|K320: {hex: '#538EB2', method: item-image, chart: auto-bottle}
+    Acapulco Blue|Auto Colors|K320:
+      hex: '#538EB2'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#5997BC'}
+          - {pos: 0.3, hex: '#79B1D0'}
+          - {pos: 0.5, hex: '#99C6E1'}
+          - {pos: 0.7, hex: '#B5D8EC'}
+          - {pos: 0.9, hex: '#CFE6F4'}
     Acid Green|Auto Colors|K211: {hex: '#D0D533', method: item-image, chart: auto}
     Aerial Control Blue|Mecha Colors|K132: {hex: '#5892D2', method: item-image, chart: mecha}
     Aerial Core White|Mecha Colors|K130: {hex: '#D9DDE0', method: item-image, chart: mecha}
     Aerial Frame Grey|Mecha Colors|K133: {hex: '#5E6166', method: item-image, chart: mecha}
-    Almond Green|Auto Colors|K309: {hex: '#396552', method: item-image, chart: auto-bottle}
-    Aluminium|Metal Colors|KM007: {hex: '#E8E8E8', method: item-image, chart: metal, confidence: medium}
+    Almond Green|Auto Colors|K309:
+      hex: '#396552'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#437F6B'}
+          - {pos: 0.3, hex: '#6EAA96'}
+          - {pos: 0.5, hex: '#8EC6B3'}
+          - {pos: 0.7, hex: '#A7D6C5'}
+          - {pos: 0.9, hex: '#BAE2D3'}
+    Aluminium|Metal Colors|KM007:
+      hex: '#E8E8E8'
+      method: item-image
+      chart: metal
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B9B9B9'}
+          - {pos: 0.3, hex: '#D7D7D7'}
+          - {pos: 0.5, hex: '#EAEAEA'}
+          - {pos: 0.7, hex: '#F2F2F2'}
+          - {pos: 0.9, hex: '#F8F8F8'}
     Armor Carbon|Mecha Colors|K121: {hex: '#242424', method: item-image, chart: mecha}
     Armor Gray|Mecha Colors|K120: {hex: '#CECDD2', method: item-image, chart: mecha}
     Artillery Green|Mecha Colors|K124: {hex: '#326031', method: item-image, chart: mecha}
@@ -31,9 +68,46 @@ kaleido:
     Bright Yellow|Mecha Colors|K103: {hex: '#FDE054', method: item-image, chart: mecha}
     Brown|Primary Colors|K018: {hex: '#783031', method: item-image, chart: primary}
     Buff|Primary Colors|K045: {hex: '#ECD2B1', method: item-image, chart: primary}
-    Carbon Ceramic Grey|Auto Colors|K325: {hex: '#7D7C7F', method: item-image, chart: auto-bottle}
-    Carbon Grey|Auto Colors|K324: {hex: '#5B5B5F', method: item-image, chart: auto-bottle}
-    Champagne Gold|Metal Colors|KM011: {hex: '#CEAF60', method: item-image, chart: metal, confidence: medium}
+    Carbon Ceramic Grey|Auto Colors|K325:
+      hex: '#7D7C7F'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#636366'}
+          - {pos: 0.3, hex: '#7D7D80'}
+          - {pos: 0.5, hex: '#909093'}
+          - {pos: 0.7, hex: '#A2A2A4'}
+          - {pos: 0.9, hex: '#B3B3B5'}
+    Carbon Grey|Auto Colors|K324:
+      hex: '#5B5B5F'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#646360'}
+          - {pos: 0.3, hex: '#807E7C'}
+          - {pos: 0.5, hex: '#9F9D99'}
+          - {pos: 0.7, hex: '#B7B5B1'}
+          - {pos: 0.9, hex: '#CECCC7'}
+    Champagne Gold|Metal Colors|KM011:
+      hex: '#CEAF60'
+      method: item-image
+      chart: metal
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B68A58'}
+          - {pos: 0.3, hex: '#D2AC74'}
+          - {pos: 0.5, hex: '#E7C691'}
+          - {pos: 0.7, hex: '#F0D4A4'}
+          - {pos: 0.9, hex: '#F5E0B4'}
     Chestnut Red|Mecha Colors|K112: {hex: '#781A2C', method: item-image, chart: mecha}
     Classic Sand Beige|Auto Colors|K217: {hex: '#E7A865', method: item-image, chart: auto}
     Clear Amber|Translucent Colors|KC012: {hex: '#BB9661', method: item-image, chart: translucent}
@@ -49,9 +123,33 @@ kaleido:
     Clear Yellow|Translucent Colors|KC005: {hex: '#FBE45B', method: item-image, chart: translucent}
     Cobalt Blue|Primary Colors|K014: {hex: '#2D2685', method: item-image, chart: primary}
     Cobalt Violet|Primary Colors|K032: {hex: '#325FB4', method: item-image, chart: primary}
-    Copper|Metal Colors|KM009: {hex: '#B38F3C', method: item-image, chart: metal}
+    Copper|Metal Colors|KM009:
+      hex: '#B38F3C'
+      method: item-image
+      chart: metal
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B09763'}
+          - {pos: 0.3, hex: '#CFB680'}
+          - {pos: 0.5, hex: '#E6CE9A'}
+          - {pos: 0.7, hex: '#F2DBAA'}
+          - {pos: 0.9, hex: '#FAE6B9'}
     Core Pink|Mecha Colors|K144: {hex: '#D2C1D1', method: item-image, chart: mecha}
-    Cosmic Black|Auto Colors|K302: {hex: '#090909', method: item-image, chart: auto-bottle}
+    Cosmic Black|Auto Colors|K302:
+      hex: '#090909'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#0E0E0E'}
+          - {pos: 0.3, hex: '#363636'}
+          - {pos: 0.5, hex: '#474747'}
+          - {pos: 0.7, hex: '#535353'}
+          - {pos: 0.9, hex: '#5E5E5E'}
     Cream Yellow|Primary Colors|K020: {hex: '#DEB865', method: item-image, chart: primary}
     Dark Azure|Mecha Colors|K114: {hex: '#114FA6', method: item-image, chart: mecha}
     Dark Coral|Mecha Colors|K122: {hex: '#D6113F', method: item-image, chart: mecha}
@@ -59,37 +157,99 @@ kaleido:
     Dark Space Blue|Mecha Colors|K116: {hex: '#4B4E5D', method: item-image, chart: mecha}
     Deep Olive Green|Mecha Colors|K106: {hex: '#426A4F', method: item-image, chart: mecha}
     Desert Rose|Mecha Colors|K118: {hex: '#C78090', method: item-image, chart: mecha}
-    Diamond White|Auto Colors|K301: {hex: '#CECECE', method: item-image, chart: auto-bottle}
+    Diamond White|Auto Colors|K301:
+      hex: '#CECECE'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#DEDEDE'}
+          - {pos: 0.3, hex: '#E6E6E6'}
+          - {pos: 0.5, hex: '#EEEEEE'}
+          - {pos: 0.7, hex: '#F4F4F4'}
+          - {pos: 0.9, hex: '#F9F9F9'}
     Emerald Green|Primary Colors|K013: {hex: '#00A874', method: item-image, chart: primary}
     Fighter Blue Grey|Mecha Colors|K140: {hex: '#54607A', method: item-image, chart: mecha}
     Fighter Blue|Mecha Colors|K139: {hex: '#4460B3', method: item-image, chart: mecha}
     Fighter Green|Mecha Colors|K142: {hex: '#379AA0', method: item-image, chart: mecha}
     Fighter Light Green|Mecha Colors|K141: {hex: '#63BCB8', method: item-image, chart: mecha}
     Flame Orange|Auto Colors|K202: {hex: '#C95500', method: item-image, chart: auto}
-    Flashy Gold|Metal Colors|KM012: {hex: '#DBB649', method: item-image, chart: metal, confidence: medium}
+    Flashy Gold|Metal Colors|KM012:
+      hex: '#DBB649'
+      method: item-image
+      chart: metal
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#D4913C'}
+          - {pos: 0.3, hex: '#EBAD51'}
+          - {pos: 0.5, hex: '#FBC86E'}
+          - {pos: 0.7, hex: '#FED581'}
+          - {pos: 0.9, hex: '#FEDE8E'}
     Flesh Orange|Primary Colors|K036: {hex: '#F6DAB5', method: item-image, chart: primary}
     Flesh Pink|Primary Colors|K035: {hex: '#F2D5C5', method: item-image, chart: primary}
     Flesh White|Primary Colors|K034: {hex: '#E8E9E3', method: item-image, chart: primary}
     Flesh|Primary Colors|K033: {hex: '#E0D4C4', method: item-image, chart: primary}
     Forge Red|Mecha Colors|K110: {hex: '#D30F01', method: item-image, chart: mecha}
     Freedom Blue|Mecha Colors|K117: {hex: '#1659CA', method: item-image, chart: mecha}
-    Graphite Gray|Auto Colors|K316: {hex: '#6A7275', method: item-image, chart: auto-bottle}
+    Graphite Gray|Auto Colors|K316: {hex: '#6A7275', method: item-image, chart: auto-bottle, hasSheen: false}
     Gray|Primary Colors|K010: {hex: '#808080', method: item-image, chart: primary}
     Green|Primary Colors|K006: {hex: '#013300', method: item-image, chart: primary}
-    Gun Metal|Metal Colors|KM002: {hex: '#74726E', method: item-image, chart: metal, confidence: medium}
+    Gun Metal|Metal Colors|KM002:
+      hex: '#74726E'
+      method: item-image
+      chart: metal
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#79746A'}
+          - {pos: 0.3, hex: '#A29E93'}
+          - {pos: 0.5, hex: '#BFBBB0'}
+          - {pos: 0.7, hex: '#D2CEC3'}
+          - {pos: 0.9, hex: '#E0DCD2'}
     Heritage Orange|Auto Colors|K216: {hex: '#EE741F', method: item-image, chart: auto}
     Hibiscus Purple|Mecha Colors|K107: {hex: '#A688BC', method: item-image, chart: mecha}
-    Inferno Green|Auto Colors|K310: {hex: '#7DA471', method: item-image, chart: auto-bottle}
+    Inferno Green|Auto Colors|K310:
+      hex: '#7DA471'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#9BB38A'}
+          - {pos: 0.3, hex: '#B6CBA7'}
+          - {pos: 0.5, hex: '#CBDDBE'}
+          - {pos: 0.7, hex: '#DDEBD2'}
+          - {pos: 0.9, hex: '#E7F3DE'}
     Italian Racing Red|Auto Colors|K201: {hex: '#CC0001', method: item-image, chart: auto}
     Ivory Cream|Auto Colors|K218: {hex: '#D3C7AD', method: item-image, chart: auto}
     Ivory|Primary Colors|K028: {hex: '#EAE9CB', method: item-image, chart: primary}
     Justice Variant Pink|Mecha Colors|K143: {hex: '#C3495E', method: item-image, chart: mecha}
     Leather Brown|Auto Colors|K220: {hex: '#C8A77A', method: item-image, chart: auto}
     Lime Green|Primary Colors|K021: {hex: '#91B671', method: item-image, chart: primary}
-    Liquid Blue|Auto Colors|K312: {hex: '#364D6E', method: item-image, chart: auto-bottle}
-    Lustrous Orange|Auto Colors|K305: {hex: '#E07345', method: item-image, chart: auto-bottle}
+    Liquid Blue|Auto Colors|K312: {hex: '#364D6E', method: item-image, chart: auto-bottle, hasSheen: false}
+    Lustrous Orange|Auto Colors|K305:
+      hex: '#E07345'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#ED6626'}
+          - {pos: 0.3, hex: '#F67235'}
+          - {pos: 0.5, hex: '#FE883E'}
+          - {pos: 0.7, hex: '#FE974E'}
+          - {pos: 0.9, hex: '#FF9F54'}
     Magenta|Primary Colors|K026: {hex: '#E5007E', method: item-image, chart: primary}
-    Magma Orange|Auto Colors|K304: {hex: '#A44130', method: item-image, chart: auto-bottle}
+    Magma Orange|Auto Colors|K304: {hex: '#A44130', method: item-image, chart: auto-bottle, hasSheen: false}
     Matt Black|Primary Colors|K038: {hex: '#040001', method: item-image, chart: primary}
     Matt Blue|Primary Colors|K043: {hex: '#0062BB', method: item-image, chart: primary}
     Matt Green|Primary Colors|K042: {hex: '#2D7752', method: item-image, chart: primary}
@@ -98,21 +258,117 @@ kaleido:
     Matt Red|Primary Colors|K039: {hex: '#D90A14', method: item-image, chart: primary}
     Matt White|Primary Colors|K037: {hex: '#E9E9E9', method: item-image, chart: primary}
     Matt Yellow|Primary Colors|K041: {hex: '#FFD507', method: item-image, chart: primary}
-    Metallic Blue Gray|Auto Colors|K313: {hex: '#5D7890', method: item-image, chart: auto-bottle}
-    Metallic Coupe Gold|Auto Colors|K322: {hex: '#BE9F5A', method: item-image, chart: auto-bottle}
-    Metallic Jade Grey|Auto Colors|K323: {hex: '#74877C', method: item-image, chart: auto-bottle}
-    Metallic Oak Green|Auto Colors|K308: {hex: '#64664F', method: item-image, chart: auto-bottle}
-    Metallic Purple Red|Auto Colors|K314: {hex: '#4B3738', method: item-image, chart: auto-bottle}
-    Metallic Racing Red|Auto Colors|K303: {hex: '#D84E4E', method: item-image, chart: auto-bottle}
-    Metallic Speed Gold|Auto Colors|K321: {hex: '#C6A25A', method: item-image, chart: auto-bottle}
-    Midnight Purple III|Auto Colors|K328: {hex: '#5D619B', method: item-image, chart: auto-bottle}
-    Midnight Purple II|Auto Colors|K327: {hex: '#735CAB', method: item-image, chart: auto-bottle}
-    Midnight Purple I|Auto Colors|K326: {hex: '#473F56', method: item-image, chart: auto-bottle}
+    Metallic Blue Gray|Auto Colors|K313:
+      hex: '#5D7890'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#5F7A86'}
+          - {pos: 0.3, hex: '#89A6B1'}
+          - {pos: 0.5, hex: '#A7C1CB'}
+          - {pos: 0.7, hex: '#C0D6DE'}
+          - {pos: 0.9, hex: '#D1E4EC'}
+    Metallic Coupe Gold|Auto Colors|K322: {hex: '#BE9F5A', method: item-image, chart: auto-bottle, hasSheen: false}
+    Metallic Jade Grey|Auto Colors|K323: {hex: '#74877C', method: item-image, chart: auto-bottle, hasSheen: false}
+    Metallic Oak Green|Auto Colors|K308: {hex: '#64664F', method: item-image, chart: auto-bottle, hasSheen: false}
+    Metallic Purple Red|Auto Colors|K314:
+      hex: '#4B3738'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#613641'}
+          - {pos: 0.3, hex: '#8B5A68'}
+          - {pos: 0.5, hex: '#A77282'}
+          - {pos: 0.7, hex: '#BD8596'}
+          - {pos: 0.9, hex: '#CE93A5'}
+    Metallic Racing Red|Auto Colors|K303:
+      hex: '#D84E4E'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#D73F44'}
+          - {pos: 0.3, hex: '#E45857'}
+          - {pos: 0.5, hex: '#F06864'}
+          - {pos: 0.7, hex: '#F97671'}
+          - {pos: 0.9, hex: '#FD827C'}
+    Metallic Speed Gold|Auto Colors|K321:
+      hex: '#C6A25A'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#D6B780'}
+          - {pos: 0.3, hex: '#DEC69A'}
+          - {pos: 0.5, hex: '#E4D0AC'}
+          - {pos: 0.7, hex: '#E8D8B9'}
+          - {pos: 0.9, hex: '#ECDDC3'}
+    Midnight Purple III|Auto Colors|K328:
+      hex: '#5D619B'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#25294D'}
+          - {pos: 0.3, hex: '#484875'}
+          - {pos: 0.5, hex: '#6B699C'}
+          - {pos: 0.7, hex: '#8884BA'}
+          - {pos: 0.9, hex: '#A69DD3'}
+    Midnight Purple II|Auto Colors|K327:
+      hex: '#735CAB'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#332945'}
+          - {pos: 0.3, hex: '#574567'}
+          - {pos: 0.5, hex: '#7B618B'}
+          - {pos: 0.7, hex: '#9C7DB2'}
+          - {pos: 0.9, hex: '#BD97CE'}
+    Midnight Purple I|Auto Colors|K326:
+      hex: '#473F56'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#28222F'}
+          - {pos: 0.3, hex: '#433948'}
+          - {pos: 0.5, hex: '#5C4D62'}
+          - {pos: 0.7, hex: '#78667F'}
+          - {pos: 0.9, hex: '#947D98'}
     Mint Green|Auto Colors|K204: {hex: '#76CEB5', method: item-image, chart: auto}
     Mist Blue Grey|Auto Colors|K219: {hex: '#C2CECE', method: item-image, chart: auto}
     Modena Yellow|Auto Colors|K203: {hex: '#FEB72B', method: item-image, chart: auto}
-    Motor Racing Blue|Auto Colors|K319: {hex: '#496CB1', method: item-image, chart: auto-bottle}
-    Motor Racing Green|Auto Colors|K318: {hex: '#609E4F', method: item-image, chart: auto-bottle}
+    Motor Racing Blue|Auto Colors|K319: {hex: '#496CB1', method: item-image, chart: auto-bottle, hasSheen: false}
+    Motor Racing Green|Auto Colors|K318:
+      hex: '#609E4F'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#67A34E'}
+          - {pos: 0.3, hex: '#80B666'}
+          - {pos: 0.5, hex: '#99C97F'}
+          - {pos: 0.7, hex: '#B1D69A'}
+          - {pos: 0.9, hex: '#C8E6B4'}
     Ocher|Primary Colors|K027: {hex: '#E47033', method: item-image, chart: primary}
     Olive Green|Mecha Colors|K105: {hex: '#90B08B', method: item-image, chart: mecha}
     Orange Yellow|Primary Colors|K012: {hex: '#DE7F2F', method: item-image, chart: primary}
@@ -126,37 +382,163 @@ kaleido:
     Purple|Primary Colors|K008: {hex: '#682ABD', method: item-image, chart: primary}
     Racing Deep Emerald|Auto Colors|K213: {hex: '#435B67', method: item-image, chart: auto}
     Racing Emerald|Auto Colors|K205: {hex: '#015249', method: item-image, chart: auto}
-    Racing White|Auto Colors|K317: {hex: '#E4D6BC', method: item-image, chart: auto-bottle}
-    Rally Spirit Blue|Auto Colors|K311: {hex: '#305796', method: item-image, chart: auto-bottle}
-    Red Copper|Metal Colors|KM008: {hex: '#B6867C', method: item-image, chart: metal, confidence: medium}
+    Racing White|Auto Colors|K317:
+      hex: '#E4D6BC'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#C4AE91'}
+          - {pos: 0.3, hex: '#D7C8B0'}
+          - {pos: 0.5, hex: '#E4D9C8'}
+          - {pos: 0.7, hex: '#EEE7DC'}
+          - {pos: 0.9, hex: '#F7F3ED'}
+    Rally Spirit Blue|Auto Colors|K311:
+      hex: '#305796'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#0169B5'}
+          - {pos: 0.3, hex: '#018FD3'}
+          - {pos: 0.5, hex: '#01A7E5'}
+          - {pos: 0.7, hex: '#02BAF2'}
+          - {pos: 0.9, hex: '#08C6F8'}
+    Red Copper|Metal Colors|KM008:
+      hex: '#B6867C'
+      method: item-image
+      chart: metal
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#BF897A'}
+          - {pos: 0.3, hex: '#DAAB9A'}
+          - {pos: 0.5, hex: '#ECC4B3'}
+          - {pos: 0.7, hex: '#F6D3C2'}
+          - {pos: 0.9, hex: '#FCDED0'}
     Red|Primary Colors|K003: {hex: '#AD0101', method: item-image, chart: primary}
     Rose Taupe|Mecha Colors|K111: {hex: '#DE6C6B', method: item-image, chart: mecha}
     Rubber Black|Primary Colors|K048: {hex: '#5A6C70', method: item-image, chart: primary}
     Ruby Star Red|Auto Colors|K209: {hex: '#8F2846', method: item-image, chart: auto}
     Russet|Primary Colors|K017: {hex: '#881518', method: item-image, chart: primary}
     Salmon Pink|Primary Colors|K019: {hex: '#E33F3E', method: item-image, chart: primary}
-    Scorched Gold|Metal Colors|KM010: {hex: '#9E8A78', method: item-image, chart: metal, confidence: medium}
+    Scorched Gold|Metal Colors|KM010:
+      hex: '#9E8A78'
+      method: item-image
+      chart: metal
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#956E4E'}
+          - {pos: 0.3, hex: '#B99069'}
+          - {pos: 0.5, hex: '#D4AC82'}
+          - {pos: 0.7, hex: '#E3BD93'}
+          - {pos: 0.9, hex: '#EFCCA2'}
     Scotia Blue|Auto Colors|K207: {hex: '#00375E', method: item-image, chart: auto}
     Shine Red|Primary Colors|K011: {hex: '#E02E2C', method: item-image, chart: primary}
     Signal Yellow|Auto Colors|K210: {hex: '#DD9D31', method: item-image, chart: auto}
-    Silver|Metal Colors|KM006: {hex: '#AFAFAF', method: item-image, chart: metal, confidence: medium}
+    Silver|Metal Colors|KM006:
+      hex: '#AFAFAF'
+      method: item-image
+      chart: metal
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B1B3B1'}
+          - {pos: 0.3, hex: '#D2D3D2'}
+          - {pos: 0.5, hex: '#E6E8E6'}
+          - {pos: 0.7, hex: '#F1F2F1'}
+          - {pos: 0.9, hex: '#F8F8F8'}
     Sky Blue|Primary Colors|K023: {hex: '#008CD7', method: item-image, chart: primary}
     Space Blue|Mecha Colors|K115: {hex: '#1A213E', method: item-image, chart: mecha}
     Specter Ash Grey|Mecha Colors|K134: {hex: '#696C7B', method: item-image, chart: mecha}
     Specter Magenta|Mecha Colors|K131: {hex: '#C55A84', method: item-image, chart: mecha}
-    Stainless Steel|Metal Colors|KM005: {hex: '#ADADAC', method: item-image, chart: metal, confidence: medium}
+    Stainless Steel|Metal Colors|KM005:
+      hex: '#ADADAC'
+      method: item-image
+      chart: metal
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#8E8E8C'}
+          - {pos: 0.3, hex: '#B4B4B2'}
+          - {pos: 0.5, hex: '#CFCFCD'}
+          - {pos: 0.7, hex: '#E0E0DE'}
+          - {pos: 0.9, hex: '#EDEDEB'}
     Stealth Grey|Auto Colors|K214: {hex: '#557397', method: item-image, chart: auto}
     Storm Blue|Mecha Colors|K145: {hex: '#5987C2', method: item-image, chart: mecha}
     Strike Green|Mecha Colors|K147: {hex: '#606859', method: item-image, chart: mecha}
     Strike Red|Mecha Colors|K138: {hex: '#90627C', method: item-image, chart: mecha}
     Sunset Orange|Mecha Colors|K123: {hex: '#FEB83E', method: item-image, chart: mecha}
     Teal|Primary Colors|K030: {hex: '#54CEE6', method: item-image, chart: primary}
-    Titanium Alloy|Metal Colors|KM004: {hex: '#B2AEAB', method: item-image, chart: metal, confidence: medium}
+    Titanium Alloy|Metal Colors|KM004:
+      hex: '#B2AEAB'
+      method: item-image
+      chart: metal
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#918B7F'}
+          - {pos: 0.3, hex: '#B7B1A4'}
+          - {pos: 0.5, hex: '#D0CABE'}
+          - {pos: 0.7, hex: '#E0DBCF'}
+          - {pos: 0.9, hex: '#EDE8DD'}
     Titanium Slate|Mecha Colors|K108: {hex: '#585B6A', method: item-image, chart: mecha}
     Track Gray|Auto Colors|K208: {hex: '#818181', method: item-image, chart: auto}
-    Tungsten Steel|Metal Colors|KM003: {hex: '#888884', method: item-image, chart: metal, confidence: medium}
-    Turquoise|Auto Colors|K307: {hex: '#2C8768', method: item-image, chart: auto-bottle}
-    Twilight Purple|Auto Colors|K315: {hex: '#673772', method: item-image, chart: auto-bottle}
+    Tungsten Steel|Metal Colors|KM003:
+      hex: '#888884'
+      method: item-image
+      chart: metal
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#6F7B72'}
+          - {pos: 0.3, hex: '#A6B2A8'}
+          - {pos: 0.5, hex: '#C6D2C8'}
+          - {pos: 0.7, hex: '#D9E3DB'}
+          - {pos: 0.9, hex: '#E9F0E8'}
+    Turquoise|Auto Colors|K307:
+      hex: '#2C8768'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#1D7463'}
+          - {pos: 0.3, hex: '#479D8A'}
+          - {pos: 0.5, hex: '#5FB7A2'}
+          - {pos: 0.7, hex: '#74C9B5'}
+          - {pos: 0.9, hex: '#8AD9C5'}
+    Twilight Purple|Auto Colors|K315:
+      hex: '#673772'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#683F83'}
+          - {pos: 0.3, hex: '#8A61A3'}
+          - {pos: 0.5, hex: '#A176B8'}
+          - {pos: 0.7, hex: '#B387C8'}
+          - {pos: 0.9, hex: '#C094D4'}
     Ultimate Navy|Mecha Colors|K148: {hex: '#3A3F43', method: item-image, chart: mecha}
     Ultramarine|Primary Colors|K031: {hex: '#18569F', method: item-image, chart: primary}
     Vanguard Blue|Mecha Colors|K128: {hex: '#4D7692', method: item-image, chart: mecha}
@@ -164,10 +546,34 @@ kaleido:
     Vanguard Red|Mecha Colors|K126: {hex: '#A13C40', method: item-image, chart: mecha}
     Vanguard White|Mecha Colors|K125: {hex: '#D4DFE1', method: item-image, chart: mecha}
     Vanguard Yellow|Mecha Colors|K127: {hex: '#D99157', method: item-image, chart: mecha}
-    Verde Green|Auto Colors|K306: {hex: '#9CAD4E', method: item-image, chart: auto-bottle}
+    Verde Green|Auto Colors|K306:
+      hex: '#9CAD4E'
+      method: item-image
+      chart: auto-bottle
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#B2C536'}
+          - {pos: 0.3, hex: '#C4D25A'}
+          - {pos: 0.5, hex: '#D2DD73'}
+          - {pos: 0.7, hex: '#DFE887'}
+          - {pos: 0.9, hex: '#E9F092'}
     Violet|Primary Colors|K015: {hex: '#6878B4', method: item-image, chart: primary}
     Wood Brown|Primary Colors|K047: {hex: '#B79069', method: item-image, chart: primary}
     Wood|Primary Colors|K046: {hex: '#ECD2B1', method: item-image, chart: primary}
     Yellow Green|Primary Colors|K029: {hex: '#6EC856', method: item-image, chart: primary}
     Yellow|Primary Colors|K005: {hex: '#FFDB34', method: item-image, chart: primary}
-    Zirconium Black|Metal Colors|KM001: {hex: '#363B3E', method: item-image, chart: metal}
+    Zirconium Black|Metal Colors|KM001:
+      hex: '#363B3E'
+      method: item-image
+      chart: metal
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#2C2B29'}
+          - {pos: 0.3, hex: '#565553'}
+          - {pos: 0.5, hex: '#6E6D6A'}
+          - {pos: 0.7, hex: '#7F7E7A'}
+          - {pos: 0.9, hex: '#8E8D89'}

@@ -219,7 +219,20 @@ tamiya:
     Metallic red|Polycarbonate Spray|PS-15: {hex: '#CC0001', method: item-image, chart: tile-polycarbonate}
     Milk tea|Decoration Color|D-10: {hex: '#AF986E', method: item-image, chart: photo-decoration}
     Milk|Decoration Color|D-13: {hex: '#E9E9EB', method: item-image, chart: photo-decoration}
-    Mirror paint|Mirror Paint|69950: {hex: '#51524D', method: item-image, chart: photo-mirror, confidence: medium}
+    Mirror paint|Mirror Paint|69950:
+      hex: '#51524D'
+      method: item-image
+      chart: photo-mirror
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#393A42'}
+          - {pos: 0.3, hex: '#5B5A60'}
+          - {pos: 0.5, hex: '#8C8D8C'}
+          - {pos: 0.7, hex: '#B0B2AD'}
+          - {pos: 0.9, hex: '#DCDDD4'}
     Mustard yellow|Polycarbonate Spray|PS-56: {hex: '#D4B000', method: item-image, chart: tile-polycarbonate}
     NATO black|Acrylics Flat|XF-69: {hex: '#202423', method: item-image, chart: tile-acrylic-flat}
     NATO brown|Acrylics Flat|XF-68: {hex: '#743107', method: item-image, chart: tile-acrylic-flat}
