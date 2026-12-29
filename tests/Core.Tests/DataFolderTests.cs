@@ -40,8 +40,8 @@ public sealed class DataFolderTests : IDisposable
     [InlineData("category-rules/a.yaml", "source: a\nreason: r\nclauses: [{nameMatches: x, gameSystems: [g]}]", "category-rules/a.yaml: name~x: game-systems.yaml has no 'g'")]
     [InlineData("manufacturers.yaml", "manufacturers: [{slug: m, name: M, vendorNames: [], editions: {'1': {language: xx}}}]", "manufacturers.yaml: m: edition 1 names a language that languages.yaml has not, or an edition that is none")]
     [InlineData("manufacturers.yaml", "manufacturers: [{slug: m, name: M, vendorNames: [], editions: {'1': {of: '2'}}}]", "manufacturers.yaml: m: edition 1 names a language that languages.yaml has not, or an edition that is none")]
-    [InlineData("armies/a.yaml", "manufacturer: b\ntree: ~\nsources: {}\ncodes: {range: x, games: {}, armies: {}}", "armies/a.yaml: the armies are those of 'b', not what the file's name says")]
-    [InlineData("armies/a.yaml", "manufacturer: a\ntree: {b: [c]}\nsources: {}\ncodes: {range: x, games: {}, armies: {}}", "armies/a.yaml: factions.yaml has no 'c'")]
+    [InlineData("armies/a.yaml", "manufacturer: b\ntree: ~\nsources: {}\ncodes: {range: x, games: []}", "armies/a.yaml: the armies are those of 'b', not what the file's name says")]
+    [InlineData("armies/a.yaml", "manufacturer: a\ntree: {b: [c]}\nsources: {}\ncodes: {range: x, games: []}", "armies/a.yaml: factions.yaml has no 'c'")]
     public void The_files_of_the_taxonomy_agree_with_each_other_and_with_their_names(string file, string text, string fault)
     {
         Directory.CreateDirectory(Path.Combine(root, "catalog/taxonomy/category-rules"));

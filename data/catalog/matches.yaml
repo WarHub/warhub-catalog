@@ -3427,6 +3427,13 @@ reassignCodes:
 # `{id of a product: barcode}`: which of the barcodes that its rows state comes first. The others stay in
 # `additionalEans`, and `eanConfidence` stays `conflicted`.
 preferEans:
+  # Dave Taylor's books have an ISBN and a number of twelve digits. The second was published first (2026-12-29).
+  dave-taylor-miniatures/9781950423750: '0860000540353'
+  dave-taylor-miniatures/9781950423767: '0860000540377'
+  dave-taylor-miniatures/9781950423774: '0860000540360'
+  dave-taylor-miniatures/9781958872055: '0850038102043'
+  dave-taylor-miniatures/9781958872062: '0850038102050'
+  dave-taylor-miniatures/9781958872079: '0850038102067'
   # Corvus Belli's N5 books: the number Goblin Gaming and Game Nerdz state for the English book. Radaddel
   # states the next one under the same title, and that stays beside it (2026-12-25).
   corvus-belli/287603: '8436607716082'

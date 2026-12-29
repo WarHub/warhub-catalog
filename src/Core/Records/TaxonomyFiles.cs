@@ -134,7 +134,7 @@ public sealed record ArmiesFile : IJsonOnDeserialized
     void IJsonOnDeserialized.OnDeserialized()
     {
         var onShelves = Sources.Values.SelectMany(shelves => shelves.As.Values.Concat(shelves.Under.Values.SelectMany(shelf => shelf.Armies)));
-        if (onShelves.Concat(Codes.Armies.Values).Except(Tree.Slugs, StringComparer.Ordinal).FirstOrDefault() is { } unknown) throw new JsonException($"the tree has no '{unknown}'");
+        if (onShelves.Concat(Codes.Games.SelectMany(game => game.Armies.Values)).Except(Tree.Slugs, StringComparer.Ordinal).FirstOrDefault() is { } unknown) throw new JsonException($"the tree has no '{unknown}'");
     }
 }
 
@@ -195,8 +195,12 @@ public sealed record ShelfArmies(IReadOnlyList<string> Armies, bool IsTheArmys)
     }
 }
 
-/// <summary>What the digits of a code say. <paramref name="Range"/> finds them; their first two name the games.</summary>
-public sealed record ArmyCodes(string Range, IReadOnlyDictionary<string, IReadOnlyList<string>> Games, IReadOnlyDictionary<string, string> Armies) : IJsonOnDeserialized
+/// <summary>What the digits of a code say. <paramref name="Range"/> finds them.</summary>
+/// <param name="Games">The first that has the digits and one of the product's games decides.</param>
+public sealed record ArmyCodes(string Range, IReadOnlyList<GameCodes> Games) : IJsonOnDeserialized
 {
     void IJsonOnDeserialized.OnDeserialized() => DataPattern.Check(Range);
 }
+
+/// <summary>The armies of some games by their digits. The same number was the Wood Elves in one game and is another army in the next.</summary>
+public sealed record GameCodes(IReadOnlyList<string> Of, IReadOnlyDictionary<string, string> Armies);

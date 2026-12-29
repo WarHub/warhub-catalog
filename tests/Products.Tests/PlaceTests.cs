@@ -83,6 +83,34 @@ public class PlaceTests
         Assert.Equal(" NotApplicable", bench.Decide(coded).Games);
     }
 
+    [Theory]
+    [InlineData("listed 2014-01-01 last 2015-01-01", null, "duel Code")]
+    [InlineData("listed 2014-01-01 withdrawn 2015-01-01", null, "duel Code")]
+    [InlineData("last 2015-07-03", null, "duel Code")]
+    [InlineData("listed 2014-01-01 last 2015-07-04", null, "arena+duel Code")]
+    [InlineData("released 2015-07-03", null, "arena+duel Code")] // it is still sold
+    [InlineData("released 2015-07-04", null, "arena Code")]
+    [InlineData("last 2016-01-01", null, "arena Code")] // whether it is so old nobody knows
+    [InlineData("", null, "arena Code")]
+    [InlineData("listed 2014-01-01", "arena", "arena+duel Mapped")] // the shelf of today does not know the old game
+    [InlineData("released 2016-01-01", "arena", "arena Mapped")]
+    public void A_code_that_two_games_had_is_read_by_the_day(string days, string? shelf, string games)
+    {
+        const string Dated = """
+            manufacturer: iron
+            clauses:
+              - {codeMatches: '^7', goneBy: 2015-07-04, gameSystems: [duel]}
+              - {codeMatches: '^7', soldThrough: 2015-07-04, gameSystems: [arena, duel]}
+              - {codeMatches: '^7', gameSystems: [arena]}
+            """;
+        var said = days.Split(' ', StringSplitOptions.RemoveEmptyEntries).Chunk(2).ToDictionary(pair => pair[0], pair => (DateOnly?)DateOnly.ParseExact(pair[1], "yyyy-MM-dd"), StringComparer.Ordinal);
+        var product = Found with
+        {
+            ProductCode = "7", ReleaseDate = said.GetValueOrDefault("released"), FirstListed = said.GetValueOrDefault("listed"), LastListed = said.GetValueOrDefault("last"), WithdrawnDate = said.GetValueOrDefault("withdrawn"),
+        };
+        Assert.Equal(games, new Bench { Tables = [.. Shops, Dated], Rows = shelf is null ? [] : [Row("shop", $"{{shelf: {shelf}}}")] }.Decide(product).Games);
+    }
+
     [Fact]
     public void A_shelf_for_any_game_silences_the_shelves_but_not_the_name()
     {

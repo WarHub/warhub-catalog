@@ -9,7 +9,7 @@ internal sealed class Places(Taxonomy taxonomy, Membership membership, ProductOv
 
     /// <summary>
     /// The games of the shop's shelves together with those that the maker prints in the name. The maker's codes only say what
-    /// a product probably is, so they speak where nothing else does.
+    /// a product probably is, so they speak where nothing else does. But a day is no guess: no shelf of today knows an old game.
     /// </summary>
     public Product Games(Product product, Subject subject)
     {
@@ -17,7 +17,7 @@ internal sealed class Places(Taxonomy taxonomy, Membership membership, ProductOv
         if (product.GameSystemsBasis == Basis.Classified && subject.MakersTable?.IsSilenced(Question.GameSystems) == true)
             product = product with { GameSystems = [], GameSystemsBasis = Basis.Unknown };
 
-        var inName = (subject.MakersTable?.All(Question.GameSystems) ?? []).Where(answer => answer.Clause.NameMatches is not null);
+        var inName = (subject.MakersTable?.All(Question.GameSystems) ?? []).Where(answer => answer.Clause.NameMatches is not null || answer.Clause.IsDated);
         List<Answer> claim = [.. OfBestSource(subject, Question.GameSystems), .. inName];
         var isGuess = claim.Count == 0;
         if (isGuess && !IsGeneric(subject) && subject.MakersTable?.First(Question.GameSystems) is { } byCode) claim.Add(byCode);

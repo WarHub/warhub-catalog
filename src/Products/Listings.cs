@@ -41,7 +41,7 @@ public static partial class Listings
             (name, var saysDiscontinued) = WithoutNotes(name);
             return new Listing
             {
-                Stated = row, Source = source, Name = name, Maker = MakerOf(row, source, taxonomy), Barcode = Core.Barcode.Canonical(row.Ean),
+                Stated = row, Source = source, Name = name, Maker = MakerOf(row, source, taxonomy), Barcode = BarcodeOf(row, source),
                 SaysDiscontinued = saysDiscontinued, GiftCopy = isCopy,
             };
         });
@@ -57,7 +57,7 @@ public static partial class Listings
         {
             var name = Plain(row.Name);
             if (Crossover.Of(source, name, row.Sku, row.Hints) is not { } placement) continue;
-            var barcode = Core.Barcode.Canonical(row.Ean);
+            var barcode = BarcodeOf(row, source);
             if (!source.CrossoverToProducts!.WithoutCode && barcode is null && !matches.ReassignCodes.ContainsKey(row.Key) && taxonomy.Codes.Normalize(row.Manufacturer ?? "", row.Sku) is null)
             {
                 review.Conflicts.Add(new() { Type = $"{placement.Category}-without-identity", Source = source.Id, Key = row.Key, Sku = row.Sku, Name = name });
@@ -69,6 +69,9 @@ public static partial class Listings
             yield return new Listing { Stated = row with { Hints = hints }, Source = source, Name = NameOf(row, source), Maker = row.Manufacturer, Barcode = barcode };
         }
     }
+
+    private static string? BarcodeOf(Observation row, Source source) =>
+        Core.Barcode.Canonical(row.Ean) ?? (source.SkuIsListingId ? null : Core.Barcode.InNumber(row.Sku));
 
     /// <summary>The maker was looked up on the day of the reading, and our tables have grown since.</summary>
     private static string? MakerOf(Observation row, Source source, Taxonomy taxonomy)

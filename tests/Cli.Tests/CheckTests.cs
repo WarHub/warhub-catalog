@@ -80,7 +80,7 @@ public sealed class CheckTests : IDisposable
         repository.Write("catalog/sources/pots.yaml", "{id: pots, kind: retailer, strategy: none, catalog: paints, crossoverToProducts: {reason: x, category: kind1, anyOf: [{nameMatches: x, category: kind2}]}}\n");
         repository.Write("catalog/taxonomy/category-rules/maker4.yaml", "{manufacturer: maker4, reason: x, clauses: [{nameMatches: x, category: kind3, packaging: pack1, faction: army1, settings: [place1]}]}\n");
         repository.Write("catalog/taxonomy/category-rules/source1.yaml", "{source: source1, reason: x, clauses: [{nameMatches: x, category: book}]}\n");
-        repository.Write("catalog/taxonomy/armies/maker5.yaml", "{manufacturer: maker5, tree: {orks: }, sources: {source2: {hint: x, separator: '>'}}, codes: {range: x, games: {'01': [game1]}, armies: {}}}\n");
+        repository.Write("catalog/taxonomy/armies/maker5.yaml", "{manufacturer: maker5, tree: {orks: }, sources: {source2: {hint: x, separator: '>'}}, codes: {range: x, games: [{of: [game1], armies: {}}]}}\n");
         repository.Write("catalog/mappings/source3.yaml", "{gameSystem: {x: game2}, faction: {x: army2}, category: {x: kind4}}\n");
         repository.Change("catalog/taxonomy/category-lexicon.yaml", "category: book", "category: kind5");
         repository.Change("catalog/taxonomy/categories.yaml", "packaging: []", "packaging: [{slug: tin, label: Tin, status: frozen, mapsTo: pack2, definition: x}]");

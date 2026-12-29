@@ -39,6 +39,12 @@ public sealed record Source : IJsonOnDeserialized
     public RangeRule? Range { get; init; }
     /// <summary>Patterns of what the shop adds to a product's name, at the end, or at the start with <c>^</c>.</summary>
     public IReadOnlyList<string> TitleAdds { get; init; } = [];
+    /// <summary>What the shop abbreviates, and the words for it, in the order in which they are put in.</summary>
+    public IReadOnlyList<NameRewrite> NameRewrite { get; init; } = [];
+    /// <summary>The day of the week on which the maker's products come out. A launch on another one is only the day of the page.</summary>
+    public DayOfWeek? LaunchesOn { get; init; }
+    /// <summary>Days that the shop's software wrote as the launch where nobody had put one.</summary>
+    public IReadOnlyList<DateOnly> NoLaunchDays { get; init; } = [];
     public bool NamesInCapitals { get; init; }
     /// <summary>The length at which the shop cuts its names off.</summary>
     public int? NamesCutAt { get; init; }
@@ -80,10 +86,14 @@ public sealed record Source : IJsonOnDeserialized
         var contents = new JsonObject(Scope.Where(entry => IsAboutContents(entry.Key)).Select(entry => KeyValuePair.Create(entry.Key, entry.Value?.DeepClone())));
         if (contents.Count > 0) Contents = contents.Deserialize<ContentsRule>(Json.Strict);
         foreach (var pattern in (string?[])[Contents?.ContentsCode, Contents?.ContentsAfter, Contents?.ContentsNot, Contents?.ContentsOf, .. TitleAdds, .. MakerBySku.Keys, CodeFromTitle]) DataPattern.Check(pattern);
+        foreach (var rewrite in NameRewrite) DataPattern.Check(rewrite.Match, rewrite.Replace);
     }
 
     private static bool IsAboutContents(string name) => name.StartsWith("contents", StringComparison.Ordinal);
 }
+
+/// <summary>A pattern in the names of a shop, in any case, and what is meant.</summary>
+public sealed record NameRewrite(string Match, string Replace);
 
 /// <summary>Which shelves of a maker's shop are its ranges.</summary>
 public sealed record RangeRule

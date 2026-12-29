@@ -53,6 +53,11 @@ tree:
   tomb-kings-of-khemri:
   warriors-of-chaos:
   wood-elf-realms:
+  # Of Warhammer Fantasy Battle only.
+  dark-elves:
+  lizardmen:
+  ogre-kingdoms:
+  vampire-counts:
   legiones-astartes:
     loyalist-legiones-astartes: [blood-angels, dark-angels, imperial-fists, iron-hands, knights-errant,
       raven-guard, salamanders, space-wolves, ultramarines, white-scars]
@@ -225,68 +230,91 @@ sources:
       'GW: The Hobbit - The Hobbit Miniatures Good - Thranduils Halls': halls-of-thranduil
       'GW: The Hobbit - The Lord of the Rings Miniatures Good - Fiefdoms': the-fiefdoms
 
-# The four digits in the middle of a product code are its range. Only the ranges below are one army's or
-# one group's; the 99 and 81 ones are boxed games and books of every army. An Age of Sigmar range that
-# was another army's in Warhammer Fantasy Battle (`0204` was the Wood Elves) says the grand alliance only.
+# The four digits in the middle of a product code are its range, and a range counts for its own games
+# only. Only the ranges below are one army's or one group's; the 99 and 81 ones are boxed games and books
+# of every army. Age of Sigmar went on with the numbers of Warhammer Fantasy Battle: one that was another
+# army's there says the grand alliance only.
 codes:
   range: '^\d{4}(\d{4})\d{3}$'
   games:
-    '01': [warhammer-40k, kill-team]
-    '02': [age-of-sigmar, warhammer-underworlds, warcry]
-    '26': [legions-imperialis]
-    '27': [the-old-world]
-    '30': [horus-heresy]
-    '99': [warhammer-40k, age-of-sigmar, horus-heresy]
-  armies:
-    '0101': space-marines
-    '0102': armies-of-chaos
-    '0103': orks
-    '0104': aeldari
-    '0105': astra-militarum
-    '0106': tyranids
-    '0107': grey-knights
-    '0108': armies-of-the-imperium
-    '0109': deathwatch
-    '0110': necrons
-    '0111': aeldari
-    '0112': drukhari
-    '0113': tau-empire
-    '0115': chaos-daemons
-    '0116': adeptus-mechanicus
-    '0117': genestealer-cults
-    '0118': leagues-of-votann
-    '0143': adeptus-custodes
-    '0201': grand-alliance-chaos
-    '0202': grand-alliance-order
-    '0204': grand-alliance-order
-    '0205': grand-alliance-order
-    '0206': skaven
-    '0207': grand-alliance-death
-    '0208': seraphon
-    '0209': grand-alliance-destruction
-    '0210': grand-alliance-order
-    '0211': grand-alliance-chaos
-    '0212': grand-alliance-order
-    '0213': ogor-mawtribes
-    '0216': beasts-of-chaos
-    '0218': stormcast-eternals
-    '0219': idoneth-deepkin
-    '0231': sons-of-behemat
-    '2601': legiones-astartes
-    '2605': solar-auxilia
-    '2701': warriors-of-chaos
-    '2702': empire-of-man
-    '2703': kingdom-of-bretonnia
-    '2704': wood-elf-realms
-    '2705': dwarfen-mountain-holds
-    '2709': orc-and-goblin-tribes
-    '2710': high-elf-realms
-    '2716': beastman-brayherds
-    '2717': tomb-kings-of-khemri
-    '2720': grand-cathay
-    '3001': legiones-astartes
-    '3002': traitor-legiones-astartes
-    '3005': forces-of-the-emperor
-    '3016': mechanicum
-    '3043': legio-custodes
-    '9915': chaos-daemons
+    - of: [warhammer-40k, kill-team]
+      armies:
+        '0101': space-marines
+        '0102': armies-of-chaos
+        '0103': orks
+        '0104': aeldari
+        '0105': astra-militarum
+        '0106': tyranids
+        '0107': grey-knights
+        '0108': armies-of-the-imperium
+        '0109': deathwatch
+        '0110': necrons
+        '0111': aeldari
+        '0112': drukhari
+        '0113': tau-empire
+        '0115': chaos-daemons
+        '0116': adeptus-mechanicus
+        '0117': genestealer-cults
+        '0118': leagues-of-votann
+        '0143': adeptus-custodes
+    - of: [age-of-sigmar, warhammer-underworlds, warcry]
+      armies:
+        '0201': grand-alliance-chaos
+        '0202': grand-alliance-order
+        '0204': grand-alliance-order
+        '0205': grand-alliance-order
+        '0206': skaven
+        '0207': grand-alliance-death
+        '0208': seraphon
+        '0209': grand-alliance-destruction
+        '0210': grand-alliance-order
+        '0211': grand-alliance-chaos
+        '0212': grand-alliance-order
+        '0213': ogor-mawtribes
+        '0216': beasts-of-chaos
+        '0218': stormcast-eternals
+        '0219': idoneth-deepkin
+        '0231': sons-of-behemat
+    - of: [warhammer-fantasy-battle]
+      armies:
+        '0201': warriors-of-chaos
+        '0202': empire-of-man
+        '0203': kingdom-of-bretonnia
+        '0204': wood-elf-realms
+        '0205': dwarfen-mountain-holds
+        '0206': skaven
+        '0207': vampire-counts
+        '0208': lizardmen
+        '0209': orc-and-goblin-tribes
+        '0210': high-elf-realms
+        '0212': dark-elves
+        '0213': ogre-kingdoms
+        '0215': chaos-daemons
+        '0216': beastman-brayherds
+        '0217': tomb-kings-of-khemri
+    - of: [legions-imperialis]
+      armies:
+        '2601': legiones-astartes
+        '2605': solar-auxilia
+    - of: [the-old-world]
+      armies:
+        '2701': warriors-of-chaos
+        '2702': empire-of-man
+        '2703': kingdom-of-bretonnia
+        '2704': wood-elf-realms
+        '2705': dwarfen-mountain-holds
+        '2709': orc-and-goblin-tribes
+        '2710': high-elf-realms
+        '2716': beastman-brayherds
+        '2717': tomb-kings-of-khemri
+        '2720': grand-cathay
+    - of: [horus-heresy]
+      armies:
+        '3001': legiones-astartes
+        '3002': traitor-legiones-astartes
+        '3005': forces-of-the-emperor
+        '3016': mechanicum
+        '3043': legio-custodes
+    - of: [warhammer-40k, age-of-sigmar, horus-heresy]
+      armies:
+        '9915': chaos-daemons

@@ -80,8 +80,7 @@ public sealed record PublishedCatalog
         Status = product.Status,
         Availability = product.Availability ?? "unknown",
         Quantity = product.Quantity ?? 1,
-        // Without a code of the maker's, a shop's own number is better than none.
-        ProductCode = product.ProductCode ?? product.Sku,
+        ProductCode = product.ProductCode,
         Url = product.Url,
         ImageUrl = product.ImageUrl,
         EanConfidence = product.EanConfidence,
@@ -102,6 +101,7 @@ public sealed record PublishedCatalog
         WithdrawnDate = product.WithdrawnDate,
         PriceDate = product.PriceDate,
         ShortCode = product.ShortCode,
+        Sku = product.Sku,
         Range = product.Range,
         Language = product.Language,
         VariantOf = product.VariantOf,

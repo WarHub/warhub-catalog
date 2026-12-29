@@ -21,6 +21,17 @@ public class CodesTests
     public void A_barcode_has_8_or_13_digits(string? printed, string? normalized, string? canonical) =>
         Assert.Equal((normalized, canonical), (Barcode.Normalize(printed), Barcode.Canonical(printed)));
 
+    [Theory]
+    [InlineData("4006381333931", "4006381333931")]
+    [InlineData("4006381333931ES", "4006381333931")]
+    [InlineData("4006381333931es", null)]
+    [InlineData("4006381333932", null)]
+    [InlineData("4006381333931E", null)]
+    [InlineData("036000291452", null)] // too short to be sure
+    [InlineData("9910000000105", null)] // a code of Games Workshop with two digits more
+    [InlineData(null, null)]
+    public void A_shop_can_have_the_barcode_for_its_number(string? number, string? barcode) => Assert.Equal(barcode, Barcode.InNumber(number));
+
     [Fact]
     public void A_reader_stores_the_digits_unchecked()
     {

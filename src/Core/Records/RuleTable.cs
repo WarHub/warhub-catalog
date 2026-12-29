@@ -30,6 +30,8 @@ public sealed record RuleTable : IJsonOnDeserialized
         // What a number means is the maker's to say: two makers use the same one.
         if (Source is not null && Clauses.Concat(NoneOf).FirstOrDefault(clause => clause.CodeMatches is not null) is { } coded)
             throw new JsonException($"{coded}: a code is read by the maker's table");
+        if (Source is not null && Clauses.Concat(NoneOf).FirstOrDefault(clause => clause.IsDated) is { } dated)
+            throw new JsonException($"{dated}: when a product was sold is known to the maker's table");
     }
 }
 
@@ -56,6 +58,10 @@ public sealed record Clause : IJsonOnDeserialized
     public IReadOnlyDictionary<string, string> HintEquals { get; init; } = ReadOnlyDictionary<string, string>.Empty;
     /// <summary>Every hint named has at least one of these texts.</summary>
     public IReadOnlyDictionary<string, IReadOnlyList<string>> HintContainsAny { get; init; } = ReadOnlyDictionary<string, IReadOnlyList<string>>.Empty;
+    /// <summary>Beside the sign: all that is known of its sale is from before this day.</summary>
+    public DateOnly? GoneBy { get; init; }
+    /// <summary>Beside the sign: it is known to have been sold before this day, and still after it.</summary>
+    public DateOnly? SoldThrough { get; init; }
 
     public string? Category { get; init; }
     public Role? Role { get; init; }
@@ -83,6 +89,17 @@ public sealed record Clause : IJsonOnDeserialized
             : HintContainsAny.All(hint => hints[hint.Key].Texts.Intersect(hint.Value, StringComparer.Ordinal).Any());
     }
 
+    [JsonIgnore]
+    public bool IsDated => GoneBy is not null || SoldThrough is not null;
+
+    /// <summary>Whether the product was sold when the clause says.</summary>
+    public bool IsInTime(Product product)
+    {
+        if (!IsDated) return true;
+        var isGone = (product.LastListed ?? product.WithdrawnDate) < (GoneBy ?? SoldThrough);
+        return SoldThrough is { } day ? !isGone && (product.ReleaseDate ?? product.FirstListed) < day : isGone;
+    }
+
     /// <summary>The sign as reports show it.</summary>
     public override string ToString() =>
         NameMatches is not null ? $"name~{NameMatches}"
@@ -95,6 +112,7 @@ public sealed record Clause : IJsonOnDeserialized
         var signs = (NameMatches is null ? 0 : 1) + (CodeMatches is null ? 0 : 1) + (HintEquals.Count > 0 ? 1 : 0) + (HintContainsAny.Count > 0 ? 1 : 0);
         if (signs != 1 || NameMatches is "" || CodeMatches is "")
             throw new JsonException("a clause needs exactly one of nameMatches, codeMatches, hintEquals and hintContainsAny");
+        if (GoneBy is not null && SoldThrough is not null) throw new JsonException("a clause has one of goneBy and soldThrough");
         DataPattern.Check(NameMatches ?? CodeMatches);
     }
 }

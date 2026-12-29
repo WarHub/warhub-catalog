@@ -32,8 +32,11 @@ public class ArmiesTests
             as: {Pointy ears: elves}
         codes:
           range: '^\d{4}(\d{4})\d{3}$'
-          games: {'00': [arena]}
-          armies: {'0001': knights, '0003': elves, '0009': blue-knights}
+          games:
+            - of: [arena]
+              armies: {'0001': knights, '0003': elves, '0009': blue-knights}
+            - of: [sieges]
+              armies: {'0003': mummies, '0004': elves}
         """);
 
     /// <summary>The army of a product of the game arena.</summary>
@@ -42,7 +45,7 @@ public class ArmiesTests
         var rows = new List<Listing>();
         if (shelves is not null) rows.Add(Row("shop", $"{{hierarchy: {{lvl2: [{string.Join(", ", shelves.Split(", ").Select(shelf => $"'{shelf}'"))}]}}}}"));
         if (form is not null) rows.Add(Row("form", $"{{kind: '{form}'}}"));
-        return new Bench { Armies = File, Rows = rows }.Decide(Found with { Name = name, ProductCode = code, Faction = stated, GameSystems = [game], GameSystemsBasis = Basis.Stated }).Product.Faction;
+        return new Bench { Armies = File, Rows = rows }.Decide(Found with { Name = name, ProductCode = code, Faction = stated, GameSystems = [.. game.Split(", ")], GameSystemsBasis = Basis.Stated }).Product.Faction;
     }
 
     [Theory]
@@ -101,6 +104,9 @@ public class ArmiesTests
     public void A_range_of_codes_counts_only_for_its_own_games()
     {
         Assert.Equal("elves", Army(code: "99100003001"));
+        Assert.Equal("mummies", Army(code: "99100003001", game: "sieges"));
+        Assert.Equal("elves", Army(code: "99100003001", game: "sieges, arena")); // the first in the file, not in the product
+        Assert.Equal("elves", Army(code: "99100004001", game: "arena, sieges"));
         Assert.Null(Army(code: "99100003001", game: "duel"));
         Assert.Null(Army(code: "99100099001"));
     }

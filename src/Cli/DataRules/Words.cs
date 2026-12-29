@@ -54,7 +54,7 @@ public static class Words
         mapping.GameSystem.Values.Select(words.Game).Concat(mapping.Faction.Values.Select(words.Faction)).Concat(mapping.Category.Values.Select(words.Category)).Append(words.Source(source));
 
     private static IEnumerable<string?> OfArmies(ArmiesFile file, Known words) =>
-        file.Codes.Games.Values.SelectMany(games => games).Select(words.Game).Concat(file.Sources.Keys.Select(words.Source)).Append(words.Maker(file.Manufacturer));
+        file.Codes.Games.SelectMany(games => games.Of).Select(words.Game).Concat(file.Sources.Keys.Select(words.Source)).Append(words.Maker(file.Manufacturer));
 
     /// <summary>Each method gives what is wrong with a word, or null when it is known or absent.</summary>
     private sealed record Known(Func<string, bool> Makers, Func<string, bool> Sources, Func<string, bool> Games, Func<string, bool> Settings, Func<string, bool> Factions, Func<string, bool> Categories, Func<string, bool> Packagings)

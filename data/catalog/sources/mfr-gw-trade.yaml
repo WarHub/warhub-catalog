@@ -59,3 +59,133 @@ contract:
 # The sheets print names in capitals and keep 40 characters of them.
 namesInCapitals: true
 namesCutAt: 40
+# In 40 characters the sheets abbreviate what they can. Spelled out here is what has one meaning wherever it stands.
+nameRewrite:
+  - {match: '(?<=[a-z]):(?=[a-z])', replace: ': '}
+  - {match: '\b([0-9]+)ml\b', replace: '\1ml'}
+  - {match: '(?<=ml) JUC\b', replace: ' JUC'}
+  - {match: '(?<=ml) ROW\b', replace: ' ROW'}
+  - {match: '^B: ?', replace: 'Base: '}
+  - {match: '^L: ?', replace: 'Layer: '}
+  - {match: '^C: ?', replace: 'Contrast: '}
+  - {match: '^A: ?', replace: 'Air: '}
+  - {match: '^S: ?', replace: 'Shade: '}
+  - {match: '^TN: ?', replace: 'Tone: '}
+  - {match: '^Te: ?', replace: 'Technical: '}
+  # A shop orders paints, brushes and glue in packs, but the code, the barcode and the price are those of one. Bases are sold in packs.
+  - {match: ' \(?X([0-9]+)\)?$', replace: ' (\1-Pack)'}
+  - {match: ' ?\(?([0-9]+)[ -]?P(?:C?K|ACK)\)?(?=$| )', replace: ' (\1-Pack)'}
+  - {match: '(?<!Bases?|x ?[0-9]+mm|Base Set) \((?:[0-9]+-Pack|Pack of [0-9]+)\)', replace: ''}
+  - {match: '(?<=\([^()]+ )HB\)', replace: 'Hardback)'}
+  - {match: '(?<=\()HB(?= [^()]+\))', replace: 'Hardback'}
+  - {match: '(?<=\()PB(?= [^()]+\))', replace: 'Paperback'}
+  - {match: ' \(?A5 HB\)?(?=$| )', replace: ' (A5 Hardback)'}
+  - {match: ' \(?HB\)?(?=$| )', replace: ' (Hardback)'}
+  - {match: ' \(?PB\)?(?=$| )', replace: ' (Paperback)'}
+  - {match: ' \(?ENG\)?$', replace: ' (English)'}
+  - {match: ' \(?(?:DEU|GER)\)?$', replace: ' (Deutsch)'}
+  - {match: ' \(?(?:FRA|FRE|FR)\)?$', replace: ' (Français)'}
+  - {match: ' \(?(?:ITA|IT)\)?$', replace: ' (Italiano)'}
+  - {match: ' \(?(?:ESP|SPA|ES)\)?$', replace: ' (Español)'}
+  - {match: ' \(?CHN\)?$', replace: ' (Chinese)'}
+  - {match: ' \(?JPN\)?$', replace: ' (Japanese)'}
+  - {match: '^40k(?=:)|\bWH ?40K\b|\bWarhammer 40[.]?000\b', replace: 'Warhammer 40,000'}
+  - {match: '^WH: Tow: ?', replace: 'Warhammer: The Old World: '}
+  - {match: '^WH Tow:? ?', replace: 'Warhammer: The Old World: '}
+  - {match: '^TOW: ?', replace: 'The Old World: '}
+  - {match: '^WHU:? ', replace: 'Warhammer Underworlds: '}
+  - {match: '^WHQ:? ', replace: 'Warhammer Quest: '}
+  - {match: '^WHC:? ', replace: 'Warhammer Chronicles: '}
+  - {match: '^WH(?= |:)', replace: 'Warhammer'}
+  - {match: '\bof WH AoS & WH Fantasy', replace: 'of Warhammer Age of Sigmar & Warhammer Fantasy'}
+  - {match: '\bAoS\b', replace: 'Age of Sigmar'}
+  - {match: '\bK/T(?:eam)? D(?:/Cards|atacards): ?|\bKT Cards: ?', replace: 'Kill Team Datacards: '}
+  - {match: '\bK/T(?:eam)?\b|\bKT\b', replace: 'Kill Team'}
+  - {match: '^(?:HH|THH)\b(?! Rulebook)', replace: 'The Horus Heresy'}
+  - {match: '\bHH(?= Rulebook)', replace: 'The Horus Heresy'}
+  - {match: '\bSoT(?=:)|\bS\.O\.T(?=:)', replace: 'Siege of Terra'}
+  - {match: '^BB:? |\bB/Bowl:? ', replace: 'Blood Bowl: '}
+  - {match: '^NEC:', replace: 'Necromunda:'}
+  - {match: '\bU/Hive\b', replace: 'Underhive'}
+  - {match: '\bM-?E SBG\b|\bMiddle-Earth SBG\b', replace: 'Middle-earth Strategy Battle Game'}
+  - {match: '\bA/I(?:mp|mperialis)?\b|\bAero?/Imp(?:erialis)?\b', replace: 'Aeronautica Imperialis'}
+  - {match: '\bA/T\b|\b(?:A|Ad)/Titan(?:icus)?\b', replace: 'Adeptus Titanicus'}
+  - {match: '\bL/I(?:mperialis)?\b', replace: 'Legions Imperialis'}
+  - {match: '\bL/A(?:startes)?: ?', replace: 'Legiones Astartes: '}
+  - {match: '\bB/Stone\b', replace: 'Blackstone'}
+  - {match: '\bB/Z(?:one)?\b', replace: 'Battlezone'}
+  - {match: '\bW/Z\b', replace: 'Warzone'}
+  - {match: '\bB/Force\b', replace: 'Battleforce'}
+  - {match: '\bH/Book\b', replace: 'Handbook'}
+  - {match: '\bJ/Tactica\b', replace: 'Journal Tactica'}
+  - {match: '\bW/Galaxies\b', replace: 'Warped Galaxies'}
+  - {match: '\bB/Tomb?e?\b', replace: 'Battletome'}
+  - {match: '\bW/S Cards\b', replace: 'Warscroll Cards'}
+  - {match: '^ETB:? ?', replace: 'Easy to Build: '}
+  - {match: '\bS/(?:Blight|B) G/?(?:rave)?Lords\b|\bS/G(?=:)', replace: 'Soulblight Gravelords'}
+  - {match: '\bS/Blight\b', replace: 'Soulblight'}
+  - {match: '\bS/Gravelords\b', replace: 'Soulblight Gravelords'}
+  - {match: '\bS/Cast\b(?! Eternals)', replace: 'Stormcast Eternals'}
+  - {match: '\bS/Cast(?= Eternals)', replace: 'Stormcast'}
+  - {match: '\bS/C(?= Eternals?\b)', replace: 'Stormcast'}
+  - {match: '\bS/E(?:ternals)?\b', replace: 'Stormcast Eternals'}
+  - {match: '\bN/Haunt\b', replace: 'Nighthaunt'}
+  - {match: '\bG(?:/G|/Spte|loom\.)?/? ?Gitz\b', replace: 'Gloomspite Gitz'}
+  - {match: '\b(?:O|Oss)/Bonereapers\b', replace: 'Ossiarch Bonereapers'}
+  - {match: '\bB/Reaper(s?)\b', replace: 'Bonereaper\1'}
+  - {match: '\bO/Lords\b', replace: 'Overlords'}
+  - {match: '\bD/O(?= Khaine\b)', replace: 'Daughters of'}
+  - {match: '\bD/O(?= Tzeentch\b)', replace: 'Disciples of'}
+  - {match: '\bO/T\b', replace: 'of the'}
+  - {match: '\bA/Soror(?:itas\b|\.)|^A/S(?=:)', replace: 'Adepta Sororitas'}
+  - {match: '\bA/Custodes\b', replace: 'Adeptus Custodes'}
+  - {match: '\bA/M(?:ilitarum)?\b', replace: 'Astra Militarum'}
+  - {match: '\bAd/Astartes\b', replace: 'Adeptus Astartes'}
+  - {match: '\bD/Guard\b', replace: 'Death Guard'}
+  - {match: '\bImp/Agents\b', replace: 'Imperial Agents'}
+  - {match: '\bCSM\b|\bC/S(?:pace |/)M(?:arines)?\b', replace: 'Chaos Space Marines'}
+  - {match: '\bS/M(?= (?:Adventures|Conquests|Anthology)\b)', replace: 'Space Marine'}
+  - {match: '\bS/M(?:arines)?\b', replace: 'Space Marines'}
+  - {match: '\bS/Marine\b', replace: 'Space Marine'}
+  - {match: '\bBro/Realms\b', replace: 'Broken Realms'}
+  - {match: '\bPsy/Awakening\b', replace: 'Psychic Awakening'}
+  - {match: '\bImp/Nihilus\b', replace: 'Imperium Nihilus'}
+  - {match: '\bC/Approved\b', replace: 'Chapter Approved'}
+  - {match: '\bC/Cain\b', replace: 'Ciaphas Cain'}
+  - {match: '\bR/Slayer\b', replace: 'Realmslayer'}
+  - {match: '\bA/J(?:ournal)?\b', replace: 'Arcane Journal'}
+  - {match: '\bU/Worlds\b', replace: 'Underworlds'}
+  - {match: '\bS/Imperialis\b', replace: 'Sector Imperialis'}
+  - {match: '\bS/Mechanicus\b', replace: 'Sector Mechanicus'}
+  - {match: '\bS/Auxilia\b', replace: 'Solar Auxilia'}
+  - {match: '\b(?:Ad|Adept)/Mechanicus\b', replace: 'Adeptus Mechanicus'}
+  - {match: '\bB/Angel(s?)\b', replace: 'Blood Angel\1'}
+  - {match: '\bS/Wolves\b', replace: 'Space Wolves'}
+  - {match: '\bB/Templars\b', replace: 'Black Templars'}
+  - {match: '\bU/Marines\b', replace: 'Ultramarines'}
+  - {match: '\bC/Knight(s?)\b', replace: 'Chaos Knight\1'}
+  - {match: '\bG/Knight(s?)\b', replace: 'Grey Knight\1'}
+  - {match: '\bG/K(?=:)', replace: 'Grey Knights'}
+  - {match: '\bT/Sons\b', replace: 'Thousand Sons'}
+  - {match: '\bI/Agent(s?)\b', replace: 'Imperial Agent\1'}
+  - {match: '\bL/Votann\b', replace: 'Leagues of Votann'}
+  - {match: '\bS/Scorpion\b', replace: 'Striking Scorpion'}
+  - {match: '\bG/Cathay\b', replace: 'Grand Cathay'}
+  - {match: '\b(?:St/D|Slaves/Darkness|S/T/Darkness|S/T Darkness)\b', replace: 'Slaves to Darkness'}
+  - {match: '\bB/O(?= Khorne\b)', replace: 'Blades of'}
+  - {match: '\bMk/O(?= Nurgle\b)', replace: 'Maggotkin of'}
+  - {match: '\bH/O(?= Slaanesh\b)', replace: 'Hedonites of'}
+  - {match: '\bC/O(?= Sigmar\b)', replace: 'Cities of'}
+  - {match: '\bC/(?:O/)?S(?=:)', replace: 'Cities of Sigmar'}
+  - {match: '\bS/O(?= Behemat\b)', replace: 'Sons of'}
+  - {match: '\bO/Khaine\b', replace: 'of Khaine'}
+  - {match: '\bDaughtrs(?=/)', replace: 'Daughters'}
+  - {match: '\b(Disciples|Daughters|Hedonites|Cities)/(?=Tzeentch\b|Khaine\b|Slaanesh\b|Sigmar\b)', replace: '\1 of '}
+  - {match: '\bK/Overlords\b', replace: 'Kharadron Overlords'}
+  - {match: '\bF/E Courts\b', replace: 'Flesh-eater Courts'}
+  - {match: '\bW/Clans\b', replace: 'Warclans'}
+  - {match: '\bI/Deepkin\b', replace: 'Idoneth Deepkin'}
+  - {match: '\bL/Realm-Lord\b', replace: 'Lumineth Realm-lord'}
+  - {match: '\bR/Lords\b', replace: 'Realm-lords'}
+  - {match: '^SMC: ?', replace: 'Space Marine Conquests: '}
+  - {match: '^SM ', replace: 'Space Marines: '}
