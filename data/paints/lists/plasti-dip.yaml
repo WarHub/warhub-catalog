@@ -1,0 +1,337 @@
+# The peelable rubber coatings of Plasti Dip International, Blaine, Minnesota: in a can to dip into, and as a spray.
+# The maker's shop states an item number for each colour, its site shows a box of each colour, whose number is the colour here, and
+# its care manual names colours that are sold no more. Six barcodes are those printed on the maker's own can labels, read by eye.
+# What the maker names no longer, or never did in America, comes from Plasti Dip UK, its British distributor, and says so.
+# The sprays state a weight (11 oz, 311 g) and no volume.
+# Without a colour stay what is clear, metallic, pearly, shining in the dark or see-through (Smoke), and Gulf Coast Blue and
+# Glossy Black, for which nobody shows a flat colour. Nor have the British cans of Blurple and Flex Blue one, because the distributor's
+# numbers are far from those of the maker.
+# Left out: Super-Grip, Liquid Tape, ReRACK, VLP and the paint protection film, which are no colours of this coating; the hard coat HCF and
+# the vinyl paint ColorBond, other products of the distributor; bespoke RAL colours and the tints of "Create Your Color", which have no names.
+#
+# Read by `warhub paints`.
+plasti-dip:
+  source: plasti-dip-shop
+  lists:
+    - title: Shop of Plasti Dip
+      url: https://shop.plastidip.com/products/plasti-dip-spray.js
+      read: '2026-12-29'
+    - title: 'Site of Plasti Dip, with the colour boxes'
+      url: https://plastidip.com/product/plastidip/
+      read: '2026-12-29'
+    - title: Care & Use Manual of Plasti Dip
+      url: https://images.thdstatic.com/catalog/pdfImages/46/46ebfe46-aea6-4e56-9a42-1e9c8e73c746.pdf
+      page: 1
+      read: '2026-12-29'
+    - title: 'Plasti Dip, frequently asked questions'
+      url: https://plastidip.com/faqs/
+      read: '2026-12-29'
+    - title: 'Can label, Clear spray'
+      url: https://pdf.lowes.com/productdocuments/d0165ff3-8ed7-41e1-b361-4817f2ef5f82/15867118.pdf
+      read: '2026-12-29'
+    - title: 'Can label, Blurple spray'
+      url: https://pdf.lowes.com/productdocuments/e9b02bf4-bfe8-42a0-b3db-4a41e53e5cc2/09582948.pdf
+      read: '2026-12-29'
+    - title: 'Can label, Black, can'
+      url: https://pdf.lowes.com/productdocuments/4ec33880-e31d-4c28-b95a-391c73e1c46e/09664869.pdf
+      read: '2026-12-29'
+    - title: 'Can label, Yellow, can'
+      url: https://pdf.lowes.com/productdocuments/a78fc584-e96a-4cca-b0af-d0b51a570e1d/16866328.pdf
+      read: '2026-12-29'
+    - title: 'Can label, Blaze Blue spray'
+      url: https://pdf.lowes.com/productdocuments/4bb57f2e-aa84-4674-b5dc-248334d41c05/09664872.pdf
+      read: '2026-12-29'
+    - title: 'Can label, Black Sapphire spray'
+      url: https://pdf.lowes.com/productdocuments/4a4559eb-c2c8-4854-b8e3-361eeb634d3a/49502949.pdf
+      read: '2026-12-29'
+    - title: Colour swatches of Plasti Dip UK
+      url: https://www.plastidip.co.uk/colour-swatches/
+      read: '2026-12-29'
+    - title: Product information of Plasti Dip UK
+      url: https://www.plastidip.co.uk/catalogue/product-information/2024/
+      read: '2026-12-29'
+    - title: Colours of Plasti Dip Australia and New Zealand
+      url: https://plastidipanz.com/colours
+      read: '2026-12-29'
+  ranges:
+    - set: Plasti Dip Spray
+      url: https://shop.plastidip.com/products/plasti-dip-spray
+      container: spray
+      type: Rubber Coating
+      paints:
+        '11203-6': {name: Black, hex: '#000000', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/plastidip-shopify_Black_Plasti_Dip_spray.jpg?v=1722957028"}
+        '11209-6': {name: Clear, barcode: '0075815112095', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/clear_03632ff4-7db2-4c57-9ad3-f58103b81ca5.jpg?v=1721316462"}
+        '11201-6': {name: Red, hex: '#C61F1F', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/plastidip-shopify_Red_Plasti_Dip_spray.jpg?v=1722957029"}
+        '11207-6': {name: White, hex: '#FFFFFF', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/plastidip_white_90988357-d32b-4913-b2a3-70f526383562.jpg?v=1721316462"}
+        '11221-6': {name: Gunmetal Gray, hex: '#676D70', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/plastidip-shopify_Gunmetal_Gray_Plasti_Dip_spray.jpg?v=1722957028"}
+        '11254-6': {name: Black Cherry, hex: '#3F201E', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/plastidip-shopify_Black_Cherry_Plasti_Dip_spray_667b087e-0ca1-44b6-88ff-dc52704895df.jpg?v=1722446525"}
+    # On the site of the maker, not in its shop, so without an item number.
+    - set: Plasti Dip Spray
+      url: https://plastidip.com/product/plastidip/
+      container: spray
+      type: Rubber Coating
+      paints:
+        - {name: Flex Blue, hex: '#083DA3'}
+        - {name: Blurple, barcode: '0075815112682', hex: '#384B97'}
+    # In the maker's care manual, no longer on its site.
+    - set: Plasti Dip Spray
+      url: https://images.thdstatic.com/catalog/pdfImages/46/46ebfe46-aea6-4e56-9a42-1e9c8e73c746.pdf
+      container: spray
+      type: Rubber Coating
+      status: suspected-discontinued
+      paints:
+        - {name: Black & Blue}
+    # The British distributor sells these. Its table gives the nearest Pantone number and its colour.
+    - set: Plasti Dip Spray
+      url: https://www.plastidip.co.uk/product/aerosol-spray
+      container: spray
+      type: Rubber Coating
+      statedBy: shop
+      paints:
+        - {name: Blue, hex: '#006298'}
+        - {name: Green}
+        - {name: Yellow, hex: '#FFC72C'}
+        - {name: Orange, hex: '#CF4520'}
+        - {name: Tangerine Orange, hex: '#DC4405'}
+        - {name: Anthracite Grey}
+        - {name: Vintage Gold}
+        - {name: Navy}
+        - {name: Fierce Pink}
+        - {name: Matt Bronze Gold}
+    # In the table and the pictures of the British distributor, not among what it sells.
+    - set: Plasti Dip Spray
+      url: https://www.plastidip.co.uk/colour-swatches/
+      container: spray
+      type: Rubber Coating
+      status: suspected-discontinued
+      statedBy: shop
+      paints:
+        - {name: Brown, hex: '#3F2021'}
+        - {name: Cobalt Blue}
+    - set: Plasti Dip Can
+      url: https://shop.plastidip.com/products/plasti-dip-can
+      volumeMl: 429
+      container: tin
+      type: Rubber Coating
+      paints:
+        '11601-6': {name: Red, hex: '#BE2D2D', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/No_plastic_lid_PlastiDip145-Red-WhiteBackground_image.jpg?v=1772826229"}
+        '11602-6': {name: Yellow, barcode: '0075815116024', hex: '#F4E807', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/No_plastic_lid_PlastiDip145-Yellow-WhiteBackground_image.jpg?v=1772826218"}
+        '11604-6': {name: Blue, hex: '#083DA3', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/No_plastic_lid_PlastiDip145-Blue-WhiteBackground_image.jpg?v=1772826232"}
+        '11603-6': {name: Black, barcode: '0075815116031', hex: '#000000', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/No_plastic_lid_PlastiDip145-Black-WhiteBackground_image.jpg?v=1772826236"}
+        '11607-6': {name: White, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/No_plastic_lid_PlastiDip145-White-WhiteBackground_image.jpg?v=1772826226"}
+    # The British distributor sells these. Its table gives the nearest Pantone number and its colour.
+    - set: Plasti Dip Can
+      url: https://www.plastidip.co.uk/product/junior-can-250ml
+      volumeMl: 250
+      container: tin
+      type: Rubber Coating
+      statedBy: shop
+      paints:
+        - {name: Black & Blue}
+        - {name: Black Cherry, hex: '#3E2022'}
+        - {name: Blurple}
+        - {name: Brown, hex: '#3F2021'}
+        - {name: Clear}
+        - {name: Flex Blue}
+        - {name: Green}
+        - {name: Gunmetal Grey, hex: '#4B4F54'}
+        - {name: Orange, hex: '#CF4520'}
+        - {name: Tangerine, hex: '#DC4405'}
+        - {name: Anthracite Grey}
+    - set: Plasti Dip Glossy
+      url: https://shop.plastidip.com/products/plasti-dip-glossy
+      container: spray
+      type: Rubber Coating
+      paints:
+        '11297-6': {name: Glossy Black, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/glossy-black.jpg?v=1741878794"}
+    - set: Plasti Dip Craft
+      url: https://shop.plastidip.com/products/plasti-dip-craft
+      container: spray
+      type: Rubber Coating
+      paints:
+        '11330-6': {name: Crisp White, hex: '#FFFFFF', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/plastidip-shopify_Craft_Crisp_White.jpg?v=1722957021"}
+        '11335-6': {name: Midnight Black, hex: '#000000', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/plastidip-shopify_Craft_Midnight_Black.jpg?v=1722957021"}
+        '11338-6': {name: Armor, hex: '#5D626D', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/craft-armor.jpg?v=1741817281"}
+        '11336-6': {name: Gulf Coast Blue, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/Craft_Gulf_Coast_Blue.jpg?v=1747159099"}
+    - set: Plasti Dip Camo
+      url: https://shop.plastidip.com/products/11oz-plasti-dip-camo
+      container: spray
+      type: Rubber Coating
+      paints:
+        '11215-6': {name: Camo Tan, hex: '#B1AB9F', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/camotan_3ede48a5-1d10-482d-875a-a7bfd43d3b55.jpg?v=1721316584"}
+        '11217-6': {name: Camo Green, hex: '#243A2D', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/camogreen_4ed6a72b-c6b4-4df3-b608-3e90cbf73780.jpg?v=1721316584"}
+        '11214-6': {name: Camo Black, hex: '#000000', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/Camo_Black_11oz_11214-6_36f524d7-8c22-4ddd-9cda-9087502b818e.jpg?v=1750191817"}
+    # On the site of the maker, not in its shop.
+    - set: Plasti Dip Camo
+      url: https://plastidip.com/product/plastidip-camo/
+      container: spray
+      type: Rubber Coating
+      paints:
+        - {name: Camo Brown, hex: '#3D3028'}
+    - set: Plasti Dip Blaze
+      url: https://shop.plastidip.com/products/plasti-dip-blaze
+      container: spray
+      type: Rubber Coating
+      paints:
+        '11218-6': {name: Blaze Orange, hex: '#FF9338', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/blazeorange_2bd4c13b-b3e3-4d99-a877-70545e500084.jpg?v=1721316461"}
+        '11219-6': {name: Blaze Blue, barcode: '0075815112194', hex: '#02AACE', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/blazeblue_00772734-5363-4737-9671-7f5121f6c8c0.jpg?v=1721316461"}
+        '11224-6': {name: Blaze Green, hex: '#60DD49', hexStatedBy: shop, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/blazegreen_903cfbda-a9f3-4514-9e40-b1ff0104a8c0.jpg?v=1721316463"}
+        '11223-6': {name: Blaze Pink, hex: '#FF0093', hexStatedBy: shop, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/blazepink_8bdd8e67-1684-4b81-8d8b-38bced54452a.jpg?v=1721316463"}
+    # The British distributor sells these; the maker's care manual still has Purple and Yellow. The colour of Purple is that of the
+    # Australian site, whose other numbers are the maker's own.
+    - set: Plasti Dip Blaze
+      url: https://www.plastidip.co.uk/product/aerosol-spray-2
+      volumeMl: 400
+      container: spray
+      type: Rubber Coating
+      statedBy: shop
+      paints:
+        - {name: Blaze Purple, hex: '#8C60C1'}
+        - {name: Blaze Yellow, hex: '#FFE900'}
+        - {name: Blaze Red, hex: '#F9423A'}
+        - {name: Blaze Safety Cone Orange}
+    - set: Plasti Dip Classic Muscle
+      url: https://shop.plastidip.com/products/11oz-plasti-dip-classic-muscle
+      container: spray
+      type: Rubber Coating
+      paints:
+        '11309-6': {name: Plum Crazy, hex: '#6B056B', imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/plastidip-shopify_Classic_Muscle_Plum_Crazy.jpg?v=1722957029"}
+    # The maker says there are 13 and sells one; the British distributor still has all of them. "Wimbeldon" is what the can says.
+    # Its pictures show a round of the colour beside the can. Only where the cap has the same colour is the picture named here and read.
+    - set: Plasti Dip Classic Muscle
+      url: https://www.plastidip.co.uk/product/classic-muscle-colors-aerosol-spray-400ml
+      container: spray
+      type: Rubber Coating
+      status: suspected-discontinued
+      statedBy: shop
+      paints:
+        - {name: '50s Aqua', imageUrl: "https://www.plastidip.co.uk/media/img_608c3648144eb.jpg"}
+        - {name: Daytona Yellow, imageUrl: "https://www.plastidip.co.uk/media/img_608bb96fe2c8f.jpg"}
+        - {name: Flame Red}
+        - {name: Go Mango, imageUrl: "https://www.plastidip.co.uk/media/img_6082fc9089eef.jpg"}
+        - {name: Grabber Blue}
+        - {name: Hemi Orange}
+        - {name: Hugger Orange, imageUrl: "https://www.plastidip.co.uk/media/img_60770ee458588.jpg"}
+        - {name: Panther Pink}
+        - {name: Phoenician Yellow, imageUrl: "https://www.plastidip.co.uk/media/img_608be8793a7a0.jpg"}
+        - {name: Sublime Green}
+        - {name: Tropical Turquoise}
+        - {name: Wimbeldon White, imageUrl: "https://www.plastidip.co.uk/media/img_60770de1b1990.jpg"}
+    - set: Plasti Dip Luxury Metal
+      url: https://shop.plastidip.com/products/11oz-plasti-dip-luxury-metal
+      container: spray
+      type: Rubber Coating
+      paints:
+        '11350-6': {name: Black Sapphire, barcode: '0075815113504', metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/luxurymetal-black.jpg?v=1741817333"}
+        '11355-6': {name: Ultrasonic Blue, metallic: true, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/blueluxurymetal_bc21d339-913f-48d5-807a-0bd8918cc083.jpg?v=1741817333"}
+    # The maker says there are nine and sells two; the British distributor still has all of them.
+    - set: Plasti Dip Luxury Metal
+      url: https://www.plastidip.co.uk/product/plasti-dip-luxury-metal-aerosol-spray
+      container: spray
+      type: Rubber Coating
+      status: suspected-discontinued
+      statedBy: shop
+      paints:
+        - {name: Aintree Green, metallic: true}
+        - {name: Citric Brown, metallic: true}
+        - {name: Glacier White, metallic: true}
+        - {name: Limegold, metallic: true}
+        - {name: Satin White Aluminum, metallic: true}
+        - {name: Selenite Gray, metallic: true}
+        - {name: Volcano Red, metallic: true}
+    - set: Plasti Dip Metalizer
+      url: https://shop.plastidip.com/products/metalizer
+      container: spray
+      type: Rubber Coating
+      paints:
+        '11210-6': {name: Silver, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/metalizer_745262f0-051d-49f6-af55-1086b893db8e.jpg?v=1721316462"}
+        '11287-6': {name: Graphite Pearl, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/metalizerblack_dfb35f86-9630-4af4-a881-2583e5487a42.jpg?v=1721316464"}
+        '11236-6': {name: Copper, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/metalizercopper.jpg?v=1744047109"}
+    # In the maker's care manual, no longer in its shop.
+    - set: Plasti Dip Metalizer
+      url: https://images.thdstatic.com/catalog/pdfImages/46/46ebfe46-aea6-4e56-9a42-1e9c8e73c746.pdf
+      container: spray
+      type: Rubber Coating
+      status: suspected-discontinued
+      paints:
+        - {name: Gold}
+        - {name: Blue}
+        - {name: Bright Aluminum}
+        - {name: Bright Gold}
+    - set: Plasti Dip Metalizer
+      url: https://www.plastidip.co.uk/product/metalizer-aerosol-spray
+      container: spray
+      type: Rubber Coating
+      status: suspected-discontinued
+      statedBy: shop
+      paints:
+        - {name: Green}
+        - {name: Red}
+        - {name: Violet}
+    - set: Plasti Dip Pearlizer
+      url: https://shop.plastidip.com/products/pearlizer
+      container: spray
+      type: Rubber Coating
+      paints:
+        '11226-6': {name: White, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/plastidip-shopify_WhitePearlizer.jpg?v=1722446311"}
+    # In the maker's care manual, no longer in its shop.
+    - set: Plasti Dip Pearlizer
+      url: https://images.thdstatic.com/catalog/pdfImages/46/46ebfe46-aea6-4e56-9a42-1e9c8e73c746.pdf
+      container: spray
+      type: Rubber Coating
+      status: suspected-discontinued
+      paints:
+        - {name: Burnt Orange}
+        - {name: Cranberry}
+        - {name: Sapphire Blue}
+        - {name: Red Lava}
+        - {name: Green Gold}
+    # In the maker's care manual, no longer in its shop.
+    - set: Plasti Dip Chameleon
+      url: https://images.thdstatic.com/catalog/pdfImages/46/46ebfe46-aea6-4e56-9a42-1e9c8e73c746.pdf
+      container: spray
+      type: Rubber Coating
+      status: suspected-discontinued
+      paints:
+        - {name: Green/Blue Chameleon}
+        - {name: Kaleidoscope}
+    - set: Plasti Dip Enhancers
+      url: https://shop.plastidip.com/products/glossifier
+      container: spray
+      type: Rubber Coating
+      paints:
+        '11212-6': {name: Glossifier, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/plastidip-shopify_Glossifier.jpg?v=1722977883"}
+        '11220-6': {name: Smoke, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/plastidip-shopify_Smoke.jpg?v=1722446338"}
+    # The British distributor sells these.
+    - set: Plasti Dip Enhancers
+      url: https://www.plastidip.co.uk/product/satinizer-400ml
+      container: spray
+      type: Rubber Coating
+      statedBy: shop
+      paints:
+        - {name: Satinizer}
+        - {name: Reflex}
+    # The maker names the range and no colours; the British distributor sells these.
+    - set: Plasti Dip Glow
+      url: https://www.plastidip.co.uk/product/plasti-dip-glow
+      container: spray
+      type: Rubber Coating
+      statedBy: shop
+      paints:
+        - {name: Blue}
+        - {name: Green}
+        - {name: Luminous Yellow, volumeMl: 400}
+    # The British distributor sells it.
+    - set: Plasti Dip HyperDip
+      url: https://www.plastidip.co.uk/product/hyperdip-shadow-black-peelable-aerosol-paint-311g
+      container: spray
+      type: Rubber Coating
+      statedBy: shop
+      paints:
+        - {name: Shadow Black}
+    - set: Plasti Dip Primer
+      url: https://shop.plastidip.com/products/11oz-plasti-dip-primer
+      container: spray
+      type: Primer
+      paints:
+        '41209-6': {name: Primer, imageUrl: "https://cdn.shopify.com/s/files/1/0885/3474/5390/files/plastidip-shopify_Clear_Primer.jpg?v=1722957026"}

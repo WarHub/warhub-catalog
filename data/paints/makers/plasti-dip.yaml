@@ -1,0 +1,28 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# A coating for tools, wheels and crafts; "craft" is the nearest of the words for what a paint is sold for.
+name: Plasti Dip
+maker: plasti-dip
+madeFor: craft
+ranges:
+  Plasti Dip Spray: {type: Rubber Coating, container: spray, finish: Matte}
+  Plasti Dip Can: {type: Rubber Coating, container: tin, finish: Matte}
+  Plasti Dip Glossy: {type: Rubber Coating, container: spray, finish: Gloss}
+  Plasti Dip Craft: {type: Rubber Coating, container: spray}
+  Plasti Dip Camo: {type: Rubber Coating, container: spray, finish: Matte}
+  Plasti Dip Blaze: {type: Rubber Coating, container: spray, finish: Matte}
+  Plasti Dip Classic Muscle: {type: Rubber Coating, container: spray}
+  Plasti Dip Luxury Metal: {type: Rubber Coating, container: spray, finish: Metallic}
+  Plasti Dip Metalizer: {type: Rubber Coating, container: spray, finish: Metallic}
+  Plasti Dip Pearlizer: {type: Rubber Coating, container: spray, finish: Metallic}
+  Plasti Dip Chameleon: {type: Rubber Coating, container: spray}
+  Plasti Dip Enhancers: {type: Rubber Coating, container: spray}
+  Plasti Dip Glow: {type: Rubber Coating, container: spray}
+  Plasti Dip HyperDip: {type: Rubber Coating, container: spray}
+  Plasti Dip Primer: {type: Primer, role: primer, container: spray}
+names:
+- {range: Plasti Dip Enhancers, name: '^Glossifier$', role: varnish, finish: Gloss}
+- {range: Plasti Dip Enhancers, name: '^Satinizer$', role: varnish, finish: Satin}
+- {range: Plasti Dip Enhancers, name: '^Reflex$', role: varnish}
+harvest:
+  isOnlySource: true

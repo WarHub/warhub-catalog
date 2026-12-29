@@ -1,0 +1,25 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The colour cards say "Matt Finish" for the three textile ranges and "Satin/Gloss" for Permaprint Premium; the shop calls Permacrylik dead flat.
+name: Permaset
+maker: permaset
+madeFor: print
+ranges:
+  Permaset Aqua: {type: Screen Ink, volumeMl: 300, container: jar, finish: Matte}
+  Permaset Supercover: {type: Screen Ink, volumeMl: 300, container: jar, finish: Matte}
+  Permatone: {type: Screen Ink, volumeMl: 1000, container: jar, finish: Matte}
+  Permaprint Premium: {type: Screen Ink, volumeMl: 300, container: jar}
+  Permaprint Premium Aquatone: {type: Screen Ink, volumeMl: 300, container: jar}
+  Permaprint Hybrid: {type: Screen Ink, volumeMl: 1000, container: jar}
+  Permaset Foil FX: {type: Screen Ink, volumeMl: 300, container: jar, finish: Metallic}
+  Permaset Additives: {type: Technical, role: medium, volumeMl: 500, container: bottle}
+  Permacrylik: {type: Standard, madeFor: art, volumeMl: 300, container: jar, finish: Matte}
+names:
+- {name: 'Extender$|^Print Paste$|^Matting Agent$', role: medium}
+- {name: '^Puff Paste$', role: medium}
+- {name: '^Clear Gloss Varnish$', role: varnish, finish: Gloss}
+- {name: '^Clear Matt Varnish$', role: varnish, finish: Matte}
+- {name: 'Primer$', role: primer}
+- {name: '^Gesso Modelling Paste$', role: texture, type: Technical}
+harvest:
+  isOnlySource: true

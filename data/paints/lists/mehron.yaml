@@ -1,0 +1,355 @@
+# The face and body paints of Mehron, USA, from its own shop: what it files under Face & Body Paint, and the paints and pigments
+# under Special FX. The shop states an item number and a barcode for every colour, and the colour as a number behind most buttons.
+# The solid paints are sold by weight, so they have no size here: Paradise 33 g (a 6 g refill has fewer colours), StarBlend 31 g,
+# CreamBlend 21 g, Color Cups 12 g, Foundation Greasepaint 30 g, Edge 28 g, Clown White 65 g, Artist Pigment 4 g.
+# Liquid Makeup comes in 1 oz and 4.5 oz; the smaller one is here, but Glow-in-the-Dark has only the larger one.
+# Complexion shades of StarBlend and CreamBlend are paints of the same two ranges as the bold ones.
+# Without a colour: metallic, neon and glowing paints, pigments, gem powders and the clear one.
+# Two sticks, Dark 1 and Dark 4, have one barcode in the shop, so neither has it here.
+# Left out: the Celebre foundation, powders and lipsticks, pressed eye pigments, setting powders and sprays, glitter, blood, latex, wax, pencils,
+# palettes and kits.
+#
+# Read by `warhub paints`.
+mehron:
+  source: mehron-shop
+  lists:
+    - title: 'Shop of Mehron, Paradise Makeup AQ'
+      url: https://www.mehron.com/paradise-makeup-aq/
+      read: '2026-12-29'
+    - title: 'Shop of Mehron, CreamBlend Stick, bold shades'
+      url: https://www.mehron.com/creamblend-stick-makeup-bold-color-shades/
+      read: '2026-12-29'
+    - title: 'Shop of Mehron, StarBlend Cake, bold shades'
+      url: https://www.mehron.com/starblend-cake-makeup/
+      read: '2026-12-29'
+  ranges:
+    - set: Paradise Makeup AQ
+      url: https://www.mehron.com/paradise-makeup-aq/
+      container: jar
+      type: Face Paint
+      paints:
+        '800-W': {name: White, barcode: '0764294580012', hex: '#FFFFFF', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8364_source_1790094785.jpg"}
+        '800-SC': {name: Storm Cloud, barcode: '0764294580562', hex: '#7B8094', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8396_source_1790095040.jpg"}
+        '800-B': {name: Black, barcode: '0764294580029', hex: '#1F1F1F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8366_source_1790094799.jpg"}
+        '800-DBR': {name: Dark Brown, barcode: '0764294580432', hex: '#473729', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8376_source_1790094875.jpg"}
+        '800-LBR': {name: Light Brown, barcode: '0764294580425', hex: '#946440', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8386_source_1790094954.jpg"}
+        '800-R': {name: Red, barcode: '0764294580036', hex: '#761A12', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8370_source_1790094832.jpg"}
+        '800-PT': {name: Porto, barcode: '0764294580678', hex: '#8A333B', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8424_source_1790095306.jpg"}
+        '800-PP': {name: Pastel Pink, barcode: '0764294700038', hex: '#FF8EB1', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10297_source_1790095363.jpg"}
+        '800-LPK': {name: Light Pink, barcode: '0764294580876', hex: '#F76393', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8380_source_1790094906.jpg"}
+        '800-BB': {name: Beach Berry, barcode: '0764294580500', hex: '#E03225', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8398_source_1790095056.jpg"}
+        '800-DPK': {name: Dark Pink, barcode: '0764294580081', hex: '#CC245C', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8392_source_1790095005.jpg"}
+        '800-C': {name: Coral, barcode: '0764294580555', hex: '#D44F3F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8406_source_1790095118.jpg"}
+        '800-O': {name: Orange, barcode: '0764294580111', hex: '#E86401', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8378_source_1790094890.jpg"}
+        '800-FY': {name: Foxy, barcode: '0764294580661', hex: '#B85A17', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8416_source_1790095204.jpg"}
+        '800-PO': {name: Pastel Orange, barcode: '0764294700045', hex: '#FF9965', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10298_source_1790095385.jpg"}
+        '800-M': {name: Mango, barcode: '0764294580548', hex: '#F0A301', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8408_source_1790095134.jpg"}
+        '800-Y': {name: Yellow, barcode: '0764294580043', hex: '#EBB401', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8368_source_1790094816.jpg"}
+        '800-DN': {name: Dijon, barcode: '0764294580647', hex: '#CE9E49', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8426_source_1790095333.jpg"}
+        '800-FL': {name: Felou, barcode: '0764294580616', hex: '#DE9F6C', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8420_source_1790095250.jpg"}
+        '800-PY': {name: Pastel Yellow, barcode: '0764294700403', hex: '#FFEE7F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10299_source_1790095405.jpg"}
+        '800-PG': {name: Pastel Green, barcode: '0764294018980', hex: '#D1F3B2', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10300_source_1790095424.jpg"}
+        '800-LM': {name: Lime, barcode: '0764294580531', hex: '#B5C801', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8404_source_1790095104.jpg"}
+        '800-LGR': {name: Light Green, barcode: '0764294580234', hex: '#6AAE47', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8382_source_1790094921.jpg"}
+        '800-OL': {name: Olive, barcode: '0764294580654', hex: '#8A915D', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8418_source_1790095229.jpg"}
+        '800-DGR': {name: Dark Green, barcode: '0764294580067', hex: '#265731', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8372_source_1790094845.jpg"}
+        '800-AM': {name: Amazon Green, barcode: '0764294580517', hex: '#15800A', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8400_source_1790095070.jpg"}
+        '800-DS': {name: Deep Sea, barcode: '0764294580623', hex: '#2F9081', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8422_source_1790095273.jpg"}
+        '800-T': {name: Teal, barcode: '0764294580593', hex: '#27C1AF', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8388_source_1790094971.jpg"}
+        '800-PTL': {name: Pastel Teal, barcode: '0764294700502', hex: '#A8F9E6', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10301_source_1790095446.jpg"}
+        '800-PB': {name: Pastel Blue, barcode: '0764294700007', hex: '#B9DFFF', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10302_source_1790095489.jpg"}
+        '800-LBL': {name: Light Blue, barcode: '0764294580852', hex: '#85C3DC', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8384_source_1790094936.jpg"}
+        '800-SY': {name: Sky, barcode: '0764294580630', hex: '#5492CD', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8414_source_1790095187.jpg"}
+        '800-DBL': {name: Dark Blue, barcode: '0764294580050', hex: '#3138A6', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8374_source_1790094860.jpg"}
+        '800-LAG': {name: Lagoon Blue, barcode: '0764294580524', hex: '#273CD5', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8402_source_1790095087.jpg"}
+        '800-WO': {name: Wild Orchid, barcode: '0764294580579', hex: '#642D40', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8410_source_1790095152.jpg"}
+        '800-V': {name: Violet, barcode: '0764294580609', hex: '#47327F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8394_source_1790095023.jpg"}
+        '800-MA': {name: Mauve, barcode: '0764294580685', hex: '#A269AD', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8412_source_1790095168.jpg"}
+        '800-P': {name: Purple, barcode: '0764294580074', hex: '#A87FCD', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8390_source_1790094988.jpg"}
+        '800-PM': {name: Pastel Mauve, barcode: '0764294700205', hex: '#C58DC5', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10304_source_1790095522.jpg"}
+        '800-PPL': {name: Pastel Purple, barcode: '0764294700106', hex: '#ECB6FC', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10303_source_1790095507.jpg"}
+    - set: Paradise FX
+      url: https://www.mehron.com/paradise-fx-metallic-and-neon-shades/
+      container: jar
+      type: Face Paint
+      paints:
+        '800-MN': {name: Martian (Neon Green), barcode: '0764294580128', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9893_source_1791059895.jpg"}
+        '800-SD': {name: Stardust (Neon Yellow), barcode: '0764294580135', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9894_source_1791059915.jpg"}
+        '800-DM': {name: Dark Matter (Clear), barcode: '0764294580142', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9895_source_1791059935.jpg"}
+        '800-I': {name: Intergalactic (Neon Pink), barcode: '0764294580159', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9896_source_1791059945.jpg"}
+        '800-VN': {name: Vulcan (Neon Red), barcode: '0764294580166', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9897_source_1791059959.jpg"}
+        '800-CE': {name: Celestial (Neon Blue), barcode: '0764294580173', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9898_source_1791059984.jpg"}
+        '800-N': {name: Nebula (Neon Purple), barcode: '0764294580180', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9899_source_1791060041.jpg"}
+        '800-SU': {name: Supernova (Neon Orange), barcode: '0764294580197', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9900_source_1791060054.jpg"}
+        '800-BFF': {name: Metallic Fuchsia, barcode: '0764294580944', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9902_source_1793738049.jpg"}
+        '800-BOO': {name: Metallic Orange, barcode: '0764294580937', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9903_source_1793738066.jpg"}
+        '800-BGV': {name: Metallic Green, barcode: '0764294580920', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9904_source_1793738082.jpg"}
+        '800-BLB': {name: Metallic Light Blue, barcode: '0764294580913', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9905_source_1793738097.jpg"}
+        '800-BPV': {name: Metallic Purple, barcode: '0764294580906', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9906_source_1793738115.jpg"}
+        '800-BDA': {name: Metallic Dark Blue, barcode: '0764294580951', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9907_source_1793738129.jpg"}
+        '800-BSA': {name: Metallic Silver, barcode: '0764294580890', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9908_source_1793738158.jpg"}
+        '800-BGD': {name: Metallic Gold, barcode: '0764294580883', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9901_source_1793738143.jpg"}
+    - set: Paradise Air FX
+      url: https://www.mehron.com/mehron-paradise-air-fx/
+      volumeMl: 60
+      container: bottle
+      type: Face Paint
+      paints:
+        '803-W': {name: White, barcode: '0764294561707', hex: '#FFFFFF', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10418_source_1781109002.jpg"}
+        '803-B': {name: Black, barcode: '0764294561691', hex: '#000000', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10417_source_1781108975.jpg"}
+        '803-AB': {name: Aged Blood, barcode: '0764294561769', hex: '#5D2A29', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10424_source_1781109182.jpg"}
+        '803-R': {name: Red, barcode: '0764294561714', hex: '#B42117', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10419_source_1781109029.jpg"}
+        '803-Y': {name: Yellow, barcode: '0764294561721', hex: '#FFCD50', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10420_source_1781109061.jpg"}
+        '803-BL': {name: Blue, barcode: '0764294561738', hex: '#0043D2', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10421_source_1781109093.jpg"}
+        '803-G': {name: Green, barcode: '0764294561745', hex: '#376839', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10422_source_1781109124.jpg"}
+        '803-P': {name: Purple, barcode: '0764294561752', hex: '#643178', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10423_source_1781109151.jpg"}
+    - set: Liquid Makeup
+      url: https://www.mehron.com/liquid-makeup-for-face-body-hair/
+      volumeMl: 30
+      container: bottle
+      type: Face Paint
+      paints:
+        '111C-PK-1': {name: Pink, barcode: '0764294511085', hex: '#F698A3', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9997_source_1702516055.jpg"}
+        '111C-R-1': {name: Red, barcode: '0764294511030', hex: '#9A0000', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9998_source_1702516067.jpg"}
+        '111C-O-1': {name: Orange, barcode: '0764294511115', hex: '#F68C63', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9991_source_1702515982.jpg"}
+        '111C-GLO-1': {name: Glow Orange, barcode: '0764294511917', hex: '#FD6A32', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9994_source_1702516021.jpg"}
+        '111C-Y-1': {name: Yellow, barcode: '0764294511047', hex: '#F8D56B', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9999_source_1702516082.jpg"}
+        '111C-G-1': {name: Green, barcode: '0764294511061', hex: '#669933', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9988_source_1702515942.jpg"}
+        '111C-BL-1': {name: Blue, barcode: '0764294511054', hex: '#475EA6', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9987_source_1702515929.jpg"}
+        '111C-7C-1': {name: Sable, barcode: '0764294511429', hex: '#663B29', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9986_source_1703004028.jpg"}
+        '111C-B-1': {name: Black, barcode: '0764294561028', hex: '#221E1F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9985_source_1702515903.jpg"}
+        '111C-MG-1': {name: Monster Grey, barcode: '0764294511276', hex: '#354155', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9995_source_1702516033.jpg"}
+        '111C-MW-1': {name: Moonlight White, barcode: '0764294511283', hex: '#C6DFF4', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9990_source_1702515969.jpg"}
+        '111C-W-1': {name: White, barcode: '0764294561011', hex: '#F2EFF0', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9992_source_1702515996.jpg"}
+        '111-GL': {name: Glow-in-The-Dark, barcode: '0764294514956', volumeMl: 133, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10011_source_1702516637.jpg"}
+        '111C-P-1': {name: Purple, barcode: '0764294511078', hex: '#542A74', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10425_source_1781621634.jpg"}
+    - set: StarBlend Cake Makeup
+      url: https://www.mehron.com/starblend-cake-makeup/
+      container: jar
+      type: Face Paint
+      paints:
+        '110-B': {name: Black, barcode: '0764294510026', hex: '#211E1F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10225_source_1731783481.jpg"}
+        '110-LGY': {name: Light Grey, barcode: '0764294510316', hex: '#828894', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10230_source_1731783549.jpg"}
+        '110-MG': {name: Monster Grey, barcode: '0764294510279', hex: '#646B76', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10223_source_1731783454.jpg"}
+        '110-W': {name: White, barcode: '0764294510019', hex: '#F4F4F3', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10226_source_1731783494.jpg"}
+        '110-PK': {name: Pink, barcode: '0764294510088', hex: '#F599A5', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10234_source_1731783600.jpg"}
+        '110-R': {name: Red, barcode: '0764294510033', hex: '#991C1E', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10227_source_1731783506.jpg"}
+        '110-O': {name: Orange, barcode: '0764294510118', hex: '#F68D65', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10233_source_1731783586.jpg"}
+        '110-Y': {name: Yellow, barcode: '0764294510040', hex: '#F8D669', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10228_source_1731783519.jpg"}
+        '110-G': {name: Green, barcode: '0764294510064', hex: '#669B42', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10232_source_1731783574.jpg"}
+        '110-MW': {name: Moonlight White, barcode: '0764294510194', hex: '#C7E2F6', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10224_source_1731783467.jpg"}
+        '110-BL': {name: Blue, barcode: '0764294510057', hex: '#485FAC', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10229_source_1731783532.jpg"}
+        '110-P': {name: Purple, barcode: '0764294510071', hex: '#562A75', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10231_source_1731783561.jpg"}
+        '110-7C': {name: Sable, barcode: '0764294510576', hex: '#673C2A', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10313_source_1754660808.jpg"}
+        '110-1B': {name: Alabaster, barcode: '0764294510613', hex: '#EBE5F2', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10200_source_1705976568.jpg"}
+        '110-OS2': {name: Light Olive, barcode: '0764294510729', hex: '#C7AD9F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10195_source_1722633161.jpg"}
+        '110-OS4': {name: Mid-Light Olive, barcode: '0764294510743', hex: '#D1B8A7', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10196_source_1705976515.jpg"}
+        '110-OS6': {name: Medium Olive, barcode: '0764294510767', hex: '#D1B6A7', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10197_source_1705976530.jpg"}
+        '110-OS8': {name: Mid-Dark Olive, barcode: '0764294510781', hex: '#B26E41', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10198_source_1785434284.jpg"}
+        '110-OS10': {name: Dark Olive, hex: '#C39C8A', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10199_source_1705976557.jpg"}
+        '110-TV2': {name: Ivory Bisque, barcode: '0764294510828', hex: '#D7AB7E', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10203_source_1705976615.jpg"}
+        '110-TV4': {name: Soft Beige, barcode: '0764294510842', hex: '#C9996D', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10204_source_1705976630.jpg"}
+        '110-TV6': {name: Light Tan, barcode: '0764294510866', hex: '#BB895D', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10205_source_1705976645.jpg"}
+        '110-22': {name: Light Buff, barcode: '0764294510224', hex: '#DCB484', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10210_source_1785434355.jpg"}
+        '110-24': {name: Neutral Buff, barcode: '0764294510248', hex: '#CEA374', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10211_source_1785434394.jpg"}
+        '110-WH': {name: Warm Honey, barcode: '0764294510361', hex: '#B99077', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10212_source_1705976769.jpg"}
+        '110-4C': {name: Light Cocoa, barcode: '0764294510422', hex: '#6C351B', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10207_source_1785434317.jpg"}
+        '110-10C': {name: Ebony, barcode: '0764294510439', hex: '#694E43', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10209_source_1705976713.jpg"}
+    - set: CreamBlend Stick Makeup
+      url: https://www.mehron.com/creamblend-stick-makeup-bold-color-shades/
+      type: Face Paint
+      paints:
+        '400-HP': {name: Hot Pink, barcode: '0764294540153', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_value_images/2936.zoom.jpg"}
+        '400-GA': {name: Green Apple, barcode: '0764294540146', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_value_images/2937.zoom.jpg"}
+        '400-EB': {name: Electric Blue, barcode: '0764294540160', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_value_images/2938.zoom.jpg"}
+        '400-BP': {name: Bright Purple, barcode: '0764295401392', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_value_images/2939.zoom.jpg"}
+        '400-IO': {name: Inferno Orange, barcode: '0764294540177', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_value_images/2940.zoom.jpg"}
+        '400-T': {name: Teal, barcode: '0764294540184', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_value_images/2941.zoom.jpg"}
+        '400-B': {name: Black, barcode: '0764294540023', hex: '#211E1F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9942_source_1699471091.jpg"}
+        '400-W': {name: White, barcode: '0764294540016', hex: '#F4F4F3', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9943_source_1699471103.jpg"}
+        '400-MG': {name: Monster Grey, barcode: '0764294540276', hex: '#515763', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9940_source_1699471016.jpg"}
+        '400-MW': {name: Moonlight White, barcode: '0764294540191', hex: '#EEF3F6', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9941_source_1699471032.jpg"}
+        '400-LGY': {name: Light Grey, barcode: '0764294540313', hex: '#CBCCD1', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9948_source_1699471174.jpg"}
+        '400-R': {name: Red, barcode: '0764294540030', hex: '#B51E1E', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/z/610/9944_source_1795201322.jpg"}
+        '400-RB': {name: Really Bright Red, barcode: '0764294540481', hex: '#C92023', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9945_source_1699471135.jpg"}
+        '400-O': {name: Orange, barcode: '0764294540115', hex: '#FF6201', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9951_source_1699471216.jpg"}
+        '400-Y': {name: Yellow, barcode: '0764294540047', hex: '#F8C03C', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9946_source_1699471149.jpg"}
+        '400-G': {name: Green, barcode: '0764294540061', hex: '#4B7026', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9950_source_1699471202.jpg"}
+        '400-OG': {name: Ogre Green, barcode: '0764294540443', hex: '#B6C24D', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/p/668/9953_source_1795201255.jpg"}
+        '400-BL': {name: Blue, barcode: '0764294540054', hex: '#485FAC', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9947_source_1699471161.jpg"}
+        '400-7C': {name: Sable Brown, barcode: '0764294540573', hex: '#522B1A', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10316_source_1758742208.jpg"}
+        '400-P': {name: Purple, barcode: '0764294540078', hex: '#562A75', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/t/527/9949_source_1795201522.jpg"}
+        '400-PK': {name: Pink, barcode: '0764294540085', hex: '#FF608D', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/o/404/9952_source_1795201383.jpg"}
+        '400-A': {name: Auguste, barcode: '0764294540559', hex: '#FF7349', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/c/981/9955_source_1795201424.jpg"}
+        '400-7.5B': {name: Light Auguste, barcode: '0764294540665', hex: '#FF7D6C', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9954_source_1699471258.jpg"}
+        '400-S': {name: Silver, barcode: '0764294540092', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9956_source_1699471286.jpg"}
+        '400-GD': {name: Gold, barcode: '0764294540108', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9957_source_1699471298.jpg"}
+        '400-PPK': {name: Pastel Pink, barcode: '0764294540412', hex: '#FAC1C8', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9959_source_1699471324.jpg"}
+        '400-PO': {name: Pastel Orange, barcode: '0764294540467', hex: '#FFBBA9', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9961_source_1699471349.jpg"}
+        '400-PY': {name: Pastel Yellow, barcode: '0764294540450', hex: '#FEF2B6', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9958_source_1699471309.jpg"}
+        '400-PG': {name: Pastel Green, barcode: '0764294540405', hex: '#D8F3CA', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/q/519/9962_source_1795201476.jpg"}
+        '400-PB': {name: Pastel Blue, barcode: '0764294540498', hex: '#D0F0FB', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9963_source_1699471375.jpg"}
+        '400-PP': {name: Pastel Purple, barcode: '0764294540399', hex: '#F6E2FD', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9960_source_1699471336.jpg"}
+        '400-LT0': {name: Light 0, barcode: '0764294540504', hex: '#F3E0CF', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7076_source_1710447049.jpg"}
+        '400-LT1': {name: Light 1, barcode: '0764294597171', hex: '#FACDAE', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7046_source_1710446789.jpg"}
+        '400-LT2': {name: Light 2, barcode: '0764294597188', hex: '#FDD2A4', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7048_source_1710446806.jpg"}
+        '400-LT3': {name: Light 3, barcode: '0764294597195', hex: '#FCCA9D', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7050_source_1710446820.jpg"}
+        '400-LT4': {name: Light 4, barcode: '0764294597201', hex: '#DFA97D', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7052_source_1710446837.jpg"}
+        '400-MED0': {name: Medium 0, barcode: '0764294540528', hex: '#DB8D4F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10120_source_1710447080.jpg"}
+        '400-MED1': {name: Medium 1, barcode: '0764294597256', hex: '#F0B680', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7054_source_1710446857.jpg"}
+        '400-MED2': {name: Medium 2, barcode: '0764294597263', hex: '#C89269', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7056_source_1710446881.jpg"}
+        '400-MED3': {name: Medium 3, barcode: '0764294597270', hex: '#D7956A', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7058_source_1710446897.jpg"}
+        '400-MED4': {name: Medium 4, barcode: '0764294597287', hex: '#D0874E', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7060_source_1710446918.jpg"}
+        '400-MDK0': {name: Medium Dark 0, barcode: '0764294540511', hex: '#E09960', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7078_source_1710447064.jpg"}
+        '400-MDK1': {name: Medium Dark 1, barcode: '0764294597218', hex: '#B77242', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7062_source_1710446935.jpg"}
+        '400-MDK2': {name: Medium Dark 2, barcode: '0764294597225', hex: '#B27853', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7064_source_1710969254.jpg"}
+        '400-MDK3': {name: Medium Dark 3, barcode: '0764294597232', hex: '#BB7444', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7066_source_1710969108.jpg"}
+        '400-MDK4': {name: Medium Dark 4, barcode: '0764294597249', hex: '#8D5932', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7084_source_1710969177.jpg"}
+        '400-DK0': {name: Dark 0, barcode: '0764294540535', hex: '#915832', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7082_source_1710447097.jpg"}
+        '400-DK1': {name: Dark 1, hex: '#653C26', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7068_source_1710968976.jpg"}
+        '400-DK2': {name: Dark 2, barcode: '0764294597140', hex: '#78442F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7070_source_1710968922.jpg"}
+        '400-DK3': {name: Dark 3, barcode: '0764294597164', hex: '#47281D', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7072_source_1710968604.jpg"}
+        '400-DK4': {name: Dark 4, hex: '#3F2315', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7074_source_1710969037.jpg"}
+        '400-1B': {name: Alabaster, barcode: '0764294540610', hex: '#F1DFDD', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10118_source_1710446509.jpg"}
+        '400-TV2': {name: Ivory Bisque, barcode: '0764294540825', hex: '#F4DAB9', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6820_source_1710967335.jpg"}
+        '400-14B': {name: Butterfly Ivory, barcode: '0764294540856', hex: '#EBD1CA', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10117_source_1710967352.jpg"}
+        '400-22A': {name: Soft Peach, barcode: '0764294540924', hex: '#FDBC9C', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6864_source_1710446534.jpg"}
+        '400-OS2': {name: Light Olive, barcode: '0764294540726', hex: '#DABDA5', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6800_source_1710967401.jpg"}
+        '400-OS4': {name: Mid-Light Olive, barcode: '0764294540740', hex: '#DDB39A', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6802_source_1710967444.jpg"}
+        '400-22': {name: Light Buff, barcode: '0764294540221', hex: '#E4A77E', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10119_source_1710967469.jpg"}
+        '400-OS6': {name: Medium Olive, barcode: '0764294540764', hex: '#E2A576', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6804_source_1710967580.jpg"}
+        '400-TV4': {name: Soft Beige, barcode: '0764294540849', hex: '#DAA788', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6822_source_1710446736.jpg"}
+        '400-OS8': {name: Mid-Dark Olive, barcode: '0764294540788', hex: '#DB8A5D', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6806_source_1710967633.jpg"}
+        '400-WH': {name: Warm Honey, barcode: '0764294540368', hex: '#CF8961', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6830_source_1710967673.jpg"}
+        '400-TV6': {name: Light Tan, barcode: '0764294540863', hex: '#B87D5F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6824_source_1710969086.jpg"}
+        '400-26': {name: Light Khaki, barcode: '0764294540269', hex: '#D07345', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6866_source_1710969528.jpg"}
+        '400-OS10': {name: Dark Olive, barcode: '0764294540702', hex: '#9E5838', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6798_source_1710969021.jpg"}
+        '400-4C': {name: Light Cocoa, barcode: '0764294540429', hex: '#5F220F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7163_source_1710968959.jpg"}
+        '400-ME': {name: Medium Ebony, barcode: '0764294540351', hex: '#8B4A2B', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6844_source_1710446618.jpg"}
+        '400-LE': {name: Light Ebony, barcode: '0764294540344', hex: '#733A1D', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6840_source_1710968899.jpg"}
+        '400-38': {name: Contour II, barcode: '0764294540382', hex: '#804338', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6872_source_1710968854.jpg"}
+        '400-10C': {name: Ebony, barcode: '0764294540436', hex: '#4D2A1E', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10116_source_1710968792.jpg"}
+    - set: Color Cups Greasepaint
+      url: https://www.mehron.com/color-cup/
+      container: jar
+      type: Face Paint
+      paints:
+        CCC-B: {name: Black, barcode: '0764294502021', hex: '#221E1F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7814_source_1696614150.jpg"}
+        CCC-Z: {name: Zombie Flesh, barcode: '0764294502137', hex: '#7A745C', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7824_source_1696614292.jpg"}
+        CCC-S: {name: Silver, barcode: '0764294502090', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7828_source_1696614348.jpg"}
+        CCC-W: {name: White, barcode: '0764294502014', hex: '#F4F4F3', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7815_source_1696614163.jpg"}
+        CCC-R: {name: Red, barcode: '0764294502038', hex: '#D42225', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7816_source_1696614178.jpg"}
+        CCC-O: {name: Orange, barcode: '0764294502113', hex: '#FF5500', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7820_source_1696614237.jpg"}
+        CCC-Y: {name: Yellow, barcode: '0764294502045', hex: '#FFB32F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7819_source_1696614223.jpg"}
+        CCC-G: {name: Green, barcode: '0764294502069', hex: '#4C883F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7818_source_1696614208.jpg"}
+        CCC-MW: {name: Moonlight White, barcode: '0764294502281', hex: '#EDF2F6', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7826_source_1696614320.jpg"}
+        CCC-BL: {name: Blue, barcode: '0764294502052', hex: '#1E3A9F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7817_source_1696614192.jpg"}
+        CCC-P: {name: Purple, barcode: '0764294502076', hex: '#6E2C6A', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7821_source_1696614251.jpg"}
+        CCC-WBR: {name: Brown, barcode: '0764294502434', hex: '#673C2A', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7822_source_1696614265.jpg"}
+    - set: Foundation Greasepaint
+      url: https://www.mehron.com/foundation-greasepaint/
+      container: jar
+      type: Face Paint
+      paints:
+        '102-B': {name: Black, barcode: '0764294512020', hex: '#221E20', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7370_source_1699545198.jpg"}
+        '102-W': {name: White, barcode: '0764294512013', hex: '#F2F1EF', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7371_source_1699545213.jpg"}
+        '102-R': {name: Red, barcode: '0764294512037', hex: '#991C1E', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7373_source_1699545243.jpg"}
+        '102-O': {name: Orange, barcode: '0764294512112', hex: '#F2762B', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7377_source_1699545306.jpg"}
+        '102-Y': {name: Yellow, barcode: '0764294512044', hex: '#F9D76B', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7375_source_1699545277.jpg"}
+        '102-G': {name: Green, barcode: '0764294512068', hex: '#659A41', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7372_source_1699545229.jpg"}
+        '102-BL': {name: Blue, barcode: '0764294512051', hex: '#495FAB', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10147_source_1719948133.jpg"}
+    - set: Fantasy FX
+      url: https://www.mehron.com/fantasy-f-x-makeup/
+      volumeMl: 30
+      container: tube
+      type: Face Paint
+      paints:
+        FFX-B: {name: Black, barcode: '0764294501024', hex: '#221E1F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7349_source_1712160776.jpg"}
+        FFX-MG: {name: Monster Grey, barcode: '0764294501277', hex: '#646B76', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7358_source_1712160866.jpg"}
+        FFX-Z: {name: Zombie Flesh, barcode: '0764294501130', hex: '#596869', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7348_source_1712160978.jpg"}
+        FFX-MW: {name: Moonlight White, barcode: '0764294501284', hex: '#CDC9C0', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7359_source_1712160879.jpg"}
+        FFX-W: {name: White, barcode: '0764294501017', hex: '#F4F4F3', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7363_source_1712160954.jpg"}
+        FFX-R: {name: Red, barcode: '0764294501031', hex: '#991C1E', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7361_source_1712160930.jpg"}
+        FFX-O: {name: Orange, barcode: '0764294501116', hex: '#F68D65', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7282_source_1712160892.jpg"}
+        FFX-Y: {name: Yellow, barcode: '0764294501048', hex: '#F8D669', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7350_source_1712160799.jpg"}
+        FFX-OG: {name: Ogre Green, barcode: '0764294501444', hex: '#ACC253', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7360_source_1712160904.jpg"}
+        FFX-G: {name: Green, barcode: '0764294501062', hex: '#4C883F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7355_source_1712160819.jpg"}
+        FFX-BL: {name: Blue, barcode: '0764294501055', hex: '#485FAC', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/6880_source_1712160788.jpg"}
+        FFX-P: {name: Purple, barcode: '0764294501079', hex: '#562A75', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7223_source_1712160918.jpg"}
+        FFX-GD: {name: Gold, barcode: '0764294501109', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7356_source_1712160829.jpg"}
+        FFX-WBR: {name: Wolfman/Dark Brown, barcode: '0764294501437', hex: '#673C2A', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7364_source_1712160965.jpg"}
+        FFX-S: {name: Silver, barcode: '0764294501093', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7362_source_1712160942.jpg"}
+        FFX-GL: {name: Glow-in-the-Dark, barcode: '0764294501956', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7524_source_1712160842.jpg"}
+    - set: Mehron Edge
+      url: https://www.mehron.com/mehron-edge-face-body-makeup/
+      container: jar
+      type: Face Paint
+      paints:
+        '910-W': {name: White, barcode: '0764294556055', hex: '#F7F7F7', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8672_source_1699025021.jpg"}
+        '910-B': {name: Black, barcode: '0764294556017', hex: '#2D2C2F', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8674_source_1699025034.jpg"}
+        '910-R': {name: Red, barcode: '0764294556048', hex: '#A50000', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8676_source_1699025047.jpg"}
+        '910-Y': {name: Yellow, barcode: '0764294556062', hex: '#FEBE00', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8678_source_1699025058.jpg"}
+        '910-G': {name: Green, barcode: '0764294556031', hex: '#3C581B', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8682_source_1699025087.jpg"}
+        '910-BL': {name: Blue, barcode: '0764294556024', hex: '#045DB7', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8680_source_1699025071.jpg"}
+    - set: Clown Makeup
+      url: https://www.mehron.com/clown-white/
+      container: jar
+      type: Face Paint
+      paints:
+        '130': {name: Clown White, barcode: '0764294560021'}
+        '131': {name: Clown White Lite, barcode: '0764294560038', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10034_source_1704471537.jpg"}
+        '132': {name: Clown Pink, barcode: '0764294560328'}
+    - set: Tooth FX
+      url: https://www.mehron.com/tooth-fx/
+      volumeMl: 4
+      container: bottle
+      type: Face Paint
+      paints:
+        TFX-B: {name: Black, barcode: '0764294504025', hex: '#292929', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9979_source_1701993518.jpg"}
+        TFX-R: {name: Blood Red, barcode: '0764294504032', hex: '#C91041', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9980_source_1701993532.jpg"}
+        TFX-GD: {name: Gold, barcode: '0764294504100', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9981_source_1701993543.jpg"}
+        TFX-N: {name: Nicotine, barcode: '0764294504476', hex: '#B09F5C', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9982_source_1701993555.jpg"}
+        TFX-S: {name: Spinach, barcode: '0764294504063', hex: '#47A334', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9983_source_1701993567.jpg"}
+        TFX-W: {name: White, barcode: '0764294504018', hex: '#FFFFFF', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/9984_source_1701993578.jpg"}
+    - set: Hair Makeup
+      url: https://www.mehron.com/hair-white-hair-silver/
+      volumeMl: 30
+      container: bottle
+      type: Face Paint
+      paints:
+        '119C': {name: Hair White, barcode: '0764294529516', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10132_source_1710342873.jpg"}
+        '119-SC': {name: Hair Silver, barcode: '0764294501406', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10134_source_1710342978.jpg"}
+    - set: Artist Pigment Metallic FX
+      url: https://www.mehron.com/mehron-artist-pigment-metallic-fx/
+      container: jar
+      type: Technical
+      paints:
+        '129-AP-S': {name: Silver, barcode: '0764294529035', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10318_source_1767642832.jpg"}
+        '129-AP-YGD': {name: Yellow Gold, barcode: '0764294529066', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10319_source_1767642862.jpg"}
+        '129-AP-WGD': {name: White Gold, barcode: '0764294529172', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10320_source_1767642883.jpg"}
+        '129-AP-CP': {name: Copper, barcode: '0764294529073', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10321_source_1767642900.jpg"}
+        '129-AP-BZ': {name: Bronze, barcode: '0764294529165', metallic: true, imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/10322_source_1767642933.jpg"}
+    - set: Precious Gem Powders
+      url: https://www.mehron.com/precious-gem-powders/
+      container: jar
+      type: Technical
+      paints:
+        '203-BO': {name: Black Onyx, barcode: '0764294553320', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8866_source_1628517500.jpg"}
+        '203-OP': {name: Opal, barcode: '0764294553306', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8882_source_1628883132.jpg"}
+        '203-PR': {name: Pearl, barcode: '0764294553382', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8884_source_1628883145.jpg"}
+        '203-RS': {name: Rosinca, barcode: '0764294553474', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8888_source_1650475211.jpg"}
+        '203-RB': {name: Ruby, barcode: '0764294553351', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8886_source_1650475198.jpg"}
+        '203-GT': {name: Garnet, barcode: '0764294553344', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8878_source_1650475183.jpg"}
+        '203-JD': {name: Jade, barcode: '0764294553467', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8880_source_1650475132.jpg"}
+        '203-TQ': {name: Turquoise, barcode: '0764294553412', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8896_source_1650475085.jpg"}
+        '203-SP': {name: Sapphire, barcode: '0764294553375', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8890_source_1628517659.jpg"}
+        '203-BZ': {name: Bronzite, barcode: '0764294553436', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8868_source_1628517509.jpg"}
+        '203-TE': {name: Tigers Eye, barcode: '0764294553481', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8892_source_1650475074.jpg"}
+        '203-TP': {name: Topaz, barcode: '0764294553399', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/8894_source_1650475059.jpg"}
+    - set: Mixing Liquid
+      url: https://www.mehron.com/mixing-liquid/
+      volumeMl: 30
+      container: bottle
+      type: Technical
+      paints:
+        '129M-1': {name: Mixing Liquid, barcode: '0764294529059', imageUrl: "https://cdn11.bigcommerce.com/s-0d47ho/images/stencil/original/attribute_rule_images/7434_source_1694807782.jpg"}
