@@ -3433,6 +3433,55 @@ tommy-art:
   # The swatches of the maker's catalogue of 2020.
   charts:
     - { id: colour-list, type: stated, source: tommy-art-site }
+    # The shop shows each paint on a thing painted with it, beside its jar. Not read: Re Mida (a crown of filigree), Sparkly Ink
+    # (sprayed to a fade) and the pictures that hold the shop's name only.
+    - id: brilli-gel
+      type: item-image
+      set: Brilli Gel
+      region: { x0: 0.29, y0: 0.59, x1: 0.37, y1: 0.66 }
+      maxSpread: 90
+      rejectBackdrop: false
+    - id: ink-extreme
+      type: item-image
+      set: Ink Extreme
+      region: { x0: 0.29, y0: 0.49, x1: 0.4, y1: 0.56 }
+      rejectBackdrop: false
+    - id: metal-color
+      type: item-image
+      set: Metal Color
+      region: { x0: 0.342, y0: 0.57, x1: 0.378, y1: 0.69 }
+      maxSpread: 90
+      rejectBackdrop: false
+      showsSheen: true
+      skipCodes: ['MT080', 'MT010']
+    # The bells whose slit is where the others are read.
+    - id: metal-color-2
+      type: item-image
+      set: Metal Color
+      region: { x0: 0.37, y0: 0.57, x1: 0.42, y1: 0.69 }
+      maxSpread: 90
+      rejectBackdrop: false
+      showsSheen: true
+      skipCodes: ['MT070', 'MT120', 'MT090', 'MT040', 'MT060', 'MT050', 'MT030', 'MT110', 'MT100', 'MT020']
+    - id: perla-cream
+      type: item-image
+      set: Perla Cream
+      region: { x0: 0.25, y0: 0.52, x1: 0.34, y1: 0.66 }
+      maxSpread: 90
+      rejectBackdrop: false
+      showsSheen: true
+    # The heap of powder.
+    - id: pigmenti
+      type: item-image
+      set: Pigmenti
+      region: { x0: 0.22, y0: 0.7, x1: 0.36, y1: 0.74 }
+      rejectBackdrop: false
+    - id: stoffa-soft
+      type: item-image
+      set: Stoffa Soft
+      region: { x0: 0.25, y0: 0.3, x1: 0.75, y1: 0.5 }
+      rejectBackdrop: false
+      skipCodes: ['FC605', 'FC805', 'FC760', 'FC205', 'FC415', 'FC745', 'FC100']
 viva-decor:
   # The swatches of the maker's catalogue. Hexes only where it shows flat colour.
   charts:
