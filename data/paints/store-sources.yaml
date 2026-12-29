@@ -6,6 +6,21 @@
 # the first store to state a barcode for an item code is its source, and another barcode that a later
 # store states for the same code is kept beside it.
 
+hataka:
+  # The maker's shop is closed.
+  stores:
+    # Its number is the maker's. No shelf states the barcodes, only the page of each paint. The sitemap lists the packed
+    # sitemaps. An address with `uszkodz` is a damaged piece. robots.txt (read 2026-12-28) keeps bots out of its
+    # searches, its carts and its accounts only. Hataka fills the same number in 10 and 17 ml, and in 17 and 60 ml, each
+    # with a barcode of its own.
+    - id: super-hobby
+      platform: pages
+      baseUrl: https://www.super-hobby.com
+      rps: 0.3
+      sitemaps: [/sitemap.xml]
+      inAddress: '/products/(?!.*uszkodz|HTK-C297-Faded)(?<sku>HTK-(?:[ABCDQW]|XP)[0-9]+)-' # that colour is HTK-C296
+      sizeOnPage: &super-hobby-size '>Capacity</dt>\s*<dd[^>]*>([0-9]+) ?ml</dd>'
+
 mr-hobby:
   # mr-hobby.com is series-level ("Mr.COLOR C1~C189" is ONE page) and carries no JAN/EAN, no
   # per-colour page and no hex chip anywhere, EN or JA (live-probed 2026-07-24; see
