@@ -2,12 +2,14 @@
 # number, the English name and the barcode of each colour, and tables of the mediums and varnishes.
 # A paint has the number, content and barcode of its smallest container; a marker that comes with several tips has those
 # of the tip that comes in all colours, or of the smallest. The barcodes are those that the catalogue prints.
+# Four colours that it does not have got theirs from the shop Artemiranda, which states them for the article, and the pewter
+# outliner of Porcelaine 150 from GreatArt.
 # A colour is the flat one that the chart prints. Where the chart shows a photograph of a stroke, as those of Origin,
 # Studio and Artist Acrylics, Linocut, Setacolor Leather and Fantasy do, and for metallic, pearlescent and glitter
 # colours and the inks there is none.
 # What the catalogue does not have is known from the addresses of the pages of the maker's former site, as
 # web.archive.org lists them, 2021 to 2025: they hold number, name and content. A colour that is gone from a range the
-# catalogue still has is discontinued; one whose whole range is gone is suspected to be. Nothing states their barcodes.
+# catalogue still has is discontinued; one whose whole range is gone is suspected to be.
 # Charts of 2010 to 2017 that web.archive.org has give the older colours and ranges. The number on a chart is the end of
 # the article number, and is so for every colour of these ranges that the catalogue still has; a range that is gone
 # altogether has the number of the chart only.
@@ -78,6 +80,12 @@ pebeo:
       read: '2026-12-29'
     - title: 'Pébéo, chart of Vitrea 160, April 2010'
       url: https://web.archive.org/web/20101127085147/http://pebeo.com/content/download/5006/50897/file/Nuancier_Vitrea.pdf
+      read: '2026-12-29'
+    - title: 'Barcodes of four colours, shop Artemiranda'
+      url: https://www.artemiranda.com/gb/pebeo_42
+      read: '2026-12-29'
+    - title: 'Barcode of the pewter outliner of Porcelaine 150, shop GreatArt'
+      url: https://www.greatart.co.uk/pebeo-porcelaine-150-outliners-20-ml-tubes.html
       read: '2026-12-29'
   ranges:
     - set: Origin Acrylics
@@ -1031,7 +1039,7 @@ pebeo:
         '036007': {name: Gold, barcode: '3167860360075', metallic: true}
         '036008': {name: Vermeil Gold, barcode: '3167860360082', metallic: true}
         '036009': {name: Copper, barcode: '3167860360099', metallic: true}
-        '036010': {name: Pewter, metallic: true}
+        '036010': {name: Pewter, metallic: true, barcode: '3167860360105'}
     - set: Porcelaine 150 Marker
       url: https://cdnc.heyzine.com/flip-book/pdf/aa39c84bf9d3205f087c8a5aed3835b8bcef0bed-6.pdf
       paints:
@@ -1332,9 +1340,9 @@ pebeo:
       url: https://web.archive.org/web/20210616084610/https://en.pebeo.com/catalogue/famille/setacolor-opaque
       status: discontinued
       paints:
-        '202094': {name: Pearl Green, metallic: true}
-        '202095': {name: Pearl Blue, metallic: true}
-        '202096': {name: Pearl Pink, metallic: true}
+        '202094': {name: Pearl Green, barcode: '3167862020946', metallic: true}
+        '202095': {name: Pearl Blue, barcode: '3167862020953', metallic: true}
+        '202096': {name: Pearl Pink, barcode: '3167862020960', metallic: true}
     - set: Setacolor Opaque Suede-Effect
       url: https://cdnc.heyzine.com/flip-book/pdf/aa39c84bf9d3205f087c8a5aed3835b8bcef0bed-6.pdf
       paints:
@@ -2166,7 +2174,7 @@ pebeo:
       status: discontinued
       paints:
         '111009': {name: Sapphire Blue, hex: '#103B5F'}
-        '111010': {name: Lacquer Blue, hex: '#004049'}
+        '111010': {name: Lacquer Blue, barcode: '3167861110105', hex: '#004049'}
         '111014': {name: Sandalwood, hex: '#917F2D'}
         '111015': {name: Tea Green, hex: '#144D36'}
         '111016': {name: Crimson, hex: '#57171A'}

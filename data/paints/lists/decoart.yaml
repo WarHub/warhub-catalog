@@ -3,7 +3,8 @@
 # Its shop has the item number, the size, the barcode and a picture of each colour, its catalogue of 2026 a swatch and the
 # number, and its colour charts a swatch of each colour of a line. The number is the one before the size: DAO67 for
 # DAO67-3. Up to about number 100 the shop writes it with the letter O. The size and the barcode are those of the smallest
-# size that the shop has.
+# size that the shop has. Four colours that it does not sell have the barcode that the shop Artemiranda states for number and
+# size.
 #
 # The colour of an Americana Acrylic is the one printed on the chart by colour; where its swatch shows another, the one of the
 # chart by product counts. The other lines have the flat swatch of their chart or of the catalogue. Metallics, pearls and
@@ -42,6 +43,9 @@ decoart:
       read: '2026-12-29'
     - title: 'Americana Decor Satin Enamels, archived page'
       url: https://web.archive.org/web/20160705194405/http://decoart.com:80/americana-decor/satin-enamels/paint
+      read: '2026-12-29'
+    - title: 'Barcodes of four colours, shop Artemiranda'
+      url: https://www.artemiranda.com/gb/decoart_206
       read: '2026-12-29'
   ranges:
     - set: Americana Acrylics
@@ -433,7 +437,7 @@ decoart:
       paints:
         DAO4: {name: Sand}
         DA192: {name: Pink Chiffon}
-        DA358: {name: Light Sage}
+        DA358: {name: Light Sage, barcode: '766218109828'}
     - set: Dazzling Metallics
       url: https://www.decoart.com/
       volumeMl: 59
@@ -460,7 +464,7 @@ decoart:
         DA320: {name: Berry, barcode: '766218074539', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-white-pearl-da117-2-oz-dazzling-metallics-45334716907753.png'}
         DA321: {name: Amethyst, barcode: '766218074546', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-white-pearl-da117-2-oz-dazzling-metallics-45334717006057.jpg'}
         DA322: {name: Teal, barcode: '766218074553', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-white-pearl-da117-2-oz-dazzling-metallics-45334716842217.png'}
-        DA336: {name: Rose Gold}
+        DA336: {name: Rose Gold, barcode: '766218090836'}
         DA337: {name: Bright Copper, barcode: '766218090843', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/bright_copper.png'}
         DA338: {name: Bright Brass, barcode: '766218090850', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-white-pearl-da117-2-oz-dazzling-metallics-45334717038825.png'}
         DA339: {name: Zinc, barcode: '766218090867', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-white-pearl-da117-2-oz-dazzling-metallics-45334716940521.jpg'}
@@ -519,7 +523,7 @@ decoart:
         DA530: {name: Lavender Fields, barcode: '766218065469', hex: '#9393C5', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-cotton-ball-da500-2-oz-americana-multi-surface-acrylics-44726570844393.jpg'}
         DA531: {name: Iris, barcode: '766218065476', hex: '#785FAA', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-cotton-ball-da500-2-oz-americana-multi-surface-acrylics-44726574350569.jpg'}
         DA532: {name: Eggplant, barcode: '766218065483', hex: '#514E85', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-cotton-ball-da500-2-oz-americana-multi-surface-acrylics-44726574317801.jpg'}
-        DA534: {name: Brown Sugar, hex: '#B5803D'}
+        DA534: {name: Brown Sugar, barcode: '766218065506', hex: '#B5803D'}
         DA535: {name: Cocoa Bean, barcode: '766218065513', hex: '#8B6243', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-cotton-ball-da500-2-oz-americana-multi-surface-acrylics-44726574645481.jpg'}
         DA536: {name: Coffee Bean, barcode: '766218065520', hex: '#471F00', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-cotton-ball-da500-2-oz-americana-multi-surface-acrylics-44726574612713.jpg'}
         DA537: {name: Dolphin, barcode: '766218065537', hex: '#A8B1B3', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-cotton-ball-da500-2-oz-americana-multi-surface-acrylics-44726574481641.jpg'}
@@ -533,7 +537,7 @@ decoart:
         DA552: {name: Metallic Chocolate, barcode: '766218074706', finish: Metallic, imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-metallic-silver-da550-2-oz-americana-multi-surface-acrylics-metallics-45334823862505.jpg'}
         DA553: {name: Metallic Gold, barcode: '766218074713', finish: Metallic, imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-metallic-silver-da550-2-oz-americana-multi-surface-acrylics-metallics-45334823993577.jpg'}
         DA554: {name: Metallic Champagne, barcode: '766218074720', finish: Metallic, imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-metallic-silver-da550-2-oz-americana-multi-surface-acrylics-metallics-45334823829737.jpg'}
-        DA555: {name: Neon Pink, hex: '#ED2F6D'}
+        DA555: {name: Neon Pink, barcode: '766218074737', hex: '#ED2F6D'}
         DA556: {name: Neon Orange, barcode: '766218074744', hex: '#F05B38', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-neon-orange-da556-2-oz-americana-multi-surface-acrylics-neons-45334815834345.jpg'}
         DA557: {name: Neon Yellow, barcode: '766218074751', hex: '#F5EB00', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-neon-orange-da556-2-oz-americana-multi-surface-acrylics-neons-45334815768809.jpg'}
         DA558: {name: Neon Green, barcode: '766218074768', hex: '#96C948', imageUrl: 'https://cdn.shopify.com/s/files/1/0734/5933/5401/files/decoart-neon-orange-da556-2-oz-americana-multi-surface-acrylics-neons-45334815932649.jpg'}

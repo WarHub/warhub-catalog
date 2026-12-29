@@ -1,6 +1,6 @@
 # Atelier, the artists' acrylics of Chroma of Australia, as its site shows them: names and sizes, no codes, no barcodes.
-# The barcodes are those of an Australian shop, for the tube of 80 ml of Interactive, the bottle of 60 ml of Free Flow and the
-# jars of 250 ml of the mediums. Its article (AITIWH) is its own and stays out.
+# The barcodes are those of two Australian shops, for the tubes of 80 ml of Interactive and 120 ml of A2, the bottle of 60 ml of
+# Free Flow and the jars of 250 ml of the mediums. The article of the first (AITIWH) is its own and stays out.
 # The maker writes Pthalo, Napthol and Alizarine throughout, the shop Phthalo. Corrected: "Quinacradone Red Violet", which the
 # charts have right. Names lose what the site puts in brackets: Tinting White (Pearl Titanium), Cadmium Red Light (Scarlet),
 # Blue Black (Indigo).
@@ -28,6 +28,9 @@ atelier:
     - title: Barcodes, shop Art Shed Online
       url: https://www.artshedonline.com.au/brand/atelier/
       read: '2026-12-28'
+    - title: 'Barcodes, shop Art Shed Brisbane'
+      url: https://www.artshedbrisbane.com.au/collections/atelier
+      read: '2026-12-29'
   ranges:
     - set: Atelier Interactive
       url: https://chromaonline.com/atelieracrylic/products/atelier-interactive/
@@ -59,7 +62,7 @@ atelier:
         - {name: Cadmium Red Medium, barcode: '9350542000770', opacity: opaque}
         - {name: Pyrrole Red, barcode: '9350542001241', opacity: opaque}
         - {name: Napthol Crimson, barcode: '9350542001074', opacity: semi-transparent}
-        - {name: Crimson, opacity: semi-transparent}
+        - {name: Crimson, barcode: '9350542007595', opacity: semi-transparent}
         - {name: Permanent Alizarine, barcode: '9350542001142', opacity: transparent}
         - {name: Permanent Brown Madder, barcode: '9350542001159', opacity: transparent}
         - {name: Brilliant Magenta, barcode: '9350542000725', opacity: opaque}
@@ -85,17 +88,17 @@ atelier:
         - {name: Terre Verte, barcode: '9350542001340', opacity: semi-transparent}
         - {name: Chromium Green Oxide, barcode: '9350542000862', opacity: opaque}
         - {name: Forest Green, barcode: '9350542000954', opacity: transparent}
-        - {name: Cobalt Green Hue, opacity: opaque}
+        - {name: Cobalt Green Hue, barcode: '9350542000893', opacity: opaque}
         - {name: Permanent Sap Green, barcode: '9350542001173', opacity: transparent}
         - {name: Permanent Green Light, barcode: '9350542001166', opacity: semi-transparent}
         - {name: Olive Green, barcode: '9350542001098', opacity: transparent}
-        - {name: Green Gold, metallic: false, opacity: semi-transparent}
+        - {name: Green Gold, barcode: '9350542000985', metallic: false, opacity: semi-transparent}
         - {name: Yellow Ochre, barcode: '9350542001449', opacity: opaque}
         - {name: Raw Sienna Dark, barcode: '9350542001272'}
         - {name: India Red Oxide, barcode: '9350542000992', opacity: opaque}
         - {name: Mars Violet, barcode: '9350542001043', opacity: opaque}
         - {name: Burnt Umber, barcode: '9350542000763', opacity: semi-transparent}
-        - {name: Raw Umber Yellowish, opacity: semi-transparent}
+        - {name: Raw Umber Yellowish, barcode: '9350542001289', opacity: semi-transparent}
         - {name: Raw Umber, barcode: '9350542001296', opacity: semi-transparent}
         - {name: Brown Black, barcode: '9350542000749'}
         - {name: Red Black, opacity: semi-transparent}
@@ -110,13 +113,13 @@ atelier:
         - {name: Pale Gold, barcode: '9350542001128', finish: Metallic, opacity: semi-transparent}
         - {name: Rich Gold, barcode: '9350542001326', finish: Metallic, opacity: semi-transparent}
         - {name: Copper, barcode: '9350542000923', finish: Metallic, opacity: semi-transparent}
-        - {name: Pastel Lemon}
-        - {name: Pastel Coral, opacity: semi-transparent}
-        - {name: Pastel Pink, opacity: semi-transparent}
-        - {name: Pastel Lilac, opacity: semi-transparent}
-        - {name: Pastel Mist, opacity: semi-transparent}
-        - {name: Pastel Arctic Blue, opacity: semi-transparent}
-        - {name: Pastel Aquamarine, opacity: semi-transparent}
+        - {name: Pastel Lemon, barcode: '9350542003146'}
+        - {name: Pastel Coral, barcode: '9350542003085', opacity: semi-transparent}
+        - {name: Pastel Pink, barcode: '9350542003108', opacity: semi-transparent}
+        - {name: Pastel Lilac, barcode: '9350542003061', opacity: semi-transparent}
+        - {name: Pastel Mist, barcode: '9350542003122', opacity: semi-transparent}
+        - {name: Pastel Arctic Blue, barcode: '9350542003023', opacity: semi-transparent}
+        - {name: Pastel Aquamarine, barcode: '9350542003047', opacity: semi-transparent}
     - set: Atelier Free Flow
       url: https://chromaonline.com/atelieracrylic/products/atelier-free-flow/
       volumeMl: 60
@@ -171,42 +174,42 @@ atelier:
       volumeMl: 120
       container: tube
       paints:
-        - {name: Titanium White, opacity: opaque}
+        - {name: Titanium White, barcode: '9350542000657', opacity: opaque}
         - {name: Unbleached Titanium, metallic: false, opacity: opaque}
         - {name: Toning Pink, opacity: opaque}
-        - {name: Cadmium Yellow Light Hue, opacity: opaque}
-        - {name: Cadmium Yellow Medium Hue, opacity: opaque}
+        - {name: Cadmium Yellow Light Hue, barcode: '9350542000558', opacity: opaque}
+        - {name: Cadmium Yellow Medium Hue, barcode: '9350542000565', opacity: opaque}
         - {name: India Yellow, opacity: transparent}
         - {name: Cadmium Yellow Deep Hue, opacity: opaque}
         - {name: Red Gold, metallic: false, opacity: transparent}
-        - {name: Cadmium Orange Hue, opacity: opaque}
-        - {name: Cadmium Scarlet Hue, opacity: opaque}
-        - {name: Cadmium Red Medium Hue, opacity: opaque}
-        - {name: Alizarine Crimson, opacity: transparent}
+        - {name: Cadmium Orange Hue, barcode: '9350542000527', opacity: opaque}
+        - {name: Cadmium Scarlet Hue, barcode: '9350542000541', opacity: opaque}
+        - {name: Cadmium Red Medium Hue, barcode: '9350542000534', opacity: opaque}
+        - {name: Alizarine Crimson, barcode: '9350542000497', opacity: transparent}
         - {name: Brilliant Magenta, opacity: opaque}
         - {name: Quinacridone Red Violet}
         - {name: Brilliant Violet, opacity: opaque}
-        - {name: Dioxazine Purple, opacity: transparent}
-        - {name: Ultramarine Blue, opacity: semi-transparent}
-        - {name: Pthalo Blue, opacity: transparent}
-        - {name: Cobalt Blue Hue, opacity: semi-transparent}
-        - {name: Cerulean Blue Hue, opacity: semi-transparent}
+        - {name: Dioxazine Purple, barcode: '9350542000596', opacity: transparent}
+        - {name: Ultramarine Blue, barcode: '9350542000664', opacity: semi-transparent}
+        - {name: Pthalo Blue, barcode: '9350542000633', opacity: transparent}
+        - {name: Cobalt Blue Hue, barcode: '9350542000589', opacity: semi-transparent}
+        - {name: Cerulean Blue Hue, barcode: '9350542000572', opacity: semi-transparent}
         - {name: Cobalt Turquoise Light Hue, opacity: semi-transparent}
-        - {name: Pthalo Green, opacity: transparent}
+        - {name: Pthalo Green, barcode: '9350542000640', opacity: transparent}
         - {name: Hookers Green, opacity: semi-transparent}
         - {name: Permanent Sap Green, opacity: transparent}
         - {name: Permanent Green Deep, opacity: semi-transparent}
-        - {name: Green Light, opacity: semi-transparent}
+        - {name: Green Light, barcode: '9350542000602', opacity: semi-transparent}
         - {name: Green Oxide, opacity: opaque}
         - {name: Olive Green, opacity: transparent}
-        - {name: Yellow Oxide, opacity: opaque}
+        - {name: Yellow Oxide, barcode: '9350542000688', opacity: opaque}
         - {name: Raw Sienna, opacity: semi-transparent}
         - {name: India Red Oxide, opacity: opaque}
-        - {name: Burnt Sienna, opacity: semi-transparent}
+        - {name: Burnt Sienna, barcode: '9350542000503', opacity: semi-transparent}
         - {name: Raw Umber, opacity: opaque}
-        - {name: Burnt Umber, opacity: semi-transparent}
+        - {name: Burnt Umber, barcode: '9350542000510', opacity: semi-transparent}
         - {name: Paynes Grey, opacity: semi-transparent}
-        - {name: Ivory Black, opacity: opaque}
+        - {name: Ivory Black, barcode: '9350542000619', opacity: opaque}
         - {name: Mars Black, opacity: opaque}
         - {name: Silver, finish: Metallic, opacity: semi-transparent}
         - {name: Gold, finish: Metallic, opacity: semi-transparent}
@@ -239,18 +242,18 @@ atelier:
       url: https://chromaonline.com/atelieracrylic/products/thick-slow-medium/
       paints:
         - {name: A2 Gesso, type: Primer}
-        - {name: Retarder Medium}
-        - {name: Thick Slow Medium}
+        - {name: Retarder Medium, barcode: '0092200048074'}
+        - {name: Thick Slow Medium, barcode: '0092200049316'}
         - {name: Pouring Medium}
         - {name: Acrylic Glazing Liquid}
         - {name: Universal Medium/Varnish}
         - {name: Matte Medium}
         - {name: Satin Medium}
-        - {name: Gloss Medium}
+        - {name: Gloss Medium, barcode: '0092200048678'}
         - {name: Heavy Gel Matte}
         - {name: Heavy Gel Satin}
         - {name: Regular Gel Matte}
-        - {name: Regular Gel Gloss}
+        - {name: Regular Gel Gloss, barcode: '0092200048685'}
         - {name: A2 Matte Medium}
         - {name: A2 Gloss Medium}
         - {name: A2 Matte Varnish, type: Varnish}
@@ -258,7 +261,7 @@ atelier:
         - {name: Holding Medium}
         - {name: Thick Painting Medium}
         - {name: Middle Medium}
-        - {name: Thin Medium}
+        - {name: Thin Medium, barcode: '9350542003825'}
     # At the shop only.
     - set: Atelier Mediums
       statedBy: shop

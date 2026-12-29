@@ -1,6 +1,7 @@
 # The spray cans, markers and acrylic paints of Montana-Cans, Heidelberg. Its shop states for each colour the code, the
 # order number, the barcode, the colour as a number and the size; the key here is the order number. Where the shop repeats the
-# barcode of the first colour on others, or gives one with a wrong check digit, the paint has none here. A colour that comes in
+# barcode of the first colour on others, or gives one with a wrong check digit, the paint has that of the shop Modulor, which
+# states the order number with it, or none. A few more are from Fred Aldous, by range and name. A colour that comes in
 # several sizes stands once: BLACK as the can of 400 ml (there are also 50, 150 and 600 ml), the acrylic paint as the bottle of
 # 25 ml (also 180 ml), the acrylic marker as the one with the 2 mm tip (also 0.7, 15, 30 and 50 mm).
 # The catalogue of 2023 has colours that the shop sells no more. WHITE has ended; its chart is from a dealer's site.
@@ -19,6 +20,12 @@ montana-cans:
     - title: 'Montana WHITE 400 ml, colour chart (a dealer keeps this copy)'
       url: https://color1.ru/upload/files/image/catalog/montana/Colorchart_Montana_WHITE_web.pdf
       read: '2026-12-28'
+    - title: 'Barcodes, shop Modulor'
+      url: https://www.modulor.de/en/montana-effect-spray-marble.html
+      read: '2026-12-29'
+    - title: 'Barcodes, shop Fred Aldous'
+      url: https://www.fredaldous.co.uk/collections/spray-paint
+      read: '2026-12-29'
   ranges:
     - set: BLACK
       url: https://www.montana-cans.com/Montana-BLACK-400ml/263507
@@ -207,12 +214,12 @@ montana-cans:
         '272073': {name: Copperchrome, barcode: '4048500272073', hex: '#806031', metallic: true}
         '295607': {name: Goldchrome, barcode: '4048500295607', hex: '#826107', metallic: true}
         '352232': {name: Infra Yellow, number: 'IN 1000', barcode: '4048500352232', hex: '#FDFD0B'}
-        '352249': {name: Infra Orange, number: 'IN 2000', hex: '#FD5F00'}
-        '352256': {name: Infra Red, number: 'IN 3000', hex: '#FF0000'}
-        '352263': {name: Infra Pink, number: 'IN 4000', hex: '#EA27C2'}
+        '352249': {name: Infra Orange, number: 'IN 2000', barcode: '4048500352249', hex: '#FD5F00'}
+        '352256': {name: Infra Red, number: 'IN 3000', barcode: '4048500352256', hex: '#FF0000'}
+        '352263': {name: Infra Pink, number: 'IN 4000', barcode: '4048500352263', hex: '#EA27C2'}
         '352300': {name: Infra Violet, number: 'IN 4500', hex: '#CC33FF'}
-        '352317': {name: Infra Green, number: 'IN 6000', hex: '#25F54E'}
-        '416200': {name: Whiteout}
+        '352317': {name: Infra Green, number: 'IN 6000', barcode: '4048500352317', hex: '#25F54E'}
+        '416200': {name: Whiteout, barcode: '4048500416200'}
     - set: BLACK Spider
       url: https://www.montana-cans.com/Montana-BLACK-SPIDER-150ml/325489
       volumeMl: 150
@@ -438,7 +445,7 @@ montana-cans:
         '369759': {name: Gold Matt, number: 'M3010', hex: '#806E44', metallic: true}
         '285912': {name: Silverchrome, number: 'M1000', barcode: '4048500285912', metallic: true}
         '285936': {name: Copperchrome, number: 'M2000', hex: '#996633', metallic: true}
-        '285943': {name: Goldchrome, number: 'M3000', hex: '#AF9A6A', metallic: true}
+        '285943': {name: Goldchrome, number: 'M3000', barcode: '4048500285943', hex: '#AF9A6A', metallic: true}
     # In the catalogue of 2023, and no more in the shop.
     - set: GOLD
       url: https://cdn.shopify.com/s/files/1/2228/7429/files/MONTANA-ACRYLIC-CATALOGUE-2023.pdf
@@ -564,7 +571,7 @@ montana-cans:
       volumeMl: 600
       container: spray
       paints:
-        '256905': {name: Silverchrome, metallic: true}
+        '256905': {name: Silverchrome, barcode: '4048500256905', metallic: true}
     - set: Tarblack
       url: https://www.montana-cans.com/Montana-TARBLACK-500ml/257377
       volumeMl: 500
@@ -592,19 +599,19 @@ montana-cans:
       volumeMl: 400
       container: spray
       paints:
-        '100255': {name: City Hall, number: 'ECO7010'}
-        '100256': {name: Empire, number: 'ECO7120'}
-        '100257': {name: Pantheon, number: 'ECO7150'}
+        '100255': {name: City Hall, number: 'ECO7010', barcode: '4066044000433'}
+        '100256': {name: Empire, number: 'ECO7120', barcode: '4066044000440'}
+        '100257': {name: Pantheon, number: 'ECO7150', barcode: '4066044000457'}
     - set: Crackle
       url: https://www.montana-cans.com/Montana-CRACKLE-400ml/418495
       volumeMl: 400
       container: spray
       paints:
-        '104259': {name: Yellow Cab, number: 'EC1220'}
-        '104260': {name: Begonia Pink, number: 'EC3010'}
-        '104261': {name: Rich Lilac, number: 'EC4130'}
+        '104259': {name: Yellow Cab, number: 'EC1220', barcode: '4066044007487'}
+        '104260': {name: Begonia Pink, number: 'EC3010', barcode: '4066044007494'}
+        '104261': {name: Rich Lilac, number: 'EC4130', barcode: '4066044007500'}
         '418440': {name: Gentian Blue, number: 'EC5010', barcode: '4048500418440'}
-        '104262': {name: Blue Denim, number: 'EC5220'}
+        '104262': {name: Blue Denim, number: 'EC5220', barcode: '4066044007517'}
         '418457': {name: Patina Green, number: 'EC6000', barcode: '4048500418457', hex: '#3C7460'}
         '418464': {name: Squirrel Grey, number: 'EC7000', barcode: '4048500418464', hex: '#7A888E'}
         '418471': {name: Copper Brown, number: 'EC8004', barcode: '4048500418471', hex: '#8D4931', metallic: false}
@@ -641,30 +648,30 @@ montana-cans:
         '522826': {name: Pastel Green, number: 'EM6100'}
         '100093': {name: Grey, number: 'EM7000', hex: '#808080'}
         '415357': {name: Black, number: 'EM9000', barcode: '4048500415357', hex: '#000000'}
-        '415364': {name: White, number: 'EM9100'}
+        '415364': {name: White, number: 'EM9100', barcode: '4048500415364'}
         '508134': {name: Gold, number: 'EMGOLD', barcode: '4048500508134', hex: '#B59757', metallic: true}
         '415371': {name: Silver, number: 'EMSILVER', barcode: '4048500415371', hex: '#C0C0C0', metallic: true}
-        '100091': {name: Copper, number: 'EMCOP', hex: '#B87333', metallic: true}
+        '100091': {name: Copper, number: 'EMCOP', barcode: '4066044000266', hex: '#B87333', metallic: true}
     - set: Metallic
       url: https://www.montana-cans.com/Montana-METALLIC-400ml/448683
       volumeMl: 400
       container: spray
       paints:
         '494130': {name: Titanium, number: 'EMC1010', hex: '#B2B3B7', metallic: true}
-        '494123': {name: Aztec Gold, number: 'EMC1030', hex: '#C39953', metallic: true}
+        '494123': {name: Aztec Gold, number: 'EMC1030', barcode: '4048500494123', hex: '#C39953', metallic: true}
         '448683': {name: Gold, number: 'EMC1050', barcode: '4048500448683', metallic: true}
         '448690': {name: Champagner, number: 'EMC2010', hex: '#F7E7CE', metallic: true}
-        '448706': {name: Copper, number: 'EMC2050', hex: '#B87333', metallic: true}
-        '473043': {name: Red, number: 'EMC3020', hex: '#FF0000', metallic: true}
-        '473050': {name: Rosé, number: 'EMC3110', hex: '#EEB4B4', metallic: true}
-        '473067': {name: Plum, number: 'EMC4230', hex: '#7A378B', metallic: true}
-        '448713': {name: Ice Blue, number: 'EMC5030', hex: '#D4F0FF', metallic: true}
-        '494116': {name: Avocado Green, number: 'EMC6040', hex: '#71A871', metallic: true}
-        '448720': {name: Tennessee, number: 'EMC6210', hex: '#2FD1DB', metallic: true}
+        '448706': {name: Copper, number: 'EMC2050', barcode: '4048500448706', hex: '#B87333', metallic: true}
+        '473043': {name: Red, number: 'EMC3020', barcode: '4048500473043', hex: '#FF0000', metallic: true}
+        '473050': {name: Rosé, number: 'EMC3110', barcode: '4048500473050', hex: '#EEB4B4', metallic: true}
+        '473067': {name: Plum, number: 'EMC4230', barcode: '4048500473067', hex: '#7A378B', metallic: true}
+        '448713': {name: Ice Blue, number: 'EMC5030', barcode: '4048500448713', hex: '#D4F0FF', metallic: true}
+        '494116': {name: Avocado Green, number: 'EMC6040', barcode: '4048500494116', hex: '#71A871', metallic: true}
+        '448720': {name: Tennessee, number: 'EMC6210', barcode: '4048500448720', hex: '#2FD1DB', metallic: true}
         '448737': {name: Caribbean, number: 'EMC6250', hex: '#46AEB2', metallic: true}
-        '448744': {name: Silver, number: 'EMC7010', hex: '#D3D3D3', metallic: true}
+        '448744': {name: Silver, number: 'EMC7010', barcode: '4048500448744', hex: '#D3D3D3', metallic: true}
         '448751': {name: Graphit, number: 'EMC7060', hex: '#A19E99', metallic: true}
-        '448768': {name: Black, number: 'EMC9000', hex: '#000000', metallic: true}
+        '448768': {name: Black, number: 'EMC9000', barcode: '4048500448768', hex: '#000000', metallic: true}
     - set: Nightglow
       url: https://www.montana-cans.com/Montana-NIGHTGLOW-400ml/448485
       volumeMl: 400
@@ -678,22 +685,22 @@ montana-cans:
       container: spray
       paints:
         '532573': {name: Orange Brown, number: 'ER8000', barcode: '4048500532573'}
-        '532580': {name: Brown, number: 'ER8100'}
+        '532580': {name: Brown, number: 'ER8100', barcode: '4048500532580'}
     - set: Stencil Spray
       url: https://www.montana-cans.com/Montana-STENCIL-Spray-400ml/472725M
       volumeMl: 400
       container: spray
       paints:
-        '472732': {name: Black, number: 'Stencil 9000', hex: '#000000'}
-        '472725': {name: White, number: 'Stencil 9100', hex: '#FFFFFF'}
+        '472732': {name: Black, number: 'Stencil 9000', barcode: '4048500472732', hex: '#000000'}
+        '472725': {name: White, number: 'Stencil 9100', barcode: '4048500472725', hex: '#FFFFFF'}
     - set: Effect Sprays
       url: https://www.montana-cans.com/Montana-Texture-400ml/415432
       volumeMl: 400
       container: spray
       paints:
         '415432': {name: Texture}
-        '449826': {name: UV-Effect Transparent, finish: Satin}
-        '477041': {name: Vintage, finish: Satin}
+        '449826': {name: UV-Effect Transparent, barcode: '4048500449826', finish: Satin}
+        '477041': {name: Vintage, barcode: '4048500477041', finish: Satin}
     - set: Varnish
       url: https://www.montana-cans.com/Montana-VARNISH-400ml/376375
       volumeMl: 400
@@ -707,11 +714,11 @@ montana-cans:
       volumeMl: 400
       container: spray
       paints:
-        '376313': {name: Universal Primer, finish: Satin}
-        '376337': {name: Polystyrene Primer, finish: Matte}
-        '376344': {name: Plastic Primer, finish: Satin}
-        '376320': {name: Metal Primer, finish: Matte, metallic: false}
-        '518089': {name: Aluminium Primer, number: 'T2450', finish: Matte}
+        '376313': {name: Universal Primer, barcode: '4048500376313', finish: Satin}
+        '376337': {name: Polystyrene Primer, barcode: '4048500376337', finish: Matte}
+        '376344': {name: Plastic Primer, barcode: '4048500376344', finish: Satin}
+        '376320': {name: Metal Primer, barcode: '4048500376320', finish: Matte, metallic: false}
+        '518089': {name: Aluminium Primer, number: 'T2450', barcode: '4048500518089', finish: Matte}
     - set: Acrylic Paint
       url: https://www.montana-cans.com/Montana-ACRYLIC-PAINT-Refill-25ml/346507
       volumeMl: 25
@@ -862,9 +869,9 @@ montana-cans:
         '4150': {name: "King's Purple"}
         '8130': {name: Plaster}
         '4230': {name: Kidney Beans}
-        '9000': {name: Black}
+        '9000': {name: Black, barcode: '4048500280399'}
         '5020': {name: Arctica}
-        '9100': {name: Ancient White}
+        '9100': {name: Ancient White, barcode: '4048500280405'}
         '5030': {name: Light Blue}
         '5040': {name: Heaven}
     - set: WHITE
@@ -874,4 +881,4 @@ montana-cans:
       status: discontinued
       statedBy: maker-print
       paints:
-        - {name: Silver, metallic: true}
+        - {name: Silver, barcode: '4048500280412', metallic: true}
