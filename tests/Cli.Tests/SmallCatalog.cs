@@ -41,6 +41,7 @@ internal static class SmallCatalog
         ["state/paint-liveness.yaml"] = "schemaVersion: 1\nsources: {}\nrecords: {}\n",
         ["paints/brand-order.yaml"] = "- acme\n- warhammer-colour\n",
         ["paints/store-sources.yaml"] = "{}\n",
+        ["paints/swatch-sources.yaml"] = "acme: {charts: [{id: chart, type: grid-image, url: 'https://acme.test/chart.png', set: Base, grid: {cellWidth: 9, cellHeight: 9, cols: 1, rows: 1}, sample: {x0: 0, y0: 0, x1: 1, y1: 1}, names: [Red]}]}\n",
         ["paints/makers/acme.yaml"] = "{name: Acme, maker: iron, boxesOf: [iron], arcturus: Acme, ranges: {Base: {type: Standard}}}\n",
         ["paints/makers/warhammer-colour.yaml"] = "{name: Warhammer Colour, maker: games-workshop, ranges: {Base: {type: Base}}}\n",
         ["paints/arcturus/Acme.md"] = "|Name|Code|Set|R|G|B|Hex|\n|---|---|---|---|---|---|---|\n|Red|A1|Base|255|0|0|`#FF0000`|\n",
