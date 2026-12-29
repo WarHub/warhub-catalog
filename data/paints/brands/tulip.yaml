@@ -741,6 +741,8 @@ paints:
       volumeMl: 118
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Glow Orange
     id: tulip/glow-orange-brush-on-fabric-paint
     category: paint
@@ -759,6 +761,8 @@ paints:
       volumeMl: 118
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Glow Pink
     id: tulip/glow-pink-brush-on-fabric-paint
     category: paint
@@ -777,6 +781,8 @@ paints:
       volumeMl: 118
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Glow Purple
     id: tulip/glow-purple-brush-on-fabric-paint
     category: paint
@@ -795,6 +801,8 @@ paints:
       volumeMl: 118
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Glow Yellow
     id: tulip/glow-yellow-brush-on-fabric-paint
     category: paint
@@ -813,6 +821,8 @@ paints:
       volumeMl: 118
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Golden Yellow
     id: tulip/golden-yellow
     category: paint
@@ -1160,6 +1170,8 @@ paints:
       volumeMl: 118
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Neon Blue
     id: tulip/neon-blue-brush-on-fabric-paint
     category: paint
@@ -1838,8 +1850,6 @@ paints:
       volumeMl: 59
       container: bottle
       type: Dye
-      effects:
-        - colour-shift
   - name: Lilac to Periwinkle
     id: tulip/lilac-to-periwinkle
     category: paint
@@ -1857,8 +1867,6 @@ paints:
       volumeMl: 59
       container: bottle
       type: Dye
-      effects:
-        - colour-shift
   - name: Mint to Sky
     id: tulip/mint-to-sky
     category: paint
@@ -1876,8 +1884,6 @@ paints:
       volumeMl: 59
       container: bottle
       type: Dye
-      effects:
-        - colour-shift
   - name: Pink to Lavender
     id: tulip/pink-to-lavender
     category: paint
@@ -1895,8 +1901,6 @@ paints:
       volumeMl: 59
       container: bottle
       type: Dye
-      effects:
-        - colour-shift
   - name: Lavender to Periwinkle
     id: tulip/lavender-to-periwinkle
     category: paint
@@ -1914,8 +1918,6 @@ paints:
       volumeMl: 15
       container: bottle
       type: Fabric
-      effects:
-        - colour-shift
   - name: Mint to Sea Green
     id: tulip/mint-to-sea-green
     category: paint
@@ -1933,11 +1935,6 @@ paints:
       volumeMl: 15
       container: bottle
       type: Fabric
-      effects:
-        - colour-shift
-      shiftColours:
-        - mint
-        - sea green
   - name: Neon Pink to Magenta
     id: tulip/neon-pink-to-magenta
     category: paint
@@ -1955,12 +1952,6 @@ paints:
       volumeMl: 15
       container: bottle
       type: Fabric
-      effects:
-        - colour-shift
-        - fluorescent
-      shiftColours:
-        - neon pink
-        - magenta
   - name: Neon Yellow to Lime
     id: tulip/neon-yellow-to-lime
     category: paint
@@ -1978,12 +1969,6 @@ paints:
       volumeMl: 15
       container: bottle
       type: Fabric
-      effects:
-        - colour-shift
-        - fluorescent
-      shiftColours:
-        - neon yellow
-        - lime
   - name: Orange to Red
     id: tulip/orange-to-red
     category: paint
@@ -2001,11 +1986,6 @@ paints:
       volumeMl: 15
       container: bottle
       type: Fabric
-      effects:
-        - colour-shift
-      shiftColours:
-        - orange
-        - red
   - name: Sky Blue to Purple
     id: tulip/sky-blue-to-purple
     category: paint
@@ -2023,11 +2003,6 @@ paints:
       volumeMl: 15
       container: bottle
       type: Fabric
-      effects:
-        - colour-shift
-      shiftColours:
-        - sky blue
-        - purple
   - name: Sky Blue to Teal
     id: tulip/sky-blue-to-teal
     category: paint
@@ -2045,11 +2020,6 @@ paints:
       volumeMl: 15
       container: bottle
       type: Fabric
-      effects:
-        - colour-shift
-      shiftColours:
-        - sky blue
-        - teal
   - name: Yellow to Tan
     id: tulip/yellow-to-tan
     category: paint
@@ -2067,8 +2037,6 @@ paints:
       volumeMl: 15
       container: bottle
       type: Fabric
-      effects:
-        - colour-shift
   - name: Aubergine
     id: tulip/aubergine
     category: paint
@@ -2331,6 +2299,8 @@ paints:
       hex: ''
       container: spray
       type: Fabric
+      effects:
+        - glow
   - name: Neon Blue
     id: tulip/neon-blue-colorshot-fabric-spray
     category: paint
@@ -6040,6 +6010,8 @@ paints:
       volumeMl: 37
       container: bottle
       type: Fabric
+      effects:
+        - glitter
   - name: Crystals Sunny Yellow
     id: tulip/crystals-sunny-yellow
     category: paint
@@ -6673,6 +6645,8 @@ paints:
       volumeMl: 118
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Glow Gray
     id: tulip/glow-gray
     category: paint
@@ -6691,6 +6665,8 @@ paints:
       volumeMl: 118
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Glow Green
     id: tulip/glow-green
     category: paint
@@ -6711,6 +6687,8 @@ paints:
       volumeMl: 118
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Glow Natural
     id: tulip/glow-natural
     category: paint
@@ -6729,6 +6707,8 @@ paints:
       volumeMl: 37
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Glow Orange
     id: tulip/glow-orange-puff-paint
     category: paint
@@ -6747,6 +6727,8 @@ paints:
       volumeMl: 37
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Glow Pink
     id: tulip/glow-pink-puff-paint
     category: paint
@@ -6765,6 +6747,8 @@ paints:
       volumeMl: 37
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Glow Purple
     id: tulip/glow-purple-puff-paint
     category: paint
@@ -6783,6 +6767,8 @@ paints:
       volumeMl: 37
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Glow Red
     id: tulip/glow-red
     category: paint
@@ -6801,6 +6787,8 @@ paints:
       volumeMl: 37
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Glow Yellow
     id: tulip/glow-yellow-puff-paint
     category: paint
@@ -6821,6 +6809,8 @@ paints:
       volumeMl: 118
       container: bottle
       type: Fabric
+      effects:
+        - glow
   - name: Iridescent Cloud
     id: tulip/iridescent-cloud
     category: paint
