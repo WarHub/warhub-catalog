@@ -69,7 +69,7 @@ public class GwOldPageTests
         "productFieldObject":{"dimension10":"GW: 40K - Orks|GW: 40K - Codexes","category":"GW: New|GW: 40K"},"gtmAttributes":{"type":"single product"}
         """, """99100000001 Codex: Orks £25.0 {"departments":["GW: New","GW: 40K"],"launchDate":"2017-09-22","shelves":["GW: 40K - Orks","GW: 40K - Codexes"],"soldAs":"single product"}""")]
     [InlineData("""
-        "skuId":"99100000001","productName":"","displayName":"Codex: Orks &amp; Goblins","price":"25.0","currencyCode":"EUR","launchDate":"","isExternalDigital":true,"isMadeToOrder":true,"productFieldObject":null,"gtmAttributes":{"type":"single product"}
+        "skuId":"99100000001","productName":"","displayName":"Codex: Orks &amp; Goblins","price":"25.0","currencyCode":"EUR","launchDate":"1/1/1975","isExternalDigital":true,"isMadeToOrder":true,"productFieldObject":null,"gtmAttributes":{"type":"single product"}
         """, """99100000001 Codex: Orks & Goblins £ {"madeToOrder":true,"soldAs":"external digital product"}""")]
     public void From_2017_the_smallest_object_around_the_mark_states_the_product(string fields, string expected) => Assert.Equal(expected, Read(Id + Detail(fields)));
 

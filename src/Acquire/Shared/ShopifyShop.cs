@@ -56,6 +56,9 @@ public sealed record ShopifyProduct
     /// <summary>When the shop last changed anything of it.</summary>
     [JsonPropertyName("updated_at")]
     public string UpdatedAt { get; init => field = value ?? ""; } = "";
+    /// <summary>When the shop put it on its pages, or put it back there. The day of its creation may be that of a draft.</summary>
+    [JsonPropertyName("published_at")]
+    public string? PublishedAt { get; init; }
     public IReadOnlyList<ShopifyVariant> Variants { get; init => field = value ?? []; } = [];
     public IReadOnlyList<ShopifyImage> Images { get; init => field = value ?? []; } = [];
 
@@ -63,6 +66,9 @@ public sealed record ShopifyProduct
     public ShopifyVariant? First => Variants.Count > 0 ? Variants[0] : null;
 
     public string? Sku => string.IsNullOrEmpty(First?.Sku) ? null : First.Sku;
+
+    /// <summary>In the shop's own time zone.</summary>
+    public string? ListedOn => PublishedAt is { Length: > 10 } ? PublishedAt[..10] : null;
 
     public string? Picture => Images.Count > 0 ? Images[0].Src : null;
 

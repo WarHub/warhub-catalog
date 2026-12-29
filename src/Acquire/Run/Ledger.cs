@@ -70,6 +70,8 @@ public static class Ledger
         PriceUsd = row.Prices.Usd,
         PriceEur = row.Prices.Eur,
         PriceCad = row.Prices.Cad,
+        PriceSince = before is null || row.Archived || row.Prices == default ? null
+            : row.Prices == new Prices(before.PriceGbp, before.PriceUsd, before.PriceEur, before.PriceCad) ? before.PriceSince : today,
         Archived = row.Archived,
         Hints = row.Hints,
         MissStreak = 0,

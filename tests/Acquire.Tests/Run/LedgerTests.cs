@@ -28,6 +28,21 @@ public class LedgerTests
     }
 
     [Theory]
+    [InlineData(5, null, 5, null)]
+    [InlineData(5, "2026-02-01", 5, "2026-02-01")]
+    [InlineData(5, "2026-02-01", 6, "2026-03-10")]
+    [InlineData(null, null, 6, "2026-03-10")]
+    [InlineData(5, "2026-02-01", null, null)]
+    public void A_price_keeps_its_day_until_it_changes(int? before, string? since, int? now, string? expected)
+    {
+        var stored = Stored("a") with { PriceGbp = before, PriceSince = since is null ? null : DateOnly.ParseExact(since, "O") };
+        Row row = new("a", "A") { Prices = new(Gbp: now) };
+        Assert.Equal(expected, Assert.Single(Fold(new([row], Full: true), stored).Rows).PriceSince?.ToString("O", null));
+        Assert.Null(Assert.Single(Fold(new([row], Full: true)).Rows).PriceSince); // since we know it
+        Assert.Null(Assert.Single(Fold(new([row with { Archived = true }], Full: true), stored).Rows).PriceSince); // the copy has a day of its own
+    }
+
+    [Theory]
     [InlineData(true, 1)]
     [InlineData(false, 0)]
     public void An_item_is_missed_when_the_whole_list_was_read_and_does_not_have_it(bool full, int missed)

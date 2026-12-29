@@ -56,7 +56,7 @@ public sealed record ProductOverrides
 public sealed class ProductOverride
 {
     // The fields that say what they rest on; a decided value rests on the decision.
-    private static readonly string[] WithBasis = ["category", "role", "gameSystems", "settings"];
+    private static readonly string[] WithBasis = ["status", "category", "role", "gameSystems", "settings"];
     private readonly JsonObject fields = [];
 
     /// <summary>Whether the field is settled here, also to have no value.</summary>

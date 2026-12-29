@@ -32,20 +32,30 @@ public sealed record Product
     public IReadOnlyList<string> Settings { get; init; } = [];
     public string? Category { get; init; }
     public Role? Role { get; init; }
-    /// <summary>What the four fields above rest on.</summary>
-    [JsonInclude]
-    public ProductBasis Basis { get; private init; } = new();
     public string? Packaging { get; init; }
     public int? Quantity { get; init; }
     public int? VolumeMl { get; init; }
     public int? WeightG { get; init; }
     public required Status Status { get; init; }
     public string? Availability { get; init; }
-    public required DateOnly FirstSeen { get; init; }
+    /// <summary>What status, category, role, games and settings rest on.</summary>
+    [JsonInclude]
+    public ProductBasis Basis { get; private init; } = new();
+    /// <summary>As the maker states it. A day in the future is one, too.</summary>
+    public DateOnly? ReleaseDate { get; init; }
+    /// <summary>Where the release date is not known: the first day on which someone is known to have listed it. It came out a few weeks later at most, or any time before.</summary>
+    public DateOnly? FirstListed { get; init; }
+    /// <summary>The last day on which someone is known to have sold it. Only of what nobody sells now.</summary>
+    public DateOnly? LastListed { get; init; }
+    /// <summary>As the maker states it.</summary>
+    public DateOnly? WithdrawnDate { get; init; }
+    /// <summary>What the maker asks for it, or asked last. A shop's price is none.</summary>
     public decimal? PriceGbp { get; init; }
     public decimal? PriceUsd { get; init; }
     public decimal? PriceEur { get; init; }
     public decimal? PriceCad { get; init; }
+    /// <summary>The first day on which the maker is known to have asked this price.</summary>
+    public DateOnly? PriceDate { get; init; }
     public string? Url { get; init; }
     public string? ImageUrl { get; init; }
     public IReadOnlyList<BoxItem> Contents { get; init; } = [];
@@ -53,6 +63,8 @@ public sealed record Product
     /// <summary>The keys of the rows it was made from, in the order of the alphabet.</summary>
     public required IReadOnlyList<string> Evidence { get; init; }
 
+    [JsonIgnore]
+    public Witness? StatusBasis { get => Basis.Status; init => Basis = Basis with { Status = value }; }
     [JsonIgnore]
     public Basis? GameSystemsBasis { get => Basis.GameSystems; init => Basis = Basis with { GameSystems = value }; }
     [JsonIgnore]
@@ -70,7 +82,7 @@ public sealed record Product
     public IEnumerable<string> Barcodes => Ean is null ? AdditionalEans : AdditionalEans.Prepend(Ean);
 }
 
-public sealed record ProductBasis(Basis? GameSystems = null, Basis? Settings = null, Basis? Category = null, Basis? Role = null);
+public sealed record ProductBasis(Witness? Status = null, Basis? Category = null, Basis? Role = null, Basis? GameSystems = null, Basis? Settings = null);
 
 /// <summary>One thing in a box, in the words of the box's source.</summary>
 public sealed record BoxItem : IJsonOnDeserialized

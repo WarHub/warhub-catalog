@@ -34,6 +34,22 @@ public enum Basis
 /// <summary>What its maker sells a paint for, where that is not models and miniatures.</summary>
 public enum MadeFor { Art, Craft, Fabric, Leather, Body, Print }
 
+/// <summary>Who tells whether a product is still sold.</summary>
+public enum Witness
+{
+    Override,
+    /// <summary>The maker sells it, or says that it does not any more.</summary>
+    Maker,
+    /// <summary>A shop sells it, and the maker's own does not say.</summary>
+    Retailer,
+    /// <summary>Nobody has it on sale who had it, or the maker has not.</summary>
+    Dropped,
+    /// <summary>It is known from archived pages alone.</summary>
+    Archive,
+    /// <summary>It is in a list of what exists, and nobody is known to sell it. Or a person saw it on a site that no source reads.</summary>
+    Unverified,
+}
+
 public enum EanConfidence { Confirmed, Provisional, Conflicted }
 
 /// <summary>How surely a colour was read. High: off an even surface. Medium: off a texture or a gradient, of which the middle colour was taken.</summary>

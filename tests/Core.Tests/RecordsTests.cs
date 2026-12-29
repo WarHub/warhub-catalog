@@ -353,10 +353,9 @@ public class RecordsTests
             name: m/1
             ean: '07'
             eanConfidence: confirmed
+            status: suspected-discontinued
             basis:
               category: paint-barcode
-            status: suspected-discontinued
-            firstSeen: '2026-01-01'
             priceGbp: 12.0
             evidence:
               - s:1

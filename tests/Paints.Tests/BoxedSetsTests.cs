@@ -105,7 +105,7 @@ public class BoxedSetsTests
 
     private static Product Box(string id, string items) => new()
     {
-        Id = id, Name = "Box of Inks", Status = Status.Current, FirstSeen = Yesterday, Evidence = [], Contents = Yaml.Parse<IReadOnlyList<BoxItem>>($"[{items}]", "contents"),
+        Id = id, Name = "Box of Inks", Status = Status.Current, Evidence = [], Contents = Yaml.Parse<IReadOnlyList<BoxItem>>($"[{items}]", "contents"),
     };
 
     private static IReadOnlyDictionary<string, BoxedSet> Run(Product[] boxes, Review? review = null, Paint? other = null) => BoxedSets.Run(

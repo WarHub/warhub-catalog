@@ -5,10 +5,12 @@ products:
     productCode: '60010101001'
     gameSystems: [horus-heresy]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2015-11-10'
+    lastListed: '2015-12-19'
     priceGbp: 95.0
+    priceDate: '2015-12-19'
     url: https://web.archive.org/web/20151110010714/http://www.games-workshop.com:80/en-GB/Horus-Heresy-Betrayal-at-Calth-ENG;jsessionid=D041F0C5E793A8EEE5097AA15AAB121E?
     evidence:
       - arc-gw-webstore:/en-GB/Horus-Heresy-Betrayal-at-Calth-ENG
@@ -19,10 +21,12 @@ products:
     productCode: '60010101002'
     gameSystems: [horus-heresy]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-11-14'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2016-10-27'
+    lastListed: '2016-10-27'
     priceGbp: 95.0
+    priceDate: '2016-10-27'
     url: https://web.archive.org/web/20161027000924/https://www.games-workshop.com/en-GB/Burning-of-Prospero-ENG
     evidence: [arc-gw-webstore:/en-GB/Burning-of-Prospero-ENG]
   - id: games-workshop/60010101003
@@ -33,10 +37,11 @@ products:
     gameSystems: [warhammer-40k]
     faction: black-templars
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-10-04'
+    withdrawnDate: '2022-01-10'
     evidence: [mfr-gw-trade:60010101003]
   - id: games-workshop/60010101004
     name: 'Space Marines: Strike Force Agastus ENG'
@@ -46,9 +51,10 @@ products:
     gameSystems: [warhammer-40k]
     faction: space-marines
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-02-20'
+    withdrawnDate: '2023-09-04'
     evidence: [mfr-gw-trade:60010101004]
   - id: games-workshop/60010101006
     name: Dark Angels Army Set (English)
@@ -58,10 +64,11 @@ products:
     gameSystems: [warhammer-40k]
     faction: dark-angels
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2024-01-15'
+    withdrawnDate: '2024-02-05'
     evidence: [mfr-gw-trade:60010101006]
   - id: games-workshop/60010101007
     name: Blood Angels Army Set (English)
@@ -71,10 +78,11 @@ products:
     gameSystems: [warhammer-40k]
     faction: blood-angels
     category: miniatures
-    basis: {gameSystems: classified, category: code}
     packaging: set
-    status: current
-    firstSeen: '2026-07-13'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, gameSystems: classified}
+    firstListed: '2024-08-19'
+    lastListed: '2024-12-04'
     url: https://web.archive.org/web/20241204214148/https://tistaminis.com/products/blood-angels-army-set
     evidence: [arc-tistaminis:/products/blood-angels-army-set, mfr-gw-trade:60010101007]
   - id: games-workshop/60010101008
@@ -85,12 +93,12 @@ products:
     gameSystems: [warhammer-40k]
     faction: space-wolves
     category: miniatures
-    basis: {gameSystems: mapped, category: code}
     packaging: set
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceEur: 156.1
+    basis: {status: maker, category: code, gameSystems: mapped}
+    firstListed: '2025-05-16'
+    withdrawnDate: '2025-07-07'
     url: https://www.radaddel.de/space-wolves-army-set-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/132016-space-wolves-army-set-englisch-60010101008-1.webp?v=1781224812
     evidence: [mfr-gw-trade:60010101008, ret-radaddel:/space-wolves-army-set-englisch, ret-radaddel:space-wolves-army-set-englisch]
@@ -102,10 +110,10 @@ products:
     gameSystems: [warhammer-40k]
     faction: chaos-knights
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
-    status: current
-    firstSeen: '2026-07-23'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, gameSystems: code}
+    firstListed: '2022-05-02'
     evidence: [mfr-gw-trade:60010102001]
   - id: games-workshop/60010102002
     name: Emperor's Children Army Set (English)
@@ -115,12 +123,12 @@ products:
     gameSystems: [warhammer-40k]
     faction: emperors-children
     category: miniatures
-    basis: {gameSystems: mapped, category: code}
     packaging: set
     status: discontinued
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceCad: 399.99
+    basis: {status: maker, category: code, gameSystems: mapped}
+    firstListed: '2025-02-24'
+    withdrawnDate: '2025-04-14'
     url: https://tistaminis.com/products/emperors-children-army-set-english-pre-order
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2025_02_60010102002_ENGChampionsofSlaaneshEmperorsChildrenArmySet21.jpg?v=1760423992
     evidence: [mfr-gw-trade:60010102002, ret-tistaminis:emperors-children-army-set-english-pre-order]
@@ -132,10 +140,11 @@ products:
     gameSystems: [warhammer-40k]
     faction: orks
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-07-12'
+    withdrawnDate: '2021-09-13'
     evidence: [mfr-gw-trade:60010103001]
   - id: games-workshop/60010105001
     name: Astra Militarum Army Set (English)
@@ -145,10 +154,11 @@ products:
     gameSystems: [warhammer-40k]
     faction: astra-militarum
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-11-07'
+    withdrawnDate: '2023-04-03'
     evidence: [mfr-gw-trade:60010105001]
   - id: games-workshop/60010105002
     name: 'A/M: Death Korps of Krieg Army Set (ENG)'
@@ -158,12 +168,12 @@ products:
     gameSystems: [warhammer-40k]
     faction: astra-militarum
     category: miniatures
-    basis: {gameSystems: mapped, category: code}
     packaging: set
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceCad: 375.0
+    basis: {status: maker, category: code, gameSystems: mapped}
+    firstListed: '2025-01-06'
+    withdrawnDate: '2025-02-24'
     url: https://tistaminis.com/products/astra-millitarum-death-korps-of-krieg-army-set-pre-order
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2025_01_60010105002_AMDKoKArmySet26.jpg?v=1760406997
     evidence:
@@ -176,11 +186,12 @@ products:
     gameSystems: [warhammer-40k]
     faction: adepta-sororitas
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2019-11-29'
     priceGbp: 125.0
+    priceDate: '2019-11-16'
     url: https://web.archive.org/web/20191116100000/https://www.games-workshop.com/en-GB/Adepta-Sororitas-Sisters-Of-Battle-EN-2019
     evidence: [arc-gw-webstore:/en-GB/Adepta-Sororitas-Sisters-Of-Battle-EN-2019]
   - id: games-workshop/60010113001
@@ -191,12 +202,12 @@ products:
     gameSystems: [warhammer-40k]
     faction: tau-empire
     category: miniatures
-    basis: {gameSystems: mapped, category: code}
     packaging: set
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceCad: 238.0
+    basis: {status: maker, category: code, gameSystems: mapped}
+    firstListed: '2024-03-11'
+    withdrawnDate: '2024-06-03'
     url: https://tistaminis.com/products/tau-empire-army-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2024_03_60010113001_ENGKrootHuntingPack2_1.jpg?v=1760312693
     evidence: [mfr-gw-trade:60010113001, ret-tistaminis:tau-empire-army-set]
@@ -208,12 +219,12 @@ products:
     gameSystems: [warhammer-40k]
     faction: leagues-of-votann
     category: miniatures
-    basis: {gameSystems: classified, category: code}
     packaging: set
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceCad: 275.0
+    basis: {status: maker, category: code, gameSystems: classified}
+    firstListed: '2022-09-12'
+    withdrawnDate: '2022-12-12'
     url: https://tistaminis.com/products/leagues-of-votann-army-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/products/57_e3ef18ef-c03b-40c4-a1d1-9fd99052684d.jpg?v=1760137223
     evidence: [mfr-gw-trade:60010118001, ret-tistaminis:leagues-of-votann-army-set]
@@ -222,10 +233,12 @@ products:
     productCode: '60010199007'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-04-14'
+    lastListed: '2014-04-14'
     priceGbp: 61.5
+    priceDate: '2014-04-14'
     url: https://web.archive.org/web/20140414034521/http://www.games-workshop.com:80/en-GB/Warhammer-40k-Dark-Vengeance
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40k-Dark-Vengeance]
   - id: games-workshop/60010199008
@@ -233,10 +246,12 @@ products:
     productCode: '60010199008'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-12'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-07-23'
+    lastListed: '2014-07-23'
     priceGbp: 65.0
+    priceDate: '2014-07-23'
     url: https://web.archive.org/web/20140723224409/http://www.games-workshop.com:80/en-GB/Dark-Vengeance-EN
     evidence: [arc-gw-webstore:/en-GB/Dark-Vengeance-EN]
   - id: games-workshop/60010199009
@@ -244,10 +259,12 @@ products:
     productCode: '60010199009'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-07-24'
+    lastListed: '2014-07-24'
     priceGbp: 75.0
+    priceDate: '2014-07-24'
     url: https://web.archive.org/web/20140724005507/http://www.games-workshop.com:80/en-GB/Sanctus-Reach-Stormclaw-EN;jsessionid=C24DBDB0B6C6CF24AAF00705D8FAE547?
     evidence: [arc-gw-webstore:/en-GB/Sanctus-Reach-Stormclaw-EN]
   - id: games-workshop/60010199010
@@ -255,10 +272,12 @@ products:
     productCode: '60010199010'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2015-01-21'
+    lastListed: '2015-01-21'
     priceGbp: 75.0
+    priceDate: '2015-01-21'
     url: https://web.archive.org/web/20150121040126/http://www.games-workshop.com:80/en-GB/Shield-of-Baal-Deathstorm-English;jsessionid=EA0EE48B0D2D3373579C3452826B7D0B?
     evidence: [arc-gw-webstore:/en-GB/Shield-of-Baal-Deathstorm-English]
   - id: games-workshop/60010199012
@@ -266,10 +285,12 @@ products:
     productCode: '60010199012'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2016-06-27'
+    lastListed: '2016-06-27'
     priceGbp: 60.0
+    priceDate: '2016-06-27'
     url: https://web.archive.org/web/20160627232110/https://www.games-workshop.com/en-GB/Stormcloud-Attack-The-Ancient-and-The-Greater-Good-ENG
     evidence: [arc-gw-webstore:/en-GB/Stormcloud-Attack-The-Ancient-and-The-Greater-Good-ENG]
   - id: games-workshop/60010199013
@@ -277,10 +298,12 @@ products:
     productCode: '60010199013'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2016-06-27'
+    lastListed: '2016-06-27'
     priceGbp: 60.0
+    priceDate: '2016-06-27'
     url: https://web.archive.org/web/20160627232600/https://www.games-workshop.com/en-GB/Stormcloud-Attack-The-Eldritch-and-The-Beast-ENG
     evidence: [arc-gw-webstore:/en-GB/Stormcloud-Attack-The-Eldritch-and-The-Beast-ENG]
   - id: games-workshop/60010199014
@@ -288,10 +311,12 @@ products:
     productCode: '60010199014'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2016-06-27'
+    lastListed: '2016-06-27'
     priceGbp: 60.0
+    priceDate: '2016-06-27'
     url: https://web.archive.org/web/20160627232302/https://www.games-workshop.com/en-GB/Stormcloud-Attack-Faith-and-Heresy-ENG
     evidence: [arc-gw-webstore:/en-GB/Stormcloud-Attack-Faith-and-Heresy-ENG]
   - id: games-workshop/60010199015
@@ -299,10 +324,12 @@ products:
     productCode: '60010199015'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2017-06-17'
+    lastListed: '2019-09-21'
     priceGbp: 95.0
+    priceDate: '2019-09-21'
     url: https://web.archive.org/web/20190921050439/https://www.games-workshop.com/en-GB/Warhammer-40000-dark-imperium-eng-2017?_requestid=897904
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-dark-imperium-eng-2017]
   - id: games-workshop/60010199016
@@ -310,10 +337,12 @@ products:
     productCode: '60010199016'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2017-03-24'
+    lastListed: '2017-03-24'
     priceGbp: 95.0
+    priceDate: '2017-03-24'
     url: https://web.archive.org/web/20170324194231/https://www.games-workshop.com/en-GB/Talons-of-the-Emperor-ENG
     evidence: [arc-gw-webstore:/en-GB/Talons-of-the-Emperor-ENG]
   - id: games-workshop/60010199019
@@ -321,10 +350,11 @@ products:
     productCode: '60010199019'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2018-03-24'
     priceGbp: 95.0
+    priceDate: '2018-03-23'
     url: https://web.archive.org/web/20180323185000/https://www.games-workshop.com/en-GB/Warhammer-40000-Forgebane-2018-ENG
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Forgebane-2018-ENG]
   - id: games-workshop/60010199020
@@ -332,11 +362,13 @@ products:
     productCode: '60010199020'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2018-08-23'
+    lastListed: '2018-11-29'
     priceGbp: 90.0
+    priceDate: '2018-11-29'
     url: https://web.archive.org/web/20181129205226/https://www.games-workshop.com/en-GB/Warhammer-40000-Tooth-Claw-2018-eng
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Tooth-Claw-2018-eng]
   - id: games-workshop/60010199021
@@ -344,10 +376,12 @@ products:
     productCode: '60010199021'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2018-10-05'
+    lastListed: '2018-11-29'
     priceGbp: 90.0
+    priceDate: '2018-11-29'
     url: https://web.archive.org/web/20181129185134/https://www.games-workshop.com/en-GB/Warhammer-40000-Wake-The-Dead-2018-eng?utm_source=Warhammer+Community&utm_medium=Post&utm_content=Vigilus10121112018
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Wake-The-Dead-2018-eng]
   - id: games-workshop/60010199022
@@ -355,10 +389,12 @@ products:
     productCode: '60010199022'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2019-01-17'
+    lastListed: '2019-09-21'
     priceGbp: 60.0
+    priceDate: '2019-09-21'
     url: https://web.archive.org/web/20190921045320/https://www.games-workshop.com/en-GB/Urban-Conquest-Eng-2019
     evidence: [arc-gw-webstore:/en-GB/Urban-Conquest-Eng-2019]
   - id: games-workshop/60010199023
@@ -366,10 +402,12 @@ products:
     productCode: '60010199023'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2019-03-14'
+    lastListed: '2019-04-04'
     priceGbp: 105.0
+    priceDate: '2019-04-04'
     url: https://web.archive.org/web/20190404023341/https://www.games-workshop.com/en-GB/Shadowspear-EN-2019?utm_source=Warhammer+Community&utm_medium=Post&utm_content=PrePreview24032019
     evidence: [arc-gw-webstore:/en-GB/Shadowspear-EN-2019]
   - id: games-workshop/60010199024
@@ -377,10 +415,11 @@ products:
     productCode: '60010199024'
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2019-02-02'
     priceGbp: 55.0
+    priceDate: '2019-02-01'
     url: https://web.archive.org/web/20190201123000/https://www.games-workshop.com/en-GB/Kill-Team-Arena-2019-eng
     evidence: [arc-gw-webstore:/en-GB/Kill-Team-Arena-2019-eng]
   - id: games-workshop/60010199025
@@ -390,19 +429,21 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-08-02'
+    withdrawnDate: '2021-09-27'
     evidence: [mfr-gw-trade:60010199025]
   - id: games-workshop/60010199026
     name: Blood of the Phoenix
     productCode: '60010199026'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2019-10-19'
     priceGbp: 140.0
+    priceDate: '2019-10-18'
     url: https://web.archive.org/web/20191018220000/https://www.games-workshop.com/en-GB/Blood-Of-The-Phoenix-EN-2019
     evidence: [arc-gw-webstore:/en-GB/Blood-Of-The-Phoenix-EN-2019]
   - id: games-workshop/60010199027
@@ -412,10 +453,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2019-08-31'
+    withdrawnDate: '2021-03-22'
     priceGbp: 95.0
+    priceDate: '2019-08-29'
     url: https://web.archive.org/web/20190829015000/https://www.games-workshop.com/en-GB/Warhammer-40000-Kill-Team-EN-2019
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Kill-Team-EN-2019, mfr-gw-trade:60010199027]
   - id: games-workshop/60010199029
@@ -425,9 +468,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    withdrawnDate: '2020-09-21'
     evidence: [mfr-gw-trade:60010199029]
   - id: games-workshop/60010199031
     name: Warhammer 40000 Elite Edition (English)
@@ -436,9 +479,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    withdrawnDate: '2023-06-26'
     evidence: [mfr-gw-trade:60010199031]
   - id: games-workshop/60010199032
     name: 'Warhammer 40000: Recruit (English)'
@@ -447,9 +490,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    withdrawnDate: '2023-06-26'
     evidence: [mfr-gw-trade:60010199032]
   - id: games-workshop/60010199034
     name: Warhammer 40000 Command Edition (ENG)
@@ -458,9 +501,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    withdrawnDate: '2023-06-26'
     evidence: [mfr-gw-trade:60010199034]
   - id: games-workshop/60010199035
     name: 'Kill Team: Pariah Nexus (English)'
@@ -469,9 +512,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
-    status: current
-    firstSeen: '2026-07-23'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, gameSystems: code}
+    firstListed: '2021-02-15'
     evidence: [mfr-gw-trade:60010199035]
   - id: games-workshop/60010199036
     name: 'Warhammer 40000: Piety and Pain (ENG)'
@@ -480,9 +523,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-03-15'
+    withdrawnDate: '2021-05-10'
     evidence: [mfr-gw-trade:60010199036]
   - id: games-workshop/60010199037
     name: 'Kill Team: Octarius (English)'
@@ -491,9 +535,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
-    status: current
-    firstSeen: '2026-07-23'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, gameSystems: code}
+    firstListed: '2021-08-09'
     evidence: [mfr-gw-trade:60010199037]
   - id: games-workshop/60010199038
     name: 'Warhammer 40000: Indomitus (ENG-MTO)'
@@ -502,9 +546,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    withdrawnDate: '2021-01-11'
     evidence: [mfr-gw-trade:60010199038]
   - id: games-workshop/60010199040
     name: 'Kill Team: Chalnath (English)'
@@ -513,9 +557,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-10-25'
+    withdrawnDate: '2022-01-24'
     evidence: [mfr-gw-trade:60010199040]
   - id: games-workshop/60010199041
     name: 'WH40k Kill Team: Starter Set (English)'
@@ -524,9 +569,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-01-17'
+    withdrawnDate: '2024-09-23'
     evidence: [mfr-gw-trade:60010199041]
   - id: games-workshop/60010199042
     name: 'Warhammer 40000: Shadow Throne (ENG)'
@@ -535,9 +581,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-12-06'
+    withdrawnDate: '2022-02-07'
     evidence: [mfr-gw-trade:60010199042]
   - id: games-workshop/60010199043
     name: 'Warhammer 40000: Eldritch Omens (ENG)'
@@ -546,9 +593,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-01-31'
+    withdrawnDate: '2022-03-21'
     evidence: [mfr-gw-trade:60010199043]
   - id: games-workshop/60010199044
     name: 'Kill Team: Nachmund (English)'
@@ -557,9 +605,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-03-07'
+    withdrawnDate: '2022-05-23'
     evidence: [mfr-gw-trade:60010199044]
   - id: games-workshop/60010199045
     name: 'Kill Team: Moroch (English)'
@@ -568,9 +617,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-05-23'
+    withdrawnDate: '2022-10-03'
     evidence: [mfr-gw-trade:60010199045]
   - id: games-workshop/60010199046
     name: 'Kill Team: Into the Dark (English)'
@@ -579,9 +629,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-08-29'
+    withdrawnDate: '2022-12-12'
     evidence: [mfr-gw-trade:60010199046]
   - id: games-workshop/60010199049
     name: 'Kill Team: Shadowvaults (ENG)'
@@ -590,9 +641,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-10-10'
+    withdrawnDate: '2023-03-06'
     evidence: [mfr-gw-trade:60010199049]
   - id: games-workshop/60010199050
     name: 'Kill Team: Soulshackle (English)'
@@ -601,9 +653,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-02-06'
+    withdrawnDate: '2023-02-27'
     evidence: [mfr-gw-trade:60010199050]
   - id: games-workshop/60010199051
     name: Wrath of the Soulforge King (ENG)
@@ -612,9 +665,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-03-06'
+    withdrawnDate: '2023-07-03'
     evidence: [mfr-gw-trade:60010199051]
   - id: games-workshop/60010199055
     name: 'Kill Team: Gallowfall (ENG)'
@@ -623,9 +677,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-05-01'
+    withdrawnDate: '2023-08-07'
     evidence: [mfr-gw-trade:60010199055]
   - id: games-workshop/60010199056
     name: 'Kill Team: Ashes of Faith (ENG)'
@@ -634,9 +689,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-05-15'
+    withdrawnDate: '2023-07-31'
     evidence: [mfr-gw-trade:60010199056]
   - id: games-workshop/60010199057
     name: 'Warhammer 40000: Leviathan (English)'
@@ -645,11 +701,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceCad: 450.0
+    basis: {status: retailer, category: code, gameSystems: code}
+    firstListed: '2023-06-05'
     url: https://tistaminis.com/products/warhammer-40000-leviathan
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2023_06_TR-40-01-60010199057-Warhammer40000Leviathan.jpg?v=1760242477
     evidence: [mfr-gw-trade:60010199057, ret-tistaminis:warhammer-40000-leviathan]
@@ -660,11 +715,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceCad: 114.75
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-07-10'
+    withdrawnDate: '2026-05-29'
     url: https://www.gamenerdz.com/warhammer-40k-starter-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2023_07_60010199058_ENGWH40kStarterSet2_1.jpg?v=1760249642
     evidence:
@@ -679,13 +734,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
     status: discontinued
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceEur: 46.75
-    priceCad: 70.55
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-07-10'
+    withdrawnDate: '2026-07-03'
     url: https://www.gamenerdz.com/warhammer-40k-introductory-set
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135798-warhammer-40_000-introductory-set-englisch-60010199079-1.webp?v=1785550482
     evidence:
@@ -702,9 +756,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: classified, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, gameSystems: classified}
+    withdrawnDate: '2024-05-06'
     url: https://www.gamenerdz.com/warhammer-40k-darktide-the-miniatures-game
     evidence: [mfr-gw-trade:60010199063, ret-gamenerdz:/warhammer-40k-darktide-the-miniatures-game]
   - id: games-workshop/60010199064
@@ -714,9 +768,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-12-11'
+    withdrawnDate: '2024-03-04'
     evidence: [mfr-gw-trade:60010199064]
   - id: games-workshop/60010199066
     name: 'Kill Team: Termination (English)'
@@ -725,9 +780,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2024-05-27'
+    withdrawnDate: '2024-07-01'
     evidence: [mfr-gw-trade:60010199066]
   - id: games-workshop/60010199067
     name: 'Warhammer 40.000: Ultimate Starter Set (English)'
@@ -736,12 +792,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceEur: 143.2
-    priceCad: 225.25
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-07-10'
+    withdrawnDate: '2026-05-29'
     url: https://www.gamenerdz.com/warhammer-40k-ultimate-starter-set
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126285-warhammer-40_000-ultimate-starter-set-englisch-60010199067-1.webp?v=1781226298
     evidence:
@@ -757,9 +812,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
-    status: current
-    firstSeen: '2026-07-23'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, gameSystems: code}
+    firstListed: '2024-04-01'
     evidence: [mfr-gw-trade:60010199068]
   - id: games-workshop/60010199070
     name: 'Kill Team: Hivestorm (English)'
@@ -768,11 +823,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: override, category: code}
     status: current
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceCad: 240.0
+    basis: {status: retailer, category: code, gameSystems: override}
+    firstListed: '2024-09-16'
     url: https://tistaminis.com/products/kill-team-hivestorm
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2024_09_60010199070_KTHivestorm31.jpg?v=1760384988
     evidence: [mfr-gw-trade:60010199070, ret-tistaminis:kill-team-hivestorm]
@@ -783,13 +837,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 59.07
-    priceEur: 93.0
-    priceCad: 121.55
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    firstListed: '2024-10-21'
     url: https://www.gamenerdz.com/warhammer-40k-kill-team-starter-set-kt24
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2024_10_60010199071_ENGKTStarterSet26.jpg?v=1729857522
     evidence:
@@ -806,9 +857,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2024-12-02'
+    withdrawnDate: '2025-03-10'
     evidence: [mfr-gw-trade:60010199072]
   - id: games-workshop/60010199073
     name: 'Kill Team: Blood & Zeal (English)'
@@ -817,9 +869,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2025-03-17'
+    withdrawnDate: '2025-05-16'
     evidence: [mfr-gw-trade:60010199073]
   - id: games-workshop/60010199074
     name: 'Kill Team: Typhon (English)'
@@ -828,9 +881,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
-    status: current
-    firstSeen: '2026-07-23'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, gameSystems: code}
+    firstListed: '2025-06-09'
     evidence: [mfr-gw-trade:60010199074]
   - id: games-workshop/60010199075
     name: 'Kill Team: Tomb World (English)'
@@ -839,9 +892,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2025-08-25'
+    withdrawnDate: '2025-09-29'
     evidence: [mfr-gw-trade:60010199075]
   - id: games-workshop/60010199076
     name: 'Kill Team: Dead Silence (English)'
@@ -850,9 +904,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2025-11-03'
+    withdrawnDate: '2025-11-24'
     evidence: [mfr-gw-trade:60010199076]
   - id: games-workshop/60010199077
     name: 'Kill Team: Shadowhunt (English)'
@@ -861,9 +916,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2026-01-19'
+    withdrawnDate: '2026-03-16'
     url: https://www.radaddel.de/kill-team-shadowhunt-englisch
     evidence: [mfr-gw-trade:60010199077, ret-radaddel:/kill-team-shadowhunt-englisch]
   - id: games-workshop/60010199078
@@ -873,11 +929,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceCad: 325.0
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2026-05-01'
+    withdrawnDate: '2026-06-26'
     url: https://www.gamenerdz.com/warhammer-40k-kill-team-terror-on-devlan
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_05_60010199078_engKTTerrorOnDevlan01.jpg?v=1778278881
     evidence:
@@ -892,13 +948,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 39.95
-    priceEur: 64.0
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    releaseDate: '2026-07-25'
     url: https://www.goblingaming.co.uk/products/warhammer-40000-introductory-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/BSF-6001019907940-04Warhammer40000IntroductorySet-ENG.jpg?v=1783699965
     evidence:
@@ -914,14 +968,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: mapped}
     packaging: set
     status: discontinued
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 185.0
-    priceEur: 240.0
-    priceCad: 306.0
+    basis: {status: maker, category: mapped, gameSystems: code}
+    firstListed: '2026-05-29'
+    withdrawnDate: '2026-07-03'
     url: https://www.gamenerdz.com/warhammer-40k-armageddon-11th-edition-box-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_06_60010199080_ArmageddonCoreGame01.jpg?v=1780648124
     evidence:
@@ -938,14 +990,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 131.75
-    priceEur: 206.0
-    priceCad: 263.5
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    releaseDate: '2026-07-25'
     url: https://www.gamenerdz.com/warhammer-40k-starter-set-2026
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/EB200b-6001019908240-05Warhammer40000StarterSet-ENG.jpg?v=1783699976
     evidence:
@@ -962,12 +1011,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: mapped, category: code}
     packaging: set
     status: current
     availability: out_of_stock
-    firstSeen: '2026-12-16'
-    priceEur: 190.0
+    basis: {status: maker, category: code, gameSystems: mapped}
+    releaseDate: '2026-12-19'
     url: https://www.gamenerdz.com/warhammer-40k-kill-team-armageddon
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/kill-team-armageddon-englisch-games-workshop-radaddel.webp?v=1796433751
     evidence:
@@ -982,12 +1030,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     status: current
     availability: in_stock
-    firstSeen: '2026-08-21'
-    priceGbp: 98.0
-    priceEur: 110.6
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    releaseDate: '2026-08-08'
     url: https://www.gamenerdz.com/warhammer-40k-kill-team-exodite
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/60010199084_ENGExoditeCoreGame1.jpg?v=1784922105
     evidence:
@@ -1003,10 +1049,11 @@ products:
     gameSystems: [age-of-sigmar]
     faction: slaves-to-darkness
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-10-31'
+    withdrawnDate: '2023-01-30'
     evidence: [mfr-gw-trade:60010201001]
   - id: games-workshop/60010201002
     name: Slaves to Darkness Darkoath Army Set ENG
@@ -1016,12 +1063,12 @@ products:
     gameSystems: [age-of-sigmar]
     faction: slaves-to-darkness
     category: miniatures
-    basis: {gameSystems: mapped, category: code}
     packaging: set
     status: discontinued
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceCad: 212.5
+    basis: {status: maker, category: code, gameSystems: mapped}
+    firstListed: '2024-04-15'
+    withdrawnDate: '2024-08-12'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-slaves-to-darkness-darkoath-army-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2024_04_TR-83-92-60010201002-SlavestoDarknessDarkoathArmySet.jpg?v=1760328851
     evidence:
@@ -1036,12 +1083,12 @@ products:
     gameSystems: [age-of-sigmar]
     faction: cities-of-sigmar
     category: miniatures
-    basis: {gameSystems: classified, category: mapped}
     packaging: set
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceCad: 235.0
+    basis: {status: maker, category: mapped, gameSystems: classified}
+    firstListed: '2023-08-21'
+    withdrawnDate: '2024-04-15'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-cities-of-sigmar
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2023_08_60010202001_AoSCoSigmar2.jpg?v=1760259541
     evidence:
@@ -1056,13 +1103,11 @@ products:
     gameSystems: [age-of-sigmar]
     faction: khazalite-holds
     category: miniatures
-    basis: {gameSystems: mapped, category: code}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-12-16'
-    priceEur: 160.0
-    priceCad: 212.5
+    basis: {status: maker, category: code, gameSystems: mapped}
+    releaseDate: '2026-10-31'
     url: https://radaddel.de/products/khazalite-holds-army-set-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/khazalite-holds-army-set-englisch-games-workshop-radaddel.webp?v=1792199169
     evidence:
@@ -1077,10 +1122,11 @@ products:
     gameSystems: [age-of-sigmar]
     faction: flesh-eater-courts
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-11-27'
+    withdrawnDate: '2024-04-15'
     evidence: [mfr-gw-trade:60010207002]
   - id: games-workshop/60010207003
     name: 'S/Gravelords: Deathrattle Army Set (ENG)'
@@ -1090,10 +1136,10 @@ products:
     gameSystems: [age-of-sigmar]
     faction: grand-alliance-death
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
-    status: current
-    firstSeen: '2026-07-23'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, gameSystems: code}
+    firstListed: '2025-03-31'
     evidence: [mfr-gw-trade:60010207003]
   - id: games-workshop/60010208001
     name: Seraphon Army Set (English)
@@ -1103,10 +1149,11 @@ products:
     gameSystems: [age-of-sigmar]
     faction: seraphon
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-04-17'
+    withdrawnDate: '2023-06-26'
     evidence: [mfr-gw-trade:60010208001]
   - id: games-workshop/60010209002
     name: 'Gloomspite Gitz: Gitmob Army Set (ENG)'
@@ -1116,12 +1163,11 @@ products:
     gameSystems: [age-of-sigmar]
     faction: gloomspite-gitz
     category: miniatures
-    basis: {gameSystems: mapped, category: code}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceCad: 238.0
+    basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2025-01-27'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-gloomspite-gitz-gitmob-army-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2025_01_60010209002_GGGitmobArmySet14.jpg?v=1760416018
     evidence:
@@ -1136,9 +1182,9 @@ products:
     gameSystems: [age-of-sigmar]
     faction: lumineth-realm-lords
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    withdrawnDate: '2020-09-07'
     evidence: [mfr-gw-trade:60010210001]
   - id: games-workshop/60010211001
     name: Helsmiths of Hashut Army Set (ENG)
@@ -1148,10 +1194,10 @@ products:
     gameSystems: [age-of-sigmar]
     faction: helsmiths-of-hashut
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
-    status: current
-    firstSeen: '2026-07-23'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, gameSystems: code}
+    firstListed: '2025-09-08'
     evidence: [mfr-gw-trade:60010211001]
   - id: games-workshop/60010213001
     name: Ogor Mawtribes Army Set (English)
@@ -1161,14 +1207,11 @@ products:
     gameSystems: [age-of-sigmar]
     faction: ogor-mawtribes
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-08-21'
-    priceGbp: 136.0
-    priceEur: 212.0
-    priceCad: 283.5
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    firstListed: '2026-07-10'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-ogor-mawtribes-army-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_07_60010213001_engOgorMawtribes01.jpg?v=1784279612
     evidence:
@@ -1185,12 +1228,11 @@ products:
     gameSystems: [age-of-sigmar]
     faction: sons-of-behemat
     category: miniatures
-    basis: {gameSystems: mapped, category: code}
     packaging: set
     status: current
     availability: out_of_stock
-    firstSeen: '2026-09-30'
-    priceCad: 318.75
+    basis: {status: maker, category: code, gameSystems: mapped}
+    releaseDate: '2026-09-26'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-sons-of-behemat-brawlers-of-behemat
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_09_60010231001_ENGSonsOfBehematBrawlersOfBehemat01.jpg?v=1789177256
     evidence:
@@ -1202,10 +1244,12 @@ products:
     productCode: '60010299005'
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-04-13'
+    lastListed: '2014-04-13'
     priceGbp: 61.5
+    priceDate: '2014-04-13'
     url: https://web.archive.org/web/20140413010620/http://www.games-workshop.com:80/en-GB/The-Island-of-Blood-UK
     evidence: [arc-gw-webstore:/en-GB/The-Island-of-Blood-UK]
   - id: games-workshop/60010299006
@@ -1213,10 +1257,12 @@ products:
     productCode: '60010299006'
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2015-07-06'
+    lastListed: '2015-07-06'
     priceGbp: 75.0
+    priceDate: '2015-07-06'
     url: https://web.archive.org/web/20150706222448/http://www.games-workshop.com:80/en-GB/Age-Sigmar-Box-ENG
     evidence: [arc-gw-webstore:/en-GB/Age-Sigmar-Box-ENG]
   - id: games-workshop/60010299007
@@ -1224,10 +1270,12 @@ products:
     productCode: '60010299007'
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2016-07-22'
+    lastListed: '2016-07-22'
     priceGbp: 20.0
+    priceDate: '2016-07-22'
     url: https://web.archive.org/web/20160722232317/https://www.games-workshop.com/en-GB/Storm-of-Sigmar-ENG
     evidence: [arc-gw-webstore:/en-GB/Storm-of-Sigmar-ENG]
   - id: games-workshop/60010299009
@@ -1235,10 +1283,12 @@ products:
     productCode: '60010299009'
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2016-12-12'
+    lastListed: '2016-12-12'
     priceGbp: 50.0
+    priceDate: '2016-12-12'
     url: https://web.archive.org/web/20161212055522/https://www.games-workshop.com/en-GB/Age-of-Sigmar-Spire-of-Dawn-ENG
     evidence: [arc-gw-webstore:/en-GB/Age-of-Sigmar-Spire-of-Dawn-ENG]
   - id: games-workshop/60010299013
@@ -1248,10 +1298,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2018-06-30'
+    withdrawnDate: '2021-06-14'
     priceGbp: 95.0
+    priceDate: '2018-06-29'
     url: https://web.archive.org/web/20180629210400/https://www.games-workshop.com/en-GB/Age-Of-Sigmar-Soul-Wars-2018-eng
     evidence: [arc-gw-webstore:/en-GB/Age-Of-Sigmar-Soul-Wars-2018-eng, mfr-gw-trade:60010299013]
   - id: games-workshop/60010299014
@@ -1261,10 +1313,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2018-07-21'
+    withdrawnDate: '2021-07-19'
     priceGbp: 25.0
+    priceDate: '2018-07-20'
     url: https://web.archive.org/web/20180720072400/https://www.games-workshop.com/en-GB/Age-Of-Sigmar-Storm-Strike-2018-eng
     evidence: [arc-gw-webstore:/en-GB/Age-Of-Sigmar-Storm-Strike-2018-eng, mfr-gw-trade:60010299014]
   - id: games-workshop/60010299015
@@ -1275,10 +1329,12 @@ products:
     supersededBy: games-workshop/60010299028
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2018-07-21'
+    withdrawnDate: '2021-07-19'
     priceGbp: 50.0
+    priceDate: '2018-07-20'
     url: https://web.archive.org/web/20180720215000/https://www.games-workshop.com/en-GB/Age-Of-Sigmar-Tempest-Of-Souls-2018-eng
     evidence: [arc-gw-webstore:/en-GB/Age-Of-Sigmar-Tempest-Of-Souls-2018-eng, mfr-gw-trade:60010299015]
   - id: games-workshop/60010299016
@@ -1286,10 +1342,11 @@ products:
     productCode: '60010299016'
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2019-02-16'
     priceGbp: 95.0
+    priceDate: '2019-02-15'
     url: https://web.archive.org/web/20190215150004/https://www.games-workshop.com/en-GB/Age-of-Sigmar-Carrion-Empire-2019-eng
     evidence: [arc-gw-webstore:/en-GB/Age-of-Sigmar-Carrion-Empire-2019-eng]
   - id: games-workshop/60010299017
@@ -1297,10 +1354,11 @@ products:
     productCode: '60010299017'
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2019-05-11'
     priceGbp: 95.0
+    priceDate: '2019-05-05'
     url: https://web.archive.org/web/20190505140005/https://www.games-workshop.com/en-GB/AoS-Looncurse-EN-2019
     evidence: [arc-gw-webstore:/en-GB/AoS-Looncurse-EN-2019]
   - id: games-workshop/60010299018
@@ -1310,10 +1368,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2019-05-25'
+    withdrawnDate: '2021-06-14'
     priceGbp: 55.0
+    priceDate: '2019-05-20'
     url: https://web.archive.org/web/20190520000000/https://www.games-workshop.com/en-GB/AoS-Forbidden-Power-EN-2019
     evidence: [arc-gw-webstore:/en-GB/AoS-Forbidden-Power-EN-2019, mfr-gw-trade:60010299018]
   - id: games-workshop/60010299019
@@ -1321,10 +1381,12 @@ products:
     productCode: '60010299019'
     gameSystems: [warcry]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2019-08-03'
+    lastListed: '2019-09-21'
     priceGbp: 100.0
+    priceDate: '2019-09-21'
     url: https://web.archive.org/web/20190921045826/https://www.games-workshop.com/en-GB/Warcry-EN-2019?_requestid=3475661
     evidence: [arc-gw-webstore:/en-GB/Warcry-EN-2019]
   - id: games-workshop/60010299023
@@ -1334,9 +1396,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2020-11-02'
+    withdrawnDate: '2021-07-05'
     evidence: [mfr-gw-trade:60010299023]
   - id: games-workshop/60010299025
     name: 'Warcry: Catacombs (English)'
@@ -1345,9 +1408,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [warcry]
     category: miniatures
-    basis: {gameSystems: code, category: code}
-    status: current
-    firstSeen: '2026-07-23'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, gameSystems: code}
+    firstListed: '2020-10-19'
     evidence: [mfr-gw-trade:60010299025]
   - id: games-workshop/60010299026
     name: 'Age of Sigmar: Dominion (English)'
@@ -1356,9 +1419,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-06-14'
+    lastListed: '2022-09-26'
+    withdrawnDate: '2021-11-01'
     url: https://web.archive.org/web/20220926021818/https://tistaminis.com/products/age-of-sigmar-dominion-new
     evidence: [arc-tistaminis:/products/age-of-sigmar-dominion-new, mfr-gw-trade:60010299026]
   - id: games-workshop/60010299027
@@ -1368,9 +1433,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-07-19'
+    withdrawnDate: '2024-05-20'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-extremis-starter-set
     evidence:
       - arc-tistaminis:/products/age-of-sigmar-extremis-new
@@ -1384,11 +1450,11 @@ products:
     supersedes: [games-workshop/60010299015]
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceCad: 106.25
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-07-19'
+    withdrawnDate: '2024-05-20'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-harbinger-starter-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/products/57_e5bdb09b-901e-45bc-9ffe-5b3183318455.jpg?v=1760069628
     evidence:
@@ -1403,9 +1469,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-07-19'
+    withdrawnDate: '2024-06-17'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-warrior-starter-set
     evidence:
       - arc-wargameportal:/products/age-of-sigmar-warrior
@@ -1418,9 +1485,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warcry]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-11-01'
+    withdrawnDate: '2022-07-18'
     evidence: [mfr-gw-trade:60010299030]
   - id: games-workshop/60010299031
     name: 'Age of Sigmar: Fury of the Deep (ENG)'
@@ -1429,11 +1497,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceCad: 225.0
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-01-10'
+    withdrawnDate: '2022-03-21'
     url: https://tistaminis.com/products/age-of-sigmar-fury-of-the-deep
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/products/57_fbe22091-ec69-4038-8cca-1b3239309fa1.jpg?v=1760102001
     evidence: [mfr-gw-trade:60010299031, ret-tistaminis:age-of-sigmar-fury-of-the-deep]
@@ -1444,9 +1512,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-03-28'
+    withdrawnDate: '2022-05-09'
     evidence: [mfr-gw-trade:60010299032]
   - id: games-workshop/60010299033
     name: 'Age of Sigmar: Arcane Cataclysm (ENG)'
@@ -1455,9 +1524,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-08-15'
+    withdrawnDate: '2022-11-21'
     evidence: [mfr-gw-trade:60010299033]
   - id: games-workshop/60010299034
     name: 'Age of Sigmar: Echoes of Doom (English)'
@@ -1466,9 +1536,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
-    status: current
-    firstSeen: '2026-07-23'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, gameSystems: code}
+    firstListed: '2022-05-16'
     evidence: [mfr-gw-trade:60010299034]
   - id: games-workshop/60010299035
     name: 'Warcry: Heart of Ghur (English)'
@@ -1477,11 +1547,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warcry]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceCad: 238.0
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-07-25'
+    withdrawnDate: '2022-09-26'
     url: https://tistaminis.com/products/warcry-heart-of-ghur-english-pre-order
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/products/57_a6b419b8-5864-4be3-874e-2527c9008c2e.jpg?v=1760132124
     evidence: [mfr-gw-trade:60010299035, ret-tistaminis:warcry-heart-of-ghur-english-pre-order]
@@ -1492,11 +1562,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warcry]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceCad: 187.0
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-11-21'
+    withdrawnDate: '2023-03-06'
     url: https://tistaminis.com/products/warcry-sundered-fate
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/products/57_04b1e352-04f7-44f8-be4e-679919f35596.jpg?v=1760190816
     evidence: [mfr-gw-trade:60010299038, ret-tistaminis:warcry-sundered-fate]
@@ -1507,9 +1577,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warcry]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-02-06'
+    withdrawnDate: '2023-05-01'
     evidence: [mfr-gw-trade:60010299039]
   - id: games-workshop/60010299040
     name: 'Warcry: Nightmare Quest (English)'
@@ -1518,9 +1589,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warcry]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-05-08'
+    withdrawnDate: '2023-11-06'
     evidence: [mfr-gw-trade:60010299040]
   - id: games-workshop/60010299042
     name: 'Warcry: Crypt of Blood (English)'
@@ -1529,9 +1601,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warcry]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-07-24'
+    withdrawnDate: '2025-02-24'
     evidence: [mfr-gw-trade:60010299042]
   - id: games-workshop/60010299043
     name: 'Age of Sigmar: Skaventide (English)'
@@ -1541,12 +1614,11 @@ products:
     gameSystems: [age-of-sigmar]
     faction: skaven
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceEur: 199.0
-    priceCad: 300.0
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2024-06-24'
+    withdrawnDate: '2024-11-04'
     url: https://radaddel.de/products/age-of-sigmar-skaventide
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129410-age-of-sigmar-skaventide-60010299043-1.webp?v=1785551426
     evidence:
@@ -1561,14 +1633,13 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: stated, category: mapped}
     packaging: starter
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-02-13'
     priceGbp: 140.0
-    priceEur: 180.0
-    priceCad: 238.0
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/age-of-sigmar-ultimate-starter-set-2024-eng
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/60010299044_ENGAoSSpearheadStarterSetUPDATE1.jpg
     evidence:
@@ -1588,14 +1659,13 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: stated, category: mapped}
     packaging: starter
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-02-14'
     priceGbp: 72.5
-    priceEur: 93.0
-    priceCad: 121.55
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/age-of-sigmar-starter-set-2024-eng
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/60010299045_ENGAoSStarterSet1.jpg
     evidence:
@@ -1616,12 +1686,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceEur: 56.5
+    basis: {status: retailer, category: code, gameSystems: code}
+    firstListed: '2025-02-11'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-introductory-set
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129549-age-of-sigmar-introductory-set-englisch-60010299046-1.webp?v=1781214353
     evidence:
@@ -1638,12 +1707,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 31.87
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     url: https://www.goblingaming.co.uk/products/age-of-sigmar-introductory-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/60010299046_ENGAoSIntroductorySet15.jpg?v=1721990892
     evidence: [bdb-goupc:5011921251438, mfr-gw-trade:60010299050, ret-goblingaming:age-of-sigmar-introductory-set]
@@ -1654,14 +1721,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [age-of-sigmar]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: set
     status: current
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 113.9
-    priceEur: 180.0
-    priceCad: 225.25
+    basis: {status: retailer, category: mapped, gameSystems: mapped}
+    firstListed: '2026-04-10'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-spearhead-city-of-ash
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_04_60010299051_ENGCityofAshSpearheadGame1.jpg?v=1776456151
     evidence:
@@ -1676,10 +1740,12 @@ products:
     productCode: '60010399002'
     gameSystems: [adeptus-titanicus, horus-heresy]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2018-08-18'
+    lastListed: '2019-10-22'
     priceGbp: 35.0
+    priceDate: '2019-10-22'
     url: https://web.archive.org/web/20191022011231/https://www.games-workshop.com/en-GB/Adeptus-Titanicus-Rules-Set-2018-eng?_requestid=3295968
     evidence: [arc-gw-webstore:/en-GB/Adeptus-Titanicus-Rules-Set-2018-eng]
   - id: games-workshop/60010399003
@@ -1689,13 +1755,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [adeptus-titanicus]
     category: miniatures
-    basis: {gameSystems: mapped, category: code}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 97.75
-    priceEur: 155.0
+    basis: {status: maker, category: code, gameSystems: mapped}
     url: https://www.gamenerdz.com/adeptus-titanicus-the-horus-heresy
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/TR_60010399003_ATBoxedGame.jpg?v=1581153036
     evidence:
@@ -1709,10 +1772,12 @@ products:
     productCode: '60010599001'
     gameSystems: [necromunda]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2017-11-24'
+    lastListed: '2019-10-21'
     priceGbp: 75.0
+    priceDate: '2019-10-21'
     url: https://web.archive.org/web/20191021050234/https://www.games-workshop.com/en-GB/Necromunda-Underhive-2017-eng?_requestid=2881628
     evidence: [arc-gw-webstore:/en-GB/Necromunda-Underhive-2017-eng]
   - id: games-workshop/60010599002
@@ -1722,10 +1787,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [necromunda]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2019-11-16'
+    withdrawnDate: '2021-03-22'
     priceGbp: 175.0
+    priceDate: '2019-11-15'
     url: https://web.archive.org/web/20191115233910/https://www.games-workshop.com/en-GB/Necromunda-Dark-Uprising-EN-2019
     evidence: [arc-gw-webstore:/en-GB/Necromunda-Dark-Uprising-EN-2019, mfr-gw-trade:60010599002]
   - id: games-workshop/60010599003
@@ -1735,12 +1802,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [necromunda]
     category: miniatures
-    basis: {gameSystems: code, category: mapped}
     packaging: set
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 97.75
+    basis: {status: maker, category: mapped, gameSystems: code}
+    firstListed: '2021-05-04'
+    withdrawnDate: '2026-07-03'
     url: https://www.goblingaming.co.uk/products/necromunda-hive-war-starter-box-set-en
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/https___trade.games-workshop.com_assets_2021_05_TR-60010599003-UnderhivePropagandaTransferSheet.jpg?v=1631621459
     evidence:
@@ -1754,9 +1821,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [necromunda]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-04-25'
+    lastListed: '2024-11-19'
+    withdrawnDate: '2024-07-22'
     url: https://web.archive.org/web/20241119034716/https://wargameportal.com/products/ash-wastes
     evidence: [arc-wargameportal:/products/ash-wastes, mfr-gw-trade:60010599004]
   - id: games-workshop/60010599005
@@ -1766,13 +1835,14 @@ products:
     eanConfidence: confirmed
     gameSystems: [necromunda]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: box
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-07'
-    priceGbp: 91.8
-    priceCad: 182.75
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2024-07-15'
+    withdrawnDate: '2026-07-03'
+    priceGbp: 108.0
+    priceDate: '2026-07-07'
     url: https://www.warhammer.com/en-GB/shop/necromunda-hive-secundus-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/60010599005_NECHiveSecundusGame01.jpg
     evidence:
@@ -1788,14 +1858,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [necromunda]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-08-21'
-    priceGbp: 78.4
-    priceEur: 135.0
-    priceCad: 174.25
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    releaseDate: '2026-08-15'
     url: https://www.goblingaming.co.uk/products/necromunda-skirmish-core-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_07_60010599006_ENGNecromundaSkirmishGame1.jpg?v=1785489893
     evidence:
@@ -1810,10 +1877,11 @@ products:
     faction: orks
     settings: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, settings: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code, settings: code}
+    releaseDate: '2018-10-27'
     priceGbp: 90.0
+    priceDate: '2018-10-26'
     url: https://web.archive.org/web/20181026174545/https://www.games-workshop.com/en-GB/Warhammer-40000-Speed-Freeks-2018-eng
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Speed-Freeks-2018-eng]
   - id: games-workshop/60010699002
@@ -1822,10 +1890,12 @@ products:
     gameSystems: [other-games]
     settings: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, settings: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code, settings: code}
+    firstListed: '2014-09-15'
+    lastListed: '2016-11-30'
     priceGbp: 75.0
+    priceDate: '2016-11-30'
     url: https://web.archive.org/web/20140915054307/http://www.games-workshop.com:80/en-GB/Space-Hulk;jsessionid=133A5AABC581DB10099C51F8686B36A3?
     evidence: [arc-gw-webstore:/en-GB/Space-Hulk, arc-gw-webstore:/en-GB/Space-Hulk-2016]
   - id: games-workshop/60010699003
@@ -1834,10 +1904,12 @@ products:
     gameSystems: [other-games]
     settings: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, settings: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: archive, category: code, gameSystems: code, settings: code}
+    firstListed: '2016-01-30'
+    lastListed: '2016-01-30'
     priceGbp: 75.0
+    priceDate: '2016-01-30'
     url: https://web.archive.org/web/20160130024826/http://www.games-workshop.com:80/en-GB/Assassinorum-Execution-Force;jsessionid=3C3A35469DCD759D007E6520AD199C64?
     evidence: [arc-gw-webstore:/en-GB/Assassinorum-Execution-Force]
   - id: games-workshop/60010699004
@@ -1846,10 +1918,12 @@ products:
     gameSystems: [other-games]
     settings: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, settings: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-12'
+    basis: {status: archive, category: code, gameSystems: code, settings: code}
+    firstListed: '2016-02-27'
+    lastListed: '2016-02-27'
     priceGbp: 100.0
+    priceDate: '2016-02-27'
     url: https://web.archive.org/web/20160227105938/https://www.games-workshop.com/en-GB/Deathwatch-Overkill-EN
     evidence: [arc-gw-webstore:/en-GB/Deathwatch-Overkill-EN]
   - id: games-workshop/60010699005
@@ -1858,10 +1932,12 @@ products:
     gameSystems: [other-games]
     settings: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, settings: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code, settings: code}
+    firstListed: '2016-08-19'
+    lastListed: '2016-08-19'
     priceGbp: 35.0
+    priceDate: '2016-08-19'
     url: https://web.archive.org/web/20160819165542/https://www.games-workshop.com/en-GB/Lost-Patrol-EN
     evidence: [arc-gw-webstore:/en-GB/Lost-Patrol-EN]
   - id: games-workshop/60010699006
@@ -1870,10 +1946,12 @@ products:
     gameSystems: [other-games]
     settings: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, settings: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code, settings: code}
+    firstListed: '2016-04-16'
+    lastListed: '2016-04-16'
     priceGbp: 120.0
+    priceDate: '2016-04-16'
     url: https://web.archive.org/web/20160416155037/https://www.games-workshop.com/en-GB/Imperial-Knights-Renegade-ENG
     evidence: [arc-gw-webstore:/en-GB/Imperial-Knights-Renegade-ENG]
   - id: games-workshop/60010699007
@@ -1881,10 +1959,12 @@ products:
     productCode: '60010699007'
     gameSystems: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2016-08-11'
+    lastListed: '2016-08-11'
     priceGbp: 95.0
+    priceDate: '2016-08-11'
     url: https://web.archive.org/web/20160811045243/https://www.games-workshop.com/en-GB/Warhammer-40000-Death-Masque-ENG
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Death-Masque-ENG]
   - id: games-workshop/60010699008
@@ -1892,10 +1972,12 @@ products:
     productCode: '60010699008'
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2016-09-01'
+    lastListed: '2016-09-01'
     priceGbp: 40.0
+    priceDate: '2016-09-01'
     url: https://web.archive.org/web/20160901185701/https://www.games-workshop.com/en-GB/Warhammer-40000-Kill-Team-ENG
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40000-Kill-Team-ENG]
   - id: games-workshop/60010699010
@@ -1904,10 +1986,12 @@ products:
     gameSystems: [other-games]
     settings: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, settings: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code, settings: code}
+    firstListed: '2017-04-01'
+    lastListed: '2017-04-01'
     priceGbp: 80.0
+    priceDate: '2017-04-01'
     url: https://web.archive.org/web/20170401170200/https://www.games-workshop.com/en-GB/Shadow-War-Armageddon-ENG
     evidence: [arc-gw-webstore:/en-GB/Shadow-War-Armageddon-ENG]
   - id: games-workshop/60010699011
@@ -1917,10 +2001,11 @@ products:
     faction: imperial-knights
     settings: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, settings: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code, settings: code}
+    releaseDate: '2018-06-09'
     priceGbp: 120.0
+    priceDate: '2018-06-07'
     url: https://web.archive.org/web/20180607185300/https://www.games-workshop.com/en-GB/Imperial-Knights-Renegade-2018-eng
     evidence: [arc-gw-webstore:/en-GB/Imperial-Knights-Renegade-2018-eng]
   - id: games-workshop/60010699012
@@ -1928,10 +2013,11 @@ products:
     productCode: '60010699012'
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2018-07-28'
     priceGbp: 80.0
+    priceDate: '2018-07-27'
     url: https://web.archive.org/web/20180727225600/https://www.games-workshop.com/en-GB/Warhammer-40k-Kill-Team-2018-eng
     evidence: [arc-gw-webstore:/en-GB/Warhammer-40k-Kill-Team-2018-eng]
   - id: games-workshop/60010699013
@@ -1942,9 +2028,9 @@ products:
     gameSystems: [other-games]
     settings: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, settings: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code, settings: code}
+    withdrawnDate: '2022-01-10'
     evidence: [mfr-gw-trade:60010699013]
   - id: games-workshop/60010699014
     name: 'Kill Team: Rogue Trader (English)'
@@ -1953,10 +2039,13 @@ products:
     eanConfidence: confirmed
     gameSystems: [kill-team]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2018-09-14'
+    lastListed: '2018-11-02'
+    withdrawnDate: '2020-09-28'
     priceGbp: 80.0
+    priceDate: '2018-11-02'
     url: https://web.archive.org/web/20181102200924/https://www.games-workshop.com/en-GB/Kill-Team-Rogue-Trader-2018-eng
     evidence: [arc-gw-webstore:/en-GB/Kill-Team-Rogue-Trader-2018-eng, mfr-gw-trade:60010699014]
   - id: games-workshop/60010699015
@@ -1966,10 +2055,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [blackstone-fortress]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2018-11-23'
+    withdrawnDate: '2025-03-10'
     priceGbp: 95.0
+    priceDate: '2018-11-16'
     url: https://web.archive.org/web/20181116215200/https://www.games-workshop.com/en-GB/Warhammer-Quest-Blackstone-Fortress-2018-eng
     evidence: [arc-gw-webstore:/en-GB/Warhammer-Quest-Blackstone-Fortress-2018-eng, mfr-gw-trade:60010699015]
   - id: games-workshop/60010699016
@@ -1979,10 +2070,13 @@ products:
     eanConfidence: confirmed
     gameSystems: [blackstone-fortress]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2019-02-21'
+    lastListed: '2019-02-26'
+    withdrawnDate: '2020-09-28'
     priceGbp: 35.0
+    priceDate: '2019-02-26'
     url: https://web.archive.org/web/20190226155352/https://www.games-workshop.com/en-GB/Blackstone-Fortress-The-Dreaded-Ambull-2019-eng?utm_source=Regimental+Standard&utm_medium=Post&utm_content=CannedAmbull20022019
     evidence: [arc-gw-webstore:/en-GB/Blackstone-Fortress-The-Dreaded-Ambull-2019-eng, mfr-gw-trade:60010699016]
   - id: games-workshop/60010699017
@@ -1990,10 +2084,11 @@ products:
     productCode: '60010699017'
     gameSystems: [blackstone-fortress]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2019-07-13'
     priceGbp: 37.5
+    priceDate: '2019-07-08'
     url: https://web.archive.org/web/20190708060000/https://www.games-workshop.com/en-GB/Blackstone-Fortress-Traitor-Command-EN-2019
     evidence: [arc-gw-webstore:/en-GB/Blackstone-Fortress-Traitor-Command-EN-2019]
   - id: games-workshop/60010699018
@@ -2003,10 +2098,12 @@ products:
     eanConfidence: confirmed
     gameSystems: [blackstone-fortress]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2019-08-31'
+    withdrawnDate: '2021-03-01'
     priceGbp: 65.0
+    priceDate: '2019-08-29'
     url: https://web.archive.org/web/20190829040000/https://www.games-workshop.com/en-GB/Blackstone-Fortress-Escalation-EN-2019
     evidence: [arc-gw-webstore:/en-GB/Blackstone-Fortress-Escalation-EN-2019, mfr-gw-trade:60010699018]
   - id: games-workshop/60010699020
@@ -2016,9 +2113,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [blackstone-fortress]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    withdrawnDate: '2021-02-08'
     evidence: [mfr-gw-trade:60010699020]
   - id: games-workshop/60010699021
     name: 'Blackstone Fortress: Ascension (English)'
@@ -2027,9 +2124,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [blackstone-fortress]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2020-08-24'
+    withdrawnDate: '2021-03-22'
     evidence: [mfr-gw-trade:60010699021]
   - id: games-workshop/60010699023
     name: 'S/M Adventures: Rise of the Orks (ENG)'
@@ -2039,19 +2137,21 @@ products:
     gameSystems: [other-games]
     settings: [warhammer-40k]
     category: miniatures
-    basis: {gameSystems: code, settings: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code, settings: code}
+    withdrawnDate: '2020-09-21'
     evidence: [mfr-gw-trade:60010699023]
   - id: games-workshop/60010799002
     name: 'Warhammer Quest: Silver Tower'
     productCode: '60010799002'
     gameSystems: [warhammer-quest]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2016-10-01'
+    lastListed: '2016-10-01'
     priceGbp: 95.0
+    priceDate: '2016-10-01'
     url: https://web.archive.org/web/20161001005450/https://www.games-workshop.com/en-GB/Warhammer-Quest-Silver-Tower-EN
     evidence: [arc-gw-webstore:/en-GB/Warhammer-Quest-Silver-Tower-EN]
   - id: games-workshop/60010799003
@@ -2059,10 +2159,12 @@ products:
     productCode: '60010799003'
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2016-08-13'
+    lastListed: '2016-08-13'
     priceGbp: 35.0
+    priceDate: '2016-08-13'
     url: https://web.archive.org/web/20160813162021/https://www.games-workshop.com/en-GB/Gorechosen-ENG
     evidence: [arc-gw-webstore:/en-GB/Gorechosen-ENG]
   - id: games-workshop/60010799004
@@ -2070,10 +2172,12 @@ products:
     productCode: '60010799004'
     gameSystems: [warhammer-quest]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2017-02-23'
+    lastListed: '2017-02-23'
     priceGbp: 90.0
+    priceDate: '2017-02-23'
     url: https://web.archive.org/web/20170223062921/https://www.games-workshop.com/en-GB/Warhammer-Quest-Shadows-Over-Hammerhal-ENG
     evidence: [arc-gw-webstore:/en-GB/Warhammer-Quest-Shadows-Over-Hammerhal-ENG]
   - id: games-workshop/60010799006
@@ -2081,10 +2185,12 @@ products:
     productCode: '60010799006'
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2018-09-29'
+    lastListed: '2019-12-14'
     priceGbp: 40.0
+    priceDate: '2019-12-14'
     url: https://web.archive.org/web/20191214210737/https://www.games-workshop.com/en-GB/Wh-Underworlds-Nightvault-2018-eng?_requestid=5146309
     evidence: [arc-gw-webstore:/en-GB/Wh-Underworlds-Nightvault-2018-eng]
   - id: games-workshop/60010799007
@@ -2095,12 +2201,13 @@ products:
     supersededBy: games-workshop/60010799010
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2019-09-28'
+    withdrawnDate: '2020-11-30'
     priceGbp: 45.0
-    priceCad: 100.0
+    priceDate: '2019-09-23'
     url: https://tistaminis.com/products/warhammer-underworlds-beastgrave-new
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/products/57_43f115cf-ed8f-459a-aaa7-e8110dcb022e.jpg?v=1759881353
     evidence:
@@ -2115,9 +2222,10 @@ products:
     supersedes: [games-workshop/60010799007]
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2020-11-30'
+    withdrawnDate: '2021-10-04'
     evidence: [mfr-gw-trade:60010799010]
   - id: games-workshop/60010799011
     name: 'Warhammer Quest: Cursed City (English)'
@@ -2126,9 +2234,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-quest]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-03-29'
+    withdrawnDate: '2025-09-29'
     evidence: [mfr-gw-trade:60010799011]
   - id: games-workshop/60010799012
     name: WH Underworlds Starter Set (English)
@@ -2138,9 +2247,10 @@ products:
     supersededBy: games-workshop/60010799020
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-13'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-04-06'
+    withdrawnDate: '2023-05-29'
     url: https://www.gamenerdz.com/warhammer-underworlds-two-player-starter-set-2021
     evidence: [mfr-gw-trade:60010799012, ret-gamenerdz:/warhammer-underworlds-two-player-starter-set-2021]
   - id: games-workshop/60010799015
@@ -2150,11 +2260,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceCad: 106.25
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-10-11'
+    withdrawnDate: '2022-04-19'
     url: https://www.gamenerdz.com/warhammer-underworlds-harrowdeep
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/products/57_a2734120-1a4d-4b7e-8afa-f8c5f6ca90c1.jpg?v=1760080053
     evidence: [mfr-gw-trade:60010799015, ret-gamenerdz:/warhammer-underworlds-harrowdeep, ret-tistaminis:wh-underworlds-harrowdeep]
@@ -2165,11 +2275,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceCad: 125.0
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-04-19'
+    withdrawnDate: '2022-10-24'
     url: https://tistaminis.com/products/warhammer-underworlds-nethermaze
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/products/57_1e46ea98-8980-4a34-a59c-649e5f0b400d.jpg?v=1760112212
     evidence: [mfr-gw-trade:60010799017, ret-tistaminis:warhammer-underworlds-nethermaze]
@@ -2180,11 +2290,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: current
     availability: out_of_stock
-    firstSeen: '2026-07-13'
-    priceCad: 115.0
+    basis: {status: retailer, category: code, gameSystems: code}
+    firstListed: '2022-10-17'
     url: https://tistaminis.com/products/warhammer-underworlds-gnarlwood
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/products/57_256e1a12-f964-4070-855d-8fd6d8a96fc7.jpg?v=1760184296
     evidence: [mfr-gw-trade:60010799018, ret-tistaminis:warhammer-underworlds-gnarlwood]
@@ -2195,9 +2304,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-04-24'
+    withdrawnDate: '2023-10-16'
     evidence: [mfr-gw-trade:60010799019]
   - id: games-workshop/60010799020
     name: 'WH Underworlds: Starter Set (English)'
@@ -2207,9 +2317,9 @@ products:
     supersedes: [games-workshop/60010799012]
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: code, category: code}
-    status: current
-    firstSeen: '2026-07-23'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, gameSystems: code}
+    firstListed: '2023-05-29'
     evidence: [mfr-gw-trade:60010799020]
   - id: games-workshop/60010799022
     name: 'WH Underworlds: Deathgorge (English)'
@@ -2218,9 +2328,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2023-10-02'
+    withdrawnDate: '2024-04-15'
     evidence: [mfr-gw-trade:60010799022]
   - id: games-workshop/60010799023
     name: 'Warhammer Underworlds: Wintermaw (ENG)'
@@ -2229,9 +2340,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2024-03-25'
+    withdrawnDate: '2024-10-21'
     evidence: [mfr-gw-trade:60010799023]
   - id: games-workshop/60010799025
     name: 'WHU: Rivals of the Mirrored City (ENG)'
@@ -2240,9 +2352,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2024-03-11'
+    withdrawnDate: '2024-10-21'
     evidence: [mfr-gw-trade:60010799025]
   - id: games-workshop/60010799027
     name: 'Warhammer Underworlds: Embergard (ENG)'
@@ -2251,14 +2364,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 59.07
-    priceEur: 93.0
-    priceCad: 121.55
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    firstListed: '2024-10-28'
     url: https://www.gamenerdz.com/warhammer-underworlds-embergard-core-game
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/TR-34-0001-60010799027-WarhammerUnderworldsCoreGameEmbergard.jpg?v=1730474534
     evidence:
@@ -2275,14 +2385,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-underworlds]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 44.2
-    priceEur: 70.0
-    priceCad: 88.4
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    firstListed: '2025-09-29'
     url: https://www.gamenerdz.com/warhammer-underworlds-spitewood-expansion-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/60010799028_ENGWarhammerUnderworldsSpitewood20.jpg?v=1759508253
     evidence:
@@ -2299,14 +2406,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [warhammer-quest]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 136.0
-    priceEur: 212.0
-    priceCad: 283.5
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    firstListed: '2025-11-24'
     url: https://www.gamenerdz.com/warhammer-quest-darkwater
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/60010799029_ENGWHQuestCoreGameBOX.jpg?v=1764350765
     evidence:
@@ -2323,10 +2427,13 @@ products:
     eanConfidence: confirmed
     gameSystems: [blood-bowl]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2016-11-17'
+    lastListed: '2016-11-17'
+    withdrawnDate: '2020-10-19'
     priceGbp: 65.0
+    priceDate: '2016-11-17'
     url: https://web.archive.org/web/20161117080946/https://www.games-workshop.com/en-GB/Blood-Bowl-2016-ENG
     evidence: [arc-gw-webstore:/en-GB/Blood-Bowl-2016-ENG, mfr-gw-trade:60010999003]
   - id: games-workshop/60010999005
@@ -2337,10 +2444,11 @@ products:
     supersededBy: games-workshop/60010999014
     gameSystems: [blood-bowl]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     packaging: set
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2020-11-09'
+    withdrawnDate: '2025-10-27'
     evidence: [mfr-gw-trade:60010999005]
   - id: games-workshop/60010999007
     name: 'Blood Bowl: Dungeon Bowl (English)'
@@ -2349,9 +2457,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [blood-bowl]
     category: miniatures
-    basis: {gameSystems: code, category: code}
-    status: current
-    firstSeen: '2026-07-13'
+    status: suspected-discontinued
+    basis: {status: unverified, category: code, gameSystems: code}
+    firstListed: '2021-11-22'
+    lastListed: '2022-12-02'
     url: https://web.archive.org/web/20221202154419/https://tistaminis.com/products/blood-bowl-dungeon-bowl-english
     evidence: [arc-tistaminis:/products/blood-bowl-dungeon-bowl-english, mfr-gw-trade:60010999007]
   - id: games-workshop/60010999009
@@ -2361,9 +2470,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [blood-bowl]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-11-21'
+    withdrawnDate: '2025-03-10'
     evidence: [mfr-gw-trade:60010999009]
   - id: games-workshop/60010999014
     name: 'Blood Bowl: Third Season Edition (ENG)'
@@ -2373,14 +2483,10 @@ products:
     supersedes: [games-workshop/60010999005]
     gameSystems: [blood-bowl]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 74.8
-    priceEur: 120.0
-    priceCad: 154.7
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     url: https://www.goblingaming.co.uk/products/blood-bowl-third-season-edition
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/60010999014_ENGBloodBowlSeason3CoreGameBOX.jpg?v=1761932233
     evidence:
@@ -2394,10 +2500,12 @@ products:
     productCode: '60011499006'
     gameSystems: [middle-earth]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    firstListed: '2014-04-14'
+    lastListed: '2014-04-14'
     priceGbp: 75.0
+    priceDate: '2014-04-14'
     url: https://web.archive.org/web/20140414043716/http://www.games-workshop.com:80/en-GB/The-Hobbit-Escape-from-Goblin-Town-Limited-Edition-ENG
     evidence: [arc-gw-webstore:/en-GB/The-Hobbit-Escape-from-Goblin-Town-Limited-Edition-ENG]
   - id: games-workshop/60011499008
@@ -2407,10 +2515,13 @@ products:
     eanConfidence: confirmed
     gameSystems: [middle-earth]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    releaseDate: '2018-08-31'
+    lastListed: '2019-09-18'
+    withdrawnDate: '2022-09-12'
     priceGbp: 90.0
+    priceDate: '2019-09-18'
     url: https://web.archive.org/web/20190918071337/https://www.games-workshop.com/en-GB/Lotr-Battle-Of-Pelennor-Fields-2018-eng
     evidence: [arc-gw-webstore:/en-GB/Lotr-Battle-Of-Pelennor-Fields-2018-eng, mfr-gw-trade:60011499008]
   - id: games-workshop/60011499010
@@ -2420,9 +2531,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [middle-earth]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-11-22'
+    withdrawnDate: '2022-01-24'
     evidence: [mfr-gw-trade:60011499010]
   - id: games-workshop/60011499011
     name: 'M-E SBG: Battle of Osgiliath (English) (Delivered before X-Mas 2022)'
@@ -2431,9 +2543,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [middle-earth]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-09-05'
+    withdrawnDate: '2024-11-04'
     evidence: [mfr-gw-trade:60011499011]
   - id: games-workshop/60011499012
     name: Hunt for the Arkenstone
@@ -2442,12 +2555,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [middle-earth]
     category: miniatures
-    basis: {gameSystems: mapped, category: code}
     status: discontinued
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceEur: 65.0
-    priceCad: 85.0
+    basis: {status: maker, category: code, gameSystems: mapped}
+    firstListed: '2024-08-12'
+    withdrawnDate: '2025-01-27'
     url: https://www.radaddel.de/hunt-for-the-arkenstone-middle-earth
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129693-hunt-for-the-arkenstone-middle-earth-60011499012-1.webp?v=1784582335
     evidence:
@@ -2462,14 +2574,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [middle-earth]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 105.0
-    priceEur: 190.0
-    priceCad: 246.5
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    firstListed: '2024-11-25'
     url: https://www.goblingaming.co.uk/products/war-of-the-rohirrim-battle-of-edoras
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/60011499013_ENGWotRBattleEdoras29.jpg?v=1732900501
     evidence:
@@ -2483,10 +2592,12 @@ products:
     productCode: '60011899001'
     gameSystems: [aeronautica-imperialis]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2019-09-07'
+    lastListed: '2019-12-14'
     priceGbp: 55.0
+    priceDate: '2019-12-14'
     url: https://web.archive.org/web/20191214203414/https://www.games-workshop.com/en-GB/Aeronautica-Imperialis-Wings-of-Vengenace
     evidence: [arc-gw-webstore:/en-GB/Aeronautica-Imperialis-Wings-of-Vengenace]
   - id: games-workshop/60011899002
@@ -2496,9 +2607,9 @@ products:
     eanConfidence: confirmed
     gameSystems: [aeronautica-imperialis]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    withdrawnDate: '2022-12-12'
     evidence: [mfr-gw-trade:60011899002]
   - id: games-workshop/60011899003
     name: 'Aeronautica Imperialis: Wrath of Angels'
@@ -2507,9 +2618,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [aeronautica-imperialis]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2021-09-27'
+    withdrawnDate: '2022-05-16'
     evidence: [mfr-gw-trade:60011899003]
   - id: games-workshop/60012699002
     name: 'Warhammer: The Horus Heresy – Legions Imperialis'
@@ -2518,14 +2630,13 @@ products:
     eanConfidence: confirmed
     gameSystems: [legions-imperialis]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: box
     status: current
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    firstListed: '2023-11-13'
     priceGbp: 134.0
-    priceEur: 175.0
-    priceCad: 225.25
+    priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/legions-imperialis-the-horus-heresy-eng-2023
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/60012699002_LICoreSet2.jpg
     evidence:
@@ -2545,14 +2656,14 @@ products:
     gameSystems: [the-old-world]
     faction: kingdom-of-bretonnia
     category: miniatures
-    basis: {gameSystems: stated, category: code}
     packaging: box
     status: discontinued
     availability: out_of_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: code, gameSystems: stated}
+    firstListed: '2024-01-01'
+    withdrawnDate: '2026-04-20'
     priceGbp: 170.0
-    priceEur: 175.9
-    priceCad: 285.0
+    priceDate: '2026-07-07'
     url: https://www.warhammer.com/en-GB/shop/old-world-kingdom-of-bretonnia-eng-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/60012703001_ENGKoBArmyBox2New.jpg
     evidence:
@@ -2570,13 +2681,14 @@ products:
     gameSystems: [the-old-world]
     faction: tomb-kings-of-khemri
     category: miniatures
-    basis: {gameSystems: stated, category: code}
     packaging: box
     status: discontinued
     availability: in_stock
-    firstSeen: '2026-07-07'
+    basis: {status: maker, category: code, gameSystems: stated}
+    firstListed: '2024-01-01'
+    withdrawnDate: '2026-04-20'
     priceGbp: 190.0
-    priceEur: 180.0
+    priceDate: '2026-07-07'
     url: https://www.warhammer.com/en-GB/shop/old-world-tomb-kings-of-khemri-eng-2024
     imageUrl: https://www.warhammer.com/app/resources/catalog/product/920x950/60012717001_EngWHTOWTKOfKhemriCore02.jpg
     evidence:
@@ -2592,14 +2704,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [the-old-world]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 127.5
-    priceEur: 200.0
-    priceCad: 255.0
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    releaseDate: '2026-07-18'
     url: https://www.gamenerdz.com/warhammer-the-old-world-fantasy-battles-in-the-world-of-legend-core-set
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/https___trade.games-workshop.com_assets_2026_07_60012799001_ENGWHtOWCoreSet1.jpg?v=1783074040
     evidence:
@@ -2617,9 +2726,10 @@ products:
     eanConfidence: confirmed
     gameSystems: [horus-heresy]
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-07-23'
+    basis: {status: maker, category: code, gameSystems: code}
+    firstListed: '2022-05-30'
+    withdrawnDate: '2025-06-02'
     evidence: [mfr-gw-trade:60013099001]
   - id: games-workshop/60013099002
     name: 'HH: Age of Darkness: Saturnine (ENG)'
@@ -2628,14 +2738,11 @@ products:
     eanConfidence: confirmed
     gameSystems: [horus-heresy]
     category: miniatures
-    basis: {gameSystems: mapped, category: mapped}
     packaging: set
     status: current
     availability: in_stock
-    firstSeen: '2026-07-13'
-    priceGbp: 170.0
-    priceEur: 260.0
-    priceCad: 335.75
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    firstListed: '2025-07-07'
     url: https://www.gamenerdz.com/warhammer-the-horus-heresy-saturnine
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/60013099002_ENGHorusHeresyAgeofDarknessSaturnine2ndEditionFirstWaveCoreGame1.jpg?v=1752246823
     evidence:
@@ -2651,9 +2758,11 @@ products:
     gameSystems: [age-of-sigmar, warhammer-40k]
     faction: chaos-daemons
     category: miniatures
-    basis: {gameSystems: code, category: code}
     status: discontinued
-    firstSeen: '2026-12-23'
+    basis: {status: archive, category: code, gameSystems: code}
+    releaseDate: '2018-12-20'
+    lastListed: '2019-12-14'
     priceGbp: 95.0
+    priceDate: '2019-12-14'
     url: https://web.archive.org/web/20191214214141/https://www.games-workshop.com/en-GB/Realm-of-Chaos-Wrath-and-Rapture-eng-2018?_requestid=5162682
     evidence: [arc-gw-webstore:/en-GB/Realm-of-Chaos-Wrath-and-Rapture-eng-2018]

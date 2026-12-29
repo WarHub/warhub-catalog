@@ -12,8 +12,8 @@ public static class Categorize
     private static readonly HashSet<string> Facts = new(StringComparer.Ordinal)
     {
         "archiveTimestamp", "caseGtin", "category", "contentCodes", "contentLines", "contentNames", "contentSkus", "description", "eanCheckDigit", "eanSource",
-        "faction", "gameSystem", "grams", "legacyProductCode", "lineageDerived", "ml", "modified", "namedInSet", "namedOnlyInSets", "packCode", "packQuantity",
-        "packaging", "quantity", "reference", "releaseDate", "retiredOn", "rrp", "sscCode", "status", "supersedes", "volumeMl", "weightG",
+        "faction", "gameSystem", "grams", "launchDate", "legacyProductCode", "lineageDerived", "listedDate", "ml", "modified", "namedInSet", "namedOnlyInSets", "packCode", "packQuantity",
+        "packaging", "quantity", "reference", "registerOnly", "releaseDate", "rrp", "sscCode", "status", "supersedes", "volumeMl", "weightG", "withdrawnDate",
     };
 
     public static (IReadOnlyList<Product> Products, CategorizeReport Report) Apply(
