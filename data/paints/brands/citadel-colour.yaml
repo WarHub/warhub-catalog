@@ -6,6 +6,8 @@ renamedOn: '2026-03-06'
 succeededBy: warhammer-colour
 source: Games Workshop trade and storefront evidence (data/paints/rosters)
 license: Scraped
+retiredIds:
+  - citadel-colour/kommando-khaki-foundation-discontinued-unknown-9b8c7b
 paints:
   - name: Abaddon Black
     id: citadel-colour/abaddon-black-air-99189958015
@@ -10416,29 +10418,20 @@ paints:
       type: Base
       finish: Matte
   - name: Kommando Khaki
-    id: citadel-colour/kommando-khaki-foundation-discontinued-unknown-9b8c7b
-    category: paint
-    status: discontinued
-    availability: out_of_stock
-    role: colour
-    firstSeen: '2026-07-10'
-    details:
-      set: Foundation (discontinued)
-      r: 155
-      g: 140
-      b: 123
-      hex: '#9B8C7B'
-      volumeMl: 12
-      container: pot
-      type: Base
-      finish: Matte
-  - name: Kommando Khaki
     id: citadel-colour/kommando-khaki-foundation-discontinued-unknown-9e915c
     category: paint
     status: discontinued
+    statusBasis: gw-trade
     availability: out_of_stock
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:61-82/foundation-discontinued/12ml
+    lineage: gw:61-82
+    formerIds:
+      - citadel-colour/kommando-khaki-foundation-discontinued-unknown-9b8c7b
+    productCode: 61-82
+    skus:
+      - code: 61-82
     details:
       set: Foundation (discontinued)
       r: 158

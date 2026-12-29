@@ -1085,8 +1085,8 @@ manufacturers:
   - slug: sunin7
     name: Sunin7
     # Chinese maker of lacquers and water-based paints for scale models (星影模型漆). Its site is gone.
-    codePattern: '(?:[A-Z]{1,3}-?)?\d{1,3}[A-Zs]?'
-    vendorNames: [Sunin7, Sunin 7]
+    codePattern: '(?:[A-Z]{1,3}-?)?\d{1,5}[A-Zs]?'
+    vendorNames: [Sunin7, Sunin 7, Sunin, 星影]
 
   - slug: darkstar
     name: Darkstar
@@ -1281,3 +1281,20 @@ manufacturers:
     name: Liquitex
     # American maker of artists' acrylics, part of Colart.
     vendorNames: [Liquitex]
+  - slug: jumpwind
+    name: Jumpwind
+    # Chinese maker of lacquers for models (匠域). Neo Color has a number alone, every other range its letters before it.
+    codePattern: '(?:[A-Z]{2})?\d{2,3}P?'
+    vendorNames: [Jumpwind, 匠域]
+
+  - slug: hobby-mio
+    name: Hobby Mio
+    # Chinese maker of paints and tools for models (喵匠). A lacquer has a number alone, a water-based one a W before it.
+    codePattern: '(?:[A-Z]{1,3}-?)?\d{2,3}'
+    vendorNames: [Hobby Mio, HobbyMio, 喵匠]
+
+  - slug: kaizo
+    name: Kaizo
+    # The paints and tools for models of the American shop Robot Kai. The letters tell the range (KCP-01, KMC-01).
+    codePattern: '[A-Z]{1,3}-?\d{2}'
+    vendorNames: [Kaizo, Kaizo Mizu]

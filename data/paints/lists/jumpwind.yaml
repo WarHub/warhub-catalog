@@ -1,0 +1,253 @@
+# Hand-made with a script from what two shops state of the paints of Jumpwind (匠域), a Chinese maker of lacquers for models
+# without a site of its own that answers. Read by `warhub paints`.
+#
+# - TX REVO (Malaysia) shows the maker's own cards: a bottle, its code and name, and for Neo Color and Meka Color a flat chip.
+#   Its lists give the Chinese and English name, the code and the barcode of every paint but Core Color and the primer.
+# - AZ Toy Hobby (America) has the same codes and barcodes and the English names in full, which the first shop cuts off.
+#
+# - MyGunpla Hobby Store (Malaysia) lists the same codes and names, and so confirms that 013 to 016, CC09 and CC10 are free.
+#
+# The labels decide where they differ: MC55 is Trick Green (浓绿; the second shop writes Thick), MC57 Malmstone Red, 033 is
+# matt and 118 Fluorescent Violet. MC77 has the chip of MC76, as the maker printed it.
+#
+# Left out: the bottles of 500 ml of a thinner that comes in 150 ml too, and CT04, a paint stripper. 
+jumpwind:
+  source: jumpwind-shops
+  lists:
+    - title: The Jumpwind pages of TX REVO, with the maker's cards
+      url: https://www.txrevo.com/collections/jumpwind-paint
+      read: '2026-12-28'
+    - title: The Jumpwind shelf of AZ Toy Hobby
+      url: https://aztoyhobby.com/collections/jumpwind-paint
+      read: '2026-12-28'
+  ranges:
+    # The cards show a flat chip beside the bottle, whose label prints the name in both languages and the gloss. The seller of
+    # the pictures has 021, 031 and so on in pure white or black, which the picture format moves by three steps: written pure.
+    - set: Neo Color
+      statedBy: maker-print
+      url: https://www.txrevo.com/products/jumpwind-basic-color-acrylic-lacquer-gundam-pla-%E5%8C%A0%E5%9F%9F-%E6%A8%A1%E5%9E%8B%E6%B2%B9%E6%BC%86-%E9%AB%98%E8%BE%BE%E6%89%8B%E5%8A%9E%E6%A8%A1%E5%9E%8B%E4%B8%8A%E8%89%B2%E6%B2%B9%E6%80%A7%E5%9F%BA%E6%9C%AC%E8%89%B2%E6%B2%B9%E6%BC%86
+      volumeMl: 18
+      paints:
+        '001': {name: White, nameZh: 白, hex: '#FFFFFF', finish: Gloss, barcode: '6921646720012'}
+        '002': {name: Black, nameZh: 黑, hex: '#000000', finish: Gloss, barcode: '6921646720029'}
+        '003': {name: Red, nameZh: 红, hex: '#CE0001', finish: Gloss, barcode: '6921646720036'}
+        '004': {name: Yellow, nameZh: 黄, hex: '#FEC42A', finish: Gloss, barcode: '6921646720043'}
+        '005': {name: Blue, nameZh: 蓝, hex: '#0251AA', finish: Gloss, barcode: '6921646720050'}
+        '006': {name: Green, nameZh: 绿, hex: '#2D935F', finish: Gloss, barcode: '6921646720067'}
+        '007': {name: Orange, nameZh: 橙, hex: '#E35B01', finish: Gloss, barcode: '6921646720074'}
+        '008': {name: Purple, nameZh: 紫, hex: '#5E3EB3', finish: Gloss, barcode: '6921646720081'}
+        '009': {name: Brown, nameZh: 棕, hex: '#C64519', finish: Gloss, barcode: '6921646720098'}
+        '010': {name: Clear, nameZh: 光泽透明, finish: Gloss, barcode: '6921646720104'}
+        '011': {name: Semi-gloss Clear, nameZh: 半光泽透明, finish: Satin, barcode: '6921646720111'}
+        '012': {name: Matt Clear, nameZh: 消光透明, finish: Matte, barcode: '6921646720128'}
+        '017': {name: Pink, nameZh: 桃红, hex: '#E53788', finish: Gloss, barcode: '6921646720173'}
+        '018': {name: Orange Yellow, nameZh: 橙黄, hex: '#FBA816', finish: Gloss, barcode: '6921646720180'}
+        '019': {name: Sky Blue, nameZh: 天蓝, hex: '#51AAEB', finish: Gloss, barcode: '6921646720197'}
+        '020': {name: Neutral Gray, nameZh: 中灰, hex: '#86848E', finish: Satin, barcode: '6921646720203'}
+        '021': {name: Semi-gloss White, nameZh: 半光白, hex: '#FFFFFF', finish: Satin, barcode: '6921646720210'}
+        '022': {name: Semi-gloss Black, nameZh: 半光黑, hex: '#000000', finish: Satin, barcode: '6921646720227'}
+        '023': {name: Shine Red, nameZh: 亮红, hex: '#DF0023', finish: Gloss, barcode: '6921646720234'}
+        '024': {name: Cobalt Blue, nameZh: 钴蓝, hex: '#385EF3', finish: Gloss, barcode: '6921646720241'}
+        '025': {name: Cobalt Purple, nameZh: 钴紫, hex: '#4B57C6', finish: Gloss, barcode: '6921646720258'}
+        '026': {name: Orange Red, nameZh: 橙红, hex: '#ED4630', finish: Gloss, barcode: '6921646720265'}
+        '027': {name: Grass Green, nameZh: 草绿, hex: '#34C967', finish: Gloss, barcode: '6921646720272'}
+        '028': {name: Lavender, nameZh: 薰衣草紫, hex: '#B0A2EB', finish: Gloss, barcode: '6921646720289'}
+        '029': {name: Wood Brown, nameZh: 木棕, hex: '#A77A66', finish: Satin, barcode: '6921646720296'}
+        '030': {name: Snow Gray, nameZh: 雪灰, hex: '#CBC8CD', finish: Gloss, barcode: '6921646720302'}
+        '031': {name: Matt White, nameZh: 消光白, hex: '#FFFFFF', finish: Matte, barcode: '6921646720319'}
+        '032': {name: Matt Black, nameZh: 消光黑, hex: '#000000', finish: Matte, barcode: '6921646720326'}
+        '033': {name: Hull Red, nameZh: 舰底红, hex: '#7D3D3F', finish: Matte, barcode: '6921646720333'}
+        '034': {name: Navy Blue, nameZh: 海军蓝, hex: '#3B454E', finish: Satin, barcode: '6921646720340'}
+        '035': {name: Sandy Yellow, nameZh: 沙黄, hex: '#C4A954', finish: Satin, barcode: '6921646720357'}
+        '036': {name: Dark Green, nameZh: 暗绿, hex: '#274739', finish: Satin, barcode: '6921646720364'}
+        '037': {name: Mahogany, nameZh: 桃木红, hex: '#694F44', finish: Satin, barcode: '6921646720371'}
+        '038': {name: Sandy Brown, nameZh: 沙棕, hex: '#CBA874', finish: Satin, barcode: '6921646720388'}
+        '039': {name: Gull Gray, nameZh: 海鸥灰, hex: '#9D9A9D', finish: Gloss, barcode: '6921646720395'}
+        '040': {name: German Gray, nameZh: 德国灰, hex: '#555255', finish: Gloss, barcode: '6921646720401'}
+        '041': {name: Hyper White, nameZh: 超级白, finish: Gloss, barcode: '6921646720418'}
+        '042': {name: Hyper Black, nameZh: 超级黑, finish: Gloss, barcode: '6921646720425'}
+        '111': {name: Fluorescent Pink, nameZh: 荧光粉红, hex: '#FF40A9', finish: Satin, barcode: '6921646721118'}
+        '112': {name: Fluorescent Red, nameZh: 荧光红, hex: '#FF612D', finish: Satin, barcode: '6921646721125'}
+        '113': {name: Fluorescent Orange, nameZh: 荧光橙, hex: '#FE8C01', finish: Satin, barcode: '6921646721132'}
+        '114': {name: Fluorescent Orange Yellow, nameZh: 荧光橙黄, hex: '#FFA502', finish: Satin, barcode: '6921646721149'}
+        '115': {name: Fluorescent Yellow, nameZh: 荧光黄, hex: '#EEFA4A', finish: Satin, barcode: '6921646721156'}
+        '116': {name: Fluorescent Green, nameZh: 荧光绿, hex: '#02E901', finish: Satin, barcode: '6921646721163'}
+        '117': {name: Fluorescent Blue, nameZh: 荧光蓝, hex: '#0077E9', finish: Satin, barcode: '6921646721170'}
+        '118': {name: Fluorescent Violet, nameZh: 荧光紫, hex: '#AD04B7', finish: Satin, barcode: '6921646721187'}
+    - set: Meka Color
+      statedBy: maker-print
+      url: https://www.txrevo.com/products/jumpwind-meka-color-acrylic-lacquer-paint-mc-jw-%E7%A7%91%E5%B9%BB%E8%89%B2%E7%B3%BB%E5%88%97-%E5%8C%A0%E5%9F%9F%E6%A8%A1%E5%9E%8B%E6%B2%B9%E6%BC%86-%E9%AB%98%E8%BE%BE%E6%89%8B%E5%8A%9E%E6%A8%A1%E5%9E%8B%E6%B6%82%E8%A3%85%E4%B8%8A%E8%89%B2%E6%B2%B9%E6%80%A7%E6%BC%86
+      volumeMl: 18
+      paints:
+        MC51: {name: Cool White, nameZh: 冷白, hex: '#FFFFFF', finish: Gloss, barcode: '6921646720517'}
+        MC52: {name: Bright Red, nameZh: 明红, hex: '#D14245', finish: Gloss, barcode: '6921646720524'}
+        MC53: {name: Bright Yellow, nameZh: 明黄, hex: '#EEC13E', finish: Gloss, barcode: '6921646720531'}
+        MC54: {name: Bright Blue, nameZh: 明蓝, hex: '#445AB9', finish: Gloss, barcode: '6921646720548'}
+        MC55: {name: Trick Green, nameZh: 浓绿, hex: '#0C8A92', finish: Gloss, barcode: '6921646720555'}
+        MC56: {name: Hibiscus Purple, nameZh: 木槿紫, hex: '#B79BE1', finish: Gloss, barcode: '6921646720562'}
+        MC57: {name: Malmstone Red, nameZh: 砂岩红, hex: '#E77D79', finish: Gloss, barcode: '6921646720579'}
+        MC58: {name: Bordeaux Red, nameZh: 波尔多红, hex: '#832D44', finish: Gloss, barcode: '6921646720586'}
+        MC59: {name: Phantom Gray, nameZh: 幻影灰, hex: '#3D4750', finish: Gloss, barcode: '6921646720593'}
+        MC60: {name: Stone Green, nameZh: 石绿, hex: '#5CAFBE', finish: Gloss, barcode: '6921646720609'}
+        MC61: {name: Sandy White, nameZh: 沙白, hex: '#DFDDD2', finish: Gloss, barcode: '6921646720616'}
+        MC62: {name: Olive Green, nameZh: 橄榄绿, hex: '#ABB9AE', finish: Gloss, barcode: '6921646720623'}
+        MC63: {name: Deep Olive Green, nameZh: 深橄榄绿, hex: '#566460', finish: Gloss, barcode: '6921646720630'}
+        MC64: {name: Night Blue, nameZh: 夜空蓝, hex: '#506081', finish: Gloss, barcode: '6921646720647'}
+        MC65: {name: Shine Blue, nameZh: 亮蓝, hex: '#416BE7', finish: Gloss, barcode: '6921646720654'}
+        MC66: {name: Madder Red, nameZh: 茜草红, hex: '#D84154', finish: Gloss, barcode: '6921646720661'}
+        MC67: {name: Ice Cobalt, nameZh: 冰钴蓝, hex: '#5AA0FF', finish: Gloss, barcode: '6921646720678'}
+        MC68: {name: Emerald Green, nameZh: 翠绿, hex: '#49E6CD', finish: Gloss, barcode: '6921646720685'}
+        MC69: {name: Coral Orange, nameZh: 珊瑚橙, hex: '#FE9156', finish: Gloss, barcode: '6921646720692'}
+        MC70: {name: Coral Pink, nameZh: 珊瑚粉, hex: '#FE8C8F', finish: Gloss, barcode: '6921646720708'}
+        MC71: {name: Scarlet Red, nameZh: 绯红, hex: '#FE5B43', finish: Gloss, barcode: '6921646720715'}
+        MC72: {name: Light Ultramarine, nameZh: 薄群青, hex: '#90B8FD', finish: Gloss, barcode: '6921646720722'}
+        MC73: {name: Kerria Orange, nameZh: 山吹橙, hex: '#FEAD2B', finish: Gloss, barcode: '6921646720739'}
+        MC74: {name: Mint Green, nameZh: 薄荷绿, hex: '#76E9F8', finish: Gloss, barcode: '6921646720746'}
+        MC75: {name: Sakura Pink, nameZh: 樱花粉, hex: '#FFADAB', finish: Gloss, barcode: '6921646720753'}
+        MC76: {name: Wine Red, nameZh: 酒红, hex: '#98172A', finish: Gloss, barcode: '6921646720760'}
+        MC77: {name: Chestnut Red, nameZh: 栗红, hex: '#98172A', finish: Gloss, barcode: '6921646720777'}
+        MC78: {name: Storm Blue, nameZh: 风暴蓝, hex: '#355FA3', finish: Gloss, barcode: '6921646720784'}
+        MC79: {name: Storm Purple, nameZh: 风暴紫, hex: '#8179A6', finish: Gloss, barcode: '6921646720791'}
+        MC80: {name: Storm Gray, nameZh: 风暴灰, hex: '#687379', finish: Gloss, barcode: '6921646720807'}
+        MC81: {name: Ghost White, nameZh: 幽灵白, hex: '#CDCEDE', finish: Gloss, barcode: '6921646720814'}
+        MC82: {name: Flame Red, nameZh: 火焰红, hex: '#E52620', finish: Gloss, barcode: '6921646720821'}
+        MC83: {name: Light Orange, nameZh: 浅柑, hex: '#F79466', finish: Gloss, barcode: '6921646720838'}
+        MC84: {name: Aqua Blue, nameZh: 水蓝, hex: '#93C1E4', finish: Gloss, barcode: '6921646720845'}
+        MC85: {name: Khaki, nameZh: 卡其, hex: '#BCA07A', finish: Gloss, barcode: '6921646720852'}
+        MC86: {name: Berry Red, nameZh: 野莓红, hex: '#F65F62', finish: Gloss, barcode: '6921646720869'}
+        MC87: {name: Berry Purple, nameZh: 野莓紫, hex: '#573450', finish: Gloss, barcode: '6921646720876'}
+        MC88: {name: Primrose Yellow, nameZh: 樱草黄, hex: '#FBCE7F', finish: Gloss, barcode: '6921646720883'}
+        MC89: {name: Volcanic Ash, nameZh: 火山灰, hex: '#C3C0C3', finish: Gloss, barcode: '6921646720890'}
+        MC90: {name: Fern Green, nameZh: 野蕨绿, hex: '#336846', finish: Gloss, barcode: '6921646720906'}
+        MC91: {name: Device White, nameZh: 装备白, hex: '#D8E2E1', finish: Gloss, barcode: '6921646720913'}
+        MC92: {name: Device Yellow, nameZh: 装备黄, hex: '#E3DBBC', finish: Gloss, barcode: '6921646720920'}
+        MC93: {name: Device Gray, nameZh: 装备灰, hex: '#AFABA9', finish: Gloss, barcode: '6921646720937'}
+        MC94: {name: Device Blue, nameZh: 装备蓝, hex: '#ABD3D6', finish: Gloss, barcode: '6921646720944'}
+        MC95: {name: Structure Gray, nameZh: 内构灰, hex: '#4A4A4A', finish: Gloss, barcode: '6921646720951'}
+        MC96: {name: Space White, nameZh: 太空白, hex: '#DCD9DC', finish: Gloss, barcode: '6921646720968'}
+        MC97: {name: Air Superiority Blue, nameZh: 制空蓝, hex: '#9BBECD', finish: Gloss, barcode: '6921646720975'}
+        MC98: {name: Haze Blue, nameZh: 雾霾蓝, hex: '#4B729D', finish: Gloss, barcode: '6921646720982'}
+        MC99: {name: Dark Night Purple, nameZh: 暗夜紫, hex: '#5B5672', finish: Gloss, barcode: '6921646720999'}
+        MC100: {name: Midnight Blue, nameZh: 午夜蓝, hex: '#313542', finish: Gloss, barcode: '6921646721002'}
+    # From here on two shops agree on code, name and barcode. The cards show a painted ball, which is no flat colour.
+    - set: Extra Metal
+      statedBy: shop
+      url: https://www.txrevo.com/products/jumpwind-metallic-extra-metal-chroma-color-acrylic-lacquer-paint-jw-%E5%8C%A0%E5%9F%9F-%E9%87%91%E5%B1%9E%E8%89%B2-%E6%A8%A1%E5%9E%8B%E6%B2%B9%E6%BC%86-%E8%B6%85%E7%BA%A7%E9%87%91%E5%B1%9E%E8%89%B2
+      volumeMl: 18
+      paints:
+        EM01: {name: Shiny Silver, nameZh: 光银, barcode: '6921646711010'}
+        EM02: {name: Glitzy Gold, nameZh: 曜金, barcode: '6921646711027'}
+        EM03: {name: Aluminum, nameZh: 白铝, barcode: '6921646711034'}
+        EM04: {name: Brass Gold, nameZh: 青金, barcode: '6921646711041'}
+        EM05: {name: Iron, nameZh: 铁, barcode: '6921646711058'}
+        EM06: {name: Steel, nameZh: 钢, barcode: '6921646711065'}
+        EM07: {name: Dull Steel, nameZh: 暗钢, barcode: '6921646711072'}
+        EM08: {name: Dark Iron, nameZh: 黑铁, barcode: '6921646711089'}
+        EM09: {name: Copper, nameZh: 赤铜, barcode: '6921646711096'}
+        EM10: {name: Stainless Steel, nameZh: 超级不锈钢, barcode: '6921646711102'}
+        EM11: {name: Duralumin, nameZh: 杜拉铝, barcode: '6921646711119'}
+        EM12: {name: Champagne Gold, nameZh: 香槟金, barcode: '6921646711126'}
+        EM13: {name: Burnt Iron, nameZh: 烧铁, barcode: '6921646711133'}
+        EM14: {name: Solid Gold, nameZh: 赤金, barcode: '6921646711140'}
+        EM15: {name: Titanium Gold, nameZh: 钛金, barcode: '6921646711157'}
+        EM16: {name: Burnt Gold, nameZh: 灼烧金, barcode: '6921646711164'}
+        EM21: {name: Metallic Red, nameZh: 金属红, barcode: '6921646711218'}
+        EM22: {name: Metallic Blue, nameZh: 金属蓝, barcode: '6921646711225'}
+        EM23: {name: Metallic Green, nameZh: 金属绿, barcode: '6921646711232'}
+        EM24: {name: Metallic Purple, nameZh: 金属紫, barcode: '6921646711249'}
+        EM25: {name: Metallic Peach, nameZh: 金属桃红, barcode: '6921646711256'}
+        EM26: {name: Metallic Ocean Blue, nameZh: 金属海蓝, barcode: '6921646711263'}
+        EM27: {name: Metallic Verdant, nameZh: 金属翠绿, barcode: '6921646711270'}
+        EM28: {name: Metallic Blood Red, nameZh: 金属血红, barcode: '6921646711287'}
+        EM29: {name: Metallic Starry Blue, nameZh: 金属星辰蓝, barcode: '6921646711294'}
+        EM30: {name: Metallic Amber Green, nameZh: 金属琥珀绿, barcode: '6921646711300'}
+        EM31: {name: Metallic Rose Purple, nameZh: 金属玫瑰紫, barcode: '6921646711317'}
+        EM32: {name: Metallic Turquoise, nameZh: 金属松石绿, barcode: '6921646711324'}
+    - set: Prime Metal
+      statedBy: shop
+      url: https://www.txrevo.com/products/jumpwind-extra-metal-prime-metal-acrylic-lacquer-color-paint-jw-%E7%89%B9%E7%BA%A7%E9%87%91%E5%B1%9E%E8%89%B2%E7%B3%BB-%E5%8C%A0%E5%9F%9F%E6%B2%B9%E6%BC%86-%E4%B8%93%E4%B8%9A%E7%BA%A7%E9%87%91%E5%B1%9E%E8%89%B2
+      volumeMl: 18
+      paints:
+        PM01: {name: Mithril, nameZh: 秘银, barcode: '6921646714011'}
+        PM02: {name: Brilliant Gold, nameZh: 绚金, barcode: '6921646714028'}
+        PM03: {name: Tungsten Steel, nameZh: 钨钢, barcode: '6921646714035'}
+        PM04: {name: Rose Gold, nameZh: 玫瑰金, barcode: '6921646714042'}
+        PM05: {name: Beige Gold, nameZh: 亚麻金, barcode: '6921646714059'}
+        PM06: {name: Titanium Alloy, nameZh: 合金钛, barcode: '6921646714066'}
+        PM07: {name: Meteoric Iron, nameZh: 陨铁, barcode: '6921646714073'}
+        PM08: {name: Scarlet Gold, nameZh: 绯金, barcode: '6921646714080'}
+        PM09: {name: Tawny Gold, nameZh: 茶金, barcode: '6921646714097'}
+    - set: Glaze Color
+      statedBy: shop
+      url: https://www.txrevo.com/products/jumpwind-pearl-color-acrylic-lacquer-paint-gundam-pla-%E5%8C%A0%E5%9F%9F-%E6%A8%A1%E5%9E%8B%E6%B2%B9%E6%BC%86-%E7%8F%8D%E7%8F%A0%E8%89%B2-%E9%AB%98%E9%81%94%E6%A8%A1%E5%9E%8B%E8%BB%8D%E6%A8%A1%E4%B8%8A%E8%89%B2%E6%B2%B9%E6%80%A7%E6%BC%86%E7%8F%A0%E5%85%89%E7%8F%8D%E7%8F%A0%E8%89%B2%E7%B3%BB%E5%88%97-18ml
+      volumeMl: 18
+      paints:
+        GC01: {name: Pearl Red, nameZh: 珍珠红, barcode: '6921646712017'}
+        GC02: {name: Pearl Yellow, nameZh: 珍珠黄, barcode: '6921646712024'}
+        GC03: {name: Pearl Blue, nameZh: 珍珠蓝, barcode: '6921646712031'}
+        GC04: {name: Pearl Green, nameZh: 珍珠绿, barcode: '6921646712048'}
+        GC05: {name: Pearl Purple, nameZh: 珍珠紫, barcode: '6921646712055'}
+        GC06: {name: Pearl Magenta, nameZh: 珍珠品红, barcode: '6921646712062'}
+        GC07: {name: Pearl Turquoise, nameZh: 珍珠松石绿, barcode: '6921646712079'}
+        GC08: {name: Pearl White, nameZh: 珍珠白, barcode: '6921646712086'}
+        GC09: {name: Pearl Black, nameZh: 珍珠黑, barcode: '6921646712093'}
+        GC10: {name: Pearl Silver, nameZh: 珍珠银, barcode: '6921646712109'}
+        GC11: {name: Pearl Moon White, nameZh: 珍珠月白, barcode: '6921646712116'}
+        GC12: {name: Pearl Midnight Black, nameZh: 珍珠午夜黑, barcode: '6921646712123'}
+    # The label prints the code PC01. One shop writes PURA01.
+    - set: Pura Color
+      statedBy: shop
+      url: https://www.txrevo.com/products/jumpwind-clear-acrylic-lacquer-color-paint-%E5%8C%A0%E5%9F%9F-%E6%A8%A1%E5%9E%8B-%E6%B2%B9%E6%80%A7%E6%BC%86-%E9%80%8F%E6%98%8E%E8%89%B2-%E9%AB%98%E8%BE%BE%E6%89%8B%E5%8A%9E%E5%86%9B%E4%BA%8B%E4%B8%8A%E8%89%B2-%E7%A1%9D%E5%9F%BA%E6%BC%86
+      volumeMl: 18
+      paints:
+        PC01: {name: Clear Red, nameZh: 透明红, barcode: '6921646713014'}
+        PC02: {name: Clear Orange, nameZh: 透明橙, barcode: '6921646713021'}
+        PC03: {name: Clear Yellow, nameZh: 透明黄, barcode: '6921646713038'}
+        PC04: {name: Clear Green, nameZh: 透明绿, barcode: '6921646713045'}
+        PC05: {name: Clear Blue, nameZh: 透明蓝, barcode: '6921646713052'}
+        PC06: {name: Clear Purple, nameZh: 透明紫, barcode: '6921646713069'}
+        PC07: {name: Clear Pink, nameZh: 透明粉红, barcode: '6921646713076'}
+        PC08: {name: Clear Brown, nameZh: 透明棕, barcode: '6921646713083'}
+        PC09: {name: Clear Black, nameZh: 透明黑, barcode: '6921646713090'}
+        PC10: {name: Clear Amber, nameZh: 透明琥珀, barcode: '6921646713106'}
+        PC11: {name: Clear White, nameZh: 透明白, barcode: '6921646713113'}
+    # The second shop shows the maker's chart of the range: codes, both names, and flat chips for white, black and the greys.
+    - set: Core Color
+      statedBy: maker-print
+      url: https://aztoyhobby.com/collections/jumpwind-paint
+      volumeMl: 18
+      paints:
+        CC01: {name: White, nameZh: 白, hex: '#FCFCFC', barcode: '6921646715018'}
+        CC02: {name: Black, nameZh: 黑, hex: '#352C2D', barcode: '6921646715025'}
+        CC03: {name: Cyan, nameZh: 青, barcode: '6921646715032'}
+        CC04: {name: Magenta, nameZh: 品, barcode: '6921646715049'}
+        CC05: {name: Yellow, nameZh: 黄, barcode: '6921646715056'}
+        CC06: {name: Green, nameZh: 绿, barcode: '6921646715063'}
+        CC07: {name: Violet, nameZh: 紫, barcode: '6921646715070'}
+        CC08: {name: Orange, nameZh: 橙, barcode: '6921646715087'}
+        CC11: {name: Gray Tone 10%, nameZh: '10%灰', hex: '#EFEFEF', barcode: '6921646715117'}
+        CC12: {name: Gray Tone 20%, nameZh: '20%灰', hex: '#DEDEDE', barcode: '6921646715124'}
+        CC13: {name: Gray Tone 30%, nameZh: '30%灰', hex: '#CBCBCB', barcode: '6921646715131'}
+        CC14: {name: Gray Tone 40%, nameZh: '40%灰', hex: '#B6B6B6', barcode: '6921646715148'}
+        CC15: {name: Gray Tone 50%, nameZh: '50%灰', hex: '#A1A1A1', barcode: '6921646715155'}
+        CC16: {name: Gray Tone 60%, nameZh: '60%灰', hex: '#8B8B8B', barcode: '6921646715162'}
+        CC17: {name: Gray Tone 70%, nameZh: '70%灰', hex: '#767676', barcode: '6921646715179'}
+        CC18: {name: Gray Tone 80%, nameZh: '80%灰', hex: '#615D5E', barcode: '6921646715186'}
+        CC19: {name: Gray Tone 90%, nameZh: '90%灰', hex: '#494345', barcode: '6921646715193'}
+    - set: Primers
+      statedBy: shop
+      url: https://aztoyhobby.com/collections/jumpwind-paint
+      paints:
+        MP01: {name: Multi Surfaces Primer, volumeMl: 150, barcode: '6921646703015'}
+    # The smallest bottle of each. A P at the end of the code is the bottle of 150 ml, the same number without it that of 500 ml.
+    - set: Thinners
+      statedBy: shop
+      url: https://www.txrevo.com/products/jumpwind-thinner-leveing-acrylic-lacquer-paint-jw-%E5%8C%A0%E5%9F%9F-%E6%A8%A1%E5%9E%8B%E6%B2%B9%E6%BC%86-ct01-%E7%A8%80%E9%87%8A%E5%89%82
+      paints:
+        CT01P: {name: Standard Thinner, nameZh: 基准型稀释液, volumeMl: 150, barcode: '6921646702018'}
+        CT02P: {name: Leveling Thinner, nameZh: 缓干型稀释液, volumeMl: 150, barcode: '6921646702025'}
+        CT03: {name: Tools Cleaner, nameZh: 涂装工具清洗液, volumeMl: 500, barcode: '6921646701035'}
+        CT05P: {name: Metallic Thinner, nameZh: 金属色专用稀释液, volumeMl: 150, metallic: false, barcode: '6921646702056'}
+        CT06P: {name: Redissolution, nameZh: 溶解恢复液, volumeMl: 150}
+        CT07P: {name: Retarder, nameZh: 笔痕防止剂, volumeMl: 150}
+        CT08: {name: Tools Cleaner Mild, nameZh: '涂装工具清洗液（低味型）', volumeMl: 500, barcode: '6921646701080'}

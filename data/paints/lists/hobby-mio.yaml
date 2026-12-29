@@ -1,0 +1,363 @@
+# Hand-made with a script from what shops state of the paints of Hobby Mio (喵匠, 杭州匠心文化创意有限公司), a Chinese maker of
+# paints and tools for models. Read by `warhub paints`.
+#
+# The maker's site (hobby-mio.com) shows its paints on pictures only and refuses to give these to a reader. So this reads the same
+# pictures where shops show them:
+#
+# - MyGunpla Hobby Store (Malaysia): the maker's card of every lacquer and marker, and its chart (产品色号).
+# - HRS 廣老師模型 (Taiwan): the same for the water-based paints, with their barcodes.
+# - AZ Toy Hobby and Robot Kai (America), Toys Cluster (Singapore), OE Shop (Britain): the barcodes of the lacquers and the markers.
+#
+# A name is the English of the label, else that of a shop. `hex` is the middle of a flat chip on the maker's chart. Metals, clear
+# paints and the two Premium Colors have a ball or a gradient there, and the fluorescent lacquers no chip at all.
+#
+# Left out: the 250 ml of WT-01, the pen that wipes paint off, spare tips, the refill of the chrome pen, HMT-11 (a paint stripper).
+hobby-mio:
+  source: hobby-mio-shops
+  lists:
+    - title: The Hobby Mio pages of MyGunpla Hobby Store, with the maker's cards
+      url: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-001-073-basic-color-series-100ml-airbrush-use
+      read: '2026-12-28'
+    - title: 喵匠 HOBBY MIO 水性漆 (HRS 廣老師模型), with the maker's cards
+      url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86%E5%9F%BA%E7%A4%8E%E8%89%B2-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-%E9%BB%91%E8%89%B2-%E7%81%B0%E8%89%B2-%E7%99%BD%E8%89%B2-%E7%B4%85%E8%89%B2-%E8%97%8D%E8%89%B2-50ml
+      read: '2026-12-28'
+    - title: The Hobby Mio shelf of AZ Toy Hobby
+      url: https://aztoyhobby.com/collections/hobby-mio-paint
+      read: '2026-12-28'
+    - title: The Hobby Mio markers of Robot Kai
+      url: https://robotkai.com/collections/hobby-mio
+      read: '2026-12-28'
+    - title: The HobbyMio markers of OE Shop
+      url: https://www.oeshop.co.uk/products/hobbymio-laser-pearlescent-marker
+      read: '2026-12-28'
+  ranges:
+    # Lacquers, thinned for the airbrush. The shop shows the maker's pictures of each bottle, whose label has code and both names,
+    # and the maker's chart (产品色号) with a flat chip for these. 183 and 184 have a gradient there, which is no colour.
+    - set: Basic Color
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-001-073-basic-color-series-100ml-airbrush-use
+      volumeMl: 100
+      paints:
+        '001': {name: Glossy White, nameZh: 光泽白, hex: '#FBFCFF', finish: Gloss, barcode: '6972852110241'}
+        '002': {name: Glossy Black, nameZh: 光泽黑, hex: '#000002', finish: Gloss, barcode: '6972852110258'}
+        '003': {name: Glossy Red, nameZh: 光泽红, hex: '#C7141C', finish: Gloss, barcode: '6972852110265'}
+        '004': {name: Glossy Orange, nameZh: 光泽橙, hex: '#E85304', finish: Gloss, barcode: '6972852110272'}
+        '005': {name: Glossy Blue, nameZh: 光泽蓝, hex: '#204EA0', finish: Gloss, barcode: '6972852110289'}
+        '006': {name: Glossy Green, nameZh: 光泽绿, hex: '#2D963A', finish: Gloss, barcode: '6972852110296'}
+        '007': {name: Glossy Yellow, nameZh: 光泽黄, hex: '#F6CC36', finish: Gloss, barcode: '6972852110302'}
+        '008': {name: Glossy Purple, nameZh: 光泽紫, finish: Gloss, barcode: '6972852110319'}
+        '009': {name: Glossy Rose Red, nameZh: 光泽玫瑰红, hex: '#DD426D', finish: Gloss, barcode: '6972852110326'}
+        '013': {name: Glossy Pink, nameZh: 光泽粉, finish: Gloss, barcode: '6972852110364'}
+        '014': {name: Glossy Azure, nameZh: 光泽天蓝, finish: Gloss, barcode: '6972852110371'}
+        '015': {name: Glossy Wine Red, nameZh: 光泽酒红, finish: Gloss, barcode: '6972852110388'}
+        '071': {name: Light Gray, nameZh: 浅灰, hex: '#A8A9AC', barcode: '6972852110395'}
+        '072': {name: Medium Gray, nameZh: 中灰, hex: '#77787B', barcode: '6972852110401'}
+        '073': {name: Dark Gray, nameZh: 深灰, hex: '#515255', barcode: '6972852110418'}
+    - set: Mecha Color
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-mecha-color-special-color-series-100ml-airbrush-use
+      volumeMl: 100
+      paints:
+        '051': {name: Mecha White, nameZh: 机甲白, hex: '#EFF0F3'}
+        '052': {name: Mecha Black, nameZh: 机甲黑, hex: '#2C283C', barcode: '6972852110470'}
+        '053': {name: Flaming Red, nameZh: 烈焰红, hex: '#E93122', barcode: '6972852110487'}
+        '054': {name: Mecha Orange, nameZh: 机甲橙黄, hex: '#FDB616', barcode: '6972852110494'}
+        '055': {name: Cobalt Blue, nameZh: 钴蓝色, hex: '#3349B8', barcode: '6972852110500'}
+        '056': {name: Mecha Light Green, nameZh: 机甲浅绿, hex: '#E4E6D5', barcode: '6972852110517'}
+        '057': {name: Mecha Dark Green, nameZh: 机甲深绿, hex: '#A3AC8E', barcode: '6972852110524'}
+        '058': {name: Mecha Wine Red, nameZh: 机甲酒红, hex: '#7F3547', barcode: '6972852110531'}
+        '059': {name: Mecha Pink, nameZh: 机甲粉红, hex: '#E3AEA2', barcode: '6972852110548'}
+        '060': {name: Mecha Blue, nameZh: 机甲蓝, hex: '#2456A3', barcode: '6972852110555'}
+    - set: Premium Color
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-mecha-color-special-color-series-100ml-airbrush-use
+      volumeMl: 100
+      paints:
+        '183': {name: Premium Red, nameZh: 魔幻红, barcode: '6972852110449'}
+        '184': {name: Premium Blue, nameZh: 魔幻蓝, barcode: '6972852110456'}
+    - set: Clear Color
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-041-049-clear-color-series-100ml-airbrush-use
+      volumeMl: 100
+      paints:
+        '041': {name: Clear Red, nameZh: 光泽透明红, finish: Gloss, barcode: '6972852110791'}
+        '042': {name: Clear Orange, nameZh: 光泽透明橙, finish: Gloss, barcode: '6972852110807'}
+        '043': {name: Clear Black, nameZh: 光泽透明黑, finish: Gloss, barcode: '6972852110814'}
+        '044': {name: Clear Blue, nameZh: 光泽透明蓝, finish: Gloss, barcode: '6972852110821'}
+        '045': {name: Clear Yellow, nameZh: 光泽透明黄, finish: Gloss, barcode: '6972852110838'}
+        '046': {name: Clear Purple, nameZh: 光泽透明紫, finish: Gloss, barcode: '6972852110845'}
+        '047': {name: Clear Light Green, nameZh: 光泽透明绿, finish: Gloss}
+        '048': {name: Clear Blue Green, nameZh: 光泽透明蓝绿, finish: Gloss}
+        '049': {name: Clear Pink, nameZh: 光泽透明粉红, finish: Gloss, barcode: '6972852110876'}
+    - set: Fluorescent Color
+      statedBy: shop
+      url: https://aztoyhobby.com/collections/hobby-mio-paint
+      volumeMl: 50
+      paints:
+        '081': {name: Fluorescent White, barcode: '6972852115994'}
+        '082': {name: Fluorescent Green, barcode: '6972852116007'}
+        '083': {name: Fluorescent Blue, barcode: '6972852116014'}
+        '084': {name: Fluorescent Yellow, barcode: '6972852116021'}
+        '085': {name: Fluorescent Purple, barcode: '6972852116038'}
+        '086': {name: Fluorescent Orange Yellow, barcode: '6972852116045'}
+        '087': {name: Fluorescent Red, barcode: '6972852116052'}
+        '088': {name: Fluorescent Orange Red, barcode: '6972852116069'}
+        '089': {name: Fluorescent Pink, barcode: '6972852116076'}
+        '090': {name: Fluorescent Peach, barcode: '6972852116083'}
+        '091': {name: Fluorescent Orange, barcode: '6972852116090'}
+    - set: Metallic Color
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-50ml-metallic-color-series-airbrush-use
+      volumeMl: 50
+      paints:
+        '101': {name: Red Gold, nameZh: 赤金, finish: Metallic, barcode: '6972852115505'}
+        '102': {name: Green Gold, nameZh: 青金, finish: Metallic, barcode: '6972852110579'}
+        '103': {name: Deep Stainless Steel, nameZh: 深不锈钢, finish: Metallic, barcode: '6972852115529'}
+        '104': {name: Mirror Silver, nameZh: 镜面白银, finish: Metallic, barcode: '6972852115536'}
+        '105': {name: Detail Metal Color, nameZh: 细节金属色, finish: Metallic, barcode: '6972852115543'}
+        '106': {name: Knight Gold, nameZh: 骑士金, finish: Metallic}
+        '107': {name: Champagne Gold, nameZh: 香槟金, finish: Metallic, barcode: '6972852116106'}
+        '108': {name: Light Champagne Gold, nameZh: 浅香槟金, finish: Metallic, barcode: '6972852116113'}
+        '109': {name: Titanium Gold, nameZh: 钛金, finish: Metallic, barcode: '6972852116120'}
+        '110': {name: Rose Gold, nameZh: 玫瑰金, finish: Metallic, barcode: '6972852116137'}
+        '111': {name: Tungsten Steel, nameZh: 钨钢, finish: Metallic, barcode: '6972852116144'}
+        '112': {name: Duralumin, nameZh: 杜拉铝, finish: Metallic, barcode: '6972852116151'}
+        '113': {name: White Aluminum, nameZh: 白铝, finish: Metallic, barcode: '6972852116168'}
+        '114': {name: Dark Iron, nameZh: 黑铁, finish: Metallic, barcode: '6972852116175'}
+        '115': {name: Light Stainless Steel, nameZh: 浅不锈钢, finish: Metallic, barcode: '6972852116182'}
+        '301': {name: Metal Violet, nameZh: 合金紫, finish: Metallic, barcode: '6972852115567'}
+        '302': {name: Metal Black, nameZh: 合金黑, finish: Metallic, barcode: '6972852115574'}
+        '303': {name: Metal Yellow, nameZh: 合金黄, finish: Metallic, barcode: '6972852115581'}
+    - set: Color Metal
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-121-129-color-metal-series-50ml-airbrush-use
+      volumeMl: 50
+      paints:
+        '121': {name: Metal Red, nameZh: 金属红, finish: Metallic, barcode: '6972852110883'}
+        '122': {name: Metal Blue, nameZh: 金属蓝, finish: Metallic, barcode: '6972852110890'}
+        '123': {name: Metal Green, nameZh: 金属绿, finish: Metallic, barcode: '6972852110906'}
+        '124': {name: Metal Violet, nameZh: 金属紫, finish: Metallic, barcode: '6972852110913'}
+        '125': {name: Metal Pink, nameZh: 金属粉红, finish: Metallic, barcode: '6972852110920'}
+        '126': {name: Metallic Amber Green, nameZh: 金属琥珀绿, finish: Metallic, barcode: '6972852112221'}
+        '127': {name: Metal Turquoise, nameZh: 金属松石绿, finish: Metallic, barcode: '6972852110937'}
+        '128': {name: Metal Sapphire Blue, nameZh: 金属宝蓝, finish: Metallic, barcode: '6972852110944'}
+        '129': {name: Metallic Rose Red, nameZh: 金属玫红, finish: Metallic, barcode: '6972852112238'}
+    - set: Top Coat
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-010-012-top-coat-50ml-airbrush-use
+      volumeMl: 50
+      paints:
+        '010': {name: Gloss Top Coat, nameZh: 光泽保护漆, finish: Gloss}
+        '011': {name: Semi Gloss Top Coat, nameZh: 半光泽保护漆, finish: Satin, barcode: '6972852110340'}
+        '012': {name: Flat Top Coat, nameZh: 消光保护漆, finish: Matte}
+    - set: Surfacer Evo
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-201-206-surfacer-evo-50ml-airbrush-use
+      volumeMl: 50
+      paints:
+        '201': {name: Gray Surfacer, nameZh: 修件灰补土, hex: '#6F7279', finish: Matte}
+        '202': {name: NB Black Surfacer, nameZh: NB黑补土, finish: Satin}
+        '203': {name: NB Gray Surfacer, nameZh: NB灰补土, hex: '#8B8F93', finish: Satin}
+        '204': {name: NB White Surfacer, nameZh: NB白补土, hex: '#FFFFFF', finish: Satin, barcode: '6972852110654'}
+        '205': {name: GK Surfacer, nameZh: GK专用灰补土, hex: '#9F9F9A', finish: Satin}
+        '206': {name: Gloss Black Surfacer, nameZh: 光泽黑补土, finish: Gloss}
+    # The maker's sheet states these two barcodes. The jars print the codes as SP001 and SP002.
+    - set: Limited Color
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/hobby-mio-sp01-sp02-limited-color-lacquer-paint-10ml-%E6%B0%91%E7%94%A8%E8%89%B2%E7%B3%BB%E5%88%97%E6%B2%B9%E6%BC%86
+      volumeMl: 10
+      paints:
+        SP01: {name: '99T Yellow', nameZh: '99T赛车橙黄', finish: Gloss, barcode: '6972852115048'}
+        SP02: {name: Pink Pig, nameZh: 粉猪, finish: Gloss, barcode: '6972852117172'}
+    # Water-based acrylics, thinned for the airbrush too. The Taiwanese shop shows the maker's pictures (label with code and both
+    # names, chart with flat chips) and states the barcodes, but none for the clear coats.
+    - set: Acrylic Basic Color
+      statedBy: maker-print
+      url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86%E5%9F%BA%E7%A4%8E%E8%89%B2-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-%E9%BB%91%E8%89%B2-%E7%81%B0%E8%89%B2-%E7%99%BD%E8%89%B2-%E7%B4%85%E8%89%B2-%E8%97%8D%E8%89%B2-50ml
+      volumeMl: 50
+      paints:
+        W001: {name: White, nameZh: 白色, hex: '#FFFDFC', finish: Satin, barcode: '6972852119503'}
+        W002: {name: Black, nameZh: 黑色, hex: '#050505', finish: Satin, barcode: '6972852119510'}
+        W003: {name: Red, nameZh: 红色, hex: '#CF010A', finish: Satin, barcode: '6972852119527'}
+        W004: {name: Orange, nameZh: 橙黄色, hex: '#EA6F1D', finish: Satin, barcode: '6972852119534'}
+        W005: {name: Blue, nameZh: 蓝色, hex: '#2459B3', finish: Satin, barcode: '6972852119541'}
+        W006: {name: Green, nameZh: 绿色, hex: '#0FA744', finish: Satin, barcode: '6972852119558'}
+        W007: {name: Yellow, nameZh: 黄色, hex: '#F8D551', finish: Satin, barcode: '6972852119565'}
+        W008: {name: Purple, nameZh: 紫色, hex: '#4718A4', finish: Satin, barcode: '6972852119572'}
+        W009: {name: Rose Red, nameZh: 玫红色, hex: '#DB1964', finish: Satin, barcode: '6972852119589'}
+        W010: {name: Pink, nameZh: 粉色, hex: '#F7A8C7', finish: Satin, barcode: '6972852119596'}
+        W011: {name: Sky Blue, nameZh: 天蓝色, hex: '#489FF0', finish: Satin, barcode: '6972852119602'}
+        W012: {name: Wine Red, nameZh: 酒红色, hex: '#A61272', finish: Satin, barcode: '6972852119619'}
+        W013: {name: Light Gray, nameZh: 浅灰色, hex: '#B5B5B5', finish: Satin, barcode: '6972852119626'}
+        W014: {name: Medium Gray, nameZh: 中灰色, hex: '#949494', finish: Satin, barcode: '6972852119633'}
+        W015: {name: Dark Gray, nameZh: 深灰色, hex: '#646464', finish: Satin, barcode: '6972852119640'}
+    - set: Acrylic Premium Color
+      statedBy: maker-print
+      url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86-%E6%A9%9F%E7%94%B2%E9%99%90%E5%AE%9A%E8%89%B2-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-%E6%A9%9F%E7%94%B2%E7%99%BD-%E6%A9%9F%E7%94%B2%E9%BB%91-%E6%A9%9F%E7%94%B2%E7%84%B0%E7%B4%85-50ml
+      volumeMl: 50
+      paints:
+        W801: {name: Mecha White, nameZh: 机甲白色, hex: '#FFFDFC', finish: Satin, barcode: '6972852119886'}
+        W802: {name: Mecha Black, nameZh: 机甲黑色, hex: '#0B1224', finish: Satin, barcode: '6972852119893'}
+        W803: {name: Flaming Red, nameZh: 机甲焰红色, hex: '#F91916', finish: Satin, barcode: '6972852119909'}
+        W804: {name: Mecha Orange, nameZh: 机甲橙黄色, hex: '#FF9201', finish: Satin, barcode: '6972852119916'}
+        W805: {name: Cobalt Blue, nameZh: 机甲钴蓝色, hex: '#0C13CB', finish: Satin, barcode: '6972852119923'}
+        W806: {name: Mecha Light Green, nameZh: 机甲浅绿色, hex: '#B1C585', finish: Satin, barcode: '6972852119930'}
+        W807: {name: Mecha Dark Green, nameZh: 机甲深绿色, hex: '#3B4C31', finish: Satin, barcode: '6972852119947'}
+        W808: {name: Mecha Wine Red, nameZh: 机甲酒红色, hex: '#9A001D', finish: Satin, barcode: '6972852119954'}
+        W809: {name: Mecha Pink, nameZh: 机甲粉红色, hex: '#EC6A52', finish: Satin, barcode: '6972852119961'}
+        W810: {name: Mecha Blue, nameZh: 机甲蓝色, hex: '#0038D5', finish: Satin, barcode: '6972852119978'}
+        W811: {name: Gun Gray, nameZh: 机甲枪灰色, hex: '#515A61', finish: Satin, barcode: '6972852119985'}
+        W812: {name: Mecha Frame Gray, nameZh: 机甲骨架灰色, finish: Metallic, barcode: '6972852119992'}
+        W813: {name: Mecha Purple, nameZh: 机甲紫色, hex: '#8F67B9', finish: Satin, barcode: '6972852111019'}
+    - set: Acrylic Metal Color
+      statedBy: maker-print
+      url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86-%E6%B0%B4%E6%80%A7%E6%BC%86%E9%87%91%E5%B1%AC%E8%89%B2-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-50ml-%E8%B5%A4%E9%87%91%E8%89%B2-%E7%99%BD%E9%8A%80%E8%89%B2-%E9%A8%8E%E5%A3%AB%E9%87%91
+      volumeMl: 50
+      paints:
+        W101: {name: Red Gold, nameZh: 赤金色, finish: Metallic, barcode: '6972852119657'}
+        W102: {name: Green Gold, nameZh: 青金色, finish: Metallic, barcode: '6972852119664'}
+        W103: {name: Deep Stainless Steel, nameZh: 深不锈钢, finish: Metallic, barcode: '6972852119671'}
+        W104: {name: Silver, nameZh: 白银色, finish: Metallic, barcode: '6972852119688'}
+        W105: {name: Myth Silver, nameZh: 秘银色, finish: Metallic, barcode: '6972852119695'}
+        W106: {name: Knight Gold, nameZh: 骑士金色, finish: Metallic, barcode: '6972852119701'}
+        W107: {name: Champagne Gold, nameZh: 香槟金色, finish: Metallic, barcode: '6972852119718'}
+        W108: {name: Champagne Gold (Light), nameZh: 浅香槟金色, finish: Metallic, barcode: '6972852119725'}
+        W109: {name: Titanium Gold, nameZh: 钛金色, finish: Metallic, barcode: '6972852119732'}
+        W110: {name: Rose Gold, nameZh: 玫瑰金色, finish: Metallic, barcode: '6972852119749'}
+        W111: {name: Tungsten Steel, nameZh: 钨钢色, finish: Metallic, barcode: '6972852119756'}
+        W112: {name: Duralumin, nameZh: 杜拉铝色, finish: Metallic, barcode: '6972852119763'}
+        W113: {name: White Aluminum, nameZh: 白铝色, finish: Metallic, barcode: '6972852119770'}
+        W114: {name: Dark Iron, nameZh: 黑铁色, finish: Metallic, barcode: '6972852119787'}
+        W115: {name: Light Stainless Steel, nameZh: 浅不锈钢色, finish: Metallic, barcode: '6972852119794'}
+    - set: Acrylic Surfacer
+      statedBy: maker-print
+      url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86%E6%B0%B4%E8%A3%9C%E5%9C%9F-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-%E9%BB%91%E8%89%B2-%E7%81%B0%E8%89%B2-%E7%99%BD%E8%89%B2-%E9%80%8F%E6%98%8E-%E4%BA%AE%E5%85%89%E9%BB%91-50ml
+      volumeMl: 50
+      paints:
+        W201: {name: Black Surfacer, nameZh: 黑色水补土, finish: Satin, barcode: '6972852119800'}
+        W202: {name: Gray Surfacer, nameZh: 灰色水补土, finish: Satin, barcode: '6972852119817'}
+        W203: {name: White Surfacer, nameZh: 白色水补土, finish: Satin, hex: '#FFFFFF', barcode: '6972852119824'}
+        W204: {name: Clear Surfacer, nameZh: 透明水补土, finish: Satin, barcode: '6972852119831'}
+        W205: {name: Gloss Black Surfacer, nameZh: 亮光黑水补土, finish: Gloss, barcode: '6972852119848'}
+    - set: Acrylic Clear Coat
+      statedBy: maker-print
+      url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86-%E6%B0%B4%E6%80%A7%E6%BC%86%E4%BF%9D%E8%AD%B7%E6%BC%86-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-50ml-%E5%95%9E%E5%85%89-%E5%8D%8A%E5%85%89-%E4%BA%AE%E5%85%89
+      volumeMl: 50
+      paints:
+        W301: {name: Matte Clear Coat, nameZh: 哑光透明保护漆, finish: Matte}
+        W302: {name: Semi-Gloss Clear Coat, nameZh: 半光透明保护漆, finish: Satin}
+        W303: {name: Gloss Clear Coat, nameZh: 亮光透明保护漆, finish: Gloss}
+    # Also in 250 ml, which is WT-01 with another barcode.
+    - set: Acrylic Color Thinner
+      statedBy: maker-print
+      url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86-%E6%B0%B4%E6%80%A7%E6%BC%86%E5%B0%88%E7%94%A8%E7%A8%80%E9%87%8B%E5%8A%91-%E7%B7%A9%E4%B9%BE%E7%A8%80%E9%87%8B%E5%8A%91-50ml-250ml
+      volumeMl: 50
+      paints:
+        WT-01: {name: Acrylic Color Thinner Standard, nameZh: 水性标准稀释剂, barcode: '6972852111064'}
+        WT-02: {name: Acrylic Color Thinner Leveling, nameZh: 水性缓干稀释剂, barcode: '6972852111088'}
+    # Water-based markers with a soft tip. The shop shows the maker's pictures with code and Chinese name; the English names are
+    # those of MyGunpla Hobby Store and Robot Kai. B01 is only in the shelf title of the latter, M07 nowhere.
+    - set: Metallic Marker
+      statedBy: maker-print
+      url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-%E9%87%91%E5%B1%AC%E8%89%B2-%E5%9F%BA%E7%A4%8E%E8%89%B2-%E6%B0%B4%E6%80%A7%E9%8B%BC%E5%BD%88%E9%BA%A5%E5%85%8B%E7%AD%86-%E9%BA%A5%E5%85%8B%E7%AD%86-%E6%A8%A1%E5%9E%8B%E9%BA%A5%E5%85%8B%E7%AD%86-%E9%A6%AC%E5%85%8B%E7%AD%86
+      paints:
+        M-01: {name: Knight Gold, nameZh: 骑士金, finish: Metallic, barcode: '6972852111163'}
+        M-02: {name: Armor Silver, nameZh: 盔甲银, finish: Metallic, barcode: '6972852111170'}
+        M-03: {name: Stainless Steel, nameZh: 不锈钢, finish: Metallic, barcode: '6972852111187'}
+        M-04: {name: Metallic Red, nameZh: 金属红, finish: Metallic, barcode: '6972852111194'}
+        M-05: {name: Metallic Blue, nameZh: 金属蓝, finish: Metallic, barcode: '6972852111200'}
+        M-06: {name: Metallic Green, nameZh: 金属绿, finish: Metallic, barcode: '6972852111217'}
+        M-08: {name: Metallic Turquoise Green, nameZh: 合金松石绿, finish: Metallic, barcode: '6972852113044'}
+        M-09: {name: Metallic Pink, nameZh: 合金粉红, finish: Metallic, barcode: '6972852113051'}
+        M-10: {name: Metallic Fuchsia, nameZh: 合金玫红, finish: Metallic, barcode: '6972852113068'}
+        M-11: {name: Metallic Purple, nameZh: 合金紫, finish: Metallic, barcode: '6972852113075'}
+        M-12: {name: Metallic Black, nameZh: 合金黑, finish: Metallic, barcode: '6972852113082'}
+        M-13: {name: Metallic Antique Brass, nameZh: 合金古铜, finish: Metallic, barcode: '6972852113099'}
+    # The second generation takes the numbers of the lacquers. The pictures say what a pen was before: MK-103 was M-03, MK-104 was
+    # M-02 and MK-114 was M-12.
+    - set: Metallic Marker Second Generation
+      statedBy: maker-print
+      url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-%E9%87%91%E5%B1%AC%E8%89%B2-%E5%9F%BA%E7%A4%8E%E8%89%B2-%E6%B0%B4%E6%80%A7%E9%8B%BC%E5%BD%88%E9%BA%A5%E5%85%8B%E7%AD%86-%E9%BA%A5%E5%85%8B%E7%AD%86-%E6%A8%A1%E5%9E%8B%E9%BA%A5%E5%85%8B%E7%AD%86-%E9%A6%AC%E5%85%8B%E7%AD%86
+      paints:
+        MK-103: {name: Deep Stainless Steel, nameZh: 深不锈钢, finish: Metallic}
+        MK-104: {name: Silver, nameZh: 白银, finish: Metallic, barcode: '6972852118667'}
+        MK-106: {name: Knight Gold, nameZh: 骑士金, finish: Metallic}
+        MK-114: {name: Dark Iron, nameZh: 黑铁, finish: Metallic}
+        MK-121: {name: Metal Red, nameZh: 金属红, finish: Metallic}
+        MK-124: {name: Metal Violet, nameZh: 合金紫, finish: Metallic}
+    # The chips are the flat discs of the maker's pictures of the second generation, which keeps these numbers.
+    - set: Soft Touch Marker
+      statedBy: maker-print
+      url: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-%E9%87%91%E5%B1%AC%E8%89%B2-%E5%9F%BA%E7%A4%8E%E8%89%B2-%E6%B0%B4%E6%80%A7%E9%8B%BC%E5%BD%88%E9%BA%A5%E5%85%8B%E7%AD%86-%E9%BA%A5%E5%85%8B%E7%AD%86-%E6%A8%A1%E5%9E%8B%E9%BA%A5%E5%85%8B%E7%AD%86-%E9%A6%AC%E5%85%8B%E7%AD%86
+      paints:
+        B-02: {name: Orange, nameZh: 橙, barcode: '6972852113952'}
+        B-03: {name: Yellow, nameZh: 黄, barcode: '6972852113969'}
+        B-04: {name: Green, nameZh: 绿, hex: '#26BE5B', barcode: '6972852113976'}
+        B-05: {name: Cyan, nameZh: 青, hex: '#3EE3E9', barcode: '6972852113983'}
+        B-06: {name: Blue, nameZh: 蓝, barcode: '6972852113990'}
+        B-07: {name: Purple, nameZh: 紫, hex: '#B678CB', barcode: '6972852114003'}
+        B-08: {name: Light Skin Tone, nameZh: 浅肤色, hex: '#F6E3D8', barcode: '6972852114010'}
+        B-09: {name: Normal Skin Tone, nameZh: 普通肤色, barcode: '6972852114027'}
+        B-10: {name: Deep Skin Tone, nameZh: 深肤色, hex: '#F1C2A2', barcode: '6972852114034'}
+    # Matt, with a tip that turns: the maker's pictures have code and Chinese name, two shops the English one.
+    - set: Mecha Marker
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/hobby-mio-water-base-marker-matte-color-series-%E5%96%B5%E5%8C%A0%E6%B0%B4%E6%80%A7%E5%93%91%E5%85%89%E8%89%B2%E9%A9%AC%E5%85%8B%E7%AC%94
+      paints:
+        MC01: {name: Armor Black, nameZh: 装甲黑, finish: Matte, barcode: '6972852112245'}
+        MC02: {name: Armor White, nameZh: 装甲白, finish: Matte, barcode: '6972852112252'}
+        MC03: {name: Flaming Red, nameZh: 烈焰红, finish: Matte, barcode: '6972852112269'}
+        MC04: {name: Mecha Orange, nameZh: 机甲橙, finish: Matte, barcode: '6972852112276'}
+        MC05: {name: Sapphire Blue, nameZh: 宝石蓝, finish: Matte, barcode: '6972852112283'}
+        MC06: {name: Mecha Light Green, nameZh: 机甲浅绿, finish: Matte, barcode: '6972852112290'}
+        MC07: {name: Mecha Dark Green, nameZh: 机甲深绿, finish: Matte, barcode: '6972852112306'}
+        MC08: {name: Mecha Pink, nameZh: 机甲粉红, finish: Matte, barcode: '6972852112313'}
+    # The maker's chart has MF04 and MF05 the other way round; its pictures of the pens and both shops agree on this.
+    - set: Fluorescent Marker
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/hobby-mio-water-based-marker-fluorescent-color-%E5%96%B5%E5%8C%A0%E6%B0%B4%E6%80%A7%E8%8D%A7%E5%85%89%E9%A9%AC%E5%85%8B%E7%AC%94
+      paints:
+        MF01: {name: Fluorescent Red, nameZh: 荧光红, finish: Matte, barcode: '6972852112955'}
+        MF02: {name: Fluorescent Yellow, nameZh: 荧光黄, finish: Matte, barcode: '6972852112962'}
+        MF03: {name: Fluorescent Blue, nameZh: 荧光蓝, finish: Matte, barcode: '6972852112979'}
+        MF04: {name: Fluorescent Green, nameZh: 荧光绿, finish: Matte, barcode: '6972852112986'}
+        MF05: {name: Fluorescent Orange, nameZh: 荧光橙, finish: Matte, barcode: '6972852112993'}
+        MF06: {name: Fluorescent Pink, nameZh: 荧光粉红, finish: Matte, barcode: '6972852113006'}
+        MF07: {name: Fluorescent Purple, nameZh: 荧光紫, finish: Matte, barcode: '6972852113013'}
+    - set: Panel Line Marker
+      statedBy: shop
+      url: https://www.mghobby.com.my/product/hobby-mio-model-marker-pen-fine-tip-for-panel-lines-oil-base-%E5%96%B5%E5%8C%A0%E6%B2%B9%E6%80%A7%E6%A8%A1%E5%9E%8B%E6%89%8B%E5%8A%9E%E7%94%A8%E5%8B%BE%E7%BA%BF%E7%AC%94
+      paints:
+        L-01: {name: Panel Line Black, barcode: '6972852113914'}
+        L-02: {name: Panel Line Gray, barcode: '6972852113921'}
+        L-03: {name: Panel Line Brown, barcode: '6972852113938'}
+    - set: Super Metallic Marker
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/hobby-mio-super-metallic-color-marker-%E5%96%B5%E5%8C%A0%E7%94%B5%E9%95%80%E9%87%91%E5%B1%9E%E9%A9%AC%E5%85%8B%E7%AC%94
+      paints:
+        - {name: Silver, nameZh: 电镀银, finish: Metallic, barcode: '6972852115871'}
+        - {name: Knight Gold, nameZh: 骑士金, finish: Metallic, barcode: '6972852115895'}
+        - {name: Green Gold, nameZh: 青金, finish: Metallic, barcode: '6972852115888'}
+        - {name: Red Gold, nameZh: 赤金, finish: Metallic, barcode: '6972852115901'}
+        - {name: Antique Gold, nameZh: 古铜金, finish: Metallic, barcode: '6972852115918'}
+        - {name: Rose Gold, nameZh: 玫瑰金, finish: Metallic, barcode: '6972852115925'}
+    # Oil-based. The names are those of OE Shop; the others write only Silver, Gold, Red, Green and Blue.
+    - set: Laser Pearlescent Marker
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/hobby-mio-holographic-marker-oil-based-%E9%95%AD%E5%B0%84%E7%8F%A0%E5%85%89%E9%A9%AC%E5%85%8B%E7%AC%94%E7%B3%BB%E5%88%97
+      paints:
+        P-01: {name: Laser Silver, nameZh: 镭射银, finish: Metallic, barcode: '6972852116724'}
+        P-02: {name: Laser Gold, nameZh: 镭射金, finish: Metallic, barcode: '6972852116731'}
+        P-03: {name: Awakening Red, nameZh: 觉醒红, finish: Metallic, barcode: '6972852116748'}
+        P-04: {name: Stand Green, nameZh: 立场绿, finish: Metallic, barcode: '6972852116755'}
+        P-05: {name: Energy Blue, nameZh: 能量蓝, finish: Metallic, barcode: '6972852116762'}
+    # HMT-11 between them is a paint stripper.
+    - set: Thinners
+      statedBy: shop
+      url: https://www.mghobby.com.my/product/hobby-mio-hmt-01-color-thinner-standard-500ml
+      paints:
+        HMT-01: {name: Color Thinner Standard, volumeMl: 500}
+        HMT-02: {name: Leveling Thinner, volumeMl: 500}
+        HMT-04: {name: Tools Cleaner, volumeMl: 500}
+        HMT-10: {name: Primer, volumeMl: 80}
+        HMX-20: {name: Enamel Thinner, volumeMl: 80}

@@ -18,6 +18,13 @@
 # The colour cards show a glossy figure painted with each paint, which is no even colour. Only the soft tip markers
 # have flat fields (data/paints/swatch-sources.yaml).
 #
+# The last three ranges are paints made with others (Racing Miku 2026, and NAZCA), which the maker's site does not have yet. A
+# shop in Malaysia shows the maker's pictures of them. The names are those of the labels, except that of XG-108: its label
+# shows only the end, "...ach" (Peach), so it has the name of the shop, which is also that of the pen MK-13.
+#
+# The maker states no barcode. Those of the pens are the stock numbers of OE Shop (Britain). A pen that it has with two has the later one
+# here (6977151 and what follows, which the newest pens have) and the earlier in data/paints/overrides.yaml.
+#
 # To update: read the pages of the paints on the site again; a new paint has a new page or stands on a colour card.
 dspiae:
   source: dspiae-lists
@@ -25,6 +32,12 @@ dspiae:
     - title: The colour cards on the product pages of the maker's site
       url: https://www.dspiae.com/
       read: '2026-12-27'
+    - title: DSPIAE pages of MyGunpla Hobby Store, with the maker's pictures
+      url: https://www.mghobby.com.my/product/dspiae-soft-tip-acrylic-marker-racing-miku-2026-ver
+      read: '2026-12-28'
+    - title: The DSPIAE shelf of OE Shop
+      url: https://oeshop.co.uk/collections/dspiae
+      read: '2026-12-29'
   ranges:
     - set: Acrylic Paint Basic
       url: https://www.dspiae.com/productinfo/1028552.html
@@ -332,58 +345,58 @@ dspiae:
     - set: Soft Tip Markers
       url: https://www.dspiae.com/productinfo/1028605.html
       paints:
-        MK-01: {name: 'Black', nameZh: '黑色'}
-        MK-02: {name: 'White', nameZh: '白色'}
-        MK-03: {name: 'Grey', nameZh: '灰色'}
-        MK-04: {name: 'Mecha Red', nameZh: '机甲红'}
-        MK-05: {name: 'Mecha Blue', nameZh: '机甲蓝'}
-        MK-06: {name: 'Mecha Green', nameZh: '机甲绿'}
-        MK-07: {name: 'Mecha Yellow', nameZh: '机甲黄'}
-        MK-08: {name: 'Mecha Grey', nameZh: '机甲灰'}
-        MK-09: {name: 'Purple', nameZh: '紫色'}
-        MK-10: {name: 'Pink', nameZh: '粉色'}
-        MK-11: {name: 'Sky Blue', nameZh: '天蓝色'}
-        MK-12: {name: 'Armour Green', nameZh: '装甲绿'}
-        MKM-01: {name: 'Metallic Black', nameZh: '金属黑', metallic: true}
-        MKM-02: {name: 'Metallic Silver', nameZh: '金属银', metallic: true}
-        MKM-03: {name: 'Metallic Red', nameZh: '金属红', metallic: true}
-        MKM-04: {name: 'Metallic Blue', nameZh: '金属蓝', metallic: true}
-        MKM-05: {name: 'Metallic Green', nameZh: '金属绿', metallic: true}
-        MKM-06: {name: 'Metallic Yellow', nameZh: '金属黄', metallic: true}
-        MKM-07: {name: 'Gunmetal', nameZh: '枪灰色', metallic: true}
-        MKM-08: {name: 'Metallic Purple', nameZh: '金属紫', metallic: true}
-        MKM-09: {name: 'Elegant Gold', nameZh: '雅金', metallic: true}
-        MKM-10: {name: 'Gilded Gold', nameZh: '鎏金', metallic: true}
-        MKF-01: {name: 'Fluorescent Green', nameZh: '荧光绿'}
-        MKF-02: {name: 'Fluorescent Red', nameZh: '荧光红'}
-        MKF-03: {name: 'Fluorescent Yellow', nameZh: '荧光黄'}
-        MKF-06: {name: 'Fluorescent Orange', nameZh: '荧光橙'}
-        MKF-07: {name: 'Fluorescent Pink', nameZh: '荧光粉'}
+        MK-01: {name: 'Black', nameZh: '黑色', barcode: '6977151540584'}
+        MK-02: {name: 'White', nameZh: '白色', barcode: '6977151540591'}
+        MK-03: {name: 'Grey', nameZh: '灰色', barcode: '6977151540607'}
+        MK-04: {name: 'Mecha Red', nameZh: '机甲红', barcode: '6977151540614'}
+        MK-05: {name: 'Mecha Blue', nameZh: '机甲蓝', barcode: '6977151540621'}
+        MK-06: {name: 'Mecha Green', nameZh: '机甲绿', barcode: '6977151540638'}
+        MK-07: {name: 'Mecha Yellow', nameZh: '机甲黄', barcode: '6977151540645'}
+        MK-08: {name: 'Mecha Grey', nameZh: '机甲灰', barcode: '6977151540652'}
+        MK-09: {name: 'Purple', nameZh: '紫色', barcode: '6970845567294'}
+        MK-10: {name: 'Pink', nameZh: '粉色', barcode: '6977151540676'}
+        MK-11: {name: 'Sky Blue', nameZh: '天蓝色', barcode: '6970845567324'}
+        MK-12: {name: 'Armour Green', nameZh: '装甲绿', barcode: '6977151540690'}
+        MKM-01: {name: 'Metallic Black', nameZh: '金属黑', metallic: true, barcode: '6977151540706'}
+        MKM-02: {name: 'Metallic Silver', nameZh: '金属银', metallic: true, barcode: '6977151540713'}
+        MKM-03: {name: 'Metallic Red', nameZh: '金属红', metallic: true, barcode: '6977151540720'}
+        MKM-04: {name: 'Metallic Blue', nameZh: '金属蓝', metallic: true, barcode: '6977151540737'}
+        MKM-05: {name: 'Metallic Green', nameZh: '金属绿', metallic: true, barcode: '6977151540744'}
+        MKM-06: {name: 'Metallic Yellow', nameZh: '金属黄', metallic: true, barcode: '6977151540751'}
+        MKM-07: {name: 'Gunmetal', nameZh: '枪灰色', metallic: true, barcode: '6977151540768'}
+        MKM-08: {name: 'Metallic Purple', nameZh: '金属紫', metallic: true, barcode: '6977151540775'}
+        MKM-09: {name: 'Elegant Gold', nameZh: '雅金', metallic: true, barcode: '6977151546616'}
+        MKM-10: {name: 'Gilded Gold', nameZh: '鎏金', metallic: true, barcode: '6977151546623'}
+        MKF-01: {name: 'Fluorescent Green', nameZh: '荧光绿', barcode: '6977151540782'}
+        MKF-02: {name: 'Fluorescent Red', nameZh: '荧光红', barcode: '6970845565948'}
+        MKF-03: {name: 'Fluorescent Yellow', nameZh: '荧光黄', barcode: '6970845568598'}
+        MKF-06: {name: 'Fluorescent Orange', nameZh: '荧光橙', barcode: '6970845566228'}
+        MKF-07: {name: 'Fluorescent Pink', nameZh: '荧光粉', barcode: '6977151540829'}
     - set: Metallic Color Markers
       url: https://www.dspiae.com/productinfo/1109785.html
       paints:
-        MKA-01: {name: 'Red', nameZh: '金属红', metallic: true}
-        MKA-02: {name: 'Orange', nameZh: '金属橙', metallic: true}
-        MKA-03: {name: 'Yellow', nameZh: '金属黄', metallic: true}
-        MKA-04: {name: 'Yellow Green', nameZh: '金属黄绿', metallic: true}
-        MKA-05: {name: 'Green', nameZh: '金属绿', metallic: true}
-        MKA-06: {name: 'Cyan', nameZh: '金属青', metallic: true}
-        MKA-07: {name: 'Blue', nameZh: '金属蓝', metallic: true}
-        MKA-08: {name: 'Purple', nameZh: '金属紫', metallic: true}
-        MKA-09: {name: 'Magenta', nameZh: '金属紫红', metallic: true}
-        MKA-10: {name: 'Knight Gold', nameZh: '骑士金', metallic: true}
-        MKA-11: {name: 'Silver', nameZh: '金属银', metallic: true}
-        MKA-12: {name: 'Bronze', nameZh: '古铜色', metallic: true}
+        MKA-01: {name: 'Red', nameZh: '金属红', metallic: true, barcode: '6977151541758'}
+        MKA-02: {name: 'Orange', nameZh: '金属橙', metallic: true, barcode: '6977151541765'}
+        MKA-03: {name: 'Yellow', nameZh: '金属黄', metallic: true, barcode: '6977151541772'}
+        MKA-04: {name: 'Yellow Green', nameZh: '金属黄绿', metallic: true, barcode: '6970845565214'}
+        MKA-05: {name: 'Green', nameZh: '金属绿', metallic: true, barcode: '6977151541796'}
+        MKA-06: {name: 'Cyan', nameZh: '金属青', metallic: true, barcode: '6970845565238'}
+        MKA-07: {name: 'Blue', nameZh: '金属蓝', metallic: true, barcode: '6977151541819'}
+        MKA-08: {name: 'Purple', nameZh: '金属紫', metallic: true, barcode: '6977151541826'}
+        MKA-09: {name: 'Magenta', nameZh: '金属紫红', metallic: true, barcode: '6977151541833'}
+        MKA-10: {name: 'Knight Gold', nameZh: '骑士金', metallic: true, barcode: '6977151541840'}
+        MKA-11: {name: 'Silver', nameZh: '金属银', metallic: true, barcode: '6977151541857'}
+        MKA-12: {name: 'Bronze', nameZh: '古铜色', metallic: true, barcode: '6977151541864'}
     - set: Super Metallic Markers
       url: https://www.dspiae.com/productinfo/1092754.html
       paints:
-        MKS-01: {name: 'Chrome Silver', nameZh: '电镀银', metallic: true}
-        MKS-02: {name: 'Titanium Gold', nameZh: '钛金色', metallic: true}
-        MKS-03: {name: 'Champagne Gold', nameZh: '香槟金', metallic: true}
+        MKS-01: {name: 'Chrome Silver', nameZh: '电镀银', metallic: true, barcode: '6977151541871'}
+        MKS-02: {name: 'Titanium Gold', nameZh: '钛金色', metallic: true, barcode: '6977151541888'}
+        MKS-03: {name: 'Champagne Gold', nameZh: '香槟金', metallic: true, barcode: '6977151541895'}
     - set: Chrome Silver Markers
       url: https://www.dspiae.com/productinfo/1028601.html
       paints:
-        MKC-01: {name: 'Chrome Silver', nameZh: '电镀银', metallic: true}
+        MKC-01: {name: 'Chrome Silver', nameZh: '电镀银', metallic: true, barcode: '6970845569731'}
         CR-10: {name: 'Chrome Silver Refill', nameZh: '电镀银马克笔补充液', volumeMl: 10, container: dropper, type: Metallic}
     - set: Thinners
       url: https://www.dspiae.com/productinfo/1029414.html
@@ -398,3 +411,31 @@ dspiae:
         T-06: {name: 'Leveling Thinner', nameZh: '缓干稀释剂'}
         T-07: {name: 'Universal Tools Cleaner', nameZh: '油水通用洗笔液'}
         T-08: {name: 'Enamel Thinner', nameZh: '珐琅漆稀释剂'}
+    - set: Pre-Mixed Paint Basic
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/dspiae-xg-series-pre-mixed-acrylic-paints-gsr2026-ver
+      volumeMl: 50
+      container: bottle
+      paints:
+        XG-108: {name: 'Racing Pink', nameZh: '竞速桃红'}
+        XG-205: {name: 'Coral Orange', nameZh: '珊瑚橙'}
+        XG-307: {name: 'Racing Miku Green 2026 Ver.', nameZh: '赛车未来绿 Ver.2026'}
+        XG-409: {name: 'Midnight Blue', nameZh: '午夜蓝'}
+    - set: Pre-Mixed Paint Metallic
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/dspiae-nazca-pre-thinned-water-based-metallic-paints-series
+      volumeMl: 50
+      container: bottle
+      paints:
+        XSM-009: {name: 'Pearl Metallic Red', nameZh: '珍珠金属红', nameJa: 'パールメタリックレッド'}
+        XSM-207: {name: 'Matt Metallic Gray', nameZh: '哑光金属灰', nameJa: 'マットメタリックグレー'}
+        XSM-208: {name: 'Cold Steel Metallic', nameZh: '金属冷灰', nameJa: 'コールドスチールメタリック'}
+    # The pictures show a flat chip of each.
+    - set: Soft Tip Markers
+      statedBy: maker-print
+      url: https://www.mghobby.com.my/product/dspiae-soft-tip-acrylic-marker-racing-miku-2026-ver
+      paints:
+        MK-13: {name: 'Racing Pink', nameZh: '竞速桃红', nameJa: 'レーシングピンク', hex: '#E83063'}
+        MK-14: {name: 'Coral Orange', nameZh: '珊瑚橙', nameJa: 'コーラルオレンジ', hex: '#E08839'}
+        MK-15: {name: 'Racing Miku Green 2026 Ver.', nameZh: '赛车未来绿 Ver.2026', nameJa: 'レーシングミクグリーン 2026Ver.', hex: '#52B8C6'}
+        MK-16: {name: 'Midnight Blue', nameZh: '午夜蓝', nameJa: 'ミッドナイトブルー', hex: '#304454'}

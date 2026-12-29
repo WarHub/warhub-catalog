@@ -2093,6 +2093,8 @@ sunin7:
       skipCells: [5, 6, 7, 17]
       # The code is printed in the upper left corner of the patch.
       sample: { x0: 0.6, y0: 0.33, x1: 0.82, y1: 0.5 }
+    # The flat chips on the later charts, measured in the middle: data/paints/lists/sunin7.yaml.
+    - {id: colour-list, type: stated, source: sunin7-lists}
 darkstar:
   rps: 0.4
   charts:
@@ -2591,6 +2593,8 @@ dspiae:
       grid: { originX: 127.2, originY: 1217.7, cellWidth: 303.7, cellHeight: 200, cols: 2, rows: 1 }
       codes: { prefix: MKM-, list: ['09', '10'] }
       sample: { x0: 0.44, y0: 0.40, x1: 0.56, y1: 0.60 }
+    # The pens of Racing Miku 2026, measured in the middle of their chips: data/paints/lists/dspiae.yaml.
+    - {id: colour-list, type: stated, source: dspiae-lists}
 
 hataka:
   # The archive, which has a few of the pictures, refuses a reader that asks for more than about fifteen a minute.
@@ -3385,3 +3389,15 @@ liquitex:
   # The colours of the flat chips in the maker's leaflets, as data/paints/lists/liquitex.yaml says.
   charts:
     - { id: colour-list, type: stated, source: liquitex-shop }
+jumpwind:
+  # The flat chips on the maker's cards, measured in the middle: data/paints/lists/jumpwind.yaml.
+  charts:
+    - {id: colour-list, type: stated, source: jumpwind-shops}
+hobby-mio:
+  # The flat chips on the maker's charts and pens, measured in the middle: data/paints/lists/hobby-mio.yaml.
+  charts:
+    - {id: colour-list, type: stated, source: hobby-mio-shops}
+kaizo:
+  # The flat chip on the picture of each paint of Mizu, measured in the middle: data/paints/lists/kaizo.yaml.
+  charts:
+    - {id: colour-list, type: stated, source: kaizo-shop}

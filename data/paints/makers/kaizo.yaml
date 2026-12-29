@@ -1,0 +1,28 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Kaizo
+maker: kaizo
+ranges:
+  Kaizo Color: {type: Standard, container: jar}
+  # Ready for the airbrush, as are all the paints of 50 and 100 ml.
+  Mecha Color: {type: Air, container: bottle}
+  Metallic Color: {type: Metallic, container: bottle}
+  Real Metallic: {type: Metallic, container: bottle}
+  Clear Color: {type: Transparent, container: jar}
+  Clear Fluorescent: {type: Transparent, container: bottle}
+  Chrome: {type: Transparent, container: bottle}
+  Pre-thinned Color: {type: Air, container: bottle}
+  Surfacer: {type: Primer, role: primer}
+  Barbatos Rex Surfacer: {type: Primer, role: primer}
+  Barbatos Rex Metallic Color: {type: Metallic}
+  Pre-thinned Surfacer: {type: Primer, role: primer, container: bottle}
+  Topcoats: {type: Varnish, role: varnish, container: bottle}
+  Mizu: {type: Standard}
+  Thinners: {type: Technical, role: medium, container: bottle}
+  Mecha Marker: {type: Marker, container: marker}
+  Metallic Mecha Marker: {type: Marker, finish: Metallic, container: marker}
+names:
+- {range: Chrome, role: varnish, code: '^KM-03$'}
+- {range: Mizu, role: medium, type: Technical, name: '^(Flat Base|Water Base Thinner)$'}
+- {range: Thinners, role: cleaner, type: Technical, code: '^T-02$'}
+harvest:
+  isOnlySource: true

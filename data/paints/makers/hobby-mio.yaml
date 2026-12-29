@@ -1,0 +1,36 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Hobby Mio
+maker: hobby-mio
+ranges:
+  # The lacquers and the water-based paints are thinned for the airbrush already.
+  Basic Color: {type: Air, container: bottle}
+  Mecha Color: {type: Air, container: bottle}
+  Premium Color: {type: Air, container: bottle}
+  Clear Color: {type: Transparent, container: bottle}
+  Fluorescent Color: {type: Air, container: bottle}
+  Metallic Color: {type: Metallic, container: bottle}
+  Color Metal: {type: Metallic, container: bottle}
+  Top Coat: {type: Varnish, role: varnish, container: bottle}
+  Surfacer Evo: {type: Primer, role: primer, container: bottle}
+  # To be thinned, in a small jar.
+  Limited Color: {type: Standard, container: jar}
+  Acrylic Basic Color: {type: Air, container: bottle}
+  Acrylic Premium Color: {type: Air, container: bottle}
+  Acrylic Metal Color: {type: Metallic, container: bottle}
+  Acrylic Surfacer: {type: Primer, role: primer, container: bottle}
+  Acrylic Clear Coat: {type: Varnish, role: varnish, container: bottle}
+  Acrylic Color Thinner: {type: Technical, role: medium, container: bottle}
+  Metallic Marker: {type: Marker, container: marker}
+  Metallic Marker Second Generation: {type: Marker, container: marker}
+  Soft Touch Marker: {type: Marker, container: marker}
+  Mecha Marker: {type: Marker, container: marker}
+  Fluorescent Marker: {type: Marker, container: marker}
+  Panel Line Marker: {type: Marker, container: marker}
+  Super Metallic Marker: {type: Marker, container: marker}
+  Laser Pearlescent Marker: {type: Marker, container: marker}
+  Thinners: {type: Technical, role: medium, container: bottle}
+names:
+- {range: Thinners, role: cleaner, type: Technical, code: '^HMT-04$'}
+- {range: Thinners, role: primer, type: Primer, code: '^HMT-10$'}
+harvest:
+  isOnlySource: true

@@ -1,6 +1,11 @@
-# Hand-made from the maker's own site as the web archive holds it: the paints of Sunin7 (星影模型漆) that its pages name
-# with a code. The site does not answer any more, and nothing says that the paints were withdrawn, so all of them are
-# suspected-discontinued.
+# Hand-made (with a script) from three sources of the paints of Sunin7 (星影模型漆), whose own site does not answer any more:
+# - its pages as the web archive holds them, which come first;
+# - USA Gundam Store, which lists the maker's codes, English names and barcodes (`statedBy: shop`);
+# - Epoch Story Toy (Malaysia), which shows the maker's charts and labels (`statedBy: maker-print`).
+#
+# A paint that one of the shops sells today has no status. Every other one is suspected-discontinued: nothing says that it was
+# withdrawn. A barcode of the shop counts when it begins with the 69 of China, is right, and stands at one paint alone. Those of
+# 021, 045 and 048 end in 105, 052 and 073, the numbers of other paints, and are left out.
 #
 # Read by `warhub paints`. `nameZh` is what the page prints. `name` is the maker's English where it prints one:
 # - on the colour chart of 2017: all of Basic Color, and W001 to W020, which have the same Chinese names;
@@ -12,8 +17,8 @@
 # military ones. The 34 before the names of SC03 and SC06 is 3/4, how flat they are. 海牛 and 大魔 are what players call
 # the Hi-Nu Gundam and the Dom.
 #
-# Left out: the larger bottles of one liquid (WT-012 to 014 beside WT-011, and so on); 081, whose name a picture covers;
-# TH-100s, a paint stripper; C1+H1, a paint and its hardener under one name; "02", whose code is cut; the paints of the
+# Left out: the larger bottles of one liquid (WT-012 to 014 beside WT-011, and so on); TH-09S, the 250 ml of TH-09M;
+# TH-100S, a paint stripper; C1+H1, a paint and its hardener under one name; "02", whose code is cut; the paints of the
 # limited series and the primers of 2016, which have no code of their own. The archive has the first page alone of the
 # military paints (9 of 36), the clear (9 of 10) and the basic ones, which the chart has whole.
 sunin7:
@@ -28,60 +33,69 @@ sunin7:
     - title: The product pages of March 2016
       url: https://web.archive.org/web/20160326220515/http://sunin7.com/index.asp
       read: '2026-12-27'
+    - title: The Sunin shelf of USA Gundam Store
+      url: https://www.usagundamstore.com/collections/sunin
+      read: '2026-12-28'
+    - title: The Sunin7 pages of Epoch Story Toy, with the maker's charts
+      url: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
+      read: '2026-12-28'
   ranges:
+    - set: Basic Color
+      url: https://web.archive.org/web/20190218134009/http://sunin7.com/index.php?a=shows&catid=12&id=1&wap=
+      paints:
+        '006': {name: Flat Additive, nameZh: 消光添加剂, finish: Matte, barcode: '6992311240067'}
+        CG-100: {name: Semi Gloss Grey, nameZh: 半光浅灰色, finish: Satin}
     - set: Basic Color
       url: https://web.archive.org/web/20190218134009/http://sunin7.com/index.php?a=shows&catid=12&id=1&wap=
       status: suspected-discontinued
       paints:
-        '001': {name: Pure White, nameZh: 亮光白, finish: Gloss}
-        '002': {name: Pure Black, nameZh: 亮光黑, finish: Gloss}
-        '003': {name: Red, nameZh: 亮光红, finish: Gloss}
-        '004': {name: Blue, nameZh: 亮光蓝, finish: Gloss}
-        '005': {name: Yellow, nameZh: 亮光黄, finish: Gloss}
-        '006': {name: Flat Additive, nameZh: 消光添加剂, finish: Matte}
-        '007': {name: Clear, nameZh: 光油, finish: Gloss}
+        '001': {name: Pure White, nameZh: 亮光白, finish: Gloss, barcode: '6992311240012'}
+        '002': {name: Pure Black, nameZh: 亮光黑, finish: Gloss, barcode: '6992311240029'}
+        '003': {name: Red, nameZh: 亮光红, finish: Gloss, barcode: '6992311240036'}
+        '004': {name: Blue, nameZh: 亮光蓝, finish: Gloss, barcode: '6992311240043'}
+        '005': {name: Yellow, nameZh: 亮光黄, finish: Gloss, barcode: '6992311240050'}
+        '007': {name: Clear, nameZh: 光油, finish: Gloss, barcode: '6992311240074'}
         '008': {name: Flat Clear, nameZh: 透明消光, finish: Matte}
         '011': {name: Flat White, nameZh: 消光白, finish: Matte}
         '012': {name: Flat Black, nameZh: 消光黑, finish: Matte}
-        '013': {name: Bottle Green, nameZh: 亮光深绿, finish: Gloss}
+        '013': {name: Bottle Green, nameZh: 亮光深绿, finish: Gloss, barcode: '6992311240135'}
         '014': {name: Natural Brown, nameZh: 亮光红褐, finish: Gloss}
-        '015': {name: Pure Orange, nameZh: 亮光橙, finish: Gloss}
-        '016': {name: Pink, nameZh: 亮光粉红, finish: Gloss}
-        '017': {name: Violet, nameZh: 亮光深紫, finish: Gloss}
-        '018': {name: Light Green, nameZh: 亮光浅绿, finish: Gloss}
-        '019': {name: Lavender, nameZh: 亮光浅紫, finish: Gloss}
+        '015': {name: Pure Orange, nameZh: 亮光橙, finish: Gloss, barcode: '6992311241071'}
+        '016': {name: Pink, nameZh: 亮光粉红, finish: Gloss, barcode: '6992311240166'}
+        '017': {name: Violet, nameZh: 亮光深紫, finish: Gloss, barcode: '6992311240173'}
+        '018': {name: Light Green, nameZh: 亮光浅绿, finish: Gloss, barcode: '6992311240180'}
+        '019': {name: Lavender, nameZh: 亮光浅紫, finish: Gloss, barcode: '6992311240197'}
         '021': {name: Semi Gloss White, nameZh: 半光白, finish: Satin}
         '022': {name: Semi Gloss Black, nameZh: 半光黑, finish: Satin}
         '023': {name: Scarlet, nameZh: 亮光猩红, finish: Gloss}
         '024': {name: Cobalt Blue, nameZh: 亮光钴蓝, finish: Gloss}
-        '025': {name: Orange Yellow, nameZh: 亮光橙黄, finish: Gloss}
+        '025': {name: Orange Yellow, nameZh: 亮光橙黄, finish: Gloss, barcode: '6992311240258'}
         '030': {name: Semi Gloss Clear, nameZh: 半光泽透明, finish: Satin}
-        '031': {name: Ultimate White, nameZh: 超级白, finish: Gloss}
-        '032': {name: Ultimate Black, nameZh: 超级黑, finish: Gloss}
+        '031': {name: Ultimate White, nameZh: 超级白, finish: Gloss, barcode: '6992311240319'}
+        '032': {name: Ultimate Black, nameZh: 超级黑, finish: Gloss, barcode: '6992311240326'}
         '033': {name: Primary Color Cyan, nameZh: 光泽纯色蓝, finish: Gloss}
         '034': {name: Primary Color Magenta, nameZh: 光泽赤紫, finish: Gloss}
-        '035': {name: Primary Color Yellow, nameZh: 光泽纯色黄, finish: Gloss}
+        '035': {name: Primary Color Yellow, nameZh: 光泽纯色黄, finish: Gloss, barcode: '6992311241101'}
         '036': {name: Primary Color Green, nameZh: 光泽纯色绿, finish: Gloss}
         '037': {name: Primary Color Violet, nameZh: 光泽纯紫罗兰, finish: Gloss}
-        '051': {name: Flesh, nameZh: 肌肤色, finish: Gloss}
-        '052': {name: Notes Flesh White, nameZh: 肌肤色, finish: Gloss}
-        '053': {name: Notes Flesh Pink, nameZh: 肌肤色, finish: Gloss}
-        '054': {name: Notes Flesh Orange, nameZh: 肌肤色, finish: Gloss}
+        '051': {name: Flesh, nameZh: 肌肤色, finish: Gloss, barcode: '6992311240517'}
+        '052': {name: Notes Flesh White, nameZh: 肌肤色, finish: Gloss, barcode: '6992311241132'}
+        '053': {name: Notes Flesh Pink, nameZh: 肌肤色, finish: Gloss, barcode: '6992311241088'}
+        '054': {name: Notes Flesh Orange, nameZh: 肌肤色, finish: Gloss, barcode: '6992311241095'}
         '061': {name: Midnight Blue Glossy Sea Blue, nameZh: 午夜蓝, finish: Gloss}
         '062': {name: Medium Blue Intermediate Blue, nameZh: 中蓝色, finish: Gloss}
-        '063': {name: Blue Grey New, nameZh: 蓝灰, finish: Gloss}
-        '071': {name: Neutral Grey I, nameZh: 中间灰色, finish: Gloss}
-        '072': {name: Neutral Grey II, nameZh: 中间灰色, finish: Gloss}
+        '063': {name: Blue Grey New, nameZh: 蓝灰, finish: Gloss, barcode: '6992311240630'}
+        '071': {name: Neutral Grey I, nameZh: 中间灰色, finish: Gloss, barcode: '6992311241002'}
+        '072': {name: Neutral Grey II, nameZh: 中间灰色, finish: Gloss, barcode: '6992311240722'}
         '073': {name: Neutral Grey III, nameZh: 中间灰色, finish: Gloss}
-        '074': {name: Neutral Grey IV, nameZh: 中间灰色, finish: Gloss}
-        '075': {name: Neutral Grey V, nameZh: 中间灰色, finish: Gloss}
+        '074': {name: Neutral Grey IV, nameZh: 中间灰色, finish: Gloss, barcode: '6992311240746'}
+        '075': {name: Neutral Grey V, nameZh: 中间灰色, finish: Gloss, barcode: '6992311240753'}
         '221': {name: German Gray, nameZh: 德国灰, finish: Matte}
-        '222': {name: Oxide Red, nameZh: 战车防锈红}
-        '223': {name: Interior Color, nameZh: 战车车内色}
-        BS001: {name: Clear Pink, nameZh: 亮光桃红, finish: Gloss}
+        '222': {name: Oxide Red, nameZh: 战车防锈红, barcode: '6992311242221'}
+        '223': {name: Interior Color, nameZh: 战车车内色, barcode: '6992311242238'}
+        BS001: {name: Clear Pink, nameZh: 亮光桃红, finish: Gloss, barcode: '6992311250011'}
         CG-21: {name: Semi Gloss Pink, nameZh: 半光粉红色, finish: Satin}
         CG-22: {name: Semi Gloss Red, nameZh: 半光暗红色, finish: Satin}
-        CG-100: {name: Semi Gloss Grey, nameZh: 半光浅灰色, finish: Satin}
         CG-102: {name: Extra Dark Grey, nameZh: 半光浅灰色, finish: Satin}
     # The bottles stand in the pictures of this page.
     - set: Gundam Model Color
@@ -89,47 +103,56 @@ sunin7:
       status: suspected-discontinued
       volumeMl: 15
       paints:
-        UG01: {name: MS White, nameZh: 联邦白, finish: Satin}
-        UG03: {name: MS Yellow, nameZh: 联邦黄, finish: Satin}
-        UG04: {name: MS Red, nameZh: 联邦红, finish: Satin}
-        UG05: {name: U.N.T's MS Gray, nameZh: 金属灰, metallic: true, finish: Metallic}
+        UG01: {name: MS White, nameZh: 联邦白, finish: Satin, barcode: '6992310795018'}
+        UG03: {name: MS Yellow, nameZh: 联邦黄, finish: Satin, barcode: '6992310795032'}
+        UG04: {name: MS Red, nameZh: 联邦红, finish: Satin, barcode: '6992310795049'}
+        UG05: {name: U.N.T's MS Gray, nameZh: 金属灰, metallic: true, finish: Metallic, barcode: '6992310795056'}
     # The pages of W014 and W015 say 20 ml, and so does the label of WT-011.
     - set: Waterbased Spray
       url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
-      status: suspected-discontinued
       volumeMl: 20
       paints:
         W001: {name: Pure White, nameZh: 亮光白, finish: Gloss}
-        W002: {name: Pure Black, nameZh: 亮光黑, finish: Gloss}
-        W003: {name: Red, nameZh: 亮光红, finish: Gloss}
         W004: {name: Blue, nameZh: 亮光蓝, finish: Gloss}
-        W005: {name: Yellow, nameZh: 亮光黄, finish: Gloss}
         W006: {name: Flat Additive, nameZh: 消光添加剂, finish: Matte}
         W007: {name: Clear, nameZh: 透明光油, finish: Gloss}
-        W008: {name: Flat Clear, nameZh: 透明消光, finish: Matte}
-        W009: {name: Semi Gloss White, nameZh: 半光白, finish: Satin}
         W010: {name: Semi Gloss Black, nameZh: 半光黑, finish: Satin}
-        W011: {name: Flat White, nameZh: 消光白, finish: Matte}
-        W012: {name: Flat Black, nameZh: 消光黑, finish: Matte}
-        W013: {name: Bottle Green, nameZh: 亮光深绿, finish: Gloss}
-        W014: {name: Light Green, nameZh: 亮光浅绿, finish: Gloss}
         W015: {name: Pink, nameZh: 亮光粉红, finish: Gloss}
         W016: {name: Violet, nameZh: 亮光深紫, finish: Gloss}
-        W017: {name: Lavender, nameZh: 亮光浅紫, finish: Gloss}
         W018: {name: Semi Gloss Clear, nameZh: 半光泽透明, finish: Satin}
-        W019: {name: Flesh, nameZh: 肌肤色}
         W020: {name: Neutral Grey, nameZh: 中灰色}
         WT-011: {name: Airbrush Thinner, nameZh: 喷涂稀释液, container: dropper}
     - set: Waterbased Spray
       url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
       status: suspected-discontinued
+      volumeMl: 20
       paints:
-        W101: {name: Metallic Silver, nameZh: 金属银, metallic: true}
-        W102: {name: Champagne Gold, nameZh: 香槟金, metallic: true}
-        W103: {name: Gunmetal, nameZh: 枪铁色, metallic: true}
-        W104: {name: Starlight Silver, nameZh: 星光银, metallic: true}
-        W105: {name: Starlight Gold, nameZh: 星光金, metallic: true}
-        W106: {name: Rich Gold, nameZh: 土豪金, metallic: true}
+        W002: {name: Pure Black, nameZh: 亮光黑, finish: Gloss}
+        W003: {name: Red, nameZh: 亮光红, finish: Gloss}
+        W005: {name: Yellow, nameZh: 亮光黄, finish: Gloss}
+        W008: {name: Flat Clear, nameZh: 透明消光, finish: Matte}
+        W009: {name: Semi Gloss White, nameZh: 半光白, finish: Satin}
+        W011: {name: Flat White, nameZh: 消光白, finish: Matte}
+        W012: {name: Flat Black, nameZh: 消光黑, finish: Matte}
+        W013: {name: Bottle Green, nameZh: 亮光深绿, finish: Gloss}
+        W014: {name: Light Green, nameZh: 亮光浅绿, finish: Gloss}
+        W017: {name: Lavender, nameZh: 亮光浅紫, finish: Gloss}
+        W019: {name: Flesh, nameZh: 肌肤色}
+    - set: Waterbased Spray
+      url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
+      paints:
+        W102: {name: Champagne Gold, nameZh: 香槟金, metallic: true, volumeMl: 20}
+        W105: {name: Starlight Gold, nameZh: 星光金, metallic: true, volumeMl: 20}
+        WT-031: {name: Airbrush Cleaner, nameZh: 洗笔液, volumeMl: 60}
+        WT-041: {name: Flow Improver, nameZh: 流动改进液, volumeMl: 20}
+    - set: Waterbased Spray
+      url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
+      status: suspected-discontinued
+      paints:
+        W101: {name: Metallic Silver, nameZh: 金属银, metallic: true, volumeMl: 20}
+        W103: {name: Gunmetal, nameZh: 枪铁色, metallic: true, volumeMl: 20}
+        W104: {name: Starlight Silver, nameZh: 星光银, metallic: true, volumeMl: 20}
+        W106: {name: Rich Gold, nameZh: 土豪金, metallic: true, volumeMl: 20}
         WUG01: {name: MS White, nameZh: 联邦白}
         WUG02: {name: MS Blue, nameZh: 联邦蓝}
         WUG03: {name: MS Yellow, nameZh: 联邦黄}
@@ -151,8 +174,6 @@ sunin7:
         WS-021: {name: Grey Primer, nameZh: 灰色补土}
         WS-031: {name: Black Primer, nameZh: 黑色补土}
         WT-021: {name: Metallic Paint Thinner, nameZh: 金属漆稀释液, metallic: false}
-        WT-031: {name: Airbrush Cleaner, nameZh: 洗笔液}
-        WT-041: {name: Flow Improver, nameZh: 流动改进液}
     - set: Waterbased Brush
       url: https://web.archive.org/web/20190218101356/http://sunin7.com/index.php?a=shows&catid=10&id=6
       status: suspected-discontinued
@@ -164,40 +185,39 @@ sunin7:
       url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
       status: suspected-discontinued
       paints:
-        N01: {name: Night Yellow Green, nameZh: 黑夜黄绿}
-        N02: {name: Night Blue Green, nameZh: 黑夜蓝绿}
-        N03: {name: Night Blue, nameZh: 黑夜蓝}
+        N01: {name: Night Yellow Green, nameZh: 黑夜黄绿, barcode: '6992311268108'}
+        N02: {name: Night Blue Green, nameZh: 黑夜蓝绿, barcode: '6992311268115'}
+        N03: {name: Night Blue, nameZh: 黑夜蓝, barcode: '6992311268122'}
     - set: Clear
       url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
       status: suspected-discontinued
       paints:
         '082': {name: Clear Rich Gold, nameZh: 透明土豪金}
-        '083': {name: Clear Dream Purple, nameZh: 透明梦幻紫}
-        '084': {name: Clear Bright Purple Red, nameZh: 透明艳紫红}
+        '083': {name: Clear Dream Purple, nameZh: 透明梦幻紫, barcode: '6992311240838'}
+        '084': {name: Clear Bright Purple Red, nameZh: 透明艳紫红, barcode: '6992311240647'}
     - set: Military
       url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
-      status: suspected-discontinued
       paints:
-        T001: {name: Desert Yellow, nameZh: 沙漠黄色}
-        T002: {name: Pine Needle Green, nameZh: 松叶绿色}
-        T003: {name: Blackish Green, nameZh: 墨绿色}
-        T004: {name: RAL 6031}
-        T005: {name: RAL 8027}
-        T006: {name: RAL 9021}
+        T001: {name: Desert Yellow, nameZh: 沙漠黄色, barcode: '6992311301607'}
+        T002: {name: Pine Needle Green, nameZh: 松叶绿色, barcode: '6992311301614'}
+        T003: {name: Blackish Green, nameZh: 墨绿色, barcode: '6992311301621'}
+        T004: {name: RAL 6031, barcode: '6992311301638'}
+        T005: {name: RAL 8027, barcode: '6992311301645'}
+        T006: {name: RAL 9021, barcode: '6992311301652'}
     - set: Special
       url: https://web.archive.org/web/20180816062330/http://sunin7.com/index.php?a=shows&catid=7&id=2
       status: suspected-discontinued
       paints:
-        S100: {name: Electroplated Purple Red, nameZh: 电镀紫红, type: Metallic}
+        S100: {name: Electroplated Purple Red, nameZh: 电镀紫红, type: Metallic, barcode: '6992311360284'}
     # From here on the pages of March 2016. The names stand in the addresses of their pictures.
     - set: Clear
       url: https://web.archive.org/web/20160326222225/http://sunin7.com/list.asp?cid=17&tp=esun-div
       status: suspected-discontinued
       paints:
-        '041': {name: Clear Red, nameZh: 透明红}
+        '041': {name: Clear Red, nameZh: 透明红, barcode: '6992311240418'}
         041A: {name: Super Clear Red, nameZh: 超级透明红}
-        '042': {name: Clear Orange, nameZh: 透明橙}
-        '043': {name: Clear Black, nameZh: 透明黑}
+        '042': {name: Clear Orange, nameZh: 透明橙, barcode: '6992311240425'}
+        '043': {name: Clear Black, nameZh: 透明黑, barcode: '6992311240388'}
         '044': {name: Clear Blue, nameZh: 透明蓝}
         '045': {name: Clear Yellow, nameZh: 透明黄}
         '046': {name: Clear Brown, nameZh: 透明棕}
@@ -223,28 +243,34 @@ sunin7:
         P003: {name: Blue Pearl, nameZh: 蓝珍珠}
     - set: Special
       url: https://web.archive.org/web/20160326221816/http://sunin7.com/list.asp?cid=15&tp=esun-div
+      paints:
+        S50: {name: Stainless Steel Mirror, nameZh: 不锈钢镜面, type: Metallic}
+        S70: {name: Scattered Rainbow, nameZh: 散虹, barcode: '6992311110032'}
+    - set: Special
+      url: https://web.archive.org/web/20160326221816/http://sunin7.com/list.asp?cid=15&tp=esun-div
       status: suspected-discontinued
       paints:
-        B1: {name: Chameleon, nameZh: 变色龙, type: Colorshift}
+        B1: {name: Chameleon, nameZh: 变色龙, type: Colorshift, barcode: '6974719030068'}
         S10: {name: Starry Sky Cold Gold, nameZh: 星空冷金, type: Metallic}
         S20: {name: Starry Sky Night Blue, nameZh: 星空夜蓝}
         S30: {name: Starry Sky Deep Purple, nameZh: 星空沉紫}
         S40: {name: Starry Sky Purple Red, nameZh: 星空紫红}
-        S50: {name: Stainless Steel Mirror, nameZh: 不锈钢镜面, type: Metallic}
         S60: {name: Stainless Steel Mirror, nameZh: 不锈钢镜面, type: Metallic}
-        S70: {name: Scattered Rainbow, nameZh: 散虹}
     - set: Military
       url: https://web.archive.org/web/20160326215348/http://sunin7.com/list.asp?cid=4&tp=esun-div
-      status: suspected-discontinued
       paints:
         J-31: {name: Warship Dark Grey (US Navy), nameZh: 半光军舰暗灰（美海军舰色）, finish: Satin}
         J-32: {name: Warship Dark Grey (Yokosuka Naval Arsenal), nameZh: 半光军舰暗灰（横须贺海军工厂色）, finish: Satin}
         J-51: {name: Flesh, nameZh: 半光肌肤色, finish: Satin}
-        J-73: {name: Aircraft Grey, nameZh: 光泽飞机灰（美海军机色）, finish: Gloss}
-        J-305: {name: Grey FS36118, nameZh: 半光灰色FS36118（美空军迷彩色）, finish: Satin}
         J-332: {name: Light Aircraft Grey, nameZh: 半光浅飞机灰（英空军迷彩色）, finish: Satin}
         SC03: {name: Maizuru Naval Arsenal Colour, nameZh: 34 消光舞鹤海军工厂标准色, finish: Matte}
         SC06: {name: Linoleum Deck Colour, nameZh: 34 消光防滑油毯色（重巡洋舰甲板色）, finish: Matte}
+    - set: Military
+      url: https://web.archive.org/web/20160326215348/http://sunin7.com/list.asp?cid=4&tp=esun-div
+      status: suspected-discontinued
+      paints:
+        J-73: {name: Aircraft Grey, nameZh: 光泽飞机灰（美海军机色）, finish: Gloss}
+        J-305: {name: Grey FS36118, nameZh: 半光灰色FS36118（美空军迷彩色）, finish: Satin}
     - set: SP
       url: https://web.archive.org/web/20160326223835/http://sunin7.com/list.asp?cid=20&tp=esun-div
       status: suspected-discontinued
@@ -254,8 +280,614 @@ sunin7:
         SP06: {name: New World Clear Ocean Blue, nameZh: 新世界透明海洋蓝}
     - set: Thinners
       url: https://web.archive.org/web/20160326221802/http://sunin7.com/list.asp?cid=22&tp=esun-div
+      paints:
+        TH-01s: {name: Universal Thinner, nameZh: 通用稀释剂, barcode: '6992311281213', volumeMl: 250}
+        TH-04s: {name: Airbrush Cleaner, nameZh: 洗笔液 工具清洗剂, volumeMl: 250, barcode: '6992311281206'}
+        TH-09M: {name: Metallic Thinner, nameZh: 金属稀释剂, volumeMl: 500, metallic: false, barcode: '6992311281244'}
+    # From here on what a shop in America lists with the maker's codes. Where it has a paint in stock, the paint has no status.
+    - set: Clear
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
       status: suspected-discontinued
       paints:
-        TH-01s: {name: Universal Thinner, nameZh: 通用稀释剂}
-        TH-04s: {name: Airbrush Cleaner, nameZh: 洗笔液 工具清洗剂, volumeMl: 250}
-        TH-09M: {name: Metallic Thinner, nameZh: 金属稀释剂, volumeMl: 500, metallic: false}
+        '001A': {name: Clear Pink}
+        '059': {name: Surfacer Less Flesh Pink}
+        '060': {name: Surfacer Less Flesh Orange}
+        '081': {name: Clear Yellow Green, finish: Gloss}
+    - set: Fluorescent
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        '108': {name: Fluorescent Clear Blue Green}
+    - set: Metal Color
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        '009': {name: Silver, barcode: '6992311240098'}
+        '010': {name: Gold, barcode: '6992311240104'}
+        '020': {name: Gunmetal, barcode: '6992310793175'}
+        '121': {name: Star Light Silver, barcode: '6992311241217'}
+        '122': {name: Star Light Gold, barcode: '6992311241224'}
+        '123': {name: Star Light Aluminum, barcode: '6992311241231'}
+        '124': {name: Noble Gold, barcode: '6992311241248'}
+        '125': {name: Star Bright Iron, barcode: '6992311111299'}
+        '1000': {name: Stainless Silver, barcode: '6992311111282'}
+        '1001': {name: Light Stainless Silver, barcode: '6992311111305'}
+        '1002': {name: Deep Stainless Steel}
+        E1: {name: Highlight Silver, barcode: '6992310793106'}
+        E2: {name: Glint Silver, barcode: '6992310793120'}
+        E3: {name: Flash Silver, barcode: '6992310793144'}
+        E4: {name: Fine Silver}
+        K1: {name: Green Gold, barcode: '6992310793113'}
+        K2: {name: Gold, barcode: '6992310793137'}
+        K3: {name: Pure Gold}
+    # The shop writes only Flat for EX06.
+    - set: EX Basic Color
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      paints:
+        EX06: {name: Flat, finish: Matte, barcode: '6992311241194'}
+        EX09: {name: Yellow, barcode: '6992311241323'}
+    - set: EX Basic Color
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        EX01: {name: Pure White, barcode: '6992311241156'}
+        EX02: {name: Pure Black, barcode: '6992311241149'}
+        EX03: {name: Clear, barcode: '6992311241170'}
+        EX04: {name: Flat Clear, finish: Matte, barcode: '6992311241163'}
+        EX05: {name: Flat Black, finish: Matte, barcode: '6992311241187'}
+        EX07: {name: Red, barcode: '6992311241309'}
+        EX08: {name: Blue, barcode: '6992311241316'}
+        EX10: {name: Bottom Red, barcode: '6992311241354'}
+    - set: EX Metal Color
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        EX11: {name: Highlight Silver, barcode: '6992311241330'}
+        EX12: {name: Star Light Gold, barcode: '6992311241347'}
+    - set: Highlight Series
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        GL-01: {name: Highlight K Gold, barcode: '6992500478516'}
+        GL-02: {name: Highlight Champagne Gold, barcode: '6992500478523'}
+        GL-03: {name: Highlight Bronze Gold, barcode: '6992500478530'}
+        GL-04: {name: Highlight Rose Gold, barcode: '6992500478547'}
+        GL-05: {name: Highlight Local Tyrants Gold, barcode: '6992500478554'}
+        GL-06: {name: Highlight Green Gold, barcode: '6992500478561'}
+        GL-07: {name: Highlight Chrome Silver, barcode: '6992500478578'}
+        GL-08: {name: Highlight Emerald Green, barcode: '6992500478585'}
+        GL-09: {name: Highlight Treasure, barcode: '6992500478592'}
+    - set: Super Metal Color
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        SEM01: {name: Shine Silver, barcode: '6992311202010'}
+        SEM02: {name: Shine Gold, barcode: '6992311202027'}
+        SEM03: {name: White Aluminum, barcode: '6992311202034'}
+        SEM04: {name: Green Gold, barcode: '6992311202041'}
+        SEM05: {name: Iron, barcode: '6992311202058'}
+        SEM06: {name: Steel, barcode: '6992311202065'}
+        SEM07: {name: Dark Steel, barcode: '6992311202072'}
+        SEM08: {name: Dark Iron, barcode: '6992311202089'}
+        SEM09: {name: Copper, barcode: '6992311202096'}
+        SEM10: {name: Super Stainless Steel, barcode: '6992311202102'}
+        SEM11: {name: Duralumin, barcode: '6992311202119'}
+        SEM12: {name: Champagne Gold, barcode: '6992311202126'}
+        SEM13: {name: Burnt Iron, barcode: '6992311202133'}
+        SEM14: {name: Red Gold, barcode: '6992311202140'}
+        SEM15: {name: Titanium Gold, barcode: '6992311202157'}
+        SEM16: {name: Burnt Gold, barcode: '6992311202164'}
+        SEM17: {name: Metallic Red, barcode: '6992311202171'}
+        SEM18: {name: Metallic Blue, barcode: '6992311202188'}
+        SEM19: {name: Metallic Green, barcode: '6992311202195'}
+        SEM20: {name: Metallic Purple, barcode: '6992311202201'}
+        SEM21: {name: Metallic Peach Red, barcode: '6992311202218'}
+        SEM22: {name: Metallic Ocean Blue, barcode: '6992311202225'}
+        SEM23: {name: Metallic Verdant, barcode: '6992311202232'}
+        SEM24: {name: Metallic Blood Red, barcode: '6992311202249'}
+        SEM25: {name: Metallic Starry Blue, barcode: '6992311202256'}
+        SEM26: {name: Metallic Amber Green, barcode: '6992311202263'}
+        SEM27: {name: Metallic Rose Purple, barcode: '6992311202270'}
+        SEM28: {name: Metallic Turquoise, barcode: '6992311202287'}
+    - set: Gundam Model Color
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        UG02: {name: MS Blue, barcode: '6992310795025'}
+        UG06: {name: MS Green, barcode: '6992310795063'}
+        UG07: {name: MS Deep Green, barcode: '6992310795070'}
+        UG08: {name: MS Purple, barcode: '6992310795087'}
+        UG09: {name: 'Zeon''s MS Gray', barcode: '6992310795094'}
+        UG10: {name: 'MS Char''s Pink', barcode: '6992310795100'}
+        UG11: {name: 'MS Char''s Red', barcode: '6992310795117'}
+        UG12: {name: MS Sazabi Red, barcode: '6992310795124'}
+        UG13: {name: AEUG MS Blue, barcode: '6992310795131'}
+        UG14: {name: MS Light Blue, barcode: '6992310795148'}
+        UG15: {name: MS Phantom Gray, barcode: '6992310795155'}
+    # The numbers after J- are those of Mr. Color, and those after JXF- of Tamiya, for the same colours. T007G is the gloss form of
+    # T007, and T007S its shade. Of T008 the shop has only these two.
+    - set: Military
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      paints:
+        T007G: {name: US Modern Desert Tan (Gloss), finish: Gloss}
+        T007S: {name: US Modern Desert Tan (Shade), barcode: '6992311220076'}
+        T008G: {name: German Black Grey (Gloss), finish: Gloss, barcode: '6992311230082'}
+        T008S: {name: German Black Grey (Shade), barcode: '6992311240081'}
+        T009: {name: FS34102 Soviet Olive Green, barcode: '6992311260096'}
+        T009G: {name: Soviet Olive Green (Gloss), finish: Gloss, barcode: '6992311210091'}
+        T009S: {name: Soviet Olive Green (Shade), barcode: '6992311220090'}
+        T010: {name: Russian Olive Drab}
+        T011: {name: Russian Light Sand, barcode: '6992311260119'}
+        T013: {name: Russian Modern Dark Green, barcode: '6992311260133'}
+        T014: {name: Russian Modern Olive Green, barcode: '6992311260140'}
+        T015: {name: Russian Modern Sand Yellow, volumeMl: 30, barcode: '6992311260157'}
+        T016: {name: Russian Modern Sand, volumeMl: 30, barcode: '6992311260164'}
+        T017: {name: Russian Modern Black Green, volumeMl: 30, barcode: '6992311260171'}
+        T020: {name: RAL7028 German Dark Yellow, volumeMl: 30}
+        T021: {name: RAL6003 German Olive Green, volumeMl: 30, barcode: '6992311260218'}
+        T022: {name: RAL8017 Chocolate Brown, barcode: '6992311260225'}
+        T023: {name: RAL7028 German Dark Yellow, barcode: '6992311260232'}
+        T024: {name: RAL6013 German Olive Green, barcode: '6992311260249'}
+        T025: {name: YG1247 PLA Yellow Green, barcode: '6992311260256'}
+        T026: {name: DG0730 PLA Dark Green, barcode: '6992311260263'}
+        T027: {name: YE2344 PLA Yellow Earth, barcode: '6992311260270'}
+        T028: {name: YE3249 PLA Yellow Earth, barcode: '6992311260287'}
+        T029: {name: YG1560 PLA Yellow Green 2, barcode: '6992311260294'}
+        T030: {name: '4BO Green', barcode: '6992311260300'}
+        T031: {name: '7K Earth Yellow'}
+        T032: {name: '6K Earth Red', barcode: '6992311260324'}
+        J-19: {name: Sandy Brown}
+        J-25: {name: Dark Sea Gray}
+        J-39: {name: Dark Yellow, barcode: '6992311260393'}
+        J-40: {name: German Gray}
+        J-41: {name: Red Brown}
+        J-44: {name: Tan}
+        J-52: {name: Field Gray 2, barcode: '6992311260522'}
+        J-55: {name: Khaki, barcode: '6992311260553'}
+        J-70: {name: Dark Green}
+        J-135: {name: Russian Green 1, barcode: '6992311261352'}
+        J-136: {name: Russian Green 2, barcode: '6992311261369'}
+        J-137: {name: Tire Black, barcode: '6992311261376'}
+        J-183: {name: Super Clear Gray Tone}
+        J-301: {name: Gray FS36081, barcode: '6992311263011'}
+        J-303: {name: Green FS34102}
+        J-309: {name: Green FS34079}
+        J-313: {name: Yellow FS33531, barcode: '6992311263134'}
+        J-340: {name: Field Green FS34097, barcode: '6992311263400'}
+        JXF-52: {name: Earth, barcode: '6992311230525'}
+        JXF-55: {name: Deck Tan, barcode: '6992311230556'}
+        JXF-57: {name: Buff, barcode: '6992311230570'}
+        JXF-58: {name: Olive Green, barcode: '6992311230587'}
+        JXF-59: {name: Desert Yellow, barcode: '6992311230594'}
+        JXF-60: {name: Dark Yellow, barcode: '6992311230600'}
+        JXF-61: {name: Dark Green, barcode: '6992311230617'}
+        JXF-62: {name: Olive Drab, barcode: '6992311230624'}
+        JXF-64: {name: Red Brown, barcode: '6992311230648'}
+        JXF-65: {name: Field Grey, barcode: '6992311230655'}
+        JXF-70: {name: Dark Green 2 (IJN), barcode: '6992311230709'}
+        JXF-72: {name: Brown (JGSDF), barcode: '6992311230723'}
+        JXF-73: {name: Dark Green (JGSDF), barcode: '6992311230730'}
+        JXF-74: {name: Olive Drab (JGSDF), barcode: '6992311230747'}
+        JXF-77: {name: IJN Gray (Sasebo Arsenal), barcode: '6992311230778'}
+        JXF-79: {name: Linoleum Deck Brown, barcode: '6992311230792'}
+        JXF-81: {name: Dark Green 2 (RAF), barcode: '6992311230815'}
+        Z-04: {name: Light Blue, barcode: '6992311220045'}
+        Z-06: {name: Dark Green, barcode: '6992311220069'}
+        SC01: {name: Kure Naval Arsenal Color}
+        SC02: {name: Sasebo Naval Arsenal Color}
+        '73614': {name: FS30372, barcode: '6992311736140'}
+        TWB001: {name: Grey White (Wash), barcode: '6992311260010'}
+    - set: Military
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        T007: {name: US Modern Desert Tan, barcode: '6992311260072'}
+        T012: {name: Russian Dark Blue Grey, barcode: '6992311260126'}
+        T018: {name: Russian Modern Light Grey Blue, volumeMl: 30, barcode: '6992311260188'}
+        T019: {name: RAL8012 German Red Brown, volumeMl: 30, barcode: '6992311260195'}
+        J-10: {name: Copper, metallic: true}
+        J-14: {name: Navy Blue}
+        J-20: {name: Light Blue}
+        J-28: {name: Steel, metallic: true, barcode: '6992311260492'}
+        J-29: {name: Hull Red, barcode: '6992311270552'}
+        J-33: {name: Flat Black, finish: Matte, barcode: '6992311260331'}
+        J-34: {name: Sky Blue, barcode: '6992311260348'}
+        J-57: {name: Metallic Blue Green, metallic: true, barcode: '6992311260577'}
+        J-58: {name: Orange Yellow, barcode: '6992311260584'}
+        J-61: {name: Burnt Iron, metallic: true, barcode: '6992311260614'}
+        J-74: {name: Air Superiority Blue, barcode: '6992311260744'}
+        J-75: {name: Metallic Red Primary, metallic: true, barcode: '6992311260751'}
+        J-76: {name: Metallic Blue Primary, metallic: true, barcode: '6992311260768'}
+        J-77: {name: Metallic Green Primary, metallic: true, barcode: '6992311260775'}
+        J-78: {name: Metallic Black Primary, metallic: true, barcode: '6992311260782'}
+        J-80: {name: Cobalt Blue}
+        J-182: {name: Flat Clear, finish: Matte}
+        J-308: {name: Gray FS36375, barcode: '6992311263080'}
+        J-337: {name: Grayish Blue FS35237, barcode: '6992311263370'}
+        JXF-54: {name: Dark Sea Grey, barcode: '6992311230549'}
+        JXF-56: {name: Metallic Grey, metallic: true, barcode: '6992311230563'}
+        JXF-63: {name: German Grey, barcode: '6992311230631'}
+        JXF-66: {name: Light Grey, barcode: '6992311230662'}
+        JXF-67: {name: NATO Green}
+        JXF-68: {name: NATO Brown}
+        JXF-69: {name: NATO Black, barcode: '6992311230532'}
+        JXF-71: {name: Cockpit Green, barcode: '6992311230716'}
+        JXF-75: {name: IJN Gray (Kure Arsenal), barcode: '6992311230754'}
+        JXF-76: {name: Gray Green (IJN), barcode: '6992311230761'}
+        JXF-78: {name: Wooden Deck Tan, barcode: '6992311230785'}
+        JXF-80: {name: Royal Light Gray, barcode: '6992311230808'}
+        JXF-82: {name: Ocean Gray 2 (RAF), barcode: '6992311230822'}
+        JXF-83: {name: Medium Sea Gray (RAF), barcode: '6992311230839'}
+        JXF-84: {name: Dark Iron, metallic: true, barcode: '6992311230846'}
+        JXF-85: {name: Rubber Black, barcode: '6992311230853'}
+        Z-05: {name: Mid Blue, barcode: '6992311220052'}
+    - set: Protect Coating
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        NG01: {name: Clear Gloss, finish: Gloss, barcode: '6992311250707'}
+        NG02: {name: Clear Semi Gloss, finish: Satin, barcode: '6992311250714'}
+        NG03: {name: Clear Flat, finish: Matte, barcode: '6992311250721'}
+    - set: Pearl
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        XC-01: {name: Diamond Silver, barcode: '6992311210015'}
+        XC-02: {name: Topaz Gold, barcode: '6992311210022'}
+        XC-03: {name: Ruby Red, barcode: '6992311210039'}
+        XC-04: {name: Amethyst Purple, barcode: '6992311210046'}
+        XC-05: {name: Sapphire Blue, barcode: '6992311210053'}
+        XC-06: {name: Tourmaline Green, barcode: '6992311210060'}
+        XC-07: {name: Turquoise Green}
+        XC-08: {name: Moonstone Pearl}
+    - set: Special
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      paints:
+        S90: {name: Original Metal Color, type: Metallic}
+        B2: {name: Chameleon 2, type: Colorshift}
+        B3: {name: Chameleon 3, type: Colorshift, barcode: '6992311111275'}
+    - set: SP
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        SP02: {name: Magic Red, barcode: '6992311250028'}
+        LB02: {name: Limited Blue}
+        LW01: {name: Limited White}
+    # Neither these nor the panel line colours have a code.
+    - set: Surface Color
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        - {name: Surfacer 1000, barcode: '6974719030341'}
+        - {name: Surfacer 1000 Black}
+        - {name: Surfacer 1000 White, barcode: '6992311210107'}
+        - {name: Surfacer 1000 Silvery, barcode: '6992311210121'}
+        - {name: Surfacer 1000 Clear, barcode: '6992311210114'}
+        - {name: Metal Surfacer 1000 Gray, barcode: '6992311211234'}
+        - {name: Surfacer Oxide Red}
+        - {name: Surfacer 2000 Grey, barcode: '6992311210152'}
+        - {name: Surfacer 2000 Black}
+        - {name: Surfacer 2000 White, barcode: '6992311210138'}
+    - set: Panel Line Accent Color
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        - {name: Panel Line Black}
+        - {name: Panel Line Brown, barcode: '6992311270019'}
+        - {name: Panel Line Dark Brown, barcode: '6992311270026'}
+        - {name: Panel Line Gray, barcode: '6992311270033'}
+    - set: Thinners
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        TH-X20S: {name: Enamel Thinner Standard, volumeMl: 250}
+        TH-X20S2: {name: Enamel Thinner Rapid, volumeMl: 250, barcode: '6992311280209'}
+    # From here on the charts and labels of the maker that a shop in Malaysia shows beside what it sells today, in droppers of 20 ml.
+    # The chart of W021 to W047 is in Chinese. The English is that of the shop in America, or a translation. W022, an orange, has the
+    # red of W003 there, and so no colour here.
+    - set: Waterbased Spray
+      statedBy: maker-print
+      url: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1-1
+      volumeMl: 20
+      paints:
+        W021: {name: Natural Brown, nameZh: 红褐, hex: '#811F2C', finish: Gloss}
+        W022: {name: Pure Orange, nameZh: 橙色, finish: Gloss}
+        W025: {name: Orange Yellow, nameZh: 橙黄, hex: '#EB890F', finish: Gloss}
+        W029: {name: Primary Color Magenta, nameZh: 赤紫, hex: '#E72C82', finish: Gloss}
+        W031: {name: Primary Color Green, nameZh: 纯色绿, hex: '#2D6A53', finish: Gloss}
+        W032: {name: Primary Color Violet, nameZh: 纯紫罗兰, hex: '#371864'}
+        W036: {name: Midnight Blue, nameZh: 午夜蓝, hex: '#363C5A', finish: Gloss}
+        W037: {name: Medium Blue, nameZh: 中蓝色, hex: '#5B738B'}
+        W038: {name: Blue Grey, nameZh: 蓝灰, hex: '#486B76', finish: Gloss}
+        W039: {name: Neutral Grey II, nameZh: 中灰色II, hex: '#D0CCBC', finish: Gloss}
+        W040: {name: Neutral Grey III, nameZh: 中灰色III, hex: '#BDBCB3', finish: Gloss}
+        W041: {name: Neutral Grey IV, nameZh: 中灰色IV, hex: '#9C998C'}
+        W042: {name: Neutral Grey V, nameZh: 中灰色V, hex: '#666457'}
+        W043: {name: Oxide Red, nameZh: 铁锈红, hex: '#8C2032', finish: Gloss}
+        W045: {name: Semi Gloss Pink, nameZh: 粉红, hex: '#DC3653'}
+    - set: Waterbased Spray
+      statedBy: maker-print
+      url: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1-1
+      status: suspected-discontinued
+      volumeMl: 20
+      paints:
+        W023: {name: Scarlet, nameZh: 猩红, hex: '#D50038', finish: Gloss}
+        W024: {name: Cobalt Blue, nameZh: 钴蓝, hex: '#5066AE', finish: Gloss}
+        W026: {name: Ultimate White, nameZh: 超级白, hex: '#FFFFFF', finish: Gloss}
+        W027: {name: Ultimate Black, nameZh: 超级黑, hex: '#000000', finish: Gloss}
+        W028: {name: Primary Color Cyan, nameZh: 纯色蓝, hex: '#334097', finish: Gloss}
+        W030: {name: Primary Color Yellow, nameZh: 纯色黄, hex: '#F6CC02', finish: Gloss}
+        W033: {name: Flesh 2, nameZh: 肌肤色2, hex: '#F9EDD1'}
+        W034: {name: Flesh 3, nameZh: 肌肤色3, hex: '#F4D1AD', finish: Gloss}
+        W035: {name: Flesh 4, nameZh: 肌肤色4, hex: '#F8DFB5'}
+        W044: {name: Clear Pink, nameZh: 桃红, hex: '#E4007C', finish: Gloss}
+        W046: {name: Semi Gloss Red, nameZh: 暗红, hex: '#AF1046'}
+        W047: {name: German Gray, nameZh: 德国灰, hex: '#191B1D', finish: Matte}
+    # The metals of this chart are painted balls, which are no flat colour. W121 and W122 are translated, and W110 too: the other shop
+    # calls 红金 Pure Gold.
+    - set: Waterbased Spray
+      statedBy: maker-print
+      url: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1-1-1
+      volumeMl: 20
+      paints:
+        W108: {name: Green Gold, nameZh: 青金, metallic: true}
+        W111: {name: Copper, nameZh: 金属铜, metallic: true}
+        W112: {name: Red Copper, nameZh: 红铜, metallic: true}
+        W113: {name: Bronze, nameZh: 青铜, metallic: true}
+        W114: {name: Purple Copper, nameZh: 紫铜, metallic: true}
+        W115: {name: Burning Iron, nameZh: 烧铁, metallic: true}
+        W116: {name: Black Iron, nameZh: 黑铁, metallic: true}
+        W117: {name: Chromium Iron, nameZh: 铬铁, metallic: true}
+        W118: {name: Rusty Iron, nameZh: 锈铁, metallic: true}
+        W119: {name: White Steel, nameZh: 白钢铁, metallic: true}
+        W124: {name: Space Aluminum, nameZh: 太空铝, metallic: true}
+        W126: {name: Alumina, nameZh: 氧化铝, metallic: true}
+        W129: {name: Deep Stainless Steel, nameZh: 深不锈钢, metallic: true}
+    - set: Waterbased Spray
+      statedBy: maker-print
+      url: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1-1-1
+      status: suspected-discontinued
+      volumeMl: 20
+      paints:
+        W107: {name: Noble Gold, nameZh: 贵族金, metallic: true}
+        W109: {name: Gold, nameZh: 黄金, metallic: true}
+        W110: {name: Red Gold, nameZh: 红金, metallic: true}
+        W120: {name: Cool Silver, nameZh: 炫白银, metallic: true}
+        W121: {name: Diamond Silver, nameZh: 钻石银, metallic: true}
+        W122: {name: Satin Silver, nameZh: 绸段银, metallic: true}
+        W123: {name: Titanium Silver, nameZh: 钛银, metallic: true}
+        W125: {name: White Aluminum, nameZh: 白铝, metallic: true}
+        W127: {name: Stainless Silver, nameZh: 不锈钢, metallic: true}
+        W128: {name: Light Stainless Silver, nameZh: 浅不锈钢, metallic: true}
+    # The brush paints. The labels in the pictures name each paint in both languages, and the charts have the chips. A chip that is not
+    # even (a brush stroke) gives no colour. X049 to X072 and X097 to X170 exist, but no picture names them.
+    - set: Waterbased Brush
+      statedBy: maker-print
+      url: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1
+      volumeMl: 20
+      paints:
+        X001: {name: White, nameZh: 消光白, hex: '#F3F3F5', finish: Matte}
+        X002: {name: Foundation White, nameZh: 基层白, hex: '#DFE0DC'}
+        X003: {name: Gloss White, nameZh: 光泽白, hex: '#E4E3E8', finish: Gloss}
+        X004: {name: Off White, nameZh: 米白色, hex: '#E4DDCF'}
+        X005: {name: Ivory, nameZh: 象牙色, hex: '#ECE8C9'}
+        X006: {name: Light Flesh, nameZh: 浅肉色, hex: '#F1CCB0'}
+        X007: {name: Pale Sand, nameZh: 苍沙色, hex: '#ECD292'}
+        X008: {name: Beige, nameZh: 米色, hex: '#EEDB89'}
+        X009: {name: Sand Yellow, nameZh: 沙黄色, hex: '#F6DA6F'}
+        X010: {name: Light Yellow, nameZh: 浅黄色, hex: '#EEE574'}
+        X011: {name: Lemon Yellow, nameZh: 柠檬黄, hex: '#EBE11F'}
+        X012: {name: German Yellow, nameZh: 德国黄, hex: '#F5EF94'}
+        X013: {name: Ice Yellow, nameZh: 冰黄色, hex: '#FBEC9F'}
+        X014: {name: Deep Yellow, nameZh: 深黄, hex: '#FCE637'}
+        X015: {name: Flat Yellow, nameZh: 哑黄, hex: '#F4D819'}
+        X016: {name: Golden Yellow, nameZh: 金黄, hex: '#FEED1F'}
+        X017: {name: Basic Skintone, nameZh: 肉色, hex: '#F5D1A0'}
+        X018: {name: Flat Flesh, nameZh: 哑肉色, hex: '#E29F60'}
+        X019: {name: Dark Flesh, nameZh: 深肉色, hex: '#F7BF47'}
+        X020: {name: Sunny Skin Tone, nameZh: 日光肤色, hex: '#E8A644'}
+        X021: {name: Medium Fleshtone, nameZh: 中等肤色, hex: '#CE9E57'}
+        X022: {name: Light Orange, nameZh: 浅橙色, hex: '#FF9417'}
+        X023: {name: German Orange, nameZh: 德国橙色, hex: '#E88A6F'}
+        X024: {name: Bright Orange, nameZh: 亮橙, hex: '#F1713F'}
+    - set: Waterbased Brush
+      statedBy: maker-print
+      url: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-2-1
+      volumeMl: 20
+      paints:
+        X025: {name: Clear Orange, nameZh: 橙色}
+        X026: {name: Scarlet, nameZh: 猩红}
+        X027: {name: Orange Red, nameZh: 橙红色}
+        X028: {name: Vermillion, nameZh: 朱红}
+        X029: {name: Red, nameZh: 红色}
+        X030: {name: Carmine Red, nameZh: 洋红}
+        X031: {name: Flat Red, nameZh: 哑红色, hex: '#93413D'}
+        X032: {name: Dark Red, nameZh: 深红}
+        X033: {name: Red, nameZh: 红色2}
+        X034: {name: Burnt Cadmium Red, nameZh: 焦红}
+        X035: {name: Black Red, nameZh: 黑红, hex: '#45231F'}
+        X036: {name: Beige Red, nameZh: 米红色}
+        X037: {name: Salmon Rose, nameZh: 玫瑰肉色}
+        X038: {name: Brown Rose, nameZh: 玫瑰褐色, hex: '#DB9A90'}
+        X039: {name: Old Rose, nameZh: 灰紫玫瑰色, hex: '#E37C7D'}
+        X040: {name: Pink, nameZh: 粉红色}
+        X041: {name: Sunset Red, nameZh: 落日红}
+        X042: {name: Magenta, nameZh: 红紫色}
+        X043: {name: Violet Red, nameZh: 紫红色, hex: '#873359'}
+        X044: {name: Purple, nameZh: 紫色}
+        X045: {name: Royal Purple, nameZh: 蓝紫色}
+        X046: {name: Blue Violet, nameZh: 浅紫罗兰, hex: '#7461AC'}
+        X047: {name: Violet, nameZh: 紫罗兰, hex: '#5C4F84'}
+        X048: {name: Dark Sea Blue, nameZh: 海洋深蓝, hex: '#2D3432'}
+    - set: Waterbased Brush
+      statedBy: maker-print
+      url: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1
+      volumeMl: 20
+      paints:
+        X073: {name: Park Green Flat, nameZh: 消光园林绿, hex: '#38856D', finish: Matte}
+        X074: {name: Intermediate Green, nameZh: 中间绿, hex: '#6C8D6B'}
+        X075: {name: Light Green, nameZh: 浅绿, hex: '#339456'}
+        X076: {name: Green Sky, nameZh: 天空绿, hex: '#789474'}
+        X077: {name: Lime Green, nameZh: 莱姆绿, hex: '#A5BA3C'}
+        X078: {name: Yellow Green, nameZh: 黄绿色, hex: '#C7CF4D'}
+        X079: {name: Golden Olive, nameZh: 橄榄金色, hex: '#777A32'}
+        X080: {name: German Cam Bright Green, nameZh: 德国伪装鲜绿色, hex: '#4D612D'}
+        X081: {name: Medium Olive, nameZh: 中等橄榄色, hex: '#596843'}
+        X082: {name: Olive Green, nameZh: 橄榄绿, hex: '#545E3B'}
+        X083: {name: Flat Green, nameZh: 哑绿, hex: '#767D6B'}
+        X084: {name: Uniform Green, nameZh: 美军军服, hex: '#596F41'}
+        X085: {name: German Uniform, nameZh: 德国军服, hex: '#526C58'}
+        X086: {name: Luftwaffe Cam Green, nameZh: 德国空军绿, hex: '#444D31'}
+        X087: {name: Yellow Olive, nameZh: 橄榄黄, hex: '#3E4030'}
+        X088: {name: Gunship Green, nameZh: 直升机绿, hex: '#3F4C43'}
+        X089: {name: Military Green, nameZh: 军事绿, hex: '#435037'}
+        X090: {name: Reflective Green, nameZh: 反光绿色, hex: '#5D7050'}
+        X091: {name: U.S.A. Olive Drab, nameZh: 美国草绿色, hex: '#414337'}
+        X092: {name: Olive Grey, nameZh: 橄榄灰色, hex: '#3C4A37'}
+        X093: {name: Brown Violet, nameZh: 褐紫色, hex: '#55543D'}
+        X094: {name: Russian Uniform WWII, nameZh: 二战俄国军服, hex: '#474C2B'}
+        X095: {name: U.S. Dark Green, nameZh: 美国深绿色, hex: '#5D5C43'}
+        X096: {name: 'Cam. Olive/Russian Green', nameZh: 俄国绿, hex: '#495340'}
+    - set: Waterbased Brush
+      statedBy: maker-print
+      url: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-2
+      volumeMl: 20
+      paints:
+        X171: {name: Silver, nameZh: 银色, hex: '#EDEDED', metallic: true}
+        X172: {name: Gold, nameZh: 金色, hex: '#E7CC74', metallic: true}
+        X173: {name: Old Gold, nameZh: 旧金色, metallic: true}
+        X174: {name: Brass, nameZh: 黄铜, hex: '#DEAB4C', metallic: true}
+        X175: {name: Bronze, nameZh: 青铜色, metallic: true}
+        X176: {name: Copper, nameZh: 铜色, metallic: true}
+        X177: {name: Oily Steel, nameZh: 油铜色, hex: '#C1C2C4', metallic: true}
+        X178: {name: Natural Steel, nameZh: 天然钢铁色, hex: '#A4A3A5', metallic: true}
+        X179: {name: Gunmetal Grey, nameZh: 枪铁灰, hex: '#C4C7CA', metallic: true}
+        X180: {name: Gunmetal Blue, nameZh: 枪铁蓝, hex: '#4F8DAE', metallic: true}
+    # SX25 and SX26 are in the shop's list, and no picture names them.
+    - set: Super Metal Brush
+      statedBy: maker-print
+      url: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series
+      volumeMl: 20
+      paints:
+        SX01: {name: Shine Silver, nameZh: 光银, hex: '#D9D9D9'}
+        SX02: {name: Gun Metal, nameZh: 枪铁色, hex: '#B3AFAE'}
+        SX03: {name: Dark Iron, nameZh: 黑铁, hex: '#68665B'}
+        SX04: {name: Metallic Black, nameZh: 金属黑, hex: '#2E2B25'}
+        SX05: {name: Gold, nameZh: 黄金, hex: '#CCB239'}
+        SX06: {name: Green Gold, nameZh: 青金, hex: '#A4B139'}
+        SX07: {name: Shine Gold, nameZh: 耀金, hex: '#CD9B01'}
+        SX08: {name: Champagne Gold, nameZh: 香槟金, hex: '#BE9B40'}
+        SX09: {name: Rose Gold, nameZh: 玫瑰金, hex: '#C27858'}
+        SX10: {name: Metallic Pink, nameZh: 金属桃红, hex: '#AE6AA1'}
+        SX11: {name: Metallic Magenta, nameZh: 金属洋红, hex: '#D469A1'}
+        SX12: {name: Metallic Rose Purple, nameZh: 金属玫瑰紫, hex: '#88448D'}
+        SX13: {name: Metallic Purple, nameZh: 金属紫, hex: '#8D5DB4'}
+        SX14: {name: Metallic Orange, nameZh: 金属橙, hex: '#D07649'}
+        SX15: {name: Bronze Gold, nameZh: 古铜, hex: '#B36952'}
+        SX16: {name: Metal Reddish Brown, nameZh: 金属红棕, hex: '#7A5A69'}
+        SX17: {name: Metallic Cool Brown, nameZh: 冷棕色, hex: '#826A67'}
+        SX18: {name: Metallic Blue, nameZh: 金属蓝, hex: '#4D8ECA'}
+        SX19: {name: Metallic Mecha Blue, nameZh: 金属机甲蓝, hex: '#156EA4'}
+        SX20: {name: Metallic Starry Blue, nameZh: 金属星空蓝, hex: '#484779'}
+        SX21: {name: Metallic Green, nameZh: 金属绿, hex: '#4A7F6F'}
+        SX22: {name: Metallic Amber Green, nameZh: 金属琥珀绿, hex: '#489154'}
+        SX23: {name: Metallic Turquoise, nameZh: 金属松石绿, hex: '#028B7B'}
+        SX24: {name: Metallic Cypress Green, nameZh: 金属苍柏绿, hex: '#587866'}
+        SX27: {name: Metallic Purple Red, nameZh: 金属紫红}
+    # The chip of PC04, a magenta, is printed in orange, and those that are not even are left out too.
+    - set: Pure Color
+      statedBy: maker-print
+      url: https://www.epochstorytoy.com/products/sunin7-brush-paint-waterbase-primary-color-seiries-pc01-pc08-20ml-
+      volumeMl: 20
+      paints:
+        PC01: {name: White, nameZh: 原白色, hex: '#FFFFFF'}
+        PC02: {name: Black, nameZh: 原色黑, hex: '#000000'}
+        PC03: {name: Cyan, nameZh: 原色青}
+        PC04: {name: Magenta, nameZh: 原色红}
+        PC05: {name: Yellow, nameZh: 原色黄}
+        PC06: {name: Green, nameZh: 原色绿, hex: '#03725D'}
+        PC07: {name: Violet, nameZh: 原色紫}
+        PC08: {name: Orange, nameZh: 原色橙}
+    - set: Science Fiction Color
+      statedBy: maker-print
+      url: https://www.epochstorytoy.com/products/sunin7-brush-paint-super-metallic-color-series-1-1-1
+      volumeMl: 20
+      paints:
+        SF01: {name: Cool White, nameZh: 冷白, hex: '#EBEEFD', finish: Gloss}
+        SF02: {name: Bright Red, nameZh: 明红, hex: '#D64242', finish: Gloss}
+        SF03: {name: Bright Yellow, nameZh: 明黄, hex: '#EFD33F', finish: Gloss}
+        SF04: {name: Bright Blue, nameZh: 明蓝, hex: '#2841CE', finish: Gloss}
+        SF05: {name: Trick Green, nameZh: 浓绿, hex: '#11968E', finish: Gloss}
+        SF06: {name: Hibiscus Purple, nameZh: 木槿紫, hex: '#BAAAFD', finish: Gloss}
+        SF07: {name: Malmstone Red, nameZh: 砂岩红, hex: '#E9918F', finish: Gloss}
+        SF08: {name: Bordeaux Red, nameZh: 波尔多红, hex: '#842A3D', finish: Gloss}
+        SF09: {name: Phantom Gray, nameZh: 幻影灰, hex: '#3F3C4D', finish: Gloss}
+        SF10: {name: Stone Green, nameZh: 石绿, hex: '#6CAEBA', finish: Gloss}
+        SF11: {name: Sandy White, nameZh: 沙白, hex: '#F4EBE7', finish: Gloss}
+        SF12: {name: Olive Green, nameZh: 橄榄绿, hex: '#B5C1AD', finish: Gloss}
+        SF13: {name: Deep Olive Green, nameZh: 深橄榄绿, hex: '#717D6E', finish: Gloss}
+        SF14: {name: Night Blue, nameZh: 夜空蓝, hex: '#354178', finish: Gloss}
+        SF15: {name: Shine Blue, nameZh: 亮蓝, hex: '#697FF5', finish: Gloss}
+        SF16: {name: Madder Red, nameZh: 茜草红, hex: '#D8251F', finish: Gloss}
+        SF17: {name: Ice Cobalt, nameZh: 冰钴蓝, hex: '#6B9FFF', finish: Gloss}
+        SF18: {name: Emerald Green, nameZh: 翠绿, hex: '#7CDAB8', finish: Gloss}
+        SF19: {name: Coral Orange, nameZh: 珊瑚橙, hex: '#FF8D4D', finish: Gloss}
+        SF20: {name: Coral Pink, nameZh: 珊瑚粉, hex: '#FFA5B4', finish: Gloss}
+        SF21: {name: Scarlet Red, nameZh: 绯红, hex: '#F5563C', finish: Gloss}
+        SF22: {name: Light Ultramarine, nameZh: 薄群青, hex: '#A7B6FF', finish: Gloss}
+        SF23: {name: Kerria Orange, nameZh: 山吹橙, hex: '#FFC01B', finish: Gloss}
+        SF24: {name: Mint Green, nameZh: 薄荷绿, hex: '#8ADBE4', finish: Gloss}
+        SF25: {name: Sakura Pink, nameZh: 樱花粉, hex: '#F9B1B9', finish: Gloss}
+        SF26: {name: Wine Red, nameZh: 酒红, hex: '#AE163E', finish: Gloss}
+        SF27: {name: Chestnut Red, nameZh: 栗红, hex: '#8F2822', finish: Gloss}
+        SF28: {name: Storm Blue, nameZh: 风暴蓝, hex: '#315FA1', finish: Gloss}
+        SF29: {name: Storm Purple, nameZh: 风暴紫, hex: '#8077B8', finish: Gloss}
+        SF30: {name: Storm Gray, nameZh: 风暴灰, hex: '#4D4F5E', finish: Gloss}
+    - set: Waterbased Spray
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      volumeMl: 20
+      paints:
+        W132: {name: Metal Green, metallic: true}
+        W133: {name: Metal Black, metallic: true}
+        W134: {name: Metal Blue Green, metallic: true}
+    - set: Waterbased Spray
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      volumeMl: 20
+      paints:
+        W130: {name: Metal Red, metallic: true}
+        W131: {name: Metal Blue, metallic: true}
+    - set: Waterbased Clear
+      statedBy: shop
+      url: https://www.usagundamstore.com/collections/sunin
+      status: suspected-discontinued
+      paints:
+        W200: {name: Clear Red}
+        W201: {name: Clear Orange}
+        W202: {name: Clear Black}
+        W203: {name: Clear Blue}
+        W204: {name: Clear Yellow}
+        W206: {name: Clear Violet}
+        W207: {name: Clear Green}
+        W208: {name: Clear Pink}
+        W209: {name: Less Flesh Pink}
