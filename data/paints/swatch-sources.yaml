@@ -5144,3 +5144,9 @@ arteza:
       names: [Lemon Yellow, Gold, Bronze, Pumpkin Orange, Chartreuse, Apple Green, Mint Green, Aqua Blue,
               Bubblegum Pink, Pink Mauve, Royal Purple, Violet, Vermilion, Copper, Iron Gray, Silver]
       sample: { x0: 0.082, y0: 0.152, x1: 0.356, y1: 0.683 }
+permaset:
+  # The buttons of the maker's shop have the colour as a number; the list has them.
+  charts:
+    - id: colour-list
+      type: stated
+      source: permaset-shop
