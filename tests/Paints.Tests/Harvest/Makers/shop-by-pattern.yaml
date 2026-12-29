@@ -1,15 +1,18 @@
-# A brand without a program of its own: its file says how the titles of its shop are read.
+# A brand without a program of its own: its file says how the titles of its shop are read, and the table of makers how its
+# codes are written.
 harvest:
   shop: {source: mfr-acme, titles: '(?<range>Lacquer|Pearl) (?:(?<code>[A-Z][0-9]+) )?(?<name>.+?)(?: [0-9]+ml)?(?<ended> - Ending)?', capitals: true}
   words: [RLM]
   ranges:
   - {set: Pearls, shelves: [Pearl], type: Pearlescent, metallic: true}
   - {set: Washes, shelves: [Wash], volumeMl: 15}
-  - {set: Lacquers, shelves: [Lacquer], codes: '[LP][0-9]+', volumeMl: 30, container: bottle}
+  - {set: Lacquers, shelves: [Lacquer], codes: '[LP][0-9]+a?', volumeMl: 30, container: bottle}
+codes: {slug: acme, name: Acme, vendorNames: [], codePattern: '[A-Z][0-9]+[A-Z]?', codeStrip: [ACME.]}
 rows:
   mfr-acme:
-  - {name: Lacquer GRAU RLM 02 30ML, sku: L1}
+  - {name: Lacquer GRAU RLM 02 30ML, sku: Acme.L1, url: 'https://shop/L1'}
   - {name: Lacquer P77 DEEP RED, sku: '123456'}
+  - {name: Lacquer SKY BLUE, sku: L3a}
   - {name: Pearl WHITE - ending, sku: W1, ean: '4006381333931'}
   - {name: Lacquer SEALER, sku: X1}
   - {name: Lacquer L2 THINNER 250ml, sku: L2-250}
@@ -21,6 +24,7 @@ expected:
   additions:
   - {name: Deep Red, set: Lacquers, productCode: P77, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/123456', source: mfr-acme}
   - {name: Grau RLM 02, set: Lacquers, productCode: L1, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/L1', source: mfr-acme}
+  - {name: Sky Blue, set: Lacquers, productCode: L3a, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/L3a', source: mfr-acme}
   - {name: Thinner, set: Lacquers, productCode: L2, volumeMl: 60, container: bottle, sourceUrl: 'https://shop/L2-60', source: mfr-acme}
   - {name: White, set: Pearls, productCode: W1, ean: '4006381333931', type: Pearlescent, metallic: true, status: discontinued, sourceUrl: 'https://shop/W1', source: mfr-acme}
   - {name: Wash, set: Washes, productCode: X2, volumeMl: 15, sourceUrl: 'https://shop/X2', source: mfr-acme}

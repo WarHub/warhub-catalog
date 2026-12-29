@@ -3,7 +3,7 @@ using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Acquire;
 
-/// <summary>Shops made with PrestaShop. One of their shelves holds every product, and they give it as data when asked the way their own pages ask.</summary>
+/// <summary>Shops made with PrestaShop. They give a shelf as data when asked the way their own pages ask.</summary>
 public static class PrestaShop
 {
     private static readonly IReadOnlyDictionary<string, string> AsData = new Dictionary<string, string>(StringComparer.Ordinal)
@@ -12,8 +12,8 @@ public static class PrestaShop
         ["Accept"] = "application/json",
     };
 
-    /// <param name="Shelf">The path of the shelf that holds everything.</param>
-    public sealed record Options(string Manufacturer, string Shelf)
+    /// <param name="Shelves">The paths of the shelves that together hold everything. A product may stand on several.</param>
+    public sealed record Options(string Manufacturer, IReadOnlyList<string> Shelves)
     {
         /// <summary>Of every price. Absent where the shop's is one that we do not keep.</summary>
         public Currency? Currency { get; init; }
@@ -24,13 +24,14 @@ public static class PrestaShop
         var options = run.Scope<Options>();
         var maker = run.Maker(options.Manufacturer);
         var products = new List<PrestaProduct>();
-        for (int page = 1, last = 1; page <= last; page++)
-        {
-            var shelf = await run.Site.GetJson<Shelf>($"{options.Shelf}?page={page}", stop, AsData);
-            products.AddRange(shelf.Products);
-            last = shelf.Pagination.PagesCount;
-        }
-        return new([.. products.Select(product => ToRow(product, maker, options.Currency))], Full: true);
+        foreach (var path in options.Shelves)
+            for (int page = 1, last = 1; page <= last; page++)
+            {
+                var shelf = await run.Site.GetJson<Shelf>($"{path}?page={page}", stop, AsData);
+                products.AddRange(shelf.Products);
+                last = shelf.Pagination.PagesCount;
+            }
+        return new([.. products.DistinctBy(product => product.Id, StringComparer.Ordinal).Select(product => ToRow(product, maker, options.Currency))], Full: true);
     }
 
     public static Row ToRow(PrestaProduct product, string maker, Currency? currency) => new(product.Id, Html.Collapsed(product.Name, ""))

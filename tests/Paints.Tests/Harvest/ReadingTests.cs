@@ -322,6 +322,7 @@ public class ReadingTests
         {
             Makers = new Dictionary<string, PaintMaker>(StringComparer.Ordinal) { ["andrea-color"] = new() { Name = "Andrea", Maker = "andrea" } },
             Sources = new Dictionary<string, Source>(StringComparer.Ordinal), Evidence = _ => [], Brands = [], Overrides = new() { Brands = new Dictionary<string, IReadOnlyDictionary<PaintKey, PaintOverride>>(StringComparer.Ordinal) }, Products = [],
+            Codes = new(new Dictionary<string, Maker>(StringComparer.Ordinal)),
             Stores = new Dictionary<string, StoreFile>(StringComparer.Ordinal), StoreSources = new Dictionary<string, BrandStores>(StringComparer.Ordinal), MakerLists = new Dictionary<string, MakerList>(StringComparer.Ordinal), Harvests = new Dictionary<string, HarvestFile>(StringComparer.Ordinal),
         };
         Assert.Contains("mfr-andrea", Assert.ThrowsAny<Exception>(() => PaintHarvest.Run(inputs)).ToString(), StringComparison.Ordinal);

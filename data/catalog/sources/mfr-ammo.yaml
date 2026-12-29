@@ -1,0 +1,39 @@
+id: mfr-ammo
+kind: manufacturer
+makes: [ammo-mig]
+# Feeds the PAINT catalog: `warhub paints` reads these rows, and `warhub products` the boxes picked below.
+catalog: paints
+strategy: prestashop
+baseUrl: https://www.migjimenez.com
+scope:
+  manufacturer: AMMO by Mig Jimenez
+  # The shop has no shelf of everything. These four hold all that has a paint in it and much else, such as the glues, the
+  # static grass and the paints of Mr Hobby, which it resells. A product that is sold out leaves its shelf for a while.
+  shelves: [/en/225-ammo-paints, /en/729-ionic-smart-colors, /en/229-dioramas-vignettes, /en/227-auxiliary-products-glues]
+  currency: eur
+schedule: {group: B}
+politeness:
+  # Its robots.txt keeps robots out of the cart, the accounts, the search and the sorted shelves, not out of a shelf's pages.
+  rps: 0.5
+  timeoutSeconds: 60
+contract:
+  # 2,264 on 2026-12-29.
+  minCount: 1900
+  maxDropPct: 30
+  requiredFieldRates:
+    name: 1.0
+    sku: 0.95
+crossoverToProducts:
+  reason: >
+    Boxed sets are PRODUCTS, not paints (maintainer decision 2026-08-05). AMMO files them among its paints and calls many by
+    what they paint only ("Churned Earth Soils"), but numbers them apart. Measured 2026-12-29 on all rows: the numbers below
+    are those of all 600 sets that we have, and of no paint. Left out are a box of scenery, one of glue and tools, and a
+    marker that is numbered among the sets.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^A\.MIG-(?:7(?!6)\d{3}|040[01])$'
+    - codeMatches: '^ATOM-20[6-9]\d\d$'
+    - codeMatches: '^IONIC-(?:04[5-9]\d|0430|05\d\d|06\d\d|092[01]|1[12]\d\d)$'
+    - codeMatches: '^AMMO\.R-(?:1[02]\d\d|300[01])$'
+  noneOf:
+    - codeMatches: '^(?:A\.MIG-78(?:06|18)|IONIC-0577)$'

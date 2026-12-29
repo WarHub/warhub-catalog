@@ -24,7 +24,7 @@ internal static partial class SmallShops
             }
             if (pictures?.Match(PictureName(row)) is { Success: true } picture) page = page with { ProductCode = shop.CodeBegins + Said(picture, "code") };
             return brand.Placed(row, shop.Capitals ? page with { Name = Titles.Capitalised(page.Name, brand.Rules) } : page, range).WithSize(row);
-        });
+        }, code: brand.AsWeWrite);
 
         // A paint in two sizes, each on a page of its own, is one paint: that of the smaller bottle.
         foreach (var bottles in brand.Added.Select(entry => entry.Paint).Where(paint => paint is { ProductCode: not null, VolumeMl: not null }).GroupBy(paint => paint.ProductCode, StringComparer.Ordinal).ToList())

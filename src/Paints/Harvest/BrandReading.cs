@@ -70,6 +70,10 @@ internal sealed class BrandReading
 
     // --- For the reader of a maker's shop ---
 
+    /// <summary>The number of a shop, in the spelling that we have for the maker's codes. A small letter stays: in a paint's number it counts.</summary>
+    public string AsWeWrite(string number) =>
+        inputs.Codes.Normalize(Maker.Maker, number) is { } code && !code.Equals(number, StringComparison.OrdinalIgnoreCase) ? code : number;
+
     /// <summary>How a paint is found in the archive: by its code, unless the reader of a brand says otherwise.</summary>
     public Func<Addition, Paint?> Find { private get; set; }
 

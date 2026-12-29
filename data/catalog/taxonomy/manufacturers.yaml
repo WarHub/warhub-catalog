@@ -947,6 +947,11 @@ manufacturers:
     name: AMMO by Mig Jimenez
     # Spanish maker of paints and weathering products for scale models. It prints A.MIG-7100, we write AMIG7100.
     codePattern: 'AMIG\d{4}|(?:ATOM|IONIC)-\d{4,5}|[FR]-\d{3,4}|TTH\d{3}'
+    codeStrip: [AMMO.]
+    codeRewrite:
+      - match: 'A\.MIG-(\d{4})'
+        replace: 'AMIG\1'
+        reason: The bottles and the maker's own shop print it so (1,024 of its 2,264 numbers, 2026-12-29)
     vendorNames: [AMMO by Mig Jimenez, AMMO by Mig, Ammo Mig]
 
   - slug: instar

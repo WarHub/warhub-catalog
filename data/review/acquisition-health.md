@@ -1,6 +1,6 @@
 ## Acquisition health
 
-5 of 58 sources were not read by their latest run:
+5 of 59 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -20,6 +20,7 @@
 | bdb-goupc | 2026-12-26 | False | 21 | 0 | ok 3 | corroborated=21, fetch_errors=20, mismatched_title=9, misses=0, queried=50, robots_crawl_delay_applied=10 |
 | bdb-upcitemdb | 2026-12-26 | False | 41 | 0 | ok 3 | corroborated=41, fetch_errors=0, mismatched_title=10, misses=29, queried=80 |
 | mfr-ak-interactive | 2026-08-09 |  | 1253 |  | ok 1 |  |
+| mfr-ammo | 2026-12-29 | True | 2264 | 0 | ok 1 |  |
 | mfr-andrea | 2026-12-24 | True | 106 | 0 | ok 1 | detail_fetch_errors=0, detail_not_found=0, detail_parse_misses=0, details_fetched=1, eans_found=0, fetched_listings=8, fetched_sitemaps=0, ml_parsed=61, prices_found=106, products_enumerated=106, sitemap_urls_filtered=330, sitemap_urls_total=330, skipped_non_product=224, skipped_unknown_vendor=0 |
 | mfr-armypainter | 2026-07-23 |  | 794 |  | ok 1 |  |
 | mfr-artizan | 2026-12-26 | True | 802 | 0 | ok 2 | fetched_pages=74, products_seen=802, skipped_shelves=0, skipped_unknown_vendor=0 |
