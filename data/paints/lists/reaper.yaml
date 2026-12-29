@@ -31,6 +31,15 @@ reaper:
     - title: 'MSP Remastered, Reaper''s page of the line'
       url: https://www.reapermini.com/paints/msp2
       read: '2026-12-28'
+    - title: 'MSP Remastered, all 200 with their numbers, in Reaper''s own page of the campaign'
+      url: https://www.pledgebox.com/projects/reaper-master-series-paint-remastered
+      read: '2026-12-28'
+    - title: The paint sets of Reaper's shop in January 2025
+      url: https://web.archive.org/web/20250108123139/https://www.reapermini.com/paints/paint-sets
+      read: '2026-12-29'
+    - title: The limited paints 096xx, a list that a user of Reaper's forum keeps
+      url: https://web.archive.org/web/20211206024428/https://forum.reapermini.com/index.php?/topic/75266-split-limited-edition-paints-096xx/
+      read: '2026-12-28'
     - title: 'MSP Remastered Equivalents, a painter''s list'
       url: https://docs.google.com/spreadsheets/d/1TYmRWoOwFUnbBry5SE9G-2kWRlVmhmuTb5Mn7HAam7E/edit?gid=0
       read: '2026-12-28'
@@ -534,37 +543,36 @@ reaper:
         '26124': {name: Gnawed Bone, hex: '#987B62'}
         '26141': {name: Black Knight Liner}
         '26152': {name: Dark Skin, hex: '#654F42'}
-    # The names and numbers of the others are those of a painter's list, "MSP Remastered Equivalents", which quotes two
-    # people of Reaper. PaintStash and BrushForge, two more lists, have the same but for True Silver and Polished
-    # Silver, which they call Polished Silver and Shining Mithral. Hakir Gold is no metallic paint: BrushForge has it as
-    # matte.
+    # Names and numbers of all 200 are Reaper's, from its page of the campaign, which ran in March and April 2026. Three
+    # lists of hobbyists number the metallics 26167 to 26183 one higher, with Scorched Metal first and not last, and two
+    # of them call True Silver and Polished Silver otherwise. If Reaper changed them later, its shop will say so.
+    # Hakir Gold is no metallic paint: BrushForge has it as matte.
     - set: MSP Remastered
-      url: 'https://docs.google.com/spreadsheets/d/1TYmRWoOwFUnbBry5SE9G-2kWRlVmhmuTb5Mn7HAam7E/edit?gid=0'
-      statedBy: community
+      url: 'https://www.pledgebox.com/projects/reaper-master-series-paint-remastered'
       status: upcoming
       paints:
-        '26084': {name: Twilight Shadows}
+        '26084': {name: Twilight Shadow}
         '26091': {name: Kraken Ink}
         '26139': {name: Brown Liner}
         '26140': {name: Blue Liner}
-        '26167': {name: Scorched Metal, metallic: true}
-        '26168': {name: Old Bronze, metallic: true}
-        '26169': {name: Dragon Bronze, metallic: true}
-        '26170': {name: Tarnished Brass, metallic: true}
-        '26171': {name: Dragon Gold, metallic: true}
-        '26172': {name: New Gold, metallic: true}
-        '26173': {name: Radiant Electrum, metallic: true}
-        '26174': {name: Reliquary Gold, metallic: true}
-        '26175': {name: Adamantium Black, metallic: true}
-        '26176': {name: Blackened Steel, metallic: true}
-        '26177': {name: Gunmetal Blue, metallic: true}
-        '26178': {name: Skeleton Key, metallic: true}
-        '26179': {name: Tarnished Steel, metallic: true}
-        '26180': {name: Rivet Steel, metallic: true}
-        '26181': {name: Honed Steel, metallic: true}
-        '26182': {name: True Silver, metallic: true}
-        '26183': {name: Polished Silver, metallic: true}
-        '26184': {name: Pearl White, metallic: true}
+        '26167': {name: Old Bronze, metallic: true}
+        '26168': {name: Dragon Bronze, metallic: true}
+        '26169': {name: Tarnished Brass, metallic: true}
+        '26170': {name: Dragon Gold, metallic: true}
+        '26171': {name: New Gold, metallic: true}
+        '26172': {name: Radiant Electrum, metallic: true}
+        '26173': {name: Reliquary Gold, metallic: true}
+        '26174': {name: Adamantium Black, metallic: true}
+        '26175': {name: Blackened Steel, metallic: true}
+        '26176': {name: Gunmetal Blue, metallic: true}
+        '26177': {name: Skeleton Key, metallic: true}
+        '26178': {name: Tarnished Steel, metallic: true}
+        '26179': {name: Rivet Steel, metallic: true}
+        '26180': {name: Honed Steel, metallic: true}
+        '26181': {name: True Silver, metallic: true}
+        '26182': {name: Polished Silver, metallic: true}
+        '26183': {name: Pearl White, metallic: true}
+        '26184': {name: Scorched Metal, metallic: true}
         '26185': {name: Sparkling Emerald, metallic: true}
         '26186': {name: Sparkling Sapphire, metallic: true}
         '26187': {name: Sparkling Amethyst, metallic: true}
@@ -573,18 +581,17 @@ reaper:
         '26193': {name: Flow Improver}
         '26194': {name: Matte Additive}
         '26195': {name: Wash Medium}
-        '26196': {name: Gold Metallic Medium}
-        '26197': {name: Silver Metallic Medium}
-        '26198': {name: White Metallic Medium}
-        '26199': {name: Red Metallic Medium}
-        '26200': {name: Blue Metallic Medium}
-    # These have the same names and numbers in PaintStash, and there a colour too. BrushForge has colours of its own
+        '26196': {name: Metallic Medium – Gold}
+        '26197': {name: Metallic Medium – Silver}
+        '26198': {name: Metallic Medium – White}
+        '26199': {name: Metallic Medium – Red}
+        '26200': {name: Metallic Medium – Blue}
+    # Of these PaintStash has a colour too, and its page stands here for that. BrushForge has colours of its own
     # reading, at a distance of 2 in the middle and of 6 at most, so both read one picture of Reaper's. Of ten paints
     # that Reaper's page shows as well, PaintStash's colour lies at 9 in the middle and at 15 at most. So it is taken,
     # as a hobbyist's: Reaper's own replaces it when there is one. Paints that are metallic or see-through have none.
     - set: MSP Remastered
       url: 'https://paint-stash.com/paints/reaper-miniatures-master-series-paints-2'
-      statedBy: community
       hexStatedBy: community
       status: upcoming
       paints:
@@ -661,7 +668,7 @@ reaper:
         '26080': {name: Stormchaser Blue, hex: '#15233F'}
         '26081': {name: Templar Blue, hex: '#254161'}
         '26083': {name: Ashen Blue, hex: '#436184'}
-        '26085': {name: Snow Shadows, hex: '#7089BA'}
+        '26085': {name: Snow Shadow, hex: '#7089BA'}
         '26086': {name: Shadow Dragon Indigo, hex: '#1E1A22'}
         '26088': {name: Nightsky Indigo, hex: '#292B4D'}
         '26089': {name: Icy Violet, hex: '#5F66A5'}
@@ -742,7 +749,6 @@ reaper:
     # Aetherworks, Tabletop Treasures and Fantization; the colours are by PaintStash.
     - set: MSP Remastered
       url: 'https://paint-stash.com/paints/reaper-miniatures-master-series-paints-2'
-      statedBy: shop
       hexStatedBy: community
       paints:
         '26007': {name: Blood Red, hex: '#C14841'}
@@ -777,12 +783,12 @@ reaper:
         '9684': {name: Ghostly Moss, hex: '#34CABF'}
         '9685': {name: Corporeal Shadow, hex: '#02113D'}
         '9686': {name: Gothic Crimson, hex: '#A20455'}
-    # Limited ones that Reaper counts among its paints "not in production", in a post of October 2020. Its forum shows
-    # a browser check to a reader, so they are by PaintStash, a list of hobbyists, and by that post as a search engine
-    # quotes it.
+    # Limited ones, 9600 a gift of St. Valentine's Day 2018 and 2019. They are in the list that a user of Reaper's forum
+    # keeps, "compiled from elsewhere on the forum", and at PaintStash, which has the colours. Nothing shows that neither
+    # copied the other. 9673 is among the paints that a painter used, too (birdwithabrush.com, June 2021).
     - set: Master Series Paints Core Colors
       url: 'https://paint-stash.com/paints/reaper-miniatures-special'
-      statedBy: community
+      statedBy: unconfirmed
       hexStatedBy: community
       status: discontinued
       paints:
@@ -791,7 +797,7 @@ reaper:
         '9656': {name: Elven Skin, hex: '#FCF0EB'}
         '9657': {name: Faded Black, hex: '#161417'}
         '9670': {name: Pumpkin Orange, hex: '#CB5A22'}
-        '9673': {name: Bright Silver, metallic: true}
+        '9673': {name: Bright Silver, metallic: true, statedBy: community}
         '9674': {name: Sky Steel, metallic: true}
         '9675': {name: Shadow Silver, metallic: true}
         '9694': {name: Retro Emerald, hex: '#3F8835'}
@@ -809,11 +815,11 @@ reaper:
       status: suspected-discontinued
       paints:
         '9604': {name: Snowdrift White, hex: '#8F95B5'}
-    # A gift of St. Valentine's Day 2018 and 2019, in the list of the limited paints 096xx that Reaper's forum keeps, whose saved
-    # copy stands here, and at PaintStash, which has the colour.
+    # Its number and name are in Reaper's forum too: https://forum.reapermini.com/index.php?/topic/75266-split-limited-edition-paints-096xx/
+    # The colour is by PaintStash.
     - set: Master Series Paints Core Colors
-      url: 'https://web.archive.org/web/20211206024428/https://forum.reapermini.com/index.php?/topic/75266-split-limited-edition-paints-096xx/'
-      statedBy: community
+      url: 'https://paint-stash.com/paints/reaper-miniatures-special'
+      statedBy: unconfirmed
       hexStatedBy: community
       status: suspected-discontinued
       paints:
@@ -877,21 +883,20 @@ reaper:
         '29229': {name: Harvest Moon, metallic: true}
         '29230': {name: Santa Baby}
     # "Sophie's Mystery Paint Set" (09985): paints that change their colour, blue to purple and green to yellow. By
-    # PaintStash, by an offer of the set and by a post in Reaper's forum, both as a search engine quotes them.
+    # PaintStash alone: an offer of the set and a post in Reaper's forum were seen only as a search engine quotes them.
     - set: Master Series Paints Core Colors
       url: 'https://paint-stash.com/paints/reaper-miniatures-special'
-      statedBy: community
+      statedBy: unconfirmed
       type: Colorshift
       status: suspected-discontinued
       paints:
         '29231': {name: Magic Armor}
         '29232': {name: Fairy Fire}
-    # Named by PaintStash and by one more: a painter's blog (Plasma, 29123, 29124, 29126, 29127, 29150), Reaper's own
-    # pages as a search engine quotes them (29146 to 29148 and the Pride set, 29204 to 29215), a shop's page of the
-    # triad (29152) and a shop's shelf (29175).
+    # By PaintStash alone, as far as we hold a page: others that name them were seen only as a search engine quotes them.
+    # 29150 is among the paints that a painter used, too (birdwithabrush.com, June 2021).
     - set: Master Series Paints Core Colors
       url: 'https://paint-stash.com/paints/reaper-miniatures-core-colors'
-      statedBy: community
+      statedBy: unconfirmed
       hexStatedBy: community
       status: suspected-discontinued
       paints:
@@ -905,9 +910,14 @@ reaper:
         '29146': {name: Dragonfolk Red, hex: '#925B53'}
         '29147': {name: Hellborn Red, hex: '#A1301A'}
         '29148': {name: Wildfolk Grey, hex: '#897A81'}
-        '29150': {name: Rusted Anchor, hex: '#6D3A31'}
+        '29150': {name: Rusted Anchor, hex: '#6D3A31', statedBy: community}
         '29152': {name: Key Slime Pie, metallic: true}
         '29175': {name: Wolfsbane Purple, hex: '#382D47'}
+    # Reaper's own page names the twelve of its Pride set (09919).
+    - set: Master Series Paints Core Colors
+      url: 'https://web.archive.org/web/20250108123139/https://www.reapermini.com/paints/paint-sets'
+      status: suspected-discontinued
+      paints:
         '29204': {name: Dancing Queen}
         '29205': {name: Friends of Dorothy}
         '29206': {name: Betty White}
@@ -965,18 +975,18 @@ reaper:
         '29164': {name: Nox Black}
         '29166': {name: Chestnut Brown}
         '29169': {name: Drow Violet}
-    # These numbers are by PaintStash, the names by Reaper's page of the box too, as a search engine quotes it. So is
-    # the twelfth, a Leather Brown, for which nobody has a number.
+    # These numbers are by PaintStash alone, and so is the twelfth, a Leather Brown. It numbers that one 29165, which is Boneshade at
+    # Aetherworks, so it stands here without a number.
     - set: Master Series Paints Super Washes
       url: 'https://paint-stash.com/paints/reaper-miniatures-super-wash'
-      statedBy: community
+      statedBy: unconfirmed
       status: suspected-discontinued
       paints:
-        '29167': {name: Boneshade}
+        '29167': {name: Boneshade, statedBy: shop}
         '29168': {name: Bloodkissed Red}
     - set: Master Series Paints Super Washes
       url: 'https://paint-stash.com/paints/reaper-miniatures-super-wash'
-      statedBy: community
+      statedBy: unconfirmed
       status: suspected-discontinued
       paints:
         - {name: Leather Brown}

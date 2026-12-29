@@ -926,9 +926,10 @@ mr-hobby:
         HLP01: {name: Rena Ando Stella Pink, barcode: '4973028929300'}
         HLP02: {name: Erika Ishikawa Stella Red, barcode: '4973028929317'}
         HLP09: {name: Matoi Ohoto Stella Pearl White, barcode: '4973028929386'}
-    # Limited runs of Gundam colours. XUG07 and XUG09 were first sold as XUG04 and XUG05, for another kit.
+    # Limited runs of Gundam colours, by one hobby site. XUG07 and XUG09 were first sold as XUG04 and XUG05, for another
+    # kit. Super-Hobby has XUG07 and XUG08 too, and 1001hobbies states the barcode of XUG08.
     - set: Mr Color Gundam Color
-      statedBy: community
+      statedBy: unconfirmed
       status: suspected-discontinued
       volumeMl: 18
       url: https://www.mech9.com/p/gundam-color.html
@@ -937,8 +938,8 @@ mr-hobby:
         XUG02: {name: Neo Zeong Red}
         XUG03: {name: G-Self Blue}
         XUG06: {name: Hyakushiki Gold}
-        XUG07: {name: Exam Blue 1}
-        XUG08: {name: Exam Blue 2}
+        XUG07: {name: Exam Blue 1, statedBy: shop}
+        XUG08: {name: Exam Blue 2, barcode: '4973028631852', statedBy: shop}
         XUG09: {name: Nimbus Red}
     # Only in the box CS666 "J.A.S.D.F. Aluminized Old-Timer".
     - set: Mr Color

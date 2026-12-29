@@ -3,6 +3,12 @@ brand: Duncan
 brandSlug: duncan
 source: The maker's own paint list (data/paints/harvest)
 license: Scraped
+retiredIds:
+  - duncan/blue-enamelware-crystaltone-glazes
+  - duncan/blueberry-ice-crystaltone-glazes
+  - duncan/dalmatian-crystaltone-glazes
+  - duncan/harvest-time-crystaltone-glazes
+  - duncan/raspberry-ice-crystaltone-glazes
 paints:
   - name: Dipping Glaze Thickener
     id: duncan/dipping-glaze-thickener
@@ -8270,11 +8276,12 @@ paints:
     id: duncan/blue-enamelware-crystals-glazes
     category: paint
     status: discontinued
-    statedBy: maker-print
     availability: out_of_stock
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
+    formerIds:
+      - duncan/blue-enamelware-crystaltone-glazes
     productCode: CR20095
     details:
       set: Crystals Glazes
@@ -8327,11 +8334,12 @@ paints:
     id: duncan/blueberry-ice-crystals-glazes
     category: paint
     status: discontinued
-    statedBy: maker-print
     availability: out_of_stock
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
+    formerIds:
+      - duncan/blueberry-ice-crystaltone-glazes
     productCode: CR20088
     details:
       set: Crystals Glazes
@@ -8422,11 +8430,12 @@ paints:
     id: duncan/dalmatian-crystals-glazes
     category: paint
     status: discontinued
-    statedBy: maker-print
     availability: out_of_stock
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
+    formerIds:
+      - duncan/dalmatian-crystaltone-glazes
     productCode: CR20075
     details:
       set: Crystals Glazes
@@ -8612,11 +8621,12 @@ paints:
     id: duncan/harvest-time-crystals-glazes
     category: paint
     status: discontinued
-    statedBy: maker-print
     availability: out_of_stock
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
+    formerIds:
+      - duncan/harvest-time-crystaltone-glazes
     productCode: CR20091
     details:
       set: Crystals Glazes
@@ -8935,11 +8945,12 @@ paints:
     id: duncan/raspberry-ice-crystals-glazes
     category: paint
     status: discontinued
-    statedBy: maker-print
     availability: out_of_stock
     role: colour
     madeFor: craft
     firstSeen: '2026-12-29'
+    formerIds:
+      - duncan/raspberry-ice-crystaltone-glazes
     productCode: CR20089
     details:
       set: Crystals Glazes
@@ -9140,38 +9151,6 @@ paints:
       volumeMl: 118
       container: jar
       type: Ceramic Glaze
-  - name: Blue Enamelware
-    id: duncan/blue-enamelware-crystaltone-glazes
-    category: paint
-    status: discontinued
-    availability: out_of_stock
-    role: colour
-    madeFor: craft
-    firstSeen: '2026-12-29'
-    productCode: '20095'
-    details:
-      set: Crystaltone Glazes
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      type: Ceramic Glaze
-  - name: Blueberry Ice
-    id: duncan/blueberry-ice-crystaltone-glazes
-    category: paint
-    status: discontinued
-    availability: out_of_stock
-    role: colour
-    madeFor: craft
-    firstSeen: '2026-12-29'
-    productCode: '20088'
-    details:
-      set: Crystaltone Glazes
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      type: Ceramic Glaze
   - name: Chocolate Marshmallow
     id: duncan/chocolate-marshmallow
     category: paint
@@ -9188,22 +9167,6 @@ paints:
       b: 0
       hex: ''
       type: Ceramic Glaze
-  - name: Dalmatian
-    id: duncan/dalmatian-crystaltone-glazes
-    category: paint
-    status: discontinued
-    availability: out_of_stock
-    role: colour
-    madeFor: craft
-    firstSeen: '2026-12-29'
-    productCode: '20075'
-    details:
-      set: Crystaltone Glazes
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      type: Ceramic Glaze
   - name: Emerald Clouds
     id: duncan/emerald-clouds
     category: paint
@@ -9213,22 +9176,6 @@ paints:
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '20086'
-    details:
-      set: Crystaltone Glazes
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      type: Ceramic Glaze
-  - name: Harvest Time
-    id: duncan/harvest-time-crystaltone-glazes
-    category: paint
-    status: discontinued
-    availability: out_of_stock
-    role: colour
-    madeFor: craft
-    firstSeen: '2026-12-29'
-    productCode: '20091'
     details:
       set: Crystaltone Glazes
       r: 0
@@ -9261,22 +9208,6 @@ paints:
     madeFor: craft
     firstSeen: '2026-12-29'
     productCode: '20020'
-    details:
-      set: Crystaltone Glazes
-      r: 0
-      g: 0
-      b: 0
-      hex: ''
-      type: Ceramic Glaze
-  - name: Raspberry Ice
-    id: duncan/raspberry-ice-crystaltone-glazes
-    category: paint
-    status: discontinued
-    availability: out_of_stock
-    role: colour
-    madeFor: craft
-    firstSeen: '2026-12-29'
-    productCode: '20089'
     details:
       set: Crystaltone Glazes
       r: 0

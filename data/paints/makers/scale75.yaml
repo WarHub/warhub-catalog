@@ -26,6 +26,7 @@ ranges:
   Soil Works Pigments: {type: Technical, role: pigment, volumeMl: 35, container: jar}
   Auxiliaries: {type: Technical, role: medium, container: bottle}
 names:
+- {effects: [fluorescent], range: Mystic Colors, name: '^(Pisces Cyan|Vesta Coral|Asteroid Fire)$'}
 - {role: texture, range: Soil Works, name: '^Water and Puddles$'}
 - {role: pigment, range: Soil Works, name: '(dust|sand|mud|moss|earth)$|^dust\b'}
 harvest:
