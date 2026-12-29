@@ -38,15 +38,9 @@
 # run, and a key naming no record is reported.
 
 retract:
-  # Each is a key `{Set}|{Name}|{ProductCode}|{Hex}`, not the `{Name}|{Set}` of the fields below. Capitals,
-  # spaces and quotes at the ends do not count. Everything else must be exact, the hex included: the
-  # ` - ` separators, the `(x4)` suffixes, and the trailing pipe an empty hex leaves. This is the
-  # ONLY thing that takes an archived record out, and it also keeps out a row of upstream's that has
-  # the same key. A mistyped key does nothing and says nothing, so copy the four parts from the
-  # record and look at the brand file after the run.
-  #
-  # A record goes only when nothing is lost with it. Its barcode first needs a record of its own,
-  # among the paints or the products; one that nobody holds stops the run.
+  # Keys here are `{Set}|{Name}|{ProductCode}|{Hex}`, exact but for capitals, spaces and quotes at the ends: a key that names no record
+  # does nothing and says nothing. It also keeps out the row of upstream's with the same key. The barcode of a record that goes first
+  # needs a record of its own, among the paints or the products; one that nobody holds stops the run.
   ak-interactive:
     # The list has these thirteen under two ranges, General and AFV or Naval, and AK sells each once. All but one are effects
     # for any model (rust, mud, tracks), and what only AFV has are camouflage colours, so General stays. Naval has a Wooden
@@ -65,40 +59,14 @@ retract:
     - 'AFV|Shadow Rust|AK710|#4B3D32'
     - 'Naval|Wooden Deck|AK730|#AD9557'
   army-painter:
-    # --- FOUR PAINTS PUBLISHED TWICE, ONCE UNDER A MISSPELLING (2026-08-14) ---------------------
-    #
-    # Found by auditing upstream's 2025-03-27 rewrite (Arcturus5404/miniature-paints b180abb ->
-    # 22791a6) across every brand, the way the P3 range was audited (`p3:` below). That rewrite added
-    # 1,531 distinct names to the brands WarHub publishes and it did NOT repeat the P3 failure:
-    # its Army Painter additions carry a barcode 92% of the time against 51% for the rows that
-    # predate it, so the new material is better evidenced than the old. These four are the
-    # exception, and they are a different defect from P3's -- not a paint that never shipped, but
-    # a real paint spelled wrong and therefore published beside itself.
-    #
-    # HOW IT COMES ABOUT. The misspelled row is upstream's. The correct spelling is the shop's, and
-    # it misses upstream's by one letter, so the shop's paint is ADDED as a second one, with the
-    # barcode, the product code and a colour of its own. Both then publish.
-    #
-    # THE MANUFACTURER SETTLES THE SPELLING, not a similarity score. thearmypainter.com lists
-    # `Bony Spikes`, `Brigandine Brown`, `Terrestrial Titan` and `Violent Vermilion`, and lists
-    # none of the four spellings retracted here -- checked against the committed harvest, which is
-    # where those 218 barcodes come from.
-    #
-    # NOTHING IS LOST. Each retracted row holds no `ean`, no `additionalEans` and no
-    # `productCode`; its only unique content is a hex, and the surviving record carries its own
-    # (d = 2.3, 4.7, 8.0 and 28.0 respectively -- two independent measurements of one pot, except
-    # Brigandine Brown where the archive and the store disagree more and the store's own product
-    # page is the better source anyway). No alias: the maker's record is in the archive already, and
-    # upstream gives the misspelled row again on every run.
+    # Upstream misspells these four, so the maker's was added beside each. The maker's shop has only the names on the right, whose records
+    # have the code, the barcode and a colour. No alias: upstream gives the misspelled row again on every run.
     - 'Warpaints Fanatic|Boney Spikes||#E6D4C1'        # -> Bony Spikes, WP3089P, 5713799308909
     - 'Warpaints Fanatic|Brigadine Brown||#443A40'     # -> Brigandine Brown, WP3073P, 5713799307308
     - 'Warpaints Fanatic|Terrestial Titan||#303149'    # -> Terrestrial Titan, WP3127P, 5713799312708
     - 'Warpaints Fanatic|Violent Vermillion||#F37964'  # -> Violent Vermilion, WP3107P, 5713799310704
-    # --- 16 more paints published twice (2026-12-23) --------------------------------------------
-    # Upstream files the Fanatic effects with the washes, so the shop's were added beside them. The
-    # shop's addresses say `warpaints-fanatic-effects-...`. In Warpaints Air, Bright Gold was titled
-    # `Metallics: Bright Gold`, and Brethil Blush is upstream's `Brethil Flesh`. The maker's record
-    # stays, with its code and barcode.
+    # Upstream files the Fanatic effects with the washes, and names two paints of Warpaints Air otherwise (`Metallics: Bright Gold`, `Brethil
+    # Flesh`), so the maker's were added beside them. The maker's records stay, with code and barcode.
     - 'Warpaints Fanatic Wash|Brush-On Primer||#727475'  # -> Brush-On Primer, WP3175P
     - 'Warpaints Fanatic Wash|Dark Rust||#290F12'  # -> Dark Rust, WP3166P
     - 'Warpaints Fanatic Wash|Data System Glow||#87C866'  # -> Data System Glow, WP3177P
@@ -125,45 +93,13 @@ retract:
     - 'World War II Range|Olive|226|#54674B'
     - 'World War II Range|Field Grey|227|#5A6658'
   green-stuff-world:
-    # --- `Fluor Metallic` is no range of Green Stuff World (2026-08-06) --------------------------
-    # It is upstream's heading for the maker's ordinary `Fluor Paint` line, so all nine records
-    # under it are duplicates of a `Fluorescent` one. The shop has exactly ONE fluorescent category
-    # (fluorescent-acrylic-paints) holding exactly 10 individual paints, 1700-1776, every title
-    # `Fluor Paint <COLOUR>`; across all its 17 categories no row is a metallic fluorescent (all 477
-    # rows of data/evidence/products/mfr-greenstuffworld/observations.jsonl, read 2026-08-06).
-    # Upstream's nine names are those ten without Turquoise, 1776, the newest, which its list
-    # predates. "Metallic" is a word upstream adds elsewhere too: it files the maker's `Candy Ink
-    # AMBER ORANGE` as `Candy Ink Metallic` and its `Chameleon Acrylic Paint` as `Chameleon
-    # Colorshift Metallic`. The nine had `type: Metallic, finish: Metallic` from that word alone.
-    #
-    # A MEASUREMENT SAYS THE SAME. The shop's own photo of `Fluor Paint ORANGE` (1703) gives
-    # #F96E33, BIT-IDENTICAL to upstream's hex for `Fluor Metallic|Orange`. A 24-bit exact match
-    # between two independently-authored files is not two similar oranges; it is one pot described
-    # twice. `Fluor Paint YELLOW` (1701) gives #EEFF34 against upstream's #F8FB48, d=22.7. Contact
-    # sheet: data/review/swatches/green-stuff-world-chip-fluorescent.jpg.
-    #
-    # The same goes for upstream's `Metallic Colors|Chrome Paint`, which the shop keeps under
-    # chrome-paints (2454). These three carried the barcodes of 1706, 1702 and 2454
-    # (8436574500653, 8436574500615, 8436574508130), which the maker's records hold now. An alias
-    # would not do: upstream gives these rows again on every run, and only `retract:` keeps them out.
+    # `Fluor Metallic` is upstream's name for the maker's `Fluor Paint`, so its nine are paints of `Fluorescent` again: the maker's shop has one
+    # fluorescent category and nothing metallic in it. `Chrome Paint` it keeps under chrome paints. The maker's records hold the barcodes.
     - 'Fluor Metallic|Violet||#BE68E3'
     - 'Fluor Metallic|Yellow-orange||#F89D68'
     - 'Metallic Colors|Chrome Paint||#FCFDFF'
-    # --- The other seven of `Fluor Metallic` (2026-08-06) ----------------------------------------
-    # THE COLOURS: THE PHOTO WINS EVERYWHERE IT EXISTS, and no upstream hex is carried across.
-    # Upstream's hex against the shop's own photo of the same pot, distance in RGB: Orange 0.0,
-    # Yellow 22.7, Red 51.7, Violet 69.4, Rose 73.6, Lime 87.7, Yellow-orange 103.2, Blue 116.5. So
-    # upstream agrees on the pot's IDENTITY and is unreliable about its COLOUR, per value, with no
-    # way to tell in advance which.
-    # WHITE 1760 IS THE ONE REAL COLOUR LOSS, stated rather than papered over: upstream's #FFFFFF
-    # went with the record and `White|Fluorescent` has no hex. Deliberate. The chart reader refused
-    # its photo (`backdrop-white`), because it cannot separate a white pot from the white studio
-    # backdrop, and a photographed fluorescent white is not pure white anyway. An empty hex is an
-    # honest absence; #FFFFFF would be an assertion nobody measured.
-    #
-    # THREE CARRIED THE BARCODE OF AN INK. 8435646508665 / 8435646516332 / 8435646516417, once on
-    # White, Orange and Yellow here, are those of `Intensity Ink Osl White` 3506, `Transparent
-    # Acrylic Ink - Orange` 4273 and `Transparent Acrylic Ink - Yellow` 4281.
+    # No colour is taken over from these: upstream's differ from the shop's photographs by up to 116 in RGB. So White has none, because its
+    # photograph cannot be told from the backdrop. Three had the barcode of an ink (3506, 4273 and 4281).
     - 'Fluor Metallic|Blue||#5E88FF'
     - 'Fluor Metallic|Lime||#4EFF71'
     - 'Fluor Metallic|Orange||#F96E33'
@@ -184,52 +120,9 @@ retract:
     # The list has this colour twice, 4 units apart. The mixing guide of April 2022 prints it `'Jack Bone`, which stays.
     - 'Privateer Press Formula P3|Jack Bone||#D6D3AE'
   scale75:
-    # --- SEVEN ARTIST RANGE PAINTS PUBLISHED TWICE, ONCE UNDER A MISSPELLING (2026-08-14) --------
-    #
-    # Found by the audit in docs/research/2026-08-14-arcturus-2025-rewrite-audit.md. The same kind
-    # of duplicate as Army Painter's four above -- upstream's spelling misses the shop's -- but it
-    # PREDATES the 2025-03-27 rewrite, and it is not repaired the same way, because here the
-    # survivor has no colour of its own. The paired `hex:` overrides in this file's `scale75:`
-    # section move the colour; see there.
-    #
-    # THE PAIRING IS A BIJECTION, NOT A SIMILARITY SCORE, which is what makes it safe to merge
-    # seven pairs at once. scale75.com publishes SART-01 through SART-84 with no gaps -- 84
-    # products, all in collection `artist-individuales`
-    # (data/evidence/products/mfr-scale75/observations.jsonl). Against that list the archive's 91
-    # Artist Range records split exactly three ways:
-    #
-    #   70  upstream rows whose name matches a SART product exactly
-    #   13  SART products matching no upstream row                   -> added from the shop
-    #    1  Titanium Grey, SART-60 -- NOT a duplicate, see below
-    #    7  upstream rows matching no SART product at all            -> retracted here
-    #
-    # 0 of the 84 manufacturer SKUs fail to name a catalog record, and these 7 rows are the ONLY
-    # records that name no SKU. 91 - 7 = 84 = the size of the range the manufacturer sells. Each
-    # of the seven carries the duplicate signature exactly -- no code, no imageUrl, no price, one
-    # hex -- and each partner carries code, imageUrl and price and no hex.
-    #
-    # THE MANUFACTURER SETTLES EACH SPELLING. Two of the seven are word ORDER rather than a typo
-    # (`Naples Yellow`, `Yellow Oxide`), and one of those was the doubtful case worth naming: the
-    # audit flagged `Yellow Oxide` #4B3527 as too dark for an ochre and possibly a different
-    # paint. It is not. scale75 sells it under BOTH spellings itself -- the product title is
-    # `OXIDE YELLOW` and its own URL slug is `/products/yellow-oxide`, SART-56. One maker, two
-    # names, one bottle, exactly as `Meridius`/`Meredius Blue` above. That settles it without
-    # appealing to the colour at all, which is the right way round: the hex is the thing in doubt
-    # here, so it cannot also be the witness.
-    #
-    # THE COLOUR IS MOVED, NOT DROPPED. Army Painter's survivors already held a hex of their own.
-    # Here the survivor comes from the shop, which gives no colour, so a bare retraction would
-    # delete the only colour the catalogue has for these seven pots. Each `hex:` override below
-    # puts upstream's colour on the survivor.
-    #
-    # WHAT IS LOST, stated rather than glossed: `firstSeen`. The survivor keeps 2026-07-24 and the
-    # retracted row's 2026-07-10 goes with it, so the archive forgets that it knew these colours a
-    # fortnight earlier. Nothing else is at stake: the retracted rows held no barcode.
-    #
-    # NOT IN THIS LIST: `Titanium Grey`. It was on the audit's suspect list and it is not a
-    # misspelling -- scale75 spells it `TITANIUM GREY` (SART-60) and so does the archive. Its trouble
-    # was a namesake in the Warfront range: see `Titanium Gray|Warfront Range` in the brand's
-    # section below.
+    # Upstream misspells these seven, so the maker's was added beside each. The shop sells SART-01 to SART-84, and these are the only records of the
+    # range that match none of them. `Yellow Oxide` is its own second name for `Oxide Yellow`, in the address of the page. The colours are
+    # under `scale75:` below, because the shop gives none.
     - 'Artist Range|Artic Blue||#888FA1'      # -> Arctic Blue,   SART-44 (azul-artico)
     - 'Artist Range|Chesknut Ink||#40362D'    # -> Chestnut Ink,  SART-84 (chestnut-ink)
     - 'Artist Range|Crimsom||#C22335'         # -> Crimson,       SART-10 (carmesi)
@@ -242,12 +135,8 @@ retract:
     # pigment. Without them the range is Scale75's ten oil washes, the medium and the thinner.
     - 'Soil Works|Dust In Summertime||#727556'
     - 'Soil Works|Fuel And Grease||#EEEAE9'
-    # --- 38 more paints published twice (2026-12-23) --------------------------------------------
-    # The same defect as the seven above, in five other ranges: upstream's spelling missed the shop's
-    # by a letter or a word (`Dunkelbraun Brown`, `Rainy Gray`), so the shop's was added beside it.
-    # In each range every row left without a code met exactly one of the shop's, and the colours
-    # agree. The maker's record stays: it has the code, the picture, the price and a colour off its
-    # chart.
+    # The same in five other ranges, by a letter or a word (`Dunkelbraun Brown`, `Rainy Gray`). In each, every row left without a code met exactly
+    # one paint of the shop, with the same colour. The maker's record stays, with code, picture and price.
     - 'Warfront Range|Dunkelbraun Brown||#413028'  # -> Dunkelbraun, SW-05
     - 'Warfront Range|Dunkelgelb Yellow||#CBB550'  # -> Dunkelgelb, SW-00
     - 'Warfront Range|Dunkelgrau Gray||#57585A'  # -> Dunkelgrau, SW-04
@@ -375,32 +264,11 @@ formerIds:
     scale75/ss-camo-yellow-sand: scale75/camo-yellow-sand
     scale75/thrash-metal: scale75/trash-metal
 
-# Paint overrides: `{brand-slug}` -> `{Name}|{Set}` -> fields.
-# An entry here beats the size and container of the range (data/paints/makers/) and, for a brand
-# built from a roster, the roster (data/paints/rosters/). Keep every entry cited -- these are
-# asserted facts.
+# The fields. An entry here beats the size and container of the range (data/paints/makers/) and, for a brand built from a roster, the roster
+# (data/paints/rosters/). Say with each where it is stated.
 army-painter:
-  # Brainmatter Beige is stamped WP1405, which is Basilisk Brown's code. Two paints, one code, and
-  # the source states no other. The correct code is WP1406, and that rests on three independent
-  # things agreeing rather than on any one witness:
-  #
-  #  1. THE SEQUENCE. WP1401-WP1421 is strictly alphabetical, with no exception:
-  #     Abomination Gore, Arid Earth, Babe Blonde, Banshee Brown, Basilisk Brown, [gap],
-  #     Castle Grey, Centaur Skin, Combat Fatigues, Commando Green, Corpse Pale, Crusted Sore,
-  #     Crypt Wraith, Cultist Robe, Dark Sky, Dirt Spatter, Drake Tooth, Dungeon Grey,
-  #     Elemental Bolt, Elf Green, Elven Flesh. "Brainmatter Beige" sorts after Basilisk Brown
-  #     and before Castle Grey -- exactly the gap. (The run breaks later, at WP1422 Orc Blood and
-  #     WP1425 Dark Stone, where The Army Painter renamed colours without renumbering them. The
-  #     argument is confined to the stretch where the rule demonstrably holds.)
-  #  2. THE VACANCY. WP1406 is claimed by NOTHING in the 776-record army-painter archive, and it
-  #     is the ONLY vacant code in that alphabetical stretch. A miscode leaves its true slot empty;
-  #     a genuine second product at WP1405 would not.
-  #  3. AN INDEPENDENT CATALOGUE. Mantic stocks the Warpaints line and lists WP1405 Basilisk Brown,
-  #     WP1406 Brainmatter Beige, WP1407 Castle Grey (data/catalog/products/mantic-games.yaml) --
-  #     a separate acquisition, from a separate site, whose neighbours match ours on both sides.
-  #
-  # Any one of these alone would be thin. Together they close: the gap the alphabet predicts, the
-  # gap the archive actually has, and the code a second retailer prints are the same code.
+  # The maker gives it the code of Basilisk Brown, WP1405. WP1401 to WP1421 run by the alphabet, WP1406 is the only one missing there and the
+  # place where this name belongs, and Mantic sells it as WP1406.
   Brainmatter Beige|Warpaints:
     productCode: WP1406
 
@@ -422,15 +290,9 @@ army-painter:
     name: Malignant Green
 
 citadel-colour:
-  # citadel-colour is built from its roster, data/paints/rosters/citadel-colour.yaml, which
-  # `warhub products` writes from GW's own evidence: status, statusBasis and statusDate,
-  # supersedes/supersededBy, pot size and set all come from there. An entry in this section applies
-  # on top of the roster and is kept only for what GW's evidence cannot state; a status, a size or a
-  # successor belongs in the evidence, not here. Keys match a record's current name or any of its
-  # formerNames.
-  # --- sizes the register leaves out (2026-12-23) ---
-  # GW's description of these seven releases gives no size. Shops do: 12 ml for each of the Dry
-  # paints, as for the other 26, and 400 ml for the two cans.
+  # Only what the evidence of Games Workshop cannot state. A status, a size or a successor belongs into the evidence, from which `warhub products`
+  # makes the roster. A key names a record by its name or any of its formerNames.
+  # The descriptions of these seven give no size. Shops do: 12 ml for each Dry paint, as for the other 26, and 400 ml for the two cans.
   Changeling Pink|Dry:
     volumeMl: 12
   Chronus Blue|Dry:
@@ -447,10 +309,8 @@ citadel-colour:
     volumeMl: 400
     hex: '#8D806F'
 
-  # --- the colours of the cans (2026-12-23) ---
-  # `The colour in this spray is exactly the same as Citadel Base: Mournfang Brown`: so say GW's
-  # archived pages of eight cans, and a can is named after its pot. The big cans are the black and the
-  # white undercoat again, `now in a handy 800ml can`, and Skull White was the white one before.
+  # GW's archived pages of eight cans say that the colour is exactly that of the pot of this name. The big cans are the black and the white
+  # undercoat again, `now in a handy 800ml can`, and Skull White was the white one before.
   Averland Sunset|Spray:
     hex: '#FBB81C'
   Caliban Green|Spray:
@@ -537,13 +397,8 @@ daler-rowney:
     hex: '#015372'
   Brilliant Red|Simply Acrylic:
     hex: '#DD2E39'
-# --- Green Stuff World dipping inks: which pot the bare record is (2026-08-06) ------------------
-# `Papyrus Dip` was archived with the barcode, price and photo of the shop's 60 ml pot, and only its
-# size said 17. So it is the 60 ml pot, and the 17 ml one comes from the shop.
-# The names stay as they are: upstream lists the bare one.
-# One size for the whole range cannot hold for this set, nor for Primer, Varnish and Blackest Black,
-# whose sizes are stated per paint at the end of this section. The other sizes are those of the
-# ranges in data/paints/makers/green-stuff-world.yaml.
+# The sizes of Dipping Inks, Primer, Varnish and Blackest Black differ from pot to pot, so they stand here for each paint. `Papyrus Dip` is the
+# 60 ml pot, by its barcode, price and photograph.
 green-stuff-world:
   Green Stone Dip 60 ml|Dipping Inks:
     hex: '#3E4639'
@@ -702,10 +557,8 @@ ammo-mig:
     packaging: bottle
 
 colour-forge:
-  # --- cans the maker no longer sells (2026-12-23) ---
-  # Its shop lists the other 40, the ones out of stock included, and answers 404 for these. They are
-  # known from Mantic's shop, which shows them "Currently Unavailable", and from Sundon Model Shop, which
-  # states their barcodes.
+  # The maker's shop lists its other 40 cans and answers 404 for these. Mantic's shop shows them as unavailable, and Sundon Model Shop states
+  # their barcodes.
   Bruised Purple|Spray:
     isDiscontinued: true
   Drake Scale Green|Spray:
@@ -818,10 +671,8 @@ mission-models:
     colourless: true   # cleared #FFFFFF
 
 monument-pro-acryl:
-  # --- the AdeptiCon set is paint, not primer (2026-12-23) ---
-  # Upstream files S37-S42 with the PRIME primers, by the name of the "Spray-Team" they were made
-  # with. Monument sells them as Signature Series paint singles, S42 among its metallics, and the
-  # shops list the box (MPA-SET-ACON) as Signature Series set 7, "six 22ml bottles of paint".
+  # Upstream files S37 to S42 with the primers, by the name of the team that they were made with. Monument sells them as Signature Series paints,
+  # S42 among its metallics.
   AdeptiCon Spray-Team Red Oxide|Monument Pro Acrylic Primer:
     set: Monument Pro Signature Series
   AdeptiCon Spray-Team Orange Oxide|Monument Pro Acrylic Primer:
@@ -834,11 +685,8 @@ monument-pro-acryl:
     set: Monument Pro Signature Series
   AdeptiCon Spray-Team Magnesium|Monument Pro Acrylic Primer:
     set: Monument Pro Signature Series
-  # --- colours that were another paint's, or no paint's (2026-12-23) ---
-  # From the maker's swatch list (swatch-sources.yaml). Its colour replaces the archive's only where
-  # the flat colour printed on the bottle's own label says the same: 20 paints whose label is nearer
-  # to the list by 8 or more in Lab. Upstream also gives Flameon's S25, S26 and S27 the colours of
-  # the paint after each, which leaves S27 and S28 alike.
+  # From the maker's swatch list (swatch-sources.yaml), only where the flat colour on the bottle's own label agrees: 20 paints whose label is
+  # nearer to the list by 8 or more in Lab. Upstream also gives Flameon's S25 to S27 the colours of the paint after each.
   Copper|Monument Pro Acrylic Paints:
     hex: '#925C38'   # was #AE7849
   Bronze|Monument Pro Acrylic Paints:
@@ -887,13 +735,9 @@ mr-hobby:
   Wet Clear|Mr Weathering Paste:
     colourless: true
 
-  # --- the Gundam colours were one name out of step (2026-12-23) ------------------------------
-  # Upstream's first row in each range has no name, and every name below it moved up into the row
-  # before, so `MS White` stood on MS Blue's code, colour and barcode. The maker's colour lists, the
-  # store's titles and the colours themselves all agree on the order. The record keeps its id and its
-  # name, which is what people know it by, and gets that name's code, colour and barcode; what the
-  # blank row held (MS White) is UG1 and SG1. The one name left over at the end of the spray range,
-  # `RX-78 Yellow`, is no spray: it is UG21, the jar whose name the other range had lost.
+  # Upstream's first row in each range has no name, and every name below stands one row too high: `MS White` had the code, colour and barcode of
+  # MS Blue. The maker's lists and the shop's titles give the right order. The record keeps its id and name and gets the rest of that name.
+  # `RX-78 Yellow`, left over at the end of the sprays, is the jar UG21.
   'RX-78 Yellow|Gundam Color Spray':
     set: Gundam Color for Builders
     productCode: UG21
@@ -1006,10 +850,8 @@ mr-hobby:
     productCode: UG16
     hex: '#080118'
 
-  # --- codes and a colour the maker's list corrects (2026-12-23) ------------------------------
-  # The Lascivus skin colours are CL01 to CL05. Upstream files them under SM211 to SM215, and SM211
-  # and SM212 are real Super Metallic paints, whose barcodes these two had. CL03 to CL05 are 10 ml.
-  # IJN Gray (Mitsubishi) was published as black; the colour is its Acrysion twin's, N61.
+  # Upstream files the Lascivus skin colours CL01 to CL05 as SM211 to SM215, and two of these are real Super Metallic paints. CL03 to CL05 are
+  # 10 ml. IJN Gray (Mitsubishi) was black; the colour is that of its Acrysion twin, N61.
   'IJN Gray (Mitsubishi)|Mr Color':
     hex: '#A6BBC7'
   'White Peach|Mr Color Lascivus':
@@ -1026,10 +868,8 @@ mr-hobby:
     productCode: CL05
     volumeMl: 10
 
-  # --- names (2026-12-23) ---------------------------------------------------------------------
-  # Upstream lost letters (`Lightircraft`), lowered the capitals of standards (`Fs`, `Rlm`) and kept
-  # the A and T the maker's list prints beside a name to say aircraft or tank. Three are the maker's
-  # own misprints: FS numbers have five digits, `Camoflage`, `Cyanne`.
+  # Upstream lost letters (`Lightircraft`), lowered the capitals of standards (`Fs`, `Rlm`) and kept the A and T of the maker's list, which say
+  # aircraft or tank. Three are the maker's own misprints: `Camoflage`, `Cyanne`, and an FS number of the wrong length.
   'Ija Green|Acrysion':
     name: 'IJA Green'
   'Darkgray (1)|Acrysion':
@@ -1287,10 +1127,8 @@ mr-hobby:
   'Ija Green|Mr Color Spray':
     name: 'IJA Green'
 
-  # --- colours the maker's lists correct (2026-12-23) -----------------------------------------
-  # Steel, Metal Black, Tire Black and Midnight Blue were published as pure black, which is how an
-  # older list prints them; the 2026 one shows each. Both lists show FS34092 (H302) and FS36320 (H307)
-  # as the greyed colours those standards are, not the bright green and teal upstream has.
+  # Steel, Metal Black, Tire Black and Midnight Blue were pure black, as an older list prints them; that of 2026 shows each. Both lists show
+  # FS34092 (H302) and FS36320 (H307) greyed, as those standards are, and not upstream's bright green and teal.
   "Steel|Acrysion":
     hex: "#534C4A"
   "Steel|Aqueous Hobby Color":
@@ -1332,13 +1170,7 @@ scale75:
   Primer Surface Gray|Primers:
     productCode: PR-003
 
-  # --- Artist Range: the colour of seven misspelled twins, moved onto the survivor (2026-08-14) ---
-  #
-  # THE OTHER HALF OF THE `retract: scale75:` BLOCK ABOVE, which states the evidence for all seven
-  # pairs and must be read with these. Each key below is a real scale75 product (SART code in the
-  # comment) that upstream spells differently. The shop gives no colour, so the only one the
-  # catalogue had for these seven pots was on the row being retracted. These lines move it. The keys
-  # are the CORRECT names, because the shop, which these paints come from, spells them so.
+  # The colours of the seven under `retract:` that upstream misspells. The shop, from which these records come, gives none.
   Arctic Blue|Artist Range:
     hex: '#888FA1'   # SART-44, from the retracted `Artic Blue`
   Chestnut Ink|Artist Range:
@@ -1354,21 +1186,8 @@ scale75:
   Yellow Ochre|Artist Range:
     hex: '#A0702E'   # SART-20, from the retracted `Yellow Ocre`
 
-  # --- Warfront `Titanium Gray` -> `Titanium Grey` (2026-08-14) ----------------------------------
-  #
-  # scale75 sells two different paints both titled `TITANIUM GREY`: SART-60 (Artist Range) and
-  # SW-40 (Warfront). Upstream spells the Warfront one `Titanium Gray`, so the shop's SW-40 missed
-  # it and met the only `titaniumgrey` in the brand -- the ARTIST RANGE record, which so got SW-40's
-  # photo (`4254.jpg`) and its EUR 2.25. With this name corrected each of the two finds its own
-  # record.
-  #
-  # THE MANUFACTURER USES BOTH SPELLINGS, so this is a house-style choice, not a typo fix, and it
-  # is made the way the seven above were made -- by the product TITLE. SW-40's title is
-  # `TITANIUM GREY` while its slug is `/products/titanium-gray`; scale75 does this constantly
-  # (`BROWN GREY` at `/brown-gray`, `FIELD GREY` at `/field-gray`, `OCEAN GREY` at `/ocean-gray`).
-  # The titles are consistently `GREY` and so is every other grey in this archive's Warfront and
-  # Artist ranges, so `Grey` is both the manufacturer's word and the set's own convention.
-  #
+  # The maker sells two paints titled TITANIUM GREY, SART-60 in the Artist Range and SW-40 here. Spelled as upstream has it, SW-40 would be taken
+  # for the other one, and give it its picture and price.
   'Titanium Gray|Warfront Range':
     name: Titanium Grey
 
@@ -1471,11 +1290,8 @@ tamiya:
   Field grey|Tamiya Spray:
     name: Field gray
 
-  # Colours. Every one but three was white, a stand-in for a paint upstream had no colour for. XF-26
-  # was brown, and the two clear reds were both the same printer's magenta. These are the maker's
-  # tiles, which is where upstream's other Tamiya colours come from (the Tamiya charts of
-  # swatch-sources.yaml read the same place of the same pictures). TS-101 Base white is white on its
-  # tile too.
+  # The colours of the maker's tiles, where upstream had none and wrote white, or the brown and magenta of its print (XF-26 and the two clear reds).
+  # The Tamiya charts of swatch-sources.yaml read the same pictures. Base white, TS-101, is white on its tile too.
   Deep green|Acrylics Mini Flat:
     hex: '#004731'   # the archive had #2E1F09
   Dark green 2 (RAF)|Acrylics Mini Flat:
