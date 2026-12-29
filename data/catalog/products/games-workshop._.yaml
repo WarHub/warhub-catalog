@@ -5,6 +5,8 @@ products:
     productCode: '14010299042'
     ean: '5011921200207'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010299042
+    language: ja
     gameSystems: [warcry]
     category: miniatures
     status: current
@@ -17,6 +19,8 @@ products:
     productCode: '14050101029'
     ean: '5011921254125'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050101029
+    language: ja
     gameSystems: [kill-team]
     faction: space-marines
     category: game-accessory
@@ -30,11 +34,13 @@ products:
     productCode: '14050102025'
     ean: '5011921263653'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050102025
+    language: ja
     gameSystems: [kill-team]
     faction: armies-of-chaos
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: code}
+    basis: {status: maker, category: mapped, gameSystems: code}
     priceGbp: 19.5
     priceDate: '2026-07-23'
     evidence: [mfr-gw-trade:14050102025]
@@ -43,11 +49,13 @@ products:
     productCode: '14050108018'
     ean: '5011921263721'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050108018
+    language: ja
     gameSystems: [kill-team]
     faction: armies-of-the-imperium
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: code}
+    basis: {status: maker, category: mapped, gameSystems: code}
     priceGbp: 19.5
     priceDate: '2026-07-23'
     evidence: [mfr-gw-trade:14050108018]
@@ -56,6 +64,8 @@ products:
     productCode: '14050113007'
     ean: '5011921268467'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050113007
+    language: ja
     gameSystems: [kill-team]
     faction: tau-empire
     category: game-accessory
@@ -69,6 +79,8 @@ products:
     productCode: '14050799017'
     ean: '5011921232581'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050799017
+    language: ja
     gameSystems: [warhammer-underworlds]
     category: game-accessory
     status: current
@@ -79,72 +91,95 @@ products:
   - id: games-workshop/15010199059
     name: 'Warhammer 40000: Introductory Set (CHN)'
     productCode: '15010199059'
+    shortCode: 40-04
     ean: '5011921199341'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010199059
+    language: zh
     gameSystems: [warhammer-40k]
     category: miniatures
     packaging: set
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    basis: {status: unverified, category: code, gameSystems: code}
     evidence: [mfr-gw-trade:15010199059]
   - id: games-workshop/15010199071
     name: 'Kill Team: Starter Set (Chinese)'
     productCode: '15010199071'
+    shortCode: 103-54
     ean: '5011921231249'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010199071
+    language: zh
     gameSystems: [kill-team]
     category: miniatures
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15010199071]
   - id: games-workshop/15010199078
     name: 'Kill Team: Terror on Devlan (Chinese)'
     productCode: '15010199078'
+    shortCode: 102-04
     ean: '5011921253111'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010199078
+    language: zh
     gameSystems: [kill-team]
     category: miniatures
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    basis: {status: unverified, category: code, gameSystems: code}
     evidence: [mfr-gw-trade:15010199078]
   - id: games-workshop/15010199079
     name: 'Warhammer 40000: Introductory Set (CHN)'
     productCode: '15010199079'
+    shortCode: 40-04
     ean: '5011921260423'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010199079
+    language: zh
     gameSystems: [warhammer-40k]
     category: miniatures
     packaging: set
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-07-25'
     evidence: [mfr-gw-trade:15010199079]
   - id: games-workshop/15010199080
     name: 'Warhammer 40000: Armageddon (Chinese)'
     productCode: '15010199080'
+    shortCode: 40-01
     ean: '5011921266210'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010199080
+    language: zh
     gameSystems: [warhammer-40k]
     category: miniatures
+    packaging: set
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     evidence: [mfr-gw-trade:15010199080]
   - id: games-workshop/15010199082
     name: 'Warhammer 40000: Starter Set (Chinese)'
     productCode: '15010199082'
+    shortCode: 40-05
     ean: '5011921267842'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010199082
+    language: zh
     gameSystems: [warhammer-40k]
     category: miniatures
+    packaging: set
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-07-25'
     evidence: [mfr-gw-trade:15010199082]
   - id: games-workshop/15010199083
     name: 'Kill Team: Armageddon (Chinese)'
     productCode: '15010199083'
+    shortCode: 103-10
     ean: '5011921271849'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010199083
+    language: zh
     gameSystems: [kill-team]
     category: miniatures
     packaging: set
@@ -155,19 +190,25 @@ products:
   - id: games-workshop/15010199084
     name: 'Kill Team: Exodite (Chinese)'
     productCode: '15010199084'
+    shortCode: 103-17
     ean: '5011921272433'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010199084
+    language: zh
     gameSystems: [kill-team]
     category: miniatures
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-08-08'
     evidence: [mfr-gw-trade:15010199084]
   - id: games-workshop/15010205001
     name: Khazalite Holds Army Set (Chinese)
     productCode: '15010205001'
+    shortCode: 84-05
     ean: '5011921268108'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010205001
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: khazalite-holds
     category: miniatures
@@ -179,21 +220,27 @@ products:
   - id: games-workshop/15010213001
     name: Ogor Mawtribes Army Set (Chinese)
     productCode: '15010213001'
+    shortCode: 95-22
     ean: '5011921266746'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010213001
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: ogor-mawtribes
     category: miniatures
     packaging: set
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-08-01'
     evidence: [mfr-gw-trade:15010213001]
   - id: games-workshop/15010231001
     name: 'Age of Sigmar: Brawlers of Behemat (CHN)'
     productCode: '15010231001'
+    shortCode: 93-14
     ean: '5011921274727'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010231001
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: sons-of-behemat
     category: miniatures
@@ -207,6 +254,8 @@ products:
     productCode: '15010299042'
     ean: '5011921200214'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010299042
+    language: zh
     gameSystems: [warcry]
     category: miniatures
     status: current
@@ -217,43 +266,58 @@ products:
   - id: games-workshop/15010299044
     name: 'Age of Sigmar: Spearhead Starter Set CHN'
     productCode: '15010299044'
+    shortCode: 80-01
     ean: '5011921203512'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010299044
+    language: zh
     gameSystems: [age-of-sigmar]
     category: miniatures
+    packaging: starter
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: stated}
     evidence: [mfr-gw-trade:15010299044]
   - id: games-workshop/15010299045
     name: 'Age of Sigmar: Starter Set (CHN)'
     productCode: '15010299045'
+    shortCode: 80-19
     ean: '5011921204748'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010299045
+    language: zh
     gameSystems: [age-of-sigmar]
     category: miniatures
+    packaging: starter
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: stated}
     evidence: [mfr-gw-trade:15010299045]
   - id: games-workshop/15010299046
     name: 'Age of Sigmar: Introductory Set (CHN)'
     productCode: '15010299046'
+    shortCode: 80-15
     ean: '5011921220946'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010299046
+    language: zh
     gameSystems: [age-of-sigmar]
     category: miniatures
     packaging: set
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: code, gameSystems: code}
     evidence: [mfr-gw-trade:15010299046]
   - id: games-workshop/15010299051
     name: 'Spearhead: City of Ash (Chinese)'
     productCode: '15010299051'
+    shortCode: 70-801
     ean: '5011921260614'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010299051
+    language: zh
     gameSystems: [age-of-sigmar]
     category: miniatures
+    packaging: set
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-05-02'
     evidence: [mfr-gw-trade:15010299051]
   - id: games-workshop/15010799019
@@ -261,6 +325,8 @@ products:
     productCode: '15010799019'
     ean: '5011921180936'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010799019
+    language: zh
     gameSystems: [warhammer-underworlds]
     category: miniatures
     status: current
@@ -271,104 +337,137 @@ products:
   - id: games-workshop/15010799027
     name: 'Warhammer Underworlds: Embergard (CHN)'
     productCode: '15010799027'
+    shortCode: 34-001
     ean: '5011921221035'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010799027
+    language: zh
     gameSystems: [warhammer-underworlds]
     category: miniatures
+    packaging: set
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15010799027]
   - id: games-workshop/15010799028
     name: 'Warhammer Underworlds: Spitewood (CHN)'
     productCode: '15010799028'
+    shortCode: 109-39
     ean: '5011921248568'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010799028
+    language: zh
     gameSystems: [warhammer-underworlds]
     category: miniatures
+    packaging: set
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15010799028]
   - id: games-workshop/15010799029
     name: 'Warhammer Quest: Darkwater (Chinese)'
     productCode: '15010799029'
     ean: '5011921249152'
     eanConfidence: confirmed
+    variantOf: games-workshop/60010799029
+    language: zh
     gameSystems: [warhammer-quest]
     category: miniatures
+    packaging: set
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15010799029]
   - id: games-workshop/15012799001
     name: 'Warhammer: The Old World: Core Set (CHN)'
     productCode: '15012799001'
+    shortCode: 05-08
     ean: '5011921272532'
     eanConfidence: confirmed
+    variantOf: games-workshop/60012799001
+    language: zh
     gameSystems: [the-old-world]
     category: miniatures
+    packaging: set
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-07-18'
     evidence: [mfr-gw-trade:15012799001]
   - id: games-workshop/15030101061
     name: 'Codex: Space Marines (HB) (Chinese)'
     productCode: '15030101061'
+    shortCode: 48-01
     ean: '9781804572443'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030101061
+    language: zh
     gameSystems: [warhammer-40k]
     faction: space-marines
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030101061]
   - id: games-workshop/15030101062
     name: 'Codex Supplement: Dark Angels (CHN)'
     productCode: '15030101062'
+    shortCode: 44-01
     ean: '9781804573174'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030101062
+    language: zh
     gameSystems: [warhammer-40k]
     faction: dark-angels
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030101062]
   - id: games-workshop/15030101063
     name: 'Codex Supplement: Blood Angels (CHN)'
     productCode: '15030101063'
+    shortCode: 41-01
     ean: '9781804574416'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030101063
+    language: zh
     gameSystems: [warhammer-40k]
     faction: blood-angels
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030101063]
   - id: games-workshop/15030101064
     name: 'Codex Supplement: Space Wolves (CHN)'
     productCode: '15030101064'
+    shortCode: 53-01
     ean: '9781804575970'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030101064
+    language: zh
     gameSystems: [warhammer-40k]
     faction: space-wolves
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030101064]
   - id: games-workshop/15030101065
     name: 'Codex Supplement: Black Templars (CHN)'
     productCode: '15030101065'
+    shortCode: 55-01
     ean: '9781804576137'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030101065
+    language: zh
     gameSystems: [warhammer-40k]
     faction: black-templars
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030101065]
   - id: games-workshop/15030101066
     name: 'Codex: Space Marines (Chinese)'
     productCode: '15030101066'
+    shortCode: 48-01
     ean: '9781804578605'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030101066
+    language: zh
     gameSystems: [warhammer-40k]
     faction: space-marines
     category: book
@@ -379,251 +478,320 @@ products:
   - id: games-workshop/15030102030
     name: 'Codex: Chaos Space Marines (Chinese)'
     productCode: '15030102030'
+    shortCode: 43-01
     ean: '9781804573341'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030102030
+    language: zh
     gameSystems: [warhammer-40k]
     faction: chaos-space-marines
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030102030]
   - id: games-workshop/15030102031
     name: 'Codex: Chaos Knights (CHN)'
     productCode: '15030102031'
+    shortCode: 43-18
     ean: '9781804574904'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030102031
+    language: zh
     gameSystems: [warhammer-40k]
     faction: chaos-knights
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030102031]
   - id: games-workshop/15030102032
     name: 'Codex: Death Guard (HB) (Chinese)'
     productCode: '15030102032'
+    shortCode: 43-03
     ean: '9781804575062'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030102032
+    language: zh
     gameSystems: [warhammer-40k]
     faction: death-guard
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030102032]
   - id: games-workshop/15030102033
     name: 'Codex: Thousand Sons (HB) (Chinese)'
     productCode: '15030102033'
+    shortCode: 36-01
     ean: '9781804575321'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030102033
+    language: zh
     gameSystems: [warhammer-40k]
     faction: thousand-sons
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030102033]
   - id: games-workshop/15030102034
     name: 'Codex: World Eaters (Chinese)'
     productCode: '15030102034'
+    shortCode: 67-01
     ean: '9781804575154'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030102034
+    language: zh
     gameSystems: [warhammer-40k]
     faction: world-eaters
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030102034]
   - id: games-workshop/15030102035
     name: 'Codex: Emperor''s Children (Chinese)'
     productCode: '15030102035'
+    shortCode: 37-02
     ean: '9781804575659'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030102035
+    language: zh
     gameSystems: [warhammer-40k]
     faction: emperors-children
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030102035]
   - id: games-workshop/15030103013
     name: 'Codex: Orks (HB) (Chinese)'
     productCode: '15030103013'
+    shortCode: 50-01
     ean: '9781804573266'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030103013
+    language: zh
     gameSystems: [warhammer-40k]
     faction: orks
     category: book
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    basis: {status: unverified, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030103013]
   - id: games-workshop/15030103014
     name: 'Codex: Orks (Chinese)'
     productCode: '15030103014'
+    shortCode: 50-01
     ean: '9781804578438'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030103014
+    language: zh
     gameSystems: [warhammer-40k]
     faction: orks
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-09-05'
     evidence: [mfr-gw-trade:15030103014]
   - id: games-workshop/15030104013
     name: 'Codex: Aeldari (Chinese)'
     productCode: '15030104013'
+    shortCode: 46-01
     ean: '9781804574980'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030104013
+    language: zh
     gameSystems: [warhammer-40k]
     faction: aeldari
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030104013]
   - id: games-workshop/15030105013
     name: 'Codex: Astra Militarum (CHN)'
     productCode: '15030105013'
+    shortCode: 47-01
     ean: '9781804574829'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030105013
+    language: zh
     gameSystems: [warhammer-40k]
     faction: astra-militarum
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030105013]
   - id: games-workshop/15030106010
     name: 'Codex: Tyranids (Chinese)'
     productCode: '15030106010'
+    shortCode: 51-01
     ean: '9781804572375'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030106010
+    language: zh
     gameSystems: [warhammer-40k]
     faction: tyranids
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030106010]
   - id: games-workshop/15030107008
     name: 'Codex: Grey Knights (Chinese)'
     productCode: '15030107008'
+    shortCode: 57-01
     ean: '9781804575826'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030107008
+    language: zh
     gameSystems: [warhammer-40k]
     faction: grey-knights
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030107008]
   - id: games-workshop/15030108019
     name: 'Codex: Adeptus Custodes (CHN)'
     productCode: '15030108019'
+    shortCode: 01-14
     ean: '9781804573426'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030108019
+    language: zh
     gameSystems: [warhammer-40k]
     faction: adeptus-custodes
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030108019]
   - id: games-workshop/15030108020
     name: 'Codex: Adepta Sororitas (HB) (Chinese)'
     productCode: '15030108020'
+    shortCode: 52-01
     ean: '9781804574010'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030108020
+    language: zh
     gameSystems: [warhammer-40k]
     faction: adepta-sororitas
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030108020]
   - id: games-workshop/15030108021
     name: 'Codex: Imperial Agents (Chinese)'
     productCode: '15030108021'
+    shortCode: 68-28
     ean: '9781804574164'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030108021
+    language: zh
     gameSystems: [warhammer-40k]
     faction: imperial-agents
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030108021]
   - id: games-workshop/15030108022
     name: 'Codex: Imperial Knights (Chinese)'
     productCode: '15030108022'
+    shortCode: 54-01
     ean: '9781804574515'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030108022
+    language: zh
     gameSystems: [warhammer-40k]
     faction: imperial-knights
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030108022]
   - id: games-workshop/15030110008
     name: 'Codex: Necrons (CHN)'
     productCode: '15030110008'
+    shortCode: 49-01
     ean: '9781804572931'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030110008
+    language: zh
     gameSystems: [warhammer-40k]
     faction: necrons
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030110008]
   - id: games-workshop/15030112009
     name: 'Codex: Drukhari (HB) (Chinese)'
     productCode: '15030112009'
+    shortCode: 45-01
     ean: '9781804576458'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030112009
+    language: zh
     gameSystems: [warhammer-40k]
     faction: drukhari
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030112009]
   - id: games-workshop/15030113014
     name: 'Codex: T''au Empire (Chinese)'
     productCode: '15030113014'
+    shortCode: 56-01
     ean: '9781804573587'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030113014
+    language: zh
     gameSystems: [warhammer-40k]
     faction: tau-empire
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030113014]
   - id: games-workshop/15030116008
     name: 'Codex: Adeptus Mechanicus (CHN)'
     productCode: '15030116008'
+    shortCode: 59-01
     ean: '9781804572849'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030116008
+    language: zh
     gameSystems: [warhammer-40k]
     faction: adeptus-mechanicus
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030116008]
   - id: games-workshop/15030117005
     name: 'Codex: Genestealer Cults (Chinese)'
     productCode: '15030117005'
+    shortCode: 38-01
     ean: '9781804573938'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030117005
+    language: zh
     gameSystems: [warhammer-40k]
     faction: genestealer-cults
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030117005]
   - id: games-workshop/15030118002
     name: 'Codex: Leagues of Votann (Chinese)'
     productCode: '15030118002'
+    shortCode: 69-01
     ean: '9781804576373'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030118002
+    language: zh
     gameSystems: [warhammer-40k]
     faction: leagues-of-votann
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030118002]
   - id: games-workshop/15030143001
     name: 'Codex: Adeptus Custodes (Chinese)'
     productCode: '15030143001'
+    shortCode: 01-14
     ean: '9781804578889'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030143001
+    language: zh
     gameSystems: [warhammer-40k]
     faction: adeptus-custodes
     category: book
@@ -634,153 +802,195 @@ products:
   - id: games-workshop/15030201030
     name: 'Battletome: Slaves to Darkness (CHN)'
     productCode: '15030201030'
+    shortCode: 83-02
     ean: '9781804574591'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030201030
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: slaves-to-darkness
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030201030]
   - id: games-workshop/15030201031
     name: 'Battletome: Blades of Khorne (CHN)'
     productCode: '15030201031'
+    shortCode: 83-01
     ean: '9781804576298'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030201031
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: blades-of-khorne
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030201031]
   - id: games-workshop/15030201032
     name: 'Battletome: Maggotkin of Nurgle (CHN)'
     productCode: '15030201032'
+    shortCode: 83-58
     ean: '9781804576694'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030201032
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: maggotkin-of-nurgle
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030201032]
   - id: games-workshop/15030201033
     name: 'Battletome: Disciples of Tzeentch CHN'
     productCode: '15030201033'
+    shortCode: 83-45
     ean: '9781804577172'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030201033
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: disciples-of-tzeentch
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030201033]
   - id: games-workshop/15030201034
     name: 'Battletome: Hedonites of Slaanesh (CHN)'
     productCode: '15030201034'
+    shortCode: 83-72
     ean: '9781804577967'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030201034
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: hedonites-of-slaanesh
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-07-04'
     evidence: [mfr-gw-trade:15030201034]
   - id: games-workshop/15030202006
     name: 'Battletome: Cities of Sigmar (CHN)'
     productCode: '15030202006'
+    shortCode: 86-47
     ean: '9781804577882'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030202006
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: cities-of-sigmar
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-05-30'
     evidence: [mfr-gw-trade:15030202006]
   - id: games-workshop/15030204010
     name: 'Battletome: Sylvaneth (CHN)'
     productCode: '15030204010'
+    shortCode: 92-01
     ean: '9781804577493'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030204010
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: sylvaneth
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030204010]
   - id: games-workshop/15030205015
     name: 'Battletome: Kharadron Overlords (CHN)'
     productCode: '15030205015'
+    shortCode: 84-02
     ean: '9781804576212'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030205015
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: kharadron-overlords
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030205015]
   - id: games-workshop/15030206009
     name: 'Battletome: Skaven (Chinese)'
     productCode: '15030206009'
+    shortCode: 90-24
     ean: '9781804574256'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030206009
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: skaven
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030206009]
   - id: games-workshop/15030207019
     name: 'Battletome: Soulblight Gravelords (CHN)'
     productCode: '15030207019'
+    shortCode: 91-04
     ean: '9781804575499'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030207019
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: soulblight-gravelords
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030207019]
   - id: games-workshop/15030207020
     name: 'Battletome: Nighthaunt (Chinese)'
     productCode: '15030207020'
+    shortCode: 91-14
     ean: '9781804575574'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030207020
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: nighthaunt
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030207020]
   - id: games-workshop/15030207021
     name: 'Battletome: Flesh-Eater Courts (CHN)'
     productCode: '15030207021'
+    shortCode: 91-29
     ean: '9781804576533'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030207021
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: flesh-eater-courts
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030207021]
   - id: games-workshop/15030207022
     name: 'Battletome: Ossiarch Bonereapers CHN'
     productCode: '15030207022'
+    shortCode: 94-01
     ean: '9781804577257'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030207022
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: ossiarch-bonereapers
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030207022]
   - id: games-workshop/15030208011
     name: 'Battletome: Seraphon (Chinese)'
     productCode: '15030208011'
+    shortCode: 88-01
     ean: '9781804578988'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030208011
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: seraphon
     category: book
@@ -791,97 +1001,124 @@ products:
   - id: games-workshop/15030209014
     name: 'Battletome: Orruk Warclans (HB) (CHN)'
     productCode: '15030209014'
+    shortCode: 89-01
     ean: '9781804574744'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030209014
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: orruk-warclans
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030209014]
   - id: games-workshop/15030209015
     name: 'Battletome: Gloomspite Gitz (CHN)'
     productCode: '15030209015'
+    shortCode: 89-63
     ean: '9781804575246'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030209015
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: gloomspite-gitz
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030209015]
   - id: games-workshop/15030210012
     name: 'Battletome: Lumineth Realmlords (CHN)'
     productCode: '15030210012'
+    shortCode: 87-04
     ean: '9781804577097'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030210012
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: lumineth-realm-lords
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030210012]
   - id: games-workshop/15030211001
     name: 'Battletome: Helsmiths of Hashut (CHN)'
     productCode: '15030211001'
+    shortCode: 82-01
     ean: '9781804576618'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030211001
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: helsmiths-of-hashut
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: code}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030211001]
   - id: games-workshop/15030212010
     name: 'Battletome: Daughters of Khaine (CHN)'
     productCode: '15030212010'
+    shortCode: 85-05
     ean: '9781804577653'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030212010
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: daughters-of-khaine
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030212010]
   - id: games-workshop/15030213008
     name: 'Battletome: Ogor Mawtribes (Chinese)'
     productCode: '15030213008'
+    shortCode: 95-03
     ean: '9781804577417'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030213008
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: ogor-mawtribes
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-08-29'
     evidence: [mfr-gw-trade:15030213008]
   - id: games-workshop/15030218008
     name: 'Battletome: Stormcast Eternals (HB) CHN'
     productCode: '15030218008'
+    shortCode: 96-01
     ean: '9781804574331'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030218008
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: stormcast-eternals
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030218008]
   - id: games-workshop/15030219003
     name: 'Battletome: Idoneth Deepkin (Chinese)'
     productCode: '15030219003'
+    shortCode: 87-01
     ean: '9781804575741'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030219003
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: idoneth-deepkin
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15030219003]
   - id: games-workshop/15030231001
     name: 'Battletome: Sons of Behemat (Chinese)'
     productCode: '15030231001'
+    shortCode: 93-01
     ean: '9781804578704'
     eanConfidence: confirmed
+    variantOf: games-workshop/60030231001
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: sons-of-behemat
     category: book
@@ -892,132 +1129,171 @@ products:
   - id: games-workshop/15040199169
     name: Getting Started with Warhammer 40K (CHN)
     productCode: '15040199169'
+    shortCode: 40-06
     ean: '9781804571767'
     eanConfidence: confirmed
+    variantOf: games-workshop/60040199169
+    language: zh
     gameSystems: [warhammer-40k]
     category: book
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     evidence: [mfr-gw-trade:15040199169]
   - id: games-workshop/15040199175
     name: 'Warhammer 40K: Boarding Actions (CHN)'
     productCode: '15040199175'
+    shortCode: 40-67
     ean: '9781804574102'
     eanConfidence: confirmed
+    variantOf: games-workshop/60040199175
+    language: zh
     gameSystems: [warhammer-40k]
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15040199175]
   - id: games-workshop/15040199176
     name: 'Kill Team: Core Book (Chinese)'
     productCode: '15040199176'
+    shortCode: 102-01
     ean: '9781804573792'
     eanConfidence: confirmed
+    variantOf: games-workshop/60040199176
+    language: zh
     gameSystems: [kill-team]
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15040199176]
   - id: games-workshop/15040199186
     name: 'Kill Team: Nemesis Operatives (CHN)'
     productCode: '15040199186'
+    shortCode: 102-15
     ean: '9781804577738'
     eanConfidence: confirmed
+    variantOf: games-workshop/60040199186
+    language: zh
     gameSystems: [kill-team]
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-05-23'
     evidence: [mfr-gw-trade:15040199186]
   - id: games-workshop/15040199190
     name: 'Armageddon: Return of Yarrick (CHN)'
     productCode: '15040199190'
+    shortCode: 40-76
     ean: '9781804577578'
     eanConfidence: confirmed
+    variantOf: games-workshop/60040199190
+    language: zh
     gameSystems: [warhammer-40k]
     category: book
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    status: current
+    basis: {status: edition, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15040199190]
   - id: games-workshop/15040199194
     name: 'Warhammer 40K: Core Rules (Chinese)'
     productCode: '15040199194'
+    shortCode: 40-02
     ean: '9781804578520'
     eanConfidence: confirmed
+    variantOf: games-workshop/60040199194
+    language: zh
     gameSystems: [warhammer-40k]
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-06-27'
     evidence: [mfr-gw-trade:15040199194]
   - id: games-workshop/15040199201
     name: Combat Patrol Companion (Chinese)
     productCode: '15040199201'
+    shortCode: 73-402
     ean: '9781804578124'
     eanConfidence: confirmed
+    variantOf: games-workshop/60040199201
+    language: zh
     gameSystems: [warhammer-40k]
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-06-27'
     evidence: [mfr-gw-trade:15040199201]
   - id: games-workshop/15040299156
     name: 'Age of Sigmar: Core Book (Chinese)'
     productCode: '15040299156'
+    shortCode: 80-02
     ean: '9781804573655'
     eanConfidence: confirmed
+    variantOf: games-workshop/60040299156
+    language: zh
     gameSystems: [age-of-sigmar]
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15040299156]
   - id: games-workshop/15040299158
     name: Getting Started with Age of Sigmar (CHN)
     productCode: '15040299158'
+    shortCode: 80-16
     ean: '9781804573860'
     eanConfidence: confirmed
+    variantOf: games-workshop/60040299158
+    language: zh
     gameSystems: [age-of-sigmar]
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: override, gameSystems: stated}
     evidence: [mfr-gw-trade:15040299158]
   - id: games-workshop/15040299160
     name: 'Age of Sigmar: General''s Handbook (CHN)'
     productCode: '15040299160'
+    shortCode: 80-46
     ean: '9781804575901'
     eanConfidence: confirmed
+    variantOf: games-workshop/60040299160
+    language: zh
     gameSystems: [age-of-sigmar]
     category: book
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    status: current
+    basis: {status: edition, category: code, gameSystems: code}
     evidence: [mfr-gw-trade:15040299160]
   - id: games-workshop/15040299161
     name: 'Path to Glory: Blighted Wilds (Chinese)'
     productCode: '15040299161'
+    shortCode: 80-11
     ean: '9781804576861'
     eanConfidence: confirmed
+    variantOf: games-workshop/60040299161
+    language: zh
     gameSystems: [age-of-sigmar]
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15040299161]
   - id: games-workshop/15040299162
     name: 'Age of Sigmar: General''s Handbook (CHN)'
     productCode: '15040299162'
+    shortCode: 80-46
     ean: '9781804578049'
     eanConfidence: confirmed
+    variantOf: games-workshop/60040299162
+    language: zh
     gameSystems: [age-of-sigmar]
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-07-04'
     evidence: [mfr-gw-trade:15040299162]
   - id: games-workshop/15040299163
     name: 'Path to Glory: The Grymmpeaks (Chinese)'
     productCode: '15040299163'
+    shortCode: 80-11
     ean: '9781804579237'
     eanConfidence: confirmed
+    variantOf: games-workshop/60040299163
+    language: zh
     gameSystems: [age-of-sigmar]
     category: book
     status: current
@@ -1027,59 +1303,77 @@ products:
   - id: games-workshop/15042720001
     name: Arcane Journal:Armies/Grand Cathay (CHN)
     productCode: '15042720001'
+    shortCode: 06-200
     ean: '9781837792184'
     eanConfidence: confirmed
+    variantOf: games-workshop/60042720001
+    language: zh
     gameSystems: [the-old-world]
     faction: grand-cathay
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15042720001]
   - id: games-workshop/15042799001
     name: 'Warhammer: The Old World Rulebook (CHN)'
     productCode: '15042799001'
+    shortCode: 05-02
     ean: '9781837792191'
     eanConfidence: confirmed
+    variantOf: games-workshop/60042799001
+    language: zh
     gameSystems: [the-old-world]
     category: book
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    basis: {status: unverified, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15042799001]
   - id: games-workshop/15042799003
     name: 'The Old World: Ravening Hordes (CHN)'
     productCode: '15042799003'
+    shortCode: 05-03
     ean: '9781837792207'
     eanConfidence: confirmed
+    variantOf: games-workshop/60042799003
+    language: zh
     gameSystems: [the-old-world]
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15042799003]
   - id: games-workshop/15042799004
     name: 'The Old World: Forces of Fantasy (CHN)'
     productCode: '15042799004'
+    shortCode: 05-04
     ean: '9781837792214'
     eanConfidence: confirmed
+    variantOf: games-workshop/60042799004
+    language: zh
     gameSystems: [the-old-world]
     category: book
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15042799004]
   - id: games-workshop/15042799019
     name: 'Warhammer Tow Rulebook: (Rev 1st Ed) CHN'
     productCode: '15042799019'
+    shortCode: 05-02
     ean: '9781837792580'
     eanConfidence: confirmed
+    variantOf: games-workshop/60042799019
+    language: zh
     gameSystems: [the-old-world]
     category: book
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    status: current
+    basis: {status: edition, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15042799019]
   - id: games-workshop/15049999117
     name: Try Warhammer Magazine (Chinese)
     productCode: '15049999117'
+    shortCode: 98-05
     ean: '9781804579312'
     eanConfidence: confirmed
+    variantOf: games-workshop/60049999117
+    language: zh
     category: book
     status: current
     basis: {status: maker, category: code, gameSystems: unknown}
@@ -1088,19 +1382,25 @@ products:
   - id: games-workshop/15050101024
     name: 'Kill Team Datacards: Scout Squad (CHN)'
     productCode: '15050101024'
+    shortCode: 103-75
     ean: '5011921232079'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050101024
+    language: zh
     gameSystems: [kill-team]
     faction: space-marines
     category: game-accessory
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    status: current
+    basis: {status: edition, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050101024]
   - id: games-workshop/15050101028
     name: 'Command Pack: Space Marines (CHN)'
     productCode: '15050101028'
+    shortCode: 48-02
     ean: '5011921253920'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050101028
+    language: zh
     gameSystems: [warhammer-40k]
     faction: space-marines
     category: game-accessory
@@ -1111,222 +1411,280 @@ products:
   - id: games-workshop/15050102019
     name: 'Kill Team Datacards: Plague Marines (CHN)'
     productCode: '15050102019'
+    shortCode: 103-82
     ean: '5011921230617'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050102019
+    language: zh
     gameSystems: [kill-team]
     faction: chaos-space-marines
     category: game-accessory
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    status: current
+    basis: {status: edition, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050102019]
   - id: games-workshop/15050102023
     name: 'Kill Team Datacards: Nemesis Claw (CHN)'
     productCode: '15050102023'
+    shortCode: 103-77
     ean: '5011921232147'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050102023
+    language: zh
     gameSystems: [kill-team]
     faction: chaos-space-marines
     category: game-accessory
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    status: current
+    basis: {status: edition, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050102023]
   - id: games-workshop/15050102024
     name: 'Kill Team Datacards: Chaos Cult (CHN)'
     productCode: '15050102024'
+    shortCode: 103-81
     ean: '5011921232437'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050102024
+    language: zh
     gameSystems: [kill-team]
     faction: chaos-space-marines
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050102024]
   - id: games-workshop/15050102025
     name: 'Kill Team Datacards: Murderwing (CHN)'
     productCode: '15050102025'
     ean: '5011921263660'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050102025
+    language: zh
     gameSystems: [kill-team]
     faction: armies-of-chaos
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: code}
+    basis: {status: maker, category: mapped, gameSystems: code}
     priceGbp: 19.5
     priceDate: '2026-07-23'
     evidence: [mfr-gw-trade:15050102025]
   - id: games-workshop/15050103005
     name: 'Kill Team Datacards: Wrecka Krew (CHN)'
     productCode: '15050103005'
+    shortCode: 103-95
     ean: '5011921251087'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050103005
+    language: zh
     gameSystems: [kill-team]
     faction: orks
     category: game-accessory
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    status: current
+    basis: {status: edition, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050103005]
   - id: games-workshop/15050103007
     name: 'Command Pack: Orks (Chinese)'
     productCode: '15050103007'
+    shortCode: 50-02
     ean: '5011921282340'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050103007
+    language: zh
     gameSystems: [warhammer-40k]
     faction: orks
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-09-05'
     evidence: [mfr-gw-trade:15050103007]
   - id: games-workshop/15050105003
     name: 'K/T Datacards: Tempestus Aquilons CHN'
     productCode: '15050105003'
+    shortCode: 103-84
     ean: '5011921245536'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050105003
+    language: zh
     gameSystems: [kill-team]
     faction: astra-militarum
     category: game-accessory
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    status: current
+    basis: {status: edition, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050105003]
   - id: games-workshop/15050105005
     name: 'Kill Team Datacards: Ratlings (CHN)'
     productCode: '15050105005'
+    shortCode: 103-96
     ean: '5011921251155'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050105005
+    language: zh
     gameSystems: [kill-team]
     faction: astra-militarum
     category: game-accessory
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    status: current
+    basis: {status: edition, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050105005]
   - id: games-workshop/15050105007
     name: 'Kill Team Datacards: Kasrkin (CHN)'
     productCode: '15050105007'
+    shortCode: 103-66
     ean: '5011921231935'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050105007
+    language: zh
     gameSystems: [kill-team]
     faction: astra-militarum
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050105007]
   - id: games-workshop/15050106004
     name: 'Kill Team Datacards: Raveners (CHN)'
     productCode: '15050106004'
+    shortCode: 102-62
     ean: '5011921253500'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050106004
+    language: zh
     gameSystems: [kill-team]
     faction: tyranids
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050106004]
   - id: games-workshop/15050108015
     name: 'K/T Datacards: Imp Navy Breachers (CHN)'
     productCode: '15050108015'
+    shortCode: 103-64
     ean: '5011921231102'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050108015
+    language: zh
     gameSystems: [kill-team]
-    faction: imperial-agents
+    faction: armies-of-the-imperium
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    basis: {status: unverified, category: mapped, gameSystems: code}
     evidence: [mfr-gw-trade:15050108015]
   - id: games-workshop/15050108016
     name: 'K/Team Datacards: Exaction Squad (CHN)'
     productCode: '15050108016'
+    shortCode: 103-69
     ean: '5011921231546'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050108016
+    language: zh
     gameSystems: [kill-team]
-    faction: imperial-agents
+    faction: armies-of-the-imperium
     category: game-accessory
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    status: current
+    basis: {status: edition, category: mapped, gameSystems: code}
     evidence: [mfr-gw-trade:15050108016]
   - id: games-workshop/15050108017
     name: 'K/T Datacards: Inquisitorial Agents (CHN)'
     productCode: '15050108017'
+    shortCode: 103-72
     ean: '5011921232000'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050108017
+    language: zh
     gameSystems: [kill-team]
     faction: imperial-agents
     category: game-accessory
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    status: current
+    basis: {status: edition, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050108017]
   - id: games-workshop/15050108018
     name: 'K/T D/Cards: Celestian Insidiants (CHN)'
     productCode: '15050108018'
     ean: '5011921263738'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050108018
+    language: zh
     gameSystems: [kill-team]
     faction: armies-of-the-imperium
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: code}
+    basis: {status: maker, category: mapped, gameSystems: code}
     priceGbp: 19.5
     priceDate: '2026-07-23'
     evidence: [mfr-gw-trade:15050108018]
   - id: games-workshop/15050109003
     name: 'Kill Team Datacards: Deathwatch (CHN)'
     productCode: '15050109003'
+    shortCode: 103-32
     ean: '5011921259762'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050109003
+    language: zh
     gameSystems: [kill-team]
     faction: deathwatch
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050109003]
   - id: games-workshop/15050112005
     name: 'K/Team Datacards: Hand O/T Archon (CHN)'
     productCode: '15050112005'
+    shortCode: 103-68
     ean: '5011921231478'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050112005
+    language: zh
     gameSystems: [kill-team]
     faction: drukhari
     category: game-accessory
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    status: current
+    basis: {status: edition, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050112005]
   - id: games-workshop/15050112006
     name: 'Kill Team Datacards: Mandrakes (CHN)'
     productCode: '15050112006'
+    shortCode: 103-78
     ean: '5011921232215'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050112006
+    language: zh
     gameSystems: [kill-team]
     faction: drukhari
     category: game-accessory
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    status: current
+    basis: {status: edition, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050112006]
   - id: games-workshop/15050113004
     name: K/Team Datacards:Vespid Stingwings (CHN)
     productCode: '15050113004'
+    shortCode: 103-85
     ean: '5011921245604'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050113004
+    language: zh
     gameSystems: [kill-team]
     faction: tau-empire
     category: game-accessory
-    status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    status: current
+    basis: {status: edition, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050113004]
   - id: games-workshop/15050116004
     name: 'Kill Team Datacards: Battleclade (CHN)'
     productCode: '15050116004'
+    shortCode: 102-61
     ean: '5011921253623'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050116004
+    language: zh
     gameSystems: [kill-team]
     faction: adeptus-mechanicus
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: override}
+    basis: {status: unverified, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050116004]
   - id: games-workshop/15050143001
     name: 'Command Pack: Adeptus Custodes (CHN)'
     productCode: '15050143001'
+    shortCode: 01-15
     ean: '5011921288977'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050143001
+    language: zh
     gameSystems: [warhammer-40k]
     faction: adeptus-custodes
     category: game-accessory
@@ -1337,208 +1695,265 @@ products:
   - id: games-workshop/15050199060
     name: 'Kill Team: Approved Ops Cards 2025 (CHN)'
     productCode: '15050199060'
+    shortCode: 102-63
     ean: '5011921252732'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050199060
+    language: zh
     gameSystems: [kill-team]
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: override}
     evidence: [mfr-gw-trade:15050199060]
   - id: games-workshop/15050199061
     name: 'WH40k: Chapter Approved Mission Deck CHN'
     productCode: '15050199061'
+    shortCode: 40-65
     ean: '5011921259717'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050199061
+    language: zh
     gameSystems: [warhammer-40k]
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-06-27'
     evidence: [mfr-gw-trade:15050199061]
   - id: games-workshop/15050199062
     name: 'WH40k: Dominatus - Armageddon (Chinese)'
     productCode: '15050199062'
+    shortCode: 40-80
     ean: '5011921281404'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050199062
+    language: zh
     gameSystems: [warhammer-40k]
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-06-27'
     evidence: [mfr-gw-trade:15050199062]
   - id: games-workshop/15050199063
     name: 'Kill Team: Approved Ops Cards 2026 (CHN)'
     productCode: '15050199063'
+    shortCode: 102-07
     ean: '5011921289684'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050199063
+    language: zh
     gameSystems: [kill-team]
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: code}
     releaseDate: '2026-12-19'
     evidence: [mfr-gw-trade:15050199063]
   - id: games-workshop/15050201012
     name: 'Faction Pack: Hedonites of Slaanesh CHN'
     productCode: '15050201012'
+    shortCode: 74-23
     ean: '5011921224319'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050201012
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: hedonites-of-slaanesh
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    basis: {status: unverified, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050201012]
   - id: games-workshop/15050201014
     name: 'Warscroll Cards: Disciples Tzeentch CHN'
     productCode: '15050201014'
+    shortCode: 83-46
     ean: '5011921269938'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050201014
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: disciples-of-tzeentch
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050201014]
   - id: games-workshop/15050201015
     name: 'Warscrolls: Maggotkin of Nurgle (CHN)'
     productCode: '15050201015'
+    shortCode: 83-59
     ean: '5011921267415'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050201015
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: maggotkin-of-nurgle
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050201015]
   - id: games-workshop/15050201016
     name: 'W/S Cards: Hedonites of Slaanesh (CHN)'
     productCode: '15050201016'
+    shortCode: 83-71
     ean: '5011921275168'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050201016
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: hedonites-of-slaanesh
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-07-04'
     evidence: [mfr-gw-trade:15050201016]
   - id: games-workshop/15050202001
     name: 'Warscroll Cards: Cities of Sigmar (CHN)'
     productCode: '15050202001'
+    shortCode: 86-48
     ean: '5011921216468'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050202001
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: cities-of-sigmar
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-05-30'
     evidence: [mfr-gw-trade:15050202001]
   - id: games-workshop/15050202002
     name: 'Faction Pack: Cities of Sigmar (CHN)'
     productCode: '15050202002'
+    shortCode: 74-02
     ean: '5011921223350'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050202002
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: cities-of-sigmar
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    basis: {status: unverified, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050202002]
   - id: games-workshop/15050204003
     name: 'Warscroll Cards: Sylvaneth (CHN)'
     productCode: '15050204003'
+    shortCode: 92-03
     ean: '5011921254156'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050204003
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: sylvaneth
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050204003]
   - id: games-workshop/15050205004
     name: 'Faction Pack: Fyreslayers (CHN)'
     productCode: '15050205004'
+    shortCode: 74-09
     ean: '5011921223893'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050205004
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: fyreslayers
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050205004]
   - id: games-workshop/15050207005
     name: Warscroll Cards:Ossiarch Bonereapers CHN
     productCode: '15050207005'
+    shortCode: 94-02
     ean: '5011921185351'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050207005
+    language: zh
     gameSystems: [age-of-sigmar]
-    faction: flesh-eater-courts
+    faction: ossiarch-bonereapers
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050207005]
   - id: games-workshop/15050208002
     name: 'Faction Pack: Seraphon (CHN)'
     productCode: '15050208002'
+    shortCode: 74-03
     ean: '5011921223428'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050208002
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: seraphon
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050208002]
   - id: games-workshop/15050208003
     name: 'Warscroll Cards: Seraphon (Chinese)'
     productCode: '15050208003'
+    shortCode: 88-02
     ean: '5011921289424'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050208003
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: seraphon
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-12-12'
     evidence: [mfr-gw-trade:15050208003]
   - id: games-workshop/15050210005
     name: 'Warscroll Cards: Lumineth Realmlords CHN'
     productCode: '15050210005'
+    shortCode: 87-03
     ean: '5011921254064'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050210005
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: lumineth-realm-lords
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050210005]
   - id: games-workshop/15050212003
     name: 'Warscroll Cards: Daughters of Khaine CHN'
     productCode: '15050212003'
+    shortCode: 85-06
     ean: '5011921254224'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050212003
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: daughters-of-khaine
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050212003]
   - id: games-workshop/15050213002
     name: 'Faction Pack: Ogor Mawtribes (CHN)'
     productCode: '15050213002'
+    shortCode: 74-12
     ean: '5011921224807'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050213002
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: ogor-mawtribes
     category: game-accessory
     status: suspected-discontinued
-    basis: {status: unverified, category: code, gameSystems: mapped}
+    basis: {status: unverified, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050213002]
   - id: games-workshop/15050231001
     name: 'Warscroll Cards: Sons of Behemat (CHN)'
     productCode: '15050231001'
+    shortCode: 93-04
     ean: '5011921285563'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050231001
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: sons-of-behemat
     category: game-accessory
@@ -1549,93 +1964,120 @@ products:
   - id: games-workshop/15050299030
     name: 'Faction Pack: Sons of Behemat (CHN)'
     productCode: '15050299030'
+    shortCode: 74-13
     ean: '5011921224876'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050299030
+    language: zh
     gameSystems: [age-of-sigmar]
     faction: sons-of-behemat
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050299030]
   - id: games-workshop/15050799013
     name: 'WHU Rivals Deck: Reckless Fury (Chinese)'
     productCode: '15050799013'
+    shortCode: 109-34
     ean: '5011921246281'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050799013
+    language: zh
     gameSystems: [warhammer-underworlds]
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050799013]
   - id: games-workshop/15050799014
     name: 'WHU Rivals Deck: Wrack and Ruin (CHN)'
     productCode: '15050799014'
+    shortCode: 109-36
     ean: '5011921246991'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050799014
+    language: zh
     gameSystems: [warhammer-underworlds]
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050799014]
   - id: games-workshop/15050799015
     name: 'WHU Rivals Deck: Edge of the Knife (CHN)'
     productCode: '15050799015'
+    shortCode: 109-37
     ean: '5011921247134'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050799015
+    language: zh
     gameSystems: [warhammer-underworlds]
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050799015]
   - id: games-workshop/15050799016
     name: WHU Rivals Deck:Realmstone Raiders (CHN)
     productCode: '15050799016'
+    shortCode: 109-44
     ean: '5011921260089'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050799016
+    language: zh
     gameSystems: [warhammer-underworlds]
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050799016]
   - id: games-workshop/15050799018
     name: 'WHU: Raging Slayers Rivals Deck (CHN)'
     productCode: '15050799018'
+    shortCode: 34-009
     ean: '5011921250905'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050799018
+    language: zh
     gameSystems: [warhammer-underworlds]
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050799018]
   - id: games-workshop/15050799019
     name: 'WHU Rivals Deck: Nexus of Power (CHN)'
     productCode: '15050799019'
+    shortCode: 34-012
     ean: '5011921257768'
     eanConfidence: confirmed
+    variantOf: games-workshop/60050799019
+    language: zh
     gameSystems: [warhammer-underworlds]
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15050799019]
   - id: games-workshop/15120299008
     name: 'AoS: Sand and Bone Gaming Pack (CHN)'
     productCode: '15120299008'
+    shortCode: 80-57
     ean: '5011921251001'
     eanConfidence: confirmed
+    variantOf: games-workshop/60120299008
+    language: zh
     gameSystems: [age-of-sigmar]
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     evidence: [mfr-gw-trade:15120299008]
   - id: games-workshop/15120299009
     name: City of Ash Gaming Pack (Chinese)
     productCode: '15120299009'
+    shortCode: 80-58
     ean: '5011921270156'
     eanConfidence: confirmed
+    variantOf: games-workshop/60120299009
+    language: zh
     gameSystems: [age-of-sigmar]
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-07-04'
     evidence: [mfr-gw-trade:15120299009]
   - id: games-workshop/15120702001
@@ -1643,6 +2085,8 @@ products:
     productCode: '15120702001'
     ean: '5011921172672'
     eanConfidence: confirmed
+    variantOf: games-workshop/60120702001
+    language: zh
     gameSystems: [warhammer-underworlds]
     category: miniatures
     status: current
@@ -1653,32 +2097,40 @@ products:
   - id: games-workshop/15170101003
     name: Getting Started with Space Marines (CHN)
     productCode: '15170101003'
+    shortCode: 60-52
     ean: '5011921272747'
     eanConfidence: confirmed
+    variantOf: games-workshop/60170101003
+    language: zh
     gameSystems: [warhammer-40k]
     faction: space-marines
     category: miniatures
     packaging: set
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-07-25'
     evidence: [mfr-gw-trade:15170101003]
   - id: games-workshop/15170103002
     name: Getting Started with Orks (CHN)
     productCode: '15170103002'
+    shortCode: 60-53
     ean: '5011921272938'
     eanConfidence: confirmed
+    variantOf: games-workshop/60170103002
+    language: zh
     gameSystems: [warhammer-40k]
     faction: orks
     category: miniatures
     packaging: set
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-07-25'
     evidence: [mfr-gw-trade:15170103002]
   - id: games-workshop/15220599006
     name: Cawdor Gang Cards (Chinese)
     productCode: '15220599006'
+    variantOf: games-workshop/60220599006
+    language: zh
     gameSystems: [necromunda]
     category: game-accessory
     status: discontinued
@@ -1691,6 +2143,7 @@ products:
   - id: games-workshop/80209999077
     name: Chaos Black Spray (R/O Europe) (6-Pack)
     productCode: '80209999077'
+    shortCode: 62-02
     ean: '5011921172221'
     eanConfidence: confirmed
     category: paint
@@ -1707,6 +2160,7 @@ products:
   - id: games-workshop/80209999079
     name: Wraithbone Spray (R/O Europe) (6-Pack)
     productCode: '80209999079'
+    shortCode: 62-33
     ean: '5011921172092'
     eanConfidence: confirmed
     category: paint
@@ -1720,6 +2174,7 @@ products:
   - id: games-workshop/80209999080
     name: Grey Seer Spray 400ml (ROE) (6-Pack)
     productCode: '80209999080'
+    shortCode: 62-34
     ean: '5011921172115'
     eanConfidence: confirmed
     category: paint
@@ -1736,6 +2191,7 @@ products:
   - id: games-workshop/80209999082
     name: Retributor Armour Spray (ROE) (6-PK)
     productCode: '80209999082'
+    shortCode: 62-25
     ean: '5011921172139'
     eanConfidence: confirmed
     category: paint
@@ -1748,6 +2204,7 @@ products:
   - id: games-workshop/80209999083
     name: Zandri Dust Spray (ROE) (6-PK)
     productCode: '80209999083'
+    shortCode: 62-20
     ean: '5011921172146'
     eanConfidence: confirmed
     category: paint
@@ -1760,6 +2217,7 @@ products:
   - id: games-workshop/80209999084
     name: Mephiston Red Spray (ROE) (6-PK)
     productCode: '80209999084'
+    shortCode: 62-15
     ean: '5011921172153'
     eanConfidence: confirmed
     category: paint
@@ -1775,6 +2233,7 @@ products:
   - id: games-workshop/80209999085
     name: Mech.Standard Grey Spray (ROE) (6-PK)
     productCode: '80209999085'
+    shortCode: 62-26
     ean: '5011921172177'
     eanConfidence: confirmed
     category: paint
@@ -1790,6 +2249,7 @@ products:
   - id: games-workshop/80209999086
     name: Leadbelcher Spray (ROE) (6-PK)
     productCode: '80209999086'
+    shortCode: 62-24
     ean: '5011921172184'
     eanConfidence: confirmed
     category: paint
@@ -1805,6 +2265,7 @@ products:
   - id: games-workshop/80209999087
     name: Macragge Blue Spray (ROE) (6-PK)
     productCode: '80209999087'
+    shortCode: 62-16
     ean: '5011921172191'
     eanConfidence: confirmed
     category: paint
@@ -1820,6 +2281,7 @@ products:
   - id: games-workshop/80209999088
     name: Death Guard Green Spray (ROE) (6-PK)
     productCode: '80209999088'
+    shortCode: 62-32
     ean: '5011921172214'
     eanConfidence: confirmed
     category: paint
@@ -1832,6 +2294,7 @@ products:
   - id: games-workshop/80209999102
     name: White Scar Spray Paint (ROE) (6-Pack)
     productCode: '80209999102'
+    shortCode: 62-36
     ean: '5011921176908'
     eanConfidence: confirmed
     category: paint
@@ -1848,6 +2311,7 @@ products:
   - id: games-workshop/80209999107
     name: Citadel Munitorum Varnish (ROE) (X6)
     productCode: '80209999107'
+    shortCode: 62-03
     ean: '5011921214082'
     eanConfidence: confirmed
     category: paint
@@ -1860,6 +2324,7 @@ products:
   - id: games-workshop/80219999043
     name: WH Colour Plastic Glue (15g) (NEU)
     productCode: '80219999043'
+    shortCode: 66-53
     ean: '5011921259298'
     eanConfidence: confirmed
     category: hobby-auxiliary
@@ -1871,6 +2336,7 @@ products:
     evidence: [mfr-gw-trade:80219999043]
   - id: games-workshop/abaddon-black-base-paint-12ml
     name: Abaddon Black - Base Paint - 12ml
+    shortCode: 21-25
     sku: 21-25
     ean: '5011921026524'
     eanConfidence: provisional
@@ -1994,6 +2460,7 @@ products:
     evidence: [ret-tistaminis:age-of-sigmar-introductory-set]
   - id: games-workshop/age-of-sigmar-orruks-paint-set
     name: Age of Sigmar Orruks + Paint Set
+    shortCode: 60-09
     sku: 60-09
     gameSystems: [age-of-sigmar]
     category: paint-set
@@ -2006,6 +2473,7 @@ products:
     evidence: [arc-tistaminis:/products/age-of-sigmar-orruks-paint-set-new]
   - id: games-workshop/age-of-sigmar-paints-tools
     name: Age of Sigmar Paints + Tools
+    shortCode: 80-17
     sku: 80-17
     ean: '5011921157488'
     eanConfidence: provisional
@@ -2048,6 +2516,7 @@ products:
     evidence: [arc-tistaminis:/products/age-of-sigmar-starfire-pylon, ret-tistaminis:age-of-sigmar-starfire-pylon]
   - id: games-workshop/air-chemos-purple-28-67
     name: 'Air: Chemos Purple - 28-67'
+    shortCode: 28-67
     ean: '5011921118250'
     eanConfidence: provisional
     category: paint
@@ -2061,6 +2530,7 @@ products:
     evidence: [ret-radaddel:air-chemos-purple-28-67]
   - id: games-workshop/air-corvus-black
     name: 'Air: Corvus Black'
+    shortCode: 28-66
     sku: 28-66
     ean: '5011921117390'
     eanConfidence: provisional
@@ -2075,6 +2545,7 @@ products:
     evidence: [arc-tistaminis:/products/air-corvus-black-paint]
   - id: games-workshop/air-iron-hands-steel
     name: 'Air: Iron Hands Steel'
+    shortCode: 28-76
     sku: 28-76
     ean: '5011921118182'
     eanConfidence: provisional
@@ -2089,6 +2560,7 @@ products:
     evidence: [ret-tistaminis:air-iron-hands-steel-paint]
   - id: games-workshop/air-terminatus-stone
     name: 'Air: Terminatus Stone'
+    shortCode: 28-52
     sku: 28-52
     ean: '5011921115822'
     eanConfidence: provisional
@@ -2103,6 +2575,7 @@ products:
     evidence: [ret-tistaminis:terminatus-stone-air-paint-new]
   - id: games-workshop/akhelian-green-contrast-paint-18ml
     name: Akhelian Green - Contrast Paint - 18ml
+    shortCode: 29-19
     sku: 29-19
     ean: '5011921120765'
     eanConfidence: provisional
@@ -2119,6 +2592,7 @@ products:
     name: Apostel (deutsch)
     ean: '9781836095323'
     eanConfidence: provisional
+    language: de
     category: book
     status: current
     availability: in_stock
@@ -2128,6 +2602,7 @@ products:
     evidence: [ret-radaddel:apostel-deutsch]
   - id: games-workshop/apothecary-white-contrast-paint-18ml
     name: Apothecary White - Contrast Paint - 18ml
+    shortCode: 29-34
     sku: 29-34
     ean: '5011921120918'
     eanConfidence: provisional
@@ -2157,6 +2632,7 @@ products:
     sku: BL3356
     ean: '9781836094746'
     eanConfidence: confirmed
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -2169,6 +2645,7 @@ products:
     sku: BL3371
     ean: '9781836095422'
     eanConfidence: confirmed
+    language: en
     settings: [warhammer-40k]
     category: book
     status: current
@@ -2204,6 +2681,7 @@ products:
     evidence: [ret-tistaminis:warhammer-imperial-guard-catachan-colonel]
   - id: games-workshop/astra-millitarum-imperial-guard-severina-raine
     name: Astra Millitarum / Imperial Guard Severina Raine
+    shortCode: 42-43
     sku: 42-43
     ean: '5011921113316'
     eanConfidence: provisional
@@ -2218,6 +2696,7 @@ products:
     evidence: [ret-tistaminis:warhammer-imperial-guard-severina-raine-new]
   - id: games-workshop/averland-sunset-base-paint-12ml
     name: Averland Sunset - Base Paint - 12ml
+    shortCode: 21-01
     sku: 21-01
     ean: '5011921026180'
     eanConfidence: provisional
@@ -2349,6 +2828,7 @@ products:
     name: 'Blood Bowl: Die offiziellen Regeln (deutsch)'
     ean: '9781788269605'
     eanConfidence: provisional
+    language: de
     gameSystems: [blood-bowl]
     category: book
     status: current
@@ -2361,6 +2841,7 @@ products:
       - ret-radaddel:blood-bowl-die-offiziellen-regeln-deutsch
   - id: games-workshop/blood-bowl-halfling-pitch-double-sided-pitch-dugout
     name: 'Blood Bowl: Halfling Pitch Double-sided Pitch & Dugout'
+    shortCode: 200-67
     sku: 200-67
     ean: '5011921155033'
     eanConfidence: provisional
@@ -2398,6 +2879,7 @@ products:
     sku: BL3362
     ean: '9781836094777'
     eanConfidence: confirmed
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -2426,6 +2908,7 @@ products:
     evidence: [arc-gw-webstore-sets:20140614162132/en-GB/Bone-Paint-Collections, arc-gw-webstore:/en-GB/Bone-Paint-Collections]
   - id: games-workshop/bugman-s-glow-base-paint-12ml
     name: Bugman's Glow - Base Paint - 12ml
+    shortCode: 21-18
     sku: 21-18
     ean: '5011921026456'
     eanConfidence: provisional
@@ -2440,6 +2923,7 @@ products:
     evidence: [ret-sceneryworkshop:128283668]
   - id: games-workshop/cadian-fleshtone-layer-paint-12ml
     name: Cadian Fleshtone - Layer Paint - 12ml
+    shortCode: 22-36
     sku: 22-36
     ean: '5011921027651'
     eanConfidence: provisional
@@ -2454,6 +2938,7 @@ products:
     evidence: [ret-sceneryworkshop:128283750]
   - id: games-workshop/caledor-sky-air-paint
     name: Caledor Sky Air Paint
+    shortCode: 28-06
     sku: 28-06
     ean: '5011921115358'
     eanConfidence: provisional
@@ -2468,6 +2953,7 @@ products:
     evidence: [ret-tistaminis:caledor-sky-air-paint-new]
   - id: games-workshop/caliban-green-base-paint-12ml
     name: Caliban Green - Base Paint - 12ml
+    shortCode: 21-12
     sku: 21-12
     ean: '5011921026395'
     eanConfidence: provisional
@@ -2492,6 +2978,7 @@ products:
     evidence: [ret-radaddel:/alt-chaos-space-marines-defiler]
   - id: games-workshop/chaos-space-marines-world-eater-terminator-azrakh-the-annihilator
     name: Chaos Space Marines World Eater Terminator Azrakh the Annihilator
+    shortCode: 43-68
     sku: 43-68
     ean: '5011921162611'
     eanConfidence: provisional
@@ -2509,6 +2996,7 @@ products:
     sku: BL3366
     ean: '9781836095408'
     eanConfidence: confirmed
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -2756,6 +3244,7 @@ products:
     evidence: [ret-goblingaming:white-scar-24ml]
   - id: games-workshop/citadel-base-paint-steel-legion-drab-12ml
     name: 'Citadel Base Paint: Steel Legion Drab (12ml)'
+    shortCode: 21-17
     sku: GWS21-17
     ean: '5011921026449'
     eanConfidence: confirmed
@@ -2768,6 +3257,7 @@ products:
     evidence: [bdb-goupc:5011921026449, ret-gamenerdz:/citadel-base-paint-steel-legion-drab-12ml]
   - id: games-workshop/citadel-colour-air-paint-angron-red-clear-24ml
     name: 'Citadel Colour Air Paint: Angron Red Clear (24ml)'
+    shortCode: 28-55
     sku: GWS28-55
     ean: '5011921117284'
     eanConfidence: confirmed
@@ -2782,6 +3272,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-angron-red-clear-24ml, ret-goblingaming:angron-red-clear-24ml]
   - id: games-workshop/citadel-colour-air-paint-balor-brown-24ml
     name: 'Citadel Colour Air Paint: Balor Brown (24ml)'
+    shortCode: 28-40
     sku: GWS28-40
     ean: '5011921115709'
     eanConfidence: confirmed
@@ -2794,6 +3285,7 @@ products:
     evidence: [bdb-goupc:5011921115709, ret-gamenerdz:/citadel-colour-air-paint-balor-brown-24ml]
   - id: games-workshop/citadel-colour-air-paint-balthasar-gold-24ml
     name: 'Citadel Colour Air Paint: Balthasar Gold (24ml)'
+    shortCode: 28-17
     sku: GWS28-17
     ean: '5011921115464'
     eanConfidence: confirmed
@@ -2806,6 +3298,7 @@ products:
     evidence: [bdb-goupc:5011921115464, ret-gamenerdz:/citadel-colour-air-paint-balthasar-gold-24ml]
   - id: games-workshop/citadel-colour-air-paint-baneblade-brown-24ml
     name: 'Citadel Colour Air Paint: Baneblade Brown (24ml)'
+    shortCode: 28-42
     sku: GWS28-42
     ean: '5011921115723'
     eanConfidence: confirmed
@@ -2818,6 +3311,7 @@ products:
     evidence: [bdb-goupc:5011921115723, ret-gamenerdz:/citadel-colour-air-paint-baneblade-brown-24ml]
   - id: games-workshop/citadel-colour-air-paint-calth-blue-clear-24ml
     name: 'Citadel Colour Air Paint: Calth Blue Clear (24ml)'
+    shortCode: 28-56
     sku: GWS28-56
     ean: '5011921117291'
     eanConfidence: confirmed
@@ -2832,6 +3326,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-calth-blue-clear-24ml, ret-goblingaming:calth-blue-clear-24ml]
   - id: games-workshop/citadel-colour-air-paint-caste-thinner-24ml
     name: 'Citadel Colour Air Paint: Caste Thinner (24ml)'
+    shortCode: 28-34
     sku: GWS28-34
     ean: '5011921115648'
     eanConfidence: confirmed
@@ -2846,6 +3341,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-caste-thinner-24ml, ret-goblingaming:air-caste-thinner-24ml]
   - id: games-workshop/citadel-colour-air-paint-castellax-bronze-24ml
     name: 'Citadel Colour Air Paint: Castellax Bronze (24ml)'
+    shortCode: 28-76
     sku: GWS28-76
     ean: '5011921118168'
     eanConfidence: confirmed
@@ -2858,6 +3354,7 @@ products:
     evidence: [bdb-goupc:5011921118168, ret-gamenerdz:/citadel-colour-air-paint-castellax-bronze-24ml]
   - id: games-workshop/citadel-colour-air-paint-deathclaw-brown-24ml
     name: 'Citadel Colour Air Paint: Deathclaw Brown (24ml)'
+    shortCode: 28-38
     sku: GWS28-38
     ean: '5011921115686'
     eanConfidence: confirmed
@@ -2870,6 +3367,7 @@ products:
     evidence: [bdb-goupc:5011921115686, ret-gamenerdz:/citadel-colour-air-paint-deathclaw-brown-24ml]
   - id: games-workshop/citadel-colour-air-paint-eidolon-purple-clear-24ml
     name: 'Citadel Colour Air Paint: Eidolon Purple Clear (24ml)'
+    shortCode: 28-58
     sku: GWS28-58
     ean: '5011921117314'
     eanConfidence: confirmed
@@ -2884,6 +3382,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-eidolon-purple-clear-24ml, ret-goblingaming:eidolon-purple-clear-24ml]
   - id: games-workshop/citadel-colour-air-paint-elysian-green-24ml
     name: 'Citadel Colour Air Paint: Elysian Green (24ml)'
+    shortCode: 28-31
     sku: GWS28-31
     ean: '5011921115617'
     eanConfidence: provisional
@@ -2896,6 +3395,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-elysian-green-24ml]
   - id: games-workshop/citadel-colour-air-paint-flash-gitz-yellow-24ml
     name: 'Citadel Colour Air Paint: Flash Gitz Yellow (24ml)'
+    shortCode: 28-20
     sku: GWS28-20
     ean: '5011921115518'
     eanConfidence: confirmed
@@ -2908,6 +3408,7 @@ products:
     evidence: [bdb-goupc:5011921115518, ret-gamenerdz:/citadel-colour-air-paint-flash-gitz-yellow-24ml]
   - id: games-workshop/citadel-colour-air-paint-ironbreaker-24ml
     name: 'Citadel Colour Air Paint: Ironbreaker (24ml)'
+    shortCode: 28-47
     sku: GWS28-47
     ean: '5011921115778'
     eanConfidence: confirmed
@@ -2922,6 +3423,7 @@ products:
     evidence: [bdb-goupc:5011921115778, ret-gamenerdz:/citadel-colour-air-paint-ironbreaker-24ml, ret-radaddel:air-ironbreaker-28-47]
   - id: games-workshop/citadel-colour-air-paint-lothern-blue-24ml
     name: 'Citadel Colour Air Paint: Lothern Blue (24ml)'
+    shortCode: 28-25
     sku: GWS28-25
     ean: '5011921115563'
     eanConfidence: confirmed
@@ -2936,6 +3438,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-lothern-blue-24ml, ret-goblingaming:lothern-blue-24ml]
   - id: games-workshop/citadel-colour-air-paint-mournfang-brown-24ml
     name: 'Citadel Colour Air Paint: Mournfang Brown (24ml)'
+    shortCode: 28-11
     sku: GWS28-11
     ean: '5011921115402'
     eanConfidence: confirmed
@@ -2948,6 +3451,7 @@ products:
     evidence: [bdb-goupc:5011921115402, ret-gamenerdz:/citadel-colour-air-paint-mournfang-brown-24ml]
   - id: games-workshop/citadel-colour-air-paint-ogryn-camo-24ml
     name: 'Citadel Colour Air Paint: Ogryn Camo (24ml)'
+    shortCode: 28-32
     sku: GWS28-32
     ean: '5011921115624'
     eanConfidence: confirmed
@@ -2962,6 +3466,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-ogryn-camo-24ml, ret-goblingaming:ogryn-camo-24ml]
   - id: games-workshop/citadel-colour-air-paint-phalanx-yellow-24ml
     name: 'Citadel Colour Air Paint: Phalanx Yellow (24ml)'
+    shortCode: 28-70
     sku: GWS28-70
     ean: '5011921118120'
     eanConfidence: confirmed
@@ -2976,6 +3481,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-phalanx-yellow-24ml, ret-goblingaming:phalanx-yellow-24ml]
   - id: games-workshop/citadel-colour-air-paint-pyroclast-orange-clear-24ml
     name: 'Citadel Colour Air Paint: Pyroclast Orange Clear (24ml)'
+    shortCode: 28-61
     sku: GWS28-61
     ean: '5011921117345'
     eanConfidence: confirmed
@@ -2988,6 +3494,7 @@ products:
     evidence: [bdb-goupc:5011921117345, ret-gamenerdz:/citadel-colour-air-paint-pyroclast-orange-clear-24ml]
   - id: games-workshop/citadel-colour-air-paint-runefang-steel-24ml
     name: 'Citadel Colour Air Paint: Runefang Steel (24ml)'
+    shortCode: 28-48
     sku: GWS28-48
     ean: '5011921115785'
     eanConfidence: confirmed
@@ -3002,6 +3509,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-runefang-steel-24ml, ret-goblingaming:runefang-steel-24ml]
   - id: games-workshop/citadel-colour-air-paint-sigismund-yellow-clear-24ml
     name: 'Citadel Colour Air Paint: Sigismund Yellow Clear (24ml)'
+    shortCode: 28-62
     sku: GWS28-62
     ean: '5011921117352'
     eanConfidence: confirmed
@@ -3014,6 +3522,7 @@ products:
     evidence: [bdb-goupc:5011921117352, ret-gamenerdz:/citadel-colour-air-paint-sigismund-yellow-clear-24ml]
   - id: games-workshop/citadel-colour-air-paint-sybarite-green-24ml
     name: 'Citadel Colour Air Paint: Sybarite Green (24ml)'
+    shortCode: 28-27
     sku: GWS28-27
     ean: '5011921115587'
     eanConfidence: confirmed
@@ -3026,6 +3535,7 @@ products:
     evidence: [bdb-goupc:5011921115587, ret-gamenerdz:/citadel-colour-air-paint-sybarite-green-24ml]
   - id: games-workshop/citadel-colour-air-paint-tallarn-sand-24ml
     name: 'Citadel Colour Air Paint: Tallarn Sand (24ml)'
+    shortCode: 28-35
     sku: GWS28-35
     ean: '5011921115655'
     eanConfidence: confirmed
@@ -3040,6 +3550,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-tallarn-sand-24ml, ret-goblingaming:tallarn-sand-24ml]
   - id: games-workshop/citadel-colour-air-paint-temple-guard-blue-24ml
     name: 'Citadel Colour Air Paint: Temple Guard Blue (24ml)'
+    shortCode: 28-26
     sku: GWS28-26
     ean: '5011921115570'
     eanConfidence: confirmed
@@ -3054,6 +3565,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-temple-guard-blue-24ml, ret-goblingaming:temple-guard-blue-24ml]
   - id: games-workshop/citadel-colour-air-paint-thallax-gold-24ml
     name: 'Citadel Colour Air Paint: Thallax Gold (24ml)'
+    shortCode: 28-80
     sku: GWS28-80
     ean: '5011921118205'
     eanConfidence: confirmed
@@ -3068,6 +3580,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-thallax-gold-24ml, ret-goblingaming:thallax-gold-24ml]
   - id: games-workshop/citadel-colour-air-paint-troll-slayer-orange-24ml
     name: 'Citadel Colour Air Paint: Troll Slayer Orange (24ml)'
+    shortCode: 28-21
     sku: GWS28-21
     ean: '5011921115525'
     eanConfidence: confirmed
@@ -3080,6 +3593,7 @@ products:
     evidence: [bdb-goupc:5011921115525, ret-gamenerdz:/citadel-colour-air-paint-troll-slayer-orange-24ml]
   - id: games-workshop/citadel-colour-air-paint-valdor-gold-24ml
     name: 'Citadel Colour Air Paint: Valdor Gold (24ml)'
+    shortCode: 28-77
     sku: GWS28-77
     ean: '5011921118175'
     eanConfidence: confirmed
@@ -3094,6 +3608,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-valdor-gold-24ml, ret-goblingaming:valdor-gold-24ml]
   - id: games-workshop/citadel-colour-air-paint-vulkan-green-24ml
     name: 'Citadel Colour Air Paint: Vulkan Green (24ml)'
+    shortCode: 28-65
     sku: GWS28-65
     ean: '5011921117383'
     eanConfidence: confirmed
@@ -3108,6 +3623,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-vulkan-green-24ml, ret-radaddel:air-vulkan-green-28-65]
   - id: games-workshop/citadel-colour-air-paint-warboss-green-24ml
     name: 'Citadel Colour Air Paint: Warboss Green (24ml)'
+    shortCode: 28-29
     sku: GWS28-29
     ean: '5011921115600'
     eanConfidence: provisional
@@ -3120,6 +3636,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-warboss-green-24ml]
   - id: games-workshop/citadel-colour-grey-seer-spray-400ml
     name: 'Citadel Colour: Grey Seer Spray (400ml)'
+    shortCode: 62-34
     sku: GWS62-34
     ean: '5011921193325'
     eanConfidence: provisional
@@ -3141,6 +3658,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-shade-paint-druchii-violet-18ml]
   - id: games-workshop/citadel-colour-spray-paint-white-scar-400ml
     name: 'Citadel Colour Spray Paint: White Scar (400ml)'
+    shortCode: 62-36
     sku: GWS62-36
     ean: '5011921193264'
     eanConfidence: provisional
@@ -3153,6 +3671,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-colour-spray-paint-white-scar-400ml]
   - id: games-workshop/citadel-colour-wraithbone-spray-400ml
     name: 'Citadel Colour: Wraithbone Spray (400ml)'
+    shortCode: 62-33
     sku: GWS62-33
     ean: '5011921193301'
     eanConfidence: provisional
@@ -3179,6 +3698,7 @@ products:
     evidence: [ret-goblingaming:dry-hoeth-blue]
   - id: games-workshop/citadel-dry-paint-astorath-red-12ml
     name: 'Citadel Dry Paint: Astorath Red (12ml)'
+    shortCode: 23-17
     sku: GWS23-17
     ean: '5011921067237'
     eanConfidence: provisional
@@ -3204,6 +3724,7 @@ products:
     evidence: [arc-goblingaming:/products/citadel-dry-paint-set]
   - id: games-workshop/citadel-dry-paint-sigmarite-12ml
     name: 'Citadel Dry Paint: Sigmarite (12ml)'
+    shortCode: 23-30
     sku: GWS23-30
     ean: '5011921067343'
     eanConfidence: provisional
@@ -3230,6 +3751,7 @@ products:
     evidence: [ret-goblingaming:dry-stormfang]
   - id: games-workshop/citadel-dry-underhive-ash-12ml
     name: 'Citadel Dry: Underhive Ash - 12ml'
+    shortCode: 23-08
     sku: '9918995204306'
     ean: '5011921027101'
     eanConfidence: confirmed
@@ -3258,6 +3780,7 @@ products:
     evidence: [ret-goblingaming:dry-wrack-white]
   - id: games-workshop/citadel-layer-paint-eshin-grey-12ml
     name: 'Citadel Layer Paint: Eshin Grey (12ml)'
+    shortCode: 22-51
     sku: GWS22-51
     ean: '5011921027804'
     eanConfidence: provisional
@@ -3270,6 +3793,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-layer-paint-eshin-grey-12ml]
   - id: games-workshop/citadel-layer-paint-krieg-khaki-12ml
     name: 'Citadel Layer Paint: Krieg Khaki (12ml)'
+    shortCode: 22-83
     sku: GWS22-83
     ean: '5011921115167'
     eanConfidence: provisional
@@ -3282,6 +3806,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-layer-paint-krieg-khaki-12ml]
   - id: games-workshop/citadel-layer-paint-skarsnik-green-12ml
     name: 'Citadel Layer Paint: Skarsnik Green (12ml)'
+    shortCode: 22-26
     sku: GWS22-26
     ean: '5011921027422'
     eanConfidence: provisional
@@ -3294,6 +3819,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-layer-paint-skarsnik-green-12ml]
   - id: games-workshop/citadel-layer-paint-troll-slayer-orange
     name: 'Citadel Layer Paint: Troll Slayer Orange'
+    shortCode: 22-03
     sku: GWS22-03
     ean: '5011921026654'
     eanConfidence: provisional
@@ -3306,6 +3832,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-layer-paint-troll-slayer-orange]
   - id: games-workshop/citadel-layer-paint-zamesi-desert-12ml
     name: 'Citadel Layer Paint: Zamesi Desert (12ml)'
+    shortCode: 22-44
     sku: GWS22-44
     ean: '5011921027736'
     eanConfidence: provisional
@@ -3318,6 +3845,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-layer-paint-zamesi-desert-12ml]
   - id: games-workshop/citadel-paint-chaos-black-spray
     name: 'Citadel Paint: Chaos Black Spray'
+    shortCode: 62-02
     sku: GWS62-02
     ean: '5011921193288'
     eanConfidence: confirmed
@@ -3331,6 +3859,7 @@ products:
     evidence: [arc-wargameportal:/products/chaos-black, ret-gamenerdz:/citadel-paint-chaos-black-spray]
   - id: games-workshop/citadel-paint-death-guard-green-spray
     name: 'Citadel Paint: Death Guard Green Spray'
+    shortCode: 62-32
     sku: GWS62-32
     ean: '5011921193509'
     eanConfidence: provisional
@@ -3343,6 +3872,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-paint-death-guard-green-spray]
   - id: games-workshop/citadel-paint-leadbelcher-spray
     name: 'Citadel Paint: Leadbelcher Spray'
+    shortCode: 62-24
     sku: GWS62-24
     ean: '5011921193462'
     eanConfidence: provisional
@@ -3355,6 +3885,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-paint-leadbelcher-spray]
   - id: games-workshop/citadel-paint-macragge-blue-spray
     name: 'Citadel Paint: Macragge Blue Spray'
+    shortCode: 62-16
     sku: GWS62-16
     ean: '5011921193394'
     eanConfidence: provisional
@@ -3367,6 +3898,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-paint-macragge-blue-spray]
   - id: games-workshop/citadel-paint-mechanicus-standard-grey-spray
     name: 'Citadel Paint: Mechanicus Standard Grey Spray'
+    shortCode: 62-26
     sku: GWS62-26
     ean: '5011921193486'
     eanConfidence: provisional
@@ -3379,6 +3911,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-paint-mechanicus-standard-grey-spray]
   - id: games-workshop/citadel-paint-mephiston-red-spray
     name: 'Citadel Paint: Mephiston Red Spray'
+    shortCode: 62-15
     sku: GWS62-15
     ean: '5011921193363'
     eanConfidence: provisional
@@ -3391,6 +3924,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-paint-mephiston-red-spray]
   - id: games-workshop/citadel-paint-munitorum-varnish-spray
     name: 'Citadel Paint: Munitorum Varnish Spray'
+    shortCode: 62-03
     sku: GWS62-03
     ean: '5011921193349'
     eanConfidence: provisional
@@ -3403,6 +3937,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-paint-munitorum-varnish-spray]
   - id: games-workshop/citadel-paint-retributor-armour-spray
     name: 'Citadel Paint: Retributor Armour Spray'
+    shortCode: 62-25
     sku: GWS62-25
     ean: '5011921193523'
     eanConfidence: provisional
@@ -3415,6 +3950,7 @@ products:
     evidence: [ret-gamenerdz:/citadel-paint-retributor-armour-spray]
   - id: games-workshop/citadel-paint-zandri-dust-spray
     name: 'Citadel Paint: Zandri Dust Spray'
+    shortCode: 62-20
     sku: GWS62-20
     ean: '5011921193431'
     eanConfidence: provisional
@@ -3520,6 +4056,7 @@ products:
     evidence: [arc-gw-webstore:/en-GB/Codex-Grey-Knights-eBook-2014]
   - id: games-workshop/contrast-medium-technical-paint-24ml
     name: Contrast Medium - Technical Paint - 24ml
+    shortCode: 27-33
     sku: 27-33
     ean: '5011921121342'
     eanConfidence: provisional
@@ -3534,6 +4071,7 @@ products:
     evidence: [ret-sceneryworkshop:128283913]
   - id: games-workshop/corax-white-base-paint-12ml
     name: Corax White - Base Paint - 12ml
+    shortCode: 21-52
     sku: 21-52
     ean: '5011921121144'
     eanConfidence: provisional
@@ -3548,6 +4086,7 @@ products:
     evidence: [ret-sceneryworkshop:128283702]
   - id: games-workshop/creed-camo-contrast-paint-18ml
     name: Creed Camo - Contrast Paint - 18ml
+    shortCode: 29-23
     sku: 29-23
     ean: '5011921120802'
     eanConfidence: provisional
@@ -3565,6 +4104,7 @@ products:
     sku: BL3363
     ean: '9781836094784'
     eanConfidence: confirmed
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -3589,6 +4129,7 @@ products:
     sku: BL3361
     ean: '9781836094739'
     eanConfidence: confirmed
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -3609,6 +4150,7 @@ products:
     evidence: [arc-gw-webstore:/en-GB/Dark-Emissary]
   - id: games-workshop/darkoath-flesh-contrast-paint-18ml
     name: Darkoath Flesh - Contrast Paint - 18ml
+    shortCode: 29-33
     sku: 29-33
     ean: '5011921120901'
     eanConfidence: provisional
@@ -3623,6 +4165,7 @@ products:
     evidence: [ret-sceneryworkshop:128283944]
   - id: games-workshop/death-korps-drab-base-paint-12ml
     name: Death Korps Drab - Base Paint - 12ml
+    shortCode: 21-40
     sku: 21-40
     ean: '5011921117512'
     eanConfidence: provisional
@@ -3640,6 +4183,7 @@ products:
     sku: BL3357
     ean: '9781836094807'
     eanConfidence: confirmed
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -3651,6 +4195,7 @@ products:
     name: Der Flug der Eisenstein (Pb) (deutsch)
     ean: '9781836095330'
     eanConfidence: provisional
+    language: de
     category: book
     status: current
     availability: in_stock
@@ -3660,6 +4205,7 @@ products:
     evidence: [ret-radaddel:der-flug-der-eisenstein-pb-deutsch]
   - id: games-workshop/die-schattenchronik-von-terra-sammelband-pb-deutsch
     name: Die Schattenchronik von Terra Sammelband (Pb) (deutsch)
+    language: de
     settings: [warhammer-40k]
     category: book
     status: current
@@ -3684,6 +4230,7 @@ products:
     evidence: [ret-tistaminis:warhammer-dark-eldar-beastmaster-new]
   - id: games-workshop/dry-changeling-pink
     name: 'Dry: Changeling Pink'
+    shortCode: 23-15
     sku: 23-15
     ean: '5011921027194'
     eanConfidence: provisional
@@ -3698,6 +4245,7 @@ products:
     evidence: [ret-tistaminis:games-workshop-warhammer-paints-changeling-pink-23-15-dry-dry]
   - id: games-workshop/dry-hellion-green
     name: 'Dry: Hellion Green'
+    shortCode: 23-07
     sku: 23-07
     ean: '5011921027095'
     eanConfidence: provisional
@@ -3712,6 +4260,7 @@ products:
     evidence: [ret-tistaminis:games-workshop-warhammer-paints-hellion-green-23-07-dry-dry]
   - id: games-workshop/dry-kindleflame
     name: 'Dry: Kindleflame'
+    shortCode: 23-02
     sku: 23-02
     ean: '5011921027040'
     eanConfidence: provisional
@@ -3728,6 +4277,7 @@ products:
     name: 'Eidolon: Der goldene Hammer (deutsch)'
     ean: '9781836091806'
     eanConfidence: provisional
+    language: de
     category: book
     status: current
     basis: {status: retailer, category: code, gameSystems: unknown}
@@ -3737,6 +4287,7 @@ products:
     name: Einblick in Warhammer (deutsch)
     ean: '9781804579299'
     eanConfidence: provisional
+    language: de
     category: book
     status: current
     availability: in_stock
@@ -3756,6 +4307,7 @@ products:
     evidence: [ret-radaddel:/einsteiger-leitfaden-warhammer-40.000]
   - id: games-workshop/eldar-flesh-dry-paint-12ml
     name: Eldar Flesh - Dry Paint - 12ml
+    shortCode: 23-09
     sku: 23-09
     ean: '5011921027118'
     eanConfidence: provisional
@@ -3795,6 +4347,7 @@ products:
     evidence: [ret-tistaminis:empire-grand-master-of-the-knights-panther-pre-order]
   - id: games-workshop/etherium-blue-dry-paint-12ml
     name: Etherium Blue - Dry Paint - 12ml
+    shortCode: 23-05
     sku: 23-05
     ean: '5011921027071'
     eanConfidence: provisional
@@ -3809,6 +4362,7 @@ products:
     evidence: [ret-sceneryworkshop:128283813]
   - id: games-workshop/evil-sunz-scarlet-layer-paint-12ml
     name: Evil Sunz Scarlet - Layer Paint - 12ml
+    shortCode: 22-05
     sku: 22-05
     ean: '5011921026678'
     eanConfidence: provisional
@@ -3825,6 +4379,7 @@ products:
     name: 'Feuerdämmerung: Der Stille König (deutsch)'
     ean: '9781804078297'
     eanConfidence: provisional
+    language: de
     category: book
     status: current
     basis: {status: retailer, category: code, gameSystems: unknown}
@@ -3835,6 +4390,7 @@ products:
     sku: BL3289
     ean: '9781836092445'
     eanConfidence: confirmed
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -3875,6 +4431,7 @@ products:
     evidence: [arc-gw-webstore-sets:20140616105525/en-GB/Flesh-Paint-Drop, arc-gw-webstore:/en-GB/Flesh-Paint-Drop]
   - id: games-workshop/flesh-tearers-red-contrast-paint-18ml
     name: Flesh Tearers Red - Contrast Paint - 18ml
+    shortCode: 29-13
     sku: 29-13
     ean: '5011921120703'
     eanConfidence: provisional
@@ -3904,6 +4461,7 @@ products:
     name: Fürst Des Exzesses (deutsch)
     ean: '9781836090052'
     eanConfidence: provisional
+    language: de
     category: book
     status: current
     basis: {status: retailer, category: code, gameSystems: unknown}
@@ -3911,6 +4469,7 @@ products:
     evidence: [ret-radaddel:/fuerst-des-exzesses-deutsch]
   - id: games-workshop/fyreslayers-grimhold-exile
     name: Fyreslayers Grimhold Exile
+    shortCode: 84-46
     sku: 84-46
     ean: '5011921254521'
     eanConfidence: provisional
@@ -3925,6 +4484,7 @@ products:
     sku: BL3358
     ean: '9781836094814'
     eanConfidence: confirmed
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -3953,6 +4513,7 @@ products:
     evidence: [arc-gw-webstore-sets:20140527043819/en-GB/Gold-Paint-Drop, arc-gw-webstore:/en-GB/Gold-Paint-Drop]
   - id: games-workshop/gryph-hound-orange-contrast-paint-18ml
     name: Gryph-Hound Orange - Contrast Paint - 18ml
+    shortCode: 29-11
     sku: 29-11
     ean: '5011921120680'
     eanConfidence: provisional
@@ -3981,6 +4542,7 @@ products:
     name: Herren der Stille (deutsch)
     ean: '9781836095682'
     eanConfidence: provisional
+    language: de
     category: book
     status: current
     availability: in_stock
@@ -3990,6 +4552,7 @@ products:
     evidence: [ret-radaddel:herren-der-stille-deutsch]
   - id: games-workshop/horus-heresey-exemplary-battles-of-the-age-of-darkness
     name: Horus Heresey - Exemplary Battles of the Age of Darkness
+    shortCode: 31-65
     sku: 31-65
     ean: '9781837790456'
     eanConfidence: provisional
@@ -4005,6 +4568,7 @@ products:
     name: 'Horus Heresy: Sammelband 1 (deutsch)'
     ean: '9781781934272'
     eanConfidence: provisional
+    language: de
     settings: [warhammer-40k]
     category: book
     status: current
@@ -4013,6 +4577,7 @@ products:
     evidence: [ret-radaddel:/horus-heresy-sammelband-1-deutsch]
   - id: games-workshop/journal-tactica-battle-of-tallarn-pt-2
     name: 'Journal Tactica: Battle of Tallarn Pt: 2'
+    shortCode: 31-190
     sku: 31-190
     gameSystems: [horus-heresy]
     status: current
@@ -4025,6 +4590,7 @@ products:
     name: 'Journal Tactica: Battle of Tallarn Pt: 2 (English)'
     ean: '9781837791989'
     eanConfidence: provisional
+    language: en
     gameSystems: [horus-heresy]
     status: current
     availability: in_stock
@@ -4047,9 +4613,11 @@ products:
     evidence: [ret-radaddel:khazalite-holds-armeeset-deutsch]
   - id: games-workshop/khazalite-holds-battletome-english
     name: 'Khazalite Holds: Battletome (English)'
+    shortCode: 84-01
     sku: 84-01
     ean: '9781804577745'
     eanConfidence: confirmed
+    language: en
     gameSystems: [age-of-sigmar]
     category: book
     status: current
@@ -4060,6 +4628,7 @@ products:
     evidence: [ret-radaddel:khazalite-holds-battletome-englisch, ret-tistaminis:battletome-khazalite-holds-pre-order]
   - id: games-workshop/khazalite-holds-clangunners-clanschutzen
     name: 'Khazalite Holds: Clangunners / Clanschützen'
+    shortCode: 84-68
     sku: 84-68
     ean: '5011921268283'
     eanConfidence: confirmed
@@ -4073,6 +4642,7 @@ products:
     evidence: [ret-radaddel:khazalite-holds-clangunners, ret-tistaminis:khazalite-holds-clangunners-pre-order]
   - id: games-workshop/khazalite-holds-clanshields-clanschilde
     name: 'Khazalite Holds: Clanshields / Clanschilde'
+    shortCode: 84-10
     sku: 84-10
     ean: '5011921268207'
     eanConfidence: confirmed
@@ -4099,6 +4669,7 @@ products:
     evidence: [ret-radaddel:khazalite-holds-dice-set, ret-tistaminis:age-of-sigmar-khazalite-holds-dice-pre-order]
   - id: games-workshop/khazalite-holds-fjori-s-vengeance-fjoris-rache-regiment-of-renown
     name: 'Khazalite Holds: Fjori''s Vengeance / Fjoris Rache - Regiment of Renown'
+    shortCode: 84-72
     sku: 84-72
     ean: '5011921268177'
     eanConfidence: confirmed
@@ -4114,6 +4685,7 @@ products:
       - ret-tistaminis:khazalite-holds-fjoris-vengeance-pre-order
   - id: games-workshop/khazalite-holds-gholems-of-gazul-gholems-der-valaya
     name: 'Khazalite Holds: Gholems of Gazul / Gholems der Valaya'
+    shortCode: 84-11
     sku: 84-11
     ean: '5011921268238'
     eanConfidence: confirmed
@@ -4127,6 +4699,7 @@ products:
     evidence: [ret-radaddel:khazalite-holds-gholems-of-gazul, ret-tistaminis:khazalite-holds-gholems-of-gazul-pre-order]
   - id: games-workshop/khazalite-holds-high-kyng-valankrom-thrynn-auf-kriegsthron
     name: 'Khazalite Holds: High Kyng Valankrom / Thrynn auf Kriegsthron'
+    shortCode: 84-67
     sku: 84-67
     ean: '5011921268276'
     eanConfidence: confirmed
@@ -4140,6 +4713,7 @@ products:
     evidence: [ret-radaddel:khazalite-holds-high-kyng-valankrom, ret-tistaminis:khazalite-holds-high-kyng-valankrom-pre-order]
   - id: games-workshop/khazalite-holds-hjulda-drakkblud
     name: 'Khazalite Holds: Hjulda Drakkblud'
+    shortCode: 84-06
     sku: 84-06
     ean: '5011921268252'
     eanConfidence: confirmed
@@ -4155,6 +4729,7 @@ products:
     name: 'Khazalite Holds: Kriegsbuch: (deutsch)'
     ean: '9781804577783'
     eanConfidence: provisional
+    language: de
     gameSystems: [age-of-sigmar]
     category: book
     status: current
@@ -4165,6 +4740,7 @@ products:
     evidence: [ret-radaddel:khazalite-holds-kriegsbuch-deutsch]
   - id: games-workshop/khazalite-holds-magmic-fyrd-spearhead
     name: 'Khazalite Holds: Magmic Fyrd - Spearhead'
+    shortCode: 84-71
     sku: 84-71
     ean: '5011921268160'
     eanConfidence: confirmed
@@ -4178,6 +4754,7 @@ products:
     evidence: [ret-radaddel:khazalite-holds-magmic-fyrd-spearhead, ret-tistaminis:spearhead-magmic-fyrd-pre-order]
   - id: games-workshop/khazalite-holds-oathkeeper-cannon-eidwahrerkanone-steinbrechermorser
     name: 'Khazalite Holds: Oathkeeper Cannon / Eidwahrerkanone / Steinbrechermörser'
+    shortCode: 84-09
     sku: 84-09
     ean: '5011921268245'
     eanConfidence: confirmed
@@ -4191,6 +4768,7 @@ products:
     evidence: [ret-radaddel:khazalite-holds-oathkeeper-cannon, ret-tistaminis:khazalite-holds-oathkeeper-cannon-pre-order]
   - id: games-workshop/khazalite-holds-ormyr-and-ashtongue-ormyr-und-aschenzunge
     name: 'Khazalite Holds: Ormyr and Ashtongue / Ormyr und Aschenzunge'
+    shortCode: 84-48
     sku: 84-48
     ean: '5011921268306'
     eanConfidence: confirmed
@@ -4204,6 +4782,7 @@ products:
     evidence: [ret-radaddel:khazalite-holds-ormyr-and-ashtongue, ret-tistaminis:khazalite-holds-ormyr-and-ashtongue-pre-order]
   - id: games-workshop/khazalite-holds-runewright-runenschreiber
     name: 'Khazalite Holds: Runewright / Runenschreiber'
+    shortCode: 84-08
     sku: 84-08
     ean: '5011921268269'
     eanConfidence: confirmed
@@ -4217,6 +4796,7 @@ products:
     evidence: [ret-radaddel:khazalite-holds-runewright, ret-tistaminis:khazalite-holds-runewright]
   - id: games-workshop/khazalite-holds-thrynn
     name: 'Khazalite Holds: Thrynn'
+    shortCode: 84-07
     sku: 84-07
     ean: '5011921268191'
     eanConfidence: confirmed
@@ -4230,6 +4810,7 @@ products:
     evidence: [ret-radaddel:khazalite-holds-thrynn, ret-tistaminis:khazalite-holds-thrynn-pre-order]
   - id: games-workshop/khazalite-holds-valayan-guardians-valaya-wachterinnen
     name: 'Khazalite Holds: Valayan Guardians / Valaya-Wächterinnen'
+    shortCode: 84-69
     sku: 84-69
     ean: '5011921268290'
     eanConfidence: confirmed
@@ -4254,6 +4835,7 @@ products:
     evidence: [ret-tistaminis:kill-team-approved-ops-cards-2026]
   - id: games-workshop/kill-team-armageddon
     name: 'Kill Team: Armageddon'
+    shortCode: 103-10
     sku: 103-10
     gameSystems: [kill-team]
     category: miniatures
@@ -4266,6 +4848,7 @@ products:
     evidence: [ret-tistaminis:kill-team-armageddon]
   - id: games-workshop/kill-team-datacards-farstalker-kinband
     name: 'Kill Team Datacards: Farstalker Kinband'
+    shortCode: 103-65
     sku: 103-65
     gameSystems: [kill-team]
     faction: aeldari
@@ -4278,6 +4861,7 @@ products:
     evidence: [ret-tistaminis:kill-team-datacards-farstalker-kinband-pre-order]
   - id: games-workshop/kill-team-datacards-novitiates
     name: 'Kill Team Datacards: Novitiates'
+    shortCode: 103-58
     sku: 103-58
     ean: '5011921230976'
     eanConfidence: provisional
@@ -4293,6 +4877,7 @@ products:
     name: 'Kill Team: Genehmigte Einsätze 2025 (deutsch)'
     ean: '5011921252718'
     eanConfidence: provisional
+    language: de
     gameSystems: [kill-team]
     category: book
     status: current
@@ -4301,6 +4886,7 @@ products:
     evidence: [ret-radaddel:/kill-team-genehmigte-einsaetze-2025-deutsch]
   - id: games-workshop/kislev-flesh-layer-paint-12ml
     name: Kislev Flesh - Layer Paint - 12ml
+    shortCode: 22-37
     sku: 22-37
     ean: '5011921027668'
     eanConfidence: provisional
@@ -4315,6 +4901,7 @@ products:
     evidence: [ret-sceneryworkshop:128283751]
   - id: games-workshop/knight-questor-flesh-layer-paint-12ml
     name: Knight-Questor Flesh - Layer Paint - 12ml
+    shortCode: 22-93
     sku: 22-93
     category: paint
     volumeMl: 12
@@ -4326,6 +4913,7 @@ products:
     evidence: [ret-sceneryworkshop:128283807]
   - id: games-workshop/krakenblut-pb-deutsch
     name: Krakenblut (Pb) (deutsch)
+    language: de
     category: book
     status: current
     availability: in_stock
@@ -4337,6 +4925,7 @@ products:
     name: Kreuzzug der Gebrochenen (deutsch)
     ean: '9781836091011'
     eanConfidence: provisional
+    language: de
     category: book
     status: current
     basis: {status: retailer, category: code, gameSystems: unknown}
@@ -4344,6 +4933,7 @@ products:
     evidence: [ret-radaddel:/kreuzzug-der-gebrochenen-deutsch]
   - id: games-workshop/lahmian-medium-technical-paint-24ml
     name: Lahmian Medium - Technical Paint - 24ml
+    shortCode: 27-02
     sku: 27-02
     ean: '5011921121328'
     eanConfidence: provisional
@@ -4358,6 +4948,7 @@ products:
     evidence: [ret-sceneryworkshop:128283886]
   - id: games-workshop/layer-lugganath-orange
     name: 'Layer: Lugganath Orange'
+    shortCode: 21-85
     sku: 21-85
     ean: '5011921115181'
     eanConfidence: provisional
@@ -4379,6 +4970,7 @@ products:
     evidence: [ret-radaddel:/lazarus-klinge-der-feindschaft]
   - id: games-workshop/leadbelcher-base-paint-12ml
     name: Leadbelcher - Base Paint - 12ml
+    shortCode: 21-28
     sku: 21-28
     ean: '5011921026555'
     eanConfidence: provisional
@@ -4417,6 +5009,7 @@ products:
     name: Lelith Hesperax (deutsch)
     ean: '9781836091790'
     eanConfidence: provisional
+    language: de
     category: book
     status: current
     basis: {status: retailer, category: code, gameSystems: unknown}
@@ -4424,6 +5017,7 @@ products:
     evidence: [ret-radaddel:/lelith-hesperax-deutsch]
   - id: games-workshop/leviadon-blue-contrast-paint-18ml
     name: Leviadon Blue - Contrast Paint - 18ml
+    shortCode: 29-17
     sku: 29-17
     ean: '5011921120741'
     eanConfidence: provisional
@@ -4438,6 +5032,7 @@ products:
     evidence: [ret-sceneryworkshop:128283927]
   - id: games-workshop/longbeard-grey-dry-paint-12ml
     name: Longbeard Grey - Dry Paint - 12ml
+    shortCode: 23-12
     sku: 23-12
     ean: '5011921027149'
     eanConfidence: provisional
@@ -4464,6 +5059,7 @@ products:
     evidence: [ret-tistaminis:warhammer-lord-of-the-rings-goblin-king-of-moria-new]
   - id: games-workshop/lucius-lilac-dry-paint-12ml
     name: Lucius Lilac - Dry Paint - 12ml
+    shortCode: 23-03
     sku: 23-03
     ean: '5011921027057'
     eanConfidence: provisional
@@ -4478,6 +5074,7 @@ products:
     evidence: [ret-sceneryworkshop:128283811]
   - id: games-workshop/macragge-blue-base-paint-12ml
     name: Macragge Blue - Base Paint - 12ml
+    shortCode: 21-08
     sku: 21-08
     ean: '5011921026357'
     eanConfidence: provisional
@@ -4512,6 +5109,7 @@ products:
     evidence: [ret-radaddel:maggotkin-of-nurgle-plague-drones-seuchendrohnen]
   - id: games-workshop/martian-ironcrust-technical-paint-24ml
     name: Martian Ironcrust - Technical Paint - 24ml
+    shortCode: 27-25
     sku: 27-25
     ean: '5011921121243'
     eanConfidence: provisional
@@ -4526,6 +5124,7 @@ products:
     evidence: [ret-sceneryworkshop:128283905]
   - id: games-workshop/middle-earth-matched-play-guide-english
     name: 'Middle-earth: Matched Play Guide (English)'
+    language: en
     gameSystems: [middle-earth]
     category: book
     status: current
@@ -4587,6 +5186,7 @@ products:
     evidence: [ret-tistaminis:warhammer-lord-of-the-rings-wildmen-of-dunland]
   - id: games-workshop/militarum-green-contrast-paint-18ml
     name: Militarum Green - Contrast Paint - 18ml
+    shortCode: 29-24
     sku: 29-24
     ean: '5011921120819'
     eanConfidence: provisional
@@ -4601,6 +5201,7 @@ products:
     evidence: [ret-sceneryworkshop:128283935]
   - id: games-workshop/mournfang-brown-base-paint-12ml
     name: Mournfang Brown - Base Paint - 12ml
+    shortCode: 21-20
     sku: 21-20
     ean: '5011921026470'
     eanConfidence: provisional
@@ -4615,6 +5216,7 @@ products:
     evidence: [ret-sceneryworkshop:128283671]
   - id: games-workshop/necromunda-house-orlock-dice
     name: 'Necromunda: House Orlock Dice'
+    shortCode: 301-90
     sku: 301-90
     ean: '5011921286492'
     eanConfidence: confirmed
@@ -4628,6 +5230,7 @@ products:
     evidence: [ret-radaddel:necromunda-house-orlock-dice, ret-tistaminis:necromunda-house-orlock-dice-pre-order]
   - id: games-workshop/necromunda-orlock-card-pack-english
     name: 'Necromunda: Orlock Card Pack (English)'
+    shortCode: 301-91
     sku: 301-91
     ean: '5011921286508'
     eanConfidence: confirmed
@@ -4641,6 +5244,7 @@ products:
     evidence: [ret-radaddel:necromunda-orlock-card-pack-englisch, ret-tistaminis:necromunda-orlock-card-pack-pre-order]
   - id: games-workshop/necromunda-orlock-ogryn-minders
     name: 'Necromunda: Orlock Ogryn Minders'
+    shortCode: 301-88
     sku: 301-88
     ean: '5011921266807'
     eanConfidence: confirmed
@@ -4654,6 +5258,7 @@ products:
     evidence: [ret-radaddel:necromunda-orlock-ogryn-minders, ret-tistaminis:necromunda-orlock-ogryn-minders-pre-order]
   - id: games-workshop/necromunda-orlock-road-sergeants-cyber-mastiffs
     name: 'Necromunda: Orlock Road Sergeants & Cyber-Mastiffs'
+    shortCode: 301-87
     sku: 301-87
     ean: '5011921266791'
     eanConfidence: confirmed
@@ -4681,9 +5286,11 @@ products:
     evidence: [ret-radaddel:necromunda-orlock-road-warriors, ret-tistaminis:necromunda-orlock-road-warriors-pre-order]
   - id: games-workshop/necromunda-u-hive-journal-orlock-house-of-iron-english
     name: 'Necromunda: U/Hive Journal: Orlock - House of Iron (English)'
+    shortCode: 301-89
     sku: 301-89
     ean: '9781837792665'
     eanConfidence: confirmed
+    language: en
     gameSystems: [necromunda]
     category: book
     status: current
@@ -4696,6 +5303,7 @@ products:
       - ret-tistaminis:underhive-journal-orlock-house-of-iron-pre-order
   - id: games-workshop/necron-compound-dry-paint-12ml
     name: Necron Compound - Dry Paint - 12ml
+    shortCode: 23-13
     sku: 23-13
     ean: '5011921027156'
     eanConfidence: provisional
@@ -4745,6 +5353,7 @@ products:
     evidence: [ret-radaddel:ogor-mawtribes-tyrant]
   - id: games-workshop/old-warhammer-40k-craftworlds-wraithlord
     name: 'OLD Warhammer 40K: Craftworlds - Wraithlord'
+    shortCode: 46-17
     sku: GWS46-17
     gameSystems: [warhammer-40k]
     category: miniatures
@@ -4754,6 +5363,7 @@ products:
     evidence: [ret-gamenerdz:/old-warhammer-40k-craftworlds-wraithlord]
   - id: games-workshop/old-warhammer-age-of-sigmar-hedonites-of-slaanesh-dexcessa-the-talon-of-slaanesh
     name: 'OLD Warhammer Age of Sigmar: Hedonites of Slaanesh - Dexcessa, the Talon of Slaanesh'
+    shortCode: 97-50
     sku: GWS97-50
     gameSystems: [age-of-sigmar]
     category: miniatures
@@ -4776,6 +5386,7 @@ products:
     evidence: [ret-tistaminis:old-world-map-of-the-old-world-imperial-calendar]
   - id: games-workshop/old-world-orcs-goblin-tribes-battle-march-army
     name: Old World Orcs & Goblin Tribes Battle March Army
+    shortCode: 09-20
     sku: 09-20
     ean: '5011921274789'
     eanConfidence: provisional
@@ -4816,6 +5427,7 @@ products:
     evidence: [ret-tistaminis:orcs-and-goblins-mugruk-da-watcha-new]
   - id: games-workshop/ork-flesh-contrast-paint-18ml
     name: Ork Flesh - Contrast Paint - 18ml
+    shortCode: 29-22
     sku: 29-22
     ean: '5011921120796'
     eanConfidence: provisional
@@ -4840,6 +5452,7 @@ products:
     evidence: [ret-radaddel:orks-kommand-krew]
   - id: games-workshop/orruk-flesh-base-paint-12ml
     name: Orruk Flesh - Base Paint - 12ml
+    shortCode: 21-56
     sku: 21-56
     ean: '5011921157600'
     eanConfidence: provisional
@@ -4892,6 +5505,7 @@ products:
     sku: BL3365
     ean: '9781836094753'
     eanConfidence: confirmed
+    language: en
     category: book
     status: current
     availability: out_of_stock
@@ -4904,6 +5518,7 @@ products:
     sku: BL3342
     ean: '9781836094050'
     eanConfidence: confirmed
+    language: en
     category: book
     status: current
     availability: out_of_stock
@@ -4913,6 +5528,7 @@ products:
     evidence: [ret-radaddel:realm-of-silence-hb-englisch, ret-tistaminis:realm-of-silence-hb-pre-order]
   - id: games-workshop/reikland-fleshshade-shade-paint-18ml
     name: Reikland Fleshshade - Shade Paint - 18ml
+    shortCode: 24-24
     sku: 24-24
     ean: '5011921069057'
     eanConfidence: provisional
@@ -4927,6 +5543,7 @@ products:
     evidence: [ret-sceneryworkshop:128283876]
   - id: games-workshop/retributor-armor-base-paint-12ml
     name: Retributor Armor - Base Paint - 12ml
+    shortCode: 21-35
     sku: 21-35
     ean: '5011921058808'
     eanConfidence: provisional
@@ -4941,6 +5558,7 @@ products:
     evidence: [ret-sceneryworkshop:128283685]
   - id: games-workshop/rhinox-hide-base-paint-12ml
     name: Rhinox Hide - Base Paint - 12ml
+    shortCode: 21-22
     sku: 21-22
     ean: '5011921026494'
     eanConfidence: provisional
@@ -4955,6 +5573,7 @@ products:
     evidence: [ret-sceneryworkshop:128283673]
   - id: games-workshop/screaming-bell-base-paint-12ml
     name: Screaming Bell - Base Paint - 12ml
+    shortCode: 21-30
     sku: 21-30
     ean: '5011921026579'
     eanConfidence: provisional
@@ -4969,6 +5588,7 @@ products:
     evidence: [ret-sceneryworkshop:128283681]
   - id: games-workshop/shade-targor-rageshade-18ml-24-31
     name: 'Shade: Targor Rageshade (18ml) 24-31'
+    shortCode: 24-31
     category: paint
     volumeMl: 18
     status: current
@@ -4982,6 +5602,7 @@ products:
     sku: BL3355
     ean: '9781836094692'
     eanConfidence: confirmed
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -4991,6 +5612,7 @@ products:
     evidence: [ret-radaddel:shadow-of-the-silver-wolf-hb-englisch, ret-tistaminis:shadow-of-the-silver-wolf-hb-pre-order]
   - id: games-workshop/shyish-purple-contrast-paint-18ml
     name: Shyish Purple - Contrast Paint - 18ml
+    shortCode: 29-15
     sku: 29-15
     ean: '5011921120727'
     eanConfidence: provisional
@@ -5005,6 +5627,7 @@ products:
     evidence: [ret-sceneryworkshop:128283925]
   - id: games-workshop/siege-of-terra-sammelband-v-deutsch
     name: 'Siege of Terra: Sammelband V (deutsch)'
+    language: de
     settings: [warhammer-40k]
     category: book
     status: current
@@ -5025,6 +5648,7 @@ products:
     evidence: [ret-radaddel:skaven-schriftrollenkarten-deutsch]
   - id: games-workshop/skeleton-horde-contrast-paint-18ml
     name: Skeleton Horde - Contrast Paint - 18ml
+    shortCode: 29-26
     sku: 29-26
     ean: '5011921120833'
     eanConfidence: provisional
@@ -5039,6 +5663,7 @@ products:
     evidence: [ret-sceneryworkshop:128283937]
   - id: games-workshop/slaanesh-gray-layer-paint-12ml
     name: Slaanesh Gray - Layer Paint - 12ml
+    shortCode: 22-12
     sku: 22-12
     ean: '5011921026753'
     eanConfidence: provisional
@@ -5063,6 +5688,7 @@ products:
     evidence: [ret-radaddel:slaves-to-darkness-legion-of-damnation-legion-der-verdammnis]
   - id: games-workshop/sons-of-behemat-battletome-english
     name: 'Sons of Behemat: Battletome (English)'
+    language: en
     gameSystems: [age-of-sigmar]
     category: book
     status: current
@@ -5105,6 +5731,7 @@ products:
     evidence: [ret-radaddel:sons-of-behemat-dice-set]
   - id: games-workshop/sons-of-behemat-kriegsbuch-deutsch
     name: 'Sons of Behemat: Kriegsbuch (deutsch)'
+    language: de
     gameSystems: [age-of-sigmar]
     category: book
     status: current
@@ -5261,6 +5888,7 @@ products:
     evidence: [ret-radaddel:space-wolves-champions-of-fenris-champions-von-fenris]
   - id: games-workshop/space-wolves-grey-contrast-paint-18ml
     name: Space Wolves Grey - Contrast Paint - 18ml
+    shortCode: 29-36
     sku: 29-36
     ean: '5011921120932'
     eanConfidence: provisional
@@ -5275,6 +5903,7 @@ products:
     evidence: [ret-sceneryworkshop:128283948]
   - id: games-workshop/squig-orange-layer-paint-12ml
     name: Squig Orange - Layer Paint - 12ml
+    shortCode: 22-08
     sku: 22-08
     ean: '5011921026708'
     eanConfidence: provisional
@@ -5308,6 +5937,7 @@ products:
     evidence: [arc-gw-webstore-sets:20140527043824/en-GB/Steel-Paint-Drop, arc-gw-webstore:/en-GB/Steel-Paint-Drop]
   - id: games-workshop/stirland-mud-technical-paint-24ml
     name: Stirland Mud - Technical Paint - 24ml
+    shortCode: 27-26
     sku: 27-26
     ean: '5011921121250'
     eanConfidence: provisional
@@ -5356,6 +5986,7 @@ products:
     evidence: [ret-tistaminis:stormcast-eternals-mordern-tzane-knight-arcanum]
   - id: games-workshop/sycorax-bronze-layer-paint-12ml
     name: Sycorax Bronze - Layer Paint - 12ml
+    shortCode: 22-64
     sku: 22-64
     ean: '5011921027842'
     eanConfidence: provisional
@@ -5370,6 +6001,7 @@ products:
     evidence: [ret-sceneryworkshop:128283778]
   - id: games-workshop/talassar-blue-contrast-paint-18ml
     name: Talassar Blue - Contrast Paint - 18ml
+    shortCode: 29-39
     sku: 29-39
     ean: '5011921120963'
     eanConfidence: provisional
@@ -5413,6 +6045,7 @@ products:
     evidence: [ret-radaddel:tau-empire-farstalker-kinband]
   - id: games-workshop/terminatus-stone-dry-paint-12ml
     name: Terminatus Stone - Dry Paint - 12ml
+    shortCode: 23-11
     sku: 23-11
     ean: '5011921027132'
     eanConfidence: provisional
@@ -5427,6 +6060,7 @@ products:
     evidence: [ret-sceneryworkshop:128283821]
   - id: games-workshop/terradon-turquoise-contrast-paint-18ml
     name: Terradon Turquoise - Contrast Paint - 18ml
+    shortCode: 29-43
     sku: 29-43
     ean: '5011921121007'
     eanConfidence: provisional
@@ -5441,6 +6075,7 @@ products:
     evidence: [ret-sceneryworkshop:128283955]
   - id: games-workshop/terras-zorn-the-scouring-buch-2-deutsch
     name: 'Terras Zorn: The Scouring Buch 2 (deutsch)'
+    language: de
     settings: [warhammer-40k]
     category: book
     status: current
@@ -5476,6 +6111,7 @@ products:
     evidence: [ret-tistaminis:the-horus-heresy-saga-galaxy-in-flames-pre-order]
   - id: games-workshop/the-horus-heresy-saga-galaxy-in-flames-pb-english
     name: 'The Horus Heresy Saga: Galaxy In Flames (Pb) (English)'
+    language: en
     settings: [warhammer-40k]
     category: book
     status: current
@@ -5486,6 +6122,7 @@ products:
     evidence: [ret-radaddel:the-horus-heresy-saga-galaxy-in-flames-pb-englisch]
   - id: games-workshop/the-horus-heresy-saga-the-flight-of-the-eisenstein-hb-english
     name: 'The Horus Heresy Saga: The Flight of the Eisenstein (Hb) (English)'
+    language: en
     settings: [warhammer-40k]
     category: book
     status: current
@@ -5496,6 +6133,7 @@ products:
     evidence: [ret-radaddel:the-horus-heresy-saga-the-flight-of-the-eisenstein-hb-englisch]
   - id: games-workshop/the-infinite-and-the-divine-hb-english
     name: The Infinite and the Divine (Hb) (English)
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -5517,6 +6155,7 @@ products:
     evidence: [ret-tistaminis:the-lords-of-silence-hb-pre-order]
   - id: games-workshop/the-lords-of-silence-hb-english
     name: The Lords of Silence (Hb) (English)
+    language: en
     category: book
     status: current
     availability: out_of_stock
@@ -5526,6 +6165,7 @@ products:
     evidence: [ret-radaddel:the-lords-of-silence-hb-englisch]
   - id: games-workshop/the-relentless-dead-pb-english
     name: The Relentless Dead (Pb) (English)
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -5548,6 +6188,7 @@ products:
     evidence: [ret-tistaminis:the-scouring-wrath-of-terra-hb-pre-order]
   - id: games-workshop/the-sundering-pb-english
     name: The Sundering (Pb) (English)
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -5569,6 +6210,7 @@ products:
     evidence: [arc-gw-webstore:/en-GB/The-Test-of-Faith-2019]
   - id: games-workshop/the-warhammer-tech-pro-paint-blending-medium-18ml
     name: 'The Warhammer Tech Pro Paint: Blending Medium (18ml)'
+    shortCode: 27-37
     sku: GWS27-37
     ean: '5011921264452'
     eanConfidence: provisional
@@ -5581,6 +6223,7 @@ products:
     evidence: [ret-gamenerdz:/the-warhammer-tech-pro-paint-blending-medium-18ml]
   - id: games-workshop/the-warhammer-tech-pro-paint-shading-medium-18ml
     name: 'The Warhammer Tech Pro Paint: Shading Medium (18ml)'
+    shortCode: 27-40
     sku: GWS27-40
     ean: '5011921264469'
     eanConfidence: provisional
@@ -5593,6 +6236,7 @@ products:
     evidence: [ret-gamenerdz:/the-warhammer-tech-pro-paint-shading-medium-18ml]
   - id: games-workshop/the-wicked-and-the-warped-hb-english
     name: The Wicked and the Warped (Hb) (English)
+    language: en
     category: book
     status: current
     availability: out_of_stock
@@ -5615,6 +6259,7 @@ products:
     evidence: [ret-tistaminis:thh-saga-the-flight-of-the-eisenstein-hb-pre-order]
   - id: games-workshop/thondia-brown-base-paint-12ml
     name: Thondia Brown - Base Paint - 12ml
+    shortCode: 21-58
     sku: 21-58
     ean: '5011921157648'
     eanConfidence: provisional
@@ -5641,6 +6286,7 @@ products:
     evidence: [ret-tistaminis:throne-questoris-hb-pre-order]
   - id: games-workshop/throne-questoris-royal-hardback-english
     name: Throne Questoris (Royal Hardback) (English)
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -5734,6 +6380,7 @@ products:
     evidence: [ret-tistaminis:treachery-unbound-pb]
   - id: games-workshop/treachery-unbound-pb-english
     name: Treachery Unbound (Pb) (English)
+    language: en
     category: book
     status: current
     availability: in_stock
@@ -5743,6 +6390,7 @@ products:
     evidence: [ret-radaddel:treachery-unbound-pb-englisch]
   - id: games-workshop/typhus-corrosion-technical-paint-12ml
     name: Typhus Corrosion - Technical Paint - 12ml
+    shortCode: 27-10
     sku: 27-10
     ean: '5011921048090'
     eanConfidence: provisional
@@ -5777,6 +6425,7 @@ products:
     evidence: [ret-radaddel:tyranid-tyrannocyte]
   - id: games-workshop/tyrant-skull-dry-paint-12ml
     name: Tyrant Skull - Dry Paint - 12ml
+    shortCode: 23-10
     sku: 23-10
     ean: '5011921027125'
     eanConfidence: provisional
@@ -5791,6 +6440,7 @@ products:
     evidence: [ret-sceneryworkshop:128283820]
   - id: games-workshop/ultramarines-blue-contrast-paint-18ml
     name: Ultramarines Blue - Contrast Paint - 18ml
+    shortCode: 29-18
     sku: 29-18
     ean: '5011921120758'
     eanConfidence: provisional
@@ -5825,6 +6475,7 @@ products:
     evidence: [arc-gw-webstore-sets:20140525230705/en-GB/Ultramarines-Paint-Drop, arc-gw-webstore:/en-GB/Ultramarines-Paint-Drop]
   - id: games-workshop/underhive-journal-escher-house-of-blades-english
     name: 'Underhive Journal: Escher: House of Blades (English)'
+    language: en
     gameSystems: [necromunda]
     category: book
     status: current
@@ -5835,6 +6486,7 @@ products:
     evidence: [ret-radaddel:underhive-journal-escher-house-of-blades-englisch]
   - id: games-workshop/underhive-journal-goliath-house-of-chains-english
     name: 'Underhive Journal: Goliath: House of Chains (English)'
+    language: en
     gameSystems: [necromunda]
     category: book
     status: current
@@ -5845,6 +6497,7 @@ products:
     evidence: [ret-radaddel:underhive-journal-goliath-house-of-chains-englisch]
   - id: games-workshop/ushabti-bone-layer-paint-12ml
     name: Ushabti Bone - Layer Paint - 12ml
+    shortCode: 22-32
     sku: 22-32
     ean: '5011921027613'
     eanConfidence: provisional
@@ -5859,6 +6512,7 @@ products:
     evidence: [ret-sceneryworkshop:128283745]
   - id: games-workshop/voice-of-command-hb-english
     name: Voice of Command (Hb) (English)
+    language: en
     category: book
     status: current
     availability: in_stock
