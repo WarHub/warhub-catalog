@@ -4236,7 +4236,17 @@ folkart:
       maxSpread: 150
       rejectBackdrop: false
       regions: [{ x0: 0.2, y0: 0.2, x1: 0.8, y1: 0.8 }]
-    # The ball from the front. The hues at its edge are not told.
+    # The ball from the front. Of these paints the hue in the light is another than in the shade, so a strip is read from the light
+    # down. The other balls get only paler in the light.
+    - id: color-shift-hues
+      type: item-image
+      set: Color Shift
+      urlPrefix: https://plaidonline.com/
+      onlyCodes: ['5128', '5132', '5133', '12005', '12007', '12009']
+      gradientStops: 5
+      maxSpread: 255
+      rejectBackdrop: false
+      region: { x0: 0.36, y0: 0.4, x1: 0.5, y1: 0.93 }
     - id: color-shift
       type: item-image
       set: Color Shift
@@ -4250,6 +4260,17 @@ folkart:
       urlPrefix: https://plaidonline.com/
       rejectBackdrop: false
       regions: [{ x0: 0.15, y0: 0.35, x1: 0.45, y1: 0.75 }]
+    # A cut stone, whose rim has another hue than its face: from the rim to the middle. The stones of 44383 and 44385 do not have
+    # the hues of their names, and 44380 has all of them as specks.
+    - id: dragonfly-glaze-hues
+      type: item-image
+      set: Dragonfly Glaze
+      urlPrefix: https://plaidonline.com/
+      onlyCodes: ['44381', '44382', '44384']
+      gradientStops: 5
+      maxSpread: 255
+      rejectBackdrop: false
+      region: { x0: 0.4, y0: 0.07, x1: 0.6, y1: 0.5 }
     - id: dragonfly-glaze
       type: item-image
       set: Dragonfly Glaze
