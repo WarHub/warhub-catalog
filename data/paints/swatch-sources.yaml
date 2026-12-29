@@ -3143,8 +3143,24 @@ huge-miniatures:
       sample: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.7 }
 modern-masters:
   # The even swatches of the maker's site and of its catalogue; data/paints/lists/modern-masters.yaml says which.
+  rps: 0.5
   charts:
     - { id: colour-list, type: stated, source: modern-masters-site }
+    # The left half is the metal, the right one what the patina makes of it.
+    - id: metal-effects
+      type: item-image
+      set: Metal Effects
+      regions: [{ x0: 0.05, y0: 0.08, x1: 0.44, y1: 0.92 }]
+      maxSpread: 90
+      rejectBackdrop: false
+    # The metallics are shown on a moulding that is painted all over.
+    - id: mouldings
+      type: item-image
+      urlPrefix: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/
+      regions: [{ x0: 0.03, y0: 0.36, x1: 0.97, y1: 0.94 }]
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
 krylon:
   # The numbers of the swatches on the maker's pages.
   charts:

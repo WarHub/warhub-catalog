@@ -4,8 +4,8 @@
 # item and the barcode of every size; the smallest size is taken, and the code is the colour's number, without the two
 # digits that name the size (ME204 for ME20406). A colour of the catalogue that the palettes do not show is withdrawn.
 #
-# The site shows its metallics on a painted moulding and no even chip of them, so they have no colour here. The other
-# colours come from the even swatches of the site and of the catalogue.
+# The site shows its metallics on a painted moulding and no even chip of them: `imageUrl` is that picture, which
+# data/paints/swatch-sources.yaml reads. The other colours come from the even swatches of the site and of the catalogue.
 #
 # Left out: the front door and cabinet paints, which are for houses; plasters and tint bases; the Platinum colorants and
 # Colorfast EX, a two-part coating for industry; kits, tools and colour cards.
@@ -27,55 +27,55 @@ modern-masters:
       volumeMl: 177
       container: jar
       paints:
-        ME798: {name: Amethyst}
-        ME792: {name: Black Sapphire}
-        ME793: {name: Cool Mint}
-        ME796: {name: Emerald}
-        ME791: {name: Glacier Blue}
-        ME797: {name: Pink Topaz}
-        ME790: {name: Rose Gold}
-        ME794: {name: Rose Quartz}
-        ME795: {name: Ruby}
-        ME707: {name: Snowflake, barcode: '740774995804'}
-        ME705: {name: Oyster, barcode: '740774999703'}
-        ME221: {name: Warm Silver, barcode: '740774221064'}
-        ME150: {name: Silver, barcode: '740774999918'}
-        ME591: {name: Platinum, barcode: '740774920202'}
-        ME209: {name: Pewter, barcode: '740774209062'}
-        ME244: {name: Steel Gray, barcode: '740774998249'}
-        ME700: {name: Black Pearl, barcode: '740774995798'}
-        ME708: {name: Nickel, barcode: '740774995699'}
-        ME206: {name: Champagne, barcode: '740774999901'}
-        ME200: {name: Pale Gold, barcode: '740774999888'}
-        ME658: {name: Gold Rush, barcode: '740774920257'}
-        ME701: {name: Rich Gold, barcode: '740774995781'}
-        ME659: {name: Olympic Gold, barcode: '740774920264'}
-        ME660: {name: 'Pharaoh''s Gold', barcode: '740774920271'}
-        ME579: {name: Copper Penny, barcode: '740774579066'}
-        ME195: {name: Copper, barcode: '740774999871'}
-        ME204: {name: Antique Bronze, barcode: '740774204067'}
-        ME243: {name: Smoke, barcode: '740774998256'}
-        ME190: {name: Statuary Bronze, barcode: '740774999895'}
-        ME525: {name: Ground Coffee, barcode: '740774998508'}
-        ME704: {name: Black Cherry, barcode: '740774999680'}
-        ME289: {name: Brass, barcode: '740774998478'}
-        ME238: {name: Blackened Bronze, barcode: '740774998201'}
-        ME434: {name: Mystical Green, barcode: '740774998386'}
-        ME249: {name: Teal, barcode: '740774998218'}
-        ME514: {name: Shimmering Sky, barcode: '740774998416'}
-        ME655: {name: Sapphire, barcode: '740774920226'}
-        ME429: {name: Venetian Blue, barcode: '740774998355'}
-        ME246: {name: Rose, barcode: '740774998232'}
-        ME427: {name: Lilac, barcode: '740774998591'}
-        ME661: {name: Tequila Gold, barcode: '740774920288'}
-        ME706: {name: Green Apple, barcode: '740774995705'}
-        ME702: {name: Burnt Orange, barcode: '740774995859'}
-        ME513: {name: Sashay Red, barcode: '740774998324'}
-        ME196: {name: Pearl White, barcode: '740774998195'}
-        ME194: {name: Iridescent Gold, barcode: '740774194061'}
-        ME164: {name: Flash Gold, barcode: '740774999864'}
-        ME656: {name: Flash Copper, barcode: '740774920233'}
-        ME657: {name: Flash Blue, barcode: '740774920240'}
+        ME798: {name: Amethyst, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/new_colors/Amethyst_molding_ME79806_large.jpg}
+        ME792: {name: Black Sapphire, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/new_colors/Black_Sapphire_molding_ME79206_large.jpg}
+        ME793: {name: Cool Mint, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/new_colors/Cool_Mint_molding_ME79306_large.jpg}
+        ME796: {name: Emerald, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/new_colors/Emerald_molding_ME79606_large.jpg}
+        ME791: {name: Glacier Blue, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/new_colors/Glacier_Blue_molding_ME79106_large.jpg}
+        ME797: {name: Pink Topaz, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/new_colors/Pink_Topaz_molding_ME79732_large.jpg}
+        ME790: {name: Rose Gold, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/new_colors/Rose_Gold_molding_ME79006_large.jpg}
+        ME794: {name: Rose Quartz, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/new_colors/Rose_Quartz_molding_ME79406_large.jpg}
+        ME795: {name: Ruby, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/new_colors/Ruby_molding_ME79506_large.jpg}
+        ME707: {name: Snowflake, barcode: '740774995804', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-Snowflake.jpg}
+        ME705: {name: Oyster, barcode: '740774999703', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-Oyster.jpg}
+        ME221: {name: Warm Silver, barcode: '740774221064', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-WarmSilver.jpg}
+        ME150: {name: Silver, barcode: '740774999918', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-Silver.jpg}
+        ME591: {name: Platinum, barcode: '740774920202', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-platinum.jpg}
+        ME209: {name: Pewter, barcode: '740774209062', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-pewter.jpg}
+        ME244: {name: Steel Gray, barcode: '740774998249', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-SteelGray.jpg}
+        ME700: {name: Black Pearl, barcode: '740774995798', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-BlackPearl.jpg}
+        ME708: {name: Nickel, barcode: '740774995699', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-Nickel.jpg}
+        ME206: {name: Champagne, barcode: '740774999901', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-Champagne.jpg}
+        ME200: {name: Pale Gold, barcode: '740774999888', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-PaleGold.jpg}
+        ME658: {name: Gold Rush, barcode: '740774920257', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-GoldRush.jpg}
+        ME701: {name: Rich Gold, barcode: '740774995781', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-RichGold.jpg}
+        ME659: {name: Olympic Gold, barcode: '740774920264', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-olympicGold.jpg}
+        ME660: {name: 'Pharaoh''s Gold', barcode: '740774920271', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-pharaohGold.jpg}
+        ME579: {name: Copper Penny, barcode: '740774579066', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-copperPenny.jpg}
+        ME195: {name: Copper, barcode: '740774999871', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-Copper.jpg}
+        ME204: {name: Antique Bronze, barcode: '740774204067', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-AnitiqueBrz.jpg}
+        ME243: {name: Smoke, barcode: '740774998256', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-Smoke.jpg}
+        ME190: {name: Statuary Bronze, barcode: '740774999895', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-StatuaryBrz.jpg}
+        ME525: {name: Ground Coffee, barcode: '740774998508', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-EnglishBr.jpg}
+        ME704: {name: Black Cherry, barcode: '740774999680', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-BlackCherry.jpg}
+        ME289: {name: Brass, barcode: '740774998478', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-Brass.jpg}
+        ME238: {name: Blackened Bronze, barcode: '740774998201', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-BlackBrz.jpg}
+        ME434: {name: Mystical Green, barcode: '740774998386', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-MysticalGreen.jpg}
+        ME249: {name: Teal, barcode: '740774998218', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-Teal.jpg}
+        ME514: {name: Shimmering Sky, barcode: '740774998416', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-ShimSky.jpg}
+        ME655: {name: Sapphire, barcode: '740774920226', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-sapphire.jpg}
+        ME429: {name: Venetian Blue, barcode: '740774998355', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-VenitianBlue.jpg}
+        ME246: {name: Rose, barcode: '740774998232', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-Rose.jpg}
+        ME427: {name: Lilac, barcode: '740774998591', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-Lilac.jpg}
+        ME661: {name: Tequila Gold, barcode: '740774920288', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-tequilaGold.jpg}
+        ME706: {name: Green Apple, barcode: '740774995705', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-GreenApple.jpg}
+        ME702: {name: Burnt Orange, barcode: '740774995859', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-BurntOrange.jpg}
+        ME513: {name: Sashay Red, barcode: '740774998324', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/satin/swatch-mpc-satin-SashayRed.jpg}
+        ME196: {name: Pearl White, barcode: '740774998195', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/sheers/swatch-mpc-sheer-PearlWhite.jpg}
+        ME194: {name: Iridescent Gold, barcode: '740774194061', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/sheers/swatch-mpc-sheer-IrridGold.jpg}
+        ME164: {name: Flash Gold, barcode: '740774999864', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/sheers/swatch-mpc-sheer-FlashGold.jpg}
+        ME656: {name: Flash Copper, barcode: '740774920233', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/sheers/swatch-mpc-sheer-flashcopper.jpg}
+        ME657: {name: Flash Blue, barcode: '740774920240', imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/sheers/swatch-mpc-sheer-flashblue.jpg}
     # Not on the palette of today.
     - set: Metallic Paint Collection
       status: discontinued
@@ -115,34 +115,34 @@ modern-masters:
       volumeMl: 946
       container: tin
       paints:
-        '337158': {name: Excalibur}
-        '337159': {name: Stainless Steel}
-        '337160': {name: Restoration Nickel}
-        '337161': {name: Gray Velvet}
-        '337162': {name: Aged Nickel}
-        '337163': {name: Chocolate Shimmer}
-        '337164': {name: Dome Gold}
-        '337165': {name: Brass Monkey}
-        '337166': {name: Treasure Gold}
-        '337167': {name: Cinnamon Sparkle}
-        '337168': {name: Fawn Bronze}
-        '337169': {name: Café Bronze}
+        '337158': {name: Excalibur, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/exterior/swatch-mpc-ext-excalibur.jpg}
+        '337159': {name: Stainless Steel, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/exterior/swatch-mpc-ext-stainless.jpg}
+        '337160': {name: Restoration Nickel, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/exterior/swatch-mpc-ext-rest-nickel.jpg}
+        '337161': {name: Gray Velvet, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/exterior/swatch-mpc-ext-gray.jpg}
+        '337162': {name: Aged Nickel, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/exterior/swatch-mpc-ext-aged-nickel.jpg}
+        '337163': {name: Chocolate Shimmer, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/exterior/swatch-mpc-ext-chocolate.jpg}
+        '337164': {name: Dome Gold, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/exterior/swatch-mpc-ext-dome.jpg}
+        '337165': {name: Brass Monkey, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/exterior/swatch-mpc-ext-brass.jpg}
+        '337166': {name: Treasure Gold, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/exterior/swatch-mpc-ext-treasure.jpg}
+        '337167': {name: Cinnamon Sparkle, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/exterior/swatch-mpc-ext-cinnamon.jpg}
+        '337168': {name: Fawn Bronze, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/exterior/swatch-mpc-ext-fawn.jpg}
+        '337169': {name: Café Bronze, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/exterior/swatch-mpc-ext-cafe.jpg}
     - set: Metallic Paint Primer
       url: https://www.modernmasters.com/landing/professionals/brands/mpc-exterior
       volumeMl: 946
       container: tin
       paints:
         '337170': {name: Cool Tone Primer}
-        '337171': {name: Warm Tone Primer}
+        '337171': {name: Warm Tone Primer, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/MPC/swatches/primer/swatch-mpc-primer-warm.jpg}
     # Paints with real metal in them, and the liquids that make them rust or turn green and blue.
     - set: Metal Effects
       url: https://www.modernmasters.com/landing/professionals/brands/me
       volumeMl: 177
       container: jar
       paints:
-        ME396: {name: Oxidizing Bronze Paint, barcode: '740774396069', metallic: true}
-        ME149: {name: Oxidizing Copper Paint, barcode: '740774999987', metallic: true}
-        ME208: {name: Oxidizing Iron Paint, barcode: '740774999963', metallic: true}
+        ME396: {name: Oxidizing Bronze Paint, barcode: '740774396069', metallic: true, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/ME/swatches/swatch-me-bronze.jpg}
+        ME149: {name: Oxidizing Copper Paint, barcode: '740774999987', metallic: true, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/ME/swatches/swatch-me-copper.jpg}
+        ME208: {name: Oxidizing Iron Paint, barcode: '740774999963', metallic: true, imageUrl: https://www.modernmasters.com/-/media/DigitalEncyclopedia/Product/ModernMasters/ME/swatches/swatch-me-iron.jpg}
         AM203: {name: Metal Effects Primer, barcode: '740774998089', volumeMl: 118}
         PA902: {name: Blue Patina Aging Solution, barcode: '740774999789', volumeMl: 118, container: bottle}
         PA901: {name: Green Patina Aging Solution, barcode: '740774999796', volumeMl: 118, container: bottle}
