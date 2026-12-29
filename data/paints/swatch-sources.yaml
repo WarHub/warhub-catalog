@@ -7140,3 +7140,35 @@ sneakers-er:
       region: { x0: 0.45, y0: 0.485, x1: 0.55, y1: 0.5 }
       rejectBackdrop: false
       skipCodes: ['Acid Yellow', 'Black Americano', 'Black', 'Blue Slate', 'Blueberry', 'Blue', 'Brown', 'Burgundy', 'Burnt Orange', 'Cappuccino', 'Cement Grey', 'Chocolate', 'Coral', 'Dark Blue', 'Dark Green', 'Dark Grey', 'Dark Yellow', 'Duck Egg Blue', 'Emerald Green', 'Espresso', 'Forest Green', 'Green', 'Grey', 'Guacamole', 'Kiwi', 'Latte', 'Light Brown', 'Light Green', 'Lilac', 'Macchiato', 'Magenta', 'Menthol', 'Metallic Copper', 'Metallic Gold', 'Metallic Silver', 'Mint', 'Moonrock', 'Moss Green', 'Natural', 'Nude 1', 'Nude 2', 'Nude 3', 'Olive', 'Orange', 'Oxford Tan', 'Pastel Blue', 'Pastel Green', 'Pastel Pink', 'Pastel Yellow', 'Pea Green', 'Pearlescent Blue', 'Pearlescent Gold', 'Pearlescent Green', 'Pearlescent Red', 'Pearlescent Rose', 'Pearlescent Silver', 'Pink', 'Pirate Black', 'Plum', 'Purple', 'Raspberry', 'Red', 'Royal', 'Safety Green', 'Safety Orange', 'Safety Pink', 'Safety Yellow', 'Salmon Pink', 'Shamrock', 'Sky Blue', 'Snow White', 'Sunset', 'Tangerine', 'Tan', 'Teal', 'Tiffany', 'Turquoise', 'Turtledove', 'Ultramarine', 'Varsity Red', 'Violet', 'Volt', 'Warm Red', 'White', 'Yellow']
+american-crafts:
+  # The shop shows bottles, jars and tubes that are filled with the paint. The glaze is a drawing, and the pastes and mediums are clear.
+  rps: 0.5
+  charts:
+    - id: foil-paint
+      type: item-image
+      set: Color Pour Foil Paint
+      region: { x0: 0.42, y0: 0.842, x1: 0.54, y1: 0.854 }
+      maxSpread: 90
+      rejectBackdrop: false
+      showsSheen: true
+    - id: resin-dye
+      type: item-image
+      set: Color Pour Resin Dye
+      region: { x0: 0.42, y0: 0.385, x1: 0.58, y1: 0.44 }
+      rejectBackdrop: false
+    - id: color-pour
+      type: item-image
+      set: Color Pour
+      region: { x0: 0.38, y0: 0.22, x1: 0.62, y1: 0.3 }
+      rejectBackdrop: false
+      showsSheen: true
+    - id: creative-fx-texture-paste
+      type: item-image
+      set: Vicki Boutin Creative FX Texture Paste
+      region: { x0: 0.3, y0: 0.85, x1: 0.7, y1: 0.88 }
+      rejectBackdrop: false
+    - id: mixed-media-acrylic-paint
+      type: item-image
+      set: Vicki Boutin Mixed Media Acrylic Paint
+      region: { x0: 0.42, y0: 0.5, x1: 0.55, y1: 0.65 }
+      rejectBackdrop: false
