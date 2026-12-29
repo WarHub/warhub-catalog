@@ -4,8 +4,9 @@ namespace WarHub.Catalog.Publish;
 
 /// <summary>What a release is made from. The equivalences and the boxed sets must be made of these products and brands.</summary>
 /// <param name="Sets">By the id of the product.</param>
+/// <param name="CalculatedEans">The barcodes of paints that no source states.</param>
 public sealed record PublishInputs(IReadOnlyList<Product> Products, IReadOnlyList<BrandFile> Brands, IReadOnlyDictionary<string, BoxedSet> Sets,
-    IReadOnlyList<Equivalence> Equivalences, Taxonomy Taxonomy);
+    IReadOnlyList<Equivalence> Equivalences, IReadOnlySet<string> CalculatedEans, Taxonomy Taxonomy);
 
 public sealed record GameWithProducts(Game Game, IReadOnlyList<PublishedProduct> Products);
 
@@ -38,7 +39,7 @@ public sealed record PublishedCatalog
             .GroupBy(entry => entry.Game, entry => entry.Published, StringComparer.Ordinal).OrderBy(game => game.Key, StringComparer.Ordinal);
         var lookalikes = Lookalikes(inputs);
         var brands = inputs.Brands.OrderBy(brand => brand.BrandSlug, StringComparer.Ordinal).Select(brand => new BrandWithPaints(Publish(brand, inputs.Brands),
-            [.. brand.Paints.OrderBy(paint => paint.Id, StringComparer.Ordinal).Select(paint => Publish(paint, brand.Brand, lookalikes[paint.Id], barcodes))])).ToList();
+            [.. brand.Paints.OrderBy(paint => paint.Id, StringComparer.Ordinal).Select(paint => Publish(paint, brand.Brand, lookalikes[paint.Id], barcodes, inputs.CalculatedEans))])).ToList();
         return new()
         {
             Products = ByName(products.Select(product => product.Published)),
@@ -110,7 +111,7 @@ public sealed record PublishedCatalog
         Scale = product.Scale,
     };
 
-    private static PublishedPaint Publish(Paint paint, string brand, IEnumerable<Equivalent> lookalikes, Barcodes barcodes) => new()
+    private static PublishedPaint Publish(Paint paint, string brand, IEnumerable<Equivalent> lookalikes, Barcodes barcodes, IReadOnlySet<string> calculated) => new()
     {
         Id = paint.Id,
         Brand = brand,
@@ -138,6 +139,7 @@ public sealed record PublishedCatalog
         ProductCode = paint.ProductCode,
         Ean = paint.Ean,
         AdditionalEans = paint.AdditionalEans,
+        CalculatedEans = [.. paint.Barcodes.Where(calculated.Contains)],
         Skus = paint.Skus,
         ImageUrl = paint.ImageUrl,
         PriceGbp = paint.PriceGbp,

@@ -15,6 +15,14 @@ public static class PaintRules
         where held.Count() > 1 && (held.Any(paint => paint.ProductCode is null) || held.DistinctBy(paint => paint.ProductCode, StringComparer.Ordinal).Count() > 1)
         select Fault(brand, $"the barcode {held.Key} is that of {string.Join(" and of ", held.Select(paint => paint.Id))}");
 
+    /// <summary>A barcode that was typed wrong would confirm nothing, and nobody would see it.</summary>
+    public static IEnumerable<Problem> HaveTheBarcodesThatPagesConfirm(DataFolder data)
+    {
+        var held = data.Brands.SelectMany(brand => brand.Paints).SelectMany(paint => paint.Barcodes).ToHashSet(StringComparer.Ordinal);
+        return data.ConfirmedBarcodes.SelectMany(page => page.Barcodes).Where(barcode => !held.Contains(barcode))
+            .Select(barcode => new Problem($"data/{DataFolder.ConfirmedBarcodesFile}", null, $"no paint has the barcode {barcode}"));
+    }
+
     /// <summary>A reader keeps a paint by its id, so an id that goes has to lead to the paint of now, or say that there is none.</summary>
     public static IEnumerable<Problem> LeadOnFromRetiredIds(DataFolder data) =>
         from brand in data.Brands

@@ -13,7 +13,8 @@ changing a published field, an id or `schemaVersion`.
 
 A barcode is 13 digits in both catalogs, a 12-digit UPC-A behind a zero, or the 8 digits of an EAN-8 on a
 small package (Tamiya's jars, Revell's). A scanner that reports 12 digits needs the zero added before the
-lookup.
+lookup. A paint's `calculatedEans` names those of its barcodes that nobody states. They stand in `ean` or `additionalEans`
+as before, so a reader that does not know the field sees no change.
 
 A product's `status`, `gameSystems`, `category` and name are worked out from what the sources say, and get corrected.
 Only the maker's `productCode` and the barcodes stay. A reader that picks products by the label of a game needs those of

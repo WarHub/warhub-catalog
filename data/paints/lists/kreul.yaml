@@ -4,8 +4,8 @@
 # the tip that comes in all colours. What only a larger container has is given with that.
 # Colours are measured on the charts, whose bars are flat. Metallic, pearl, glitter and puffy paints, whose bars have
 # structure, have none, nor has Triton Acrylic Liquid, whose chart is a photograph.
-# The barcodes on the lines are from two shops that state the maker's number with them, Artemiranda and Modulor, and from two
-# that have the paint by range, name and size: Paco Art Center (Tattoo Pen, Metallic Pen) and GreatArt (Triton markers with the
+# The barcodes on the lines are from three shops that state the maker's number with them, Craftlines, Artemiranda and Modulor,
+# and from two that have the paint by range, name and size: Paco Art Center (Tattoo Pen, Metallic Pen) and GreatArt (Triton markers with the
 # medium tip).
 # A colour that a chart has and the page no longer is suspected to be gone. The maker's refills are the same paints.
 # Left out: glues and decoupage varnishes, fixatives for drawings, masking fluid, sizes for leaf metal, brush cleaner
@@ -251,33 +251,33 @@ kreul:
     - set: SOLO GOYA Acrylic Mediums
       url: https://www.c-kreul.de/en/products/colors/artists/painting-mediums/solo-goya-pastes-and-mediums/solo-goya-acrylic-medium-struktur-paste-universal-100-ml-tube/
       paints:
-        '85271': {name: Primer White, volumeMl: 250, type: Primer, container: bottle}
-        '85281': {name: Primer Black, volumeMl: 250, type: Primer, container: bottle}
+        '85271': {name: Primer White, volumeMl: 250, type: Primer, container: bottle, barcode: '4000798122720'}
+        '85281': {name: Primer Black, volumeMl: 250, type: Primer, container: bottle, barcode: '4000798122744'}
         '85401': {name: Structure Paste Granite-Silver, volumeMl: 100}
         '85605': {name: Structure Paste Raw Sand, volumeMl: 250}
         '85701': {name: Structure Paste Brilliant Gold, volumeMl: 100}
         '85801': {name: Structure Paste Fine Sand, volumeMl: 100}
-        '85901': {name: Structure Paste Universal, volumeMl: 100}
+        '85901': {name: Structure Paste Universal, volumeMl: 100, barcode: '4000798859015'}
         '86101': {name: Structure Paste Antique Effect, volumeMl: 100}
         '86601': {name: Structure Gel Crystal Beads, volumeMl: 100}
         '87101': {name: Structure Gel Glossy, volumeMl: 100}
         '87201': {name: Pouring-Fluid, volumeMl: 150}
-        '87220': {name: Silicone Oil, volumeMl: 20}
+        '87220': {name: Silicone Oil, volumeMl: 20, barcode: '4000798121587'}
     - set: Varnishes
       url: https://www.c-kreul.de/en/products/colors/crafters/universal-finishing-and-special-effects-varnishes/kreul-protective-varnish/kreul-klarlack-150-ml/
       paints:
         '811150': {name: Varnish Gloss Spray, volumeMl: 150, type: Varnish, finish: Gloss, container: spray}
-        '812150': {name: Varnish Matt Spray, volumeMl: 150, type: Varnish, finish: Matte, container: spray}
+        '812150': {name: Varnish Matt Spray, volumeMl: 150, type: Varnish, finish: Matte, container: spray, barcode: '4000798812157'}
         '810150': {name: Acrylic Gloss Varnish Spray, volumeMl: 150, type: Varnish, finish: Gloss, container: spray}
         '830150': {name: Acrylic Satin Varnish Spray, volumeMl: 150, type: Varnish, finish: Satin, container: spray}
         '821150': {name: Acrylic Matt Varnish Spray, volumeMl: 150, type: Varnish, finish: Matte, container: spray}
-        '79401': {name: Acrylic Gloss Varnish Water-Based, volumeMl: 50, type: Varnish, finish: Gloss}
-        '79402': {name: Acrylic Satin Varnish Water-Based, volumeMl: 50, type: Varnish, finish: Satin}
-        '79403': {name: Acrylic Matt Varnish Water-Based, volumeMl: 50, type: Varnish, finish: Matte}
-        '79405': {name: Acrylic Gloss Varnish Synthetic Resin-Based, volumeMl: 50, type: Varnish, finish: Gloss}
-        '79407': {name: Acrylic Satin Varnish Synthetic Resin-Based, volumeMl: 50, type: Varnish, finish: Satin}
-        '79409': {name: Acrylic Matt Varnish Synthetic Resin-Based, volumeMl: 50, type: Varnish, finish: Matte}
-        '84060': {name: Zapon Varnish, volumeMl: 60, type: Varnish}
+        '79401': {name: Acrylic Gloss Varnish Water-Based, volumeMl: 50, type: Varnish, finish: Gloss, barcode: '4000798794019'}
+        '79402': {name: Acrylic Satin Varnish Water-Based, volumeMl: 50, type: Varnish, finish: Satin, barcode: '4000798794026'}
+        '79403': {name: Acrylic Matt Varnish Water-Based, volumeMl: 50, type: Varnish, finish: Matte, barcode: '4000798794033'}
+        '79405': {name: Acrylic Gloss Varnish Synthetic Resin-Based, volumeMl: 50, type: Varnish, finish: Gloss, barcode: '4000798794057'}
+        '79407': {name: Acrylic Satin Varnish Synthetic Resin-Based, volumeMl: 50, type: Varnish, finish: Satin, barcode: '4000798794071'}
+        '79409': {name: Acrylic Matt Varnish Synthetic Resin-Based, volumeMl: 50, type: Varnish, finish: Matte, barcode: '4000798794095'}
+        '84060': {name: Zapon Varnish, volumeMl: 60, type: Varnish, barcode: '4000798124458'}
         '840150': {name: Zapon Varnish Spray, volumeMl: 150, type: Varnish, container: spray}
         '99400': {name: Coating Varnish for Leaf Metal, volumeMl: 50, type: Varnish, metallic: false}
     - set: Acrylic Matt Paint
@@ -386,12 +386,12 @@ kreul:
     - set: Acrylic Glow-in-the-dark Paint
       url: https://www.c-kreul.de/en/products/colors/crafters/decorating-and-crafting-paints/kreul-acrylic-glow-in-the-dark-paint/kreul-acryl-nachtleuchtfarbe-150-ml/
       paints:
-        '74347': {name: Glow-in-the-dark Paint}
+        '74347': {name: Glow-in-the-dark Paint, barcode: '4000798743475'}
     - set: Chalky Chalk Paint
       url: https://www.c-kreul.de/en/products/colors/crafters/decorating-and-crafting-paints/kreul-chalk-paint/kreul-chalky-kreidefarbe-snow-white-150-ml/
       paints:
-        '75323': {name: Snow White, hex: '#FEFEFE'}
-        '75311': {name: White Cotton, hex: '#FCFDF8'}
+        '75323': {name: Snow White, hex: '#FEFEFE', barcode: '4000798115036'}
+        '75311': {name: White Cotton, hex: '#FCFDF8', barcode: '4000798113605'}
         '75324': {name: Sweet Vanilla, hex: '#FCFAD1'}
         '75312': {name: Cream Cashmere, hex: '#E2E4D7'}
         '75313': {name: Mademoiselle Rosé, hex: '#FCE1EA'}
@@ -409,8 +409,8 @@ kreul:
     - set: Liquid Bronze
       url: https://www.c-kreul.de/en/products/colors/crafters/decorative-and-special-effect-paints/kreul-liquid-bronze/kreul-silber-bronze-50-ml/
       paints:
-        '99461': {name: Silver Bronze, metallic: true}
-        '99462': {name: Gold Bronze, metallic: true}
+        '99461': {name: Silver Bronze, metallic: true, barcode: '4000798124496'}
+        '99462': {name: Gold Bronze, metallic: true, barcode: '4000798124519'}
     - set: Leaf Metal Effect Spray
       url: https://www.c-kreul.de/en/products/colors/crafters/decorative-and-special-effect-paints/kreul-colorspray-metallic/kreul-art-deco-blattmetall-effect-spray-gold-400-ml/
       paints:
@@ -420,11 +420,11 @@ kreul:
       url: https://www.c-kreul.de/en/products/colors/crafters/decorating-and-crafting-paints/kreul-pastes-and-mediums/kreul-magnetgrundierung-250-ml/
       paints:
         '76155': {name: Magnetic Primer, volumeMl: 250, type: Primer, finish: Matte}
-        '49551': {name: Cres Deco Structure Snow, volumeMl: 150, type: Technical}
+        '49551': {name: Cres Deco Structure Snow, volumeMl: 150, type: Technical, barcode: '4000798495510'}
     - set: Acrylic Matt Marker
       url: https://www.c-kreul.de/en/products/colors/crafters/decorating-and-crafting-paints/kreul-acrylic-matt-marker/kreul-acryl-matt-marker-medium-weiss/
       paints:
-        '46231': {name: White, hex: '#F8FAF7'}
+        '46231': {name: White, hex: '#F8FAF7', barcode: '4000798113841'}
         '46232': {name: Yellow, hex: '#FEED01'}
         '46233': {name: Orange, hex: '#F18815'}
         '46234': {name: Red, hex: '#E63112'}
@@ -432,7 +432,7 @@ kreul:
         '46236': {name: Lilac, hex: '#7E5DA4'}
         '46237': {name: Blue, hex: '#0168B3'}
         '46238': {name: Green, hex: '#86BC40'}
-        '46239': {name: Black, hex: '#191816'}
+        '46239': {name: Black, hex: '#191816', barcode: '4000798114008'}
     - set: Acrylic Metallic Marker
       url: https://www.c-kreul.de/en/products/colors/crafters/decorating-and-crafting-paints/kreul-acrylic-metallic-marker/kreul-acryl-metallic-marker-medium-gold/
       paints:
@@ -477,7 +477,7 @@ kreul:
     - set: Chalk Marker
       url: https://www.c-kreul.de/en/products/colors/crafters/decorating-and-crafting-paints/kreul-chalk-marker/kreul-chalky-kreidemarker-medium-snow-white/
       paints:
-        '22711': {name: Snow White, hex: '#FEFEFE'}
+        '22711': {name: Snow White, hex: '#FEFEFE', barcode: '4000798117801'}
     - set: Chalk Marker
       url: https://www.c-kreul.de/fileadmin/Bilddaten/Farben_fuer_Kreative/RGB/Dekorier_Bastelfarben/KREUL_ChalkyKreidemarker/Farbkarten/227_KREUL_ChalkyKreidemarker_Faka_GB_RGB.jpg
       status: suspected-discontinued
@@ -496,17 +496,17 @@ kreul:
     - set: Puffy Paint and Outliner Pen
       url: https://www.c-kreul.de/en/products/colors/crafters/decorative-and-special-effect-paints/kreul-puffy-paint-and-outliner-pen/kreul-pluster-liner-pen-weiss-29-ml/
       paints:
-        '49801': {name: White}
-        '49803': {name: Sun Yellow}
-        '49807': {name: Strawberry}
-        '49808': {name: Ruby Red}
-        '49806': {name: Pink}
-        '49811': {name: Sky Blue}
-        '49812': {name: Blue}
-        '49815': {name: May Green}
-        '49819': {name: Black}
-        '49823': {name: Neon Pink}
-        '49826': {name: Mint}
+        '49801': {name: White, barcode: '4000798498016'}
+        '49803': {name: Sun Yellow, barcode: '4000798498030'}
+        '49807': {name: Strawberry, barcode: '4000798498078'}
+        '49808': {name: Ruby Red, barcode: '4000798498085'}
+        '49806': {name: Pink, barcode: '4000798498061'}
+        '49811': {name: Sky Blue, barcode: '4000798498115'}
+        '49812': {name: Blue, barcode: '4000798498122'}
+        '49815': {name: May Green, barcode: '4000798498153'}
+        '49819': {name: Black, barcode: '4000798498191'}
+        '49823': {name: Neon Pink, barcode: '4000798124021'}
+        '49826': {name: Mint, barcode: '4000798124113'}
     - set: Puffy Paint and Outliner Pen
       url: https://www.c-kreul.de/fileadmin/Bilddaten/Farben_fuer_Kreative/RGB/Verzier_Effektfarben/KREUL_EffectPens/KREUL_PlusterLinerPen/Farbkarten/498_KREUL_PlusterLinerPen_Faka_GB_RGB.jpg
       status: suspected-discontinued
@@ -779,17 +779,17 @@ kreul:
     - set: MUCKI Finger Paint
       url: https://www.c-kreul.de/en/products/colors/kids/2/mucki-finger-paint/mucki-fingerfarbe-weiss-150-ml/
       paints:
-        '23101': {name: White, hex: '#F8F9F4'}
-        '23102': {name: Yellow, hex: '#FFED24'}
-        '23103': {name: Orange, hex: '#ED7320'}
-        '23105': {name: Red, hex: '#E8454A'}
-        '23106': {name: Pink, hex: '#E8388D'}
-        '23107': {name: Violet, hex: '#563079'}
-        '23113': {name: Light Blue, hex: '#94D6F8'}
-        '23108': {name: Blue, hex: '#0186C7'}
-        '23110': {name: Green, hex: '#09A55B'}
-        '23111': {name: Brown, hex: '#6E3D2C'}
-        '23112': {name: Black, hex: '#242424'}
+        '23101': {name: White, hex: '#F8F9F4', barcode: '4000798031015'}
+        '23102': {name: Yellow, hex: '#FFED24', barcode: '4000798031022'}
+        '23103': {name: Orange, hex: '#ED7320', barcode: '4000798031039'}
+        '23105': {name: Red, hex: '#E8454A', barcode: '4000798031053'}
+        '23106': {name: Pink, hex: '#E8388D', barcode: '4000798031060'}
+        '23107': {name: Violet, hex: '#563079', barcode: '4000798031077'}
+        '23113': {name: Light Blue, hex: '#94D6F8', barcode: '4000798231132'}
+        '23108': {name: Blue, hex: '#0186C7', barcode: '4000798031084'}
+        '23110': {name: Green, hex: '#09A55B', barcode: '4000798031107'}
+        '23111': {name: Brown, hex: '#6E3D2C', barcode: '4000798031114'}
+        '23112': {name: Black, hex: '#242424', barcode: '4000798031121'}
     - set: MUCKI Gleaming Finger Paint
       url: https://www.c-kreul.de/en/products/colors/kids/2/mucki-gleaming-finger-paint/mucki-funkel-fingerfarbe-goldschatz-150-ml/
       paints:

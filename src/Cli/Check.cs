@@ -32,7 +32,7 @@ public static class Check
     private static readonly Rule[] MustHold =
     [
         Words.AreKnown, SourceRules.CanBeRead, SourceRules.HaveAJob, SourceRules.HaveNoUnreadBarcodes, BarcodeRules.CanBeScanned, BarcodeRules.StandUnderTheirOwnCode, ProductRules.AreNoTestArticles,
-        PaintRules.HaveReadableCharts, PaintRules.ShareNoBarcode, PaintRules.LeadOnFromRetiredIds, PaintRules.AreNotLeftBehindByARename,
+        PaintRules.HaveReadableCharts, PaintRules.ShareNoBarcode, PaintRules.HaveTheBarcodesThatPagesConfirm, PaintRules.LeadOnFromRetiredIds, PaintRules.AreNotLeftBehindByARename,
     ];
 
     /// <summary>Broken, something that a person wrote does nothing.</summary>

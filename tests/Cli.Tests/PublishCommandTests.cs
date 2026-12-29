@@ -46,6 +46,32 @@ public sealed class PublishCommandTests : IDisposable
         Assert.Equal("""[{"paintId":"acme/red","ref":"A1"}]""", set.GetProperty("members").GetRawText());
     }
 
+    [Theory]
+    [InlineData("paints/confirmed-barcodes.yaml", "[{title: A page, url: https://a, read: '2026-01-05', barcodes: ['9900000000042']}]\n")]
+    [InlineData("paints/lists/acme.yaml", "acme: {source: list, lists: [], ranges: [{set: Base, paints: {A1: {name: Red, barcode: '9900000000042'}}}]}\n")]
+    [InlineData("catalog/products/iron.yaml", null)]
+    [InlineData("paints/harvest/acme.yaml", "acme: {enrich: {Red|Base: {ean: '9900000000042'}}}\n")]
+    [InlineData("paints/stores/acme.yaml", "acme: {stores: {}, items: [{sku: A1, ean: '9900000000042', name: Red, url: https://a, store: shop}]}\n")]
+    [InlineData("paints/overrides.yaml", "acme: {Red|Base: {ean: '9900000000042'}}\n")]
+    public void A_barcode_made_of_the_makers_number_is_called_so_until_a_file_states_it(string file, string? text)
+    {
+        string? Calculated()
+        {
+            var (code, said) = repository.Warhub("publish --out @dist");
+            if (code != 0) Assert.Fail(said);
+            var paint = JsonDocument.Parse(repository.Read("../dist/paints/by-brand/acme.json")!).RootElement.GetProperty("paints")[0];
+            Assert.Equal("9900000000042", paint.GetProperty("ean").GetString());
+            return paint.TryGetProperty("calculatedEans", out var calculated) ? calculated.GetRawText() : null;
+        }
+
+        repository.Change("paints/makers/acme.yaml", "maker: iron", "maker: iron, barcodeBlock: '9900000'");
+        repository.Change("paints/brands/acme.yaml", "productCode: A1\n", "productCode: A1\n    ean: '9900000000042'\n");
+        Assert.Equal("""["9900000000042"]""", Calculated());
+        if (text is null) repository.Change(file, SmallCatalog.PaintBarcode, "9900000000042");
+        else repository.Write(file, text);
+        Assert.Null(Calculated());
+    }
+
     [Fact]
     public void A_game_or_a_brand_that_is_gone_leaves_no_file_behind()
     {

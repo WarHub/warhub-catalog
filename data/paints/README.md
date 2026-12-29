@@ -21,6 +21,7 @@ People write these:
 | `standards.yaml` | the colours of the standards (FS 595, RAL …) whose numbers makers put into the names of paints |
 | `charts/` | charts that their maker has taken from its site, unchanged. They are the maker's work, kept as the source of what we say from them; `swatch-sources.yaml` says where each is from, and `overrides.yaml` for the two that no program reads |
 | `store-sources.yaml` | the shops from which barcodes are read, for brands whose maker states none, the most trusted shop first |
+| `confirmed-barcodes.yaml` | barcodes that we make of the maker's number and that a page states too, by page |
 
 Commands write these. Do not edit them:
 
@@ -78,6 +79,8 @@ Commands write these. Do not edit them:
   agree on name and range), `community` (two hobbyists who agree on code and name, and neither copied the other: each has
   errors of its own, or used the pot) or `unconfirmed` (one hobby list alone, or two that may have one origin). It goes
   when the maker names it.
+- A barcode that was made of the code and that no source states is published under `calculatedEans` as well. No file here
+  has that field: `warhub publish` finds it.
 - A paint never leaves its file because it is no longer sold. Only `retract` in `overrides.yaml` takes one
   out.
 
@@ -97,7 +100,7 @@ maker's own shop or printed list has are added. What is missing in one place is 
 | type, finish, role | the maker; else the paint's name and its range in the maker's file |
 | effects | what the paint's name, its range and the maker's file say of it; `effects` under `names` in the maker's file replaces all of that |
 | opacity | the maker; else `transparent` for a wash, shade, ink, glaze, contrast or clear paint. Of others it is absent, because nobody stated it |
-| barcode | the paint's code, where the maker's file has a `barcodeBlock` (Vallejo, AMMO and Reaper make their barcodes of their codes); else the maker's shop; else other shops, by the maker's code; for some brands the product with the same code |
+| barcode | the paint's code, where the maker's file has a `barcodeBlock` and `barcodeCodes` fits the code (Vallejo and AMMO make their barcodes of their codes); else the maker's shop; else other shops, by the maker's code; for some brands the product with the same code |
 | status | the maker's list or shop: `discontinued` when it says that the paint was withdrawn or replaced, `suspected-discontinued` when it no longer has it. A paint that its sources have not named in three runs of `warhub paints` is suspected too. All others are `current`, and a suspected one is again when it comes back |
 
 What a person writes into `overrides.yaml` wins over all of these.

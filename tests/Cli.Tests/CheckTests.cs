@@ -147,6 +147,15 @@ public sealed class CheckTests : IDisposable
     }
 
     [Fact]
+    public void A_page_confirms_only_a_barcode_that_a_paint_has()
+    {
+        repository.Write(PaintDecisions, $"acme: {{Red|Base: {{ean: '{SmallCatalog.OtherBarcode}'}}}}\n");
+        Assert.Equal(0, repository.Warhub("paints").Code);
+        repository.Write("paints/confirmed-barcodes.yaml", $"- {{title: A page, url: https://a, read: 2026-12-29, barcodes: ['{SmallCatalog.OtherBarcode}', '9900000000042']}}\n");
+        Assert.Equal("data/paints/confirmed-barcodes.yaml: no paint has the barcode 9900000000042", Assert.Single(Report().Problems).ToString());
+    }
+
+    [Fact]
     public void Two_paints_share_a_barcode_only_under_one_code()
     {
         repository.Write(List, repository.Read(List) + "|Blue|A2|Base|0|0|255|`#0000FF`|\n");
