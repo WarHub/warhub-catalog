@@ -60,7 +60,7 @@ public static class SwatchRun
                 return Task.CompletedTask;
             case GwTiles tiles:
                 return TileColours.Read(brand, tiles, refetch, stop);
-            case not PdfChart { Copy: not null } when brand.Downloads.AreOff:
+            case var _ when ChartColours.CopyOf(chart) is null && brand.Downloads.AreOff:
                 brand.Log($"/{chart.Id}: left out, because it needs the network");
                 return Task.CompletedTask;
             case ItemImage pictures:

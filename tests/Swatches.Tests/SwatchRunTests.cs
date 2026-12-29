@@ -302,11 +302,13 @@ public sealed class SwatchRunTests : IDisposable
         Assert.Empty(shop.Asked);
     }
 
-    [Fact]
-    public async Task A_chart_that_we_keep_is_read_without_asking_the_site()
+    [Theory]
+    [InlineData("codePattern: 'A\\d', sample: {dx: -30, dy: 0, width: 20, height: 20}")]
+    [InlineData("type: grid-image, page: 0, grid: {cellWidth: 60, cellHeight: 20}, places: {A1: {x: 20, y: 20}}, sample: {x0: 0.05, y0: 0.1, x1: 0.25, y1: 0.9}")]
+    public async Task A_chart_that_we_keep_is_read_without_asking_the_site(string chart)
     {
         shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "")}");
-        Charts($"{{id: sheet, url: '{Chart}', copy: sheet.pdf, codePattern: 'A\\d', sample: {{dx: -30, dy: 0, width: 20, height: 20}}}}");
+        Charts($"{{id: sheet, url: '{Chart}', copy: sheet.pdf, {chart}}}");
         Assert.Equal("data/paints/charts/sheet.pdf: the file is missing", (await Assert.ThrowsAsync<DataException>(() => shop.Run())).Message);
 
         shop.Write("paints/charts/sheet.pdf", new TestPdf().Page().Box(Red, 20, 20, 20, 20).Text("A1", 50, 20).ToBytes());
