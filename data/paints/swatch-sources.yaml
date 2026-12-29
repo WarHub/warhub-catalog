@@ -4807,7 +4807,37 @@ jacquard:
       urlPrefix: https://cdn.shopify.com/
       region: { x0: 0.04, y0: 0.1, x1: 0.45, y1: 0.62 }
       rejectBackdrop: false
-    # The fields of the page of the powders. The Duo and Interference ones have two colours each, and wait for a reading of both.
+    # The page of the powders. An Interference one is drawn as a pattern: pale over the light ground, and in its hue where the ground
+    # is dark. The two places are inside the dark part, of the violet and of the others. That is the ground, and no shift.
+    - id: pearl-ex-interference
+      type: item-image
+      set: Pearl Ex Powdered Pigments
+      urlTemplate: '{name}'
+      regions: [{ x0: 0.481, y0: 0.123, x1: 0.519, y1: 0.288 }, { x0: 0.433, y0: 0.658, x1: 0.461, y1: 0.712 }]
+      maxSpread: 15
+      rejectBackdrop: false
+      spellings:
+        Interference Blue: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1658266207583-JYHEQZXOICD8PWRJOGAV/JA_JPX671_interferblue_Light_Dark+copy.jpg
+        Interference Gold: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1658265644512-SY4C2YLQ0Q1FUCWFCNQ2/JA_JPX674_interfergold_Light_Dark+copy.jpg
+        Interference Green: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1658266066400-LM7OWPAS2U6BAULM2A7T/JA_JPX672_interfergreen_Light_Dark+copy.jpg
+        Interference Red: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1658266329327-0J94GUQH0NSDS61DOOY7/JA_JPX670_interferred_Light_Dark+copy.jpg
+        Interference Violet: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1658265777527-7RMAAOQ76E4UQXW3IG6M/JA_JPX673_interferviolet_Light_Dark+copy.jpg
+    # A Duo one over a light ground on the left and over a dark one on the right: the right half, as for the Interference ones.
+    - id: pearl-ex-duo
+      type: item-image
+      set: Pearl Ex Powdered Pigments
+      urlTemplate: '{name}'
+      region: { x0: 0.55, y0: 0.1, x1: 0.95, y1: 0.9 }
+      maxSpread: 90
+      rejectBackdrop: false
+      spellings:
+        Duo Aqua-Blue: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1591236730149-0361IDWN2X4BIYZJJOLZ/JA_JPX695_Duo-Aqua-Blue.jpg
+        Duo Blue-Green: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527029000562-5EZACXF8GH9ZCUIU4OCF/JA_JPX681_duobluegreen_light-drk.jpg
+        Duo Blue-Purple: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1591236731126-A3XATP6B3J71RQAIL4Z7/JA_JPX696_Duo-Blue-Purple.jpg
+        Duo Green-Yellow: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1591236730202-XFVC9UYJ71E33GSSTR5B/JA_JPX682_Duo-Green-Yellow.jpg
+        Duo Red-Blue: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527028999861-YT9384HS51459Z5NSXKW/JA_JPX680_duoredblue_light-drk.jpg
+        Duo Violet-Brass: https://images.squarespace-cdn.com/content/v1/5ac4eb022971149bb6d709d3/1527029009151-CBS43OA5OQZ1JGRQGWGQ/JA_JPX693_duovioletbrass_light-drk.jpg
+    # The others are even fields.
     - id: pearl-ex
       type: item-image
       set: Pearl Ex Powdered Pigments
