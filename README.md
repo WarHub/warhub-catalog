@@ -127,7 +127,7 @@ Such a trial does everything but push and release: it uploads what it would have
 | `data/evidence/` | what each source said when it was last read. In `observations.jsonl` the first line says when that was and how many rows the last full reading brought, and each other line is one item; a row that was not in the last reading has a `lastSeen` of its own |
 | `data/snapshots/` | an extract of Games Workshop's trade files, because their old versions vanish from the web |
 | `data/catalog/sources/` | the sources: address, reader, pace, schedule |
-| `data/catalog/taxonomy/`, `mappings/` | makers, games, armies and categories, and what the shops call them |
+| `data/catalog/taxonomy/`, `mappings/` | makers, games, armies, languages and categories, and what the shops call them |
 | `data/catalog/*.yaml` | what people decided about products |
 | `data/catalog/products/` | the products, a file per maker, or several for a big one. What follows from another file is left out: the settings of a product's game are in `taxonomy/`, the shop's text is in the evidence |
 | `data/paints/` | the paint half, with a [README](data/paints/README.md) of its own |

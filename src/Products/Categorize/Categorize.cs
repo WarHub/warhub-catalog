@@ -26,7 +26,7 @@ public static class Categorize
         // Settled before and after: a novel whose game was guessed keeps the setting of that game when a maker's code takes the game away.
         var subjects = products.AsParallel().AsOrdered().Select(membership.Settle)
             .Select(product => new Subject(product, asked[product.Id].Rows, asked[product.Id].Tables, TableReading.Of(product, taxonomy))).ToList();
-        var result = subjects.AsParallel().AsOrdered().Select(subject =>
+        IReadOnlyList<Product> result = subjects.AsParallel().AsOrdered().Select(subject =>
         {
             // The order matters: the category decides whether there is a role and a size, the games whether an army and a setting.
             var product = kinds.Category(subject.Found, subject);
@@ -39,6 +39,7 @@ public static class Categorize
             product = Places.Nowhere(product, subject);
             return membership.Settle(product);
         }).ToList();
+        result = Editions.Link(result, taxonomy, decided);
         var readings = asked.Values.SelectMany(entity => entity.Tables).Concat(subjects.Select(subject => subject.MakersTable).OfType<TableReading>());
         return (result, Report(result, subjects, DeadClauses(taxonomy, readings)));
     }

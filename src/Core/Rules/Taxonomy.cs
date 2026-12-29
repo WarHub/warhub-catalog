@@ -14,6 +14,8 @@ public sealed class Taxonomy(IReadOnlyDictionary<string, Maker> makers)
     public IReadOnlyDictionary<string, string> Settings { get; init; } = ReadOnlyDictionary<string, string>.Empty;
     /// <summary>By slug, the label.</summary>
     public IReadOnlyDictionary<string, string> Factions { get; init; } = ReadOnlyDictionary<string, string>.Empty;
+    /// <summary>By slug.</summary>
+    public IReadOnlyDictionary<string, Language> Languages { get; init; } = ReadOnlyDictionary<string, Language>.Empty;
     public CategoriesFile Words { get; init; } = new() { SchemaVersion = 1, Categories = [], Packaging = [], Roles = [] };
     public Lexicon Lexicon { get; init; } = new("", []);
     /// <summary>By the source or maker they are about.</summary>

@@ -101,6 +101,10 @@ public sealed record PublishedCatalog
         LastListed = product.LastListed,
         WithdrawnDate = product.WithdrawnDate,
         PriceDate = product.PriceDate,
+        ShortCode = product.ShortCode,
+        Range = product.Range,
+        Language = product.Language,
+        VariantOf = product.VariantOf,
     };
 
     private static PublishedPaint Publish(Paint paint, string brand, IEnumerable<Equivalent> lookalikes, Barcodes barcodes) => new()

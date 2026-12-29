@@ -46,6 +46,8 @@ public enum Witness
     Dropped,
     /// <summary>It is known from archived pages alone.</summary>
     Archive,
+    /// <summary>It is in the maker's list, and the edition it is a variant of is on sale.</summary>
+    Edition,
     /// <summary>It is in a list of what exists, and nobody is known to sell it. Or a person saw it on a site that no source reads.</summary>
     Unverified,
 }

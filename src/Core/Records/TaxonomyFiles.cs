@@ -23,15 +23,24 @@ public sealed record Maker : IJsonOnDeserialized
     public IReadOnlyList<string> Gs1Prefixes { get; init; } = [];
     /// <summary>The barcodes that the maker gives out in rising order.</summary>
     public string? BarcodesRise { get; init; }
+    /// <summary>By the first digits of a code, which edition it is. The digits after them are the same for all editions of a product.</summary>
+    public IReadOnlyDictionary<string, Edition> Editions { get; init; } = ReadOnlyDictionary<string, Edition>.Empty;
+    /// <summary>A pattern for the codes of which that is not true: each edition was numbered by itself.</summary>
+    public string? NumberedApart { get; init; }
     /// <summary>Other names under which shops list it.</summary>
     public required IReadOnlyList<string> VendorNames { get; init; }
 
     void IJsonOnDeserialized.OnDeserialized()
     {
-        foreach (var pattern in (string?[])[CodePattern, PackCode, ShortCode, BarcodesRise]) DataPattern.Check(pattern);
+        foreach (var pattern in (string?[])[CodePattern, PackCode, ShortCode, BarcodesRise, NumberedApart]) DataPattern.Check(pattern);
         foreach (var rewrite in CodeRewrite) DataPattern.Check(rewrite.Match, rewrite.Replace);
     }
 }
+
+/// <summary>One edition of a maker's products.</summary>
+/// <param name="Language">Null: it is for more than one, or needs none.</param>
+/// <param name="Of">The first digits of the edition that it is a variant of.</param>
+public sealed record Edition(string? Language = null, string? Of = null);
 
 /// <summary>One way to write a code that means another.</summary>
 public sealed record CodeRewrite(string Match, string Replace, string Reason);
@@ -54,6 +63,13 @@ public sealed record Term(string Slug, string Label);
 
 /// <summary><c>catalog/taxonomy/settings.yaml</c>.</summary>
 public sealed record SettingsFile(IReadOnlyList<Term> Settings);
+
+/// <summary><c>catalog/taxonomy/languages.yaml</c>.</summary>
+public sealed record LanguagesFile(IReadOnlyList<Language> Languages);
+
+/// <param name="Slug">The two letters of ISO 639-1.</param>
+/// <param name="Words">What makers and shops call it in a product's name.</param>
+public sealed record Language(string Slug, string Label, IReadOnlyList<string> Words);
 
 /// <summary><c>catalog/taxonomy/factions.yaml</c>.</summary>
 public sealed record FactionsFile(IReadOnlyList<Term> Factions);

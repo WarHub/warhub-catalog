@@ -4,6 +4,7 @@ strategy: shopify
 baseUrl: https://steamforged.com
 scope:
   currency: usd
+range: {hint: vendor, not: [Steamforged Games]}
 schedule: {group: A2, budget: 1000}
 politeness:
   rps: 0.5

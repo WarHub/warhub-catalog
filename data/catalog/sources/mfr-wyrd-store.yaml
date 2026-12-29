@@ -5,6 +5,60 @@ strategy: shopify
 baseUrl: https://giveusyourmoneypleasethankyou-wyrd.com
 scope:
   currency: usd
+# A shelf is named for the game and the kind of box, `Malifaux Core Box`. Those named only for the kind are no range.
+range:
+  hint: productType
+  onlyNamed: true
+  names:
+    Malifaux Classics: Malifaux Classics
+    Malifaux Vintage Edition: Malifaux Vintage Edition
+    Malifaux Rotten Harvest: Malifaux Rotten Harvest
+    Malifaux Rotten Harvest Limited Edition: Malifaux Rotten Harvest
+    Wyrdscapes Terrain: Wyrdscapes
+    Malifaux Miniatures: Malifaux
+    Malifaux Limited Edition: Malifaux
+    Malifaux Core Box: Malifaux
+    Malifaux Faction Book: Malifaux
+    Malifaux Fate Deck: Malifaux
+    Malifaux Keyword Box: Malifaux
+    Malifaux Iconic Box: Malifaux
+    Malifaux Faction Pack: Malifaux
+    Malifaux Versatile Box: Malifaux
+    Malifaux Starter Box: Malifaux
+    Malifaux Apparel: Malifaux
+    Malifaux Dice Set: Malifaux
+    Malifaux Rules Manual: Malifaux
+    Malifaux Book: Malifaux
+    Malifaux Terrain: Malifaux
+    The Other Side Unit Box: The Other Side
+    The Other Side Character Box: The Other Side
+    The Other Side Bases & Accessories: The Other Side
+    The Other Side Fate Deck: The Other Side
+    The Other Side Titan Box: The Other Side
+    The Other Side Allegiance Box: The Other Side
+    The Other Side Patch: The Other Side
+    The Other Side Apparel: The Other Side
+    The Other Side Limited Edition: The Other Side
+    The Other Side Rulebook: The Other Side
+    The Other Side Miniatures: The Other Side
+    The Other Side Starter Box: The Other Side
+    The Other Side Expansion Book: The Other Side
+    Vagrantsong Apparel: Vagrantsong
+    Vagrantsong Accessory: Vagrantsong
+    Vagrantsong Scenario Expansion: Vagrantsong
+    Vagrantsong Plush: Vagrantsong
+    Vagrantsong Miniatures: Vagrantsong
+    Vagrantsong Expansion: Vagrantsong
+    Vagrantsong Board Game: Vagrantsong
+    Vagrantsong Iconic: Vagrantsong
+    Vagrantsong Rulebook: Vagrantsong
+    Through the Breach Penny Dreadful: Through the Breach
+    Through the Breach Expansion Book: Through the Breach
+    Through the Breach Miniatures: Through the Breach
+    Through the Breach Core Rulebook: Through the Breach
+    Through the Breach Spell Deck: Through the Breach
+    Evil Baby Orphanage Fate Deck: Evil Baby Orphanage
+    Evil Baby Orphanage Book: Evil Baby Orphanage
 schedule: {group: A2, budget: 1000}
 politeness:
   rps: 0.5

@@ -9,6 +9,74 @@ scope:
   # The name begins with Perry's number (`BH 90 Napoleonic British Light Dragoons`). The shop's own `sku` is a
   # stock number that Perry prints nowhere else.
   skuInName: '[A-Za-z]{1,4} ?\d+(?:[A-Z](?![a-z]))?|SAM-mon-\d'
+# Perry files most of its figures under the army alone, `french`. The war is what they are a range of.
+range:
+  hint: categories
+  onlyNamed: true
+  names:
+    war-of-the-triple-alliance: War of the Triple Alliance
+    american-war-of-independence: American War of Independence
+    american-war-of-independence-army-deals-2: American War of Independence
+    american-civil-war: American Civil War
+    american-civil-war-army-deals-2: American Civil War
+    acw-pre-painted: American Civil War
+    british-intervention-force: British Intervention Force
+    franco-prussian-war-1870-71: Franco-Prussian War
+    french-franco-prussian-war-1870-71: Franco-Prussian War
+    prussians-franco-prussian-war-1870-71: Franco-Prussian War
+    british-sudan: Sudan
+    madhist: Sudan
+    mafeking: Mafeking
+    british-cape-wars: Cape Wars
+    cape-warriors: Cape Wars
+    victorias-little-wars: Victoria's Little Wars
+    isabelino: First Carlist War
+    carlists: First Carlist War
+    french-revolution: French Revolution
+    vendeens-chouans: French Revolution
+    austrian-army-of-the-revolutionary-war: French Revolution
+    french-in-egypt: Napoleonic Wars
+    ottoman-army: Napoleonic Wars
+    french: Napoleonic Wars
+    british: Napoleonic Wars
+    peninsular: Napoleonic Wars
+    russian: Napoleonic Wars
+    spanish: Napoleonic Wars
+    austrian: Napoleonic Wars
+    prussian: Napoleonic Wars
+    danish-norwegian-army: Napoleonic Wars
+    confederation-of-the-rhine: Napoleonic Wars
+    '1806-prussian': Napoleonic Wars
+    bavarian: Napoleonic Wars
+    dutch-belgians: Napoleonic Wars
+    '1806-09-saxon-army': Napoleonic Wars
+    brunswick: Napoleonic Wars
+    portuguese: Napoleonic Wars
+    nassau: Napoleonic Wars
+    duchy-of-warsaw: Napoleonic Wars
+    swedish: Napoleonic Wars
+    kingdom-of-holland: Napoleonic Wars
+    napoleonic-army-deals: Napoleonic Wars
+    napoleonic-extras: Napoleonic Wars
+    blitzkrieg-vehicles: World War II
+    british-world-war-2: World War II
+    french-world-war-2: World War II
+    german: World War II
+    italian: World War II
+    united-states: World War II
+    samurai: Samurai
+    korean: Koreans
+    war-of-the-roses: Wars of the Roses
+    wars-of-the-roses: Wars of the Roses
+    agincourt: Agincourt
+    european-armies: European Armies
+    crusaders: Crusades
+    muslim: Crusades
+    english-civil-war-english-civil-war: English Civil War
+    scots: English Civil War
+    border-reivers: Border Reivers
+    travelbattle-metal: TravelBattle
+    travelbattle-lace-wars: TravelBattle
 politeness:
   # robots.txt asks for 180 seconds between requests, so a run is 33 requests in 100 minutes. By hand, not in a
   # nightly group.

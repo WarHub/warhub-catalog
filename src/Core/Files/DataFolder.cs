@@ -173,8 +173,14 @@ public sealed class DataFolder(string root)
             .. from file in armies from army in file.Value.Tree.Slugs.Distinct(StringComparer.Ordinal) where !factions.ContainsKey(army)
                select Fault($"{Folder}/armies/{file.Key}.yaml", $"factions.yaml has no '{army}'"),
         ]);
-        return new(BySlug(MakersFile, Read<MakersFile>(MakersFile).Manufacturers, maker => maker.Slug))
+        var makers = BySlug(MakersFile, Read<MakersFile>(MakersFile).Manufacturers, maker => maker.Slug);
+        var languages = BySlug($"{Folder}/languages.yaml", Read<LanguagesFile>($"{Folder}/languages.yaml").Languages, language => language.Slug);
+        DataException.ThrowIfAny([.. from maker in makers.Values from edition in maker.Editions
+            where edition.Value is { Language: { } language } && !languages.ContainsKey(language) || edition.Value is { Of: { } of } && !maker.Editions.ContainsKey(of)
+            select Fault(MakersFile, $"{maker.Slug}: edition {edition.Key} names a language that languages.yaml has not, or an edition that is none")]);
+        return new(makers)
         {
+            Languages = languages,
             Games = games,
             Settings = settings.ToDictionary(setting => setting.Key, setting => setting.Value.Label, StringComparer.Ordinal),
             Factions = factions.ToDictionary(army => army.Key, army => army.Value.Label, StringComparer.Ordinal),

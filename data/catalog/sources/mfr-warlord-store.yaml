@@ -9,6 +9,13 @@ makerByVendor:
   ITALERI: warlord-games
 scope:
   currency: gbp
+# The others say what a thing is made of, or that it is a book, a paint or a gift.
+range:
+  hint: productType
+  not:
+    [Loose Metal, Terrain, Box - Metal, Loose R+M, No Discount Codes, Box - Plastic, Box - R+M, Box - P+M, Loose plastic, Dice, Bundle, Decals, blister - resin/metal, Hobby, Loose - R+M, Basing, Loose Resin,
+     Accessory, Digital, Free, Bases, Plastic Sprues, Loose - Metal, Loyalty, Starter Set, Blister - Resin, Book, Loose Plastic, bundle, Paint set, Box - Plastic/Resin/Metal, Gaming mat, Archive, ARCHIVE, Flag,
+     Brushes, pins, Exclude, Bunde, Blister - Plastic, Ticket, decals, loose P+M+R, Rules & Books, Blister - wood, lights, Hobby Set, plastic/metal/resin, Decal, Gift Card, Paint Pot, Napoleonic Wars 1789-1815]
 # 2000 pages at two seconds each and the listing fit into the two hours of a job; 3000 did not.
 schedule: {group: A1, budget: 2000}
 politeness:

@@ -37,6 +37,10 @@
         },
         "supersedes": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
         "supersededBy": { "type": "string" },
+        "variantOf": { "type": "string", "description": "The id of the same product in English, or for the rest of the world. This one is another edition of it: another language, or another market." },
+        "language": { "type": "string", "pattern": "^[a-z]{2}$", "description": "Two letters of ISO 639-1. Left out where no one language is known, as for most miniatures." },
+        "range": { "type": "string", "description": "The maker's own range, in the maker's words (`Napoleonic Wars`, `Bolt Action`). Left out where the maker's shop names none, and for Games Workshop, whose ranges are its games and armies." },
+        "shortCode": { "type": "string", "description": "The maker's second, shorter number, printed on Games Workshop's boxes (`48-07`). Several products may have the same." },
         "bundleOf": {
           "type": "string",
           "description": "The id of the product this web bundle contains -- a maker's 'with special miniature' listing that quotes the contained product's barcode. Omitted for everything else."
@@ -74,8 +78,8 @@
         },
         "statusBasis": {
           "type": "string",
-          "enum": ["override", "maker", "retailer", "dropped", "archive", "unverified"],
-          "description": "Who tells the status. `maker`: the maker sells it, or says that it does not any more. `retailer`: a shop sells it, and the maker's own does not say. `dropped`: the maker, or everybody who had it, no longer lists it. `archive`: known from archived pages alone. `unverified`: in a list of what exists, and nobody is known to sell it; or, for what is `current`, seen on a site that we do not read again. `override`: decided by a person."
+          "enum": ["override", "maker", "retailer", "dropped", "archive", "edition", "unverified"],
+          "description": "Who tells the status. `maker`: the maker sells it, or says that it does not any more. `retailer`: a shop sells it, and the maker's own does not say. `dropped`: the maker, or everybody who had it, no longer lists it. `archive`: known from archived pages alone. `edition`: in the maker's list, and the edition named in `variantOf` is on sale. `unverified`: in a list of what exists, and nobody is known to sell it; or, for what is `current`, seen on a site that we do not read again. `override`: decided by a person."
         },
         "releaseDate": { "type": "string", "format": "date", "description": "The day it came out, as the maker states it. It can be in the future." },
         "firstListed": { "type": "string", "format": "date", "description": "Where the release date is not known: the first day on which someone is known to have listed it. It came out a few weeks later at most, or any time before." },

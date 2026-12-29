@@ -15,6 +15,7 @@ internal static class SmallCatalog
         ["catalog/taxonomy/manufacturers.yaml"] = "manufacturers: [{slug: iron, name: Iron, codePattern: '[0-9]{4}', vendorNames: [Iron]}, {slug: games-workshop, name: Games Workshop, codePattern: '[0-9]{11}', vendorNames: []}]\n",
         ["catalog/taxonomy/settings.yaml"] = "settings: [{slug: space, label: Space}]\n",
         ["catalog/taxonomy/game-systems.yaml"] = "gameSystems: [{slug: void, label: Void, setting: space}]\n",
+        ["catalog/taxonomy/languages.yaml"] = "languages: [{slug: en, label: English, words: [English]}]\n",
         ["catalog/taxonomy/factions.yaml"] = "factions: [{slug: orks, label: Orks}]\n",
         ["catalog/taxonomy/categories.yaml"] = "{schemaVersion: 1, categories: [{slug: book, label: Book, status: current, definition: x}, {slug: paint, label: Paint, status: current, definition: x}], packaging: [], roles: ["
             + string.Join(", ", Enum.GetValues<Role>().Select(role => $"{{slug: {Core.Json.WordOf(role)}, label: x, status: current, definition: x}}")) + "]}\n",

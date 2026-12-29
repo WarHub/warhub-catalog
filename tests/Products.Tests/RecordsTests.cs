@@ -255,6 +255,31 @@ public class RecordsTests
         Assert.Equal(("iron/IW-001", Ean(1), EanConfidence.Confirmed), (small.Product.Id, small.Product.Ean, small.Product.EanConfidence));
     }
 
+    [Theory]
+    [InlineData("{hint: shelves}", "[Old Wars, New]", "Old Wars")]
+    [InlineData("{hint: shelves, not: [New], names: {Old Wars: The Old Wars}}", "[New, Old Wars]", "The Old Wars")]
+    [InlineData("{hint: shelves, onlyNamed: true, names: {b: Second, a: First}}", "[a, b, c]", "Second")] // the order is that of the names
+    [InlineData("{hint: shelves, onlyNamed: true, names: {b: Second}}", "[a]", null)]
+    [InlineData("{hint: line}", "[a]", null)]
+    public void The_range_is_the_shelf_of_the_makers_own_shop(string rule, string shelves, string? range)
+    {
+        var small = new Small { Rows = [Row("maker:1", "Knight", "IW-001", hints: $"{{shelves: {shelves}}}"), Row("shop:1", "Knight", "IW-001", hints: "{shelves: [Sale]}")] };
+        small.Sources["maker"] = small.Sources["maker"] with { Range = Yaml.Parse<RangeRule>(rule, "rule") };
+        small.Sources["shop"] = small.Sources["shop"] with { Range = Yaml.Parse<RangeRule>("{hint: shelves}", "rule") };
+        Assert.Equal(range, small.Product.Range);
+    }
+
+    [Fact]
+    public void The_short_number_is_the_makers_or_the_one_in_a_shops_title()
+    {
+        var small = new Small
+        {
+            Iron = @"shortCode: '\d{2}-\d{2}'",
+            Rows = [Row("maker:1", "Knight", "IW-001", hints: "{sscCode: 12-34}"), Row("shop:1", "Knight 99-99", "IW-001"), Row("shop:2", "Squire (56-78)", "IW-002"), Row("shop:3", "Page", "IW-003")],
+        };
+        Assert.Equal("12-34 56-78 ", string.Join(' ', small.Products.Select(product => product.ShortCode)));
+    }
+
     [Fact]
     public void Where_people_took_the_code_away_none_speaks_against_a_barcode()
     {

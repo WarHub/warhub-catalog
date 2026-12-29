@@ -18,6 +18,32 @@ scope:
     - {as: hobby, type: hobby}
   # JoyToy's figures and Vallejo's tools, which it resells, and a code for playing online.
   notOurs: '^(JT|VA)\d|^T0003$'
+range:
+  hint: shelf
+  onlyNamed: true
+  names:
+    'wargames > infinity > miniatures': Infinity
+    'infinity > wargame > miniatures': Infinity
+    'wargames > infinity > accesories': Infinity
+    'infinity > wargame > accesories': Infinity
+    'infinity > wargame > essentials': Infinity
+    'infinity > wargame > packs': Infinity
+    'wargames > infinity > packs': Infinity
+    'wargames > infinity > books': Infinity
+    'organized-play > infinity': Infinity
+    'infinity > wargame > organized-play': Infinity
+    'infinity > hexadome > core': 'Infinity: Hexadome'
+    'infinity > hexadome > expansions': 'Infinity: Hexadome'
+    'boardgames > hexadome > accesories': 'Infinity: Hexadome'
+    'boardgames > hexadome > organized-play': 'Infinity: Hexadome'
+    'infinity > rem-racers': 'Infinity: REM Racers'
+    'boardgames > aristeia > accesories': Aristeia!
+    'warcrow > wargame > miniatures': Warcrow
+    'warcrow > wargame > accesories': Warcrow
+    'warcrow > wargame > packs': Warcrow
+    'warcrow > wargame > organized-play': Warcrow
+    'warcrow > adventures > core': Warcrow Adventures
+    'warcrow > adventures > expansions': Warcrow Adventures
 schedule: {group: B}
 politeness:
   rps: 0.5

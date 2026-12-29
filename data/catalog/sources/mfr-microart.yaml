@@ -7,6 +7,10 @@ scope:
   manufacturer: Micro Art Studio
   # The front shelf, which holds every product. The shop prices in złoty, which the catalog has no field for.
   shelf: /en/2-strona-glowna
+range:
+  hint: categories
+  not: [Accessories, Round Bases, Square Bases, HDF laser cut Bases, RESIN BASES, Basing Kits, Busts, Scatter Terrain, Premium Painted, WYPRZEDAŻ, Warhammer 40k Compatible, Kill Team Compatible, Unaffiliated, Terrain pieces, Starter, Zestawy do WW2]
+  names: {INFINITY: Infinity, WOLSUNG: Wolsung, Triad: Triad of Lotus Dragon, District 5 Set: District 5, Kokkyo-3 Set: Kokkyo-3, Precinct Sigma Set: Precinct Sigma}
 # Nine of AK's markers, which it resells.
 excludeKeys: ['2334', '2335', '2336', '2337', '2338', '2339', '2340', '2341', '2342']
 schedule: {group: B}
