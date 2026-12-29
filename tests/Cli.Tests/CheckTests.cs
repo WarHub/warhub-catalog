@@ -7,7 +7,7 @@ namespace WarHub.Catalog.Cli.Tests;
 public sealed class CheckTests : IDisposable
 {
     private const string Matches = "catalog/matches.yaml", Shop = "catalog/sources/shop.yaml", Rows = "evidence/products/shop/observations.jsonl";
-    private const string Inventory = "evidence/products/mfr-gw-trade/inventory.yaml", PaintDecisions = "paints/overrides.yaml", Brand = "paints/brands/acme.yaml", Products = "catalog/products/iron.yaml", List = "paints/arcturus/Acme.md";
+    private const string Inventory = "evidence/products/mfr-gw-trade/inventory.yaml", PaintDecisions = "paints/overrides.yaml", Brand = "paints/brands/acme.yaml", Products = "catalog/products/iron.yaml", List = "paints/arcturus/Acme.md", Charts = "paints/swatch-sources.yaml";
 
     private readonly Repository repository = new();
 
@@ -56,6 +56,8 @@ public sealed class CheckTests : IDisposable
     [InlineData("catalog/overrides.yaml", "products: {}", "products: {iron/1001: {ean: '9900000000012'}}", "iron/1001: '9900000000012' is no barcode")]
     [InlineData(Rows, "Red Pot", "Test Product", "data/catalog/sources/shop.yaml: iron/1002 ('Test Product') looks like an article with which the shop tests itself")]
     [InlineData("paints/brands/warhammer-colour.yaml", "id: warhammer-colour/", "id: warhammer-colour/X", "an id is 'warhammer-colour/' and then a-z, 0-9 and hyphens")] // what only the release refuses
+    [InlineData(Charts, "grid: {", "gird: {", "data/paints/swatch-sources.yaml")]
+    [InlineData(Charts, "set: Base, ", "", "acme/chart: a chart that prints names needs a set")]
     public void An_error_names_the_file_to_mend(string file, string old, string text, string message)
     {
         repository.Change(file, old, text);

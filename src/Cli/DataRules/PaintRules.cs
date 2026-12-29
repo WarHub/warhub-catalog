@@ -1,9 +1,13 @@
 using WarHub.Catalog.Core;
+using WarHub.Catalog.Swatches;
 
 namespace WarHub.Catalog.Cli.DataRules;
 
 public static class PaintRules
 {
+    /// <summary>Only `warhub swatches` reads the charts, so a mistake in them would first stop a run that comes days later.</summary>
+    public static IEnumerable<Problem> HaveReadableCharts(DataFolder data) => ChartFaults.Of(data.SwatchSources, []);
+
     /// <summary>One code with two paints is one pot whose colour the maker changed.</summary>
     public static IEnumerable<Problem> ShareNoBarcode(DataFolder data) =>
         from brand in data.Brands
