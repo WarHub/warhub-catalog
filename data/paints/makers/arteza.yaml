@@ -1,0 +1,25 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# The sizes are those of the tubes and bottles in the boxed sets: nearly all of it is sold in sets only.
+name: Arteza
+maker: arteza
+boxesOf: [arteza]
+madeFor: art
+ranges:
+  Premium Acrylic: {type: Standard, volumeMl: 22, container: tube, finish: Gloss, hasMetallics: true}
+  Craft Acrylic: {type: Standard, volumeMl: 60, container: bottle, finish: Matte, hasMetallics: true, madeFor: craft}
+  Iridescent Acrylic: {type: Metallic, volumeMl: 60, container: bottle, finish: Metallic, madeFor: craft}
+  Outdoor Acrylic: {type: Standard, volumeMl: 59, container: bottle, finish: Gloss, hasMetallics: true, madeFor: craft}
+  # Dries flat and waterproof: an acrylic, not a gouache.
+  Acrylic Gouache: {type: Standard, volumeMl: 22, container: tube, finish: Matte}
+  # Mixed with its medium already.
+  Pouring Acrylic: {type: Standard, volumeMl: 60, container: bottle, hasMetallics: true}
+  Iridescent Pouring Acrylic: {type: Metallic, volumeMl: 118, container: bottle, finish: Metallic}
+  Acrylic Marker: {type: Marker, container: marker, hasMetallics: true}
+  Metallic Acrylic Marker: {type: Marker, container: marker, finish: Metallic, hasMetallics: true}
+  Auxiliaries: {type: Technical, role: varnish, volumeMl: 355, container: bottle}
+names:
+- {range: Auxiliaries, name: '^Glossy ', finish: Gloss}
+- {range: Auxiliaries, name: '^Matte ', finish: Matte}
+- {range: Auxiliaries, name: '^Satin ', finish: Satin}
+harvest: {isOnlySource: true}
