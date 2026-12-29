@@ -281,6 +281,22 @@ ak-interactive:
       listings: [/en/ak-interactive-paints/, /en/abteilung-502-paints/]
       nextPage: page-{n}/
       productLink: '<a href="([^"]+)" class="name"'
+    # Its number is the maker's code, now and then with letters before it (`hb-ak11853`).
+    - id: 1001hobbies
+      platform: pages
+      baseUrl: https://www.1001hobbies.fr
+      rps: 0.3
+      sitemaps: *1001hobbies
+      inAddress: '/\d+-ak-interactive-(?:ak-|hb-)?(?<sku>(?:ak(?:[013-8]|1[0235]|[28]0|11[0-589]|1[67]0)|abt|rcm\d)\d\d)-(?<name>.*)-(?<ean>\d{8,14})\.html$'
+    # What the shops before it lack, and the Real Colors. Its number is the maker's, too. The numbers left out are of sets
+    # and of other articles that are no paint here, or have a barcode already.
+    - id: super-hobby
+      platform: pages
+      baseUrl: https://www.super-hobby.com
+      rps: 0.3
+      sitemaps: [/sitemap.xml]
+      inAddress: >-
+        /products/(?!.*uszkodz|AK-?(?:7(?:12|37|5[789])|21[05]0|22(?:30|40|[789]0)|30(?:0[18]|[1-7]0|34|42|46|55|6[56]|9[0-3])|31(?:[0124-79]0|13))-)(?<sku>AK-?(?:7|2[12]|3[01])[0-9]{2}|RCM0[0-9]{2}|RC[0-5][0-9]{2})-
 
 vallejo:
   # The maker states no barcode: `warhub paints` builds them from the codes and takes none from here.
