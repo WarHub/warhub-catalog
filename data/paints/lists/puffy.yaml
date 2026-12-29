@@ -1,0 +1,63 @@
+# The dimensional craft paints of Puffy, a brand of its own of iLoveToCreate (Duncan Enterprises, Fresno) beside Tulip Puff Paint, from
+# the maker's own shop, which states an item number and a barcode for each bottle. The key is the item number.
+# The kits name some colours that no bottle of the shop has; "Gold Metallic" and "Silver Metallic" there stand here as Metallic Gold and
+# Metallic Silver.
+# The older shop had single bottles of more colours, some of which are in kits only today and some gone.
+# Left out: the packs themselves.
+#
+# Read by `warhub paints`.
+puffy:
+  source: ilovetocreate-shop
+  lists:
+    - title: 'iLoveToCreate, its shop'
+      url: https://ilovetocreate.com/pages/puffy
+      read: '2026-12-29'
+    - title: 'iLoveToCreate, its older shop as of May 2022'
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/fabric-paints
+      read: '2026-12-29'
+  ranges:
+    - set: '3D Paint'
+      url: https://ilovetocreate.com/pages/puffy
+      volumeMl: 30
+      container: bottle
+      type: Fabric
+      paints:
+        '26319': {name: Glitter Gold, barcode: '0017754263193', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037310_puffy-3d-paint-glitter-gold-1-oz.jpg"}
+        '26318': {name: Glitter Silver, barcode: '0017754263186', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037309_puffy-3d-paint-glitter-silver-1-oz.jpg"}
+        '31839': {name: Neon Green, barcode: '0017754318398', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035562_puffy-3d-paint-neon-green-1-oz.jpg"}
+        '31829': {name: Neon Pink, barcode: '0017754318299', imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037307_puffy-3d-paint-neon-pink-1-oz.jpg"}
+        '26207': {name: Shiny Black, barcode: '0017754262073', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035572_puffy-3d-paint-shiny-black-1-oz.jpg"}
+        '26213': {name: Shiny Green, barcode: '0017754262134', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037308_puffy-3d-paint-shiny-green-1-oz.jpg"}
+        '26210': {name: Shiny Light Blue, barcode: '0017754262103', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0034612_puffy-3d-paint-shiny-light-blue-1-oz.jpg"}
+        '29326': {name: Shiny Navy Blue, barcode: '0017754293268', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037306_puffy-3d-paint-shiny-navy-blue-1-oz.jpg"}
+        '26320': {name: Shiny Orange, barcode: '0017754263209', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0034606_puffy-3d-paint-shiny-orange-1-oz.jpg"}
+        '26321': {name: Shiny Purple, barcode: '0017754263216', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037311_puffy-3d-paint-shiny-purple-1-oz.jpg"}
+        '26208': {name: Shiny Red, barcode: '0017754262080', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037304_puffy-3d-paint-shiny-red-1-oz.jpg"}
+        '26209': {name: Shiny White, barcode: '0017754262097', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0037305_puffy-3d-paint-shiny-white-1-oz.jpg"}
+        '26212': {name: Shiny Yellow, barcode: '0017754262127', finish: Gloss, imageUrl: "https://cdn.shopify.com/s/files/1/1012/5449/6535/files/0035559_puffy-3d-paint-shiny-yellow-1-oz.jpg"}
+    # Colours that the shop sells in kits only today. The number and the barcode are those of the single bottle in the older shop.
+    - set: '3D Paint'
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/fabric-paints
+      container: bottle
+      type: Fabric
+      paints:
+        '31997': {name: Metallic Gold, volumeMl: 30}
+        '31847': {name: Metallic Silver, volumeMl: 30}
+        '31846': {name: Shiny Brown, finish: Gloss, volumeMl: 30}
+        '26211': {name: Shiny Pink, finish: Gloss, volumeMl: 30}
+    # Colours that the shop has in its kits of 12 and 24 only (26252 and 48219), where they have no number of their own.
+    - set: '3D Paint'
+      url: https://ilovetocreate.com/products/puffy-3d-paint-rainbow-12-pc-kit
+      container: bottle
+      type: Fabric
+      paints:
+        - {name: Apple Green}
+    # Paints that the older shop had and today's has no more.
+    - set: '3D Paint'
+      url: https://web.archive.org/web/20220521/https://shop.ilovetocreate.com/fabric-paints
+      container: bottle
+      type: Fabric
+      status: suspected-discontinued
+      paints:
+        '31843': {name: Shiny Red Violet, finish: Gloss, volumeMl: 30}
+        '29327': {name: Shiny Turquoise, finish: Gloss, volumeMl: 30}
