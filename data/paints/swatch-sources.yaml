@@ -3267,9 +3267,9 @@ fiebings:
       sample: { x0: 0.12, y0: 0.2, x1: 0.88, y1: 0.8 }
 angelus:
   # The shop's page of colours. It cuts each colour out of a photograph of painted leather tags, and the places are those that it cuts
-  # there itself, in the upper half, which is lit white. The metallic, pearlescent and glitter paints are not read, nor ten tags that shine all over;
-  # seven that shine in the middle are read beside the shine. A few paints and
-  # the dyes have a picture of their own.
+  # there itself, in the upper half, which is lit white. The metallic, pearlescent and glitter paints are not
+  # read, nor ten tags that shine all over; seven that shine in the middle are read beside the shine. A few paints and the dyes have a
+  # picture of their own. Those of the Leather Dye are not read, because they show orange and tan as red.
   charts:
     - id: reds
       type: grid-image
@@ -3362,6 +3362,18 @@ angelus:
     - id: bottom-coat-swatches
       type: item-image
       set: Bottom Coat
+      urlPrefix: https://angelusbrand.com/cdn/shop/files/ab-sw-
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      rejectBackdrop: false
+    - id: low-voc-leather-dye-swatches
+      type: item-image
+      set: Low VOC Leather Dye
+      urlPrefix: https://angelusbrand.com/cdn/shop/files/ab-sw-
+      regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
+      rejectBackdrop: false
+    - id: suede-dye-swatches
+      type: item-image
+      set: Suede Dye
       urlPrefix: https://angelusbrand.com/cdn/shop/files/ab-sw-
       regions: [{ x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75 }]
       rejectBackdrop: false

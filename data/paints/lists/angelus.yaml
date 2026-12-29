@@ -1,6 +1,8 @@
 # The leather paints and dyes of Angelus (Angelus Shoe Polish Company, Santa Fe Springs), from its own shop, which states for each the item
 # number, the size and the barcode. An item number is the range, the size in ounces and the colour (720-01-184: Acrylic Leather Paint,
 # 1 oz, 184). A colour in several sizes stands once, as the smallest bottle for which the shop states an item number.
+# Blue Jean of the Leather Dye stands on the shop's page of colours alone. The antique finish has one item number for Brown and Dark
+# Brown, so Dark Brown stands without it.
 # Left out: shoe wax polishes and creams, leather care, sole enamels and edge dressings for shoes, kits, brushes and tools.
 #
 # Read by `warhub paints`.
@@ -244,6 +246,7 @@ angelus:
         '722-01-000HARD': {name: '2-Hard', barcode: '0086366722121', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/2-hard-film-hardener-952605.webp"}
         '722-01-000THICK': {name: '2-Thick', barcode: '0086366722169', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/2-thick-paint-thickener-783953-_1.webp"}
         '722-01-000': {name: Duller, barcode: '0086366722107', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/duller-181099.webp"}
+        '820-04-000': {name: Leather Preparer and Deglazer, barcode: '0086366820049', volumeMl: 148, imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/leather-preparer-and-deglazer-805311.webp"}
     - set: Leather Dye
       url: https://angelusbrand.com/products/jet-black-leather-dye
       volumeMl: 89
@@ -268,7 +271,8 @@ angelus:
         '500-03-040': {name: Blue, number: '040', barcode: '0086366500408', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-Blue.jpg?width=400"}
         '500-03-041': {name: Light Blue, number: '041', barcode: '0086366500415', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-LightBlue.jpg?width=400"}
         '500-03-042': {name: Navy Blue, number: '042', barcode: '0086366500422', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-NavyBlue.jpg?width=400"}
-        '500-03-043': {name: Turquoise, number: '043', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-Turqouise.jpg?width=400"}
+        '500-03-043': {name: Turquoise, number: '043', barcode: '0086366500439', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-Turqouise.jpg?width=400"}
+        '500-03-044': {name: Blue Jean, number: '044', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-BlueJean.jpg"}
         '500-03-047': {name: Purple, number: '047', barcode: '0086366500477', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-Purple.jpg?width=400"}
         '500-03-050': {name: Green, number: '050', barcode: '0086366500507', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-Green.jpg?width=400"}
         '500-03-051': {name: Kelly Green, number: '051', barcode: '0086366500514', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LeatherDyeSwatches-KellyGreen.jpg?width=400"}
@@ -294,23 +298,23 @@ angelus:
       container: bottle
       type: Dye
       paints:
-        '510-03-002': {name: Jet Black, number: '002', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0012_JetBlack.jpg"}
-        '510-03-004': {name: Neutral, number: '004', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/neutral-low-voc-leather-dye-212003.webp"}
+        '510-03-002': {name: Jet Black, number: '002', barcode: '0086366510025', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0012_JetBlack.jpg"}
+        '510-03-004': {name: Neutral, number: '004', barcode: '0086366510049', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/neutral-low-voc-leather-dye-212003.webp"}
         '510-03-011': {name: Mahogany, number: '011', barcode: '0086366510117', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-Mahogany-Low-VOC-Dye-Swatch.jpg?width=400"}
-        '510-03-014': {name: Brown, number: '014', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0010_Brown.jpg?width=400"}
-        '510-03-018': {name: Dark Brown, number: '018', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0011_DarkBrown.jpg?width=400"}
+        '510-03-014': {name: Brown, number: '014', barcode: '0086366510148', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0010_Brown.jpg?width=400"}
+        '510-03-018': {name: Dark Brown, number: '018', barcode: '0086366510186', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0011_DarkBrown.jpg?width=400"}
         '510-03-021': {name: Light Brown, number: '021', barcode: '0086366510216', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-Light-Brown-Low-VOC-Dye-Swatch.jpg?width=400"}
         '510-03-023': {name: Medium Brown, number: '023', barcode: '0086366510230', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-Medium-Brown-Low-VOC-Dye-Swatch.jpg?width=400"}
-        '510-03-024': {name: Orange, number: '024', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0009_Orange_43920152-817d-4aba-866a-89a85fe47301.jpg?width=400"}
-        '510-03-040': {name: Blue, number: '040', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0003_Blue.jpg?width=400"}
-        '510-03-042': {name: Navy Blue, number: '042', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0004_NavyBlue.jpg?width=400"}
-        '510-03-043': {name: Turquoise, number: '043', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0000_Turquoise.jpg?width=400"}
-        '510-03-047': {name: Purple, number: '047', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0002_Purple.jpg?width=400"}
-        '510-03-050': {name: Green, number: '050', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0001_Green.jpg?width=400"}
-        '510-03-060': {name: Burgundy, number: '060', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0008_Burgundy.jpg?width=400"}
-        '510-03-062': {name: Oxblood, number: '062', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0007_Oxblood.jpg?width=400"}
-        '510-03-064': {name: Red, number: '064', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-Red.jpg?width=400"}
-        '510-03-075': {name: Yellow, number: '075', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0005_Yelllow.jpg?width=400"}
+        '510-03-024': {name: Orange, number: '024', barcode: '0086366510247', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0009_Orange_43920152-817d-4aba-866a-89a85fe47301.jpg?width=400"}
+        '510-03-040': {name: Blue, number: '040', barcode: '0086366510407', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0003_Blue.jpg?width=400"}
+        '510-03-042': {name: Navy Blue, number: '042', barcode: '0086366510421', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0004_NavyBlue.jpg?width=400"}
+        '510-03-043': {name: Turquoise, number: '043', barcode: '0086366510438', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0000_Turquoise.jpg?width=400"}
+        '510-03-047': {name: Purple, number: '047', barcode: '0086366510476', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0002_Purple.jpg?width=400"}
+        '510-03-050': {name: Green, number: '050', barcode: '0086366510506', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0001_Green.jpg?width=400"}
+        '510-03-060': {name: Burgundy, number: '060', barcode: '0086366510605', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0008_Burgundy.jpg?width=400"}
+        '510-03-062': {name: Oxblood, number: '062', barcode: '0086366510629', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0007_Oxblood.jpg?width=400"}
+        '510-03-064': {name: Red, number: '064', barcode: '0086366510643', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-Red.jpg?width=400"}
+        '510-03-075': {name: Yellow, number: '075', barcode: '0086366510759', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LowVOCSwatches-_0005_Yelllow.jpg?width=400"}
         '510-03-173': {name: Jade, number: '173', barcode: '0086366511732', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-Jade-Low-VOC-Dye-Swatch.jpg?width=400"}
         '510-03-192': {name: Rose, number: '192', barcode: '0086366511923', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-Rose-Low-VOC-Dye-Swatch.jpg?width=400"}
         '510-03-193': {name: Light Rose, number: '193', barcode: '0086366511930', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-LightRose-Low-VOC-Dye-Swatch.jpg?width=400"}
@@ -333,15 +337,51 @@ angelus:
         '520-03-047': {name: Purple, number: '047', barcode: '0086366520475', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatches_0004_Purple.jpg?width=400"}
         '520-03-050': {name: Green, number: '050', barcode: '0086366520505', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatches_0010_Green.jpg?width=400"}
         '520-03-051': {name: Kelly Green, number: '051', barcode: '0086366520512', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatches_0009_KellyGreen.jpg?width=400"}
-        '520-03-060': {name: Burgundy, number: '060', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatches_0001_Burgundy.jpg?width=400"}
+        '520-03-060': {name: Burgundy, number: '060', barcode: '0086366520604', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatches_0001_Burgundy.jpg?width=400"}
         '520-03-061': {name: Dark Red, number: '061', barcode: '0086366520611', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatches_0002_DarkRed.jpg?width=400"}
         '520-03-064': {name: Red, number: '064', barcode: '0086366520642', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatches_0013_Red.jpg?width=400"}
         '520-03-065': {name: Winetone, number: '065', barcode: '0086366520659', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatches_0000_Winetone.jpg?width=400"}
         '520-03-070': {name: Beige, number: '070', barcode: '0086366520703', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-Suede-Dye-Swatches_0016_Beige-2_1856d5e7-39f9-4633-a37e-6bec52567fe3.jpg"}
         '520-03-071': {name: Chamois, number: '071', barcode: '0086366520710', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-Suede-Dye-Swatches_0015_Chamois-2.jpg?width=400"}
-        '520-03-075': {name: Yellow, number: '075', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatchesYellow2.jpg?width=400"}
-        '520-03-080': {name: Dark Grey, number: '080', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatches_0008_DarkGrey.jpg?width=400"}
-        '520-03-081': {name: Grey, number: '081', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatchesGrey.jpg?width=400"}
-        '520-03-082': {name: Light Grey, number: '082', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatchesLightGrey.jpg?width=400"}
+        '520-03-075': {name: Yellow, number: '075', barcode: '0086366520758', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatchesYellow2.jpg?width=400"}
+        '520-03-080': {name: Dark Grey, number: '080', barcode: '0086366520802', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatches_0008_DarkGrey.jpg?width=400"}
+        '520-03-081': {name: Grey, number: '081', barcode: '0086366520819', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatchesGrey.jpg?width=400"}
+        '520-03-082': {name: Light Grey, number: '082', barcode: '0086366520826', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatchesLightGrey.jpg?width=400"}
         '520-03-175': {name: Lilac, number: '175', barcode: '0086366521755', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatches_0003_Lilac.jpg?width=400"}
         '520-03-188': {name: Pink, number: '188', barcode: '0086366521885', imageUrl: "https://angelusbrand.com/cdn/shop/files/ab-sw-SuedeDyeSwatches_0012_Pink.jpg?width=400"}
+    - set: Acrylic Antique Finish
+      url: https://angelusbrand.com/products/angelus-acrylic-antique-finish
+      volumeMl: 118
+      container: bottle
+      type: Dye
+      paints:
+        '700-04-001': {name: Black, number: '001', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-acrylic-antique-finish-246807.webp"}
+        '700-04-004': {name: Neutral, number: '004', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-acrylic-antique-finish-246807.webp"}
+        '700-04-011': {name: Mahogany, number: '011', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-acrylic-antique-finish-246807.webp"}
+        '700-04-014': {name: Brown, number: '014', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-acrylic-antique-finish-246807.webp"}
+        '700-04-017': {name: Cordovan, number: '017', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-acrylic-antique-finish-246807.webp"}
+        '700-04-021': {name: Light Brown, number: '021', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-acrylic-antique-finish-246807.webp"}
+        '700-04-023': {name: Medium Brown, number: '023', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-acrylic-antique-finish-246807.webp"}
+        '700-04-029': {name: Tan, number: '029', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-acrylic-antique-finish-246807.webp"}
+        '700-04-091': {name: Bismark Brown, number: '091', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-acrylic-antique-finish-246807.webp"}
+    - set: Acrylic Antique Finish
+      url: https://angelusbrand.com/products/angelus-acrylic-antique-finish
+      volumeMl: 118
+      container: bottle
+      type: Dye
+      paints:
+        - {name: Dark Brown, imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-acrylic-antique-finish-246807.webp"}
+    - set: Shine & Dye
+      url: https://angelusbrand.com/products/angelus-shine-dye
+      volumeMl: 89
+      container: bottle
+      type: Dye
+      paints:
+        - {name: Black, barcode: '0086366530016', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-shine-dye-842139.webp"}
+        - {name: Brown, barcode: '0086366530146', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-shine-dye-842139.webp"}
+        - {name: Cordovan, barcode: '0086366530177', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-shine-dye-842139.webp"}
+        - {name: Navy Blue, barcode: '0086366530429', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-shine-dye-842139.webp"}
+        - {name: Oxblood, barcode: '0086366530627', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-shine-dye-842139.webp"}
+        - {name: Red, barcode: '0086366530641', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-shine-dye-842139.webp"}
+        - {name: Tan, barcode: '0086366530290', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-shine-dye-842139.webp"}
+        - {name: White, barcode: '0086366530054', imageUrl: "https://cdn.shopify.com/s/files/1/0265/7379/files/angelus-shine-dye-842139.webp"}
