@@ -5164,3 +5164,18 @@ mehron:
       region: { x0: 0.2, y0: 0.45, x1: 0.8, y1: 0.9 }
       maxSpread: 15
       rejectBackdrop: false
+plasti-dip:
+  # The boxes on the maker's site have the colour as a number; the list has them. The British distributor shows a round of each
+  # Classic Muscle colour beside its can. The list names only the pictures
+  # whose cap has the same colour.
+  charts:
+    - id: colour-list
+      type: stated
+      source: plasti-dip-shop
+    - id: classic-muscle
+      type: item-image
+      set: Plasti Dip Classic Muscle
+      urlPrefix: https://www.plastidip.co.uk/media/img_
+      region: { x0: 0.72, y0: 0.4, x1: 0.94, y1: 0.66 }
+      maxSpread: 15
+      rejectBackdrop: false
