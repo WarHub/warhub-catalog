@@ -57,6 +57,23 @@ createx:
       vendors: [Createx Colors, Wicked Colors]
       titleMatches: ', 2 oz\.(?! Bottles)' # that is a set
 
+dspiae:
+  # The maker's site states no barcode.
+  stores:
+    # One page sells a whole range. The article number of each paint is its barcode, and its name ends with the maker's code and
+    # the colour. robots.txt (read 2026-12-29) keeps bots out of the cart, the checkout and the accounts only.
+    - id: mghobby
+      platform: pages
+      baseUrl: https://www.mghobby.com.my
+      rps: 0.3
+      listings: [/collection/dspiae]
+      nextPage: '?page={n}'
+      productLink: 'href="(/product/[^"]*)"'
+      urlMatches: '^/product/dspiae-(?:xg-|nazca-|soft-tip-)' # its page of the other pens gives one of them the number of another
+      # Its text is JSON within a script, so each quotation mark has a \ before it.
+      onPage: >-
+        \\"name\\":\\"DSPIAE [^"\\]*-(?<sku>(?:XG|XPS|XSM|MK)-\d+) ?(?<name>[^"\\]*)\\",(?:(?!\\"name\\":).)*?\\"sku\\":\\"(?<ean>\d{13})\\"
+
 mr-hobby:
   # mr-hobby.com is series-level ("Mr.COLOR C1~C189" is ONE page) and carries no JAN/EAN, no
   # per-colour page and no hex chip anywhere, EN or JA (live-probed 2026-07-24; see

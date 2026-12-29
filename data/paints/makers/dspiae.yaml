@@ -32,3 +32,4 @@ names:
 - {role: cleaner, code: '^T-0[347]$'}
 harvest:
   isOnlySource: true
+  barcodes: {begin: '69(?:77151|70845|78680)', article: '(.+)'}
