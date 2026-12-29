@@ -71,8 +71,13 @@ internal sealed class BrandReading
     // --- For the reader of a maker's shop ---
 
     /// <summary>The number of a shop, in the spelling that we have for the maker's codes. A small letter stays: in a paint's number it counts.</summary>
-    public string AsWeWrite(string number) =>
-        inputs.Codes.Normalize(Maker.Maker, number) is { } code && !code.Equals(number, StringComparison.OrdinalIgnoreCase) ? code : number;
+    public string AsWeWrite(string number)
+    {
+        if (inputs.Codes.Normalize(Maker.Maker, number) is not { } code) return number;
+        var same = 0; // Only what stands before the number itself is spelled in another way.
+        while (same < Math.Min(code.Length, number.Length) && char.ToUpperInvariant(number[^(same + 1)]) == char.ToUpperInvariant(code[^(same + 1)])) same++;
+        return code[..^same] + number[^same..];
+    }
 
     /// <summary>How a paint is found in the archive: by its code, unless the reader of a brand says otherwise.</summary>
     public Func<Addition, Paint?> Find { private get; set; }
@@ -97,7 +102,8 @@ internal sealed class BrandReading
             else paints.Add(isNumbered ? row : row with { Sku = null });
         }
         var gone = paints.Where(row => row.MissStreak > 0).ToList();
-        if (isNumbered) dropped.UnionWith(gone.Select(row => (row.Url, row.Sku?.TrimStart('0'))));
+        // The paint may have the number as the shop writes it, or as we do.
+        if (isNumbered) dropped.UnionWith(gone.SelectMany(row => new[] { row.Sku, row.Sku is null ? null : AsWeWrite(row.Sku) }, (row, number) => (row.Url, number?.TrimStart('0'))));
         else droppedPages.UnionWith(gone.Select(row => row.Url));
         // The first page of a paint counts most: one that is there, or else the one that was there last.
         return [.. paints.OrderBy(row => row.MissStreak)];
@@ -239,6 +245,7 @@ internal sealed class BrandReading
     /// </summary>
     public void SuspectDropped()
     {
+        if (Rules.Shop?.HidesSoldOut == true) return;
         foreach (var entry in Added.Concat(Known.Values))
             if (dropped.Contains((entry.Paint.SourceUrl, entry.Paint.ProductCode?.TrimStart('0'))) || droppedPages.Contains(entry.Paint.SourceUrl)) entry.Paint = entry.Paint with { Status = entry.Paint.Status ?? Status.SuspectedDiscontinued };
     }

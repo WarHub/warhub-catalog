@@ -282,6 +282,15 @@ public class ReadingTests
         Assert.Equal([null, Status.SuspectedDiscontinued], harvest.Additions.Select(paint => paint.Status));
     }
 
+    [Theory]
+    [InlineData("false", Status.SuspectedDiscontinued)]
+    [InlineData("true", null)]
+    public void A_shop_that_hides_what_is_sold_out_says_nothing_with_a_missing_page(string hidesSoldOut, Status? expected) =>
+        Assert.Equal(expected, Assert.Single(SmallHarvest.Read("acme", $$"""
+            harvest: {shop: {source: mfr-acme, hidesSoldOut: {{hidesSoldOut}}}, ranges: [{set: Colors}]}
+            rows: {mfr-acme: [{name: Black, sku: A1, missStreak: 1}]}
+            """).Additions).Status);
+
     [Fact]
     public void An_old_page_of_a_product_that_moved_is_not_read()
     {
