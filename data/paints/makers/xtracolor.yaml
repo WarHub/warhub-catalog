@@ -4,6 +4,9 @@ maker: hannants
 ranges:
   Xtracolor: {type: Standard, volumeMl: 14, container: tin}
 names:
+- {role: varnish, name: 'Varnish$'}
+- {role: medium, name: 'Thinners$'}
+- {role: primer, name: '^Matt Base Coat '}
 # "Use with base colour to give pearlescent finish."
 - {type: Transparent, role: colour, name: '^Mica [12]$'}
 harvest:

@@ -1335,3 +1335,37 @@ manufacturers:
     # Shop in Vancouver, Washington, with a paint and with bases of its own. What it sells of others is the others'.
     codePattern: '(?:P[12]\d{3}|S3DPS\d)'
     vendorNames: [MindTaker Miniatures, Mindtaker Miniatures]
+  - slug: scalecoat
+    name: Scalecoat
+    # American maker of enamels for model railways since 1968, once by Quality Craft Models, Weaver and Minuteman.
+    codePattern: '(?:R|SMZ)?\d{4,5}'
+    vendorNames: [Scalecoat]
+
+  - slug: 1-shot
+    name: 1 Shot
+    # American maker of sign painters' enamels, once 1 Shot LLC, now of PPG.
+    codePattern: '\d{3}[LFP]|\d{4}(?:AA)?|\d{7}[A-Z]{0,2}|ZZ\d{4}|D\d{3}'
+    vendorNames: [1 Shot, 1-Shot, One Shot]
+
+  - slug: heller
+    name: Heller
+    # French maker of plastic kits since 1957, with paints of its own.
+    codePattern: '\d{4,5}'
+    vendorNames: [Heller]
+
+  - slug: micro-mark
+    name: Micro-Mark
+    # American shop for tools and supplies of model makers, with paints of its own. Vallejo filled the older ones, MicroLux.
+    codePattern: '(?:29|88|91)\d{3}[KP]?'
+    vendorNames: [Micro-Mark, MicroMark, MicroLux]
+
+  - slug: testors
+    name: Testors
+    # American maker of paints for models since 1929, of Rust-Oleum since 1984. Floquil, Pactra and Aztek were brands of it.
+    codePattern: '\d{4,6}A?'
+    vendorNames: [Testors, Testor, Testor Corp., Model Master, Floquil, Pactra, Aztek]
+
+  - slug: alpha-6
+    name: Alpha 6 Corporation
+    # American maker of enamels and acrylics for sign writers and pinstripers, in Detroit.
+    vendorNames: [Alpha 6, Alpha6, Alpha 6 Corporation]

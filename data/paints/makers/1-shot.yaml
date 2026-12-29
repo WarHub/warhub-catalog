@@ -1,0 +1,25 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+#
+# Oil enamels for sign writers and pinstripers. The number is the same for every size; the size here is the smallest, the quarter
+# of an American pint.
+name: 1 Shot
+maker: 1-shot
+madeFor: art
+ranges:
+  Lettering Enamels: {type: Standard, volumeMl: 118, container: tin, finish: Gloss}
+  Fluorescent Colors: {type: Standard, container: tin, finish: Matte}
+  Pearlescent Enamels: {type: Metallic, container: tin, finish: Metallic}
+  Chromatic Bulletin Colors: {type: Standard, container: tin}
+  Chromatic Background Enamels: {type: Standard, container: tin, finish: Gloss}
+  Art & Poster Colors: {type: Standard, container: tin, finish: Matte}
+  'Primers, Clears & Mediums': {type: Technical}
+names:
+- {finish: Matte, range: Chromatic Bulletin Colors, name: '^Flat '}
+- {finish: Gloss, range: Chromatic Bulletin Colors}
+- {finish: Gloss, name: 'Clear.*Gloss'}
+- {finish: Matte, name: 'Matte'}
+- {role: primer, range: 'Primers, Clears & Mediums', name: 'Primer(?!.*Hardener)|Block Out|^Metal Bond$'}
+- {role: varnish, range: 'Primers, Clears & Mediums', name: ' Clear\b(?!.*Part B)'}
+- {role: cleaner, name: '^Brush Cleaner$'}
+- {role: colour, type: Standard, name: '^Tinting '}
+- {role: medium, range: 'Primers, Clears & Mediums'}

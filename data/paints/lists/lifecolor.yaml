@@ -28,6 +28,12 @@ lifecolor:
     - title: The box The Polish Army 1939 (XS05), June 2015
       url: https://web.archive.org/web/20150622042756/http://www.astromodel.it/lifecolor/set/polish-uniforms-colours.html
       read: '2026-12-27'
+    - title: Lifecolor on the shelf of BNA Model World
+      url: https://www.bnamodelworld.com/lifecolor
+      read: '2026-12-28'
+    - title: Finnish WWII Aircraft Set XS09, Scale Model Shop
+      url: https://www.scalemodelshop.co.uk/lifecolor-finnish-wwii-aircraft-set-xs09/
+      read: '2026-12-28'
   ranges:
     # "Acrylic filters for weathering". The two boxes of six, TSC01 and TSC02, held them all: smoke is matt, oil is gloss.
     - set: TensoCrom
@@ -204,8 +210,38 @@ lifecolor:
         - {name: Olio Esausto}
         - {name: Grasso Sporco}
         - {name: Effetto Grasso}
-  # new: old
+    # Dealers have these: the six of the box WWII Finnish Army (XS08) also one by one, Terracotta 44 of the box for the British Caunter
+    # scheme (CS43), and two of the box WWII Finnish Aircraft (XS09). A review of 2013 found UA552 in that box in place of UA545.
+    - set: Color from Sets
+      statedBy: shop
+      url: https://www.bnamodelworld.com/lifecolor-lc-xs08-acrylic-paint-set-wwii-finnish-army-camouflage-22ml-x-6
+      paints:
+        UA243: {name: Kenttäharmaa TY80001}
+        UA244: {name: 'Harmaa N:o 1'}
+        UA245: {name: 'Sammaleenvihreä N:o 2'}
+        UA246: {name: 'Hiekanruskea N:o 3'}
+        UA247: {name: 'Siniharmaa N:o 5'}
+        UA248: {name: 4BO Venäläinen Vihreä}
+    - set: Color from Sets
+      statedBy: shop
+      url: https://www.bnamodelworld.com/lifecolor
+      paints:
+        UA226: {name: Terracotta 44}
+    - set: Color from Sets
+      statedBy: shop
+      url: https://www.scalemodelshop.co.uk/lifecolor-finnish-wwii-aircraft-set-xs09/
+      status: suspected-discontinued
+      soldSeparately: false
+      paints:
+        UA543: {name: Musta, finish: Satin}
+        UA545: {name: Oranssi, finish: Satin}
+  # new: old. The British Caunter colours had 225 and 227 to 230 with the same names before.
   replaces:
+    UA264: UA228
+    UA265: UA227
+    UA266: UA225
+    UA267: UA229
+    UA268: UA230
     UA206: UA083
     UA209: UA082
     UA222: UA005

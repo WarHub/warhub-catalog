@@ -3413,3 +3413,856 @@ mindwork-games:
 nocturna-models:
   charts:
     - { id: colour-list, type: stated, source: paintmyminis }
+scalecoat:
+  charts:
+    # The chip stands between the columns of Scalecoat I and II and is for both. Left out: the metallics, the clears,
+    # and the many rows that say "Sample Coming Soon".
+    - id: chart-2018-i
+      url: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/Scalecoat_Color_Chart_-_Origional_Previous_Offerings_MMSM.pdf
+      pages: [2, 3, 4, 5]
+      codePattern: '1(?!003|011|023|047|05[1-6]|121|131|142)(?:0[0-9]{2}|1(?:[1-3][0-9]|4[0-7]|65|71|80))'
+      sample: { dx: 64, dy: 1, width: 54, height: 13 }
+    - id: chart-2018-ii
+      url: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/Scalecoat_Color_Chart_-_Origional_Previous_Offerings_MMSM.pdf
+      pages: [2, 3, 4, 5]
+      codePattern: '2(?!003|011|023|047|05[1-6]|121|131|142)(?:0[0-9]{2}|1(?:[1-3][0-9]|4[0-7]|65|71|80))'
+      sample: { dx: -98, dy: 1, width: 54, height: 13 }
+    # The shop's pictures stand on a ground of the colour, the same as the chart's. The two satin ones had the numbers of the
+    # glossy ones on the chart, and have no picture of their own.
+    - id: shop-tile-i
+      type: item-image
+      set: Scalecoat I
+      rejectBackdrop: false
+      region: { x0: 0.05, y0: 0.1, x1: 0.25, y1: 0.55 }
+      urlTemplate: '{name}'
+      spellings:
+        Amtrak Heritage Blue (Phase III): https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ1039-tile.png?width=300
+        Bright Caboose Red: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ1073-tile.png?width=300
+        Flat Aged Concrete: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19134-tile.png?width=300
+        Flat Black: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19010-tile.png?width=300
+        'Flat Boxcar Red #1': https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19013-tile.png?width=300
+        Flat Concrete: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19135-tile.png?width=300
+        Flat Detail Black: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19112-tile.png?width=300
+        Flat Dirt: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19115-tile.png?width=300
+        Flat Engine Black: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19118-tile.png?width=300
+        'Flat Grime #1': https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19116-tile.png?width=300
+        'Flat Grime #2': https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19117-tile.png?width=300
+        Flat Grimy Black: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19130-tile.png?width=300
+        Flat Locomotive Black: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19001-tile.png?width=300
+        Flat MOW Gray: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19020-tile.png?width=300
+        Flat Rail Tie Brown: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19128-tile.png?width=300
+        Flat Red Oxide: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19002-tile.png?width=300
+        Flat Roof Brown: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19021-tile.png?width=300
+        Flat Rust: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19113-tile.png?width=300
+        Flat Sand: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19114-tile.png?width=300
+        Flat Smokebox Gray: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19005-tile.png?width=300
+        Flat White: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ19011-tile.png?width=300
+        Golden West Service Blue: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ1044-tile.png?width=300
+        Satin Aged Concrete: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ1134-tile.png?width=300
+        Satin Concrete: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ1135-tile.png?width=300
+        White: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ1011-tile.png?width=300
+    - id: shop-tile-ii
+      type: item-image
+      set: Scalecoat II
+      rejectBackdrop: false
+      region: { x0: 0.05, y0: 0.1, x1: 0.25, y1: 0.55 }
+      urlTemplate: '{name}'
+      spellings:
+        Amtrak Heritage Blue (Phase III): https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ2039-tile.png?width=300
+        Bright Caboose Red: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ2073-tile.png?width=300
+        Flat Aged Concrete: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29134-tile.png?width=300
+        Flat Black: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29010-tile.png?width=300
+        'Flat Boxcar Red #1': https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29013-tile.png?width=300
+        Flat Concrete: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29135-tile.png?width=300
+        Flat Detail Black: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29112-tile.png?width=300
+        Flat Dirt: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29115-tile.png?width=300
+        Flat Engine Black: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29118-tile.png?width=300
+        'Flat Grime #1': https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29116-tile.png?width=300
+        'Flat Grime #2': https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29117-tile.png?width=300
+        Flat Grimy Black: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29130-tile.png?width=300
+        Flat Locomotive Black: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29001-tile.png?width=300
+        Flat MOW Gray: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29020-tile.png?width=300
+        Flat Rail Tie Brown: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29128-tile.png?width=300
+        Flat Red Oxide: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29002-tile.png?width=300
+        Flat Roof Brown: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29021-tile.png?width=300
+        Flat Rust: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29113-tile.png?width=300
+        Flat Sand: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29114-tile.png?width=300
+        Flat Smokebox Gray: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29005-tile.png?width=300
+        Flat White: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ29011-tile.png?width=300
+        Golden West Service Blue: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ2044-tile.png?width=300
+        White: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/SMZ2011-tile.png?width=300
+    # The newer pictures have a disc of the colour beside the jar.
+    - id: shop-disc-i
+      type: item-image
+      set: Scalecoat I
+      rejectBackdrop: false
+      region: { x0: 0.22, y0: 0.45, x1: 0.34, y1: 0.55 }
+      urlTemplate: '{name}'
+      spellings:
+        B&O / C&O 1963 Blue: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/1049.png?width=300
+        'Lehigh Valley Cornell Red #2': https://cdn.shopify.com/s/files/1/0659/2105/6856/files/1199.png?width=300
+        MBTA Purple: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/1167.png?width=300
+        Wabash Blue: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/1170.png?width=300
+    - id: shop-disc-ii
+      type: item-image
+      set: Scalecoat II
+      rejectBackdrop: false
+      region: { x0: 0.22, y0: 0.45, x1: 0.34, y1: 0.55 }
+      urlTemplate: '{name}'
+      spellings:
+        B&O / C&O 1963 Blue: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/2049.png?width=300
+        'Lehigh Valley Cornell Red #2': https://cdn.shopify.com/s/files/1/0659/2105/6856/files/2199.png?width=300
+        MBTA Purple: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/2167.png?width=300
+        Wabash Blue: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/2170.png?width=300
+1-shot:
+  charts:
+  # Each chip stands above its label. The four metallics are photographs of a shine.
+  - id: lettering-colour-card
+    url: https://assets-eu-01.kc-usercontent.com:443/cce44467-0106-013b-6c0b-26132a361492/fd811035-bb1d-4c31-aeb5-f4c9e57c7b28/1-shot-lettering-colorcard.pdf
+    pages: [0]
+    codePattern: '(?!109|110|111|193)[0-9]{3}L'
+    sample: { dx: 5, dy: -22, width: 60, height: 16 }
+micro-mark:
+  # The second picture of a paint in the maker's shop: a splash of its colour, drawn even. That of a bottle in the air range is the
+  # same as in the other. Each address is that of the shop's list, read on 2026-12-28.
+  # Left out: Ghost Gray and Radar Absorbing Light Gray, which have one and the same picture.
+  rps: 0.3
+  charts:
+    # The splash of Buff is that of Yellow Ochre once more. The maker's palette has it right.
+    - id: palette
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-purple-acrylic-paint-20ml-acrylic-airbrush-paint-5294105.jpg?v=1770150991&width=400
+      grid: {cellWidth: 84, cellHeight: 58}
+      places:
+        '29282': {x: 16, y: 110}
+        '29300': {x: 16, y: 110}
+      sample: {x0: 0.3, y0: 0.3, x1: 0.7, y1: 0.7}
+    - id: splash-acrylic-paint
+      type: item-image
+      set: Acrylic Paint
+      urlTemplate: '{name}'
+      rejectBackdrop: false
+      region: &splash {x0: 0.4, y0: 0.38, x1: 0.6, y1: 0.58}
+      spellings:
+        White: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-insignia-white-paint-20ml-hobby-supplies-2924856.jpg
+        Black: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-black-acrylic-paint-20ml-acrylic-paint-2213454.jpg
+        Medium Gray: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-medium-gray-acrylic-paint-20ml-acrylic-paint-4000789.jpg
+        Grass Green: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-grass-green-acrylic-paint-20ml-acrylic-airbrush-paint-2747453.jpg
+        Light Skin Tone: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-light-skin-tone-acrylic-paint-20ml-acrylic-airbrush-paint-8067020.jpg
+        Sky Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-sky-blue-acrylic-paint-20ml-acrylic-airbrush-paint-3240889.jpg
+        Orange: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-orange-acrylic-paint-20ml-acrylic-airbrush-paint-5648053.jpg
+        Olive: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-olive-acrylic-paint-20ml-acrylic-airbrush-paint-2362392.jpg
+        Flat Brown: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-flat-brown-acrylic-paint-20ml-acrylic-airbrush-paint-9749876.jpg
+        Flat Red: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-flat-red-acrylic-paint-20ml-acrylic-airbrush-paint-3495519.jpg
+        Flat Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-flat-blue-acrylic-paint-20ml-acrylic-airbrush-paint-5870439.jpg
+        Lemon Yellow: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-lemon-yellow-acrylic-paint-20ml-acrylic-airbrush-paint-5639851.jpg
+        Yellow Ochre: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-yellow-ochre-acrylic-paint-20ml-acrylic-airbrush-paint-4284112.jpg
+        Rust Oxide: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-rust-oxide-acrylic-paint-20ml-acrylic-airbrush-paint-5079262.jpg
+        Purple: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-purple-acrylic-paint-20ml-acrylic-airbrush-paint-8103015.jpg
+        Gunmetal: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-gunmetal-paint-20ml-hobby-supplies-3315740.jpg
+        Goblin Green: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-goblin-green-paint-20ml-hobby-supplies-8286166.jpg
+        Charcoal: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-charcoal-paint-20ml-hobby-supplies-7754862.jpg
+        Electric Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-electric-blue-paint-20ml-hobby-supplies-4121481.jpg
+        Solid Gold: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-solid-gold-paint-20ml-hobby-supplies-6390246.jpg
+        Dragon Purple: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-dragon-purple-paint-20ml-hobby-supplies-2904104.jpg
+        Signal Red: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-signal-red-paint-20ml-hobby-supplies-5392407.jpg
+        Caboose Red: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-caboose-red-paint-20ml-hobby-supplies-7394257.jpg
+        Tarnished Black: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-tarnished-black-paint-20ml-hobby-supplies-7372074.jpg
+        Box Car Red: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-box-car-red-paint-20ml-hobby-supplies-6164693.jpg
+        Signal Green: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-signal-green-paint-20ml-hobby-supplies-5251729.jpg
+        Depot Buff: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-depot-buff-paint-20ml-hobby-supplies-9067394.jpg
+        Reefer Yellow: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-reefer-yellow-paint-20ml-hobby-supplies-7312359.jpg
+        Earth: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-earth-paint-20ml-hobby-supplies-2963025.jpg
+        Dirt: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-dirt-paint-20ml-hobby-supplies-5886493.jpg
+        Steel Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-steel-blue-paint-20ml-hobby-supplies-9454424.jpg
+        Reefer Gray: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-reefer-gray-paint-20ml-hobby-supplies-5180619.jpg
+        Light Sea Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-light-sea-blue-paint-20ml-hobby-supplies-2776829.jpg
+        Undercoat Light Gray: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-undercoat-light-gray-paint-20ml-hobby-supplies-5561864.jpg
+        Aged Concrete: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-aged-concrete-paint-20ml-hobby-supplies-9878873.jpg
+        Engine Black: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-engine-black-paint-20ml-hobby-supplies-7879346.jpg
+        Reefer White: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-reefer-white-paint-20ml-hobby-supplies-6962542.jpg
+        Iron: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-iron-acrylic-paint-20ml-hobby-supplies-7673560.jpg
+        Tin: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-tin-acrylic-paint-20ml-acrylic-paint-4240105.jpg
+        Aluminum: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-aluminum-acrylic-paint-20ml-hobby-supplies-3576224.jpg
+        Platinum: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-platinum-acrylic-paint-20ml-acrylic-paint-6075204.jpg
+        Copper: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-copper-acrylic-paint-20ml-hobby-supplies-3293504.jpg
+        Bloody Mess: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-bloody-mess-acrylic-paint-20ml-acrylic-paint-5178126.jpg
+        US Infantry Khaki Tan: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-us-infantry-khaki-tan-paint-20ml-acrylic-paint-2214787.jpg
+        US Infantry Khaki Green: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-us-infantry-khaki-green-paint-20ml-acrylic-paint-3090149.jpg
+        US Olive Drab: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-us-olive-drab-paint-20ml-acrylic-paint-3325483.jpg
+        Leather: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-leather-paint-20ml-acrylic-paint-4630944.jpg
+        Dark Steel Gray: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-dark-steel-gray-paint-20ml-acrylic-paint-5176174.jpg
+        Tire Rubber: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-tire-rubber-paint-20ml-acrylic-paint-8596666.jpg
+        Frogskin Camo Light Tan: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-frogskin-camo-light-tan-paint-20ml-acrylic-paint-5231339.jpg
+        Frogskin Camo Dark Tan: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-frogskin-camo-dark-tan-paint-20ml-acrylic-paint-8497328.jpg
+        Frogskin Camo Tan: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-frogskin-camo-tan-paint-20ml-acrylic-paint-7748091.jpg
+        Frogskin Camo Dark Green: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-frogskin-camo-dark-green-paint-20ml-acrylic-paint-7286694.jpg
+        Frogskin Camo Brown: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-frogskin-camo-brown-paint-20ml-acrylic-paint-8802549.jpg
+        Insignia White: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-insignia-white-paint-20ml-hobby-supplies-2924856.jpg
+        US Desert Camo Light Tan: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-us-desert-camo-light-tan-paint-20ml-acrylic-paint-9832975.jpg
+        US Desert Camo Medium Tan: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-us-desert-camo-medium-tan-paint-20ml-acrylic-paint-1101481.jpg
+        US Desert Camo Sand: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-us-desert-camo-sand-paint-20ml-acrylic-paint-9950642.jpg
+        US Desert Camo Khaki: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-us-desert-camo-khaki-paint-20ml-acrylic-paint-6479508.jpg
+        US Desert Camo Pale Olive: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-us-desert-camo-pale-olive-paint-20ml-acrylic-paint-8292398.jpg
+        US Desert Camo Brown: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-us-desert-camo-brown-paint-20ml-acrylic-paint-1153915.jpg
+        Insignia Yellow: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-insignia-yellow-paint-20ml-acrylic-paint-7303109.jpg
+        Tuskegee Red: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-tuskagee-red-paint-20ml-acrylic-paint-9945102.jpg
+        Zinc Chromate: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-zinc-chromate-paint-20ml-acrylic-paint-4923525.jpg
+        Interior Green: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-interior-green-paint-20ml-acrylic-paint-9167804.jpg
+        Non-Specular Light Gray: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-non-specular-light-gray-paint-20ml-acrylic-paint-2705779.jpg
+        Intermediate Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-intermediate-blue-paint-20ml-acrylic-paint-1532530.jpg
+        Non-Specular Sea Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-non-specular-sea-blue-paint-20ml-acrylic-paint-9321334.jpg
+        Radar Absorbing Dark Gray: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-radar-absorbing-dark-gray-paint-20ml-acrylic-paint-4236844.jpg
+        Stealth Black: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-stealth-black-paint-20ml-acrylic-paint-6142118.jpg
+        Medium Camo Brown: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-medium-camo-brown-paint-20ml-acrylic-paint-5264434.jpg
+        Medium Camo Green: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-medium-camo-green-paint-20ml-acrylic-paint-6098669.jpg
+        Forest Camo Green: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-forest-camo-green-paint-20ml-acrylic-paint-8091643.jpg
+        Dark Gunship Gray: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-dark-gunship-gray-paint-20ml-acrylic-paint-3033188.jpg
+        Haze Gray: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-haze-gray-paint-20ml-acrylic-paint-7324147.jpg
+        Deck Tan: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-deck-tan-paint-20ml-acrylic-paint-6706353.jpg
+        Hull Red: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-hull-red-paint-20ml-acrylic-paint-8512885.jpg
+        Deck Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-navy-blue-paint-20ml-acrylic-paint-1596861.jpg
+        Navy Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-navy-blue-paint-20ml-acrylic-paint-5704644.jpg
+        Dark Sea Gray: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-dark-sea-gray-paint-20ml-acrylic-paint-5861904.jpg
+        Cream: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-cream-paint-20ml-acrylic-paint-9423384.jpg
+        Soiled Wood: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-soiled-wood-paint-20ml-acrylic-paint-4481310.jpg
+        Sabre Steel: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-sabre-steel-paint-20ml-acrylic-paint-7173027.jpg
+        Confederate Gray: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-confederate-gray-paint-20ml-acrylic-paint-6566976.jpg
+        Union Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-union-blue-paint-20ml-acrylic-paint-8515785.jpg
+        Steel: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-steel-paint-20ml-acrylic-paint-1247836.jpg
+    - id: splash-micro-mark-air
+      type: item-image
+      set: Micro-Mark Air
+      urlTemplate: '{name}'
+      rejectBackdrop: false
+      region: *splash
+      spellings:
+        Undercoat Light Gray: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-undercoat-light-gray-paint-20ml-hobby-supplies-5561864.jpg
+        Box Car Red: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-box-car-red-paint-20ml-hobby-supplies-6164693.jpg
+        Caboose Red: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-caboose-red-paint-20ml-hobby-supplies-7394257.jpg
+        Signal Red: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-signal-red-paint-20ml-hobby-supplies-5392407.jpg
+        Signal Green: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-signal-green-paint-20ml-hobby-supplies-5251729.jpg
+        Tarnished Black: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-tarnished-black-paint-20ml-hobby-supplies-7372074.jpg
+        Earth: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-earth-paint-20ml-hobby-supplies-2963025.jpg
+        Reefer Gray: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-reefer-gray-paint-20ml-hobby-supplies-5180619.jpg
+        Dirt: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-dirt-paint-20ml-hobby-supplies-5886493.jpg
+        Depot Buff: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-depot-buff-paint-20ml-hobby-supplies-9067394.jpg
+        Reefer Yellow: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-reefer-yellow-paint-20ml-hobby-supplies-7312359.jpg
+        Steel Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-steel-blue-paint-20ml-hobby-supplies-9454424.jpg
+        Light Sea Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-light-sea-blue-paint-20ml-hobby-supplies-2776829.jpg
+        White: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-white-acrylic-paint-20ml-acrylic-airbrush-paint-6040798.jpg
+        Black: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-black-acrylic-paint-20ml-acrylic-paint-2213454.jpg
+        Medium Gray: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-medium-gray-acrylic-paint-20ml-acrylic-paint-4000789.jpg
+        Grass Green: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-grass-green-acrylic-paint-20ml-acrylic-airbrush-paint-2747453.jpg
+        Light Skin Tone: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-light-skin-tone-acrylic-paint-20ml-acrylic-airbrush-paint-8067020.jpg
+        Sky Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-sky-blue-acrylic-paint-20ml-acrylic-airbrush-paint-3240889.jpg
+        Orange: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-orange-acrylic-paint-20ml-acrylic-airbrush-paint-5648053.jpg
+        Olive: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-olive-acrylic-paint-20ml-acrylic-airbrush-paint-2362392.jpg
+        Flat Brown: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-flat-brown-acrylic-paint-20ml-acrylic-airbrush-paint-9749876.jpg
+        Flat Red: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-flat-red-acrylic-paint-20ml-acrylic-airbrush-paint-3495519.jpg
+        Flat Blue: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-flat-blue-acrylic-paint-20ml-acrylic-airbrush-paint-5870439.jpg
+        Lemon Yellow: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-lemon-yellow-acrylic-paint-20ml-acrylic-airbrush-paint-5639851.jpg
+        Yellow Ochre: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-yellow-ochre-acrylic-paint-20ml-acrylic-airbrush-paint-4284112.jpg
+        Rust Oxide: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-rust-oxide-acrylic-paint-20ml-acrylic-airbrush-paint-5079262.jpg
+        Purple: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-air-purple-acrylic-paint-20ml-acrylic-airbrush-paint-8103015.jpg
+        Aged Concrete: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-aged-concrete-paint-20ml-hobby-supplies-9878873.jpg
+        Engine Black: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-engine-black-paint-20ml-hobby-supplies-7879346.jpg
+        Reefer White: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-reefer-white-paint-20ml-hobby-supplies-6962542.jpg
+    - id: splash-primers-and-clear-coats
+      type: item-image
+      set: Primers and Clear Coats
+      urlTemplate: '{name}'
+      rejectBackdrop: false
+      region: *splash
+      spellings:
+        Gray Airbrush Primer: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-gray-primer-acrylic-paint-20ml-primers-9184197.jpg
+        White Airbrush Primer: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-white-acrylic-airbrush-primer-8oz-primers-7057024.jpg
+        Black Airbrush Primer: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-black-primer-acrylic-paint-20ml-primers-6057647.jpg
+        White Primer: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-white-primer-acrylic-paint-20ml-hobby-supplies-4189742.jpg
+        Black Primer: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-black-primer-acrylic-paint-20ml-primers-6057647.jpg
+        Gray Primer: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-gray-primer-acrylic-paint-20ml-primers-9184197.jpg
+testors:
+  # The chips stand above their names. The catalogue shows a colour once for the bottle, the marker and the spray.
+  charts:
+    - id: catalog-2025-p4
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 3
+      grid: {cellWidth: 28, cellHeight: 44}
+      places:
+        '1103': {x: 505, y: 570.9}
+        '1104': {x: 40.2, y: 646.9}
+        '1112': {x: 252.5, y: 570.9}
+        '1114': {x: 311, y: 570.9}
+        '1116': {x: 180.9, y: 570.9}
+        '1117': {x: 110.3, y: 570.9}
+        '1124': {x: 373.1, y: 646.9}
+        '1125': {x: 245.9, y: 646.9}
+        '1126': {x: 386.9, y: 570.9}
+        '1127': {x: 452.9, y: 570.9}
+        '1134': {x: 110.8, y: 646.9}
+        '1135': {x: 177.8, y: 646.9}
+        '1145': {x: 29.1, y: 570.9}
+        '1192': {x: 314.4, y: 646.9}
+        '1203': {x: 505, y: 570.9}
+        '1204': {x: 40.2, y: 646.9}
+        '1214': {x: 311, y: 570.9}
+        '1224': {x: 373.1, y: 646.9}
+        '1245': {x: 29.1, y: 570.9}
+        '2503': {x: 505, y: 570.9}
+        '2514': {x: 311, y: 570.9}
+        '2524': {x: 373.1, y: 646.9}
+        '2545': {x: 29.1, y: 570.9}
+      sample: {x0: 0.3, y0: 0.6, x1: 0.7, y1: 0.85}
+    - id: catalog-2025-p5
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 4
+      grid: {cellWidth: 28, cellHeight: 44}
+      places:
+        '1105': {x: 408, y: 568.4}
+        '1107': {x: 62.3, y: 54.7}
+        '1108': {x: 124.5, y: 54.7}
+        '1109': {x: 124.3, y: 642.4}
+        '1110': {x: 195.4, y: 54.7}
+        '1111': {x: 264.1, y: 54.7}
+        '1115': {x: 62.7, y: 568.4}
+        '1118': {x: 405.5, y: 54.7}
+        '1133': {x: 470.3, y: 54.7}
+        '1138': {x: 55.5, y: 127.7}
+        '1139': {x: 133.2, y: 127.7}
+        '1140': {x: 529.2, y: 54.7}
+        '1141': {x: 338.1, y: 54.7}
+        '1144': {x: 121, y: 568.4}
+        '1146': {x: 184.2, y: 642.4}
+        '1147': {x: 192.9, y: 127.7}
+        '1149': {x: 391.8, y: 419.2}
+        '1150': {x: 398.9, y: 281.8}
+        '1151': {x: 201.8, y: 568.4}
+        '1152': {x: 343.9, y: 568.4}
+        '1153': {x: 263.4, y: 642.4}
+        '1154': {x: 334.8, y: 642.2}
+        '1162': {x: 269.1, y: 351.4}
+        '1163': {x: 271.4, y: 419.2}
+        '1164': {x: 128.9, y: 351.3}
+        '1165': {x: 58.5, y: 351.3}
+        '1166': {x: 539.9, y: 350.3}
+        '1167': {x: 471.5, y: 350.3}
+        '1168': {x: 57.8, y: 281.8}
+        '1169': {x: 201.2, y: 281.8}
+        '1170': {x: 400.6, y: 350.3}
+        '1171': {x: 195.1, y: 351.3}
+        '1172': {x: 333.9, y: 349.9}
+        '1180': {x: 197.6, y: 419.3}
+        '1181': {x: 62.5, y: 419.3}
+        '1182': {x: 267.9, y: 281.8}
+        '1183': {x: 336.4, y: 419.2}
+        '1184': {x: 535.9, y: 282.2}
+        '1185': {x: 332.6, y: 281.8}
+        '1191': {x: 128.8, y: 281.8}
+        '1197': {x: 471.1, y: 282.2}
+        '1198': {x: 132.8, y: 419.3}
+        '1208': {x: 124.5, y: 54.7}
+        '1209': {x: 124.3, y: 642.4}
+        '1210': {x: 195.4, y: 54.7}
+        '1211': {x: 264.1, y: 54.7}
+        '1238': {x: 55.5, y: 127.7}
+        '1240': {x: 529.2, y: 54.7}
+        '1244': {x: 121, y: 568.4}
+        '1246': {x: 184.2, y: 642.4}
+        '1247': {x: 192.9, y: 127.7}
+        '1249': {x: 391.8, y: 419.2}
+        '1253': {x: 263.4, y: 642.4}
+        '1254': {x: 334.8, y: 642.2}
+        '1258': {x: 57.8, y: 281.8}
+        '1265': {x: 58.5, y: 351.3}
+        '1529': {x: 273.5, y: 568.4}
+        '1530': {x: 533.5, y: 569.1}
+        '1531': {x: 467.4, y: 568.4}
+        '1539': {x: 59.6, y: 642.3}
+        '1629': {x: 273.5, y: 568.4}
+        '1630': {x: 533.5, y: 569.1}
+        '1639': {x: 59.6, y: 642.3}
+        '2511': {x: 264.1, y: 54.7}
+        '2544': {x: 121, y: 568.4}
+        '2546': {x: 184.2, y: 642.4}
+        '2547': {x: 192.9, y: 127.7}
+        '2549': {x: 391.8, y: 419.2}
+      sample: {x0: 0.3, y0: 0.6, x1: 0.7, y1: 0.85}
+    - id: catalog-2025-p6
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 5
+      grid: {cellWidth: 28, cellHeight: 44}
+      places:
+        '1173': {x: 112, y: 51.4}
+        '1174': {x: 180.6, y: 51.4}
+        '1176': {x: 252.5, y: 51.4}
+        '1177': {x: 44.2, y: 51.4}
+        '1226': {x: 184, y: 175.8}
+        '1233': {x: 252.8, y: 175.8}
+        '1290': {x: 325.2, y: 175.8}
+        '1605': {x: 46.8, y: 175.8}
+        '1628': {x: 112.5, y: 175.8}
+      sample: {x0: 0.3, y0: 0.6, x1: 0.7, y1: 0.85}
+    - id: catalog-2025-p11
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 10
+      grid: {cellWidth: 28, cellHeight: 44}
+      places:
+        '1830': {x: 536.2, y: 395.8}
+        '1831': {x: 405.3, y: 326.3}
+        '1832': {x: 135.1, y: 465}
+        '1833': {x: 65.3, y: 326.3}
+        '1834': {x: 262.9, y: 465}
+        '1835': {x: 62.8, y: 395.7}
+        '1836': {x: 329.6, y: 395.7}
+        '1837': {x: 203.8, y: 326.3}
+        '1838': {x: 273.6, y: 326.3}
+        '1840': {x: 342.7, y: 326.3}
+        '1841': {x: 131.1, y: 326.3}
+        '1842': {x: 399.1, y: 395.7}
+        '1843': {x: 263.9, y: 395.7}
+        '1844': {x: 200.1, y: 395.7}
+        '1845': {x: 131.7, y: 395.7}
+        '1846': {x: 472.2, y: 326.3}
+        '1847': {x: 533.8, y: 326.4}
+        '1848': {x: 470.6, y: 395.7}
+        '1849': {x: 62.2, y: 465}
+        '371165': {x: 201.5, y: 465}
+      sample: {x0: 0.3, y0: 0.6, x1: 0.7, y1: 0.85}
+    - id: catalog-2025-p16
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 15
+      grid: {cellWidth: 28, cellHeight: 44}
+      places:
+        '292594': {x: 112.9, y: 468.5}
+        '297419': {x: 182.7, y: 468.5}
+        '297430': {x: 250.5, y: 468.5}
+        '297434': {x: 318.1, y: 468.5}
+        '297439': {x: 384.5, y: 468.5}
+        '297447': {x: 451.7, y: 468.5}
+        '297450': {x: 521, y: 468.5}
+        '297457': {x: 41.9, y: 540}
+        '297461': {x: 112.3, y: 540}
+        '297467': {x: 182.9, y: 540}
+        '297478': {x: 252.3, y: 540}
+        '297479': {x: 317.4, y: 540}
+        '297481': {x: 387.3, y: 540}
+        '297482': {x: 455.8, y: 540}
+        '297484': {x: 514.5, y: 540}
+        '297485': {x: 45.6, y: 614.3}
+        '297843': {x: 112.6, y: 614.3}
+        '316253': {x: 518.7, y: 613.5}
+        '292421A': {x: 180, y: 614.3}
+        '292422A': {x: 249.2, y: 614.3}
+        '292423A': {x: 315.1, y: 613.5}
+        '292424A': {x: 46.5, y: 468.5}
+        '292425A': {x: 384, y: 613.5}
+        '292426A': {x: 450.8, y: 613.5}
+        '292427A': {x: 44.2, y: 687.2}
+        '292428A': {x: 116.3, y: 687.2}
+        '292429A': {x: 186.4, y: 687.2}
+        '292430A': {x: 252.3, y: 687.2}
+        '297431A': {x: 321.2, y: 687.2}
+        '297438A': {x: 387.2, y: 687.2}
+      sample: {x0: 0.3, y0: 0.6, x1: 0.7, y1: 0.85}
+    - id: catalog-2025-p17
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 16
+      grid: {cellWidth: 28, cellHeight: 44}
+      places:
+        '292492': {x: 63.7, y: 52.1}
+        '297503': {x: 282.4, y: 52.1}
+        '297504': {x: 349.1, y: 52.1}
+        '297505': {x: 416.1, y: 52.1}
+        '292495A': {x: 132.8, y: 52.1}
+        '292496A': {x: 197.1, y: 52.1}
+      sample: {x0: 0.3, y0: 0.6, x1: 0.7, y1: 0.85}
+    - id: enamel-set-9132
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 7
+      set: Enamel
+      grid: {originX: 32.3, originY: 177.8, cellWidth: 37.3, cellHeight: 32, cols: 6, rows: 1}
+      names: [Fluorescent Red, Fluorescent Pink]
+      skipCells: [0, 1, 3, 4]
+      sample: {x0: 0.3, y0: 0.3, x1: 0.6, y1: 0.7}
+    - id: enamel-set-9120
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 7
+      set: Enamel
+      grid: {originX: 131, originY: 270.6, cellWidth: 37.3, cellHeight: 32, cols: 5, rows: 1}
+      names: [Engine Red]
+      skipCells: [0, 1, 2, 3]
+      sample: {x0: 0.3, y0: 0.3, x1: 0.6, y1: 0.7}
+    - id: enamel-set-281229
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 7
+      set: Enamel
+      grid: {originX: 131, originY: 363.5, cellWidth: 37.3, cellHeight: 32, cols: 6, rows: 1}
+      names: [Flat Dark Brown, Flat Dark Green, Flat Interior Green, Flat Gunship Gray, Flat Dark Gray]
+      skipCells: [4]
+      sample: {x0: 0.3, y0: 0.3, x1: 0.6, y1: 0.7}
+    - id: acrylic-set-290291
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 11
+      set: Acrylic
+      grid: {originX: 49, originY: 350.8, cellWidth: 37.3, cellHeight: 32, cols: 6, rows: 1}
+      names: [Black, Silver, Red, White, Yellow, Dark Blue]
+      sample: {x0: 0.3, y0: 0.3, x1: 0.6, y1: 0.7}
+    - id: acrylic-set-281228
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 11
+      set: Acrylic
+      grid: {originX: 49.3, originY: 427, cellWidth: 37.3, cellHeight: 32, cols: 6, rows: 1}
+      names: [Flat Black, Flat Dark Gull Gray, Flat Dark Tan, Flat Olive, Flat Camo Green Drab, Flat Tan]
+      sample: {x0: 0.3, y0: 0.3, x1: 0.6, y1: 0.7}
+    - id: acrylic-set-281235
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 11
+      set: Acrylic
+      grid: {originX: 49.3, originY: 508.2, cellWidth: 37.3, cellHeight: 32, cols: 6, rows: 1}
+      names: [Gold, Orange]
+      skipCells: [0, 1, 3, 4]
+      sample: {x0: 0.3, y0: 0.3, x1: 0.6, y1: 0.7}
+    - id: acrylic-set-281235-b
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 11
+      set: Acrylic
+      grid: {originX: 104.8, originY: 563.4, cellWidth: 37.3, cellHeight: 32, cols: 1, rows: 1}
+      names: [Green]
+      sample: {x0: 0.3, y0: 0.3, x1: 0.6, y1: 0.7}
+    - id: acrylic-set-9136
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 11
+      set: Acrylic
+      grid: {originX: 326.1, originY: 350.8, cellWidth: 37.3, cellHeight: 32, cols: 4, rows: 1}
+      names: [Flat Light Ghost Gray, Flat Dark Ghost Gray, Flat Neutral Gray, Charcoal]
+      sample: {x0: 0.3, y0: 0.3, x1: 0.6, y1: 0.7}
+    - id: acrylic-set-9136-b
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 11
+      set: Acrylic
+      grid: {originX: 381.6, originY: 412.5, cellWidth: 37.3, cellHeight: 32, cols: 1, rows: 1}
+      names: [Flat Dark Green]
+      sample: {x0: 0.3, y0: 0.3, x1: 0.6, y1: 0.7}
+    - id: acrylic-set-281236
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 11
+      set: Acrylic
+      grid: {originX: 327.2, originY: 497, cellWidth: 37.3, cellHeight: 32, cols: 4, rows: 1}
+      names: [Purple, Blue, Teal]
+      skipCells: [0]
+      sample: {x0: 0.3, y0: 0.3, x1: 0.6, y1: 0.7}
+    - id: acrylic-set-281234
+      type: grid-image
+      url: https://rustoleumsupport.zendesk.com/hc/en-us/article_attachments/43082891432077
+      page: 11
+      set: Acrylic
+      grid: {originX: 324.7, originY: 702.7, cellWidth: 37.3, cellHeight: 32, cols: 4, rows: 1}
+      names: [Flat White, Flat Gray]
+      skipCells: [1, 2]
+      sample: {x0: 0.3, y0: 0.3, x1: 0.6, y1: 0.7}
+    - id: chart-2003
+      type: grid-image
+      url: https://web.archive.org/web/20030403055430id_/http://www.testors.com:80/tes_cds/color_charts/1300_Testors_(Acrylic).pdf
+      page: 0
+      grid: {cellWidth: 43, cellHeight: 18}
+      places:
+        '1301': {x: 9.7, y: 51.5}
+        '1302': {x: 9.7, y: 73.5}
+        '1303': {x: 9.7, y: 95.5}
+        '1304': {x: 9.7, y: 117.5}
+        '1305': {x: 9.7, y: 139.5}
+        '1306': {x: 9.7, y: 161.5}
+        '1307': {x: 9.7, y: 183.5}
+        '1308': {x: 9.7, y: 205.5}
+        '1309': {x: 9.7, y: 227.5}
+        '1310': {x: 9.7, y: 249.5}
+        '1311': {x: 9.7, y: 271.5}
+        '1701': {x: 9.7, y: 292.7}
+        '1702': {x: 9.7, y: 314.7}
+        '1704': {x: 9.7, y: 336.7}
+        '1705': {x: 9.7, y: 358.7}
+        '1706': {x: 9.7, y: 380.7}
+        '1707': {x: 9.7, y: 402.7}
+        '1708': {x: 9.7, y: 424.7}
+        '1709': {x: 9.7, y: 446.7}
+        '1710': {x: 9.7, y: 468.7}
+        '1910': {x: 9.7, y: 468.7}
+        '1711': {x: 9.7, y: 490.7}
+        '1911': {x: 9.7, y: 490.7}
+        '1712': {x: 9.7, y: 512.7}
+        '1713': {x: 9.7, y: 534.7}
+        '1913': {x: 9.7, y: 534.7}
+        '1714': {x: 9.7, y: 556.7}
+        '1715': {x: 9.7, y: 578.7}
+        '1716': {x: 9.7, y: 600.7}
+        '1717': {x: 9.7, y: 622.7}
+        '1917': {x: 9.7, y: 622.7}
+        '1718': {x: 9.7, y: 645.2}
+        '1719': {x: 9.7, y: 667.2}
+        '1312': {x: 121.3, y: 51.5}
+        '1313': {x: 121.3, y: 73.5}
+        '1314': {x: 121.3, y: 95.5}
+        '1315': {x: 121.3, y: 117.5}
+        '1316': {x: 121.3, y: 139.5}
+        '1317': {x: 121.3, y: 161.5}
+        '1319': {x: 121.3, y: 183.5}
+        '1320': {x: 121.3, y: 205.5}
+        '1321': {x: 121.3, y: 227.5}
+        '1322': {x: 121.3, y: 249.5}
+        '1323': {x: 121.3, y: 271.5}
+        '1720': {x: 121.3, y: 292.7}
+        '1920': {x: 121.3, y: 292.7}
+        '1721': {x: 121.3, y: 314.7}
+        '1722': {x: 121.3, y: 336.7}
+        '1723': {x: 121.3, y: 358.7}
+        '1923': {x: 121.3, y: 358.7}
+        '1725': {x: 121.3, y: 380.7}
+        '1726': {x: 121.3, y: 402.7}
+        '1926': {x: 121.3, y: 402.7}
+        '1728': {x: 121.3, y: 424.7}
+        '1729': {x: 121.3, y: 446.7}
+        '1929': {x: 121.3, y: 446.7}
+        '1730': {x: 121.3, y: 468.7}
+        '1930': {x: 121.3, y: 468.7}
+        '1731': {x: 121.3, y: 490.7}
+        '1732': {x: 121.3, y: 512.7}
+        '1733': {x: 121.3, y: 534.7}
+        '1933': {x: 121.3, y: 534.7}
+        '1734': {x: 121.3, y: 556.7}
+        '1735': {x: 121.3, y: 578.7}
+        '1736': {x: 121.3, y: 600.7}
+        '1740': {x: 121.3, y: 645.2}
+        '1741': {x: 121.3, y: 667.2}
+        '1324': {x: 232.9, y: 51.5}
+        '1325': {x: 232.9, y: 73.5}
+        '1326': {x: 232.9, y: 95.5}
+        '1327': {x: 232.9, y: 117.5}
+        '1328': {x: 232.9, y: 139.5}
+        '1329': {x: 232.9, y: 161.5}
+        '1330': {x: 232.9, y: 183.5}
+        '1331': {x: 232.9, y: 205.5}
+        '1332': {x: 232.9, y: 227.5}
+        '1333': {x: 232.9, y: 249.5}
+        '1334': {x: 232.9, y: 271.5}
+        '1742': {x: 232.9, y: 292.7}
+        '1942': {x: 232.9, y: 292.7}
+        '1744': {x: 232.9, y: 314.7}
+        '1745': {x: 232.9, y: 336.7}
+        '1747': {x: 232.9, y: 358.7}
+        '1947': {x: 232.9, y: 358.7}
+        '1749': {x: 232.9, y: 380.7}
+        '1949': {x: 232.9, y: 380.7}
+        '1950': {x: 232.9, y: 402.7}
+        '1954': {x: 232.9, y: 424.7}
+        '1955': {x: 232.9, y: 446.7}
+        '1963': {x: 232.9, y: 534.7}
+        '1764': {x: 232.9, y: 556.7}
+        '1768': {x: 232.9, y: 578.7}
+        '1772': {x: 232.9, y: 600.7}
+        '1972': {x: 232.9, y: 600.7}
+        '1775': {x: 232.9, y: 622.7}
+        '1336': {x: 344.6, y: 51.5}
+        '1337': {x: 344.6, y: 73.5}
+        '1338': {x: 344.6, y: 95.5}
+        '1339': {x: 344.6, y: 117.5}
+        '1340': {x: 344.6, y: 139.5}
+        '1341': {x: 344.6, y: 161.5}
+        '1342': {x: 344.6, y: 183.5}
+        '1780': {x: 344.6, y: 292.7}
+        '1781': {x: 344.6, y: 314.7}
+        '1782': {x: 344.6, y: 336.7}
+        '1785': {x: 344.6, y: 358.7}
+        '1786': {x: 344.6, y: 380.7}
+        '1787': {x: 344.6, y: 402.7}
+        '1788': {x: 344.6, y: 424.7}
+        '1988': {x: 344.6, y: 424.7}
+        '1790': {x: 344.6, y: 446.7}
+        '1791': {x: 344.6, y: 468.7}
+        '1792': {x: 344.6, y: 490.7}
+        '1992': {x: 344.6, y: 490.7}
+        '1793': {x: 344.6, y: 512.7}
+        '1993': {x: 344.6, y: 512.7}
+        '1794': {x: 344.6, y: 534.7}
+        '1994': {x: 344.6, y: 534.7}
+        '1795': {x: 344.6, y: 556.7}
+        '1796': {x: 344.6, y: 578.7}
+      sample: {x0: 0.3, y0: 0.3, x1: 0.7, y1: 0.7}
+floquil:
+  charts:
+    - id: chart-2003
+      type: grid-image
+      url: https://web.archive.org/web/20030403051910id_/http://www.testors.com:80/tes_cds/color_charts/110000_Floquil%20RR%20(Enamel).pdf
+      page: 0
+      grid: {cellWidth: 43, cellHeight: 18}
+      places:
+        '110006': {x: 10.2, y: 40.4}
+        '110007': {x: 10.2, y: 62.4}
+        '130007': {x: 10.2, y: 62.4}
+        '110009': {x: 10.2, y: 84.4}
+        '130009': {x: 10.2, y: 84.4}
+        '110010': {x: 10.2, y: 106.4}
+        '130010': {x: 10.2, y: 106.4}
+        '110011': {x: 10.2, y: 128.4}
+        '130011': {x: 10.2, y: 128.4}
+        '110012': {x: 10.2, y: 150.4}
+        '130012': {x: 10.2, y: 150.4}
+        '110013': {x: 10.2, y: 172.4}
+        '130013': {x: 10.2, y: 172.4}
+        '110014': {x: 10.2, y: 194.4}
+        '110016': {x: 10.2, y: 238.4}
+        '110017': {x: 10.2, y: 260.4}
+        '110020': {x: 10.2, y: 282.4}
+        '130020': {x: 10.2, y: 282.4}
+        '110023': {x: 10.2, y: 304.4}
+        '110025': {x: 10.2, y: 326.4}
+        '130025': {x: 10.2, y: 326.4}
+        '110030': {x: 10.2, y: 348.4}
+        '130030': {x: 10.2, y: 348.4}
+        '110031': {x: 10.2, y: 370.4}
+        '130031': {x: 10.2, y: 370.4}
+        '110033': {x: 10.2, y: 392.4}
+        '110034': {x: 10.2, y: 414.4}
+        '110035': {x: 10.2, y: 436.4}
+        '110040': {x: 10.2, y: 458.4}
+        '130040': {x: 10.2, y: 458.4}
+        '110041': {x: 10.2, y: 480.4}
+        '110044': {x: 10.2, y: 502.4}
+        '110045': {x: 10.2, y: 524.4}
+        '130045': {x: 10.2, y: 524.4}
+        '110048': {x: 10.2, y: 546.4}
+        '130048': {x: 10.2, y: 546.4}
+        '110050': {x: 121.8, y: 40.4}
+        '130050': {x: 121.8, y: 40.4}
+        '110051': {x: 121.8, y: 62.4}
+        '110056': {x: 121.8, y: 84.4}
+        '110058': {x: 121.8, y: 106.4}
+        '110065': {x: 121.8, y: 128.4}
+        '110070': {x: 121.8, y: 150.4}
+        '130070': {x: 121.8, y: 150.4}
+        '110073': {x: 121.8, y: 172.4}
+        '110074': {x: 121.8, y: 194.4}
+        '130074': {x: 121.8, y: 194.4}
+        '110081': {x: 121.8, y: 216.4}
+        '130081': {x: 121.8, y: 216.4}
+        '110082': {x: 121.8, y: 238.4}
+        '130082': {x: 121.8, y: 238.4}
+        '110083': {x: 121.8, y: 260.4}
+        '110084': {x: 121.8, y: 282.4}
+        '110085': {x: 121.8, y: 304.4}
+        '110086': {x: 121.8, y: 326.4}
+        '110087': {x: 121.8, y: 348.4}
+        '110088': {x: 121.8, y: 370.4}
+        '110100': {x: 121.8, y: 392.4}
+        '110101': {x: 121.8, y: 414.4}
+        '130101': {x: 121.8, y: 414.4}
+        '110103': {x: 121.8, y: 436.4}
+        '110104': {x: 121.8, y: 458.4}
+        '110105': {x: 121.8, y: 480.4}
+        '110108': {x: 121.8, y: 502.4}
+        '110119': {x: 121.8, y: 524.4}
+        '110130': {x: 121.8, y: 546.4}
+        '110131': {x: 231.5, y: 40.4}
+        '110132': {x: 231.5, y: 62.4}
+        '110133': {x: 231.5, y: 84.4}
+        '110134': {x: 231.5, y: 106.4}
+        '110135': {x: 231.5, y: 128.4}
+        '110136': {x: 231.5, y: 150.4}
+        '110144': {x: 231.5, y: 172.4}
+        '110166': {x: 231.5, y: 194.4}
+        '110167': {x: 231.5, y: 216.4}
+        '110168': {x: 231.5, y: 238.4}
+        '110174': {x: 231.5, y: 260.4}
+        '110175': {x: 231.5, y: 282.4}
+        '110176': {x: 231.5, y: 304.4}
+        '110177': {x: 231.5, y: 326.4}
+        '110178': {x: 231.5, y: 348.4}
+        '110179': {x: 231.5, y: 370.4}
+        '110183': {x: 231.5, y: 392.4}
+        '110184': {x: 231.5, y: 414.4}
+        '110186': {x: 231.5, y: 436.4}
+        '110250': {x: 231.5, y: 458.4}
+        '110252': {x: 231.5, y: 480.4}
+        '110254': {x: 231.5, y: 502.4}
+        '110256': {x: 231.5, y: 524.4}
+        '110260': {x: 231.5, y: 546.4}
+        '110262': {x: 343.1, y: 40.4}
+        '110280': {x: 343.1, y: 62.4}
+        '110282': {x: 343.1, y: 84.4}
+        '110310': {x: 343.1, y: 106.4}
+        '110320': {x: 343.1, y: 128.4}
+        '110330': {x: 343.1, y: 150.4}
+        '110350': {x: 343.1, y: 172.4}
+        '110352': {x: 343.1, y: 194.4}
+        '110354': {x: 343.1, y: 216.4}
+        '110356': {x: 343.1, y: 238.4}
+        '110450': {x: 343.1, y: 260.4}
+        '110601': {x: 343.1, y: 282.4}
+        '130601': {x: 343.1, y: 282.4}
+        '330009': {x: 343.1, y: 304.4}
+        '330010': {x: 343.1, y: 326.4}
+      sample: {x0: 0.3, y0: 0.3, x1: 0.7, y1: 0.7}
+# The name stands in the middle of each chip, so its upper edge is read. The chips of the metallics and of the paints that change
+# colour show a shine. That of Alphanamel's Vermilion is dark red, though it says Pantone 166 C, an orange: it is left out.
+alpha-6:
+  charts:
+  - id: alphanamel-2021
+    type: grid-image
+    set: Alphanamel
+    url: https://alpha6corporation.com/wp-content/uploads/2021/07/DL_Alphanamel_rgb.png
+    grid: {originX: 153, originY: 386, cellWidth: 315, cellHeight: 102.35, cols: 3, rows: 18}
+    skipCells: [11]
+    names:
+      [ Alpha White, Alpha Red, Wine, Light Grey, Dark Pink, Dark Red, Alpha Grey, Hot Pink, Oxide, Dark Grey,
+        Raspberry Sherbet, McKeag's Black, Blackberry Sherbet, Burnt Orange, Dark Olive, Violet, Blood Orange,
+        Chocolate Brown, Alpha Purple, Alpha Orange, Medium Brown, Meyer's Dark Blue, Orange Sherbet, Army Green,
+        Alpha Blue, Blush, Chartreuse, Light Blue, Tan, Olive, Baby Blue, Dark Yellow, Alpha Green,
+        Blueberry Sherbet, Imitation Gold, Monster Green, Aqua, Alpha Yellow, DoRr's Green, Light Teal,
+        Liquid Sunshine, Mint, Dark Teal, Lemon Sherbet, Jadeite, Bright Teal, Ivory, Electroshock Pink,
+        Electroshock Red, Electroshock Orange, Electroshock Yellow, Electroshock Green, Electroshock Blue ]
+    sample: {x0: 0.05, y0: 0.05, x1: 0.92, y1: 0.12}
+  - id: alphakrylik-2024
+    type: grid-image
+    set: Alphakrylik
+    url: https://alpha6corporation.com/wp-content/uploads/2024/11/AlphanamelAlphakrylik_colorchart.jpg
+    grid: {originX: 1198, originY: 183, cellWidth: 149, cellHeight: 47.35, cols: 3, rows: 20}
+    skipCells: [55, 56, 57, 58, 59]
+    names:
+      [ Jet Black, Light Blue, Baby Blue, Dark Grey, Alpha Blue, Turquoise, Alpha Grey, Ultramarine, Peacock,
+        Light Grey, Dark Blue, Dark Green, Alpha White, Alpha Purple, Alpha Green, Ivory, Concord, Monster Green,
+        Lemon Sherbet, Burgundy, Slime Green, Alpha Yellow, Hot Pink, Mint, Dark Yellow, Fuchsia, Army Green,
+        Orange Sherbet, Violet, Dark Olive, Light Orange, Blackberry Sherbet, Chocolate, Alpha Orange,
+        Raspberry Sherbet, Medium Brown, Dark Orange, Dark Pink, Burnt Caramel, Vermilion, Coral, Caramel, Alpha Red,
+        Burnt Orange, Rustique, Brick Red, Oxide, Goldenrod, Electroshock Magenta, Electroshock Pink,
+        Electroshock Red, Electroshock Yellow, Electroshock Green, Electroshock Blue, Electroshock Orange ]
+    sample: {x0: 0.05, y0: 0.07, x1: 0.9, y1: 0.15}
+  - id: alphaflex-2022
+    type: grid-image
+    set: AlphaFlex
+    url: https://alpha6corporation.com/wp-content/uploads/2022/09/DL_AlphaFlex_rgb.jpg
+    grid: {originX: 160, originY: 364, cellWidth: 310.3, cellHeight: 98.8, cols: 3, rows: 21}
+    skipCells: [48, 49, 50, 51, 52, 60, 61, 62]
+    names:
+      [ Jet Black, Aqua, Sea Foam, Dark Grey, French Blue, Turquoise, Medium Grey, Light Blue, Peacock, Taupe,
+        Alpha Blue, Dark Green, Alpha White, Ultramarine, Alpha Green, Ivory, Dark Blue, Monster Green,
+        Lemon Sherbet, Concord, Slime Green, Alpha Yellow, Alpha Purple, Mint Green, Dark Yellow, Hot Pink, Sage,
+        Orange Sherbet, Fuchsia, Army Green, Peach, Violet, Dark Olive, Alpha Orange, Blackberry Sherbet,
+        Medium Brown, Dark Orange, Raspberry Sherbet, Burnt Caramel, Vermilion, Dark Pink, Caramel, Alpha Red, Coral,
+        Rustique, Brick Red, Burgundy, Goldenrod, Electroshock Orange, Electroshock Magenta, Electroshock Pink,
+        Electroshock Red, Electroshock Yellow, Electroshock Green, Electroshock Blue ]
+    sample: {x0: 0.05, y0: 0.05, x1: 0.92, y1: 0.12}

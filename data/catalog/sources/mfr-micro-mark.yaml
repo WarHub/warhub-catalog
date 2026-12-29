@@ -1,0 +1,38 @@
+id: mfr-micro-mark
+kind: manufacturer
+makes: [micro-mark]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: shopify-paints
+baseUrl: https://micromark.com
+scope:
+  currency: usd
+  collections: [micro-mark-paint, paint]
+  # The vendor is Micro-Mark, its old company name SMI (Scientific Models), or who fills the bottles.
+  vendors: [Micro-Mark, SMI, ACRYLICOS VALLEJO SL, 'Plus Craft International Co., LTD.']
+  manufacturer: Micro-Mark
+  # Left out: brushes, books, cases, empty bottles (29441, 29442), clay, and the 8 oz. bottles of what is sold in 20 ml too
+  # (29265-29267, 29277 thinners, cleaner and flow improver, 29271-29273 primers, 29385 clear coat).
+  includeCodes: '29(?!26[567]\z|27[1237]\z|385\z|44[12]\z)\d{3}K?|88\d{3}P|911(?:67K|83|95)|81632'
+  # "29447 US Olive Drab", "29457 – Insignia White", "Union Blue (#29502)". Not the numbers of other sets, and not
+  # those that a box of boxes names: "Our #29269".
+  contents: codes
+  contentsCode: >-
+    (?<![\w#.])(?!29(?:3(?:4[789]|5[02]|6[79]|84|91)|4(?:2|3[78]|4[0-4]|56|6[56]|7[5-9]|8[49]|96)|503))(29[2-5]\d\d)(?=\s+(?:[–-]\s+)?[A-Z])|(?<=\(#)(?!29(?:3(?:4[789]|5[02]|6[79]|84|91)|4(?:2|3[78]|4[0-4]|56|6[56]|7[5-9]|8[49]|96)|503))(29[2-5]\d\d)(?=\))
+politeness:
+  rps: 0.3
+contract:
+  # 85 % of 212 on 2026-12-28.
+  minCount: 180
+  maxDropPct: 20
+  requiredFieldRates:
+    name: 1.0
+    sku: 1.0
+crossoverToProducts:
+  reason: >
+    The shop calls a box of several bottles a set, a bundle, a package, a system or an add-on to a model. Its single paints are
+    called none of these. Measured 2026-12-28 on all rows.
+  category: paint-set
+  anyOf:
+    - nameMatches: '\b(?:Set|Bundle|Pack|Package|System|Add-On)\b'

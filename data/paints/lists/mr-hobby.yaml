@@ -24,6 +24,12 @@ mr-hobby:
     - title: 'Mr.HOBBY Catalogue 2025 English Ver.'
       url: https://www.mr-hobby.com/en/record-download/catalog/30
       read: '2026-12-23'
+    - title: Mr. Hobby Europe, the maker's shelves
+      url: https://mrhobby-europe.com/products/paints/
+      read: '2026-12-28'
+    - title: Gundam colour chart of a modeller's site
+      url: https://www.mech9.com/p/gundam-color.html
+      read: '2026-12-28'
   ranges:
     - set: Mr Color
       volumeMl: 10
@@ -855,6 +861,100 @@ mr-hobby:
         PSM04: {name: 'Plannosaurus Brown'}
         PSM05: {name: 'Plannosaurus Yellow'}
         PSM06: {name: 'Plannosaurus Blue'}
+    # The maker's European site, which also sells what the Japanese lists do not have. It prints the barcode of each paint. GGX1
+    # White and GGX2 Black are left out: they are LG1 and LG2 in a bottle of 18 ml.
+    - set: Mr Color 40th Anniversary Edition
+      volumeMl: 10
+      url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-40th-anniversary-edition/
+      paints:
+        AVC02: {name: Previous Silver, finish: Metallic, barcode: '4973028631487'}
+        AVC03: {name: Cranberry Red Pearl, finish: Metallic, barcode: '4973028631494'}
+        AVC04: {name: Kitten Blue Pearl, finish: Metallic, barcode: '4973028631753'}
+    - set: Mr Color 40th Anniversary Edition
+      status: discontinued
+      volumeMl: 10
+      url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-40th-anniversary-edition/
+      paints:
+        AVC01: {name: Graphite Black, barcode: '4973028631470'}
+        AVC05: {name: Previous Blue, barcode: '4973028631760'}
+        AVC06: {name: Russian Aircraft Blue I, barcode: '4973028631777'}
+        AVC07: {name: Previous Red, barcode: '4973028631784'}
+        AVC08: {name: Russian Blood Red I, barcode: '4973028631890'}
+        AVC09: {name: Russian Blood Red II, barcode: '4973028631906'}
+    - set: Mr Color GGX
+      volumeMl: 18
+      url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-ggx/
+      paints:
+        GGX3: {name: GGX Hermann Red, finish: Gloss, barcode: '4973028720730'}
+        GGX4: {name: GGX Chiara Yellow, finish: Gloss, barcode: '4973028720747'}
+        GGX5: {name: GGX Susie Blue, finish: Gloss, barcode: '4973028720754'}
+        GGX6: {name: GGX Morrie Green, finish: Gloss, barcode: '4973028720761'}
+        GGX100: {name: GGX Super Clear IV, finish: Gloss, barcode: '4973028720778'}
+    - set: Aqueous GunBuster Color
+      status: discontinued
+      volumeMl: 18
+      url: https://mrhobby-europe.com/products/paints/aqueous-hobby-color/gunbuster-color/
+      paints:
+        HTN01: {name: Violet Gray, barcode: '4973028734553'}
+        HTN02: {name: Orange Yellow, barcode: '4973028734560'}
+        HTN03: {name: Dark Gray, barcode: '4973028734577'}
+        HTN04: {name: Red, barcode: '4973028734584'}
+    - set: Aqueous LINKL PLANET Color
+      volumeMl: 18
+      url: https://mrhobby-europe.com/products/paints/aqueous-hobby-color/linkl-planet-color/
+      paints:
+        HLP03: {name: Sana Sato Stella Orange, barcode: '4973028929324'}
+        HLP04: {name: Remi Amakawa Stella Yellow, barcode: '4973028929331'}
+        HLP05: {name: Mei Arai Stella Green, barcode: '4973028929348'}
+        HLP06: {name: Nana Miyazaki Stella Sky Blue, barcode: '4973028929355'}
+        HLP07: {name: Yuka Ishida Stella Blue, barcode: '4973028929362'}
+        HLP08: {name: Kozue Kobashigawa Stella Purple, barcode: '4973028929379'}
+    - set: Aqueous LINKL PLANET Color
+      status: discontinued
+      volumeMl: 18
+      url: https://mrhobby-europe.com/products/paints/aqueous-hobby-color/linkl-planet-color/
+      paints:
+        HLP01: {name: Rena Ando Stella Pink, barcode: '4973028929300'}
+        HLP02: {name: Erika Ishikawa Stella Red, barcode: '4973028929317'}
+        HLP09: {name: Matoi Ohoto Stella Pearl White, barcode: '4973028929386'}
+    # Limited runs of Gundam colours. XUG07 and XUG09 were first sold as XUG04 and XUG05, for another kit.
+    - set: Mr Color Gundam Color
+      statedBy: community
+      status: suspected-discontinued
+      volumeMl: 18
+      url: https://www.mech9.com/p/gundam-color.html
+      paints:
+        XUG01: {name: Sinanju Red}
+        XUG02: {name: Neo Zeong Red}
+        XUG03: {name: G-Self Blue}
+        XUG06: {name: Hyakushiki Gold}
+        XUG07: {name: Exam Blue 1}
+        XUG08: {name: Exam Blue 2}
+        XUG09: {name: Nimbus Red}
+    # Only in the box CS666 "J.A.S.D.F. Aluminized Old-Timer".
+    - set: Mr Color
+      statedBy: shop
+      soldSeparately: false
+      volumeMl: 10
+      url: https://www.super-hobby.com/products/CS666-JASDF-Aluminized-Old-Timer.html
+      paints:
+        '377': {name: Aluminized Silver FS17178, finish: Metallic, type: Metallic}
+        '378': {name: JASDF Landing Gear White}
+        '379': {name: JASDF Cockpit Dark Gull Gray, finish: Satin}
+    # The range that Super Metallic 2 took the place of.
+    - set: Mr Color Super Metallic
+      statedBy: shop
+      status: discontinued
+      volumeMl: 18
+      url: https://www.scalemodelshop.co.uk/18ml-super-metallic-super-fine-silver-mr-hobby-sm-01-p7765/
+      paints:
+        SM01: {name: Super Fine Silver, finish: Metallic}
+        SM02: {name: Super Gold, finish: Metallic, page: 'https://www.jadarhobby.pl/mrcolor-sm02-super-gold-18ml-p-5241.html?manufacturers_id=251'}
+        SM03: {name: Super Iron, finish: Metallic}
+        SM04: {name: Super Stainless, finish: Metallic}
+        SM05: {name: Super Titanium, finish: Metallic}
+        SM06: {name: Super Chrome Silver, finish: Metallic}
+        SM07: {name: Super Plate Silver, finish: Metallic, page: 'https://www.jadarhobby.pl/mrcolor-sm07-super-plate-silver-18ml-wthinner-p-15078.html?language=en'}
   finishes:
     Gloss: [
       '1', '2', '3', '4', '5', '6', '7', '34', '46', '47', '48', '49', '50', '59', '63', '64', '65', '66',

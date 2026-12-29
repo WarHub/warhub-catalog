@@ -1,0 +1,47 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: Testors
+maker: testors
+ranges:
+  Enamel: {type: Standard, volumeMl: 7, container: bottle}
+  Enamel Spray: {type: Spray, volumeMl: 89, container: spray}
+  Enamel Marker: {type: Marker, volumeMl: 10, container: marker}
+  Primers, Clears & Thinners: {type: Technical}
+  Specialty Spray: {type: Spray, volumeMl: 89, container: spray}
+  # "Gloss hardcoat with subtle metallic finish", paint and primer in one.
+  Extreme Lacquer: {type: Spray, volumeMl: 89, container: spray}
+  Paint Pens: {type: Marker, madeFor: craft, volumeMl: 10, container: marker}
+  Acrylic: {type: Standard, volumeMl: 7, container: bottle}
+  Acrylic Marker: {type: Marker, volumeMl: 10, container: marker}
+  Craft Paint: {type: Standard, madeFor: craft, volumeMl: 59, container: bottle}
+  Acrylic 1300: {type: Standard, volumeMl: 7, container: bottle}
+  Model Master Enamel: {type: Standard, volumeMl: 15, container: bottle}
+  Model Master Enamel Spray: {type: Spray, volumeMl: 89, container: spray}
+  Model Master Automotive Enamel: {type: Standard, volumeMl: 15, container: bottle}
+  Model Master Automotive Enamel Spray: {type: Spray, volumeMl: 89, container: spray}
+  Model Master Metalizer: {type: Metallic, volumeMl: 15, container: bottle}
+  Model Master Metalizer Spray: {type: Metallic, volumeMl: 89, container: spray}
+  Model Master Acrylic Enamel: {type: Standard, volumeMl: 15, container: bottle}
+  Model Master Acrylic Railroad Color: {type: Standard, volumeMl: 15, container: bottle}
+  Colors by Boyd: {type: Standard, volumeMl: 15, container: bottle}
+  Colors by Boyd Spray: {type: Spray, volumeMl: 89, container: spray}
+  Stock Car Detailing Color: {type: Standard, volumeMl: 15, container: bottle}
+  Stock Car Enamel Spray: {type: Spray, volumeMl: 89, container: spray}
+  CreateFX Acrylic Wash: {type: Wash, volumeMl: 30, container: bottle}
+  CreateFX Acrylic Clear Finish: {type: Varnish, volumeMl: 30, container: bottle}
+  CreateFX Enamel: {type: Standard, volumeMl: 30, container: bottle}
+  CreateFX Enamel Spray: {type: Spray, volumeMl: 89, container: spray}
+  CreateFX Enamel Stain: {type: Wash, volumeMl: 30, container: bottle}
+  CreateFX Textured Spray: {type: Spray, volumeMl: 86, container: spray}
+  Model Master Weathering Marker: {type: Marker, volumeMl: 10, container: marker}
+  Model Master Acryl: {type: Standard, volumeMl: 15, container: bottle}
+  Model Master Automotive Lacquer Spray: {type: Spray, volumeMl: 89, container: spray}
+  Model Master Lacquer Top Coat: {type: Varnish, volumeMl: 89, container: spray}
+  Aztek Acrylic: {type: Air, volumeMl: 59, container: bottle}
+names:
+- {role: primer, name: 'Primer( |$)'}
+- {role: varnish, name: 'Clear|Dullcote|Glosscote|Sealer$'}
+- {role: medium, name: 'Thinner$'}
+- {role: cleaner, name: 'Cleaner$'}
+- {type: Transparent, isClear: true, name: '^Transparent '}
+harvest:
+  isOnlySource: true

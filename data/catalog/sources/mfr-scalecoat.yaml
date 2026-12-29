@@ -1,0 +1,24 @@
+id: mfr-scalecoat
+kind: manufacturer
+makes: [scalecoat]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: shopify-paints
+baseUrl: https://scalecoat.com
+scope:
+  currency: usd
+  vendors: [Scalecoat]
+  # The shop files nothing under a type. Left out: jars, caps, tape, glue, jigs, and the thinners in 2 and 32 oz.
+  includeTitles: '^Scalecoat (?:II? (?!2oz |Thinner 32oz )|Quick Dry |Sanding Sealer |Wash Away |Metal Stripper )'
+  # The barcode is only on each paint's own page, and is made of its number: see barcodeBlock in paints/makers/scalecoat.yaml.
+  skipDetails: true
+politeness:
+  rps: 0.3
+contract:
+  # 85 % of 341 on 2026-12-28.
+  minCount: 290
+  maxDropPct: 20
+  requiredFieldRates:
+    name: 1.0
+    sku: 0.9
