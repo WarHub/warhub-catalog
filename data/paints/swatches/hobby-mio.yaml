@@ -5,6 +5,70 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 hobby-mio:
+  Antique Gold|Super Metallic Marker|:
+    hex: '#8F5F42'
+    method: grid-image
+    chart: super-metallic
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181808%2FSPCldwnO66c34fc46e559_1724075972.jpg&w=3840&q=85
+    sourceSha256: 36feb34effbe768de65018eda37d3e3d8ce415240d6045727254bcdc71243978
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#54331D'
+        - pos: 0.3
+          hex: '#764A30'
+        - pos: 0.5
+          hex: '#8F5F42'
+        - pos: 0.7
+          hex: '#C08A63'
+        - pos: 0.9
+          hex: '#FCCEA5'
+  Armor Black|Mecha Marker|MC01:
+    hex: '#122A47'
+    code: MC01
+    method: item-image
+    chart: mecha-markers-1
+    source: catalog imageUrl
+    confidence: high
+  Armor White|Mecha Marker|MC02:
+    hex: '#252C36'
+    code: MC02
+    method: item-image
+    chart: mecha-markers-1
+    source: catalog imageUrl
+    confidence: medium
+  Awakening Red|Laser Pearlescent Marker|P-03:
+    hex: '#AD6A8A'
+    code: P-03
+    method: item-image
+    chart: laser-pearl-spoons
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#371018'
+        - pos: 0.3
+          hex: '#773A46'
+        - pos: 0.5
+          hex: '#AD6A8A'
+        - pos: 0.7
+          hex: '#D39ABF'
+        - pos: 0.9
+          hex: '#FCD4DE'
+  Black Surfacer|Acrylic Surfacer|W201:
+    hex: '#090909'
+    code: W201
+    method: item-image
+    chart: acrylic-surfacer-coins
+    source: catalog imageUrl
+    confidence: high
   Black|Acrylic Basic Color|W002:
     hex: '#050505'
     code: W002
@@ -18,6 +82,150 @@ hobby-mio:
     method: stated
     chart: colour-list
     source: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86%E5%9F%BA%E7%A4%8E%E8%89%B2-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-%E9%BB%91%E8%89%B2-%E7%81%B0%E8%89%B2-%E7%99%BD%E8%89%B2-%E7%B4%85%E8%89%B2-%E8%97%8D%E8%89%B2-50ml
+    confidence: high
+  Champagne Gold (Light)|Acrylic Metal Color|W108:
+    hex: '#EFDAAB'
+    code: W108
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#817157'
+        - pos: 0.3
+          hex: '#C8B187'
+        - pos: 0.5
+          hex: '#EFDAAB'
+        - pos: 0.7
+          hex: '#F6E7BE'
+        - pos: 0.9
+          hex: '#F8ECC7'
+  Champagne Gold|Acrylic Metal Color|W107:
+    hex: '#ECCF92'
+    code: W107
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#847149'
+        - pos: 0.3
+          hex: '#C0A673'
+        - pos: 0.5
+          hex: '#ECCF92'
+        - pos: 0.7
+          hex: '#F8DEA3'
+        - pos: 0.9
+          hex: '#F9E4AE'
+  Champagne Gold|Metallic Color|107:
+    hex: '#99988C'
+    code: '107'
+    method: item-image
+    chart: metallic-spoons-2
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#403D34'
+        - pos: 0.3
+          hex: '#6A6758'
+        - pos: 0.5
+          hex: '#99988C'
+        - pos: 0.7
+          hex: '#DADAD9'
+        - pos: 0.9
+          hex: '#EFEEF1'
+  Clear Black|Clear Color|043:
+    hex: '#534C47'
+    code: '043'
+    method: grid-image
+    chart: clear
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419773%2FEwzVhBor66f025647fedd_1727014244.jpg&w=3840&q=85
+    sourceSha256: f3ae06f9fa31ec2fb22931314159253e4e125a927624953d0dfcf217a448259a
+    page: 0
+    confidence: high
+  Clear Blue Green|Clear Color|048:
+    hex: '#4AB2A9'
+    code: '048'
+    method: grid-image
+    chart: clear
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419773%2FEwzVhBor66f025647fedd_1727014244.jpg&w=3840&q=85
+    sourceSha256: f3ae06f9fa31ec2fb22931314159253e4e125a927624953d0dfcf217a448259a
+    page: 0
+    confidence: high
+  Clear Blue|Clear Color|044:
+    hex: '#157DC3'
+    code: '044'
+    method: grid-image
+    chart: clear
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419773%2FEwzVhBor66f025647fedd_1727014244.jpg&w=3840&q=85
+    sourceSha256: f3ae06f9fa31ec2fb22931314159253e4e125a927624953d0dfcf217a448259a
+    page: 0
+    confidence: high
+  Clear Light Green|Clear Color|047:
+    hex: '#5CB73C'
+    code: '047'
+    method: grid-image
+    chart: clear
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419773%2FEwzVhBor66f025647fedd_1727014244.jpg&w=3840&q=85
+    sourceSha256: f3ae06f9fa31ec2fb22931314159253e4e125a927624953d0dfcf217a448259a
+    page: 0
+    confidence: high
+  Clear Orange|Clear Color|042:
+    hex: '#E49645'
+    code: '042'
+    method: grid-image
+    chart: clear
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419773%2FEwzVhBor66f025647fedd_1727014244.jpg&w=3840&q=85
+    sourceSha256: f3ae06f9fa31ec2fb22931314159253e4e125a927624953d0dfcf217a448259a
+    page: 0
+    confidence: high
+  Clear Pink|Clear Color|049:
+    hex: '#DB4D96'
+    code: '049'
+    method: grid-image
+    chart: clear
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419773%2FEwzVhBor66f025647fedd_1727014244.jpg&w=3840&q=85
+    sourceSha256: f3ae06f9fa31ec2fb22931314159253e4e125a927624953d0dfcf217a448259a
+    page: 0
+    confidence: high
+  Clear Purple|Clear Color|046:
+    hex: '#921288'
+    code: '046'
+    method: grid-image
+    chart: clear
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419773%2FEwzVhBor66f025647fedd_1727014244.jpg&w=3840&q=85
+    sourceSha256: f3ae06f9fa31ec2fb22931314159253e4e125a927624953d0dfcf217a448259a
+    page: 0
+    confidence: high
+  Clear Red|Clear Color|041:
+    hex: '#DC3641'
+    code: '041'
+    method: grid-image
+    chart: clear
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419773%2FEwzVhBor66f025647fedd_1727014244.jpg&w=3840&q=85
+    sourceSha256: f3ae06f9fa31ec2fb22931314159253e4e125a927624953d0dfcf217a448259a
+    page: 0
+    confidence: high
+  Clear Yellow|Clear Color|045:
+    hex: '#F9F031'
+    code: '045'
+    method: grid-image
+    chart: clear
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419773%2FEwzVhBor66f025647fedd_1727014244.jpg&w=3840&q=85
+    sourceSha256: f3ae06f9fa31ec2fb22931314159253e4e125a927624953d0dfcf217a448259a
+    page: 0
     confidence: high
   Cobalt Blue|Acrylic Premium Color|W805:
     hex: '#0C13CB'
@@ -54,6 +262,48 @@ hobby-mio:
     chart: colour-list
     source: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-001-073-basic-color-series-100ml-airbrush-use
     confidence: high
+  Dark Iron|Acrylic Metal Color|W114:
+    hex: '#403F3F'
+    code: W114
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#0B0B0B'
+        - pos: 0.3
+          hex: '#1F1E1F'
+        - pos: 0.5
+          hex: '#403F3F'
+        - pos: 0.7
+          hex: '#646361'
+        - pos: 0.9
+          hex: '#848381'
+  Dark Iron|Metallic Color|114:
+    hex: '#3A4042'
+    code: '114'
+    method: item-image
+    chart: metallic-spoons-2
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#131316'
+        - pos: 0.3
+          hex: '#1F2326'
+        - pos: 0.5
+          hex: '#3A4042'
+        - pos: 0.7
+          hex: '#777D7F'
+        - pos: 0.9
+          hex: '#9DA5A9'
   Deep Skin Tone|Soft Touch Marker|B-10:
     hex: '#F1C2A2'
     code: B-10
@@ -61,6 +311,132 @@ hobby-mio:
     chart: colour-list
     source: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-%E9%87%91%E5%B1%AC%E8%89%B2-%E5%9F%BA%E7%A4%8E%E8%89%B2-%E6%B0%B4%E6%80%A7%E9%8B%BC%E5%BD%88%E9%BA%A5%E5%85%8B%E7%AD%86-%E9%BA%A5%E5%85%8B%E7%AD%86-%E6%A8%A1%E5%9E%8B%E9%BA%A5%E5%85%8B%E7%AD%86-%E9%A6%AC%E5%85%8B%E7%AD%86
     confidence: high
+  Deep Stainless Steel|Acrylic Metal Color|W103:
+    hex: '#828389'
+    code: W103
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#242429'
+        - pos: 0.3
+          hex: '#57575C'
+        - pos: 0.5
+          hex: '#828389'
+        - pos: 0.7
+          hex: '#A4A4AE'
+        - pos: 0.9
+          hex: '#C7C7D2'
+  Deep Stainless Steel|Metallic Color|103:
+    hex: '#ACB8B6'
+    code: '103'
+    method: item-image
+    chart: metallic-spoons-1
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#798181'
+        - pos: 0.3
+          hex: '#8F9997'
+        - pos: 0.5
+          hex: '#ACB8B6'
+        - pos: 0.7
+          hex: '#C8D2D0'
+        - pos: 0.9
+          hex: '#E2ECEB'
+  Detail Metal Color|Metallic Color|105:
+    hex: '#7C9195'
+    code: '105'
+    method: item-image
+    chart: metallic-spoons-2
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#4A565B'
+        - pos: 0.3
+          hex: '#5B6B6F'
+        - pos: 0.5
+          hex: '#7C9195'
+        - pos: 0.7
+          hex: '#AFC4C7'
+        - pos: 0.9
+          hex: '#F3FAFC'
+  Duralumin|Acrylic Metal Color|W112:
+    hex: '#9C9793'
+    code: W112
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#413E3A'
+        - pos: 0.3
+          hex: '#746F6B'
+        - pos: 0.5
+          hex: '#9C9793'
+        - pos: 0.7
+          hex: '#C9C6BF'
+        - pos: 0.9
+          hex: '#EEEBE6'
+  Duralumin|Metallic Color|112:
+    hex: '#C1C6CD'
+    code: '112'
+    method: item-image
+    chart: metallic-spoons-2
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#4F5253'
+        - pos: 0.3
+          hex: '#8B8D91'
+        - pos: 0.5
+          hex: '#C1C6CD'
+        - pos: 0.7
+          hex: '#DFE3E7'
+        - pos: 0.9
+          hex: '#E7EAED'
+  Energy Blue|Laser Pearlescent Marker|P-05:
+    hex: '#40505E'
+    code: P-05
+    method: item-image
+    chart: laser-pearl-spoons
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#020E21'
+        - pos: 0.3
+          hex: '#152036'
+        - pos: 0.5
+          hex: '#40505E'
+        - pos: 0.7
+          hex: '#658FBB'
+        - pos: 0.9
+          hex: '#D0E3F4'
   Flaming Red|Acrylic Premium Color|W803:
     hex: '#F91916'
     code: W803
@@ -75,12 +451,26 @@ hobby-mio:
     chart: colour-list
     source: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-mecha-color-special-color-series-100ml-airbrush-use
     confidence: high
+  Flaming Red|Mecha Marker|MC03:
+    hex: '#EF3A42'
+    code: MC03
+    method: item-image
+    chart: mecha-markers-2
+    source: catalog imageUrl
+    confidence: high
   GK Surfacer|Surfacer Evo|205:
     hex: '#9F9F9A'
     code: '205'
     method: stated
     chart: colour-list
     source: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-201-206-surfacer-evo-50ml-airbrush-use
+    confidence: high
+  Gloss Black Surfacer|Acrylic Surfacer|W205:
+    hex: '#090909'
+    code: W205
+    method: item-image
+    chart: acrylic-surfacer-coins
+    source: catalog imageUrl
     confidence: high
   Glossy Black|Basic Color|002:
     hex: '#000002'
@@ -138,6 +528,13 @@ hobby-mio:
     chart: colour-list
     source: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-001-073-basic-color-series-100ml-airbrush-use
     confidence: high
+  Gray Surfacer|Acrylic Surfacer|W202:
+    hex: '#A9A9A9'
+    code: W202
+    method: item-image
+    chart: acrylic-surfacer-coins
+    source: catalog imageUrl
+    confidence: medium
   Gray Surfacer|Surfacer Evo|201:
     hex: '#6F7279'
     code: '201'
@@ -145,6 +542,70 @@ hobby-mio:
     chart: colour-list
     source: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-201-206-surfacer-evo-50ml-airbrush-use
     confidence: high
+  Green Gold|Acrylic Metal Color|W102:
+    hex: '#E7D363'
+    code: W102
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#897A2C'
+        - pos: 0.3
+          hex: '#C5B24C'
+        - pos: 0.5
+          hex: '#E7D363'
+        - pos: 0.7
+          hex: '#EEDE77'
+        - pos: 0.9
+          hex: '#F0E588'
+  Green Gold|Metallic Color|102:
+    hex: '#D7CA93'
+    code: '102'
+    method: item-image
+    chart: metallic-spoons-1
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#B8AB76'
+        - pos: 0.3
+          hex: '#D0C38B'
+        - pos: 0.5
+          hex: '#D7CA93'
+        - pos: 0.7
+          hex: '#E0D19B'
+        - pos: 0.9
+          hex: '#E9DFAC'
+  Green Gold|Super Metallic Marker|:
+    hex: '#D7C280'
+    method: grid-image
+    chart: super-metallic
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181808%2FSPCldwnO66c34fc46e559_1724075972.jpg&w=3840&q=85
+    sourceSha256: 36feb34effbe768de65018eda37d3e3d8ce415240d6045727254bcdc71243978
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7F7144'
+        - pos: 0.3
+          hex: '#B7A165'
+        - pos: 0.5
+          hex: '#D7C280'
+        - pos: 0.7
+          hex: '#F4E0A8'
+        - pos: 0.9
+          hex: '#FFF4D5'
   Green|Acrylic Basic Color|W006:
     hex: '#0FA744'
     code: W006
@@ -166,6 +627,133 @@ hobby-mio:
     chart: colour-list
     source: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86-%E6%A9%9F%E7%94%B2%E9%99%90%E5%AE%9A%E8%89%B2-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-%E6%A9%9F%E7%94%B2%E7%99%BD-%E6%A9%9F%E7%94%B2%E9%BB%91-%E6%A9%9F%E7%94%B2%E7%84%B0%E7%B4%85-50ml
     confidence: high
+  Knight Gold|Acrylic Metal Color|W106:
+    hex: '#E2AD55'
+    code: W106
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7C5921'
+        - pos: 0.3
+          hex: '#B5863C'
+        - pos: 0.5
+          hex: '#E2AD55'
+        - pos: 0.7
+          hex: '#F0BE67'
+        - pos: 0.9
+          hex: '#F3C779'
+  Knight Gold|Metallic Color|106:
+    hex: '#DDC593'
+    code: '106'
+    method: item-image
+    chart: metallic-spoons-1
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#AD9062'
+        - pos: 0.3
+          hex: '#D2B885'
+        - pos: 0.5
+          hex: '#DDC593'
+        - pos: 0.7
+          hex: '#ECDAAC'
+        - pos: 0.9
+          hex: '#F7E7C4'
+  Knight Gold|Super Metallic Marker|:
+    hex: '#917045'
+    method: grid-image
+    chart: super-metallic
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181808%2FSPCldwnO66c34fc46e559_1724075972.jpg&w=3840&q=85
+    sourceSha256: 36feb34effbe768de65018eda37d3e3d8ce415240d6045727254bcdc71243978
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#473416'
+        - pos: 0.3
+          hex: '#725732'
+        - pos: 0.5
+          hex: '#917045'
+        - pos: 0.7
+          hex: '#C4A367'
+        - pos: 0.9
+          hex: '#FDE3AF'
+  Laser Gold|Laser Pearlescent Marker|P-02:
+    hex: '#B39B71'
+    code: P-02
+    method: item-image
+    chart: laser-pearl-spoons
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#3E2E12'
+        - pos: 0.3
+          hex: '#795F38'
+        - pos: 0.5
+          hex: '#B39B71'
+        - pos: 0.7
+          hex: '#DECEA4'
+        - pos: 0.9
+          hex: '#FCECCE'
+  Laser Silver|Laser Pearlescent Marker|P-01:
+    hex: '#A09AA3'
+    code: P-01
+    method: item-image
+    chart: laser-pearl-spoons
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#23242F'
+        - pos: 0.3
+          hex: '#5C5158'
+        - pos: 0.5
+          hex: '#A09AA3'
+        - pos: 0.7
+          hex: '#C5C4D1'
+        - pos: 0.9
+          hex: '#F8F1EF'
+  Light Champagne Gold|Metallic Color|108:
+    hex: '#7D807C'
+    code: '108'
+    method: item-image
+    chart: metallic-spoons-2
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#262728'
+        - pos: 0.3
+          hex: '#4E4C47'
+        - pos: 0.5
+          hex: '#7D807C'
+        - pos: 0.7
+          hex: '#D2D6D9'
+        - pos: 0.9
+          hex: '#EFF2F5'
   Light Gray|Acrylic Basic Color|W013:
     hex: '#B5B5B5'
     code: W013
@@ -187,6 +775,48 @@ hobby-mio:
     chart: colour-list
     source: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-%E9%87%91%E5%B1%AC%E8%89%B2-%E5%9F%BA%E7%A4%8E%E8%89%B2-%E6%B0%B4%E6%80%A7%E9%8B%BC%E5%BD%88%E9%BA%A5%E5%85%8B%E7%AD%86-%E9%BA%A5%E5%85%8B%E7%AD%86-%E6%A8%A1%E5%9E%8B%E9%BA%A5%E5%85%8B%E7%AD%86-%E9%A6%AC%E5%85%8B%E7%AD%86
     confidence: high
+  Light Stainless Steel|Acrylic Metal Color|W115:
+    hex: '#919191'
+    code: W115
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#313131'
+        - pos: 0.3
+          hex: '#686868'
+        - pos: 0.5
+          hex: '#919191'
+        - pos: 0.7
+          hex: '#BBBBB8'
+        - pos: 0.9
+          hex: '#DFDFDD'
+  Light Stainless Steel|Metallic Color|115:
+    hex: '#929AA1'
+    code: '115'
+    method: item-image
+    chart: metallic-spoons-2
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#363B3E'
+        - pos: 0.3
+          hex: '#5E6365'
+        - pos: 0.5
+          hex: '#929AA1'
+        - pos: 0.7
+          hex: '#D8DFE5'
+        - pos: 0.9
+          hex: '#E8EDF1'
   Mecha Black|Acrylic Premium Color|W802:
     hex: '#0B1224'
     code: W802
@@ -229,6 +859,34 @@ hobby-mio:
     chart: colour-list
     source: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-mecha-color-special-color-series-100ml-airbrush-use
     confidence: high
+  Mecha Dark Green|Mecha Marker|MC07:
+    hex: '#617171'
+    code: MC07
+    method: item-image
+    chart: mecha-markers-2
+    source: catalog imageUrl
+    confidence: high
+  Mecha Frame Gray|Acrylic Premium Color|W812:
+    hex: '#4B4B49'
+    code: W812
+    method: item-image
+    chart: acrylic-premium-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#30302E'
+        - pos: 0.3
+          hex: '#3D3C3A'
+        - pos: 0.5
+          hex: '#4B4B49'
+        - pos: 0.7
+          hex: '#636260'
+        - pos: 0.9
+          hex: '#6F6E6C'
   Mecha Light Green|Acrylic Premium Color|W806:
     hex: '#B1C585'
     code: W806
@@ -242,6 +900,13 @@ hobby-mio:
     method: stated
     chart: colour-list
     source: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-mecha-color-special-color-series-100ml-airbrush-use
+    confidence: high
+  Mecha Light Green|Mecha Marker|MC06:
+    hex: '#949588'
+    code: MC06
+    method: item-image
+    chart: mecha-markers-2
+    source: catalog imageUrl
     confidence: high
   Mecha Orange|Acrylic Premium Color|W804:
     hex: '#FF9201'
@@ -257,6 +922,13 @@ hobby-mio:
     chart: colour-list
     source: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-mecha-color-special-color-series-100ml-airbrush-use
     confidence: high
+  Mecha Orange|Mecha Marker|MC04:
+    hex: '#FD9941'
+    code: MC04
+    method: item-image
+    chart: mecha-markers-2
+    source: catalog imageUrl
+    confidence: high
   Mecha Pink|Acrylic Premium Color|W809:
     hex: '#EC6A52'
     code: W809
@@ -270,6 +942,13 @@ hobby-mio:
     method: stated
     chart: colour-list
     source: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-mecha-color-special-color-series-100ml-airbrush-use
+    confidence: high
+  Mecha Pink|Mecha Marker|MC08:
+    hex: '#D16475'
+    code: MC08
+    method: item-image
+    chart: mecha-markers-2
+    source: catalog imageUrl
     confidence: high
   Mecha Purple|Acrylic Premium Color|W813:
     hex: '#8F67B9'
@@ -320,6 +999,300 @@ hobby-mio:
     chart: colour-list
     source: https://www.mghobby.com.my/product/hobby-mio-pre-thinned-lacquer-paint-001-073-basic-color-series-100ml-airbrush-use
     confidence: high
+  Metal Black|Metallic Color|302:
+    hex: '#5B605D'
+    code: '302'
+    method: item-image
+    chart: metallic-spoons-1
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#404240'
+        - pos: 0.3
+          hex: '#525753'
+        - pos: 0.5
+          hex: '#5B605D'
+        - pos: 0.7
+          hex: '#636965'
+        - pos: 0.9
+          hex: '#747E79'
+  Metal Blue|Color Metal|122:
+    hex: '#0169BF'
+    code: '122'
+    method: item-image
+    chart: metal-cats
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#012487'
+        - pos: 0.3
+          hex: '#0157A6'
+        - pos: 0.5
+          hex: '#0169BF'
+        - pos: 0.7
+          hex: '#0180CE'
+        - pos: 0.9
+          hex: '#10A6FB'
+  Metal Green|Color Metal|123:
+    hex: '#01A79B'
+    code: '123'
+    method: item-image
+    chart: metal-cats
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#015F6E'
+        - pos: 0.3
+          hex: '#018D82'
+        - pos: 0.5
+          hex: '#01A79B'
+        - pos: 0.7
+          hex: '#02BAB2'
+        - pos: 0.9
+          hex: '#07EEE9'
+  Metal Pink|Color Metal|125:
+    hex: '#B62F66'
+    code: '125'
+    method: item-image
+    chart: metal-cats
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#5C0024'
+        - pos: 0.3
+          hex: '#B10358'
+        - pos: 0.5
+          hex: '#B62F66'
+        - pos: 0.7
+          hex: '#D3497D'
+        - pos: 0.9
+          hex: '#EC6597'
+  Metal Red|Color Metal|121:
+    hex: '#CA1A30'
+    code: '121'
+    method: item-image
+    chart: metal-cats
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#800002'
+        - pos: 0.3
+          hex: '#BA0314'
+        - pos: 0.5
+          hex: '#CA1A30'
+        - pos: 0.7
+          hex: '#ED3946'
+        - pos: 0.9
+          hex: '#FC7285'
+  Metal Sapphire Blue|Color Metal|128:
+    hex: '#026CB1'
+    code: '128'
+    method: item-image
+    chart: metal-cats
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#01266A'
+        - pos: 0.3
+          hex: '#014F9A'
+        - pos: 0.5
+          hex: '#026CB1'
+        - pos: 0.7
+          hex: '#2E8BC9'
+        - pos: 0.9
+          hex: '#DAE9FE'
+  Metal Turquoise|Color Metal|127:
+    hex: '#0191B8'
+    code: '127'
+    method: item-image
+    chart: metal-cats
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#014376'
+        - pos: 0.3
+          hex: '#00759A'
+        - pos: 0.5
+          hex: '#0191B8'
+        - pos: 0.7
+          hex: '#01A9C7'
+        - pos: 0.9
+          hex: '#C7F9FE'
+  Metal Violet|Color Metal|124:
+    hex: '#4E409E'
+    code: '124'
+    method: item-image
+    chart: metal-cats
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#0F0D46'
+        - pos: 0.3
+          hex: '#382F8B'
+        - pos: 0.5
+          hex: '#4E409E'
+        - pos: 0.7
+          hex: '#6658B0'
+        - pos: 0.9
+          hex: '#7F72C7'
+  Metal Violet|Metallic Color|301:
+    hex: '#5D6370'
+    code: '301'
+    method: item-image
+    chart: metallic-spoons-1
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#474C53'
+        - pos: 0.3
+          hex: '#565C68'
+        - pos: 0.5
+          hex: '#5D6370'
+        - pos: 0.7
+          hex: '#677382'
+        - pos: 0.9
+          hex: '#A5B6C4'
+  Metal Yellow|Metallic Color|303:
+    hex: '#A89B7F'
+    code: '303'
+    method: item-image
+    chart: metallic-spoons-1
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#8A7E68'
+        - pos: 0.3
+          hex: '#988D74'
+        - pos: 0.5
+          hex: '#A89B7F'
+        - pos: 0.7
+          hex: '#BFB79A'
+        - pos: 0.9
+          hex: '#F4F1E2'
+  Metallic Amber Green|Color Metal|126:
+    hex: '#01A560'
+    code: '126'
+    method: item-image
+    chart: metal-cats
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#015B34'
+        - pos: 0.3
+          hex: '#018D49'
+        - pos: 0.5
+          hex: '#01A560'
+        - pos: 0.7
+          hex: '#13BE75'
+        - pos: 0.9
+          hex: '#66F9BE'
+  Metallic Rose Red|Color Metal|129:
+    hex: '#943C7B'
+    code: '129'
+    method: item-image
+    chart: metal-cats
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#5F0139'
+        - pos: 0.3
+          hex: '#8C0D65'
+        - pos: 0.5
+          hex: '#943C7B'
+        - pos: 0.7
+          hex: '#B95C9F'
+        - pos: 0.9
+          hex: '#F9DAFD'
+  Mirror Silver|Metallic Color|104:
+    hex: '#CBD4D2'
+    code: '104'
+    method: item-image
+    chart: metallic-spoons-1
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#A4ADAA'
+        - pos: 0.3
+          hex: '#C1CAC7'
+        - pos: 0.5
+          hex: '#CBD4D2'
+        - pos: 0.7
+          hex: '#D6DFDE'
+        - pos: 0.9
+          hex: '#E9EFF0'
+  Myth Silver|Acrylic Metal Color|W105:
+    hex: '#BDC8D7'
+    code: W105
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#435161'
+        - pos: 0.3
+          hex: '#8291A1'
+        - pos: 0.5
+          hex: '#BDC8D7'
+        - pos: 0.7
+          hex: '#DEE6F3'
+        - pos: 0.9
+          hex: '#E5EEF7'
   NB Gray Surfacer|Surfacer Evo|203:
     hex: '#8B8F93'
     code: '203'
@@ -348,6 +1321,24 @@ hobby-mio:
     chart: colour-list
     source: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86%E5%9F%BA%E7%A4%8E%E8%89%B2-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-%E9%BB%91%E8%89%B2-%E7%81%B0%E8%89%B2-%E7%99%BD%E8%89%B2-%E7%B4%85%E8%89%B2-%E8%97%8D%E8%89%B2-50ml
     confidence: high
+  Premium Blue|Premium Color|184:
+    hex: '#2E65B5'
+    code: '184'
+    method: grid-image
+    chart: premium
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419773%2FESy25cKq66f02563d73f0_1727014244.jpg&w=3840&q=85
+    sourceSha256: 091f1ea9fe205b404378698be09778e22a9ed960703cd29154ba7d497b5e4975
+    page: 0
+    confidence: high
+  Premium Red|Premium Color|183:
+    hex: '#F52118'
+    code: '183'
+    method: grid-image
+    chart: premium
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419773%2FESy25cKq66f02563d73f0_1727014244.jpg&w=3840&q=85
+    sourceSha256: 091f1ea9fe205b404378698be09778e22a9ed960703cd29154ba7d497b5e4975
+    page: 0
+    confidence: high
   Purple|Acrylic Basic Color|W008:
     hex: '#4718A4'
     code: W008
@@ -362,6 +1353,70 @@ hobby-mio:
     chart: colour-list
     source: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-%E9%87%91%E5%B1%AC%E8%89%B2-%E5%9F%BA%E7%A4%8E%E8%89%B2-%E6%B0%B4%E6%80%A7%E9%8B%BC%E5%BD%88%E9%BA%A5%E5%85%8B%E7%AD%86-%E9%BA%A5%E5%85%8B%E7%AD%86-%E6%A8%A1%E5%9E%8B%E9%BA%A5%E5%85%8B%E7%AD%86-%E9%A6%AC%E5%85%8B%E7%AD%86
     confidence: high
+  Red Gold|Acrylic Metal Color|W101:
+    hex: '#D7A06A'
+    code: W101
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#7E5434'
+        - pos: 0.3
+          hex: '#B48051'
+        - pos: 0.5
+          hex: '#D7A06A'
+        - pos: 0.7
+          hex: '#E2B07D'
+        - pos: 0.9
+          hex: '#E5BA8B'
+  Red Gold|Metallic Color|101:
+    hex: '#D6B486'
+    code: '101'
+    method: item-image
+    chart: metallic-spoons-1
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#C5A175'
+        - pos: 0.3
+          hex: '#CFAD80'
+        - pos: 0.5
+          hex: '#D6B486'
+        - pos: 0.7
+          hex: '#DDBC8F'
+        - pos: 0.9
+          hex: '#EBCFAA'
+  Red Gold|Super Metallic Marker|:
+    hex: '#C09D76'
+    method: grid-image
+    chart: super-metallic
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181808%2FSPCldwnO66c34fc46e559_1724075972.jpg&w=3840&q=85
+    sourceSha256: 36feb34effbe768de65018eda37d3e3d8ce415240d6045727254bcdc71243978
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#604731'
+        - pos: 0.3
+          hex: '#957656'
+        - pos: 0.5
+          hex: '#C09D76'
+        - pos: 0.7
+          hex: '#E8CBA3'
+        - pos: 0.9
+          hex: '#FEF0DA'
   Red|Acrylic Basic Color|W003:
     hex: '#CF010A'
     code: W003
@@ -369,6 +1424,70 @@ hobby-mio:
     chart: colour-list
     source: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86%E5%9F%BA%E7%A4%8E%E8%89%B2-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-%E9%BB%91%E8%89%B2-%E7%81%B0%E8%89%B2-%E7%99%BD%E8%89%B2-%E7%B4%85%E8%89%B2-%E8%97%8D%E8%89%B2-50ml
     confidence: high
+  Rose Gold|Acrylic Metal Color|W110:
+    hex: '#EFAAA4'
+    code: W110
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#905E5E'
+        - pos: 0.3
+          hex: '#CA8B86'
+        - pos: 0.5
+          hex: '#EFAAA4'
+        - pos: 0.7
+          hex: '#F5BAB4'
+        - pos: 0.9
+          hex: '#F7C3BE'
+  Rose Gold|Metallic Color|110:
+    hex: '#C9BFC9'
+    code: '110'
+    method: item-image
+    chart: metallic-spoons-2
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#554345'
+        - pos: 0.3
+          hex: '#8F7C7F'
+        - pos: 0.5
+          hex: '#C9BFC9'
+        - pos: 0.7
+          hex: '#E9E7EC'
+        - pos: 0.9
+          hex: '#F0EFF4'
+  Rose Gold|Super Metallic Marker|:
+    hex: '#975E51'
+    method: grid-image
+    chart: super-metallic
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181808%2FSPCldwnO66c34fc46e559_1724075972.jpg&w=3840&q=85
+    sourceSha256: 36feb34effbe768de65018eda37d3e3d8ce415240d6045727254bcdc71243978
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#4D2A22'
+        - pos: 0.3
+          hex: '#7B493F'
+        - pos: 0.5
+          hex: '#975E51'
+        - pos: 0.7
+          hex: '#BF8171'
+        - pos: 0.9
+          hex: '#F5BCA8'
   Rose Red|Acrylic Basic Color|W009:
     hex: '#DB1964'
     code: W009
@@ -376,6 +1495,56 @@ hobby-mio:
     chart: colour-list
     source: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86%E5%9F%BA%E7%A4%8E%E8%89%B2-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-%E9%BB%91%E8%89%B2-%E7%81%B0%E8%89%B2-%E7%99%BD%E8%89%B2-%E7%B4%85%E8%89%B2-%E8%97%8D%E8%89%B2-50ml
     confidence: high
+  Sapphire Blue|Mecha Marker|MC05:
+    hex: '#0054CD'
+    code: MC05
+    method: item-image
+    chart: mecha-markers-2
+    source: catalog imageUrl
+    confidence: high
+  Silver|Acrylic Metal Color|W104:
+    hex: '#C5C5C7'
+    code: W104
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#555557'
+        - pos: 0.3
+          hex: '#929294'
+        - pos: 0.5
+          hex: '#C5C5C7'
+        - pos: 0.7
+          hex: '#ECECEE'
+        - pos: 0.9
+          hex: '#F5F5F7'
+  Silver|Super Metallic Marker|:
+    hex: '#83807F'
+    method: grid-image
+    chart: super-metallic
+    source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181808%2FSPCldwnO66c34fc46e559_1724075972.jpg&w=3840&q=85
+    sourceSha256: 36feb34effbe768de65018eda37d3e3d8ce415240d6045727254bcdc71243978
+    page: 0
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#2D2F35'
+        - pos: 0.3
+          hex: '#59595C'
+        - pos: 0.5
+          hex: '#83807F'
+        - pos: 0.7
+          hex: '#B0B3B4'
+        - pos: 0.9
+          hex: '#F7F7F9'
   Sky Blue|Acrylic Basic Color|W011:
     hex: '#489FF0'
     code: W011
@@ -383,6 +1552,153 @@ hobby-mio:
     chart: colour-list
     source: https://www.hiroshisanmodel.com/products/-hrs-%E7%8F%BE%E8%B2%A8-%E5%96%B5%E5%8C%A0-hobby-mio-%E6%B0%B4%E6%80%A7%E6%BC%86%E5%9F%BA%E7%A4%8E%E8%89%B2-%E5%99%B4%E5%A1%97%E7%94%A8%E9%A0%90%E8%AA%BF%E6%BC%86-%E9%BB%91%E8%89%B2-%E7%81%B0%E8%89%B2-%E7%99%BD%E8%89%B2-%E7%B4%85%E8%89%B2-%E8%97%8D%E8%89%B2-50ml
     confidence: high
+  Stand Green|Laser Pearlescent Marker|P-04:
+    hex: '#527F7C'
+    code: P-04
+    method: item-image
+    chart: laser-pearl-spoons
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#03181E'
+        - pos: 0.3
+          hex: '#243F41'
+        - pos: 0.5
+          hex: '#527F7C'
+        - pos: 0.7
+          hex: '#75AEA9'
+        - pos: 0.9
+          hex: '#BFE7E2'
+  Titanium Gold|Acrylic Metal Color|W109:
+    hex: '#BBAC63'
+    code: W109
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#52491F'
+        - pos: 0.3
+          hex: '#8E8147'
+        - pos: 0.5
+          hex: '#BBAC63'
+        - pos: 0.7
+          hex: '#D6C97A'
+        - pos: 0.9
+          hex: '#DFD389'
+  Titanium Gold|Metallic Color|109:
+    hex: '#D4D5CE'
+    code: '109'
+    method: item-image
+    chart: metallic-spoons-2
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#5C604F'
+        - pos: 0.3
+          hex: '#9EA18E'
+        - pos: 0.5
+          hex: '#D4D5CE'
+        - pos: 0.7
+          hex: '#E8EAEA'
+        - pos: 0.9
+          hex: '#EEF0F2'
+  Tungsten Steel|Acrylic Metal Color|W111:
+    hex: '#645346'
+    code: W111
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#201409'
+        - pos: 0.3
+          hex: '#423227'
+        - pos: 0.5
+          hex: '#645346'
+        - pos: 0.7
+          hex: '#877666'
+        - pos: 0.9
+          hex: '#A08D82'
+  Tungsten Steel|Metallic Color|111:
+    hex: '#615F64'
+    code: '111'
+    method: item-image
+    chart: metallic-spoons-2
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#131216'
+        - pos: 0.3
+          hex: '#35363A'
+        - pos: 0.5
+          hex: '#615F64'
+        - pos: 0.7
+          hex: '#989DA6'
+        - pos: 0.9
+          hex: '#CBCFD7'
+  White Aluminum|Acrylic Metal Color|W113:
+    hex: '#CECDCC'
+    code: W113
+    method: item-image
+    chart: acrylic-metal-coins
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#5E5D5C'
+        - pos: 0.3
+          hex: '#9D9B9C'
+        - pos: 0.5
+          hex: '#CECDCC'
+        - pos: 0.7
+          hex: '#F3F2EE'
+        - pos: 0.9
+          hex: '#FCFBF7'
+  White Aluminum|Metallic Color|113:
+    hex: '#BEC8D7'
+    code: '113'
+    method: item-image
+    chart: metallic-spoons-2
+    source: catalog imageUrl
+    confidence: medium
+    gradient:
+      axis: horizontal
+      shows: sheen
+      stops:
+        - pos: 0.1
+          hex: '#66717A'
+        - pos: 0.3
+          hex: '#97A4B3'
+        - pos: 0.5
+          hex: '#BEC8D7'
+        - pos: 0.7
+          hex: '#DAE2EB'
+        - pos: 0.9
+          hex: '#F0F3F8'
   White Surfacer|Acrylic Surfacer|W203:
     hex: '#FFFFFF'
     code: W203

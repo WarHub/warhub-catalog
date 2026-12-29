@@ -4342,9 +4342,107 @@ jumpwind:
   charts:
     - {id: colour-list, type: stated, source: jumpwind-shops}
 hobby-mio:
-  # The flat chips on the maker's charts and pens, measured in the middle: data/paints/lists/hobby-mio.yaml.
+  # The maker's own pictures, where shops show them: data/paints/lists/hobby-mio.yaml. Next to the bottle stands a spoon, a cat or a
+  # coin that is painted with it. Not read: the caps of the other pens and the cats of Basic Color, which are far from the maker's
+  # own chart where that has the paint (B-07, 009).
+  rps: 0.5
   charts:
     - {id: colour-list, type: stated, source: hobby-mio-shops}
+    # The spoon lies in two places, so each half of the range has its own region.
+    - id: metallic-spoons-1
+      type: item-image
+      set: Metallic Color
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      skipCodes: ['105', '107', '108', '109', '110', '111', '112', '113', '114', '115']
+      regions: [{ x0: 0.45, y0: 0.68, x1: 0.55, y1: 0.82 }]
+    - id: metallic-spoons-2
+      type: item-image
+      set: Metallic Color
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      skipCodes: ['101', '102', '103', '104', '106', '301', '302', '303']
+      regions: [{ x0: 0.51, y0: 0.59, x1: 0.61, y1: 0.67 }]
+    - id: metal-cats
+      type: item-image
+      set: Color Metal
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.22, y0: 0.55, x1: 0.38, y1: 0.75 }]
+    - id: acrylic-metal-coins
+      type: item-image
+      set: Acrylic Metal Color
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.6, y0: 0.6, x1: 0.77, y1: 0.78 }]
+    - id: acrylic-premium-coins
+      type: item-image
+      set: Acrylic Premium Color
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.6, y0: 0.6, x1: 0.77, y1: 0.78 }]
+    - id: acrylic-basic-coins
+      type: item-image
+      set: Acrylic Basic Color
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.6, y0: 0.6, x1: 0.77, y1: 0.78 }]
+    - id: acrylic-surfacer-coins
+      type: item-image
+      set: Acrylic Surfacer
+      maxSpread: 150
+      rejectBackdrop: false
+      regions: [{ x0: 0.6, y0: 0.6, x1: 0.77, y1: 0.78 }]
+    - id: laser-pearl-spoons
+      type: item-image
+      set: Laser Pearlescent Marker
+      maxSpread: 150
+      rejectBackdrop: false
+      showsSheen: true
+      regions: [{ x0: 0.5, y0: 0.58, x1: 0.62, y1: 0.9 }]
+    # The cap, which has the colour of the painted piece beside it.
+    - id: mecha-markers-1
+      type: item-image
+      set: Mecha Marker
+      maxSpread: 150
+      rejectBackdrop: false
+      skipCodes: [MC03, MC04, MC05, MC06, MC07, MC08]
+      regions: [{ x0: 0.61, y0: 0.22, x1: 0.66, y1: 0.42 }]
+    - id: mecha-markers-2
+      type: item-image
+      set: Mecha Marker
+      maxSpread: 150
+      rejectBackdrop: false
+      skipCodes: [MC01, MC02]
+      regions: [{ x0: 0.715, y0: 0.22, x1: 0.735, y1: 0.42 }]
+    - id: super-metallic
+      type: grid-image
+      url: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181808%2FSPCldwnO66c34fc46e559_1724075972.jpg&w=3840&q=85
+      set: Super Metallic Marker
+      grid: { originX: 107, originY: 191, cellWidth: 212, cellHeight: 251, cols: 3, rows: 2 }
+      names: [Silver, Green Gold, Knight Gold, Red Gold, Antique Gold, Rose Gold]
+      sample: { x0: 0.1, y0: 0.15, x1: 0.66, y1: 0.58 }
+      showsSheen: true
+    # The chips run from the full colour to white: their first tenth.
+    - id: clear
+      type: grid-image
+      url: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419773%2FEwzVhBor66f025647fedd_1727014244.jpg&w=3840&q=85
+      set: Clear Color
+      grid: { originX: 236, originY: 601, cellWidth: 141.4, cellHeight: 104.7, cols: 4, rows: 3 }
+      codes: { prefix: '', list: ['041', '042', '043', '044', '045', '046', '047', '048', '049'] }
+      sample: { x0: 0.467, y0: 0.05, x1: 0.566, y1: 0.33 }
+    - id: premium
+      type: grid-image
+      url: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5419773%2FESy25cKq66f02563d73f0_1727014244.jpg&w=3840&q=85
+      set: Premium Color
+      grid: { cellWidth: 61, cellHeight: 33 }
+      sample: { x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.9 }
+      places: { '183': { x: 580, y: 914 }, '184': { x: 713, y: 914 } }
 kaizo:
   # The flat chip on the picture of each paint of Mizu, measured in the middle: data/paints/lists/kaizo.yaml.
   charts:
