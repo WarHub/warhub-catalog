@@ -1,0 +1,21 @@
+# What people know of this paint brand and no source states. src/Core/Records/PaintMaker.cs says what each key means.
+name: ColorShot
+maker: ilovetocreate
+madeFor: craft
+ranges:
+  Gloss: {type: Spray, container: spray, finish: Gloss}
+  Satin: {type: Spray, container: spray, finish: Satin}
+  Matte: {type: Spray, container: spray, finish: Matte}
+  Metallic: {type: Spray, container: spray, finish: Metallic, typeIsFixed: true}
+  Glitter: {type: Spray, container: spray, typeIsFixed: true}
+  Iridescent: {type: Spray, container: spray}
+  Chalkboard: {type: Spray, container: spray}
+  Glow in the Dark: {type: Spray, container: spray}
+  Premium Acrylic Paint: {type: Standard, container: bottle}
+  Premium Paint Marker: {type: Marker, container: marker}
+  Premium Chalk Marker: {type: Marker, container: marker}
+  Primer and Sealer: {type: Spray, role: varnish, container: spray}
+names:
+- {range: 'Primer and Sealer', name: 'Primer$', role: primer}
+harvest:
+  isOnlySource: true
