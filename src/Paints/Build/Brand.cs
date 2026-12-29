@@ -16,7 +16,7 @@ internal sealed class Brand
         Decisions = new(inputs.Overrides, slug);
         Archive = [.. (Published?.Paints ?? []).Where(paint => !IsRetracted(paint))];
         Entries = Harvest.Enrich.ToDictionary(entry => PaintKey.Parse(entry.Key), entry => entry.Value);
-        Swatches = (inputs.Swatches.GetValueOrDefault(slug) ?? ReadOnlyDictionary<string, SwatchEntry>.Empty).ToDictionary(entry => PaintKey.Parse(entry.Key), entry => entry.Value);
+        Swatches = (inputs.Swatches.GetValueOrDefault(slug)?.Colours ?? ReadOnlyDictionary<string, SwatchEntry>.Empty).ToDictionary(entry => PaintKey.Parse(entry.Key), entry => entry.Value);
     }
 
     public List<Problem> Problems { get; } = [];

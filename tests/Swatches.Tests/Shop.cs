@@ -42,7 +42,7 @@ internal sealed class Shop : IDisposable
 
     public RgbImage Sheet(string name) => RgbImage.Decode(File.ReadAllBytes(Path.Combine(folder.FullName, $"review/swatches/{name}.jpg")));
 
-    public IReadOnlyDictionary<string, SwatchEntry> Swatches(string brand) => new DataFolder(folder.FullName).Swatches.GetValueOrDefault(brand) ?? new Dictionary<string, SwatchEntry>(StringComparer.Ordinal);
+    public IReadOnlyDictionary<string, SwatchEntry> Swatches(string brand) => SwatchFiles.ColoursOf(new DataFolder(folder.FullName).Swatches.GetValueOrDefault(brand));
 
     public Task<int> Run(bool offline = false, bool refetch = false, TimeSpan? limit = null, params string[] brands) => SwatchRun.Run(
         new DataFolder(folder.FullName), new SwatchSettings(offline ? null : _ => new Web(this)) { Brands = brands, Refetch = refetch, TimeLimit = limit, Waits = false },

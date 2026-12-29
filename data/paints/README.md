@@ -29,7 +29,7 @@ Commands write these. Do not edit them:
 | `brands/<brand>.yaml` | `warhub paints` | the paints |
 | `harvest/<brand>.yaml` | `warhub paints` | what the maker's shop and other shops say of its paints. A paint of which `lists/` says it all is not repeated here; under `candidates`, what was not taken, and why |
 | `rosters/<brand>.yaml` | `warhub products` | the paints of Games Workshop, one row per release |
-| `swatches/<brand>.yaml` | `warhub swatches` | the colours read from charts and pictures |
+| `swatches/<brand>.yaml` | `warhub swatches` | the colours read from charts and pictures, most of them on one line; `charts` says once which file each chart is |
 | `stores/<brand>.yaml` | `warhub stores` | the barcodes read from shops |
 | `arcturus/` | `warhub paints --arcturus <clone>` | an unchanged copy of the lists of [Arcturus5404/miniature-paints](https://github.com/Arcturus5404/miniature-paints) that are in use |
 

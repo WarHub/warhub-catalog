@@ -17,7 +17,7 @@ public sealed class BrandReading(string slug, DataFolder data, Downloads downloa
     public PaintIndex Paints { get; } = new(data.Brands.FirstOrDefault(brand => brand.BrandSlug == slug)?.Paints ?? []);
 
     /// <summary>What earlier runs have written.</summary>
-    public IReadOnlyDictionary<string, SwatchEntry> Committed { get; } = data.Swatches.GetValueOrDefault(slug) ?? new Dictionary<string, SwatchEntry>(StringComparer.Ordinal);
+    public IReadOnlyDictionary<string, SwatchEntry> Committed { get; } = SwatchFiles.ColoursOf(data.Swatches.GetValueOrDefault(slug));
 
     /// <summary>The paint that the harvest found on this page, for a shop without numbers.</summary>
     public Paint? OnPage(string? url) => url is not null && Pages.TryGetValue(url, out var paint) ? paint : null;
@@ -83,7 +83,7 @@ public sealed class BrandReading(string slug, DataFolder data, Downloads downloa
     public void Save()
     {
         var entries = SwatchFiles.WithOlder(found, Committed, Paints.Paints, data.Rosters.GetValueOrDefault(slug)?.Releases ?? []);
-        if (entries.Count > 0) files.YamlUnderSlug(DataFolder.SwatchesFolder, slug, entries, SwatchFiles.Header);
+        if (entries.Count > 0) files.AddSwatches(slug, entries);
         files.Save();
         Log($": {entries.Count} colours, {entries.Keys.Count(key => !Committed.ContainsKey(key))} of them new");
         Tell("other colours than in the catalog", differences);
