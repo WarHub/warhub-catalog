@@ -11,7 +11,7 @@ internal static partial class SecretWeapon
 {
     public static void Read(BrandReading brand)
     {
-        var now = brand.Rows("mfr-elriks", IsPaint).GroupBy(CodeOf, StringComparer.Ordinal).ToDictionary(same => same.Key, same => same.Last(), StringComparer.Ordinal);
+        var now = brand.Rows("mfr-elriks", IsPaint).GroupBy(CodeOf, StringComparer.Ordinal).ToDictionary(same => same.Key, same => same.First(), StringComparer.Ordinal);
         brand.Read(brand.Rows("arc-secret-weapon", IsPaint), (row, page) =>
         {
             var title = Title().Match(page.Name);

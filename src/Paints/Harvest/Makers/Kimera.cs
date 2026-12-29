@@ -23,7 +23,7 @@ internal static partial class Kimera
             string[] names = row.Name.Contains("SIGNATURE", StringComparison.Ordinal) ? [printed, printed[(printed.IndexOf(' ', StringComparison.Ordinal) + 1)..]] : [printed];
             var found = boxed.Select(paint => paint.Paint).Where(paint => paint.Set.StartsWith("Velvet", StringComparison.Ordinal) == isVelvet
                 && names.Any(name => brand.Placed(row.Page() with { Name = name }, paint.Set).Name == paint.Name)).ToList();
-            if (found is [var only]) pots[(only.Set, only.Name)] = row;
+            if (found is [var only]) pots.TryAdd((only.Set, only.Name), row);
             else brand.Refuse(row, printed.Length > 0 ? "in no box of paints" : "no paint, or several products at one price");
         }
         foreach (var (box, paint) in boxed)
