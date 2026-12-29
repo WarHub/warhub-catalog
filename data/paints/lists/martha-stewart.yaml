@@ -6,6 +6,8 @@
 # have number, name and size, and web.archive.org lists those whose name begins with A to F or S; the others are not here yet.
 # Three names that are misspelt there are put right (Anitique, Chamomille, Spearment). A colour that is sold now too is one
 # paint with it.
+#
+# The colours are measured in the shop's pictures of a flat field in the colour of the paint.
 martha-stewart:
   source: martha-stewart-shop
   lists:
@@ -21,34 +23,34 @@ martha-stewart:
   ranges:
     - set: Multi-Surface Satin
       paints:
-        '68683': {name: Wedding Cake}
-        '68684': {name: Beetle Black}
-        '68685': {name: Tartan Red}
-        '68686': {name: Beach Glass}
-        '68687': {name: Summer Linen}
-        '68688': {name: Poodle Skirt}
-        '68689': {name: Vanilla Bean}
-        '68690': {name: Habenero}
-        '68691': {name: Chestnut Brown}
-        '68692': {name: Chipotle}
-        '68693': {name: Slate Gray}
-        '68694': {name: Camellia Pink}
-        '68695': {name: Pea Shoot}
-        '68696': {name: Hydrangea Purple}
-        '68697': {name: Ballet Slipper}
-        '68698': {name: Wild Blueberry}
-        '68699': {name: Arrowhead}
-        '68700': {name: Rock Candy Blue}
-        '68720': {name: Porcelain Doll}
-        '68721': {name: Couscous}
-        '68722': {name: Scallion}
-        '68723': {name: Summer Haze}
-        '68724': {name: Sweet Pea}
-        '68725': {name: Wild Salmon}
-        '68726': {name: Scottish Highlands}
-        '68727': {name: Orange Floatie}
-        '68728': {name: Yellow Jacket}
-        '68729': {name: Lake Fog}
+        '68683': {name: Wedding Cake, hex: '#F2F4F2'}
+        '68684': {name: Beetle Black, hex: '#232323'}
+        '68685': {name: Tartan Red, hex: '#A61A24'}
+        '68686': {name: Beach Glass, hex: '#77D6C0'}
+        '68687': {name: Summer Linen, hex: '#EBE6DA'}
+        '68688': {name: Poodle Skirt, hex: '#F7BFD6'}
+        '68689': {name: Vanilla Bean, hex: '#5B4C43'}
+        '68690': {name: Habenero, hex: '#BF1637'}
+        '68691': {name: Chestnut Brown, hex: '#805332'}
+        '68692': {name: Chipotle, hex: '#79242B'}
+        '68693': {name: Slate Gray, hex: '#7498A2'}
+        '68694': {name: Camellia Pink, hex: '#F4809E'}
+        '68695': {name: Pea Shoot, hex: '#A4DBB0'}
+        '68696': {name: Hydrangea Purple, hex: '#C1A1D0'}
+        '68697': {name: Ballet Slipper, hex: '#F8E1E9'}
+        '68698': {name: Wild Blueberry, hex: '#21425D'}
+        '68699': {name: Arrowhead, hex: '#5F6062'}
+        '68700': {name: Rock Candy Blue, hex: '#0898CE'}
+        '68720': {name: Porcelain Doll, hex: '#F1D8C6'}
+        '68721': {name: Couscous, hex: '#F8EF9C'}
+        '68722': {name: Scallion, hex: '#BDD794'}
+        '68723': {name: Summer Haze, hex: '#A5D0D9'}
+        '68724': {name: Sweet Pea, hex: '#D6CFE4'}
+        '68725': {name: Wild Salmon, hex: '#FEA87E'}
+        '68726': {name: Scottish Highlands, hex: '#568C42'}
+        '68727': {name: Orange Floatie, hex: '#FD8423'}
+        '68728': {name: Yellow Jacket, hex: '#F8D03E'}
+        '68729': {name: Lake Fog, hex: '#C1BCB4'}
     - set: Multi-Surface Satin
       status: discontinued
       paints:

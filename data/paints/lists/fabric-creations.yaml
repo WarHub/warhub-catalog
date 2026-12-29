@@ -1,6 +1,8 @@
 # The paints of Fabric Creations: what the shop of their maker, Plaid Enterprises, sells, and what the list of item numbers in
 # its safety data sheet of May 2019 has besides. What only the sheet has is not in the shop any more (2026-12-28), so it is
 # discontinued. Eight numbers of the sheet (44659 to 44683) are left out, because no source tells their range.
+#
+# The colours are measured in the shop's pictures of a flat field in the colour of the paint.
 fabric-creations:
   source: fabric-creations-shop
   lists:
@@ -13,25 +15,25 @@ fabric-creations:
   ranges:
     - set: Soft Fabric Inks
       paints:
-        '25972': {name: White}
-        '25974': {name: Carnation}
-        '25977': {name: Poppy}
-        '25979': {name: Crimson}
-        '25985': {name: Real Yellow}
-        '25986': {name: Lime}
-        '25988': {name: Shamrock}
-        '25991': {name: Aqua}
-        '25993': {name: Royal Blue}
-        '25994': {name: Navy}
-        '25995': {name: African Violet}
-        '25997': {name: Ganache}
-        '25998': {name: Grey Mist}
-        '25999': {name: Black}
+        '25972': {name: White, hex: '#FFFFFF'}
+        '25974': {name: Carnation, hex: '#FACBDD'}
+        '25977': {name: Poppy, hex: '#B51E23'}
+        '25979': {name: Crimson, hex: '#821518'}
+        '25985': {name: Real Yellow, hex: '#F5E90B'}
+        '25986': {name: Lime, hex: '#738C39'}
+        '25988': {name: Shamrock, hex: '#124622'}
+        '25991': {name: Aqua, hex: '#1769A1'}
+        '25993': {name: Royal Blue, hex: '#2C318D'}
+        '25994': {name: Navy, hex: '#2C334D'}
+        '25995': {name: African Violet, hex: '#35235D'}
+        '25997': {name: Ganache, hex: '#3F2413'}
+        '25998': {name: Grey Mist, hex: '#5C676D'}
+        '25999': {name: Black, hex: '#0B0B0B'}
         '26187': {name: Metallic Gold}
         '26188': {name: Metallic Silver}
-        '26285': {name: Fruit Punch}
-        '26288': {name: Sour Apple}
-        '26293': {name: Metallic Antique Gold}
+        '26285': {name: Fruit Punch, hex: '#D74C79'}
+        '26288': {name: Sour Apple, hex: '#3DA541'}
+        '26293': {name: Metallic Antique Gold, hex: '#AB7B3B'}
     - set: Soft Fabric Inks
       status: discontinued
       paints:

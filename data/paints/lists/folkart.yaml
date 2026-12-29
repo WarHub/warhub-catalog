@@ -9,6 +9,10 @@
 #
 # A colour in several sizes is one paint, with the number of the smallest bottle that the shop has. A size stands here where
 # it is not the usual 2 oz. The numbers from 2850 on in "Neon" and "Glow" were given anew when the labels changed.
+#
+# The colours are measured in the maker's pictures: Acrylic Colors, Multi-Surface and Outdoor have some with a flat field in
+# the colour of the paint and its number on it, and Dots and Shiny have a flat disc or square. The other ranges have only
+# bottles, brush strokes and things that were painted, so they have no colour here.
 folkart:
   source: folkart-shop
   lists:
@@ -93,157 +97,157 @@ folkart:
   ranges:
     - set: Acrylic Colors
       paints:
-        '224': {name: Black Cherry}
-        '225': {name: Pumpkin}
-        '226': {name: Yellow Lemon}
-        '227': {name: Bright Green}
-        '228': {name: Holly Leaf}
-        '231': {name: Real Brown}
-        '319': {name: Tickled Pink}
-        '320': {name: Jamaican Sea}
-        '401': {name: True Blue}
-        '402': {name: Light Blue}
-        '403': {name: Navy Blue}
-        '405': {name: Teal}
-        '406': {name: Hunter Green}
-        '408': {name: Green}
-        '410': {name: Lavender}
-        '412': {name: Magenta}
-        '413': {name: Pink}
-        '414': {name: Cardinal Red}
-        '415': {name: Maroon}
-        '417': {name: Teddy Bear Brown}
-        '419': {name: Teddy Bear Tan}
-        '420': {name: Linen}
-        '425': {name: Medium Gray}
-        '427': {name: Ivory White}
-        '431': {name: French Vanilla}
-        '432': {name: Sunflower}
-        '433': {name: Terra Cotta}
-        '434': {name: Berry Wine}
-        '436': {name: Engine Red}
-        '437': {name: Lipstick Red}
-        '438': {name: Ballet Pink}
-        '440': {name: Violet Pansy}
-        '444': {name: Patina}
-        '449': {name: Olive Green}
-        '450': {name: Parchment}
-        '452': {name: Raw Sienna}
-        '455': {name: Medium Yellow}
-        '456': {name: True Burgundy}
-        '458': {name: Sap Green}
-        '462': {name: Burnt Umber}
-        '467': {name: Italian Sage}
-        '472': {name: Mushroom}
-        '476': {name: Asphaltum}
-        '479': {name: Pure Black}
-        '480': {name: Titanium White}
-        '481': {name: Aqua}
-        '484': {name: Brilliant Ultramarine}
-        '485': {name: Raw Umber}
-        '509': {name: Sunny Yellow}
-        '513': {name: Cayman Blue}
-        '515': {name: Vintage White}
-        '516': {name: Light Lavender}
-        '524': {name: Calypso Sky}
-        '526': {name: Soft Apple}
-        '527': {name: Forest Moss}
-        '602': {name: Country Twill}
-        '609': {name: Thunder Blue}
-        '611': {name: Barnyard Red}
-        '627': {name: Tangerine}
-        '628': {name: Pure Orange}
-        '632': {name: Rose Pink}
-        '633': {name: Baby Pink}
-        '634': {name: Hot Pink}
-        '639': {name: French Blue}
-        '644': {name: Grass Green}
-        '645': {name: Basil Green}
-        '649': {name: Warm White}
-        '708': {name: Dove Gray}
-        '720': {name: Cobalt Hue}
-        '736': {name: School Bus Yellow}
-        '901': {name: Wicker White}
-        '904': {name: Lemonade}
-        '905': {name: Buttercup}
-        '917': {name: Yellow Ochre}
-        '923': {name: Clover}
-        '924': {name: Thicket}
-        '925': {name: Wrought Iron, metallic: false}
-        '927': {name: Old Ivy}
-        '936': {name: Barn Wood}
-        '938': {name: Licorice}
-        '939': {name: Butter Pecan}
-        '940': {name: Coffee Bean}
-        '942': {name: Honeycomb}
-        '943': {name: Burnt Sienna}
-        '944': {name: Nutmeg}
-        '949': {name: Warm Bisque}
-        '953': {name: Camel}
-        '954': {name: Fresh Foliage}
-        '958': {name: Christmas Red}
-        '961': {name: Turquoise}
-        '964': {name: Midnight}
-        '2225': {name: Ocean Cruise}
-        '2241': {name: Apple Orchard}
-        '2249': {name: Pueblo}
-        '2253': {name: Eggplant}
-        '2390': {name: Podge Pink}
-        '2392': {name: Podge Yellow}
-        '2427': {name: Alfalfa}
-        '2430': {name: Uniform Blue}
-        '2436': {name: French Lilac}
-        '2485': {name: Seashell Pink}
-        '2496': {name: Midnight Garden}
-        '2499': {name: Skyline}
-        '2500': {name: Greenscape}
-        '2502': {name: Rusted Pipe}
-        '2546': {name: Bright Pink}
-        '2547': {name: Pink Melon}
-        '2548': {name: Apple Red}
-        '2550': {name: Daffodil Yellow}
-        '2551': {name: Moon Yellow}
-        '2552': {name: Citrus Green}
-        '2553': {name: Lime Green}
-        '2554': {name: Classic Green}
-        '2557': {name: Perfect Purple}
+        '224': {name: Black Cherry, hex: '#673A3B'}
+        '225': {name: Pumpkin, hex: '#FF8A56'}
+        '226': {name: Yellow Lemon, hex: '#F9E331'}
+        '227': {name: Bright Green, hex: '#098E43'}
+        '228': {name: Holly Leaf, hex: '#01764D'}
+        '231': {name: Real Brown, hex: '#5D4940'}
+        '319': {name: Tickled Pink, hex: '#FF9BC9'}
+        '320': {name: Jamaican Sea, hex: '#9CDBDA'}
+        '401': {name: True Blue, hex: '#1E609C'}
+        '402': {name: Light Blue, hex: '#9BC6DD'}
+        '403': {name: Navy Blue, hex: '#32485A'}
+        '405': {name: Teal, hex: '#007575'}
+        '406': {name: Hunter Green, hex: '#325346'}
+        '408': {name: Green, hex: '#56B06A'}
+        '410': {name: Lavender, hex: '#8A6EAF'}
+        '412': {name: Magenta, hex: '#BC3D66'}
+        '413': {name: Pink, hex: '#EE869B'}
+        '414': {name: Cardinal Red, hex: '#9E3842'}
+        '415': {name: Maroon, hex: '#814851'}
+        '417': {name: Teddy Bear Brown, hex: '#976E5E'}
+        '419': {name: Teddy Bear Tan, hex: '#C09564'}
+        '420': {name: Linen, hex: '#D7C4AC'}
+        '425': {name: Medium Gray, hex: '#757473'}
+        '427': {name: Ivory White, hex: '#F7F3EA'}
+        '431': {name: French Vanilla, hex: '#F3DEB5'}
+        '432': {name: Sunflower, hex: '#FDD88C'}
+        '433': {name: Terra Cotta, hex: '#BB6F4F'}
+        '434': {name: Berry Wine, hex: '#6A3740'}
+        '436': {name: Engine Red, hex: '#B62D3D'}
+        '437': {name: Lipstick Red, hex: '#BE313C'}
+        '438': {name: Ballet Pink, hex: '#EECFD6'}
+        '440': {name: Violet Pansy, hex: '#502D69'}
+        '444': {name: Patina, hex: '#67D0C5'}
+        '449': {name: Olive Green, hex: '#504F3F'}
+        '450': {name: Parchment, hex: '#EBDBC6'}
+        '452': {name: Raw Sienna, hex: '#A56C3D'}
+        '455': {name: Medium Yellow, hex: '#FFCC01'}
+        '456': {name: True Burgundy, hex: '#7C3C3E'}
+        '458': {name: Sap Green, hex: '#415C3F'}
+        '462': {name: Burnt Umber, hex: '#574641'}
+        '467': {name: Italian Sage, hex: '#9AA392'}
+        '472': {name: Mushroom, hex: '#9D8B77'}
+        '476': {name: Asphaltum, hex: '#684C40'}
+        '479': {name: Pure Black, hex: '#373737'}
+        '480': {name: Titanium White, hex: '#F9F6F3'}
+        '481': {name: Aqua, hex: '#00959E'}
+        '484': {name: Brilliant Ultramarine, hex: '#1F3EAA'}
+        '485': {name: Raw Umber, hex: '#584F44'}
+        '509': {name: Sunny Yellow, hex: '#FEE95E'}
+        '513': {name: Cayman Blue, hex: '#41BCD0'}
+        '515': {name: Vintage White, hex: '#F5EBD4'}
+        '516': {name: Light Lavender, hex: '#B5A4D5'}
+        '524': {name: Calypso Sky, hex: '#41BCD0'}
+        '526': {name: Soft Apple, hex: '#BBD998'}
+        '527': {name: Forest Moss, hex: '#8A884F'}
+        '602': {name: Country Twill, hex: '#B99F80'}
+        '609': {name: Thunder Blue, hex: '#374C63'}
+        '611': {name: Barnyard Red, hex: '#924841'}
+        '627': {name: Tangerine, hex: '#FFA23D'}
+        '628': {name: Pure Orange, hex: '#FF6F28'}
+        '632': {name: Rose Pink, hex: '#CF92A1'}
+        '633': {name: Baby Pink, hex: '#F7B9C8'}
+        '634': {name: Hot Pink, hex: '#DB5D82'}
+        '639': {name: French Blue, hex: '#84A9C8'}
+        '644': {name: Grass Green, hex: '#678B4F'}
+        '645': {name: Basil Green, hex: '#A4AD82'}
+        '649': {name: Warm White, hex: '#F7F1E0'}
+        '708': {name: Dove Gray, hex: '#BDC5C9'}
+        '720': {name: Cobalt Hue, hex: '#1D51AD'}
+        '736': {name: School Bus Yellow, hex: '#FEC015'}
+        '901': {name: Wicker White, hex: '#F9F6F1'}
+        '904': {name: Lemonade, hex: '#FFEA9D'}
+        '905': {name: Buttercup, hex: '#EFC66E'}
+        '917': {name: Yellow Ochre, hex: '#D99C45'}
+        '923': {name: Clover, hex: '#647B51'}
+        '924': {name: Thicket, hex: '#4A5D4C'}
+        '925': {name: Wrought Iron, hex: '#404648', metallic: false}
+        '927': {name: Old Ivy, hex: '#4E6851'}
+        '936': {name: Barn Wood, hex: '#ABA090'}
+        '938': {name: Licorice, hex: '#393939'}
+        '939': {name: Butter Pecan, hex: '#B4A187'}
+        '940': {name: Coffee Bean, hex: '#715647'}
+        '942': {name: Honeycomb, hex: '#AA845F'}
+        '943': {name: Burnt Sienna, hex: '#8E4B3A'}
+        '944': {name: Nutmeg, hex: '#8C6047'}
+        '949': {name: Warm Bisque, hex: '#EAB49C'}
+        '953': {name: Camel, hex: '#C7B084'}
+        '954': {name: Fresh Foliage, hex: '#9AB46C'}
+        '958': {name: Christmas Red, hex: '#BE454C'}
+        '961': {name: Turquoise, hex: '#00A696'}
+        '964': {name: Midnight, hex: '#3E414F'}
+        '2225': {name: Ocean Cruise, hex: '#32A2D8'}
+        '2241': {name: Apple Orchard, hex: '#75C750'}
+        '2249': {name: Pueblo, hex: '#BE653D'}
+        '2253': {name: Eggplant, hex: '#614469'}
+        '2390': {name: Podge Pink, hex: '#E84AA5'}
+        '2392': {name: Podge Yellow, hex: '#FFC800'}
+        '2427': {name: Alfalfa, hex: '#898A4A'}
+        '2430': {name: Uniform Blue, hex: '#304151'}
+        '2436': {name: French Lilac, hex: '#C3ABB1'}
+        '2485': {name: Seashell Pink, hex: '#F0C8C2'}
+        '2496': {name: Midnight Garden, hex: '#2A535B'}
+        '2499': {name: Skyline, hex: '#507F93'}
+        '2500': {name: Greenscape, hex: '#758888'}
+        '2502': {name: Rusted Pipe, hex: '#A2805F'}
+        '2546': {name: Bright Pink, hex: '#E356A4'}
+        '2547': {name: Pink Melon, hex: '#E96473'}
+        '2548': {name: Apple Red, hex: '#CC2C3D'}
+        '2550': {name: Daffodil Yellow, hex: '#FFDF1A'}
+        '2551': {name: Moon Yellow, hex: '#FFC617'}
+        '2552': {name: Citrus Green, hex: '#99AC3B'}
+        '2553': {name: Lime Green, hex: '#65B941'}
+        '2554': {name: Classic Green, hex: '#4F7B4C'}
+        '2557': {name: Perfect Purple, hex: '#61569A'}
         '2558': {name: Cinnamon}
-        '2559': {name: Coffee Latte}
-        '2560': {name: Bark Brown}
-        '2561': {name: Steel Gray}
-        '2565': {name: Crushed Coral}
-        '2568': {name: Cloudy Day}
-        '2578': {name: New Leaf Green}
-        '2579': {name: Fresh Cut Grass}
-        '2585': {name: Lavender}
-        '2587': {name: Look At Me Blue}
-        '2596': {name: Sky Mist}
-        '2597': {name: Blue Belle}
-        '2621': {name: Green Sea}
-        '2623': {name: Ink Spot}
-        '2636': {name: Villa Green}
-        '2637': {name: Succulent}
+        '2559': {name: Coffee Latte, hex: '#AE8764'}
+        '2560': {name: Bark Brown, hex: '#77584A'}
+        '2561': {name: Steel Gray, hex: '#A5A6A0'}
+        '2565': {name: Crushed Coral, hex: '#D18480'}
+        '2568': {name: Cloudy Day, hex: '#768797'}
+        '2578': {name: New Leaf Green, hex: '#D5D430'}
+        '2579': {name: Fresh Cut Grass, hex: '#729656'}
+        '2585': {name: Lavender, hex: '#8A6EAF'}
+        '2587': {name: Look At Me Blue, hex: '#0182C7'}
+        '2596': {name: Sky Mist, hex: '#BDDDEE'}
+        '2597': {name: Blue Belle, hex: '#86C5E8'}
+        '2621': {name: Green Sea, hex: '#A6C4AE'}
+        '2623': {name: Ink Spot, hex: '#134C88'}
+        '2636': {name: Villa Green, hex: '#98AF9F'}
+        '2637': {name: Succulent, hex: '#AFCBB9'}
         '2639': {name: Blue Echo}
-        '2655': {name: Goldenrod}
-        '4621': {name: Minted Aqua}
-        '4657': {name: Cameo Blush}
-        '4659': {name: Golden Ochre}
-        '4660': {name: Hot Saffron}
-        '4663': {name: Crocodile}
-        '4664': {name: Dutch Aqua}
-        '4665': {name: Dolphin}
-        '4666': {name: Lilac Ice}
-        '4667': {name: Faded Jade}
-        '4669': {name: Imperial Red}
-        '6446': {name: Cottage White}
-        '6447': {name: Conch Shell}
-        '6448': {name: Daybreak}
-        '6451': {name: Vintage Tea Rose}
-        '6452': {name: Fire Coral}
-        '6453': {name: Prairie Sunset}
-        '6455': {name: Wild Wasabi}
-        '6456': {name: Mossy Meadow}
-        '6459': {name: Ocean View}
+        '2655': {name: Goldenrod, hex: '#EEBB4A'}
+        '4621': {name: Minted Aqua, hex: '#BAEBDA'}
+        '4657': {name: Cameo Blush, hex: '#FEC4B3'}
+        '4659': {name: Golden Ochre, hex: '#EEBB4A'}
+        '4660': {name: Hot Saffron, hex: '#F6633C'}
+        '4663': {name: Crocodile, hex: '#6E7651'}
+        '4664': {name: Dutch Aqua, hex: '#83BFB9'}
+        '4665': {name: Dolphin, hex: '#93B5C5'}
+        '4666': {name: Lilac Ice, hex: '#C7BBD5'}
+        '4667': {name: Faded Jade, hex: '#CBD7B5'}
+        '4669': {name: Imperial Red, hex: '#A92A35'}
+        '6446': {name: Cottage White, hex: '#E2F1EC'}
+        '6447': {name: Conch Shell, hex: '#FBCCC8'}
+        '6448': {name: Daybreak, hex: '#FFDF7F'}
+        '6451': {name: Vintage Tea Rose, hex: '#CD93A1'}
+        '6452': {name: Fire Coral, hex: '#E0666F'}
+        '6453': {name: Prairie Sunset, hex: '#EDA184'}
+        '6455': {name: Wild Wasabi, hex: '#B0BC90'}
+        '6456': {name: Mossy Meadow, hex: '#8C9678'}
+        '6459': {name: Ocean View, hex: '#7DD2D9'}
         '6460': {name: Adrift}
         '6462': {name: Iced Coffee}
         '6463': {name: Pale Gray}
@@ -261,9 +265,9 @@ folkart:
         '36252': {name: Pink Frosting}
         '36253': {name: Wild Orchid}
         '36255': {name: Canyon Sunset}
-        '36650': {name: Secret Meadow}
-        '36651': {name: Fern Leaf}
-        '36652': {name: Wild Truffle}
+        '36650': {name: Secret Meadow, hex: '#71935B'}
+        '36651': {name: Fern Leaf, hex: '#6A6E4F'}
+        '36652': {name: Wild Truffle, hex: '#B09787'}
         '49911': {name: Orchard Rose}
         '50856': {name: Hazy Horizon}
         '50857': {name: Newport Blue}
@@ -593,9 +597,9 @@ folkart:
         '11831': {name: Chocolate Drizzle}
     - set: Shiny
       paints:
-        '2700': {name: Wicker White}
-        '2702': {name: Engine Red}
-        '2708': {name: Apple Orchard}
+        '2700': {name: Wicker White, hex: '#F8F7F1'}
+        '2702': {name: Engine Red, hex: '#BF2A37'}
+        '2708': {name: Apple Orchard, hex: '#8BC43E'}
     - set: Shiny
       status: discontinued
       paints:
@@ -632,47 +636,47 @@ folkart:
         '2387': {name: Blue Peacock}
         '2748': {name: Ocean View}
         '2894': {name: Wicker White}
-        '2895': {name: Parchment}
+        '2895': {name: Parchment, hex: '#E7DBC5'}
         '2896': {name: Bright Pink}
         '2898': {name: Magenta}
-        '2900': {name: Cardinal Red}
+        '2900': {name: Cardinal Red, hex: '#A3353A'}
         '2901': {name: Apple Red}
         '2902': {name: Pueblo}
         '2903': {name: Pure Orange}
         '2904': {name: Vivid Orange}
-        '2906': {name: Coffee Latte}
+        '2906': {name: Coffee Latte, hex: '#A3774E'}
         '2907': {name: Bark Brown}
-        '2908': {name: Real Brown}
+        '2908': {name: Real Brown, hex: '#5B4943'}
         '2909': {name: Burnt Umber}
-        '2910': {name: Yellow Ochre}
+        '2910': {name: Yellow Ochre, hex: '#BD7C2E'}
         '2911': {name: Moon Yellow}
-        '2912': {name: Daffodil Yellow}
+        '2912': {name: Daffodil Yellow, hex: '#FCD704'}
         '2913': {name: Lemon Custard}
         '2914': {name: Lime Green}
-        '2915': {name: Citrus Green}
+        '2915': {name: Citrus Green, hex: '#90AD3F'}
         '2916': {name: Freshcut Grass}
-        '2917': {name: Classic Green}
+        '2917': {name: Classic Green, hex: '#1E532B'}
         '2918': {name: Thicket}
-        '2920': {name: Teal}
+        '2920': {name: Teal, hex: '#146C72'}
         '2921': {name: Aqua}
-        '2923': {name: Light Blue}
+        '2923': {name: Light Blue, hex: '#96BBDC'}
         '2924': {name: Look at Me Blue}
-        '2925': {name: Ink Spot}
-        '2926': {name: Cobalt Hue}
-        '2927': {name: Medium Blue}
-        '2928': {name: Lavender}
-        '2929': {name: Perfect Purple}
-        '2930': {name: Eggplant}
-        '2932': {name: Steel Gray}
-        '2933': {name: Medium Gray}
-        '2934': {name: Licorice}
+        '2925': {name: Ink Spot, hex: '#284170'}
+        '2926': {name: Cobalt Hue, hex: '#3E58A7'}
+        '2927': {name: Medium Blue, hex: '#67A3D9'}
+        '2928': {name: Lavender, hex: '#7670B4'}
+        '2929': {name: Perfect Purple, hex: '#58538F'}
+        '2930': {name: Eggplant, hex: '#5B4361'}
+        '2932': {name: Steel Gray, hex: '#A09D98'}
+        '2933': {name: Medium Gray, hex: '#6B6B6F'}
+        '2934': {name: Licorice, hex: '#231F20'}
         '2938': {name: Titanium White}
-        '2939': {name: Vintage White}
+        '2939': {name: Vintage White, hex: '#F6EDD2'}
         '2940': {name: Baby Pink}
-        '2941': {name: Berry Wine}
+        '2941': {name: Berry Wine, hex: '#5F2A38'}
         '2942': {name: Fresh Foliage}
         '2944': {name: Cool Bisque}
-        '2945': {name: Camel}
+        '2945': {name: Camel, hex: '#C09F7A'}
         '2946': {name: Pale Yellow}
         '2948': {name: Engine Red}
         '2949': {name: Soft Apple}
@@ -683,8 +687,8 @@ folkart:
         '2954': {name: Dove Gray}
         '2955': {name: Light Lavender}
         '2956': {name: Violet Pansy}
-        '2957': {name: Pure Black}
-        '2979': {name: Skyline}
+        '2957': {name: Pure Black, hex: '#231F20'}
+        '2979': {name: Skyline, hex: '#608196'}
         '2982': {name: Linen}
         '6360': {name: Prussian Blue}
         '6361': {name: Dioxazine Purple}
@@ -693,7 +697,7 @@ folkart:
         '7274': {name: Cottage White}
         '7275': {name: Daybreak}
         '7277': {name: Classic French Gray}
-        '36262': {name: Hawaiian Surf}
+        '36262': {name: Hawaiian Surf, hex: '#348B9E'}
         '36265': {name: Canyon Sunset}
         '99236': {name: Bumblebee}
         '99238': {name: Happy Green}
@@ -778,25 +782,25 @@ folkart:
     - set: Outdoor Acrylic Colors
       paints:
         '1609': {name: Metallic Blue Sapphire}
-        '1610': {name: Wicker White}
-        '1611': {name: Baby Pink}
-        '1614': {name: Engine Red}
+        '1610': {name: Wicker White, hex: '#FAF7F2'}
+        '1611': {name: Baby Pink, hex: '#FFB3B7'}
+        '1614': {name: Engine Red, hex: '#8D021D'}
         '1615': {name: Pure Orange}
-        '1617': {name: Maple Syrup}
-        '1618': {name: Burnt Umber}
+        '1617': {name: Maple Syrup, hex: '#693C2B'}
+        '1618': {name: Burnt Umber, hex: '#382E29'}
         '1620': {name: Linen}
         '1626': {name: Grass Green}
-        '1628': {name: Thicket}
-        '1631': {name: Cobalt}
-        '1633': {name: Light Blue}
-        '1637': {name: Violet Pansy}
-        '1640': {name: Licorice}
-        '1641': {name: Barnwood}
+        '1628': {name: Thicket, hex: '#283820'}
+        '1631': {name: Cobalt, hex: '#253783'}
+        '1633': {name: Light Blue, hex: '#A5BCC8'}
+        '1637': {name: Violet Pansy, hex: '#43255A'}
+        '1640': {name: Licorice, hex: '#1D1D1D'}
+        '1641': {name: Barnwood, hex: '#827A69'}
         '1642': {name: Metallic Silver Sterling}
         '1654': {name: Metallic Pure Gold}
         '1656': {name: Warm White}
-        '1657': {name: Magenta}
-        '1661': {name: Lemon Custard}
+        '1657': {name: Magenta, hex: '#B5023D'}
+        '1661': {name: Lemon Custard, hex: '#FCCA47'}
         '1666': {name: Metallic Amethyst}
         '1949': {name: Flow Medium}
         '2471': {name: Yellow Citron}
@@ -1310,21 +1314,21 @@ folkart:
     - set: Dots
       paints:
         '12037': {name: Whisper White}
-        '12038': {name: Pink Nectar}
-        '12039': {name: Paradise Pink}
-        '12040': {name: Red Ribbon}
-        '12042': {name: Orange Flame}
-        '12043': {name: Summer Sun}
+        '12038': {name: Pink Nectar, hex: '#FEA7CC'}
+        '12039': {name: Paradise Pink, hex: '#DE4D80'}
+        '12040': {name: Red Ribbon, hex: '#BF000F'}
+        '12042': {name: Orange Flame, hex: '#F46907'}
+        '12043': {name: Summer Sun, hex: '#FFCF00'}
         '12044': {name: Sunset}
-        '12045': {name: Grassy Meadow}
-        '12046': {name: Fresh Green}
-        '12047': {name: Breezy Blue}
-        '12048': {name: Babbling Brook}
-        '12050': {name: Heavenly Blue}
-        '12053': {name: Hushed Violet}
-        '12054': {name: Pleasant Purple}
-        '12055': {name: Ancient Stone}
-        '12056': {name: Black Magic}
+        '12045': {name: Grassy Meadow, hex: '#90C528'}
+        '12046': {name: Fresh Green, hex: '#00512A'}
+        '12047': {name: Breezy Blue, hex: '#3EC1B4'}
+        '12048': {name: Babbling Brook, hex: '#00898B'}
+        '12050': {name: Heavenly Blue, hex: '#0086D2'}
+        '12053': {name: Hushed Violet, hex: '#A692CA'}
+        '12054': {name: Pleasant Purple, hex: '#7D57A8'}
+        '12055': {name: Ancient Stone, hex: '#BFAE98'}
+        '12056': {name: Black Magic, hex: '#232323'}
     - set: Dots
       status: discontinued
       paints:
