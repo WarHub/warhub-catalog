@@ -4621,6 +4621,13 @@ jacquard:
       region: { x0: 0.4, y0: 0.85, x1: 0.6, y1: 0.88 }
       maxSpread: 90
       rejectBackdrop: false
+    - id: basic-dye
+      type: item-image
+      set: Basic Dye
+      urlPrefix: https://cdn.shopify.com/
+      # A drawing of the jar, whose foot is filled with the colour of the dye.
+      region: { x0: 0.42, y0: 0.84, x1: 0.58, y1: 0.86 }
+      rejectBackdrop: false
 giardini:
   # The colour chart of the shop: an even field for each colour, which holds for the edge paints alike. It is not read for the leather
   # dyes, which have the same numbers, because a dye takes its colour from the leather too.
