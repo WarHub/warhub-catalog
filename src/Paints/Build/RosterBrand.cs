@@ -38,6 +38,8 @@ internal static class RosterBrand
             Skus = [.. release.Skus.OrderBy(sku => sku.Code, StringComparer.Ordinal).Select(sku => sku with { Listed = null })],
             Url = release.Url,
             ImageUrl = release.ImageUrl,
+            PriceGbp = release.PriceGbp,
+            PriceDate = release.PriceDate,
         };
         var details = paint.Details with { ColourFamily = release.ColourFamily, ColourGroup = release.ColourGroup, Tone = release.Tone, VolumeMl = release.VolumeMl };
         paint = paint with { Details = details };

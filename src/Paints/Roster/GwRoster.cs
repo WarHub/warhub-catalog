@@ -63,6 +63,7 @@ public static class GwRoster
         var firstReading = inputs.RowsOf(Storefront).Min(row => (DateOnly?)row.FirstSeen);
         var paints = pots.ToLookup(pot => pot.ShortCode, StringComparer.Ordinal);
         var older = pots.ToLookup(pot => pot.Successor);
+        var formerPages = inputs.RowsOf(FormerShop).ToLookup(row => row.Sku, StringComparer.Ordinal);
         var rosters = pots.GroupBy(pot => pot.Brand, StringComparer.Ordinal).ToDictionary(brand => brand.Key, brand => new RosterFile
         {
             Brand = inputs.Makers[brand.Key].Name,
@@ -70,14 +71,17 @@ public static class GwRoster
             Releases =
             [
                 .. brand.OrderBy(pot => pot.Key, StringComparer.Ordinal)
-                    .Select(pot => ToRelease(pot, Releases.StatusOf(pot, firstReading), Colours.Of(pot, paints[pot.ShortCode]), older[pot])),
+                    .Select(pot => ToRelease(pot, Releases.StatusOf(pot, firstReading), Colours.Of(pot, paints[pot.ShortCode]), older[pot], formerPages)),
             ],
         }, StringComparer.Ordinal);
         return new(rosters, [.. refused]);
     }
 
-    private static Release ToRelease(Pot pot, PotStatus status, PotColour colour, IEnumerable<Pot> older)
+    private static Release ToRelease(Pot pot, PotStatus status, PotColour colour, IEnumerable<Pot> older, ILookup<string?, Observation> formerPages)
     {
+        var priced = pot.Offers.Select(offer => offer.Row)
+            .Concat(pot.Codes.Select(code => code.Number).Concat(pot.FormerShopCodes).SelectMany(code => formerPages[code]).OrderByDescending(page => page.PriceDate))
+            .FirstOrDefault(page => page.PriceGbp > 0);
         var barcodes = pot.Codes.Select(code => code.Ean).OfType<string>().Concat(pot.ShopBarcodes.Keys);
         var ean = pot.MainCode?.Ean ?? pot.ShopBarcodes.Keys.Max(StringComparer.Ordinal); // GW counts its barcodes up: the newest pot's
         return new()
@@ -108,6 +112,8 @@ public static class GwRoster
             Tone = colour.Tone?.Tone,
             Url = pot.Offers.Select(offer => offer.Row.Url).FirstOrDefault(page => page is not null),
             ImageUrl = pot.Offers.Select(offer => offer.Row.ImageUrl).FirstOrDefault(image => image is not null),
+            PriceGbp = priced?.PriceGbp,
+            PriceDate = priced?.PriceDate,
             Supersedes =
             [
                 .. older.OrderBy(other => other.Brand, StringComparer.Ordinal).ThenBy(other => other.Key, StringComparer.Ordinal)
