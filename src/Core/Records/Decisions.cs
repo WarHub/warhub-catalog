@@ -83,6 +83,7 @@ public sealed class ProductOverride
             var keys = new Json.Keys(ref reader);
             while (keys.Next(ref reader) is { } name)
             {
+                if (name is "contents" or "contentsFrom") throw new JsonException($"what is in a box stands in data/{DataFolder.SetContentsFile}");
                 var field = product.Properties.SingleOrDefault(property => property.Name == name) ?? throw new JsonException($"a product has no '{name}'");
                 result.fields.Add(name, reader.TokenType == JsonTokenType.Null ? null : JsonSerializer.SerializeToNode(Json.Part(ref reader, field.PropertyType, name), field.PropertyType, options));
             }

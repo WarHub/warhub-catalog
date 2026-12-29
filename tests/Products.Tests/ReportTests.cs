@@ -201,7 +201,7 @@ public class ReportTests
         Sources = rows.ToDictionary(row => row.Row.Source.Id, row => row.Row.Source, StringComparer.Ordinal),
         Decisions = new(
             Read<Matches>($"{{{decisions}, joins: {{}}, bundles: {{}}, reassignCodes: {{}}, reassignManufacturer: {{}}, rejectEans: {{}}, rejectEansByCode: {{}}, preferEans: {{}}, rejectCodes: [], codeAliases: {{}}}}"),
-            Read<ProductOverrides>("{retract: [], products: {}}"), Read<RetainedEans>("{retained: {}}"), new Dictionary<string, Classification>(StringComparer.Ordinal), bench.Taxonomy),
+            Read<ProductOverrides>("{retract: [], products: {}}"), new Dictionary<string, IReadOnlyList<BoxItem>>(StringComparer.Ordinal), Read<RetainedEans>("{retained: {}}"), new Dictionary<string, Classification>(StringComparer.Ordinal), bench.Taxonomy),
         Paints = new([]),
     });
 }

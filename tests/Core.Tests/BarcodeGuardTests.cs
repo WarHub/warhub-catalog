@@ -54,6 +54,7 @@ public class BarcodeGuardTests
         Assert.Equal("CodeDropped m/1 had the code 7, and no product has it now", Fates(code));
         Assert.False(code.IsLoss);
         Assert.Equal("", Fates(Products(Some.Product("m/1") with { ProductCode = "7" }, Some.Product("m/2") with { ProductCode = "7" })));
+        Assert.Equal("", Fates(Products(Some.Product("m/1") with { ProductCode = "7" }, Some.Product("m/2") with { AdditionalCodes = ["7"] })));
     }
 
     [Fact]

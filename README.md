@@ -39,8 +39,17 @@ published that does not pass them. A few things are worth knowing before you sta
 - A barcode has 13 digits, or 8 on very small packs. A UPC-A of 12 digits is written with a zero in front.
 - A field that is absent means that nobody stated it. A paint without `hex` has a colour that we do not know,
   unless it is `colourless`, like a varnish.
-- `status` says whether something is still made. A product or paint with `supersededBy` was replaced by that
-  one. Both stay, each with its own code and barcode.
+- `status` says whether something is still made, and a product's `statusBasis` who tells it: its maker, a shop, or
+  only an old page. A product or paint with `supersededBy` was replaced by that one. Both stay, each with its own
+  code and barcode.
+- A product's dates are what somebody stated or what we saw: `releaseDate` and `withdrawnDate` are the maker's own
+  words, `firstListed` and `lastListed` the first and last day on which someone is known to have sold it.
+- A price is the maker's own, and `priceDate` says since when. What a shop asks for another maker's product is not
+  published.
+- Another language or another market is a product of its own, with a code and a barcode. `variantOf` leads to the one
+  in English, and `language` says which it is.
+- `productCode` is always the maker's own. Where only a shop's number is known, it is the `sku`.
+- `models`, `materials` and `scale` are there only where the maker says so in its shop.
 - To go from a box of paints to its colours: barcode, `barcodes.json`, product id, `set-contents.json`,
   `paintId`, `paints.json`. Look at `contentSkusFrom` before you take the list for the whole box.
 - `hex` alone does not show a metal, a wash or a paint that shifts its colour. `effects`, `opacity` and `gradient`

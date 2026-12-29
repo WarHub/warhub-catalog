@@ -18,7 +18,8 @@ reason: >-
       (23)                   its own name, which is the same reason mfr-para-bellum's
                              `accessories-merchandise-more` is refused there.
 
-  Only `Paint and Crafting` survives: 220 checkable products, 220 agree.
+  `Paint and Crafting` agreed on 220 of 220 checkable products, and is not mapped either: it holds
+  brushes too.
 
 
   DROPPING `Miniatures` COSTS LITTLE, which is the argument for dropping rather than keeping a
@@ -38,9 +39,9 @@ noneOf:
   - nameMatches: '^ARISTEIA\b'
     blocks: [gameSystems]
     note: the store has no Aristeia shelf and files four of its boxes under Infinity
-  # The `Boxed Games` crumb of Games Workshop holds army books, a rivals deck and boxes of Chaos Warriors
-  # beside core sets, and GW's own code names the kind of every one of them (games-workshop.yaml). Its `(Hardcover)` titles
-  # carry no code, and there the crumb is right.
+  # The `Boxed Games` crumb of Games Workshop holds army books, a rivals deck and boxes of Chaos Warriors beside core
+  # sets, and GW's own code names the kind of every one of them (games-workshop.yaml). Its `(Hardcover)` titles carry
+  # no code, and there the crumb is right.
   - nameMatches: '^Warhammer\b(?!.*\((hard|soft)cover\))'
     blocks: [category]
   - nameMatches: '^(Masters of the Universe:? Battleground|Fallout:? Wasteland Warfare|(The )?Elder Scrolls: Call to Arms|Star Saga)\b'
@@ -52,19 +53,12 @@ noneOf:
     note: one of its boxes stands on Fallout's shelf
 
 clauses:
-  # `Paint and Crafting` IS NOT MAPPED (removed 2026-09-02). It is the department, and its one
-  # sub-crumb is `Supplies` -- paints and brushes alike, 308 products. Filing the department as
-  # `paint` published 22 Citadel brushes, files, knives and painting handles as paint on this
-  # store's word against goblingaming's `hobby-auxiliary`, and 49 tool-named products catalog-wide
-  # rest on a department read. The store's other crumbs stay: each names a kind of thing. Paints
-  # this store alone lists reach `paint` through the paint catalog's barcodes and the name lexicon.
+  # `Paint and Crafting` is not mapped. It is a department of paints and brushes alike, and read as `paint` it filed
+  # 22 Citadel brushes, files, knives and painting handles as paint (2026-09-02). Paints that only this store lists
+  # get `paint` from the paint catalog's barcodes and from their names.
 
-  # THE TWO BOARD-GAME CRUMBS NEED A GUARD, and it is the same shape as the DATACARDS exception
-  # this store's own department structure forces elsewhere. `Board Games` holds
-  # `Aristeia! 30mm Hexagonal Bases (10)`, `Aristeia! Advanced Tactics Deck` and
-  # `Godtear: Kailinn Champion Expansion`; `Boxed Games` holds `DATACARDS: CHAOS DAEMONS`, which
-  # category-lexicon.yaml explicitly calls a game-accessory. A department that sells a game also
-  # sells that game's bits, so the narrow name clauses run first.
+  # The two board-game crumbs also hold a game's bits, so the names come first: `Aristeia! 30mm Hexagonal Bases (10)`
+  # and `Aristeia! Advanced Tactics Deck` on `Board Games`, `DATACARDS: CHAOS DAEMONS` on `Boxed Games`.
   - category: game-accessory
     nameMatches: '\bDATA ?CARDS?\b'
   - category: hobby-auxiliary
@@ -74,8 +68,8 @@ clauses:
   - category: book
     nameMatches: '\b(HARDCOVER|HARDBACK|PAPERBACK)\b'
     note: 2 of 2 on the Board/Boxed Games crumbs (Traitor Legios, Shadow & Iron), both ISBN-barcoded (2026-09-02)
-  # ARISTEIA! IS FILED BY CONTENTS (the maintainer's ruling of 2026-09-02, overrides.yaml): a pack of
-  # figures with their cards is miniatures, and only the game itself is a board game.
+  # Aristeia! is filed by contents, as the maintainer ruled (2026-09-02, overrides.yaml): a pack of figures with their
+  # cards is miniatures, and only the game itself is a board game.
   - category: game-accessory
     nameMatches: '^Aristeia!.*\bAGL\b'
     note: organised-play kits for the Aristeia Global League
@@ -89,7 +83,8 @@ clauses:
   - category: miniatures
     nameMatches: '^(Dungeon Saga: )?(The )?(Legendary Heroes of|Heroes of (Mantica|Kickstarter)|Denizens of the Abyss|Green Rage Miniature|Dungeon Critters)\b'
     note: packs of figures for Dungeon Saga; its adventures beside them hold tiles and a book and stay games
-  # What stands on the Board Games shelf and is no game (2026-12-25): dice, boards and holders for one, and an art book.
+  # What stands on the Board Games shelf and is no game (2026-12-25): dice, boards and holders for one, and an art
+  # book.
   - category: game-accessory
     nameMatches: '^Zombicide: (Dice\b|Invader - (3D Doors|Deck Holder))|^Marvel United: .*\b(Dashboards|Cardboard Locations)\b|^The Others: .*\bToken Pack\b'
   - category: book
@@ -104,9 +99,8 @@ clauses:
   - category: game-accessory
     hintContainsAny: {breadcrumbs: [Dice]}
 
-  # WHICH GAME: the store's departments are games. Graded 2026-12-23 against products whose game
-  # another rung had decided, with the vetoes above in force: 1,368 of 1,368 agree. Not here: `Star
-  # Wars Legion`, which holds two boxes of Marvel Crisis Protocol.
+  # Which game: the store's departments are games. With the vetoes above, all 1,368 products whose game something else
+  # had decided agree (2026-12-23). Not here: `Star Wars Legion`, which holds two boxes of Marvel Crisis Protocol.
   - gameSystems: [infinity]
     hintContainsAny:
       breadcrumbs: ['Infinity']

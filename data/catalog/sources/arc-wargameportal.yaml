@@ -3,21 +3,14 @@ kind: archive
 strategy: cdx-archive
 baseUrl: https://web.archive.org
 scope:
-  # The open shop is no source of ours, so all we have of it is what the archive has. How it was found:
-  # docs/research/2026-07-13-coverage-arithmetic.md, section C.
+  # The open shop is no source of ours, so all we have of it is what the archive has.
   cdxUrlPattern: wargameportal.com/products/*
   extractor: shopify-jsonld
-  # The archived pages state the barcode as `gtin13` in their data for search engines, seen on
-  # 2026-07-13: "Achilles Ridgerunner", GW's 51-61, 5011921171996, in a copy of 2024-12-08. That page
-  # names `GW_NA_TRD` as the vendor, which is none of GW's names in taxonomy/manufacturers.yaml; the maker
-  # is then told by the first digits of the barcode, 5011921 (`gs1Prefixes` there). If GW products turn up
-  # whose barcode begins otherwise, the name belongs into `vendorNames`.
-  # Copies from before 2023 are left out, because older ones, as Goblin Gaming's showed, come from a time
-  # when shops did not state barcodes there yet.
-  # NO urlInclude, unlike arc-tistaminis: the archive has only 2 index pages of this shop (2026-07-13), so
-  # reading all of them costs little. By its name and the one page looked at the shop sells wargames, but
-  # nobody has gone through its addresses. If much turns up here that does not belong in the catalog, take
-  # arc-tistaminis's words.
+  # The archived pages state the barcode as `gtin13`. The page of GW's "Achilles Ridgerunner" names `GW_NA_TRD` as the
+  # vendor, so the maker is told by the barcode's first digits (`gs1Prefixes` in taxonomy/manufacturers.yaml). If GW
+  # products turn up whose barcode begins otherwise, that name belongs into `vendorNames`. Copies from before 2023 are
+  # left out, because older ones of Goblin Gaming's have no barcode there yet. No urlInclude: the archive has only 2
+  # index pages of this shop (2026-07-13). If much turns up that does not belong here, take arc-tistaminis's words.
   snapshotFrom: "2023"
 politeness:
   rps: 1.0
@@ -29,7 +22,6 @@ contract:
   minCount: 0
   maxDropPct: 30
   requiredFieldRates:
-    # Measured 2026-07-13 over the rows this source had, which is what the rate is taken of (a page read
-    # without a product on it is no row): 292 of 320 (91.3%) have a barcode. 0.65 leaves room for an
-    # ordinary bad run and still fails when the barcodes are no longer found on the pages.
+    # Measured 2026-07-13: 292 of the 320 rows (91.3%) have a barcode. 0.65 leaves room for an ordinary bad run and
+    # still fails when the barcodes are no longer found on the pages.
     ean: 0.65

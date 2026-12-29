@@ -29,6 +29,7 @@ internal sealed class Small
     /// <summary>The parts of <c>matches.yaml</c> that are not empty.</summary>
     public string Matches { get; init; } = "";
     public string Overrides { get; init; } = "products: {}";
+    public string Contents { get; init; } = "{}";
     public string Retract { get; init; } = "[]";
     public string Retained { get; init; } = "{}";
     public string Guesses { get; init; } = "{}";
@@ -97,7 +98,8 @@ internal sealed class Small
             Mappings = new Dictionary<string, Mapping>(StringComparer.Ordinal) { ["shop"] = new() { GameSystem = new Dictionary<string, string>(StringComparer.Ordinal) { ["WAR"] = "war" } } },
         };
         var decisions = new Decisions(
-            matches, Yaml.Parse<ProductOverrides>($"retract: {Retract}\n{Overrides}", "overrides.yaml"), Yaml.Parse<RetainedEans>($"retained: {Retained}", "retained-eans.yaml"),
+            matches, Yaml.Parse<ProductOverrides>($"retract: {Retract}\n{Overrides}", "overrides.yaml"),
+            Yaml.Parse<Dictionary<string, IReadOnlyList<BoxItem>>>(Contents, "set-contents.yaml"), Yaml.Parse<RetainedEans>($"retained: {Retained}", "retained-eans.yaml"),
             Yaml.Parse<Dictionary<string, Classification>>(Guesses, "guesses.yaml"), taxonomy);
         return ProductRecords.Fill(Join.Run(Listings.Of(evidence, Sources, matches, taxonomy, review), matches, taxonomy, review), decisions, review);
     }

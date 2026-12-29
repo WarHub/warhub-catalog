@@ -15,5 +15,9 @@ A barcode is 13 digits in both catalogs, a 12-digit UPC-A behind a zero, or the 
 small package (Tamiya's jars, Revell's). A scanner that reports 12 digits needs the zero added before the
 lookup.
 
+A product's `status`, `gameSystems`, `category` and name are worked out from what the sources say, and get corrected.
+Only the maker's `productCode` and the barcodes stay. A reader that picks products by the label of a game needs those of
+the older games too: a box from before Age of Sigmar is `Warhammer Fantasy Battle`.
+
 A paint's `type` and `finish` are derived and get corrected. PaintForge imports a retyped paint as a
 new one beside the old, so land a change of types in one release rather than over several.

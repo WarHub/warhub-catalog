@@ -1,86 +1,34 @@
 id: legacy-catalog
 kind: curated
 strategy: none
-# `category: miniatures` is what the old import filled in, and no statement: it stands on 12,533 of
-# these 12,799 rows (97.9%). This source is `kind: curated`, the kind believed before every maker and shop,
-# so the filler would win over all of them; 12,082 published products once had their category from it. By
-# their names alone at least 357 of those are plainly something else (dice, packs of cards, novels). Declared
-# here it counts as nothing said, and the category is decided by whoever else says something, or stays
-# `unknown`.
-#
-# `packaging` is NOT listed, and the difference is real: its four values (single/box/starter/bundle)
-# are something the import knew about the shape of the box, and no shop states it as a fact of its own.
+# What the old import filled in where it knew nothing. Declared here it counts as nothing said. Otherwise it would
+# win, because a `curated` source is believed before every maker and shop.
+# `category: miniatures` stands on 12,533 of the 12,799 rows, and by their names at least 357 of those are plainly
+# something else (dice, packs of cards, novels). `packaging` is not listed: its values are something the import knew
+# about the box.
 defaultHints:
   category: miniatures
-  # ...AND `gameSystem: bolt-action` FOR THE SAME REASON, one field over. This import files every
-  # Warlord product under `warlord-games/<game>/<faction>/<slug>`, and `bolt-action` is the bucket
-  # it used when it did not know: 3,865 of the 5,854 Warlord rows carry it.
-  #
-  # MEASURED 2026-09-01, three ways, and it fails all three:
-  #
-  #   CORROBORATION -- only 1,118 of the 3,865 are confirmed by a live source. 999 have a store
-  #   listing whose productType names a FORMAT rather than a game, and 1,751 have no live listing
-  #   at all.
-  #
-  #   THE PRODUCT'S OWN NAME -- Bolt Action is a World War Two game. At least 219 of the
-  #   uncorroborated ones are named for another period entirely: `Ancient British Warriors`,
-  #   `Saxon Ceorls`, `Viking Hirdmen`, `Early Imperial Romans: Veterans`, `Soldier of Fortune:
-  #   Hannibal Barca`. That is a FLOOR -- it counts only names carrying an unmistakable period
-  #   word -- and against it just 2 of the 1,118 corroborated products read wrong, one of which
-  #   (`Centurion Mk III`) is a WWII tank the test misreads.
-  #
-  #   THE STORE'S OWN TAGS -- 675 are contradicted by a single game tag on the store listing.
-  #
-  # ITS OTHER VALUES ARE NOT FILLS and are untouched: `black-powder` agrees with the store 401 of
-  # 401, `hail-caesar` 251 of 253. Only this one bucket is over-applied, so only this one value is
-  # declared.
-  #
-  # SUPPRESSING IT LOSES NOTHING THAT WAS EVIDENCE. Where a live source corroborates the label,
-  # that source supplies it and the record keeps the value with `basis: {gameSystems: stated}`. What
-  # goes is the label on the products nothing else spoke about -- which is exactly where it was
-  # never a claim. taxonomy/category-rules/mfr-warlord-store.yaml then fills them from the store's own
-  # game tags. Those tags could not be judged against THIS value: `GoA` agreed with it 39 times of 39
-  # on "bolt-action", on products that are Gates of Antares by name.
+  # `bolt-action` is what the import used when it did not know the game of a Warlord product (3,865 of 5,854 rows).
+  # Only 1,118 of those are confirmed by a source that is still read (2026-09-01), and at least 219 others name
+  # another period, such as `Viking Hirdmen` and `Early Imperial Romans: Veterans`. Its other games are no filler:
+  # `black-powder` agrees with the store 401 times of 401, `hail-caesar` 251 of 253.
   gameSystem: bolt-action
-# FROZEN SNAPSHOT FIELDS. `strategy: none` -- nobody reads this source again, so it never notices that
-# a product is gone, and its stock and prices are those of the day of the import. Being
-# `kind: curated` they would be believed before every maker and shop that is read today, which for these
-# two kinds of field is simply wrong: measured 2026-08-21 over the 10,245 products where this source
-# meets a living one, 1,205 availability values were overridden and 1,175 of those were a stale
-# `in_stock` beating a live `out_of_stock`, plus 386 frozen RRPs beating live retail prices.
-#
-# Only these. `name` (981 overridden, legacy shorter in 733 -- no store chrome) and `url` (470,
-# legacy pointing at the manufacturer's own page against a retailer listing in 354) are BETTER
-# curated here, and demoting the source wholesale would have thrown them away to fix availability.
-#
-# Demotion, not exclusion: this source still supplies the 231 availability and 1,714 priceUsd
-# values nothing live carries.
+# Nobody reads this source again, so its stock and prices are those of the day of the import. Among the 10,245
+# products that a living source has too, 1,175 stale `in_stock` had won over a live `out_of_stock` (2026-08-21). These
+# fields count only where nothing living states them.
+# `name` and `url` are left out on purpose. They are better here: names without a shop's additions, and the maker's
+# own page where others have a shop's.
 staleFields:
   - availability
   - priceGbp
   - priceUsd
   - priceEur
   - priceCad
-# ...AND THE MANUFACTURER, which is the third field this import filled because it had to pick
-# something -- and the only one of the three that is an IDENTITY rather than a label.
-#
-# The import filed every record under a path, `<manufacturer>/<game>/<faction>/<slug>`,
-# and the manufacturer it used is whose webstore the row came off. Warlord Games runs a
-# distribution arm, so store.warlordgames.com sells The Army Painter's paints and AK Interactive's
-# too, and this import filed all of them under `warlord-games`. `mfr-warlord-store` reads the
-# SAME PAGES and the shop's `vendor` field on them, which says `Army Painter`.
-#
-# MEASURED 2026-09-01 over all 68,066 observations and all 48,441 distinct product URLs: exactly
-# 781 URLs carry a manufacturer disagreement, all 781 are this source against
-# `mfr-warlord-store` (447 army-painter, 334 ak-interactive), and all 781 agree on the SKU. There
-# is no counter-example -- no other pair of sources in this catalog disagrees about who made a
-# thing they both name by the same URL.
-#
-# IT PUBLISHED THEM TWICE. Rows of two makers never become one product, so 772 of the 781 were a second
-# one: `warlord-games/WP2001 Speedpaint Grim Black` next to `army-painter/WP2001 Speedpaint
-# Grim Black` -- same code, same name, same price, same image, one record per source. None of the
-# 772 carries a barcode, so nothing was ever going to join them. With this flag the row goes to the
-# maker that all other sources of the same page name.
+# The maker this import gives is the one whose shop the row came from, and store.warlordgames.com also sells The Army
+# Painter's and AK Interactive's paints. On 781 pages it says `warlord-games` where `mfr-warlord-store` reads Army
+# Painter (447) or AK Interactive (334) on the same page, with the same sku (2026-09-01). With this flag the row goes
+# to the maker that the other sources of the page name. Without it 772 of them would be published twice, because none
+# has a barcode that could join the two.
 manufacturerIsShelf: true
 # The import read Warlord's store as Warlord's own range, magazine included.
 makerBySku:

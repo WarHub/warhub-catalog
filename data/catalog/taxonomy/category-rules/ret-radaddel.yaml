@@ -31,14 +31,8 @@ reason: >-
   publishes as paints, and none of those is `colourless: true`.
 
 
-  IT ADJUDICATES A BOUNDARY THE LEXICON DELIBERATELY LEFT OPEN, and that is a decision rather than
-  a side effect. `category-lexicon.yaml`'s header says VARNISH/THINNER/RETARDER were left out
-  because the committed evidence called them `paint`, and that "a lexicon entry here would settle
-  that quietly, in the direction of a rule nobody agreed to". A `mapped` clause outranks the
-  lexicon, so the auxiliary shelves below DO settle it -- for 89 products where this table says
-  `hobby-auxiliary` and the lexicon's `\b\d+\s?ML\b` currently says `paint`. categories.yaml is
-  explicit that colour is the test and a colourless medium is `hobby-auxiliary`; that is the
-  direction taken, out loud.
+  A clause here outranks the lexicon, so the auxiliary shelves below decide for 89 products whose
+  names give a number of millilitres, which the lexicon alone would call `paint`.
 
 noneOf:
   # A game inside another game's shelf is told by its name (games-workshop.yaml), so the shelf says
@@ -55,33 +49,18 @@ clauses:
   - category: miniatures
     nameMatches: '\bdelaque weapons and upgrades\b'
 
-  # --- BRUSHES FIRST, and the order is load-bearing ---------------------------------------------
-  # AK files its Abteilung 502 brushes under the Abteilung 502 RANGE, so a range clause placed
-  # first would call seven brushes oil paints. Every brush shelf therefore precedes every range.
+  # Brushes come before every range, because AK files its Abteilung 502 brushes under the Abteilung 502 range, and
+  # seven of them would be read as oil paints.
   - category: hobby-auxiliary
     hintContainsAny:
       tags: ['AK-Interactive Pinsel', 'AK-PINSEL*', 'The Army Painter Pinsel', 'PINSEL AP*']
     note: Pinsel = brushes
 
-  # --- WHAT IS USED TO BUILD AND FINISH, before the sets and the colour ranges -----------------
-  # BEFORE THE SETS, since 2026-09-02: the store files its two Vallejo brush cleaners in the
-  # `VALLEJO FARBSETS*` collection, and a tool is a tool whatever collection it sits in. Those two
-  # rows are the whole overlap between the tags below and the set tags.
-  # German glossary: Werkzeuge = tools, Zubehör = accessories, Kleber = glue, Malzubehör = painting
-  # accessories, Nasspaletten = wet palettes, Modelliermassen = putty, Schablonen = stencils,
-  # Magnete/Magnetfolie = magnets. Corroborated across vendors where controls exist:
-  # `Army Painter Werkzeuge` 16/16, `WERKZEUGE AP*` 9/9, `The Army Painter Pinsel` 8/8,
-  # `Kleber` 4/4, `Malzubehör` 4/4. The AK equivalents have no controls only because those
-  # products are radaddel-only, which is the reason this table exists.
-  #
-  # Reading all 97 members of `AK-ZUBEHÖR*`: scalpels, drill bits, sanding sponges, tweezers,
-  # pipettes, cutting mats, rulers, painting handles, masking tape, bases, brush-conditioning
-  # fluid, decal solutions, thinners, cleaners. Not one miniature.
-  # THE AGENTS ON THE AK DEPARTMENT SHELF ARE PAINT (categories.yaml since 2026-09-02): thinners,
-  # strippers, decal solutions, varnishes and cleaners sold inside AK's paint ranges, which the
-  # department clause below would file as auxiliaries. Category only; the lexicon names the role.
-  # `Stainless Steel Paint Brush Cleaner` is a jar, and stays a tool. Two stand on the diorama shelf,
-  # whose clause below would name the role.
+  # What is used to build and finish comes before the sets, because the store has its two Vallejo brush cleaners in
+  # the collection `VALLEJO FARBSETS*`.
+  # AK's thinners, strippers, decal solutions, varnishes and cleaners are paint (categories.yaml), though they stand
+  # on its accessories shelf. The lexicon names their role. `Stainless Steel Paint Brush Cleaner` is a jar and stays a
+  # tool. The two of the first clause stand on the diorama shelf, whose clause below would name another role.
   - category: paint
     role: medium
     nameMatches: '\b(GRAVEL AND SAND FIXER|NEUTRAL PROTECTION)\b'
@@ -98,6 +77,9 @@ clauses:
     role: tool
     nameMatches: '\bsandpaper\b'
     note: AK9327, on the shelf of the weathering effects
+  # Werkzeuge = tools, Zubehör = accessories, Kleber = glue, Malzubehör = painting accessories, Nasspaletten = wet
+  # palettes, Modelliermassen = putty, Schablonen = stencils, Magnete/Magnetfolie = magnets. All 97 things on
+  # `AK-ZUBEHÖR*` were read, and none is a miniature.
   - category: hobby-auxiliary
     hintContainsAny:
       tags: ['AK Werkzeuge', 'AK-Zubehör', 'AK-ZUBEHÖR*', 'Army Painter Werkzeuge', 'WERKZEUGE AP*',
@@ -109,10 +91,8 @@ clauses:
              'AK Bases']
     note: tools, glue, magnets, airbrush hardware, stencils and bare bases
 
-  # --- SETS BEFORE SINGLES, for the same reason ------------------------------------------------
-  # `Farbset` = colour set. A boxed set carries both its set shelf and its range shelf; the range
-  # clause would otherwise call it a single paint. 80 independently-STATED `paint-set` products
-  # grade these at 92 of 94.
+  # Sets come before singles, because a boxed set carries the tag of its range too, and the range would call it a
+  # single paint. 92 of 94 products agree with what others state.
   - category: paint-set
     packaging: set
     nameMatches: '\b(play|quick |RC )markers?\b.*(\bset\b|\bspecial box\b)|\bmarkers? set\b.*\b3gen\b'
@@ -129,11 +109,9 @@ clauses:
              'Farbsets Army Painter', 'FARBSETS AP*', 'Pro Acryl Farbsets', 'PRO ACRYL FARBSETS*']
     note: Farbset = colour set; every member name ends in "Set"
 
-
-  # DIORAMA TEXTURES AND BASING MATERIALS. categories.yaml parts them: a paste, gel or water effect
-  # in a pot is `paint` with role `texture`, loose material is `hobby-auxiliary`. Every row on
-  # Vallejo's shelf is the first kind, and the paint archive has all 20 as textures. AK's shelves
-  # hold both, and its pots are named further up.
+  # Diorama textures and basing materials. categories.yaml parts them: a paste, gel or water effect in a pot is
+  # `paint` with role `texture`, loose material is `hobby-auxiliary`. Every row on Vallejo's shelf is the first kind.
+  # AK's shelves hold both, and its pots are named further up.
   - category: paint
     role: texture
     hintContainsAny:
@@ -150,42 +128,33 @@ clauses:
              'AK-Diorama Basing Bits', 'AK-DIORAMA BASING BITS*', 'AK-DIORAMA ZUBEHÖR*']
     note: rocks, flock, leaves and cork, not colour
 
-  # --- BOOKS ------------------------------------------------------------------------------------
-  # `Black Library Englisch` is the best-graded clause in this file: 109 of 110 against independent
-  # evidence. `Black Library Deutsch` is the identical shelf in German, 49 products nothing else in
-  # the catalog has ever touched. Note the BACKTICK (U+0060) in the AK compendium star tag.
+  # Books. 109 of 110 products of `Black Library Englisch` agree with other evidence, and `Black Library Deutsch` is
+  # the same shelf in German. AK's star tag for its compendiums has a backtick (U+0060).
   - category: book
     hintContainsAny:
       tags: ['Black Library Englisch', 'Black Library Deutsch', 'AK-Kompendien & Bücher',
              "AK-KOMPENDIEN/BÜCHER & DVD`S*"]
     note: Bücher = books
 
-  # --- MODELS ON AN ACCESSORIES SHELF, decided first (2026-09-02) ------------------------------
-  # `Kill Team Truppen` (Truppen = troops) is 34 of 34 miniatures by name, 33 already published
-  # so; the 12 Endless Spells are plastic kits on the `AoS Zubehör` shelf beside 60 dice, card
-  # and marker packs.
+  # Models on an accessories shelf come first (2026-09-02). All 34 of `Kill Team Truppen` (Truppen = troops) are
+  # miniatures by name. The 12 Endless Spells are plastic kits on the `AoS Zubehör` shelf, beside 60 packs of dice,
+  # cards and markers.
   - category: miniatures
     hintContainsAny:
       tags: ['Kill Team Truppen']
   - category: miniatures
     nameMatches: '\bENDLESS SPELLS?\b'
 
-  # --- THINGS PLAYED WITH ----------------------------------------------------------------------
-  # `Zubehör` under a GAME shelf means something different from `Zubehör` under a paint brand:
-  # dice, tokens, templates and datacards. 22/22 and 27/30 against independent evidence. The three
-  # Kill Team misses are a terrain set and two character models on the accessories shelf.
+  # `Zubehör` under a game means dice, tokens, templates and datacards, which is not what it means under a paint
+  # brand. Of 30 products of `Kill Team Zubehör` 27 agree. The other three are a terrain set and two character models.
   - category: game-accessory
     hintContainsAny:
       tags: ['AoS Zubehör', 'Kill Team Zubehör', 'Citadel Würfel']
     note: dice, tokens and cards filed under a game's accessories shelf
 
-  # --- COLOUR ----------------------------------------------------------------------------------
-  # PIGMENTS, WEATHERING EFFECTS, WASHES, PENCILS AND MARKERS ARE ALL `paint`, because
-  # categories.yaml's test is COLOUR and not application method. The paint catalog -- the artefact
-  # that defines `colourless` -- already carries all 23 `VALLEJO PIGMENTE*` products as `Pigment
-  # FX` records with hex values and no `colourless` flag, and carries `AK-Effekte & Weatherings`
-  # on 101 of its 119 members with zero colourless among them. `AK-Playmarkers` is AK's paint-MARKER
-  # range, not game markers: 43/43 `paint` by another store's table.
+  # Pigments, weathering effects, washes, pencils and markers are all `paint`, and the paint catalog has them as
+  # paints: all 23 products of `VALLEJO PIGMENTE*` and 101 of the 119 of `AK-Effekte & Weatherings`. `AK-Playmarkers`
+  # are paint markers and not markers for a game: 43 of 43 are `paint` at another store.
   - category: paint
     hintContainsAny:
       tags:
@@ -284,13 +253,8 @@ clauses:
         - 'PRO ACRYL FARBEN*'
     note: colour ranges; pigments, washes, effects, pencils and markers all deposit colour
 
-  # --- which GAME, from a German retailer's range tags -------------------------------------------
-  # radaddel.de tags each product with the range it belongs to, and the ranges are game-specific.
-  # Measured 2026-08-31 against independently-stated products: 59 of 59 for Atomic Mass Games and
-  # 655 of 657 across the Warlord ranges. Only ranges that map to exactly one game are here.
-  #
-  # THESE REACH PRODUCTS NOTHING ELSE DOES. 67 Atomic Mass Games rows carry no product code and no
-  # other retailer's taxonomy; this tag is their only signal.
+  # Which game. radaddel.de tags each product with its range, and only ranges that belong to exactly one game are
+  # here. 59 of 59 products of Atomic Mass Games and 655 of 657 of Warlord's ranges agree (2026-08-31).
   - gameSystems: [star-wars-legion]
     hintContainsAny:
       tags: ['Galaktische Republik SWL', 'Rebellenallianz SWL', 'Grundspiel und Zubehör SWL',
@@ -322,24 +286,19 @@ clauses:
   - gameSystems: [black-seas]
     hintContainsAny:
       tags: ['BLACK SEAS*']
-  # MIDDLE-EARTH IS THE ONE REAL GAME-SYSTEM OPPORTUNITY HERE: 126 products carry no system at all.
-  # The apparent impurity is the GRADING SET, not the tag -- `Knights of Dol-Amroth (LOTR - Good)`
-  # is currently labelled `blood-bowl` and `Rangers of Middle-Earth (LOTR - Good)` `necromunda`,
-  # both `gameSystemBasis: code`, i.e. the GW code table mis-segmenting a Middle-earth product
-  # code. The radaddel tag is right in every one of those disagreements. It cannot fix them -- a
-  # rule only fills a hole -- so they will be REPORTED, which is what a maintainer needs to correct
-  # the code table.
+  # Where these tags disagreed with the catalog, the tag was right each time: `Knights of Dol-Amroth (LOTR - Good)`
+  # stood there as `blood-bowl` and `Rangers of Middle-Earth (LOTR - Good)` as `necromunda`, because the table of GW's
+  # codes had read their codes wrongly.
   - gameSystems: [middle-earth]
     hintContainsAny:
       tags: ['Middle-Earth - Good', 'Middle-Earth - Evil', 'Middle-Earth - Gelände',
              'Minas Tirith', 'Rohan', 'Mordor', 'Barad-Dur', 'Isengard', 'Moria', 'Khazad-Dum',
              'Erebor', 'Lothlorien', 'Angmar', 'Gundabad', 'Arnor', 'Harad']
 
-  # GAMES WORKSHOP, INFINITY AND THE WARLORD PERIODS, one shelf per army. Graded 2026-12-23 against
-  # products whose game another rung had decided: with the game shelves above, 2,587 of 2,588 agree.
-  # Left out: `Citadel Würfel` and `BA Würfel` (dice of every game), `HH Legio Custodes` and `Kill
-  # Team Zubehör` (kits of two games), and the American Civil War shelf, which the Epic and the 28 mm
-  # boxes share.
+  # Games Workshop, Infinity and Warlord's periods, one shelf per army. With the game shelves above, 2,587 of 2,588
+  # products agree (2026-12-23). Left out: `Citadel Würfel` and `BA Würfel` (dice of every game), `HH Legio Custodes`
+  # and `Kill Team Zubehör` (kits of two games), and the American Civil War shelf, which the Epic and the 28 mm boxes
+  # share.
   - gameSystems: [warhammer-40k]
     hintContainsAny:
       tags: ['40K Zubehör', '40k Grundboxen und Regelbücher', '40k Gelände', 'Space Marines',

@@ -7,17 +7,17 @@
 # range and what the pot holds, and of the ranges left the first in `order`. What is still several stays unresolved.
 ranges:
   games-workshop:
-    # Its Shades and most Technical paints had pots of 12 ml first and of 24 ml later, which are products of their own,
-    # and many names are those of an Air paint too. Read 2026-12-27 (arc-gw-webstore-sets).
+    # Its Shades and most Technical paints had pots of 12 ml first and of 24 ml later, which are products of their
+    # own, and many names are those of an Air paint too. Read 2026-12-27 (arc-gw-webstore-sets).
     # 1. The bundles of June 2019 print the range and the size with each name.
     - codeMatches: '99029(?:950001|951002|953001|958002|960001|999157)'
       potsMl: {Base: 12, Layer: 12, Shade: 24, Air: 24, Contrast: 18, Technical: 24}
     # 2. "26 x 12ml Layer paints", "15 Shade paints are included, in 24ml pots": no Dry paint among them.
     - codeMatches: '9917999903[56]'
       potsMl: {Base: 12, Layer: 12, Shade: 24, Technical: 24}
-    # 3. Bundles and boxes from before GW's shop put the Shades into 24 ml, between 1 and 16 November 2015. There were 15
-    # Dry paints then, as the page of the Ultimate Paint Set (99179999020) says, and none had the name of a Layer paint,
-    # so such a name is the Layer paint. 99179999030 of 2016 lists the same pots as 99179999026.
+    # 3. Bundles and boxes from before GW's shop put the Shades into 24 ml, between 1 and 16 November 2015. There were
+    # 15 Dry paints then (page of the Ultimate Paint Set, 99179999020), and none had the name of a Layer paint, so
+    # such a name is the Layer paint. 99179999030 of 2016 lists the same pots as 99179999026.
     - codeMatches: '6002999900[45]|99020207011|99029915016|990299990[0-7][0-9]|9902999908[01]'
       potsMl: &small {Base: 12, Layer: 12, Dry: 12, Shade: 12, Technical: 12}
       order: [Layer]
@@ -48,10 +48,9 @@ ranges:
     # The names of the first Speedpaint are those of 2.0 too, and only the old starter set prints no code.
     - order: [Speedpaint Set]
   green-stuff-world:
-    # Air Formula repeats the names of the acrylic colours and the fluorescent paints (2026), and its boxes
-    # say "Airbrush". The older boxes print an acrylic colour's name and nothing else, and their pages call
-    # them "Maxx Formula Acrylic Paint Set". Metals and liquid pigments share names with the pure metal
-    # pigments, the patinas and the ground textures, whose own boxes print codes (read 2026-12-23).
+    # Air Formula, whose boxes say "Airbrush", repeats the names of the acrylic and the fluorescent paints (2026). The
+    # older boxes print a name alone and hold acrylic colours, as their pages say. Pure metal pigments, patinas and
+    # ground textures share names with these ranges, but their boxes print codes (read 2026-12-23).
     - nameMatches: '\bAirbrush\b'
       order: [Airbrush Paints, Airbrush Fluor]
     - order: [Acrylic Colors, Metallic Colors, Fluorescent, Liquid Pigments]
@@ -119,11 +118,10 @@ printed:
     - {nameMatches: '\bANTITHESIS\b', item: '(?<name>[^(]+)', set: Antithesis paints}
     - {nameMatches: '\bINKREDIBLE\b', item: '(?<name>[^(]+)', set: INKredible inks}
 
-# What a manufacturer misprinted in its OWN list: {product id: {printed code or name: real code}}, or
-# the paint's name where the maker gives it no code. A correction is stated by a person, never
-# derived, and it holds for its one box: the same string can be a slip in one box and a real code in
-# another. The product's `contents` keeps what the maker printed, and the member that is published
-# carries the correction as `resolvedBy: correction`.
+# What a manufacturer misprinted in its own list: {product id: {printed code or name: real code}}, or the paint's name
+# where the maker gives it no code. A correction is stated by a person and holds for its one box: the same string can
+# be a slip in one box and a real code in another. The product's `contents` keeps what the maker printed, and the
+# member that is published carries the correction as `resolvedBy: correction`.
 setRefs:
   # Games Workshop's shop named the paints of its bundles by hand (arc-gw-webstore-sets). Where GW has one paint only
   # that a misspelt name can mean, it is that paint.
@@ -181,23 +179,9 @@ setRefs:
   games-workshop/99179999036:
     Skragg Brown: Skrag Brown
   ak-interactive/AK11781:
-    # "GERMAN PANZERGRENADIER DIVISION, EUROPE - WARGAME STARTER SET - 10 COLORS" lists
-    # `AK111424 Grey Green`. There is no AK111424; AK11424 is "GREY GREEN - FIGURES", which AK's
-    # store still sells (live Store API, exact-sku search, 2026-08-09). Six things agree, and the
-    # last two are what make it a correction rather than a guess:
-    #
-    #  1. The name matches: the set prints "Grey Green"; AK11424 is Grey Green.
-    #  2. AK111424 is AK11424 with one extra digit -- a single-character insertion.
-    #  3. It is the ONLY 6-digit code in the box. The other nine are all 5-digit AK11xxx.
-    #  4. The box says "10 COLORS" and enumerates exactly 10, so the 7th line is a miscode and
-    #     not a real eleventh product printed by mistake.
-    #  5. Five of its nine siblings are AK114xx (AK11419, AK11425, AK11426, AK11427, AK11429).
-    #     AK11424 sits inside that run; AK111424 sits nowhere.
-    #  6. The NAME ALONE COULD NOT DECIDE THIS. Two committed paints are called "Grey Green" --
-    #     AK11424 (Figures 3rd Gen) and AK11016 (Standard 3rd Gen) -- so the stated-name repair
-    #     that settles a self-contradicting set refuses here, correctly. The code picks one of the
-    #     two and the name confirms it; neither half is sufficient alone, which is exactly why this
-    #     needs a human and gets a file entry instead of a heuristic.
+    # The box prints `AK111424 Grey Green`, and AK has no such number. AK11424 is Grey Green and still sold (AK's
+    # shop, 2026-08-09). The other nine numbers in the box have five digits, and five of them are AK114xx. The name
+    # alone does not decide, because AK11016 is a Grey Green too.
     AK111424: AK11424
   # Two signature sets print the number of another paint beside a name that AK's catalogue of 2026 gives
   # to one paint alone (ak-masters.com/app/pdf/AK_Catalogue2026.pdf).
@@ -323,8 +307,8 @@ setRefs:
     Adniralty Grey: Admiralty Grey
   ttcombat/TTPX008:
     Putrid Pus Green: Putrid Green Pus
-  # Cuttlefish Colors spells eight names on the pages of its boxes otherwise than on those of the bottles, or shortens them. The
-  # back of each of these boxes prints the numbers of its six paints (2026-12-27).
+  # Cuttlefish Colors spells or shortens eight names on the pages of its boxes otherwise than on those of the bottles.
+  # The back of each of these boxes prints the numbers of its six paints (2026-12-27).
   cephalopod-studios/fluro-flux-fluorescent-glazes:
     Channel 6: CFC-0119 # Channel Six
     Knuckles: CFC-0093 # Knuckles Purple
@@ -346,8 +330,8 @@ setRefs:
     '5213': '5212'
   createx/5820-02:
     '5213': '5212'
-  # Warcolours' hue starter kits hold "the INKredible ink" of the hue and do not name it. The page shows its colour, and that
-  # is to the digit the colour of one ink of the range (2026-12-27).
+  # Warcolours' hue starter kits hold "the INKredible ink" of the hue and do not name it. The page shows its colour,
+  # and that is to the digit the colour of one ink of the range (2026-12-27).
   warcolours/warcolours-hue-starter-kit-10-bottles-2-brushes-blue:
     blue (INKredible): Phthalo Blue
   warcolours/warcolours-hue-starter-kit-10-bottles-2-brushes-green:

@@ -26,105 +26,42 @@ reason: >-
   as `other-games` before, because the taxonomy had no word for them -- the catalog was less
   specific than the manufacturer. See taxonomy/game-systems.yaml.
 
-# Vetoes first, and each names the AXIS it silences. Every one of these is a family where the
-# code cannot settle WHICH GAME, and a rule that answered anyway would be confidently wrong rather
-# than silent -- but the same products' CATEGORY is not in doubt at all, so each veto names the game
-# alone: one that silenced everything would leave 1,635 products without a category too.
-#
-# THEY ARE ABOUT UNCERTAINTY, NOT ABOUT DUAL MEMBERSHIP, and the difference decides whether a list
-# is the fix. A product for two games is said with two slugs in `gameSystems`. MEASURED 2026-09-01
-# against independently-stated systems, these are not that: they are HETEROGENEOUS classes, each
-# product belonging to exactly one game the code does not name. Forge World's 670 split horus-heresy
-# 331 / other-games 169 / middle-earth 76 / warhammer-40k 47 / the-old-world 46 / age-of-sigmar 1 --
-# it is a production line that makes kits for every GW game, not a game. Writing two slugs into the
-# list for these would assert a membership no source claims.
+# What a code cannot tell. Each entry names the field that it keeps empty, and the other fields are still filled: the
+# code of a Forge World kit does not say its game, but it does say `miniatures`.
+# A product that is for two games has two slugs in `gameSystems`. These entries are something else: each product is
+# for one game, and the code does not say which. Of Forge World's 670 products 331 are for horus-heresy, 169 for
+# other-games, 76 for middle-earth, 47 for warhammer-40k, 46 for the-old-world and one for age-of-sigmar (2026-09-01).
 noneOf:
-  # FORGE WORLD is a production line, not a game: d34 85/86 spans six systems (counts above).
-  # Vetoing the GAME costs nothing -- all 670 already carry one, so no coverage is lost and 21
-  # errors go -- while the category is 99.8% `miniatures` on 410 independently-graded products.
+  # Forge World makes kits for every game of GW (counted above). Of 410 products that other sources decide, 99.8% are
+  # `miniatures`.
   - codeMatches: '^\d{2}8[56]\d{7}$'
     blocks: [gameSystems]
     note: Forge World spans six systems; the code says which line, not which game
 
-  # BLACK LIBRARY: d78 81 is a novel, and d56 then carries the SETTING of the fiction rather than a
-  # game the product belongs to. 430 of them sit under d56 01, where the split between Warhammer
-  # 40,000 and Horus Heresy is the book's period and no field encodes it -- measured 86.3%, which
-  # is not deterministic. THE SETTING IS NOT VETOED, and that is the whole point of there being a
-  # settings axis: the segment that cannot say which GAME a novel belongs to says its universe
-  # exactly, and The Horus Heresy is an era of Warhammer 40,000 rather than a setting of its own.
-  # The `settings` clauses at the end of this file read it.
+  # Black Library's novels. Here d56 is the setting of the story and not a game, and the `settings` clauses below read
+  # it. Warhammer 40,000 and The Horus Heresy share d56 01, and no digit tells them apart.
   - codeMatches: '^\d{6}81\d{3}$'
     blocks: [gameSystems]
     note: Black Library, setting is not the game
 
-  # TWO SEGMENTS LOOK LIKE THE SAME CASE AND HAVE NO VETO. Forge World's 670 products split six ways;
-  # these two hold products that are for two games at once, which `gameSystems` can say, being a LIST.
-  #
-  # `0108/0117` (Adeptus Custodes / Imperial Knights, 302 products, 146 of them undecided).
-  # Measured 2026-09-01 over every source EXCEPT the trade sheet this table decodes: 92 products where
-  # the sources agree, and they agree on `warhammer-40k` 92 times against `other-games` once. The
-  # disagreements are 10, and 7 of them are the same disagreement -- `Custodian Guard`, `Prosecutor
-  # Squad`, `Custodian Wardens` carry BOTH `horus-heresy` and `warhammer-40k`, because the Custodes
-  # plastics are sold into both games. That is not a segment the code cannot resolve; it is a segment
-  # whose products belong to two games.
-  #
-  # `1202(01|07|13)` (Age of Sigmar plastic kits, 360 products, 112 undecided). Same measurement:
-  # 197 agree on `age-of-sigmar`, 3 on `other-games`, 2 on `warhammer-40k`, and 4 disagree --
-  # `Skull Altar`, `Tzaangors`, `Spearhead: Blades of Khorne` carrying age-of-sigmar AND
-  # warhammer-40k. 97.5% is not a segment that fails to name a game.
-  #
-  # NEITHER NEEDS A CLAUSE OF ITS OWN. `^\d{4}01\d{5}$ -> warhammer-40k` and `^\d{4}02\d{5}$ ->
-  # age-of-sigmar` already cover both blocks. And the maker's code speaks only where no shelf and
-  # no name says a game, so the 11 dual-membership products keep what their sources say and the 258
-  # that say nothing gain the segment's answer.
+  # Two blocks hold products for two games at once and need no entry here. One is d56 01 with d78 08 or 17 (Adeptus
+  # Custodes, Imperial Knights): the Custodes plastics are for The Horus Heresy too. The other is d34 12 with d56 02
+  # and d78 01, 07 or 13, kits for Age of Sigmar, some of them for Warhammer 40,000 too (`Tzaangors`). The code speaks
+  # only where no shelf and no name says a game, and in the second block it is right for 197 of 202 products
+  # (2026-09-01).
 
+# What the codes and names say. For each field the first clause that fits decides, so the order matters. In a note,
+# `undecided` is how many products had no value without the clause, and `control` how many have one from another
+# source.
+# d34 is the type of product and decides the category. It was measured against two sources that do not see the code,
+# the shelves of `ret-goblingaming` and of GW's own shop, which agree on 1,647 of 1,668 products (2026-09-01).
+# `ret-gamenerdz` does not count: its department `Paint and Crafting` holds brushes, tools and bases too.
+# A pattern for a code must be anchored to the whole of it. 603 of the 9,271 codes are shops' numbers or barcodes, and
+# without the anchors `136614`, White Dwarf 527, would be for middle-earth.
 clauses:
-  # =============================================================================================
-  # WHAT THE THING IS. d34 -- digits 3-4 -- is GW's PRODUCT TYPE, and it answers the category
-  # question as cleanly as d56 answers the game one. Measured 2026-09-01 against a control built
-  # from two sources that never see this code: `ret-goblingaming`'s productType shelf through its
-  # own committed table (the repo's only pure format taxonomy) and `mfr-gw-algolia`'s facet tree
-  # (`> Unit Type` / `> Force Organisation` -> miniatures, `> Game Rules` -> book, and so on).
-  # The two controls were checked against EACH OTHER first: 1,647 of 1,668 agree, 98.7%.
-  #
-  # `ret-gamenerdz` IS EXCLUDED FROM THE CONTROL, and the exclusion is load-bearing. Its one
-  # surviving clause maps a department called `Paint and Crafting`, which holds brushes, tools,
-  # bases and painting handles alongside paint. Including it drops `d34=19 -> hobby-auxiliary`
-  # from 100% to 54% purely because that store calls a drybrush a paint.
-  #
-  # EVERY CLAUSE IN THIS FILE IS ANCHORED TO ELEVEN DIGITS, and one that is not is actively wrong.
-  # A `codeMatches` pattern is found anywhere in the code, and 603 of the 9,271 GW codes are
-  # not GW codes at all -- 345 six-digit house numbers from a German retailer import, 45 barcodes,
-  # 201 non-numeric retailer catalogue numbers. Without the anchors the game-system segments below
-  # gave nonsense for 31 products (2026-09-01). At least 16 are unarguable:
-  #
-  #     136614 White Dwarf 527                        -> middle-earth
-  #     109102 Layer: Tau Light Ochre (12ml)          -> age-of-sigmar   (a pot of paint)
-  #     134105 Lumineth Realm-Lords: Schriftrollenkarten -> necromunda
-  #     135805 Warhammer 40.000: Intercessors + Paints  -> necromunda
-  #     128127 Horus Heresy: Sammelband 1             -> the-old-world
-  #     129507 Lazarus: Klinge Der Feindschaft (novel) -> warhammer-underworlds
-  #     134109 First Marshal (Hb) (novel)             -> blood-bowl
-  #
-  # An unanchored `^\d{2}24 -> book` also stamped `book` on `132489 Legiones Astartes: MkII
-  # Veteran Squad`, a plastic kit. A six-digit shop number simply is not a GW product code, and a
-  # regex that reads its first four characters as a language and a product type is inventing one.
-  #
-  # THE COST IS 44 PAINTS THAT WOULD MATCH BY ACCIDENT. Unanchored, `^\d{2}(17|18)99` reaches 33 thirteen-digit
-  # barcodes whose leading digits happen to spell a paint segment, and `^\d{2}(19|21|22|23)99` 11
-  # more. They are right by coincidence, which is not a reason to keep a rule that cannot tell why.
-  # The `^(BASE|LAYER|SHADE|...)\s*:` name clause below reaches that population deliberately: 237
-  # GW products, 231 of which already publish `paint`, with zero contradicted.
-  #
-  # WHY THE CODE BEATS THE NAME LEXICON HERE, and it is not a preference. The 2,667 products
-  # mfr-gw-trade is the sole source for are overwhelmingly not in English:
-  # `CARTES TECHNIQUES:`, `DATENBLATTKARTEN:`, `TOME DE BATAILLE:`, `SCHRIFTROLLENKARTEN:`,
-  # `TARJETAS DATOS:`. The lexicon's patterns are English by construction; a digit pair is not.
-
-  # WHAT GW'S WEB SHOP SOLD TOGETHER. The code says only that it is a bundle (class 02), so a name decides,
-  # and where it cannot, what the shop's archived page says is inside: a codex with its cards, dice and
-  # spells is a book, and a rulebook with an army is models. `6002` codes that none of these reach are
-  # models, by the clause near the end of this file.
+  # What GW's web shop sold together. The code says only that it is a bundle, so a name decides, and where it cannot,
+  # what the shop's archived page says is inside: a codex with its cards, dice and spells is a book, and a rulebook
+  # with an army is models. The `6002` codes that none of these reach are models, by a clause near the end.
   - nameMatches: '\bpaint (web )?(bundles?|collections?|set bundle)\b|^colours of\b|^all the new paints$|^idoneth deepkin flesh$'
     category: paint-set
     packaging: bundle
@@ -160,16 +97,12 @@ clauses:
     category: miniatures
     note: the page of 2016, which gives no number for it
 
-  # NAMES AND CLASSES THAT THE CLAUSES BELOW WOULD MISREAD. A pot keeps its class whatever forest its
-  # colour is named after, a datacard keeps its class whatever scenery its
-  # name mentions, a boxed `Base Paint Set` holds no bases, and Black Library's class 70 is bookmarks,
-  # calendars and maps to hang up.
+  # Names and classes that the clauses below would misread. A pot is paint whatever forest its colour is named after,
+  # a datacard is a card whatever scenery its name mentions, a boxed `Base Paint Set` holds no bases, and Black
+  # Library's class 70 is bookmarks, calendars and maps to hang up.
   - codeMatches: '^9918995\d{4,6}$'
     category: paint
-  # THINGS PLAYED WITH. d34 05 is the card product type -- `DATACARDS:`, `INDEX CARDS:`,
-  # `WARSCROLL CARDS:`, `PACK DE FACTION:`. 99.0% over a control of 102; both disagreements are
-  # the control's, a datacard deck one store shelved `board-game` and a warscroll deck another
-  # shelved `miniatures`.
+  # Things to play with. d34 05 is cards: `DATACARDS:`, `INDEX CARDS:`, `WARSCROLL CARDS:`, `PACK DE FACTION:`.
   - codeMatches: '^\d{2}05\d{7}$'
     category: game-accessory
     note: 560 products; control 102, 99.0%
@@ -218,10 +151,9 @@ clauses:
     note: >-
       scenery kits of class 12 (plastic) and 22 whose names carry none of the scenery words below; GW's
       own webstore shelves their reboxed editions under Terrain
-  # NARROWEST FIRST. Bare bases sit inside the character and plastic-kit segments, and
-  # categories.yaml is explicit that a base sold on its own is a component, not a model.
-  # `BASE:` WITH A COLON IS THE CITADEL BASE PAINT RANGE -- `BASE: RHINOX HIDE (12ML) (6-PACK)` on
-  # the trade sheet -- and the lookahead keeps those 12 six-packs of paint out (2026-09-02).
+  # Bare bases stand among the characters and plastic kits, and a base sold alone is no model (categories.yaml).
+  # `BASE:` with a colon is a range of Citadel paints, `BASE: RHINOX HIDE (12ML) (6-PACK)`, and is left out
+  # (2026-09-02).
   - nameMatches: '\b(BASES?|STEMS?)\b(?!:).*\b(SET|PACK|KIT|DETAIL|\d+\s?MM)\b|\b\d+\s?MM\b.*\bBASES?\b(?!:)|\b(HERO|INDUSTRIAL|VOID WAR)\s+BASES?\b'
     category: hobby-auxiliary
     role: basing
@@ -231,23 +163,10 @@ clauses:
       of the SECTOR IMPERIALIS terrain clause below, which sells scenery and base kits off the
       same shelf name.
 
-  # =============================================================================================
-  # TERRAIN, BY NAME, AND WHY IT HAS TO BE BY NAME. Terrain appears NOWHERE in GW's product code:
-  # a `Skull Altar` and a `Putrid Blightkings` box share d34 12 and sit in the same stock section.
-  # It is the one category the numbering cannot express, and it is why `d34=12` could not simply
-  # be read as `miniatures` until these clauses existed.
-  #
-  # THE RANGE NAMES ARE THE SIGNAL. GW sells its generic scenery under a handful of branded
-  # ranges, and those names are stable and specific. What this CANNOT reach is faction terrain
-  # named like a unit -- `Awakened Wyldwood`, `Skaven Gnawholes`, `Feculent Gnarlmaw`,
-  # `Bad Moon Loonshrine` -- and a name net over the known-terrain population recalls only 49% for
-  # exactly that reason. Those are named products, not a class, and `overrides.yaml` is their
-  # honest home.
-  #
-  # A NOTE ON THE CONTROLS, because they disagree with each other here. `ret-goblingaming` shelves
-  # `Bone-tithe Nexus`, `Realmshaper Engine`, `Bossrokk Tower` and `Hammerfall Bunker` under
-  # Miniatures while `mfr-gw-algolia` shelves them under Scenery. Part of GW's terrain/miniature
-  # boundary is genuinely contested by the people selling it, and no rule resolves that.
+  # Terrain has no digits of its own: a `Skull Altar` and a box of `Putrid Blightkings` are both d34 12. So the names
+  # of GW's ranges of scenery decide. Faction terrain named like a unit (`Awakened Wyldwood`, `Skaven Gnawholes`,
+  # `Feculent Gnarlmaw`, `Bad Moon Loonshrine`) goes into overrides.yaml. The sources do not agree on all of it:
+  # Goblin Gaming has `Hammerfall Bunker` under Miniatures, GW's own shop under Scenery.
   - nameMatches: '\bBATTLEZONE\b|\bB/Z(?:ONE)?\b'
     category: terrain
     note: 10 undecided; control 9/9
@@ -281,55 +200,37 @@ clauses:
     category: game-accessory
     note: 11 undecided; control 2/2
 
-  # THE THREE THINGS THE d34 22 BLOCK CANNOT SAY FOR ITSELF, and they are named products rather
-  # than a class. `03` is excluded from that clause because the segment is mostly Adeptus
-  # Titanicus WEAPON SETS (control 4 miniatures against 2 game-accessory), and `18` because of
-  # Aeronautica base packs -- but each holds a small run of cards or boards that is unambiguous by
-  # name. Reaching them here costs the segments nothing.
+  # Cards and boards in two segments that the d34 22 clause below leaves out: 03, which is mostly weapon sets for
+  # Adeptus Titanicus, and 18, which has base packs for Aeronautica.
   - nameMatches: '\bSTRATAGEM CARDS?\b|\bCOMMAND TERMINAL\b|\bAREA OF ENGAGEMENT\b|\bA\.O\.E\b'
     category: game-accessory
     note: 6 undecided; all Adeptus Titanicus card packs and Aeronautica board sets
 
-  # A BASING SET IS NOT A BUNDLE OF MODELS, and this runs ahead of the `9902` clause below for
-  # exactly one product: `Athel Loren Basing Set` is the single name in GW's whole web-bundle
-  # segment that the segment gets wrong.
+  # Must stand before the `9902` clause below: `Athel Loren Basing Set` is a web bundle and no models.
   - nameMatches: '\bBASING SET\b'
     category: hobby-auxiliary
     role: basing
     note: 1 undecided; categories.yaml puts basing materials with the components
 
-  # THE PAINT RANGE NAMES, which is how a Citadel colour is recognised where the row has a barcode or
-  # a shop's number for a code, which the paint segment clause leaves alone. 237 GW
-  # products, 231 of them already publishing `paint` from other evidence and NONE contradicted.
+  # The names of Citadel's paint ranges, for rows whose code is a barcode or a shop's number.
   - nameMatches: '^\s*(BASE|LAYER|SHADE|DRY|AIR|CONTRAST|TECHNICAL|SPRAY|GLAZE|EDGE)\s*:'
     category: paint
     note: 6 undecided; 231/231 agreement with what other evidence already decided
 
-  # 70 IS THE OBJECTIVE-SET TYPE -- `OBJECTIVE SET: PARIAH NEXUS`, `CHAPTER APPROVED: OBJECTIVES
-  # SET 2025-26`. Nine products, one of which another source already calls `game-accessory`, and
-  # `category-lexicon.yaml` already reaches the plural form by name.
+  # d34 70 is objective sets: `OBJECTIVE SET: PARIAH NEXUS`, `CHAPTER APPROVED: OBJECTIVES SET 2025-26`.
   - codeMatches: '^\d{2}70\d{7}$'
     category: game-accessory
     note: 2 undecided; control 1, 100%
 
-  # d34 22 is dice, tokens, movement trays and objective markers -- EXCEPT where d56 says
-  # otherwise: 99 is bases and water pots (already `hobby-auxiliary` by the clause below), 03 Titan
-  # weapon sets, 18 and 26 base packs. Raw purity is 50%; with those four excluded it is 50 of 52.
-  #
-  # `09` WAS ON THAT LIST AND SHOULD NOT HAVE BEEN. The note said "09 Blood Bowl pitches", which is
-  # what the segment holds -- and a Blood Bowl pitch is a printed play surface, which is what
-  # `game-accessory` is. Measured 2026-09-01 over the whole segment: 49 products, control 28, of
-  # which 26 say `game-accessory` and 2 say `terrain`. The two dissenters are pitches shelved as
-  # scenery by one store, against 26 that are not, and the 21 products the exclusion was leaving
-  # undecided are `BLOOD BOWL: NURGLE TEAM PITCH & DUGOUTS`, `BB HEAD COACH'S RULES &
-  # ACCESSORIES PACK`, `BLOOD BOWL: NURGLE TEAM CARD PACK` -- a pitch, a rules-and-tokens pack and
-  # a card deck.
+  # d34 22 is dice, tokens, movement trays and objective markers. Four values of d56 are something else: 99 is bases
+  # and water pots, 03 Titan weapon sets, 18 and 26 base packs. 09 is not left out: a Blood Bowl pitch is a play
+  # surface, and 26 of 28 products that other sources decide are `game-accessory` (2026-09-01).
   - codeMatches: '^\d{2}22(?!99|03|18|26)\d{7}$'
     category: game-accessory
     note: 87 products; control 52, 96.2%
 
-  # THINGS READ. Three separate book types, measured separately because they are separate ranges:
-  # 04 hardbacks and campaign supplements, 10 Black Library paperbacks, 03 codexes and battletomes.
+  # Things to read: d34 04 is hardbacks and campaign supplements, 10 Black Library paperbacks, 03 codexes and
+  # battletomes.
   - codeMatches: '^\d{2}04\d{7}$'
     category: book
     note: 543 products; control 109, 98.2% -- both misses are Adeptus Titanicus supplements
@@ -340,10 +241,8 @@ clauses:
     category: book
     note: 193 products; control 54, 100%
 
-  # THINGS USED TO BUILD AND FINISH. 51 is the transfer-sheet type (its Legion subset also decides
-  # a game system, further down); 19 is brushes, 21 glue and green stuff, 23 tools and cases. The
-  # existing paint clauses below reach these same types where d56 is 99; these reach the rest,
-  # each with the role its type is (a transfer has none in the vocabulary).
+  # Things to build and finish with: d34 51 is transfer sheets, which have no role in the vocabulary, 19 brushes, 21
+  # glue and green stuff, 23 tools and cases.
   - codeMatches: '^\d{2}51\d{7}$'
     category: hobby-auxiliary
     note: 8 products; control 29, 100%
@@ -364,9 +263,7 @@ clauses:
       35 products: tape measures, files, cutters, mould-line removers and carry cases (a case
       holds)
 
-  # MODELS. 85/86 is Forge World -- vetoed above for the GAME, because the line supplies six of
-  # them, and 99.8% `miniatures` on a control of 410 regardless. `blocks: [gameSystems]` is what lets
-  # both be true.
+  # Models. 85 and 86 are Forge World, whose game stays open by the entry above.
   - codeMatches: '^\d{2}8[56]\d{7}$'
     category: miniatures
     note: 674 products; control 410, 99.8% -- the single miss is one terrain piece
@@ -379,107 +276,54 @@ clauses:
   - codeMatches: '^\d{2}(06|11|80|81)\d{7}$'
     category: miniatures
     note: 167 single-model kits; control 457, 99.8%
-  # 55 IS A FORGE WORLD WEAPON-OPTION TYPE and 14 a single Orks kit -- three products between them,
-  # no control, and the names are unambiguous: `Legio Custodes Telemon Arachnus Storm Cannon`,
-  # `Telemon Heavy Dreadnought Iliastus Accelerator Culverin`, `Badrukk's Flash Gitz`. Named here
-  # rather than in overrides.yaml because they are a segment, not a correction.
+  # 55 is Forge World's weapon options (`Legio Custodes Telemon Arachnus Storm Cannon`), and 14 a single Orks kit
+  # (`Badrukk's Flash Gitz`).
   - codeMatches: '^\d{2}(14|55)\d{7}$'
     category: miniatures
     note: 3 products; no control
 
-  # GW'S WEB-BUNDLE SEGMENT SPLITS ON ITS FIRST TWO DIGITS, which the `d34 02` packaging clause
-  # below deliberately did not use: it says only `packaging: bundle` because "a bundle of codexes
-  # and a bundle of kits are not the same thing, and the 51 products divide between them with no
-  # signal to say which". There is a signal, and it is in the code. `99` is the model prefix and
-  # `60` the publications one, exactly as everywhere else in GW's numbering: all 37 `9902` names
-  # are army formations (`1st Company Task Force`, `Anti-air Defence Force`, `Adeptus Mechanicus
-  # Army`, `Arjac's Shieldbrothers`), while all 14 `6002` names are collections of books and
-  # starter material (`Adeptus Mechanicus Codex Collection`, `Warhammer Age of Sigmar Rules
-  # (English PDF)`).
-  #
-  # d78 99 IS EXCLUDED and that is where the mixing actually lives: the generic-faction bundles are
-  # `Warhammer 40,000 Battle Mat & Scenery Collection` (game-accessory), `Void Field Generatorum`
-  # (terrain), `How to Paint Citadel Miniatures: Tau Empire (EPUB)` (book), `Artificer Brush
-  # Collection` (hobby-auxiliary) and two paint bundles. Excluding it costs 2 real model bundles
-  # (`Aeldari Bladehost`, `Athelorn Avengers`) and buys 11 products this clause would be wrong
-  # about. The `60` half is left undecided: 14 products, and `Astra Militarum Starter Collection`
-  # is models while `Adeptus Mechanicus Codex Collection` is books, on the same four digits.
+  # GW's web bundles, d34 02. With 99 before it they are armies (`1st Company Task Force`, `Anti-air Defence Force`),
+  # with 60 books or models, which other clauses decide. d78 99 is left out, because it holds a battle mat, terrain, a
+  # book, brushes and paints. So two armies stay undecided, `Aeldari Bladehost` and `Athelorn Avengers`.
   - codeMatches: '^9902\d{2}(?!99)\d{5}$'
     category: miniatures
     note: >-
       24 web bundles of models; control 0 -- nothing in this catalog states `miniatures` for a GW
       product, so this rests on a full name read of all 37 rows in the `9902` block
 
-  # d34 12, THE PLASTIC-KIT TYPE, AND THE LAST CATEGORY CLAUSE IN THE FILE. It was refused once,
-  # at 95.5% against a control of 3,028, because its 4.5% residue is terrain the code cannot
-  # separate. What changed is not the bar but the clauses ahead of it: with the terrain names and
-  # `GAMING PACK` taken out first, a full name read of ALL 1,076 remaining products puts the error
-  # at 18 -- 1.7% -- which is inside the band `d34=04 -> book` already runs at.
-  #
-  # THE EVIDENCE IS A NAME READ, NOT A CONTROL, and that is a weaker instrument said plainly.
-  # Nothing in this catalog independently states `miniatures` for a Games Workshop product, so
-  # there is nothing to grade against; what stands behind this clause is that every one of those
-  # 1,076 names was read. The block is 1,058/1,134 language-neutral `99...` codes, so they are
-  # English -- the multilingual argument that justifies the code over the name lexicon elsewhere
-  # in this file does NOT apply to this clause.
-  #
-  # THE 18 THAT REMAIN WRONG ARE NAMED PRODUCTS, NOT A CLASS: 10 terrain (`Noctilith Crown`,
-  # `Battle Sanctum`, `Aegis Defence Line`, `Herdstone`, `Balewind Vortex`, `Feculent Gnarlmaw`,
-  # `Fortress of Dol Guldur`, `Arcane Ruins`, `Tidewall Shieldline`, `Promethium Tanks`), 3
-  # transfer/base sheets, 1 eBook, 1 Underworlds lair, and 3 shop-floor dispensers that are not
-  # products at all. A rule cannot reach them; `overrides.yaml` can, one line each, and that is
-  # the honest home for a product-specific correction.
+  # d34 12 is the plastic kits. It must stand after the names of terrain and `GAMING PACK` above, because the code
+  # does not tell terrain from models. No other source states `miniatures` for GW, so all 1,076 names left were read.
+  # 18 were wrong, 10 of them terrain such as `Noctilith Crown` and `Herdstone`. Those are single products for
+  # overrides.yaml.
   - codeMatches: '^\d{2}12\d{7}$'
     category: miniatures
     note: 1,067 undecided after the carve-outs; 18 known wrong on a full name read of all 1,076
 
-  # d34 17 IS THE PAINT-BUNDLE TYPE, and its 73 products are the same handful of boxes repeated
-  # once per language market -- `AOS SKAVEN + PAINT SET` exists under d12 52, 53, 54, 55, 57 and
-  # 99. The names are `<faction> + PAINTS`, `<faction> PAINT SET+` and `PAINTS + TOOLS`.
-  #
-  # d56 99 IS EXCLUDED BECAUSE IT IS ALREADY DECIDED, further down: `^\d{2}(17|18)99\d{5}$` reaches
-  # the seven `CITADEL COLOUR: <range> PAINT SET` boxes and calls them `paint`. That clause sits
-  # after this one in the file and first-match-wins would otherwise hand them a different answer.
-  # Whether `paint` is right for a seven-pot assortment is a real question and this is not the
-  # change that should settle it.
-  #
-  # `paint-set` IS WHAT THE EVIDENCE SAYS, and the tension is worth naming: several of these boxes
-  # contain a MODEL as well as paints, and categories.yaml defines `paint-set` as "a boxed
-  # assortment of DIFFERENT paints sold as one unit". Seven of the eight independently-decided rows
-  # in the segment say `paint-set` anyway (`Warhammer 40000 Orks + Paints`, `AOS S/E + PAINT SET`,
-  # `TYRANID PAINT SET+`); the eighth is `Warhammer 40000 Paints + Tools` shelved
-  # `hobby-auxiliary` by one store while another shelves the identical `AOS PAINTS+TOOLS` as
-  # `paint-set`. That is the two stores disagreeing, not a signal.
   - nameMatches: '^\s*(GETTING STARTED WITH|COMMENCER AVEC LES|INIZIA CON GLI|GU.A DE INICIO CON|DEIN EINSTIEG)\b'
     category: miniatures
     note: >-
       2 undecided (the Chinese-market rows); control 2, 100% -- the English rows of the same two
       products. GW's `Getting Started with...` is a magazine sold with a model, and both stores
       that filed it called it the model.
+
+  # d34 17 is a box of paints, often with a model or tools, once for each language (`AOS SKAVEN + PAINT SET`). Seven
+  # of the eight that other sources decide are `paint-set` all the same. d56 99, the sets of Citadel's own range, has
+  # a clause below.
   - codeMatches: '^\d{2}17(?!99)\d{7}$'
     category: paint-set
     packaging: set
     note: 54 products; control 8, 87.5%
 
-  # ---------------------------------------------------------------------------------------------
-  # HOW MANY, AND ARE THEY THE SAME THING. `packaging` is additive-only, so these fill a form the
-  # record does not have and never contradict a source.
-  #
-  # GW's trade sheets are the dense population the vocabulary predicted: 912 products name a
-  # multiple in their own title, 887 of them paint. The `X1` guard is not decorative --
-  # `SPACE MARINE HEROES BLISTER PACK (X1)` is a single.
+  # How many, and whether they are the same. This only fills what no source says. `(X1)` must not match: `SPACE MARINE
+  # HEROES BLISTER PACK (X1)` is a single.
   - nameMatches: '\((?!1[- ])\d{1,3}[- ]PACK\)|\bX\s?([2-9]|\d{2,3})\b'
     packaging: multipack
     note: 912 products, 875 of them a case of six identical pots
 
-  # =============================================================================================
-  # WHICH SETTING, where the game cannot be said. Read on the products the game vetoes above leave
-  # alone: 694 Black Library novels (d78 81), whose d56 names the universe the story is set in --
-  # 01 and 30 are Warhammer 40,000 and its Horus Heresy era (499), 02 Age of Sigmar (166), 05
-  # Necromunda's underhive (8), 27 The Old World and 09 Blood Bowl's parody of it (6), 18 the
-  # skies of the 41st millennium (1). Measured 2026-09-02 over every novel in the catalog. The
-  # 20 under d56 99 are the Warhammer Horror and Crime anthologies, which span settings, and they
-  # stay honestly unknown.
+  # The setting of Black Library's novels, whose game stays open. 01 and 30 are Warhammer 40,000 and its Horus Heresy
+  # era, 02 Age of Sigmar (before July 2015 The Old World), 05 Necromunda's underhive, 27 The Old World, 09 Blood
+  # Bowl's parody of it, 18 the skies of the 41st millennium. 99 is the anthologies of Warhammer Horror and Crime,
+  # which span settings and stay unknown (2026-09-02).
   - codeMatches: '^\d{4}(01|05|18|30)81\d{3}$'
     settings: [warhammer-40k]
     note: 508 novels; a game is never proposed for them, so the game axis reads `setting`
@@ -498,10 +342,6 @@ clauses:
   - codeMatches: '^\d{4}1481\d{3}$'
     settings: [middle-earth]
     note: 0 today; the segment exists and the mapping is the same shape
-  # THE 06 SEGMENT IS 40K-UNIVERSE BOXED GAMES filed under GW's `other-games` catch-all: Blackstone
-  # Fortress, Execution Force, Space Marine Adventures, Imperial Knights: Renegade. A catch-all
-  # places a product in no game, so this clause supplies the universe the way a novel's does; all
-  # 24 names read (2026-09-02).
   - nameMatches: '\b(HORUS HERESY|THH) SAGA\b|\bHORUS HERESY: SAMMELBAND\b|\bTHE SCOURING\b(?! OF THE SHIRE)|^SIEGE OF TERRA\b|\bVON TERRA\b'
     settings: [warhammer-40k]
     note: >-
@@ -509,22 +349,20 @@ clauses:
   - nameMatches: '\bSPACE MARINE HEROES\b|^WARHAMMER HEROES\b.*\bSM\b'
     settings: [warhammer-40k]
     note: collectable figures, sold one to a box, for no game
+
+  # d56 06 is boxed games in the universe of Warhammer 40,000: Blackstone Fortress, Execution Force, Space Marine
+  # Adventures, Imperial Knights: Renegade. All 24 names were read (2026-09-02).
   - codeMatches: '^\d{4}06\d{5}$'
     settings: [warhammer-40k]
 
-  # WHITE DWARF BELONGS TO NO ONE SETTING. d34 24 is the magazine, and an issue covers every game
-  # GW publishes; placing it in a universe would be false in the same way placing a bag of dice
-  # in one would.
+  # White Dwarf covers every game that GW publishes, so it belongs to no one setting.
   - codeMatches: '^\d{2}24\d{7}$'
     generic: true
-    note: the magazine issues; `book` by the d34 clause above, no game and no setting by this one
+    note: the magazine issues; `book` by the d34 clause below, no game and no setting by this one
 
-  # d34 02 is GW's WEB BUNDLE section, and it is the cleanest packaging signal in the whole code:
-  # `Angel's Wrath Intervention Force Web Bundle`, `Adeptus Mechanicus Codex Collection`,
-  # `2 x Imperial Knights: Renegade`. categories.yaml's test for `bundle` -- the components are
-  # themselves products a shop sells alone -- holds for every name in it. The CATEGORY is
-  # deliberately absent: a bundle of codexes and a bundle of kits are not the same thing, and the
-  # 51 products divide between them with no signal to say which.
+  # d34 02 is GW's web bundles: `Angel's Wrath Intervention Force Web Bundle`, `2 x Imperial Knights: Renegade`. A
+  # shop sells their parts alone too, which is the test for `bundle` in categories.yaml. It says no category, because
+  # some hold books and some kits.
   - codeMatches: '^\d{2}02\d{7}$'
     packaging: bundle
     note: 51 web bundles; the only population `bundle` has beyond legacy's 19
@@ -535,21 +373,14 @@ clauses:
     packaging: digital
     note: e-books, audio to download and apps
 
-  # =============================================================================================
-  # WHICH GAME.
-  # KILL TEAM has no segment of its own -- it lives inside 01 and 02 -- so it is claimed by name,
-  # BEFORE the segment clauses. Until `kill-team` existed this had to be a veto, because the only
-  # honest options were "call it 40k" (wrong for the ones GW files under other-games) or "skip it".
-  # A slug turns 189 skipped products into decided ones. `K/T` and `WHU`-style contractions are
-  # GW's own abbreviations on trade rows.
+  # Which game. Kill Team has no segment of its own and lies in 01 and 02, so its name must decide before they do.
+  # `K/T` is GW's own abbreviation on the trade sheets.
   - nameMatches: '\bKILL[ -]?TEAM\b|\bKILLZONE\b|\bK/T\b|\bK/TEAM\b'
     gameSystems: [kill-team]
 
-  # THE OTHER GAMES A NAME STATES, which is what reaches the listings that carry a shop's own code and
-  # the kits whose code block GW shares between two games: `07` holds Warhammer Quest beside
-  # Underworlds, `02` holds Warcry, `01` holds the first two Horus Heresy board games and `06`
-  # Blackstone Fortress. A novel is not reached: the veto on Black Library's codes stands above, and
-  # the shops' own codes are held off by the words a novel's listing carries.
+  # Other games that a name states, for listings with a shop's own code and for segments that two games share: 07 has
+  # Warhammer Quest beside Underworlds, 02 has Warcry, 01 the first two Horus Heresy board games, 06 Blackstone
+  # Fortress. The entry on Black Library keeps novels out, and where they have a shop's code, words such as `(HB)` do.
   - nameMatches: '\bWARCRY\b(?!.*(\((HB|PB)\)|\bANTHOLOGY\b))'
     gameSystems: [warcry]
   - nameMatches: '\bBLACKSTONE FORTRESS\b|\bB/S(TONE)? FORTRESS\b|\b(THE BEAST WITHIN|TRAITOR COMMAND) COLLECTION$'
@@ -578,20 +409,17 @@ clauses:
     gameSystems: [age-of-sigmar]
   - nameMatches: '\bWARHAMMER 40[,. ]?(K|000)\b(?!.*(\bKILL TEAM\b|\bKILLZONE\b))|\bCODEX\b(?!.*\bKILL TEAM\b)(?<!KILL TEAM CODEX)(?<!KILL TEAM: CODEX)|^(SPACE WOLVES|CHAOS SPACE MARINES|ORKS|TYRANIDS|TAU EMPIRE|ADEPTUS (CUSTODES|MECHANICUS)|CRAFTWORLDS):|^SPACE MARINES\b(?!.*\b(KILL TEAM|HORUS HERESY)\b)|^ELDAR (?!FLESH)'
     gameSystems: [warhammer-40k]
-  # A DAEMON KIT SERVES TWO GAMES, and a shop stands it on the shelf of one. See the d78 `15` clause below.
+  # A kit of daemons is for two games, and a shop puts it on the shelf of one. See the d78 15 clause below.
   - nameMatches: '^(?!WARCRY).*\bDAEMONS OF (KHORNE|NURGLE|SLAANESH|TZEENTCH)\b(?!.*\bSTARTER\b)|^SKARBRAND\b|^SKULLTAKER\b'
     gameSystems: [age-of-sigmar, warhammer-40k]
 
-  # A LEGION TRANSFER SHEET is Horus Heresy even though it sits in the 40k segment: d34 51 is the
-  # transfer-sheet product type and the Legion sheets are period-specific.
+  # A Legion's transfer sheet is for The Horus Heresy, although it stands in the segment of Warhammer 40,000.
   - codeMatches: '^\d{2}5101\d{5}$'
     gameSystems: [horus-heresy]
 
-  # d56 == 99 IS NOT A GAME SEGMENT. It is what GW uses for things that belong to no game: paints
-  # (d34 18), paint sets (17), brushes (19), sprays (20), glue (21), bases and dice (22), tools and
-  # cases (23). Measured: 1,193 products, 1,149 of them unclassified. The 44 that carried a value
-  # were all LLM guesses and all wrong -- `CONTRAST: ASURMEN BLUE` had even acquired the faction
-  # `aeldari` from the colour's name. These decide a CATEGORY and deliberately no game system.
+  # d56 99 is no game. GW uses it for paints (d34 18), paint sets (17), brushes (19), sprays (20), glue (21), bases
+  # and dice (22), tools and cases (23). So these clauses give a category only. The 44 of its 1,193 products that had
+  # a game had a wrong one, guessed from the name: `CONTRAST: ASURMEN BLUE` was for aeldari.
   - codeMatches: '^\d{2}1799\d{5}$'
     category: paint-set
     packaging: set
@@ -610,25 +438,12 @@ clauses:
     note: water pots
   - codeMatches: '^\d{2}(19|21|22|23)99\d{5}$'
     category: hobby-auxiliary
-  # WHITE DWARF is a magazine, in every segment. 131 products, every name `WHITE DWARF <n> (...)`.
+  # White Dwarf is a magazine in every segment.
   - codeMatches: '^\d{2}24\d{7}$'
     category: book
 
-  # AUDIO IS STILL A BOOK. d34 68 is Black Library's audio line -- 21 products, every one an
-  # audiobook or audio drama (`HORUS HERESY: NIGHTFANE (AUDIOBOOK)`, `GOTREK: REALMSLAYER`,
-  # `Asurmen: The Darker Road (CD)`). No control exists; all 21 names were read.
-  #
-  # `categories.yaml` says `book` is "anything whose content is TEXT", which reads against this at
-  # first -- and its own boundary settles it the other way: "Digital editions are `book` with
-  # `packaging: digital`, NOT a separate category: an eBook codex is the same thing as the printed
-  # codex, differently delivered." That is describing the KIND OF WORK, not the substrate. An
-  # audiobook of `Nightfane` is the same work as the novel `Nightfane`. A separate `audiobook`
-  # value would repeat the axis collapse `paint-set` is the scar of, mixing what a thing IS with
-  # how it arrives, for a population thinner than `event`.
-  #
-  # `packaging` is deliberately left ABSENT rather than set to `digital`: 3 of the 21 are `(CD)`,
-  # which is a physical package, and GW's code does not say which are which. Minting an `audio`
-  # packaging value for 21 products is a vocabulary decision the evidence does not force.
+  # d34 68 is Black Library's audio (`HORUS HERESY: NIGHTFANE (AUDIOBOOK)`). It is the same work as the novel, so it
+  # is a `book`. It gives no `packaging`: 3 of the 21 are CDs, and the code does not say which.
   - codeMatches: '^\d{2}68\d{7}$'
     category: book
     note: 21 products, all Black Library audio; no control, full name read
@@ -640,7 +455,7 @@ clauses:
       (ePub)`). They already carry `packaging: digital` from the EBOOK/EPUB name clause; only the
       category was missing.
 
-  # THE RARER CLASSES, each read name by name on GW's archived pages.
+  # The rarer classes, each read name by name on GW's archived pages.
   - codeMatches: '^\d{2}13\d{7}$'
     category: event
     note: tickets to Warhammer Fest, to tournaments and to the exhibition
@@ -662,9 +477,8 @@ clauses:
     role: tool
     note: water pots
 
-  # The segments themselves. Every one of these is 100% pure against independently-stated evidence
-  # once the vetoes above have run; the two that are not (01 at 92.4% and 30 at 94.0% raw) are
-  # carried there by the veto block rather than by a lower bar.
+  # The game that each segment stands for. Each is right for every product that other sources decide, once the entries
+  # under `noneOf` have run. Without them 01 is right for 92.4% and 30 for 94.0%.
   - codeMatches: '^\d{4}01\d{5}$'
     gameSystems: [warhammer-40k]
   # On 4 July 2015 Warhammer Fantasy Battle ended and Age of Sigmar began, with the same codes and at first the same
@@ -695,10 +509,9 @@ clauses:
     gameSystems: [the-old-world]
   - codeMatches: '^\d{4}30\d{5}$'
     gameSystems: [horus-heresy]
-  # THE DAEMONS OF CHAOS stand in the segment that names no game, with their faction in d78, because
-  # one kit serves two games: GW's own store shelves 37 of them, all 37 under both Age of Sigmar and
-  # Warhammer 40,000 (2026-12-23). A codex or a battletome among them is claimed by its name above.
-  # The two left out, the Magister and Dexcessa, are Age of Sigmar's alone.
+  # The Daemons of Chaos stand in the segment that names no game, because one kit is for two: GW's own shop has 37 of
+  # them, all under both Age of Sigmar and Warhammer 40,000 (2026-12-23). A codex or a battletome among them is
+  # decided by its name above. 057 and 059, the Magister and Dexcessa, are Age of Sigmar's alone.
   - codeMatches: '^\d{4}9915\d{3}$'
     goneBy: 2015-07-04
     gameSystems: [warhammer-40k, warhammer-fantasy-battle]
@@ -708,21 +521,17 @@ clauses:
   - codeMatches: '^\d{4}9915(?!057$|059$)\d{3}$'
     gameSystems: [age-of-sigmar, warhammer-40k]
 
-  # d56 06 IS A SEGMENT THIS TABLE NEVER MAPPED: 24 products, 18 with no game system at all --
-  # Blackstone Fortress (12), Space Marine Adventures, `Assassinorum: Execution Force`,
-  # `Warhammer Quest: Blackstone Fortress`. `data/catalog/mappings/mfr-gw-trade.yaml` already
-  # reads GW's own `WH Quest` range as `other-games`, and `other-games` is `catchAll: true`, so a
-  # later rule that can name the game refines this rather than fighting it. The Kill Team products
-  # in the segment keep `kill-team`: the name clause at the top of this file runs first.
+  # d56 06 is boxed games: Blackstone Fortress, Space Marine Adventures, `Assassinorum: Execution Force`.
+  # `other-games` is a catch-all, so a rule that knows the game still wins. A Kill Team product here is decided by its
+  # name above.
   - codeMatches: '^\d{4}06\d{5}$'
     gameSystems: [other-games]
     note: 18 undecided; no control, full name read of all 24
 
-  # WHAT THE CODES ABOVE LEAVE, read name by name on 2026-12-23: the web shop's old bundles, whose code
-  # says only that they are bundles, and what other shops list without a code. What GW's archived pages say
-  # is in a bundle decides it by its main content: a `Gaming Collection` is a codex with its cards and dice,
-  # a `Starter Collection` is a box of models with the rules. Left undecided: the two painting demo packs,
-  # which only GW's trade sheets name.
+  # What the codes above leave, read name by name on 2026-12-23: the web shop's old bundles, and what other shops list
+  # without a code. A bundle is what most of it is on GW's archived page: a `Gaming Collection` is a codex with its
+  # cards and dice, a `Starter Collection` models with the rules. Two painting demo packs, which only the trade sheets
+  # name, stay undecided.
 
   # The web shop's bundles.
   - nameMatches: '^craftworlds (phoenix lord )?collection$|\b(battle hardened|commanding officer) collection\b|\brealmgate wars collection\b|& (psychic powers|death from the skies)$|\brules \(english pdf\)|\bspace wolves painting\b'

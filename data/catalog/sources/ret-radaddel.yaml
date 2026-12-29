@@ -7,20 +7,14 @@ scope:
 # 2500 pages take 85 minutes, so it has a job of its own.
 schedule: {group: D1, budget: 1000, weeklyBudget: 2500}
 politeness:
-  # Unchanged. Live probe 2026-08-18: 80/80 detail fetches returned 200 at this rate, while a
-  # ~2.5 rps sample of 400 handles drew a 39.5% error rate. Do not raise it.
+  # Do not raise it: 80 of 80 pages answered at this rate, while at about 2.5 a second 39.5% of 400 failed
+  # (2026-08-18).
   rps: 0.5
 contract:
-  # NO `ean` RATE. The rates are taken of all rows, and the list alone gives a row to every product; the
-  # barcodes come from the products' own pages, of which a run reads no more than its budget. So a rate of
-  # barcodes would measure the budget and not whether they are still found: on 2026-08-18, with a budget of
-  # 200, all but one of the 200 pages had one (99.5%), and 199 of 7,691 rows are 0.026. And as a run below a
-  # rate keeps nothing, those 199 would be lost and the next run would read the same 200 pages. The barcodes
-  # are remembered in the source's cursor.yaml and grow in number from run to run.
-  #
-  # The list is read whole in every run, so a least count makes sense here. About 85% of what there was:
-  # the run of 2026-08-18 saw 11,733 products, 7,691 of them by makers we know (4,042 of vendors we
-  # do not). 0.85 * 7,691 = 6,537.
+  # No `ean` rate. The barcodes come from the products' own pages, of which a run reads no more than its budget, so
+  # the rate would measure the budget (199 of 7,691 rows on 2026-08-18). A run below a rate keeps nothing, and the
+  # next one would read the same pages again.
+  # The list is read whole in every run. The floor is about 85% of the 7,691 products by makers we know (2026-08-18).
   minCount: 6537
   maxDropPct: 30
   requiredFieldRates:
@@ -28,51 +22,19 @@ contract:
     name: 1.0
     sku: 0.8
 
-# THIS STORE'S ARTICLE NUMBER IS THE NUMBER OF ITS LISTING, not a code of the maker's.
-#
-# WHY IT IS SET HERE AND NOWHERE ELSE. Until 2026-08-21 the shop's pages were read one by one, since then its
-# list is, and the keys of the rows changed with that: 4,095 rows are still keyed
-# `ret-radaddel:/<path>`, 7,709 are keyed `ret-radaddel:<handle>`. No row is ever thrown away, so 3,820
-# listings are in the evidence twice.
-#
-# The two generations differ in exactly the way that matters here: the old one carries a barcode on
-# 3,614 of 4,095 rows, the new one on 1,959 of 7,709 (2026-08-26), because a run reads the barcodes of only
-# some products and gathers them over the nights. So the newer copy of a listing often has neither a code
-# (this store's sku is a 6-digit house number) nor a barcode. This setting makes the two one listing by their
-# number; without it the newer one would become a product of its own, named after the German shop
-# title.
-#
-# THE FLAG ALSO KEEPS THE HOUSE NUMBER FROM BEING READ AS A PRODUCT CODE. It matched no maker's
-# codePattern until the store's Corvus Belli shelf was first harvested on 2026-12-16; that maker's
-# references are six bare digits too.
-#
-# WHAT SAYS THE TWO GENERATIONS ARE THE SAME LISTING. Measured 2026-08-26 over the committed
-# evidence: 3,819 sku groups, and of the 638 where BOTH generations carry a barcode, 638 agree and
-# 0 disagree. No group disagrees on the manufacturer either.
+# This shop's sku is the number of its listing, six digits, and no code of the maker's. It joins the two rows that
+# 3,820 listings have in the evidence: the older one, keyed by the page's path, mostly has the barcode, and the newer
+# one, keyed by the handle, often has neither code nor barcode. Without this setting the newer one would become a
+# product of its own, named after the German title. In all 638 cases where both have a barcode, they agree
+# (2026-08-26). Corvus Belli's codes are six digits too, so the number must never be read as a product code.
 skuIsListingId: true
 
-# ...AND THE MANUFACTURER'S ARTICLE NUMBER IS IN ITS TAGS.
-#
-# The house number is a fact about the FIELD, not about the store: radaddel puts the real number in
-# its tag
-# list next to the brand: handle `adepta-sororitas-armageddon-battalion` has sku `135478` and tag
-# `99120108120`; `0-2-needle-nozzle-0-2-top-line` has sku `135142` and tags
-# `[AK-Airbrush, AK-Interactive, AK9600-02]`.
-#
-# MEASURED 2026-09-01 over the 11,804 rows: 4,376 carry exactly one tag that is a code of that row's own
-# maker (its `codePattern`) -- 1,897 games-workshop, 1,405 ak-interactive, 788 vallejo,
-# 172 monument-hobbies, 47 cmon, 35 mantic-games, 21 warlord-games, 11 atomic-mass-games. A
-# further 948 warlord rows match two or more tags and are left alone, because nothing says which is right.
-#
-# THE CONTROL IS THE 1,779 THAT ALREADY LANDED IN THE PRODUCT THEIR TAG NAMES, joined by barcode or
-# by name: where the code can be checked independently, it is right. The other 1,253 rows are in a
-# SECOND record for a product that already exists -- `vallejo/model-air-097-medium-gunship-gray`
-# beside `vallejo/71097`, `ak-interactive/acrylic-thinner` beside `ak-interactive/AK712` -- because
-# a row with no code and no barcode becomes a product named after this shop's German title.
-# 24 of the 1,253 have a barcode that is not that of the product; a tag is a weaker sign than a barcode, so
-# those do not join by it.
+# The maker's own number is in the tags: the listing with sku `135478` has the tag `99120108120`. 4,376 of the 11,804
+# rows have exactly one tag that fits their maker's `codePattern` (2026-09-01), and for 1,779 of them the barcode or
+# the name says the same. Rows with two or more such tags are left alone, 948 of Warlord's among them. A tag is a
+# weaker sign than a barcode, so the 24 rows whose barcode is not that of the product do not join by it.
 codeFromHint: tags
-# ...AND IN THE NAME OF ITS PICTURE, which most listings have and which names one product only.
+# It is also in the name of the picture, which most listings have and which names one product only.
 codeFromImageName: true
 # The pages read before the shop's API was (the keys with a path) end their titles in the maker's name.
 # The faction behind a name of Infinity's is the shop's own addition too.

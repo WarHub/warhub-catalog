@@ -208,6 +208,7 @@ public class RecordsTests
 
     [Theory]
     [InlineData("colour: red", 4, "a product has no 'colour'")]
+    [InlineData("contents: []", 4, "what is in a box stands in data/catalog/set-contents.yaml")]
     [InlineData("quantity: many", 4, "products.m/1.quantity: is no whole number")]
     [InlineData("additionalEans: [a, [b]]", 4, "products.m/1.additionalEans[1]: is no text")]
     public void A_decision_about_no_field_is_refused(string line, int at, string fault)

@@ -508,6 +508,20 @@ public class RecordsTests
         Assert.Contains("there is no product iron/IW-004", small.Notices.Single().Message, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void What_a_person_read_on_a_box_replaces_the_list_of_its_source()
+    {
+        var small = new Small
+        {
+            Rows = [Row("shop:1", "Reds", "IW-001", hints: "{contentCodes: [A1, A2]}"), Row("shop:2", "Blues", "IW-002", hints: "{contentCodes: [B1]}"), Row("shop:3", "Greens", "IW-003", hints: "{contentCodes: [C1]}")],
+            Contents = "{iron/IW-001: [{code: A1, name: Red}, {name: Pink, quantity: 2}], iron/IW-002: [], iron/IW-009: []}",
+        };
+        Assert.Equal([new BoxItem { Code = "A1", Name = "Red" }, new BoxItem { Name = "Pink", Quantity = 2 }], small["iron/IW-001"].Contents);
+        Assert.Equal((ContentsFrom.Stated, null, ContentsFrom.Description), (small["iron/IW-001"].ContentsFrom, small["iron/IW-002"].ContentsFrom, small["iron/IW-003"].ContentsFrom));
+        Assert.Empty(small["iron/IW-002"].Contents);
+        Assert.Equal("data/catalog/set-contents.yaml", small.Notices.Single().File);
+    }
+
     [Theory]
     [InlineData("aliases: {iron/old: iron/knight}", "{}", "aliases: iron/knight is retracted")]
     [InlineData("joins: {'shop:9': iron/knight}", "{}", "joins: iron/knight is retracted")]

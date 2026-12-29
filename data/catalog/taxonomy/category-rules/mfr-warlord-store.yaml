@@ -77,31 +77,16 @@ reason: >-
   week. `eu` and `us` read 51.9% and 52.0%, which is the base rate exactly -- they are market
   flags. `deal` and `perfect-present` are promotions. None of these is mapped and none should be.
 
-# GENERIC GOODS BELONG TO NO GAME, and Warlord tags them with every game they can be used in.
-# `D6 Dice - white (30)` carries black-powder + black-seas + bolt-action + hail-caesar +
-# pike-shotte; `Grassland Playing Mat 6'x4'` carries four. Each tag is individually true -- the
-# dice ARE for Black Powder -- and their union is false, because a bag of dice is not a Black
-# Powder product.
-#
-# A VETO IS THE WRONG TOOL FOR THEM: it silences the game axis, which leaves the dice
-# `basis: {gameSystems: unknown}` -- "not decided yet" about a product that is decided. A `generic`
-# clause is the decision itself: no game and no setting, `not-applicable` on both axes. A row that a
-# generic clause fits is not asked for its games, which is what keeps the five game tags on the dice
-# from being read at all.
-#
-# Same finding as Mantic's accessories shelves, arrived at the same way: by running the clauses and
-# reading what came out with more than one game.
 clauses:
-  # DECALS AND DICE BAGS STAND ON SHELVES OF MODELS, SUPPLIES AND PAINT, so their names go first. A sheet
-  # of decals is a supply, dice with a bag are dice, and a bag alone is merchandise (categories.yaml
-  # `merch`): the lookaheads refuse a name with `dice` in it twice, or with a D6.
+  # Decals and dice bags stand on shelves of models, supplies and paint, so their names go first. A sheet of decals is
+  # a supply, dice with a bag are dice, and a bag alone is merchandise (categories.yaml `merch`): the lookaheads
+  # refuse a name with `dice` in it twice, or with a D6.
   - category: hobby-auxiliary
     nameMatches: '(?<!with )\bdecals?( sheet)?( \(\w+\))?$'
   - category: merch
     nameMatches: '^(?!.*\bdice\b.*\bdice\b)(?!.*\bD6\b).*\bdice bag\b'
-  # THE BOX, SPRUE AND BLISTER SHELVES NAME A MATERIAL, not a kind of thing: scenery, bases, dice and
-  # markers stand on them beside the models. The names that say so are read here, in the order of
-  # categories.yaml's own words.
+  # The box, sprue and blister shelves name a material and not a kind of thing: scenery, bases, dice and markers stand
+  # on them beside the models. The names that say so are read here, in the order of categories.yaml's own words.
   - category: game-accessory
     nameMatches: '\bdice\b'
   - category: miniatures
@@ -119,6 +104,9 @@ clauses:
     nameMatches: '\bstarter force\b|^for the emperor! bundle|\bhundred days campaign bundle\b'
     note: an army with its book, on the Books shelf
 
+  # Goods for every game belong to none, but Warlord tags them with each game they can be used in: `D6 Dice - white
+  # (30)` carries black-powder, black-seas, bolt-action, hail-caesar and pike-shotte. `generic` decides that they have
+  # no game and no setting, and their game tags are then not read. A veto would leave them undecided instead.
   - generic: true
     hintEquals: {productType: Dice}
   - generic: true
@@ -135,7 +123,6 @@ clauses:
     hintEquals: {productType: Hobby Set}
     note: tools, dice and mats -- sold for every game, belonging to none
 
-  # --- paint -----------------------------------------------------------------------------------
   - category: paint
     hintEquals: {productType: Paint Pot}
   - category: paint
@@ -154,7 +141,7 @@ clauses:
     packaging: set
     hintEquals: {productType: Paint set}
 
-  # --- miniatures: every material/packaging value the store uses -------------------------------
+  # Miniatures: every material and packaging the store writes.
   - category: miniatures
     hintEquals: {productType: Loose Metal}
   - category: miniatures
@@ -197,16 +184,12 @@ clauses:
     packaging: set
     hintEquals: {productType: Starter Set}
 
-  # --- the rest ---------------------------------------------------------------------------------
   - category: hobby-auxiliary
     role: basing
     nameMatches: '^Laser Plants\b'
     note: Gamers Grass plants for a base, on the scenery shelf
-  # THREE SPELLINGS OF ONE SHELF, and they are not a tidy-up: they were 92 undecided products.
-  # This store types its `product_type` by hand and the third-party terrain arrived under
-  # `terrain` (75), `MDF terrrain` (17, with the typo) and `MDF` (2) rather than under the
-  # `Terrain` the table already knew. Every one of the 94 is a Sarissa Precision or Skytrex
-  # laser-cut building, fence or scenery pack.
+  # The store types these by hand. Every one of the 94 rows under `terrain` (75), `MDF terrrain` (17) and `MDF` (2) is
+  # a laser-cut building, fence or scenery pack by Sarissa Precision or Skytrex.
   - category: terrain
     hintEquals: {productType: Terrain}
   - category: terrain
@@ -221,8 +204,7 @@ clauses:
   - category: miniatures
     hintEquals: {productType: Box}
     note: 4 North Star plastic boxed sets; the store's short form of `Box - Plastic` above
-  # HUMBROL'S WEATHERING POWDERS sit on the Hobby shelves and are paint with role pigment
-  # (2026-09-03: without this clause nine `hornby-hobbies/AV00xx` records come out hobby-auxiliary).
+  # Humbrol's weathering powders stand on the Hobby shelves and are paint with the role `pigment` (2026-09-03).
   - category: paint
     role: pigment
     nameMatches: '\bWEATHERING POWDERS?\b'
@@ -262,10 +244,8 @@ clauses:
   - category: game-accessory
     hintEquals: {productType: Gaming mat}
 
-  # --- packaging only: the value names the FORM and says nothing about the contents -------------
-  # THE DIGITAL SHELF IS TEXT: the gift vouchers it once held are gone. All 25 rows are text
-  # PDFs (16 rulebooks and supplements, 4 painting guides), 4 of 4 graded say `book`, and every
-  # one carries the `pdf` or `digital` tag.
+  # All 25 rows of the `Digital` shelf are text PDFs, 16 of them rulebooks and supplements, and every one carries the
+  # `pdf` or the `digital` tag.
   - category: book
     packaging: digital
     hintEquals: {productType: Digital}
@@ -277,18 +257,10 @@ clauses:
       19 rows, every name ending in PDF / FAQ / Errata / download and every one carrying both the
       `pdf` and `digital` tags. It was absent as a "merchandising state", which the word is and
       the shelf is not.
-  # ===========================================================================================
-  # THE TAGS. Everything above reads `productType`; from here down the signal is `tags`, which is
-  # what reaches the ~2,556 products whose productType names a game instead of a format.
-  #
-  # BOOKS AND HOBBY GOODS FIRST -- see the ordering note in the header.
-  #
-  # `Reduced Rate VAT` is the cleanest of the book tags and worth its odd looks: it is a UK fiscal
-  # class, books are zero- or reduced-rated, and only 3 of its 64 products also carry a troop tag.
-  # `rules-books` is 57/57. The bare `book` tag is deliberately NOT here -- 25 of its 89 products
-  # also carry a troop tag and are army bundles that merely CONTAIN a book (`Rattenkrieg - German
-  # Veteran Starter Army with Armies of Germany`), and none of those 25 is in the graded set, so
-  # its 40/40 overstates by an estimated 20%.
+
+  # From here on the tags decide, for the about 2,556 products whose product type names a game. Books and hobby goods
+  # come first. `Reduced Rate VAT` is a UK tax class for books. The bare `book` tag is left out: 25 of its 89 products
+  # are army bundles that merely contain a book (`Rattenkrieg - German Veteran Starter Army with Armies of Germany`).
   - category: book
     hintContainsAny:
       tags: ['rules-books', 'Reduced Rate VAT']
@@ -314,8 +286,7 @@ clauses:
       40 of 41 graded across the four tags; the one miss is a single hobby-equipment row. Split by
       role on 2026-09-02: basing and tools name themselves, the other two tags are departments
 
-  # MODELS. Two families, both of which describe the MODEL rather than the box: what kind of troop
-  # it is, and what role it plays in a list. Neither can be anything but a miniature.
+  # Models: what kind of troop it is, and what role it plays in a list. Neither can be anything but a miniature.
   - category: miniatures
     hintContainsAny:
       tags: ['infantry', 'infantry-squad', 'infantry-squads-teams', 'cavalry', 'vehicle', 'tank',
@@ -337,17 +308,8 @@ clauses:
       tags: ['blister', 'metal', 'warlord-resinplus']
     note: 65/65, 245/249 and 29/29; the material tags that survived grading
 
-  # ===========================================================================================
-  # WHICH GAME. These could not be written until `legacy-catalog` stopped asserting `bolt-action`
-  # for 3,865 Warlord products, because that value WAS the grading set: measured against it, the
-  # tag `GoA` scored 39 of 39 "bolt-action" while sitting on products named
-  # `Boromite Engineers` and `Tsan Ra Torus Squad`. The contamination was in the truth, not the
-  # tags.
-  #
-  # GRADED INSTEAD AGAINST THE STORE'S OWN `productType`, through
-  # data/catalog/mappings/mfr-warlord-store.yaml -- a different field of the same listing, and one
-  # that agrees with legacy 2,868 of 2,871 times inside the bucket where both speak. Figures below
-  # are (graded products, purity).
+  # Which game. The notes say how many products agree with the game that the store's own product type states
+  # (data/catalog/mappings/mfr-warlord-store.yaml).
   - gameSystems: [konflikt-47]
     hintContainsAny:
       tags: ['konflikt-47', 'Konflikt-47-10', 'K47-german', 'k47-USA', 'k47-british',
@@ -382,9 +344,8 @@ clauses:
     hintContainsAny: {tags: ['epic-pike-shotte']}
     note: 46/47
 
-  # THE PERIOD TAGS. Warlord's historical games each own a period, and the period tag is a
-  # stronger signal than the game tag because it is applied consistently -- `black-powder` itself
-  # grades only 90.2% (its misses are Epic Black Powder), while its two period tags are perfect.
+  # Each of Warlord's historical games has a period, and the store tags the period consistently. `black-powder` itself
+  # agrees for only 90.2%, because Epic Black Powder carries it too, while its two period tags always agree.
   - gameSystems: [pike-and-shotte]
     hintContainsAny:
       tags: ['thirty-years-war-1618-1648', 'the-english-civil-wars-1642-1652']
@@ -396,29 +357,17 @@ clauses:
     hintContainsAny: {tags: ['hail-caesar', 'the-dark-ages']}
     note: 257 graded 98.1%, and 71/71
 
-  # ACHTUNG PANZER IS PLAYED WITH BOLT ACTION KITS, and Warlord says so on the product page: the
-  # `M24 Chaffee` description reads "This vehicle can also be used in games of Achtung Panzer!,
-  # the game of close-quarters tank-on-tank combat". The tag grades 71.8% `bolt-action` against
-  # the store's own productType, and that is not impurity -- it is the same kit being sold into
-  # both, which is what a list is for. 124 rows.
+  # Achtung Panzer! is played with Bolt Action kits. Warlord's page for the `M24 Chaffee` says "This vehicle can also
+  # be used in games of Achtung Panzer!", and 71.8% of the products with this tag are Bolt Action by their product
+  # type. So a kit with the tag gets both games.
   - gameSystems: [achtung-panzer, bolt-action]
     hintContainsAny: {tags: ['achtung-panzer', 'prepare-achtung-panzer']}
     note: 117 graded, 71.8% bolt-action -- both, not either
 
-  # THE BARE `bolt-action` TAG IS A PERIOD, NOT A GAME, and it is deliberately absent. Warlord
-  # runs FIVE World War Two games -- Bolt Action, Achtung Panzer!, Victory at Sea, Cruel Seas and
-  # Blood Red Skies -- and tags the era on all of them, so `Victory at Sea - Type 1936A Destroyers`
-  # carries `bolt-action` beside `victory-at-sea` and `destroyers`. It grades 96.2% against the
-  # store's productType, and the 3.8% is not noise: it is every naval and air product in the WWII
-  # range. Because the game axis ACCUMULATES every matching clause of the winning source -- which
-  # is what lets Wyrd's `Malifaux Third Edition and The Other Side` products name both -- a
-  # polysemous tag does not merely dilute, it manufactures a second membership.
-  #
-  # NEITHER IS A PERIOD OR A CAMPAIGN. `D-Day`, `late-war` and `zone-winter` were tried and
-  # produce the same failure one step down: `80th D-Day anniversary Campaign Pack - Cruel Seas
-  # PDF` is a Cruel Seas product that carries `D-Day`, so the clause handed it Bolt Action too.
-  # What survives is the FORCE tags -- a nationality plus an army is a land-war formation, and
-  # Bolt Action is Warlord's land-war game. `korean-war` is a Bolt Action supplement by name.
+  # The bare `bolt-action` tag is left out, because it stands on all of Warlord's Second World War games: `Victory at
+  # Sea - Type 1936A Destroyers` carries it. So are periods and campaigns: `80th D-Day anniversary Campaign Pack -
+  # Cruel Seas PDF` carries `D-Day`. The tags here name an army on land, and Bolt Action is Warlord's land-war game.
+  # `korean-war` is a supplement of it.
   - gameSystems: [bolt-action]
     hintContainsAny:
       tags: ['korean-war', 'blitzkrieg-germans', 'german-afrika-korps', 'german-waffen-ss',

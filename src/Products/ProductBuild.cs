@@ -19,7 +19,7 @@ public sealed record ProductInputs
         return new()
         {
             Sources = data.Sources,
-            Decisions = new(data.Matches, data.ProductOverrides, data.RetainedEans, data.Classifications, data.Taxonomy),
+            Decisions = new(data.Matches, data.ProductOverrides, data.SetContents, data.RetainedEans, data.Classifications, data.Taxonomy),
             Evidence = evidence.GetAwaiter().GetResult(),
             Paints = paints.GetAwaiter().GetResult(),
         };

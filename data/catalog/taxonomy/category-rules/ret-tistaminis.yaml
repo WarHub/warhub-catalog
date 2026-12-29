@@ -37,20 +37,16 @@ noneOf:
 clauses:
   - category: game-accessory
     nameMatches: '\bmovement trays?\b'
-  # PAINT SETS, BEFORE THE PAINT SHELVES: the four sets that carry both a range tag and a set
-  # tag are sets (2026-09-02), and WP8061/WP8113 carry the singular `Army Painter Paint Set`.
-  # `packaging: set` is what the shelf name asserts; 23 of the 26 already publish
-  # `paint-set` from other evidence.
+  # Paint sets come before the paint shelves, because four sets carry both a range tag and a set tag (2026-09-02).
+  # WP8061 and WP8113 carry the singular `Army Painter Paint Set`.
   - category: paint-set
     packaging: set
     hintContainsAny:
       tags: ['Paint Sets', 'Army Painter Paint Sets', 'Army Painter Paint Set']
 
-  # PAINT. 67 products under this shelf, every one a Monument Hobbies colour record; 18 of them
-  # appear in `data/paints/brands/monument-pro-acryl.yaml` under the same productCode (AMP-002,
-  # AMP-004, ...) and the remaining 49 are the MPA-S Signature and MPA-F Fluorescent ranges, colour
-  # names one and all. NONE joins by barcode, which is why the paint catalog could not reach them.
-  # Known residue: `MPAP-013/017 Brush-On White/Black - PRIME` are primers, 2 of 67.
+  # Paint. All 67 products under `Paints & Supplies` are Monument Hobbies colours: 18 are in
+  # data/paints/brands/monument-pro-acryl.yaml under the same code (`AMP-002`), and 49 are the MPA-S Signature and
+  # MPA-F Fluorescent ranges. Two are primers: `MPAP-013/017 Brush-On White/Black - PRIME`.
   - category: paint
     hintEquals:
       productType: 'Paints & Supplies'
@@ -68,30 +64,26 @@ clauses:
       tags: ['Army Painter Paints', 'Speedpaint', 'Green Stuff World Paints']
     note: 363 products, 361 of which another source already calls paint
 
-
-  # BOOKS. Black Library is Games Workshop's fiction imprint; all 24 undecided members read
-  # `... (HB)` / `... (PB)` / `THE ART OF WARHAMMER 40000`, and 78 of the 103 products carrying the
-  # tag already publish `book`.
+  # Books. Black Library is Games Workshop's fiction imprint. 78 of the 103 products with the tag are books by other
+  # evidence too, and the other names were read.
   - category: book
     hintContainsAny:
       tags: ['Black Library']
     note: 24 products
 
-  # A PLAY SURFACE IS AN ACCESSORY (categories.yaml `terrain` boundary): the 12 `Gaming Mat` rows
-  # are 9 mats, 2 objective-template sets and 3 Halo mats nothing had placed (2026-09-02).
+  # A play surface is an accessory (categories.yaml `terrain`). The 12 `Gaming Mat` rows are mats and 2 sets of
+  # objective templates (2026-09-02).
   - category: game-accessory
     hintContainsAny:
       tags: ['Gaming Mat']
 
-  # TERRAIN. `Other Terrain` is 18 Warlord pre-painted Normandy buildings plus
-  # `Waterloo La Belle Alliance`. Corroborated sideways: the sibling `Warlord Games Other` shelf
-  # grades 15/15 terrain against independent evidence.
+  # Terrain. `Other Terrain` is 18 pre-painted Normandy buildings by Warlord and `Waterloo La Belle Alliance`.
   - category: terrain
     hintContainsAny:
       tags: ['Other Terrain', 'Terrain Crate', 'TerrainCrate', 'Terrain']
     note: 23 products; 26 of the 30 TerrainCrate rows already publish terrain
 
-  # HOBBY AUXILIARY. Both shelves are single-purpose and 24 of 24 already agree.
+  # Each of these two shelves holds one kind of thing, and 24 of 24 products agree.
   - category: hobby-auxiliary
     role: applicator
     hintContainsAny:
@@ -101,26 +93,8 @@ clauses:
     hintContainsAny:
       tags: ['Army Painter Tufts']
 
-  # GREEN STUFF WORLD'S SUPPLY SHELVES, and this store is their ONLY product-side source --
-  # `mfr-greenstuffworld` is a paints feed and not one of these 56 products appears among its 477
-  # rows, so this is not a join gap.
-  #
-  # DO NOT GRADE THESE TAGS: the grading set is biased the wrong way and scores them 0/14. The
-  # decided products under `Green Stuff World` are 13 paint out of 14, not because it is a paint
-  # shelf but because GSW's paints get decided by the paint-barcode rung, the lexicon and the
-  # already-mapped `Green Stuff World Paints` tag, while the SUPPLIES get decided by nothing at
-  # all. What stands behind this clause is a full read of all 56 names: 8 `Basing Sets`, 5
-  # waterslide decal sheets, 12 paint racks and organisers, 2 brush sets, glue cleaner, magnetic
-  # sheet, magnifying lamp and glasses, camouflage nets, resin skulls, silicone moulds, base
-  # adapters, an air compressor, a paint shaker.
-  #
-  # THE BROAD `Green Stuff World` TAG STAYS OUT -- it is the parent department and contains the
-  # paints. KNOWN RESIDUE, left undecided deliberately: three `Refillable paint pen` / `Refillable
-  # Marker` products. `ret-goblingaming.yaml` maps `Paint Marker` to `paint` because a marker
-  # deposits colour, but these are EMPTY refillable barrels, which is the same colourless boundary
-  # `categories.yaml` calls its thinnest.
-  # A VARNISH IS PAINT with role `varnish` on any shelf (categories.yaml, since 2026-09-02); three
-  # GSW varnishes sat under `Supplies` and were review rows against the paint archive.
+  # A varnish is paint with role `varnish` on any shelf (categories.yaml). Three of Green Stuff World's stand under
+  # `Supplies` (2026-09-02).
   - category: paint
     role: varnish
     nameMatches: '\bVARNISH\b'
@@ -132,32 +106,21 @@ clauses:
     note: >-
       2 rows, GSW's Maxx Darth super-black paint in 17 and 60 ml, tagged `Supplies` by the store
       and published by the paint archive; the last two of the 81 archive-versus-shelf rows
+  # Green Stuff World's supplies. The names of all 56 products were read: basing sets, decal sheets, paint racks,
+  # brushes, glue cleaner, lamps, moulds. `warhub measure` is no test here, because other evidence decides only this
+  # maker's paints. The wide `Green Stuff World` tag stays out, because it holds the paints too. Three refillable pens
+  # and markers stay undecided on purpose, because they are sold empty.
   - category: hobby-auxiliary
     hintContainsAny:
       tags: ['Green Stuff World Supplies', 'Green Stuff World Other']
     note: >-
       47 rows, no control, full name read. Runs after the `Green Stuff World Paints` clause above.
-      Deciding these also settles 47 game systems for free: `hobby-auxiliary` is in
-      `_NO_GAME_SYSTEM_CATEGORIES`, so they become `not-applicable` rather than `unknown`.
+      A hobby supply is for no game, so their game becomes `not-applicable` rather than `unknown`.
 
-  # ---------------------------------------------------------------------------------------------
-  # NO gameSystem CLAUSES, and it is worth saying why rather than leaving a gap. This store's game
-  # tags are excellent -- `Victory at Sea` 94/94, `Old World` 396/396, `Konflikt` 53/53,
-  # `Warhammer Lord of the Rings` 137/137 -- and they would decide NOTHING, because every product
-  # they reach already carries a system from its own manufacturer. The 421 tistaminis products
-  # that lack one sit under `Reaper Miniatures`, `Green Stuff World`, `Black Library` and `Amazon`,
-  # where the tag names a brand or a sales channel and no game at all.
-  #
-  # Its faction and period tags are genuinely contaminated and stay out: `Hail Caesar` grades
-  # 284/363 (51 bolt-action, 26 epic-hail-caesar), `Space Marines` 77 warhammer-40k against 15
-  # horus-heresy, and `Kill Team` would contradict 54 independently-stated values rather than fill
-  # a hole.
-
-  # WHICH GAME, from the tags that name one or an army of one. Graded 2026-12-23 against products
-  # whose game another rung had decided: 1,231 of 1,233 agree. Not here: `Titanicus` (Legions
-  # Imperialis stands on it), `Space Marines` (the Horus Heresy's too), `Malifaux` (two of its 109 are
-  # The Other Side's), and the army names two games share (`Dwarves`, `Orcs and Goblins`, `Wood
-  # Elves`).
+  # Which game, from the tags that name one or an army of one: 1,231 of 1,233 products agree (2026-12-23). Left out
+  # are `Titanicus` (Legions Imperialis stands on it), `Space Marines` (the Horus Heresy's too), `Malifaux` (two of
+  # its 109 are The Other Side's), `Hail Caesar` (only 284 of 363), `Kill Team` (against what others state for 54
+  # products), and the army names two games share (`Dwarves`, `Orcs and Goblins`, `Wood Elves`).
   - gameSystems: [bolt-action]
     hintContainsAny:
       tags: ['Bolt Action']

@@ -8,36 +8,22 @@ scope:
   # Every visitor's page has a token for the list of documents, and it changes, so each run reads this page
   # first. The token is no secret: the list is the same without cookie and session.
   resourcesPath: /resources/
-  # Asset visibility is country-scoped and the slices genuinely differ (totals 5,109-5,927 across
-  # the 43 ids). 220 = United Kingdom, the reference slice: it carries the InsertDelete register
-  # (the flagship file) and both paint barcode sheets. 156/157/164 add the US/CA/RoW-only price
-  # files and the regional Trade Direct Range variants. NOTE the id must be NUMERIC -- passing the
-  # country NAME returns total_items:0 with HTTP 200, which is what made a previous probe conclude
-  # the endpoint was behind a login (docs/research/2026-07-22-gw-trade-barcode-retrieval.md SS1).
+  # Each country shows other files. 220 is the United Kingdom, which has the InsertDelete register and both sheets of
+  # paint barcodes. 156, 157 and 164 add the price files and Trade Direct ranges that only the US, Canada and the rest
+  # of the world have. The id must be a number: a country's name gives an empty list with HTTP 200.
   countries: [220, 156, 157, 164]
   # Every spreadsheet in the list is read and judged by the columns of its sheets
-  # (src/Acquire/GamesWorkshop/SheetKind.cs), never by its name or title: GW's names drift
-  # (`InsertDelete` became `Insert_Delete_`, the China slice re-uploads English files under
-  # Chinese titles), and a list of names once missed each change without a sound. What a run made of each file
-  # and sheet is in data/evidence/products/mfr-gw-trade/inventory.yaml, with the header of every sheet that
-  # nothing reads (the planograms, the packaging list).
-  #
-  # What of those files is published: retail prices only -- UK RRP to priceGbp, EU RRP to priceEur,
-  # AUD / NZD / CHF / CNY retail (the China Order Form's `RRP` included) to the `rrp` hint -- and no
-  # dealer or wholesale price in any field, hint or snapshot column; rows dated after the run wait
-  # for a later run; and an undated code no other GW source attests (the T150 planogram's hidden
-  # `Retail` sheet, the packaging list) is not published until a dated GW row or the storefront
-  # attests it.
-  #
-  # The China Order Form (weekly) is still the richest file -- barcode + SS Code + a 202-entry
-  # `Category (ENG)` taxonomy captured as the `tradeCategory` hint.
+  # (src/Acquire/GamesWorkshop/SheetKind.cs), because GW changes names and titles.
+  # data/evidence/products/mfr-gw-trade/inventory.yaml says what a run made of each. Only retail prices are published,
+  # and no dealer or wholesale price in any field, hint or snapshot column. Rows dated after the run wait for a later
+  # run. A code without a date waits until a dated GW row or the storefront has it.
+
 # Its reader takes no budget: every workbook has to be read, or the rows of the others would look withdrawn.
 schedule: {group: G, weeklyOnly: true}
 politeness:
-  # 8s between requests. GW's edge 429s under sustained load AND -- the reason this is so low --
-  # answers the list of documents with an empty page and HTTP 200 instead of a 429, which would cut the list
-  # short without a sound. A run that sees such a page ends as throttled and changes nothing, but the
-  # cheapest fix is simply not to provoke it. Measured safe at this spacing over 258 requests.
+  # 8 seconds between requests. When asked too much, GW answers with 429, and for the list of documents with an empty
+  # page and HTTP 200, which would cut the list short. A run that sees such a page ends as throttled and changes
+  # nothing. This pace was safe over 258 requests.
   rps: 0.125
   # Workbooks run to ~500KB and the host is slow under load; 30s (the client default) is tight.
   timeoutSeconds: 60
@@ -48,11 +34,9 @@ contract:
   minCount: 4000
   maxDropPct: 30
   requiredFieldRates:
-    # Every observation read from a row is gated on BOTH a product code and a GS1-prefix-valid
-    # barcode -- rows missing either are skipped before emission, never emitted with a null. These
-    # are therefore 1.0 by construction, and a drop below it means the sheet schema changed. The
-    # records minted for retired codes (`lineageDerived`) may lack a barcode, because the register
-    # does not always give the old one; they do not count in these rates.
+    # A row without a code or without a valid barcode is skipped when it is read, so these are 1.0 by construction,
+    # and a lower rate means that the sheets have changed. The records made for retired codes (`lineageDerived`) may
+    # lack a barcode, and they do not count in these rates.
     name: 1.0
     sku: 1.0
     ean: 1.0

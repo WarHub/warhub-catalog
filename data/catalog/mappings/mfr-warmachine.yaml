@@ -1,31 +1,13 @@
-# Empty on purpose, and measured so rather than left unexamined.
-#
-# A gameSystem line reads the shop's product type. warmachine.gg's product types name a FORMAT and
-# no game -- all 609 products of 2026-08-12 are: Miniatures 347, Paint 222, Digital Download 14,
-# Roleplaying Game 13, Free Resource 9, Wargame 2, Product 1, empty 1. Not one of those values names
-# a game system, so every entry would be a guess.
-#
-# The shop's `vendor` does name the game, and taxonomy/category-rules/mfr-warmachine.yaml reads it.
-# Faction would be worth having one day -- warmachine.gg tags army/faction on products -- but
-# taxonomy/factions.yaml has to carry those slugs first.
+# Empty on purpose. A gameSystem line reads the shop's product type, and warmachine.gg's types name a format and no
+# game: 347 of the 609 products are Miniatures, 222 Paint, 14 Digital Download, 13 Roleplaying Game (2026-08-12). The
+# shop's `vendor` names the game, and taxonomy/category-rules/mfr-warmachine.yaml reads it.
+# The shop also tags army and faction. Before those can go here, taxonomy/factions.yaml has to have the slugs.
 gameSystem: {}
 faction: {}
-# `category`, unlike the two above, IS answerable from the product type -- that is what
-# its vocabulary is FOR. A value mapped here counts as the maker's own word, before every rule
-# table. Only the paint answer is given here; the other types are read by
+# A value mapped here counts as the maker's own word, before every rule table. The other product types are read by
 # taxonomy/category-rules/mfr-warmachine.yaml.
-#
-# All 222 rows under product_type "Paint" are the P3 range: 110 single pots (sku SFP3-*-S), 110
-# case packs of ONE colour (sku SFP3-*, titled "(Pack of 6)"), and 2 rows for the Starter Set
-# Dropper Bottle (both sku SFP3-N128, two store handles resolving to one product).
-#
-# `paint` is right for the first 220: a 6-pack of one colour is a packaging unit, not an
-# assortment, and `paint-set` means a boxed MULTI-COLOUR set (taxonomy/categories.yaml), so it
-# would be wrong. The single/case distinction is carried by sku and name.
-#
-# The 2 starter-set rows ARE a 10-colour assortment and would ideally be `paint-set`. They are
-# knowingly called `paint` here, because the product type is the only thing a mapping can go by
-# and the store gives all 222 rows the same one -- a single product is put right in
-# overrides.yaml. The imprecision is 1 product out of 221.
+# The 222 `Paint` rows are the P3 range: 110 single pots, 110 cases of six pots of one colour, which are a packaging
+# unit and no set, and 2 rows of the Starter Set Dropper Bottle (SFP3-N128). That set has 10 colours and would be a
+# `paint-set`, but the shop gives it the same type. A single product is put right in overrides.yaml.
 category:
   Paint: paint

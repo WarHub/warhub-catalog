@@ -30,12 +30,9 @@ reason: >-
   or an equal on every one of the 2,675.
 
 clauses:
-  # --- TERRAIN FIRST. `> Unit Type` co-occurs with almost everything, so the scenery sections
-  # must be read before it or they are never reached. Graded against ret-goblingaming and
-  # ret-tistaminis only: 54 terrain / 15 miniatures / 1 hobby-auxiliary over 70 -- and 8 of those
-  # 15 read as terrain by name (`Battlezone: Fronteris`, `Sacristan Forgeshrine`, `Bone-tithe
-  # Nexus`, `Realmshaper Engine`, `Bossrokk Tower`). This is the contested boundary the
-  # games-workshop.yaml terrain block also runs into, not a fault in the shelf.
+  # Terrain comes first, because `> Unit Type` stands beside almost everything. Of 70 products that ret-goblingaming
+  # or ret-tistaminis files, 54 are terrain and 15 miniatures, and 8 of those 15 are scenery by name (`Bone-tithe
+  # Nexus`, `Realmshaper Engine`).
   - category: terrain
     hintContainsAny:
       hierarchy.lvl1: ['Warhammer 40,000 > Terrain', 'Age of Sigmar > Scenery',
@@ -44,9 +41,7 @@ clauses:
       74 rows, 4 undecided. The `™` is literal in GW's data and the value will not match without
       it.
 
-  # --- MODELS. `> Unit Type` and `> Force Organisation` are how GW files a kit, and this pairing
-  # is already one of the two controls the games-workshop.yaml header grades its code ladder
-  # against.
+  # Models. `> Unit Type` and `> Force Organisation` are how GW files a kit.
   - category: miniatures
     hintContainsAny:
       hierarchy.lvl1: ['Warhammer 40,000 > Unit Type', 'Age of Sigmar > Unit Type',
@@ -54,14 +49,12 @@ clauses:
                        'The Old World > Unit Type', 'The Horus Heresy > Force Organisation']
     note: 2,574 rows, 46 undecided
 
-  # NOT MAPPED TO `book`, and it is worth saying why since the value looks made for it.
-  # `Age of Sigmar > Game Rules` (17 rows) grades `miniatures` on ALL 17 against the independent
-  # control, and `The Horus Heresy > Rules & Army Books` (1 row) grades `game-accessory`. GW files
-  # boxed sets under Game Rules. A shelf named for rules that holds armies decides nothing here.
+  # No section is read as `book`, though two look made for it. All 17 rows of `Age of Sigmar > Game Rules` are
+  # miniatures, because GW files boxed sets there, and the one row of `The Horus Heresy > Rules & Army Books` is a
+  # game accessory.
 
-  # ===========================================================================================
-  # WHICH GAME. `gameSystems` accumulates every matching clause of the winning source, which is
-  # exactly what a store shelving one product under two games needs.
+  # Which game. A product gets the game of every clause it matches, because this store shelves one product under two
+  # games.
   - gameSystems: [warhammer-40k]
     hintContainsAny:
       hierarchy.lvl1: ['Warhammer 40,000 > Unit Type', 'Warhammer 40,000 > Xenos Armies',
@@ -100,9 +93,8 @@ clauses:
       hierarchy.lvl1: ['The Old World > Armies of the Old World', 'The Old World > Unit Type',
                        'The Old World > Scenery']
 
-  # `Other Games` IS GW'S OWN CATCH-ALL SHELF, and each of these names the game it is hiding. This
-  # is where 167 of the refinements come from: a product currently sitting on `other-games` --
-  # which `game-systems.yaml` declares `catchAll: true` -- is replaced by the specific slug.
+  # `Other Games` is GW's own catch-all shelf, and each of these sections names the game. It replaces `other-games`,
+  # which game-systems.yaml declares `catchAll: true`.
   - gameSystems: [necromunda]
     hintContainsAny: {hierarchy.lvl1: ['Other Games > Necromunda']}
   - gameSystems: [legions-imperialis]
@@ -122,14 +114,6 @@ clauses:
       The warbands and beasts sold for Warcry, each of which also fights in Age of Sigmar and keeps that game
       beside this one.
 
-  # ONE SHELF IS DELIBERATELY NOT MAPPED, and the refusal is about what a list would assert.
-  #
-  # `Other Games > Kill Team` (62 rows): it would extend 34 products from `[warhammer-40k]` to
-  # `[kill-team, warhammer-40k]`, and those products are `Primaris Redemptor Dreadnought`,
-  # `Helbrute`, `Foetid Bloat-drone` -- 40,000 kits GW cross-shelves because Kill Team players buy
-  # them. That is "playable in", not "belongs to", and it is the same distinction the accessories
-  # shelves failed at for Mantic and Warlord. The 78 `overrides.yaml` entries exist precisely to
-  # say `kill-team` AND NOT `warhammer-40k`; this shelf would quietly re-add the 40,000 those
-  # decisions removed. The 6 genuine refinements it would make (`Killzone: Gallowdark`,
-  # `Kill Team: Deathwatch`) are already claimed by the `\bKILL[ -]?TEAM\b` name clause in
-  # games-workshop.yaml.
+  # `Other Games > Kill Team` (62 rows) is left out: 34 of them are Warhammer 40,000 kits such as `Primaris Redemptor
+  # Dreadnought` and `Helbrute`, which GW shelves there because Kill Team players buy them. What belongs to Kill Team
+  # is read by its name in games-workshop.yaml.
