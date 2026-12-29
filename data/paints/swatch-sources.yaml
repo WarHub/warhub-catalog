@@ -4078,6 +4078,15 @@ giardini:
         G1098, G1009, G1019, G1029, G1039, G1049, G1059, G1069, G1079, G1089, G1099, G1010, G1020, G1030, G1040, G1050,
         G1060, G1070, G1080, G1090, G1100]
       sample: { x0: 0.1, y0: 0.15, x1: 0.6, y1: 0.6 }
+    # Edges of leather that are painted with the metals, over black: a piece of each where the edge runs level.
+    - id: metal-gloss
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0691/6866/0795/products/metal_gloss.jpg
+      set: Metal Gloss
+      showsSheen: true
+      grid: { cellWidth: 60, cellHeight: 30 }
+      places: { MXE3804IR-B125-BRONME: { x: 1350, y: 650 }, MXE3804IR-B125-GOLDME: { x: 1170, y: 676 }, MXE3804IR-B125-GREEME: { x: 1003, y: 710 }, MXE3804IR-B125-BLUEME: { x: 905, y: 768 }, MXE3804IR-B125-VIOLME: { x: 740, y: 880 }, MXE3804IR-B125-SILVME: { x: 520, y: 1101 } }
+      sample: { x0: 0, y0: 0, x1: 1, y1: 1 }
 fiebings:
   # Leather that was dyed with each colour, on the charts of the site's Color Guide. The places are those of the names below them. The
   # chart calls Low VOC Show Brown "Show Tan" and English Bridle "Engish Brown". The antique finishes and stains show the leather below.
