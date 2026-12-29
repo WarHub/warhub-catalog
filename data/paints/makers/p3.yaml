@@ -8,9 +8,16 @@ arcturus: P3
 finish: Matte
 ranges:
   P3 Paints: {type: Standard, volumeMl: 18, container: dropper}
-  # Closed with 92 paints: overrides.yaml, under `retract:`, says how we know. Since December 2026 the list also has the 64
-  # paints and ten sprays of Steamforged's second wave of P3 Paints here. Steamforged ships them in 2027 at the earliest
-  # (https://gamefound.com/en/projects/steamforged-games/p3-paints-wave-two/updates/26), and its shop will name them then.
+  # Closed with the 92 paints that Privateer Press sold. Its line sheet of April 2022 prints them all, each with its number
+  # (home.privateerpress.com/wp-content/uploads/2022/05/P3-Paint-Line-Web_2022_v2.pdf), and until 2025 the list had the same 92.
+  # What the list has gained since are paints that Privateer Press announced in 2019 and never sold, and the 64 paints and ten
+  # sprays of the second wave of P3 Paints. Steamforged ships these in 2027 at the earliest, and its shop will name them then
+  # (https://gamefound.com/en/projects/steamforged-games/p3-paints-wave-two/updates/26).
+  # Two sheets that Privateer Press has taken from its site are kept in data/paints/charts/ for a reader; no program uses them:
+  # - P3-Paint-Reference-Sheet_2013.pdf, when the range had 72 paints
+  #   https://web.archive.org/web/20130821154240id_/http://privateerpress.com/files/Formula%20P3%20Paint%20Reference%20Sheet.pdf
+  # - P3-Announced-Paints_2019-11.jpg, the paints announced in 2019
+  #   https://web.archive.org/web/20250827220711id_/https://home.privateerpress.com/wp-content/uploads/2019/11/paints.jpg
   Privateer Press Formula P3: {type: Standard, volumeMl: 18, container: pot, isClosed: true}
   Privateer Press Formula P3 Wash: {type: Wash, volumeMl: 18, container: pot, isClosed: true}
   Privateer Press Formula P3 Spray: {type: Spray, role: primer, isClosed: true}

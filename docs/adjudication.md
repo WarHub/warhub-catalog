@@ -239,7 +239,7 @@ Chameleon Orange does. The same two places take `opacity`, where the maker state
 
 In the diff, a paint appears that is an old one under another name. Before that is merged, write under
 `aliases` the new spelling and the old one, each as range, name, code and colour. They then stay one paint,
-with its id and history.
+with its id and history. Once that is on `main`, the brand's file has the new name and the entry is done: delete it.
 
 A name that is corrected in a maker's list (`data/paints/lists/`) needs the same. Until then the paint of that code keeps
 the name it has, and the brand's file in `data/paints/harvest/` says so under `candidates`.
@@ -302,7 +302,7 @@ paints, the evidence is wrong: correct that.
 
 `warhub paints` stops here too. A release gets another key when its size becomes known, or when it moves to
 another range or brand. If the evidence shows which release the paint is now, name it in `adopt`; the paint
-keeps its id. If the release has become part of another one, write `release:<old key>` under `retract`. Every
+keeps its id, and its record keeps the release, so delete the entry once that is on `main`. If the release has become part of another one, write `release:<old key>` under `retract`. Every
 barcode it had must be on another paint.
 
 ### An entry names no paint, or two entries name one
