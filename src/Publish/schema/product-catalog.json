@@ -87,7 +87,13 @@
         "lastListed": { "type": "string", "format": "date", "description": "The last day on which someone is known to have sold it. Left out while a shop has it." },
         "withdrawnDate": { "type": "string", "format": "date", "description": "The day the maker withdrew it, as the maker states it." },
         "availability": { "type": "string" },
-        "quantity": { "type": "integer", "minimum": 1 },
+        "quantity": { "type": "integer", "minimum": 1, "description": "How many of the thing are sold together: 6 for a carton of six pots. The models in a box are counted in `models`." },
+        "models": { "type": "integer", "minimum": 1, "description": "How many miniatures the box holds, where its maker states it. Left out where the maker does not, or not clearly." },
+        "materials": {
+          "type": "array", "items": { "enum": ["plastic", "resin", "metal", "mdf"] }, "minItems": 1,
+          "description": "What the miniatures or the terrain are made of, where the maker states it. Plastic of every kind is one, and so are the metals. A box can hold a second material that the maker does not mention."
+        },
+        "scale": { "type": "string", "pattern": "^([0-9]+mm|1:[0-9]+)$", "description": "The scale that the maker states: the height of a man (`28mm`), or a ratio (`1:72`)." },
         "volumeMl": { "type": "integer", "minimum": 1 },
         "weightG": {
           "type": "integer",

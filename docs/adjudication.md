@@ -139,7 +139,8 @@ the source cannot be mended.
 Mend the table instead of the products:
 
 - what a shop's shelf or type means: `data/catalog/taxonomy/category-rules/<source>.yaml` for categories and
-  roles, `data/catalog/mappings/<source>.yaml` for games and armies
+  roles, `data/catalog/mappings/<source>.yaml` for games and armies,
+  materials and scales
 - what a maker's codes and names mean: `data/catalog/taxonomy/category-rules/<maker>.yaml`
 - the armies of Games Workshop:
   [data/catalog/taxonomy/armies/games-workshop.yaml](../data/catalog/taxonomy/armies/games-workshop.yaml)

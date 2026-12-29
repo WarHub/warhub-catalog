@@ -8,6 +8,8 @@ public class WooTests
 {
     private static CancellationToken Stop => TestContext.Current.CancellationToken;
 
+    private static readonly Source Shop = Yaml.Parse<Source>("{id: shop, kind: manufacturer, strategy: s, scope: {manufacturer: acme}}", "f");
+
     private static WooProduct Product(string json) => JsonSerializer.Deserialize<WooProduct>(json, Json.Site)!;
 
     [Fact]
@@ -15,14 +17,14 @@ public class WooTests
     {
         var product = Product("""
             {"id":15,"name":"Tank &#8211; big\u00a0","permalink":"https://shop.test/tank/","sku":"T1","global_unique_id":"501-2","is_in_stock":false,"images":[{"src":"/1.jpg"}],
-             "prices":{"price":"4999","regular_price":"5999","currency_minor_unit":2},"categories":[{"slug":"tanks"},{"slug":"army"}]}
+             "prices":{"price":"4999","regular_price":"5999","currency_minor_unit":2},"categories":[{"slug":"tanks"},{"slug":"army"}],"short_description":"<p>One resin tank.</p>","description":"<p>A story.</p>"}
             """);
         var mapping = new Mapping { GameSystem = new Map<string> { ["tanks"] = "war" }, Faction = new Map<string> { ["tanks"] = "blue", ["army"] = "red" } };
         var pages = new Woo.Pages { Gtin = new Map<string> { ["15"] = "9" }, Gone = new Map<string> { ["15"] = "410" } };
-        var row = Woo.ToRow(product, "acme", pages, new("Acme", Currency.Eur), mapping);
+        var row = Woo.ToRow(product, "acme", pages, new("Acme", Currency.Eur), mapping, Shop);
         Assert.Equal(("15", "Tank – big\u00a0", "https://shop.test/tank/", "acme", "T1", "5012"), (row.Id, row.Name, row.Url, row.Manufacturer, row.Sku, row.Ean));
         Assert.Equal((new Prices(Eur: 59.99m), "/1.jpg", "out_of_stock"), (row.Prices, row.ImageUrl, row.Availability));
-        Assert.Equal("""{"categories":["army","tanks"],"faction":"red","gameSystem":"war","pageGone":"410"}""", JsonSerializer.Serialize(row.Hints, Json.Strict));
+        Assert.Equal("""{"boxText":["One resin tank."],"categories":["army","tanks"],"faction":"red","gameSystem":"war","pageGone":"410"}""", JsonSerializer.Serialize(row.Hints, Json.Strict));
     }
 
     [Theory]
@@ -32,7 +34,7 @@ public class WooTests
     [InlineData("Set TA 36 Casualties", "Set TA 36 Casualties", "77")]
     public void A_number_at_the_start_of_the_name_is_the_code_if_a_name_is_left(string printed, string name, string sku)
     {
-        var row = Woo.ToRow(new() { Id = 1, Name = printed, Sku = "77" }, "acme", new(), new("Acme", Currency.Gbp) { SkuInName = "[A-Z]{2} [0-9]+" }, new());
+        var row = Woo.ToRow(new() { Id = 1, Name = printed, Sku = "77" }, "acme", new(), new("Acme", Currency.Gbp) { SkuInName = "[A-Z]{2} [0-9]+" }, new(), Shop);
         Assert.Equal((name, sku), (row.Name, row.Sku));
     }
 

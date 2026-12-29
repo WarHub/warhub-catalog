@@ -42,6 +42,12 @@ public sealed record Product
     public Role? Role { get; init; }
     public string? Packaging { get; init; }
     public int? Quantity { get; init; }
+    /// <summary>How many models are in it, as the maker states it.</summary>
+    public int? Models { get; init; }
+    /// <summary>What they are made of, as far as the maker states it.</summary>
+    public IReadOnlyList<Material> Materials { get; init; } = [];
+    /// <summary><c>28mm</c> or <c>1:72</c>, as the maker states it.</summary>
+    public string? Scale { get; init; }
     public int? VolumeMl { get; init; }
     public int? WeightG { get; init; }
     public required Status Status { get; init; }

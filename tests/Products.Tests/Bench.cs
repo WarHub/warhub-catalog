@@ -17,6 +17,7 @@ internal sealed class Bench
     public string[] Tables { get; init; } = [];
     public string Lexicon { get; init; } = "[]";
     public ArmiesFile? Armies { get; init; }
+    public Mapping Words { get; init; } = new();
     public Paint[] Paints { get; init; } = [];
     public string Overrides { get; init; } = "{}";
     public List<Listing> Rows { get; init; } = [];
@@ -35,6 +36,7 @@ internal sealed class Bench
         Languages = Read<LanguagesFile>("languages: [{slug: en, label: English, words: [English, ENG]}, {slug: de, label: German, words: [German, Deutsch, DEU]}]").Languages.ToDictionary(language => language.Slug, StringComparer.Ordinal),
         Words = new() { SchemaVersion = 1, Categories = [], Roles = [], Packaging = Read<Word[]>("[{slug: single, label: Single, status: frozen, definition: x}, {slug: old-box, label: Box, status: frozen, mapsTo: set, definition: x}, {slug: box, label: Box, status: frozen, definition: x}]") },
         Lexicon = new("", Read<LexiconEntry[]>(Lexicon)),
+        Mappings = new Dictionary<string, Mapping>(StringComparer.Ordinal) { ["maker"] = Words },
         Tables = Tables.Select(table => Read<RuleTable>($"reason: x\n{table}")).ToDictionary(table => table.About, StringComparer.Ordinal),
         Armies = Armies is null ? new Dictionary<string, ArmiesFile>(StringComparer.Ordinal) : new Dictionary<string, ArmiesFile>(StringComparer.Ordinal) { ["iron"] = Armies },
     };

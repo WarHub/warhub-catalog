@@ -89,4 +89,7 @@ public class TextTests
 
     [Fact]
     public void Headings_and_cells_are_lines_and_other_tags_part_no_word() => Assert.Equal(["", "Size", "", "17 ml", ""], Html.Lines("<h2>Size</h2><td><b>1</b>7 ml</td>"));
+
+    [Fact]
+    public void A_line_break_can_be_written_as_a_closing_tag() => Assert.Equal(["a", "b"], Html.Lines("a</br>b"));
 }

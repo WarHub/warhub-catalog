@@ -43,17 +43,25 @@ public static class GwSearch
             if (answer.NbHits > 1000) counts["slices_over_pagination_cap"]++;
         }
         var mapping = run.Data.Taxonomy.MappingOf(run.Source.Id);
-        var rows = hits.Where(hit => !string.IsNullOrWhiteSpace(hit.Name)).Select(hit => ToRow(hit, maker, mapping)).ToList();
+        var rows = hits.Where(hit => !string.IsNullOrWhiteSpace(hit.Name)).Select(hit => ToRow(hit, maker, mapping, run.Source)).ToList();
         counts["products_seen"] = hits.DistinctBy(hit => hit.ObjectId, StringComparer.Ordinal).Count();
         counts["skipped_missing_name"] = hits.Count - rows.Count;
         return new(rows, Full: counts["slices_over_pagination_cap"] == 0) { Counts = counts };
     }
 
-    public static Row ToRow(GwHit hit, string maker, Mapping mapping)
+    public static Row ToRow(GwHit hit, string maker, Mapping mapping, Source source)
     {
         var levels = new[] { "lvl0", "lvl1", "lvl2", "lvl3" }.Where(level => hit.Shelves?.GetValueOrDefault(level) is { Count: > 0 })
             .ToDictionary(level => level, level => hit.Shelves![level].Order(StringComparer.Ordinal).ToArray(), StringComparer.Ordinal);
         var game = hit.Shelves?.GetValueOrDefault("lvl0") is [var first, ..] ? first : "";
+        var hints = new Hints
+        {
+            // Every shelf, word for word: which army they make it is decided from the evidence, for a product may be on every chapter's.
+            ["gameSystem"] = mapping.GameSystem.GetValueOrDefault(game),
+            ["hierarchy"] = levels.Count > 0 ? Hint.Of(levels) : default,
+            ["material"] = hit.Material?.ToArray(),
+        };
+        BoxText.AddTo(hints, source, maker, hit.Description);
         return new(hit.ObjectId, hit.Name!)
         {
             Url = string.IsNullOrEmpty(hit.Slug) ? null : $"{Shop}/en-GB/shop/{hit.Slug}",
@@ -62,8 +70,7 @@ public static class GwSearch
             ImageUrl = hit.Images is [{ Length: > 0 } picture, ..] ? Shop + picture : null,
             Availability = Row.Stock(hit.IsInStock),
             Prices = new(Gbp: hit.Price),
-            // Every shelf, word for word: which army they make it is decided from the evidence, for a product may be on every chapter's.
-            Hints = new() { ["gameSystem"] = mapping.GameSystem.GetValueOrDefault(game), ["hierarchy"] = levels.Count > 0 ? Hint.Of(levels) : default },
+            Hints = hints,
         };
     }
 
@@ -88,6 +95,9 @@ public sealed record GwHit
     public decimal? Price { get; init; }
     public bool? IsInStock { get; init; }
     public IReadOnlyList<string>? Images { get; init; }
+    public string? Description { get; init; }
+    /// <summary>"Plastic", "15+ Resin".</summary>
+    public IReadOnlyList<string>? Material { get; init; }
     /// <summary>By level, the shelves it is on: "Warhammer 40,000 &gt; Space Marines" is one of the second level.</summary>
     [JsonPropertyName("GameSystemsRoot")]
     public IReadOnlyDictionary<string, IReadOnlyList<string>>? Shelves { get; init; }

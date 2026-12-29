@@ -48,6 +48,9 @@ public sealed record PublishedProduct
     public string? Range { get; init; }
     public string? Language { get; init; }
     public string? VariantOf { get; init; }
+    public int? Models { get; init; }
+    public IReadOnlyList<Material> Materials { get; init; } = [];
+    public string? Scale { get; init; }
 }
 
 public sealed record PublishedPaint
