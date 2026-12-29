@@ -21,6 +21,9 @@
 #   pictures at addresses that begin so are read. With `gradientStops` it is for the paints whose hue shifts, and
 #   stands before a chart that reads the others of the set: so many hues are read across, down or from corner to
 #   corner, whichever way they change most. Set it only where the part shows them side by side, in an order.
+#   the paint's {name}, {Name} (its words with their capitals, joined by hyphens) or {code}, and the part of
+#   it that shows the colour. `spellings` has the names, or whole addresses, that the site writes otherwise.
+#   With `urlPrefix` only pictures at addresses that begin so are read.
 # - type: pdf-cells -- a PDF drawn as a table of cells: the chip's size in points, and the label is
 #   what is printed to its left. `barePrefix` names the pages that print bare numbers,
 #   and `badge` the colour of the NEW badge that covers a corner of some chips.
@@ -6375,3 +6378,250 @@ gallery-glass:
       maxSpread: 90
       rejectBackdrop: false
       regions: [{ x0: 0.25, y0: 0.3, x1: 0.75, y1: 0.7 }]
+gravity-colors:
+  # The bottles are photographed in a light that greys and shifts them, so they are not read. The second picture of a paint is its label,
+  # with a band that the maker drew in the paint's colour: even for a solid one, getting darker downwards for a metal, of which the
+  # middle is read. That is a colour, but no sheen. Of the paints that go over an undercoat of their own it is the basecoat's label.
+  rps: 0.5
+  charts:
+    - id: solid-labels
+      type: item-image
+      set: Solid Colors
+      urlTemplate: 'https://gravity-colors.com/wp-content/uploads/2026/02/{code}-{Name}.jpg'
+      region: { x0: 0.01, y0: 0.02, x1: 0.055, y1: 0.13 }
+      rejectBackdrop: false
+      skipCodes: [GC-1494, GC-117, GC-1470]
+      spellings:
+        "60’s & 70’s Gulf Blue": https://gravity-colors.com/wp-content/uploads/2026/02/gc108.jpg
+        AMG Zakspeed ProMarkt Yellow: AMG-Zakspeed-Promarkt-Yellow
+        BMW M Style Red: BMW-M-Style-red
+        BMW Turner Motorsports Dark Blue: BMW-Turner-Motorsport-Dark-Blue
+        "BRP/Ferrari Pistachio Green": BRP-Ferrari-Pistachio-Green-
+        Bugatti Tank Marine Blue: Bugatti-Dark-Blue
+        Bugatti Tank Sky Blue: Bugatti-Light-Blue-
+        Chevrolet Cascade Green: https://gravity-colors.com/wp-content/uploads/2026/02/GC-1494.jpg
+        Chevrolet Larckspur Blue: Chevrolet-Lackspur-Blue
+        Chrysler Green Go: Green-Go
+        Chrysler Panther Pink: Panther-Pink
+        Chrysler Top Banana: Top-Banana-Yellow
+        Citroën C3 WRC Bright Red: Citroen-C3-Bright-Red
+        Citroën RB Blue Sapphire: https://gravity-colors.com/wp-content/uploads/2026/02/gc105.jpg
+        Citroën Rouge Vallelunga: https://gravity-colors.com/wp-content/uploads/2026/02/gc104.jpg
+        Corvette C7.R Racing Yell-O: Corvette-C7R-Racing-Yell-O
+        Datsun Cherry Red: Nissan-Cherry-Red
+        Dodge E5 Bright Red: Dodge-B5-Bright-Red
+        Dodge Stinger Yellow: Dodge-Stinger-Yellow-1
+        Evangelion Racing Purple: Evangelion-Racing-Team-Purple
+        FedEx Orange: FedEx-Orange-min
+        FedEx Purple: FedEx-Purple-min
+        FedEx White: FedEx-White-min
+        Ferrari Giallo Modena: Giallo-Modena
+        Ferrari Rosso Corsa: Rosso-Corsa
+        Ferrari Rosso Formule 1: Ferrari-Rosso-Formule1
+        Ferrari Rosso Scuderia: https://gravity-colors.com/wp-content/uploads/2026/02/gc_114.jpg
+        Fiat Grigio Abarth: Fiat-Grigio-Cenere
+        Flaken Blue: Falken-Blue
+        Ford Candy Apple Red: Candy-Apple-Red
+        Gulf Orange: Orange-Gulf
+        Herbie Volkswagen Perlweiss: VW-Perlweiss
+        Honda Estrella Galicia Blue: Honda-Estrella-Galicia-Blue-1
+        Honda Grand Prix Red: https://gravity-colors.com/wp-content/uploads/2026/02/GC-1277c-Honda-Grand-Prix-Red.jpg
+        Honda NR Red: https://gravity-colors.com/wp-content/uploads/2026/02/GC-1435b-Honda-NR-Red.jpg
+        Honda Raybrig Blue Purple: Honda-Raybrig-Purple-Blue
+        Jag Emerald Green: Jaegermeister-Emerald-Green
+        Jag Orange: https://gravity-colors.com/wp-content/uploads/2026/02/gravity_bottle_jagermeister2.jpg
+        Kawasaki Lime Green: https://gravity-colors.com/wp-content/uploads/2026/02/gc116.jpg
+        "Lamborghini Celeste / Tiffany Blue": Lamborghini-Celeste-Blue
+        Land Rover Mid Welsh Grey: Land-Rover-Mid-Welsh-Gray
+        Leyton House Aquamarine Blue: Leyton-House-Turquoise
+        Lotus British Racing Green: https://gravity-colors.com/wp-content/uploads/2026/02/gc113.jpg
+        Marlboro Fluorescent Red: https://gravity-colors.com/wp-content/uploads/2026/02/gc1101.jpg
+        Mazda Charge Racing Team Green: Mazda-Charge-Green
+        McLaren Lark Pink: McLaren-Lark-Fluorescent-Reddish-Pink
+        Mercedes Benz China Blue: Mercedes-China-Blue
+        Mercedes Original Teile Blue: Merceces-Benz-Original-Teile-Blue
+        MG Diamond White: Diamond-White
+        MG Mineral Blue: Mg-Mineral-Blue
+        Mustang ModSpace Pale Blue: Mustang-ModSpace-Palid-Blue
+        National Fire Safety Lime Yellow: Dodge-Nat-Fire-Safety-Lime
+        Omaha Orange: Chevrolet-Omaha-Orange
+        Peugeot Blanc Banquise: Peugeot-Blanc-Banquise-1
+        Peugeot Bleu Santorin: Peugeot-Bleu-Santorin-1
+        Plymouth Scorch Red: Dodge-Scorch-Red
+        "Pontiac Carousel Red / Hugger Orange": Pontiac-Carousel-Red
+        Porsche Arctic Gray: Porsche-Artic-Gray
+        Porsche Carmine Red: Porsche-Carmin-Red
+        Porsche Fraise Strawberry: Porsche-Strawberry-Fraise
+        Porsche Riviera Blue: Porsche-Riviera-Blau
+        Porsche Ruby Stone Red: Porsche-Stern-Ruby
+        RB F1 Matte White: RB-Matte-White
+        RB F1 Matte Yellow: RB-Matte-Yellow
+        RB F1 Yellow: Yellow-For-RB-F1
+        Rosso Alfa Romeo: Rosso-Alfa
+        School Bus Yellow: Schoolbus-Yellow
+        Subaru 555 Blue: Subaru-Montecarlo-Blue
+        Toyota Lightning Yellow: Toyota-Lightning-Yellow-1
+        Tyrrell Blue: https://gravity-colors.com/wp-content/uploads/2026/02/gc115.jpg
+        Vaillant Green: https://gravity-colors.com/wp-content/uploads/2026/02/gc118.jpg
+        Volkswagen Apple Green: Volswagen-Apple-Green
+        Volkswagen Light Gray: Volswagen-Light-Gray
+        Volkswagen Pacific Blue: VW-Pacific-Blue
+        Volkswagen Sealing Wax Red: Volswagen-Sealing-Wax-Red
+        Volvo Cream Yellow: https://gravity-colors.com/wp-content/uploads/2026/02/GC-1470.jpg
+        Yamaha Tech 21 Dark Blue: Yamaha-Tech21-Dark-Blue
+        Yamaha Tech 21 Light Blue: Yamaha-Tech21-Light-Blue
+    - id: effect-labels
+      type: item-image
+      set: Effect Colors
+      urlTemplate: 'https://gravity-colors.com/wp-content/uploads/2026/02/{code}-{Name}.jpg'
+      region: { x0: 0.01, y0: 0.145, x1: 0.055, y1: 0.165 }
+      rejectBackdrop: false
+      skipCodes: [GC-201, GC-2105, GC-204, GC-207, GC-220, GC-206, GC-210, GC-214, GC-217, GC-211, GC-212, GC-227, GC-213, GC-209, GC-203, GC-205, GC-208]
+      spellings:
+        Alcoa Aluminium: https://gravity-colors.com/wp-content/uploads/2026/02/gc201.jpg
+        Alfa Romeo Misano Blu: Alfa-Romeo-Misano-Blu-1
+        Alfa Romeo Rosso Competizione: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2393b-Alfa-Romeo-Rosso-Competizione.jpg
+        AMG Graphit Gray Magno: AMG-Designo-Magno-Graphit
+        AMG Green Hell Magno: AMG-Hell-Magno-Green
+        AMG Selenit Grau: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2105-AMG-Selenit-Grau.jpg
+        AMG Solarbeam Yellow: https://gravity-colors.com/wp-content/uploads/2026/02/GC-275b-AMG-Solarbeam-Yellow.jpg
+        AMG Tabac Sonax Pearl Green: AMG-Tabac-Sonax-Metallic-Green
+        Aston Martin Almond Green: https://gravity-colors.com/wp-content/uploads/2026/02/gc_204.jpg
+        Aston Martin Lightning Silver: Aston-Lightning-Silver
+        Aston Martin Lime Essence: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2371b-Aston-Martin-Lime-Essence.jpg
+        "Audi / Porsche Nogaro Blue": Audi-Nogaro-Blau
+        BBS Gold: https://gravity-colors.com/wp-content/uploads/2026/02/gc207.jpg
+        Bentley EXP Speed 8 Green: Bentley-Exp-Speed-8-Green
+        BMW Donington Gray Metallic: BMW-Donnington-Gray-Metallic
+        BMW Protonic Blue: https://gravity-colors.com/wp-content/uploads/2026/02/GC-220-BMW-Protonic-Blue.jpg
+        BMW Sapphire Blue: BMW-Saphirblau-Metallic
+        Carbon Graffiti: https://gravity-colors.com/wp-content/uploads/2026/02/gc206.jpg
+        Chevrolet Accelerate Yellow: Chevrolet-Accelerate-Yellow-1
+        Chevrolet Burgundy Mist: Chevrolet-Burgundy
+        Chevrolet Donnybrooke Green: Chevrotet-Donnybrooke-Green
+        Chevrolet Honduras Maroon: Chevrotet-Honduras-Maroon
+        Chevrolet Marlboro Maroon: Chevrotet-Marlboro-Maroon
+        Chevrolet Pennant Blue: Chevrotet-Pennant-Blue
+        Chevrolet Riverside Gold: Chevrolet-Riverside-Gold-1
+        Chevrolet Sebring Orange: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2299b-Chevrolet-Sebring-Orange.jpg
+        Citroën C3 WRC Matte Graphite: Citroen-C3-Matte-Graphite
+        Daimler Silver: Daimler-Silver-2
+        Dodge Hellraisin Purple: Dodge-Hellraisin
+        Dodge Redline Pearl: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2483b-Dodge-Redline-Pearl.jpg
+        Eagle Gurney Blue: Gurney-Eagle-Blue
+        Ferrari Bianco Motomi: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2475b-Ferrari-Bianco-Motomi.jpg
+        Ferrari Canna di Fuccile: Ferrari-Canna-di-Fucile
+        Ferrari Giallo Triplo Strato: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2102b-Ferrari-Giallo-Tri-Strato.jpg
+        Ferrari Grigio Competizione: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2480b-Ferrari-Grigio-Competizione.jpg
+        Ferrari Nocciola Matallizzato: Ferrari-Nocciola-Metallizzato
+        Ferrari Rosso Angelo: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2300b-Ferrari-Rosso-Angelo.jpg
+        Ferrari Rosso Berlinetta: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2267b-Ferrari-Rosso-Berlinetta.jpg
+        Ferrari Rosso Corsa Metallizzato: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2173b-Ferrari-Rosso-Corsa-Metallizzato.jpg
+        Ferrari Rosso F1: https://gravity-colors.com/wp-content/uploads/2026/02/gc210.jpg
+        Ferrari Rosso Fuoco: https://gravity-colors.com/wp-content/uploads/2026/02/gravity_bottle_fuoco_duo.jpg
+        Ferrari Rosso Magma: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2277c-Ferrari-Rosso-Magma.jpg
+        Ferrari Rosso Maranello: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2219b-Ferrari-Rosso-Maranello.jpg
+        Ferrari Rosso Metallizzato: https://gravity-colors.com/wp-content/uploads/2026/02/gc217.jpg
+        Ferrari Rosso Monza: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2247b-Ferrari-Rosso-Monza.jpg
+        Ferrari Rosso Portofino: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2175b-Ferrari-Rosso-Portofino.jpg
+        "Ferrari Rosso Scuderia/F1": https://gravity-colors.com/wp-content/uploads/2026/02/GC-294b-Ferrari-Rosso-F1-Scuderia.jpg
+        Ferrari Verde Masoni Opaco: Ferrari-Verde-Masoni
+        Ford GT Midnight Blue: Ford-Midnight-Blue
+        Ford Liquid Gray: Ford-Liquid-Gray-1
+        Ford Liquid Red: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2171b-Ford-Liquid-Red.jpg
+        Ford Lucid Red: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2264b-Ford-Lucid-Red.jpg
+        Ford Orange Fury: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2135b-Ford-Orange-Fury.jpg
+        Ford Ruby Red: https://gravity-colors.com/wp-content/uploads/2026/02/GC-291b-Ford-Ruby-Red.jpg
+        Honda Candy Aleutian Blue: https://gravity-colors.com/wp-content/uploads/2026/02/GC-271b-Honda-Candy-Aleutian-Blue-1.jpg
+        Honda Fireblade Pearl Blue: Honda-Fireblade-SP-Blue
+        Honda Indy Yellow: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2158b-Honda-Indy-Yellow.jpg
+        Honda Matte Ballistic Black: Honda-Matt-Ballistic-Black-Metallic
+        Honda Nouvelle Blue: https://gravity-colors.com/wp-content/uploads/2026/02/GC-289b-Honda-Nouvelle-Blue.jpg
+        Honda NSX Brooklands Green: Honda-Brooklands-Geen
+        Honda Ocean Metallic Champagne: Ocean-Metallic-Champagne
+        Honda Pearl Shining Black: Honda-Monkey-Pearl-Shining-Black
+        Honda Takata Green Effect: Honda-Takata-Metallic-Green-1
+        Honda Valencia Red: https://gravity-colors.com/wp-content/uploads/2026/02/GC-286b-Honda-Valencia-Red.jpg
+        Jaguar Racing Jasper Green: Jaguar-Jasper-Racing-Green-copia
+        Kawasaki Pearl Meteor Gray: Kawasaki-Pearl-Meteor-Gray-min
+        Lamborghini Arancio Anthaeus: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2431b-Lamborghini-Arancio-Anthaeus.jpg
+        Lamborghini Arancio Argos: https://gravity-colors.com/wp-content/uploads/2026/02/GC-248b-Lamborghini-Arancio-Argos.jpg
+        Lamborghini Arancio Atlas: https://gravity-colors.com/wp-content/uploads/2026/02/gc_2111.jpg
+        Lamborghini Arancio Borealis: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2376b-Lamborghini-Arancio-Borealis.jpg
+        Lamborghini Arancio Xanto: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2360a-Lamborghini-Arancio-Xanto.jpg
+        Lamborghini Blu Cepheus: https://gravity-colors.com/wp-content/uploads/2026/02/GC-293b-Lamborghini-Blu-Cepheus.jpg
+        Lamborghini Blu Nethus: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2168b-Lamborghini-Blu-Nethus.jpg
+        Lamborghini Giallo Inti Perle: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2434b-Lamborghini-Giallo-Inti-Perle.jpg
+        Lamborghini Giallo Maggio: https://gravity-colors.com/wp-content/uploads/2026/02/GC-231b-Lamborghini-Giallo-Maggio.jpg
+        Lamborghini Giallo Midas: https://gravity-colors.com/wp-content/uploads/2026/02/gc12.jpg
+        Lamborghini Giallo Orion: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2120b-Lamborghini-Giallo-Orion.jpg
+        Lamborghini Giallo Tenerife: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2265b-Lamborghini-Giallo-Tenerife.jpg
+        Lamborghini Oro Adonis: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2221b-Lamborghini-Oro-Adonis.jpg
+        Lamborghini Reventón Gray: Lamborghini-Reventon-Gray1
+        Lamborghini Rosso Bia: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2114b-Lamborghini-Rosso-Bia.jpg
+        Lamborghini Rosso Efesto: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2321b-Lamborghini-Rosso-Efesto.jpg
+        Lamborghini Verde Arthemis: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2174b-Lamborghini-Verde-Arthemis.jpg
+        Lamborghini Verde Hydra: Lamborghini-Verde-Hydra-Classic
+        Lamborghini Verde Itaca: https://gravity-colors.com/wp-content/uploads/2026/02/GC-247b-Lamborghini-Verde-Itaca.jpg
+        Lamborghini Verde Selvans: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2263b-Lamborghini-Verde-Selvans.jpg
+        Lamborghini Viola Parsifae: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2150b-Lamborghini-Viola-Parsifae.jpg
+        Lexus LFA Pearl Red: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2348b-Lexus-LFA-Pearl-Red.jpg
+        Mazda Soul Red: https://gravity-colors.com/wp-content/uploads/2026/02/GC-251b-Mazda-Soul-Red.jpg
+        McLaren Chrome Effect: https://gravity-colors.com/wp-content/uploads/2026/02/chrome.jpg
+        McLaren Mira Orange: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2333b-McLaren-Mira-Orange.jpg
+        McLaren Orange Azores: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2323b-McLaren-Orange-Azores.jpg
+        McLaren Tarocco Orange: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2236b-McLaren-Tarocco-Orange.jpg
+        McLaren Ventura Orange: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2178b-McLaren-Ventura-Orange.jpg
+        McLaren Volcano Orange: https://gravity-colors.com/wp-content/uploads/2026/02/GC-299b-McLaren-Volcano-Orange.jpg
+        McLaren Volcano Red: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2200b-McLaren-Volcano-Red.jpg
+        McLaren Volcano Yellow: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2198b-McLaren-Volcano-Yellow.jpg
+        McLaren West Brilliant Silver: McLaren-West-Bright-Aluminium
+        Mercedes Alubeam Silver: https://gravity-colors.com/wp-content/uploads/2026/02/gc213.jpg
+        Mercedes Crystal Palladium: https://gravity-colors.com/wp-content/uploads/2026/02/gc209.jpg
+        Nissan KAB Super Silver: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2365b-Nissan-KAB-Super-Silver.jpg
+        Nissan LS1 Reddish Purple: Nissan-Reddish-Purple
+        Nissan Nismo Anniversary Matte Bronze: Nissan-Nismo-Matte-Bronze
+        Nissan QX1 White Pearl: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2322b-Nissan-QX1-White-Pearl.jpg
+        Nissan RAY Iridium Blue: Nissan-Iridium-Blue
+        Nissan Stealth Gray: Nissan-Steath-Gray
+        O.Z. Gunmetal: OZ-Gun-Metal
+        Pagani Rosso Dubai: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2109b-Pagani-Rosso-Dubai.jpg
+        Pennzoil Pearl Yellow: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2231b-Pennzoil-Pearl-Yellow.jpg
+        Porsche Cherry Pearl Red: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2340b-Porsche-Cherry-Pearl-Red.jpg
+        Porsche Lago Green: Porsche-Lago-Green-Metallic
+        Porsche Perlglanz Weiss: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2312b-Porsche-Perlglanz-Weiss.jpg
+        Porsche Platin Effect: Porsche-Platin-Metallic
+        Porsche Saffron Yellow: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2145b-Porsche-Saffron-Yellow.jpg
+        Porsche Silver Metallic: Porsche-936-Silver-Metallic
+        RB F1 Pearl Blue: https://gravity-colors.com/wp-content/uploads/2026/02/gc203.jpg
+        RB Pearl Light Blue: RB-Light-Blue
+        Subaru WRX Blue: https://gravity-colors.com/wp-content/uploads/2026/02/GC-205-Subaru-WRX-Blue.jpg
+        Telefónica Movistar Pearl Blue: Movistar-Blue-1
+        Volkswagen Rising Blue: Volkwagen-Rising-Blue
+        Volvo Crimsone: Volvo-Crimsone-Red
+        Yamaha Team Fiat Pearl Blue: Yamaha-Fiat-Team-Pearl-Blue
+        Yamaha Team Fiat Pearl White: Yamaha-Fiat-Team-Pearl-White
+        Škoda Rally Green: https://gravity-colors.com/wp-content/uploads/2026/02/skoda_rallye_green_bottle.jpg
+    # On these older labels the colour runs from left to right.
+    - id: effect-labels-2
+      type: item-image
+      set: Effect Colors
+      urlTemplate: '{name}'
+      region: { x0: 0.01, y0: 0.02, x1: 0.055, y1: 0.165 }
+      maxSpread: 90
+      rejectBackdrop: false
+      spellings:
+        Alcoa Aluminium: https://gravity-colors.com/wp-content/uploads/2026/02/gc201.jpg
+        AMG Selenit Grau: https://gravity-colors.com/wp-content/uploads/2026/02/GC-2105-AMG-Selenit-Grau.jpg
+        Aston Martin Almond Green: https://gravity-colors.com/wp-content/uploads/2026/02/gc_204.jpg
+        BBS Gold: https://gravity-colors.com/wp-content/uploads/2026/02/gc207.jpg
+        BMW Protonic Blue: https://gravity-colors.com/wp-content/uploads/2026/02/GC-220-BMW-Protonic-Blue.jpg
+        Carbon Graffiti: https://gravity-colors.com/wp-content/uploads/2026/02/gc206.jpg
+        Ferrari Rosso F1: https://gravity-colors.com/wp-content/uploads/2026/02/gc210.jpg
+        Ferrari Rosso Metallizzato: https://gravity-colors.com/wp-content/uploads/2026/02/gc217.jpg
+        Lamborghini Arancio Atlas: https://gravity-colors.com/wp-content/uploads/2026/02/gc_2111.jpg
+        Lamborghini Giallo Midas: https://gravity-colors.com/wp-content/uploads/2026/02/gc12.jpg
+        Mercedes Alubeam Silver: https://gravity-colors.com/wp-content/uploads/2026/02/gc213.jpg
+        Mercedes Crystal Palladium: https://gravity-colors.com/wp-content/uploads/2026/02/gc209.jpg
+        RB F1 Pearl Blue: https://gravity-colors.com/wp-content/uploads/2026/02/gc203.jpg
+        Subaru WRX Blue: https://gravity-colors.com/wp-content/uploads/2026/02/GC-205-Subaru-WRX-Blue.jpg

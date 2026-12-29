@@ -1,10 +1,12 @@
 using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
 using WarHub.Catalog.Core;
 
 namespace WarHub.Catalog.Swatches;
 
 /// <summary>Colours from pictures that show one paint each.</summary>
-internal static class PictureColours
+internal static partial class PictureColours
 {
     private const int Compared = 40; // paints with a colour whose pictures are read too: enough to judge whether the region is right
     private const double Near = 40; // plain distance; a picture under studio light is seldom nearer than half of it
@@ -84,16 +86,25 @@ internal static class PictureColours
     /// <summary>A template that is nothing but the name has a whole address for each paint it knows, and none for the others.</summary>
     private static string? AddressOf(Paint paint, ItemImage chart)
     {
+        var spelling = chart.Spellings.GetValueOrDefault(paint.Name);
         var url = chart.UrlTemplate switch
         {
             null => paint.ImageUrl,
-            "{name}" => chart.Spellings.GetValueOrDefault(paint.Name),
-            var template => template.Replace("{name}", chart.Spellings.GetValueOrDefault(paint.Name) ?? Slug.Paint(paint.Name), StringComparison.Ordinal)
+            "{name}" => spelling,
+            _ when spelling?.Contains("://", StringComparison.Ordinal) == true => spelling,
+            var template => template.Replace("{name}", spelling ?? Slug.Paint(paint.Name), StringComparison.Ordinal)
+                .Replace("{Name}", spelling ?? Hyphenated(paint.Name), StringComparison.Ordinal)
                 .Replace("{code}", paint.ProductCode, StringComparison.Ordinal),
         };
         return url?.StartsWith(chart.UrlPrefix ?? "", StringComparison.Ordinal) == true ? url : null;
     }
 
+    /// <summary>The words of a name in the letters it is written in, but without accents and apostrophes.</summary>
+    private static string Hyphenated(string name) => NotInWord().Replace(Mark().Replace(name.Normalize(NormalizationForm.FormD), ""), "-").Trim('-');
+
     private static string Agreement(List<double> distances) => distances.Count == 0 ? "" : string.Create(CultureInfo.InvariantCulture,
         $": half of them within {distances.Order().ElementAt(distances.Count / 2):F1}, {100.0 * distances.Count(distance => distance <= Near) / distances.Count:F0} % within {Near}");
+
+    [GeneratedRegex(@"[\p{Mn}'‘’]", RegexOptions.CultureInvariant)] private static partial Regex Mark();
+    [GeneratedRegex(@"[^\p{L}\p{N}]+", RegexOptions.CultureInvariant)] private static partial Regex NotInWord();
 }
