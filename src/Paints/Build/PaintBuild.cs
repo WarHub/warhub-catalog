@@ -46,7 +46,7 @@ public static class PaintBuild
         {
             { Roster: not null } => ("Games Workshop trade and storefront evidence (data/paints/rosters)", "Scraped"),
             { Maker.Arcturus: not null } => ("Arcturus5404/miniature-paints", "MIT"),
-            _ => ("The maker's own paint list (data/paints/harvest)", "Scraped"),
+            _ => ("The maker's shop and printed list (data/paints/harvest, data/paints/lists)", "Scraped"),
         };
         return new()
         {

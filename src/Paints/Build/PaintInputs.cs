@@ -21,13 +21,14 @@ public sealed record PaintInputs
     /// <summary>Left out by a check: it counts runs, and a check is none.</summary>
     public LivenessFile? Liveness { get; init; }
 
-    public static PaintInputs Of(DataFolder data) => new()
+    /// <param name="harvests">What this run has read; else what the last one did.</param>
+    public static PaintInputs Of(DataFolder data, IReadOnlyDictionary<string, HarvestFile>? harvests = null) => new()
     {
         BrandOrder = data.BrandOrder,
         Makers = data.PaintMakers,
         Arcturus = data.Arcturus,
         Rosters = data.Rosters,
-        Harvests = data.Harvests,
+        Harvests = harvests ?? PaintHarvest.Last(HarvestInputs.Of(data)),
         Swatches = data.Swatches,
         Standards = data.ColourStandards,
         Overrides = data.PaintOverrides,

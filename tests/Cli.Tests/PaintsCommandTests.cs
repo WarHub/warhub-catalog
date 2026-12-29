@@ -34,8 +34,8 @@ public sealed class PaintsCommandTests : IDisposable
         repository.Write("catalog/products/iron.yaml", "{manufacturer: iron, products: [{id: iron/a1, name: Red, productCode: A1, ean: '9900000000028', status: current, evidence: ['shop:1']}]}\n");
         Assert.Equal(0, repository.Warhub("paints").Code);
         Assert.Equal("""
-            # Written by `warhub paints`: what the maker's shop and printed list say of its paints, and the barcodes that others state for them.
-            # What `candidates` lists went nowhere. It keeps what the last run found, so to retire an entry, delete it here.
+            # Written by `warhub paints`: what shops and printed lists say of these paints.
+            # A paint of data/paints/lists/ stands here only where more is known of it. What `candidates` lists went nowhere.
             acme:
               enrich:
                 Red|Base:
@@ -46,6 +46,51 @@ public sealed class PaintsCommandTests : IDisposable
 
             """.ReplaceLineEndings("\n"), repository.Read("paints/harvest/acme.yaml"));
         Assert.Contains("9900000000028", repository.Read(Acme), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void The_harvest_leaves_to_the_makers_list_what_only_that_says()
+    {
+        repository.Change("paints/makers/acme.yaml", "ranges:", "harvest: {barcodes: {ofProducts: true}}, ranges:");
+        repository.Write("catalog/products/iron.yaml", "{manufacturer: iron, products: [{id: iron/a3, name: Green, productCode: A3, ean: '9900000000028', status: current, evidence: ['shop:1']}]}\n");
+        repository.Write("paints/lists/acme.yaml", "acme: {source: the-list, lists: [{title: List, url: 'https://maker/list', read: 2026-01-01}], ranges: [{set: Base, paints: {A2: {name: Blue}, A3: {name: Green}}}]}\n");
+        Assert.Equal(0, repository.Warhub("paints").Code);
+        var (harvest, brand, all) = (repository.Read("paints/harvest/acme.yaml")!, repository.Read(Acme)!, repository.Files);
+        Assert.Contains("Green", harvest, StringComparison.Ordinal);
+        Assert.DoesNotContain("Blue", harvest, StringComparison.Ordinal);
+        Assert.Contains("acme/blue", brand, StringComparison.Ordinal);
+
+        Assert.DoesNotContain("acme.yaml", repository.Warhub("check").Said, StringComparison.Ordinal);
+        Assert.Equal(0, repository.Warhub("paints").Code);
+        Assert.Equal(all, repository.Files);
+        repository.Change("paints/lists/acme.yaml", "A3: {name: Green}", "A3: {name: Green}, A4: {name: Grey}");
+        Assert.Contains("data/paints/brands/acme.yaml", repository.Warhub("check").Said, StringComparison.Ordinal);
+
+        repository.Write("paints/makers/acme.yaml", SmallCatalog.Files["paints/makers/acme.yaml"]!); // now nobody but the list says a thing
+        Assert.Equal(0, repository.Warhub("paints").Code);
+        Assert.Null(repository.Read("paints/harvest/acme.yaml"));
+    }
+
+    [Fact]
+    public void A_name_corrected_in_the_makers_list_renames_a_paint_once_people_say_so_and_never_doubles_it()
+    {
+        const string List = "paints/lists/acme.yaml", Harvest = "paints/harvest/acme.yaml";
+        repository.Change("paints/makers/acme.yaml", "ranges:", "harvest: {barcodes: {ofProducts: true}}, ranges:");
+        repository.Write("catalog/products/iron.yaml", "{manufacturer: iron, products: [{id: iron/a3, name: Green, productCode: A3, ean: '9900000000028', status: current, evidence: ['shop:1']}]}\n");
+        repository.Write(List, "acme: {source: the-list, lists: [{title: List, url: 'https://maker/list', read: 2026-01-01}], ranges: [{set: Base, paints: {A2: {name: Blue}, A3: {name: Green}}}]}\n");
+        Assert.Equal(0, repository.Warhub("paints").Code);
+        var brand = repository.Read(Acme)!;
+
+        repository.Change(List, "A2: {name: Blue}, A3: {name: Green}", "A2: {name: Blue Sky}, A3: {name: Green Light}"); // of A3 the harvest file knows more, of A2 nothing
+        Assert.Equal(0, repository.Warhub("paints").Code);
+        Assert.Equal(brand, repository.Read(Acme));
+        Assert.Contains("the paint of this code is published as Blue. If this is its name now", repository.Read(Harvest), StringComparison.Ordinal);
+        Assert.Contains("the paint of this code is published as Green. ", repository.Read(Harvest), StringComparison.Ordinal);
+
+        repository.Write(Decisions, "acme: {}\naliases: {acme: {'Base|Blue Sky|A2|': 'Base|Blue|A2|', 'Base|Green Light|A3|': 'Base|Green|A3|'}}\n");
+        Assert.Equal(0, repository.Warhub("paints").Code);
+        Assert.Equal(brand.Replace("name: Blue\n", "name: Blue Sky\n", StringComparison.Ordinal).Replace("name: Green\n", "name: Green Light\n", StringComparison.Ordinal), repository.Read(Acme));
+        Assert.DoesNotContain("is published as", repository.Read(Harvest), StringComparison.Ordinal);
     }
 
     [Theory]

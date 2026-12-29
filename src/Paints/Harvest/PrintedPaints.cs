@@ -35,14 +35,21 @@ internal static class PrintedPaints
 
     /// <summary>
     /// Adds the paints that the maker's shop does not have: by their code or item number, or by their name where the maker prints neither.
-    /// A number that the list has in two ranges, as where a tube and its fluid sister share it, is two paints.
+    /// A number or a name that the list has in two ranges, as where a tube and its fluid sister share it, is two paints.
     /// </summary>
     public static void Add(BrandReading brand)
     {
-        var names = brand.Added.Select(entry => NameKey.Identity(entry.Paint.Name)).ToHashSet(StringComparer.Ordinal);
         foreach (var paint in brand.Listed)
-            if (paint.ItemNumber is { } item ? !brand.Added.Any(entry => entry.Paint.ItemNumber == item) : paint.ProductCode is { } code ? !brand.Added.Any(entry => entry.Paint.ProductCode == code && (entry.Paint.Source != paint.Source || entry.Paint.Set == paint.Set)) : !names.Contains(NameKey.Identity(paint.Name))) brand.Add(paint);
+        {
+            if (!brand.Added.Any(entry => IsSame(entry.Paint, paint))) brand.Add(paint);
+            if (brand.AsPublished(paint).Name is var name && name != paint.Name)
+                brand.Refuse(paint.Name, paint.ProductCode, paint.SourceUrl, paint.Source, $"the paint of this code is published as {name}. If this is its name now, say so under `aliases` in data/paints/overrides.yaml");
+        }
     }
+
+    private static bool IsSame(Addition added, Addition paint) =>
+        paint.ItemNumber is { } item ? added.ItemNumber == item
+        : (paint.ProductCode is { } code ? added.ProductCode == code : NameKey.Identity(added.Name) == NameKey.Identity(paint.Name)) && (added.Source != paint.Source || added.Set == paint.Set);
 
     /// <summary>
     /// Gives a status to the paints of the archive that the list calls gone and the maker's shop does not sell: replaced or

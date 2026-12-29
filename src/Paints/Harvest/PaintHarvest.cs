@@ -16,7 +16,7 @@ public sealed record HarvestInputs
     /// <summary>The shops of a brand, in the order in which people trust them.</summary>
     public required IReadOnlyDictionary<string, BrandStores> StoreSources { get; init; }
     public required IReadOnlyDictionary<string, MakerList> MakerLists { get; init; }
-    /// <summary>What the last harvest wrote.</summary>
+    /// <summary>The files of the last harvest.</summary>
     public required IReadOnlyDictionary<string, HarvestFile> Harvests { get; init; }
 
     public static HarvestInputs Of(DataFolder data) => new()
@@ -84,6 +84,10 @@ public static class PaintHarvest
         inputs.Makers.Keys.AsParallel().AsOrdered().Select(brand => (Brand: brand, File: Read(brand, inputs)))
             .Where(read => read.File.Enrich.Count + read.File.Additions.Count + read.File.Candidates.Count > 0)
             .ToDictionary(read => read.Brand, read => read.File, StringComparer.Ordinal);
+
+    /// <summary>By brand, what the last run made. Its files leave out the paints of which the maker's list says all.</summary>
+    public static IReadOnlyDictionary<string, HarvestFile> Last(HarvestInputs inputs) =>
+        inputs.Makers.Keys.AsParallel().AsOrdered().Select(brand => (Brand: brand, File: new BrandReading(brand, inputs).Last())).ToDictionary(read => read.Brand, read => read.File, StringComparer.Ordinal);
 
     private static HarvestFile Read(string slug, HarvestInputs inputs)
     {

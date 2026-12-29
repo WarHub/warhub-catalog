@@ -241,6 +241,9 @@ In the diff, a paint appears that is an old one under another name. Before that 
 `aliases` the new spelling and the old one, each as range, name, code and colour. They then stay one paint,
 with its id and history.
 
+A name that is corrected in a maker's list (`data/paints/lists/`) needs the same. Until then the paint of that code keeps
+the name it has, and the brand's file in `data/paints/harvest/` says so under `candidates`.
+
 If the list of miniature-paints calls a whole range otherwise, write its name and ours under `arcturusSets` in
 `data/paints/makers/<brand>.yaml`. The body of the pull request says which new paints have the name or code of
 a published one. That alone does not make them the same: two ranges may each have a Blood Red.
@@ -271,7 +274,7 @@ list has now, or none where nobody shows it.
 
 ### A paint is missing
 
-`data/paints/harvest/<brand>.yaml` lists under `candidates` what was seen and not taken, with the reason. A
+`data/paints/harvest/<brand>.yaml`, if there is one, lists under `candidates` what was seen and not taken, with the reason. A
 paint that somebody has researched and no source lists goes under `additions`.
 
 ## Paints of Games Workshop

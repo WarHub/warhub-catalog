@@ -24,6 +24,7 @@ internal sealed class BrandReading
 {
     private readonly HarvestInputs inputs;
     private readonly Decisions decisions;
+    private readonly HarvestFile last;
     private readonly ILookup<string?, Addition> earlier;
     private readonly List<(Paint Paint, Addition Reading)> claims = [];
     private readonly List<Candidate> candidates = [];
@@ -40,7 +41,8 @@ internal sealed class BrandReading
         Archive = new(decisions.Named(inputs.Brands.FirstOrDefault(brand => brand.BrandSlug == slug)?.Paints ?? []));
         List = inputs.MakerLists.GetValueOrDefault(slug);
         Listed = PrintedPaints.Of(this);
-        earlier = (inputs.Harvests.GetValueOrDefault(slug)?.Additions ?? []).ToLookup(paint => paint.ProductCode, StringComparer.Ordinal);
+        last = inputs.Harvests.GetValueOrDefault(slug) ?? new();
+        earlier = last.Additions.Concat(Listed).Select(AsPublished).DistinctBy(paint => (paint.ProductCode, paint.Set, paint.Name)).ToLookup(paint => paint.ProductCode, StringComparer.Ordinal);
         Find = paint => Archive.Numbered(paint.ProductCode, paint.Name);
     }
 
@@ -184,7 +186,7 @@ internal sealed class BrandReading
                 Add(Corrected(new() { Name = "", Set = "", ProductCode = number, SourceUrl = known.Url!, Source = known.Source! }));
     }
 
-    /// <summary>A shop that rewords a title does not rename the paint.</summary>
+    /// <summary>A shop that rewords a title does not rename the paint, and neither does a list.</summary>
     public void Add(Addition paint) => Added.Add(new(paint with { Name = Earlier(paint.ProductCode, paint.Set, paint.Name)?.Name ?? paint.Name }));
 
     /// <summary>
@@ -238,10 +240,25 @@ internal sealed class BrandReading
             if (dropped.Contains((entry.Paint.SourceUrl, entry.Paint.ProductCode?.TrimStart('0'))) || droppedPages.Contains(entry.Paint.SourceUrl)) entry.Paint = entry.Paint with { Status = entry.Paint.Status ?? Status.SuspectedDiscontinued };
     }
 
+    /// <summary>What the last run made: its file, with the paints that the file leaves to the maker's list.</summary>
+    public HarvestFile Last()
+    {
+        Added.AddRange(last.Additions.Select(paint => new Entry(paint)));
+        PrintedPaints.Add(this);
+        return last with { Additions = Additions() };
+    }
+
+    private IReadOnlyList<Addition> Additions()
+    {
+        var listed = Listed.ToHashSet();
+        return [.. Added.Select(entry => entry.Paint with { IsAsListed = listed.Contains(entry.Paint) })
+            .OrderBy(paint => paint.Set, StringComparer.Ordinal).ThenBy(paint => paint.Name, StringComparer.Ordinal).ThenBy(paint => paint.ProductCode, StringComparer.Ordinal)];
+    }
+
     public HarvestFile ToFile() => new()
     {
         Enrich = new SortedDictionary<string, Enrichment>(Known.ToDictionary(entry => entry.Key, entry => entry.Value.Paint.ToEnrichment(), StringComparer.Ordinal), StringComparer.Ordinal),
-        Additions = [.. Added.Select(entry => entry.Paint).OrderBy(paint => paint.Set, StringComparer.Ordinal).ThenBy(paint => paint.Name, StringComparer.Ordinal)],
+        Additions = Additions(),
         Candidates = [.. candidates.OrderBy(candidate => candidate.Reason, StringComparer.Ordinal).ThenBy(candidate => candidate.Name, StringComparer.Ordinal)],
     };
 
@@ -259,7 +276,17 @@ internal sealed class BrandReading
         return Find(paint with { Name = decided.Name, Set = decided.Set, ProductCode = decided.Code });
     }
 
-    /// <summary>The addition of the last harvest that has this code in this set, and this name where several do.</summary>
+    /// <summary>
+    /// Under the name that the archive has for its code and set. The files do not remember a name that was corrected in the
+    /// list since, and one pot must not become two paints.
+    /// </summary>
+    public Addition AsPublished(Addition paint)
+    {
+        var decided = decisions.NameOf(new(paint.Name, paint.Set, paint.ProductCode));
+        return Archive.WithCode(decided.Code).Where(held => held.Details.Set == decided.Set).Take(2).ToList() is [var only] && only.Name != decided.Name ? paint with { Name = only.Name } : paint;
+    }
+
+    /// <summary>What the last harvest has of this code in this set, and of this name where it has several.</summary>
     private Addition? Earlier(string? code, string set, string name)
     {
         var same = earlier[code].Where(paint => paint.Set == set).ToList();

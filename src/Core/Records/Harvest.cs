@@ -11,6 +11,7 @@ public sealed record HarvestFile
 {
     /// <summary>By <c>Name|Set</c>, or <c>Name|Set|Code</c> where several paints share both.</summary>
     public IReadOnlyDictionary<string, Enrichment> Enrich { get; init; } = ReadOnlyDictionary<string, Enrichment>.Empty;
+    /// <summary>In the file only those of which the maker's printed list does not say it all.</summary>
     public IReadOnlyList<Addition> Additions { get; init; } = [];
     public IReadOnlyList<Candidate> Candidates { get; init; } = [];
 }
@@ -69,6 +70,9 @@ public sealed record Addition
     public bool? SoldSeparately { get; init; }
     public string? SupersededBy { get; init; }
     public StatedBy? StatedBy { get; init; }
+    /// <summary>The maker's printed list says all of it, so the file leaves it out.</summary>
+    [JsonIgnore]
+    public bool IsAsListed { get; init; }
 }
 
 /// <summary>A row that became no paint, and why, for a person to look at.</summary>

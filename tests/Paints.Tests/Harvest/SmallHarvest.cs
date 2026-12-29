@@ -56,9 +56,15 @@ public sealed record SmallHarvest
 
     public static HarvestFile Read(string brand, string yaml) => Yaml.Parse<SmallHarvest>(yaml, brand).Read(brand);
 
-    public HarvestFile Read(string brand)
+    public HarvestFile Read(string brand) => PaintHarvest.Run(Inputs(brand)).GetValueOrDefault(brand) ?? new();
+
+    /// <summary>What a later run learns from the file of <paramref name="made"/>, which lacks what the list says.</summary>
+    public HarvestFile ReadAgain(string brand, HarvestFile made) =>
+        PaintHarvest.Last((this with { Last = made with { Additions = [.. made.Additions.Where(paint => !paint.IsAsListed)] } }).Inputs(brand))[brand];
+
+    private HarvestInputs Inputs(string brand)
     {
-        var result = PaintHarvest.Run(new()
+        return new()
         {
             Makers = Of(new PaintMaker { Name = brand, Maker = brand, Harvest = Harvest, BarcodeBlock = BarcodeBlock }),
             Sources = Rows.Keys.ToDictionary(source => source, _ => Shop with { SkuIsListingId = SkuIsListingId }, StringComparer.Ordinal),
@@ -70,8 +76,7 @@ public sealed record SmallHarvest
             StoreSources = Of(new BrandStores([.. Stores.Select(item => item.Store).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).Select(shop => new Store { Id = shop, Platform = StorePlatform.Pages, BaseUrl = "", Rps = 1 })])),
             MakerLists = List is null ? new Dictionary<string, MakerList>(StringComparer.Ordinal) : Of(List),
             Harvests = Of(Last),
-        });
-        return result.GetValueOrDefault(brand) ?? new();
+        };
 
         Dictionary<string, T> Of<T>(T value) => new(StringComparer.Ordinal) { [brand] = value };
     }

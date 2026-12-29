@@ -158,7 +158,7 @@ differs, `warhub check` says so and names the command.
 | `data/catalog/products/*.yaml` | `warhub products`. A maker with very many products has several files, `<maker>.<code prefix>.yaml`; which one a product is in means nothing |
 | `data/review/{conflicts,rehomed,categorize,supersession-proposals}.yaml` | `warhub products` |
 | `data/paints/rosters/` | `warhub products`, from the `mfr-gw-trade`, `mfr-gw-webstore-paints` and `arc-gw-webstore*` evidence, `data/paints/lists/citadel-colour.yaml` and the barcodes shops state for GW's paints |
-| `data/paints/harvest/`, `brands/`; `data/state/paint-liveness.yaml` | `warhub paints`. A harvest file carries its own prior output forward, so deleting an entry is how one is retired |
+| `data/paints/harvest/`, `brands/`; `data/state/paint-liveness.yaml` | `warhub paints`. A harvest file leaves out a paint of which `data/paints/lists/` says it all. A paint keeps its name when the shop or the list calls it otherwise, until `aliases` in `data/paints/overrides.yaml` says that it is renamed |
 | `data/paints/arcturus/` | `warhub paints --arcturus <clone>` |
 | `data/paints/swatches/`, `data/review/swatches/` | `warhub swatches` |
 | `data/paints/stores/` | `warhub stores` |
