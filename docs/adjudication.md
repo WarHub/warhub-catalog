@@ -266,6 +266,9 @@ Give the paint a `hex`. Mending the chart's entry in `data/paints/swatch-sources
 that have no colour yet, because a chart never changes one that is there. The contact sheet in
 `data/review/swatches/` shows what was read for which paint.
 
+Where the published colour is a mistake, write that colour as `wrongHex`. The paint then takes the one that its chart or its
+list has now, or none where nobody shows it.
+
 ### A paint is missing
 
 `data/paints/harvest/<brand>.yaml` lists under `candidates` what was seen and not taken, with the reason. A

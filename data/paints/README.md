@@ -80,7 +80,9 @@ Commands write these. Do not edit them:
   [How to show a paint](#how-to-show-a-paint).
 - `statedBy` marks a paint that neither its maker nor the upstream list names: `maker-print` (the maker's print in
   other hands, such as an importer's list), `shop` (a shop that states the maker's code or barcode, or two shops that
-  agree on name and range) or `community` (two hobby lists that agree on code and name). It goes when the maker names it.
+  agree on name and range), `community` (two hobbyists who agree on code and name, and neither copied the other: each has
+  errors of its own, or used the pot) or `unconfirmed` (one hobby list alone, or two that may have one origin). It goes
+  when the maker names it.
 - A paint never leaves its file because it is no longer sold. Only `retract` in `overrides.yaml` takes one
   out.
 
@@ -94,7 +96,7 @@ maker's own shop or printed list has are added. What is missing in one place is 
 | value | from |
 |---|---|
 | name, range, code | the list; else the maker's shop or printed list. A shop that sells other makers' paints never adds one by itself: only a person does, in `lists/`, with `statedBy`, where the maker's word cannot be had |
-| colour | the list or the maker; else a chart; else a shop or a hobbyist. What was published stays when no source states a colour any more |
+| colour | the list or the maker; else a chart; else a shop or a hobbyist. What was published stays when no source states a colour any more, unless `wrongHex` in `overrides.yaml` calls it a mistake |
 | size and container | the paint's own page; else its range in the maker's file |
 | type, finish, role | the maker; else the paint's name and its range in the maker's file |
 | effects | what the paint's name, its range and the maker's file say of it; `effects` under `names` in the maker's file replaces all of that |

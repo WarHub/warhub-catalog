@@ -73,9 +73,10 @@ public enum HexBasis { Chart, GwTile, SvgFill, Override, Standard, Shop, Communi
 
 /// <summary>
 /// Who says that a paint exists, where its maker's own word cannot be had: the maker's print in other hands, such as an
-/// importer's list; a shop that states the maker's code or barcode; or hobby lists that agree.
+/// importer's list; a shop that states the maker's code or barcode; hobbyists who agree and did not copy one another; or, as
+/// <c>Unconfirmed</c>, one hobby list alone or several that may have one origin.
 /// </summary>
-public enum StatedBy { MakerPrint, Shop, Community }
+public enum StatedBy { MakerPrint, Shop, Community, Unconfirmed }
 
 public enum Container { Dropper, Jar, Pot, Bottle, Spray, Tube, Tin, Marker }
 

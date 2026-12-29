@@ -147,8 +147,8 @@
           "description": "The evidence that decided `status`. Only a brand built from the manufacturer's own evidence carries it (the GW roster brands); absent elsewhere."
         },
         "statedBy": {
-          "enum": ["maker-print", "shop", "community"],
-          "description": "Who says that this paint exists, when the manufacturer's own word could not be had: `maker-print` (the manufacturer's print in other hands, such as an importer's list), `shop` (a shop that states the manufacturer's code or barcode, or two that agree) or `community` (hobby lists that agree). Absent when the manufacturer, or the upstream paint list, names it."
+          "enum": ["maker-print", "shop", "community", "unconfirmed"],
+          "description": "Who says that this paint exists, when the manufacturer's own word could not be had: `maker-print` (the manufacturer's print in other hands, such as an importer's list), `shop` (a shop that states the manufacturer's code or barcode, or two that agree), `community` (hobbyists who agree and did not copy one another) or `unconfirmed` (one hobby list alone, or several that may have one origin). Absent when the manufacturer, or the upstream paint list, names it."
         },
         "statusDate": {
           "type": "string",
