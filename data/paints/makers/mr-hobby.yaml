@@ -18,6 +18,7 @@ ranges:
   Aqueous Gundam SEED Color: {type: Standard, volumeMl: 10, container: jar}
   Aqueous Gundam SEED Destiny Color: {type: Standard, volumeMl: 10, container: jar}
   Aqueous Gundam SEED Freedom Color: {type: Standard, volumeMl: 10, container: jar}
+  Aqueous Gundam New MS Senki Color: {type: Standard, volumeMl: 18, container: jar}
   Aqueous Gundam The Witch from Mercury Color: {type: Standard, volumeMl: 10, container: jar}
   Aqueous Hobby Color: {type: Standard, volumeMl: 10, container: jar}
   Aqueous Hobby Color HJ: {type: Standard, volumeMl: 10, container: jar}
@@ -29,9 +30,11 @@ ranges:
   Girls und Panzer Color: {type: Standard, volumeMl: 10, container: jar}
   Gundam Assemble Color: {type: Standard, volumeMl: 10, container: jar}
   Gundam Color for Builders: {type: Standard, volumeMl: 10, container: jar}
+  Initial D Color: {type: Standard, volumeMl: 18, container: jar}
   Kawasaki Color: {type: Standard, volumeMl: 10, container: jar}
   Legend of the Galactic Heroes Color: {type: Standard, volumeMl: 10, container: jar}
   Little Armory Color: {type: Standard, volumeMl: 10, container: jar}
+  MF Ghost Color: {type: Standard, volumeMl: 18, container: jar}
   Mr Color: {type: Standard, volumeMl: 10, container: jar}
   Mr Color Ash & Machine: {type: Standard, volumeMl: 10, container: jar}
   Mr Color Bome Flesh Set: {type: Standard, volumeMl: 10, container: jar}
@@ -96,7 +99,9 @@ names:
 - {isClear: true, range: Plannosaurus Marker}
 - {isClear: true, range: Mr Hobby Marker, code: '^CM10[1-3]$'}
 - {isClear: true, range: 30 Minutes Missions Marker, code: '^TM12$'}
+- {effects: [pearl], range: Initial D Color, code: '^GXD0[23]$'}
 - {effects: [fluorescent], range: Gundam Assemble Color, name: '^FL '}
+- {role: varnish, name: '^Gundam Top Coat\b'}
 - {role: varnish, name: '^GGX Super Clear IV$|^(GGX|Super) Clear (III )?UV Cut\b|^Smooth Pearl Coat$'}
 - {role: medium, name: '^Gold Pearl Base$'}
 - {role: texture, range: Yakumo, name: ' Mud$'}

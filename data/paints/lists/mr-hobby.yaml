@@ -917,7 +917,6 @@ mr-hobby:
         HLP05: {name: Mei Arai Stella Green, barcode: '4973028929348'}
         HLP06: {name: Nana Miyazaki Stella Sky Blue, barcode: '4973028929355'}
         HLP07: {name: Yuka Ishida Stella Blue, barcode: '4973028929362'}
-        HLP08: {name: Kozue Kobashigawa Stella Purple, barcode: '4973028929379'}
     - set: Aqueous LINKL PLANET Color
       status: discontinued
       volumeMl: 18
@@ -925,27 +924,28 @@ mr-hobby:
       paints:
         HLP01: {name: Rena Ando Stella Pink, barcode: '4973028929300'}
         HLP02: {name: Erika Ishikawa Stella Red, barcode: '4973028929317'}
+        HLP08: {name: Kozue Kobashigawa Stella Purple, barcode: '4973028929379'}
         HLP09: {name: Matoi Ohoto Stella Pearl White, barcode: '4973028929386'}
     # The third part of the series. FL is fluorescent.
     - set: Gundam Assemble Color
       volumeMl: 10
       url: https://mrhobby-europe.com/products/gundam/gundam-assemble-color/
       paints:
-        NGA29: {name: FL Yellow}
-        NGA30: {name: FL Orange}
-        NGA31: {name: FL Pink}
-        NGA32: {name: FL Green}
-        NGA33: {name: FL Red}
-        NGA34: {name: FL Blue}
-        NGA37: {name: Lemon Yellow, finish: Matte}
-        NGA38: {name: Red Brown, finish: Matte}
-        NGA39: {name: Bright Red, finish: Matte}
-        NGA40: {name: Magenta Red, finish: Matte}
-        NGA41: {name: Forest Green, finish: Matte}
-        NGA42: {name: Burnt Iron, finish: Metallic}
-        NGA43: {name: Steel, finish: Metallic}
-        NGA44: {name: Pale Green, finish: Matte}
-        NGA45: {name: Dark Green, finish: Matte}
+        NGA29: {name: FL Yellow, nameJa: 蛍光イエロー}
+        NGA30: {name: FL Orange, nameJa: 蛍光オレンジ}
+        NGA31: {name: FL Pink, nameJa: 蛍光ピンク}
+        NGA32: {name: FL Green, nameJa: 蛍光グリーン}
+        NGA33: {name: FL Red, nameJa: 蛍光レッド}
+        NGA34: {name: FL Blue, nameJa: 蛍光ブルー}
+        NGA37: {name: Lemon Yellow, nameJa: レモンイエロー, finish: Matte}
+        NGA38: {name: Red Brown, nameJa: レッドブラウン, finish: Matte}
+        NGA39: {name: Bright Red, nameJa: ブライトレッド, finish: Matte}
+        NGA40: {name: Magenta Red, nameJa: マゼンタレッド, finish: Matte}
+        NGA41: {name: Forest Green, nameJa: フォレストグリーン, finish: Matte}
+        NGA42: {name: Burnt Iron, nameJa: 焼鉄色, finish: Metallic}
+        NGA43: {name: Steel, nameJa: 黒鉄色, finish: Metallic}
+        NGA44: {name: Pale Green, nameJa: ペールグリーン, finish: Matte}
+        NGA45: {name: Dark Green, nameJa: ダークグリーン, finish: Matte}
     - set: Thinners and Cleaners
       volumeMl: 50
       container: bottle
@@ -959,6 +959,38 @@ mr-hobby:
       paints:
         T302: {name: Acrysion Thinner 110 ml, volumeMl: 110}
         T303: {name: Acrysion Thinner 250 ml, volumeMl: 250}
+    # Newer than the lists: from the series' pages on the maker's Japanese site.
+    - set: Aqueous Dragon Quest Color
+      volumeMl: 10
+      url: https://www.mr-hobby.com/ja/products/detail/2817
+      paints:
+        HDQ102: {name: Killing Machine Metallic Light Blue, nameJa: キラーマシンメタリックライトブルー, finish: Metallic}
+        HDQ103: {name: Killing Machine Metallic Dark Blue, nameJa: キラーマシンメタリックダークブルー, finish: Metallic}
+    - set: Aqueous Gundam New MS Senki Color
+      volumeMl: 18
+      url: https://www.mr-hobby.com/ja/products/detail/2797
+      paints:
+        XHUG101: {name: MS Dunkelgelb 1, nameJa: MSデュンケルゲルプ1, finish: Matte}
+        XHUG102: {name: MS Dunkelgelb 2, nameJa: MSデュンケルゲルプ2, finish: Matte}
+        XHUG103: {name: MS Olivgrün, nameJa: MSオリーブグリュン, finish: Matte}
+    - set: Aqueous Gundam Color
+      volumeMl: 18
+      url: https://www.mr-hobby.com/ja/products/detail/2943
+      paints:
+        HUG10: {name: Gundam Top Coat UV Cut 75% Matt, nameJa: 水性ガンダムトップコート UVカット 75%つや消し, finish: Matte, type: Varnish}
+    - set: MF Ghost Color
+      volumeMl: 18
+      url: https://www.mr-hobby.com/ja/products/detail/2940
+      paints:
+        GXM86: {name: Kanata Red, nameJa: 夏向レッド, finish: Gloss}
+    - set: Initial D Color
+      volumeMl: 18
+      url: https://www.mr-hobby.com/ja/products/detail/2939
+      paints:
+        GXD01: {name: Takumi White, nameJa: 拓海ホワイト, finish: Gloss}
+        GXD02: {name: Keisuke Yellow, nameJa: 啓介イエロー, finish: Metallic}
+        GXD03: {name: Ryosuke White, nameJa: 涼介ホワイト, finish: Metallic}
+        GXD04: {name: Bunta Blue, nameJa: 文太ブルー, finish: Metallic}
     # Limited runs of Gundam colours, by one hobby site. XUG07 and XUG09 were first sold as XUG04 and XUG05, for another
     # kit. Super-Hobby has XUG07 and XUG08 too, and 1001hobbies states the barcode of XUG08.
     - set: Mr Color Gundam Color

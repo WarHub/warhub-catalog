@@ -19,7 +19,7 @@ rows:
   mfr-mr-hobby:
   - {name: Mr.COLOR, sku: 'C1～C2、7', url: 'https://maker/1'}
   - {name: Mr.COLOR SPRAY, sku: S01-03, url: 'https://maker/2'}
-  - {name: WEATHERING COLOR, sku: 'WC018,20', url: 'https://maker/3'}
+  - {name: WEATHERING COLOR, sku: 'WC018，20', url: 'https://maker/3'}
   - {name: WEATHERING LINER, sku: PP201-203, url: 'https://maker/4'}
   - {name: TOOL, sku: C1・Tool, url: 'https://maker/5'}
   - {name: TWO SERIES, sku: C1～WC18, url: 'https://maker/8'}
@@ -73,7 +73,7 @@ expected:
   - {name: Shade Brown, set: Mr. Weathering Color, productCode: WC18, ean: '4973028001037', additionalEans: ['4973028001129'], volumeMl: 40, imageUrl: 'https://europe/wc19.jpg', sourceUrl: 'https://europe/wc18', source: mfr-mr-hobby-europe}
   candidates:
   - {name: Mr.COLOR SPRAY, sku: S01-03, url: 'https://maker/2', source: mfr-mr-hobby, reason: 'codes of a known range absent from catalog: S03'}
-  - {name: WEATHERING COLOR, sku: 'WC018,20', url: 'https://maker/3', source: mfr-mr-hobby, reason: 'codes of a known range absent from catalog: WC20'}
+  - {name: WEATHERING COLOR, sku: 'WC018，20', url: 'https://maker/3', source: mfr-mr-hobby, reason: 'codes of a known range absent from catalog: WC20'}
   - {name: WEATHERING LINER, sku: PP201-203, url: 'https://maker/4', source: mfr-mr-hobby, reason: manufacturer range absent from catalog (3 codes)}
   - {name: Weathering Liner, sku: PP202, url: 'https://europe/pp202', source: mfr-mr-hobby-europe, reason: manufacturer range not in catalog}
   - {name: a liner, sku: PP201, url: 'https://other/5', source: other, reason: manufacturer range not in catalog}

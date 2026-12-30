@@ -123,7 +123,7 @@ internal static partial class MrHobby
     {
         var codes = new List<string>();
         var letters = "";
-        foreach (var part in text.Split([',', '、', '・', '/'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        foreach (var part in text.Split([',', '，', '、', '・', '/'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
         {
             var span = Span().Match(part);
             if (!span.Success) return [];
