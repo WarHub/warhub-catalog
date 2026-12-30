@@ -1958,7 +1958,7 @@ products:
     faction: sons-of-behemat
     category: game-accessory
     status: current
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
     releaseDate: '2026-09-26'
     evidence: [mfr-gw-trade:15050231001]
   - id: games-workshop/15050299030
@@ -2350,8 +2350,9 @@ products:
     eanConfidence: provisional
     gameSystems: [warhammer-40k]
     category: game-accessory
-    status: current
-    basis: {status: retailer, category: code, gameSystems: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: code}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/adeptus-custodes-datenblattkarten-deutsch
     evidence: [ret-radaddel:/adeptus-custodes-datenblattkarten-deutsch]
   - id: games-workshop/adeptus-mechanicus-datenblattkarten-deutsch
@@ -2363,6 +2364,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-07-27'
     url: https://radaddel.de/products/adeptus-mechanicus-datenblattkarten-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/adeptus-mechanicus-datenblattkarten-deutsch-games-workshop-radaddel.webp?v=1785551814
     evidence: [ret-radaddel:adeptus-mechanicus-datenblattkarten-deutsch]
@@ -2494,9 +2496,9 @@ products:
     category: paint
     role: colour
     volumeMl: 24
-    status: current
-    availability: out_of_stock
-    basis: {status: retailer, category: code, role: paint-archive, gameSystems: not-applicable}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, role: paint-archive, gameSystems: not-applicable}
+    lastListed: '2026-08-25'
     url: https://radaddel.de/products/air-chemos-purple-28-67
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/air-chemos-purple-28-67-games-workshop-radaddel.webp?v=1785547158
     evidence: [ret-radaddel:air-chemos-purple-28-67]
@@ -2571,6 +2573,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: unknown}
+    firstListed: '2026-11-07'
     url: https://radaddel.de/products/apostel-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/apostel-deutsch-games-workshop-radaddel.webp?v=1794013812
     evidence: [ret-radaddel:apostel-deutsch]
@@ -2598,7 +2601,8 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
-    url: https://www.radaddel.de/aragorn-the-black-gate-lotr-good
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/aragorn-the-black-gate-lotr-good
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/131232-aragorn-the-black-gate-lotr-good-99801464006-1.webp?v=1781218017
     evidence: [ret-radaddel:/aragorn-the-black-gate-lotr-good, ret-radaddel:aragorn-the-black-gate-lotr-good]
   - id: games-workshop/armageddon-season-of-fire-pb-english
@@ -2800,7 +2804,8 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: code}
-    url: https://www.radaddel.de/blood-bowl-die-offiziellen-regeln-2te-edition-deutsch
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/blood-bowl-die-offiziellen-regeln-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122168-blood-bowl-die-offiziellen-regeln-2te-edition-deutsch-4040999021-1.webp?v=1784578738
     evidence:
       - ret-radaddel:/blood-bowl-die-offiziellen-regeln-2te-edition-deutsch
@@ -2930,8 +2935,9 @@ products:
     eanConfidence: provisional
     gameSystems: [warhammer-40k]
     category: miniatures
-    status: current
-    basis: {status: retailer, category: code, gameSystems: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: code}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/alt-chaos-space-marines-defiler
     evidence: [ret-radaddel:/alt-chaos-space-marines-defiler]
   - id: games-workshop/chaos-space-marines-world-eater-terminator-azrakh-the-annihilator
@@ -3095,6 +3101,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: paint-barcode, role: paint-archive, gameSystems: not-applicable}
+    firstListed: '2026-08-01'
     url: https://www.gamenerdz.com/citadel-colour-air-paint-ironbreaker-24ml
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/air-ironbreaker-28-47-games-workshop-radaddel_010981f5.webp?v=1790903294
     evidence: [bdb-goupc:5011921115778, ret-gamenerdz:/citadel-colour-air-paint-ironbreaker-24ml, ret-radaddel:air-ironbreaker-28-47]
@@ -3162,6 +3169,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: paint-barcode, role: paint-archive, gameSystems: not-applicable}
+    firstListed: '2026-07-26'
     url: https://www.gamenerdz.com/citadel-colour-air-paint-vulkan-green-24ml
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/air-vulkan-green-28-65-games-workshop-radaddel_58966b0d.webp?v=1790903288
     evidence: [ret-gamenerdz:/citadel-colour-air-paint-vulkan-green-24ml, ret-radaddel:air-vulkan-green-28-65]
@@ -3714,6 +3722,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: unknown}
+    firstListed: '2026-10-31'
     url: https://radaddel.de/products/der-flug-der-eisenstein-pb-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/der-flug-der-eisenstein-pb-deutsch-games-workshop-radaddel.webp?v=1793409190
     evidence: [ret-radaddel:der-flug-der-eisenstein-pb-deutsch]
@@ -3725,6 +3734,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: setting, settings: code}
+    firstListed: '2026-10-03'
     url: https://radaddel.de/products/die-schattenchronik-von-terra-sammelband-pb-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/die-schattenchronik-von-terra-sammelband-pb-deutsch-games-workshop-radaddel.webp?v=1790989572
     evidence: [ret-radaddel:die-schattenchronik-von-terra-sammelband-pb-deutsch]
@@ -3749,8 +3759,9 @@ products:
     eanConfidence: provisional
     language: de
     category: book
-    status: current
-    basis: {status: retailer, category: code, gameSystems: unknown}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: unknown}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/eidolon-der-goldene-hammer-deutsch
     evidence: [ret-radaddel:/eidolon-der-goldene-hammer-deutsch]
   - id: games-workshop/einblick-in-warhammer-deutsch
@@ -3762,6 +3773,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: unknown}
+    firstListed: '2026-11-21'
     url: https://radaddel.de/products/einblick-in-warhammer-2026-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/einblick-in-warhammer-deutsch-games-workshop-radaddel.webp?v=1795395719
     evidence: [ret-radaddel:einblick-in-warhammer-2026-deutsch]
@@ -3771,8 +3783,9 @@ products:
     eanConfidence: provisional
     gameSystems: [warhammer-40k]
     category: book
-    status: current
-    basis: {status: retailer, category: code, gameSystems: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: code}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/einsteiger-leitfaden-warhammer-40.000
     evidence: [ret-radaddel:/einsteiger-leitfaden-warhammer-40.000]
   - id: games-workshop/eldar-flesh-dry-paint-12ml
@@ -3853,8 +3866,9 @@ products:
     eanConfidence: provisional
     language: de
     category: book
-    status: current
-    basis: {status: retailer, category: code, gameSystems: unknown}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: unknown}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/feuerdaemmerung-der-stille-koenig-deutsch
     evidence: [ret-radaddel:/feuerdaemmerung-der-stille-koenig-deutsch]
   - id: games-workshop/first-marshal-hb-english
@@ -3868,7 +3882,7 @@ products:
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: unknown}
     firstListed: '2026-02-07'
-    url: https://www.radaddel.de/first-marshal-hb-englisch
+    url: https://tistaminis.com/products/first-marshal-hb-pre-order
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_02_60040281096_BLFirstMarshalENG2026.jpg?v=1770477725
     evidence: [ret-radaddel:/first-marshal-hb-englisch, ret-tistaminis:first-marshal-hb-pre-order]
   - id: games-workshop/flames-of-war-soviet-red-banner-cards
@@ -3937,8 +3951,9 @@ products:
     eanConfidence: provisional
     language: de
     category: book
-    status: current
-    basis: {status: retailer, category: code, gameSystems: unknown}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: unknown}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/fuerst-des-exzesses-deutsch
     evidence: [ret-radaddel:/fuerst-des-exzesses-deutsch]
   - id: games-workshop/fyreslayers-grimhold-exile
@@ -4024,6 +4039,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: unknown}
+    firstListed: '2026-11-21'
     url: https://radaddel.de/products/herren-der-stille-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/herren-der-stille-deutsch-games-workshop-radaddel.webp?v=1795223652
     evidence: [ret-radaddel:herren-der-stille-deutsch]
@@ -4049,8 +4065,9 @@ products:
     language: de
     settings: [warhammer-40k]
     category: book
-    status: current
-    basis: {status: retailer, category: code, gameSystems: setting, settings: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: setting, settings: code}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/horus-heresy-sammelband-1-deutsch
     evidence: [ret-radaddel:/horus-heresy-sammelband-1-deutsch]
   - id: games-workshop/journal-tactica-battle-of-tallarn-pt-2
@@ -4074,6 +4091,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: unknown, gameSystems: mapped}
+    firstListed: '2026-12-26'
     url: https://radaddel.de/products/journal-tactica-battle-of-tallarn-pt-2-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/journal-tactica-battle-of-tallarn-pt-2-englisch-games-workshop-radaddel.webp?v=1798247133
     evidence: [ret-radaddel:journal-tactica-battle-of-tallarn-pt-2-englisch]
@@ -4087,6 +4105,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-10-17'
     url: https://radaddel.de/products/khazalite-holds-armeeset-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/khazalite-holds-armeeset-deutsch-games-workshop-radaddel.webp?v=1792199244
     evidence: [ret-radaddel:khazalite-holds-armeeset-deutsch]
@@ -4130,7 +4149,7 @@ products:
     gameSystems: [age-of-sigmar]
     category: miniatures
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
     firstListed: '2026-11-07'
     url: https://radaddel.de/products/khazalite-holds-clanshields
@@ -4222,6 +4241,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-11-07'
     url: https://radaddel.de/products/khazalite-holds-kriegsbuch-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/khazalite-holds-kriegsbuch-deutsch-games-workshop-radaddel.webp?v=1794013825
     evidence: [ret-radaddel:khazalite-holds-kriegsbuch-deutsch]
@@ -4264,7 +4284,7 @@ products:
     gameSystems: [age-of-sigmar]
     category: miniatures
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
     firstListed: '2026-11-07'
     url: https://radaddel.de/products/khazalite-holds-runewright
@@ -4334,8 +4354,9 @@ products:
     language: de
     gameSystems: [kill-team]
     category: book
-    status: current
-    basis: {status: retailer, category: code, gameSystems: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: code}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/kill-team-genehmigte-einsaetze-2025-deutsch
     evidence: [ret-radaddel:/kill-team-genehmigte-einsaetze-2025-deutsch]
   - id: games-workshop/kislev-flesh-layer-paint-12ml
@@ -4372,6 +4393,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: unknown}
+    firstListed: '2026-10-03'
     url: https://radaddel.de/products/krakenblut-pb-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/krakenblut-pb-deutsch-games-workshop-radaddel.webp?v=1790989578
     evidence: [ret-radaddel:krakenblut-pb-deutsch]
@@ -4381,8 +4403,9 @@ products:
     eanConfidence: provisional
     language: de
     category: book
-    status: current
-    basis: {status: retailer, category: code, gameSystems: unknown}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: unknown}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/kreuzzug-der-gebrochenen-deutsch
     evidence: [ret-radaddel:/kreuzzug-der-gebrochenen-deutsch]
   - id: games-workshop/lahmian-medium-technical-paint-24ml
@@ -4419,8 +4442,9 @@ products:
     ean: '9781804078266'
     eanConfidence: provisional
     category: book
-    status: current
-    basis: {status: retailer, category: code, gameSystems: unknown}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: unknown}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/lazarus-klinge-der-feindschaft
     evidence: [ret-radaddel:/lazarus-klinge-der-feindschaft]
   - id: games-workshop/leadbelcher-base-paint-12ml
@@ -4438,14 +4462,27 @@ products:
     url: https://www.sceneryworkshop.nl/en/leadbelcher-base-paint-12ml-21-28.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171153/image.jpg
     evidence: [ret-sceneryworkshop:128283679]
+  - id: games-workshop/legiones-astartes-mkii-veteran-squad-with-disintegrators
+    name: 'Legiones Astartes: MkII Veteran Squad with Disintegrators'
+    gameSystems: [horus-heresy]
+    status: current
+    availability: in_stock
+    basis: {status: retailer, category: unknown, gameSystems: mapped}
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/legiones-astartes-mkii-veteran-squad-with-disintegrators
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/legiones-astartes-mkii-veteran-squad-with-disintegrators-games-workshop-radaddel.webp?v=1798593155
+    evidence:
+      - ret-radaddel:/legiones-astartes-mkii-veteran-squad-with-disintegrators
+      - ret-radaddel:legiones-astartes-mkii-veteran-squad-with-disintegrators
   - id: games-workshop/lelith-hesperax-deutsch
     name: Lelith Hesperax (deutsch)
     ean: '9781836091790'
     eanConfidence: provisional
     language: de
     category: book
-    status: current
-    basis: {status: retailer, category: code, gameSystems: unknown}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: unknown}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/lelith-hesperax-deutsch
     evidence: [ret-radaddel:/lelith-hesperax-deutsch]
   - id: games-workshop/leviadon-blue-contrast-paint-18ml
@@ -4528,6 +4565,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-12-03'
     url: https://radaddel.de/products/maggotkin-of-nurgle-plague-drones-seuchendrohnen
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/maggotkin-of-nurgle-plague-drones-seuchendrohnen-games-workshop-radaddel.webp?v=1796347133
     evidence: [ret-radaddel:maggotkin-of-nurgle-plague-drones-seuchendrohnen]
@@ -4554,6 +4592,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-08-03'
     url: https://radaddel.de/products/middle-earth-matched-play-guide-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/middle-earth-matched-play-guide-englisch-games-workshop-radaddel.webp?v=1785806973
     evidence: [ret-radaddel:middle-earth-matched-play-guide-englisch]
@@ -4714,7 +4753,8 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
-    url: https://www.radaddel.de/nighthaunt-chainrasps
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/nighthaunt-chainrasps
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/118645-nighthaunt-chainrasps-99120207236-1.webp?v=1781228793
     evidence: [ret-radaddel:/nighthaunt-chainrasps, ret-radaddel:nighthaunt-chainrasps]
   - id: games-workshop/ogor-mawtribes-mantrapper
@@ -4726,6 +4766,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-08-15'
     url: https://radaddel.de/products/ogor-mawtribes-mantrapper
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/ogor-mawtribes-mantrapper-games-workshop-radaddel.webp?v=1786756212
     evidence: [ret-radaddel:ogor-mawtribes-mantrapper]
@@ -4737,6 +4778,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: unknown, gameSystems: mapped}
+    firstListed: '2026-08-15'
     url: https://radaddel.de/products/ogor-mawtribes-tyrant
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/ogor-mawtribes-tyrant-games-workshop-radaddel.webp?v=1786756225
     evidence: [ret-radaddel:ogor-mawtribes-tyrant]
@@ -4818,6 +4860,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-08-22'
     url: https://radaddel.de/products/orks-kommand-krew
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/orks-kommand-krew-games-workshop-radaddel.webp?v=1788226366
     evidence: [ret-radaddel:orks-kommand-krew]
@@ -4870,7 +4913,8 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
-    url: https://www.radaddel.de/orruk-warclans-killaboss-with-stab-grot
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/orruk-warclans-killaboss-with-stab-grot
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/130876-orruk-warclans-killaboss-with-stab-grot-1.webp?v=1781217207
     evidence: [ret-radaddel:/orruk-warclans-killaboss-with-stab-grot, ret-radaddel:orruk-warclans-killaboss-with-stab-grot]
   - id: games-workshop/raptors-war-and-shadow-hb-english
@@ -4961,17 +5005,6 @@ products:
     url: https://www.sceneryworkshop.nl/en/screaming-bell-base-paint-12ml-21-30.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171155/image.jpg
     evidence: [ret-sceneryworkshop:128283681]
-  - id: games-workshop/shade-targor-rageshade-18ml-24-31
-    name: 'Shade: Targor Rageshade (18ml) 24-31'
-    shortCode: 24-31
-    category: paint
-    volumeMl: 18
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, role: unknown, gameSystems: not-applicable}
-    url: https://www.radaddel.de/shade-targor-rageshade-18ml-24-31
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/shade-targor-rageshade-18ml-24-31-games-workshop-radaddel.webp?v=1794621869
-    evidence: [ret-radaddel:/shade-targor-rageshade-18ml-24-31, ret-radaddel:shade-targor-rageshade-18ml-24-31]
   - id: games-workshop/shadow-of-the-silver-wolf-hb-english
     name: Shadow of the Silver Wolf (Hb) (English)
     sku: BL3355
@@ -5003,12 +5036,15 @@ products:
     evidence: [ret-sceneryworkshop:128283925]
   - id: games-workshop/siege-of-terra-sammelband-v-deutsch
     name: 'Siege of Terra: Sammelband V (deutsch)'
+    ean: '9781836095347'
+    eanConfidence: provisional
     language: de
     settings: [warhammer-40k]
     category: book
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: setting, settings: code}
+    firstListed: '2026-11-21'
     url: https://radaddel.de/products/siege-of-terra-sammelband-v-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/siege-of-terra-sammelband-v-deutsch-games-workshop-radaddel.webp?v=1795223528
     evidence: [ret-radaddel:siege-of-terra-sammelband-v-deutsch]
@@ -5042,27 +5078,6 @@ products:
     url: https://www.sceneryworkshop.nl/en/slaanesh-grey-layer-paint-12ml-22-12.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171195/image.jpg
     evidence: [ret-sceneryworkshop:128283722]
-  - id: games-workshop/slaves-to-darkness-legion-of-damnation-legion-der-verdammnis
-    name: 'Slaves to Darkness: Legion of Damnation / Legion der Verdammnis'
-    gameSystems: [age-of-sigmar]
-    category: miniatures
-    status: current
-    availability: out_of_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    url: https://radaddel.de/products/slaves-to-darkness-legion-of-damnation-legion-der-verdammnis
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/slaves-to-darkness-legion-of-damnation-legion-der-verdammnis-games-workshop-radaddel.webp?v=1794622302
-    evidence: [ret-radaddel:slaves-to-darkness-legion-of-damnation-legion-der-verdammnis]
-  - id: games-workshop/sons-of-behemat-behemats-schlager-deutsch
-    name: 'Sons of Behemat: Behemats Schläger (deutsch)'
-    gameSystems: [age-of-sigmar]
-    category: miniatures
-    packaging: set
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    url: https://radaddel.de/products/sons-of-behemat-behemats-schlager-deutsch
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/sons-of-behemat-behemats-schlager-deutsch-games-workshop-radaddel.webp?v=1789175310
-    evidence: [ret-radaddel:sons-of-behemat-behemats-schlager-deutsch]
   - id: games-workshop/space-marine-lexicanum-varus
     name: Space Marine Lexicanum Varus
     sku: MTO-103
@@ -5089,16 +5104,6 @@ products:
     url: https://tistaminis.com/products/space-marines-champions-of-armageddon
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/champions_of_armaggedon_b51fd991-e8a0-4e00-b1d5-03b20242875a.avif?v=1797112411
     evidence: [ret-tistaminis:space-marines-champions-of-armageddon]
-  - id: games-workshop/space-marines-eradicators-with-heavy-bolters
-    name: 'Space Marines: Eradicators with Heavy Bolters'
-    gameSystems: [warhammer-40k]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    url: https://radaddel.de/products/space-marines-eradicators-with-heavy-bolters
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/space-marines-eradicators-with-heavy-bolters-games-workshop-radaddel.webp?v=1789780967
-    evidence: [ret-radaddel:space-marines-eradicators-with-heavy-bolters]
   - id: games-workshop/space-marines-heroes-series-3-blister-x1
     name: Space Marines Heroes Series 3 Blister x1
     sku: AAC585
@@ -5114,16 +5119,6 @@ products:
     url: https://tistaminis.com/products/warhammer-chaos-space-marines-space-marines-heroes-series-3-blister-new
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/download_ac7aa0dc-c6af-45df-a9a9-419807264c6d.jpg?v=1760016552
     evidence: [ret-tistaminis:warhammer-chaos-space-marines-space-marines-heroes-series-3-blister-new]
-  - id: games-workshop/space-marines-indomitus-task-force-indomitus-einsatzverband
-    name: 'Space Marines: Indomitus Task Force / Indomitus-Einsatzverband'
-    gameSystems: [warhammer-40k]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    url: https://radaddel.de/products/space-marines-indomitus-task-force-indomitus-einsatzverband
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/space-marines-indomitus-task-force-indomitus-einsatzverband-games-workshop-radaddel.webp?v=1794622313
-    evidence: [ret-radaddel:space-marines-indomitus-task-force-indomitus-einsatzverband]
   - id: games-workshop/space-marines-lieutenant-with-storm-shield
     name: Space Marines Lieutenant with Storm Shield
     sku: NB2189
@@ -5151,16 +5146,6 @@ products:
     url: https://tistaminis.com/products/space-marines-vanguard-taskforce
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/c4637e0e-75db-4a12-8469-ef88e4b7a62a.jpg?v=1764618467
     evidence: [ret-tistaminis:space-marines-vanguard-taskforce]
-  - id: games-workshop/space-wolves-champions-of-fenris-champions-von-fenris
-    name: 'Space Wolves: Champions of Fenris / Champions von Fenris'
-    gameSystems: [warhammer-40k]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    url: https://radaddel.de/products/space-wolves-champions-of-fenris-champions-von-fenris
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/space-wolves-champions-of-fenris-champions-von-fenris-games-workshop-radaddel.webp?v=1794622339
-    evidence: [ret-radaddel:space-wolves-champions-of-fenris-champions-von-fenris]
   - id: games-workshop/space-wolves-grey-contrast-paint-18ml
     name: Space Wolves Grey - Contrast Paint - 18ml
     shortCode: 29-36
@@ -5232,6 +5217,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-11-14'
     url: https://radaddel.de/products/stormcast-eternals-annihilation-host-heer-der-vernichtung
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/stormcast-eternals-annihilation-host-heer-der-vernichtung-games-workshop-radaddel.webp?v=1794622279
     evidence: [ret-radaddel:stormcast-eternals-annihilation-host-heer-der-vernichtung]
@@ -5317,6 +5303,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-07-25'
     url: https://radaddel.de/products/tau-empire-farstalker-kinband
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tau-empire-farstalker-kinband-games-workshop-radaddel.webp?v=1785551670
     evidence: [ret-radaddel:tau-empire-farstalker-kinband]
@@ -5358,6 +5345,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: setting, settings: code}
+    firstListed: '2026-11-07'
     url: https://radaddel.de/products/terras-zorn-the-scouring-buch-2-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/terras-zorn-the-scouring-buch-2-deutsch-games-workshop-radaddel.webp?v=1794013818
     evidence: [ret-radaddel:terras-zorn-the-scouring-buch-2-deutsch]
@@ -5395,6 +5383,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: setting, settings: code}
+    firstListed: '2026-10-31'
     url: https://radaddel.de/products/the-horus-heresy-saga-galaxy-in-flames-pb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/the-horus-heresy-saga-galaxy-in-flames-pb-englisch-games-workshop-radaddel.webp?v=1793409196
     evidence: [ret-radaddel:the-horus-heresy-saga-galaxy-in-flames-pb-englisch]
@@ -5406,6 +5395,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: setting, settings: code}
+    firstListed: '2026-10-31'
     url: https://radaddel.de/products/the-horus-heresy-saga-the-flight-of-the-eisenstein-hb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/the-horus-heresy-saga-the-flight-of-the-eisenstein-hb-englisch-games-workshop-radaddel.webp?v=1793409272
     evidence: [ret-radaddel:the-horus-heresy-saga-the-flight-of-the-eisenstein-hb-englisch]
@@ -5524,6 +5514,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: unknown}
+    firstListed: '2026-11-21'
     url: https://radaddel.de/products/throne-questoris-royal-hardback-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/throne-questoris-royal-hardback-englisch-games-workshop-radaddel.webp?v=1795223658
     evidence: [ret-radaddel:throne-questoris-royal-hardback-englisch]
@@ -5535,6 +5526,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-11-21'
     url: https://radaddel.de/products/tomb-kings-of-khemri-battle-march-army-gefechtsmarsch-armee
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-battle-march-army-gefechtsmarsch-armee-games-workshop-radaddel.webp?v=1795223575
     evidence: [ret-radaddel:tomb-kings-of-khemri-battle-march-army-gefechtsmarsch-armee]
@@ -5545,6 +5537,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-11-21'
     url: https://radaddel.de/products/tomb-kings-of-khemri-skeleton-archers-skelettbogenschutzen
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-skeleton-archers-skelettbogenschutzen-games-workshop-radaddel.webp?v=1795223600
     evidence: [ret-radaddel:tomb-kings-of-khemri-skeleton-archers-skelettbogenschutzen]
@@ -5555,6 +5548,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-11-21'
     url: https://radaddel.de/products/tomb-kings-of-khemri-skeleton-chariots-skelettstreitwagen
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-skeleton-chariots-skelettstreitwagen-games-workshop-radaddel.webp?v=1795223664
     evidence: [ret-radaddel:tomb-kings-of-khemri-skeleton-chariots-skelettstreitwagen]
@@ -5565,6 +5559,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-11-21'
     url: https://radaddel.de/products/tomb-kings-of-khemri-skeleton-horsemen-skelettreiter
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-skeleton-horsemen-skelettreiter-games-workshop-radaddel.webp?v=1795223588
     evidence: [ret-radaddel:tomb-kings-of-khemri-skeleton-horsemen-skelettreiter]
@@ -5575,6 +5570,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-11-21'
     url: https://radaddel.de/products/tomb-kings-of-khemri-skeleton-warriors-skelettkrieger
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-skeleton-warriors-skelettkrieger-games-workshop-radaddel.webp?v=1795223611
     evidence: [ret-radaddel:tomb-kings-of-khemri-skeleton-warriors-skelettkrieger]
@@ -5598,6 +5594,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: unknown}
+    firstListed: '2026-10-24'
     url: https://radaddel.de/products/treachery-unbound-pb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/treachery-unbound-pb-englisch-games-workshop-radaddel.webp?v=1792804108
     evidence: [ret-radaddel:treachery-unbound-pb-englisch]
@@ -5623,6 +5620,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-09-29'
     url: https://radaddel.de/products/tyraniden-trygon-tyraniden-morgon
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tyranids-trygon-morgon-games-workshop-radaddel.webp?v=1790730593
     evidence: [ret-radaddel:tyraniden-trygon-tyraniden-morgon]
@@ -5633,6 +5631,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-09-29'
     url: https://radaddel.de/products/tyranid-tyrannocyte
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tyranids-tyrannocytesporocyst-mucolid-spore-games-workshop-radaddel.webp?v=1790730600
     evidence: [ret-radaddel:tyranid-tyrannocyte]
@@ -5709,6 +5708,7 @@ products:
     status: current
     availability: out_of_stock
     basis: {status: retailer, category: code, gameSystems: code}
+    firstListed: '2026-11-10'
     url: https://radaddel.de/products/war-in-rohan-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/war-in-rohan-englisch-games-workshop-radaddel.webp?v=1794360257
     evidence: [ret-radaddel:war-in-rohan-englisch]
@@ -5719,8 +5719,9 @@ products:
     gameSystems: [warhammer-40k]
     category: miniatures
     packaging: set
-    status: current
-    basis: {status: retailer, category: code, gameSystems: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: code}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/warhammer-40.000-einsteiger-set-deutsch
     evidence: [ret-radaddel:/warhammer-40.000-einsteiger-set-deutsch]
   - id: games-workshop/warhammer-40-000-getting-started-with-orks
@@ -6219,6 +6220,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, role: code, gameSystems: not-applicable}
+    firstListed: '2026-09-25'
     url: https://radaddel.de/products/warhammer-colour-base-brush-xl
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/warhammer-colour-base-brush-xl-games-workshop-radaddel.webp?v=1790385311
     evidence: [ret-radaddel:warhammer-colour-base-brush-xl]
@@ -8397,8 +8399,9 @@ products:
     eanConfidence: provisional
     language: de
     category: book
-    status: current
-    basis: {status: retailer, category: code, gameSystems: unknown}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: unknown}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/weitschuss-deutsch
     evidence: [ret-radaddel:/weitschuss-deutsch]
   - id: games-workshop/wh-underworlds-arena-mortis-deutsch
@@ -8407,8 +8410,9 @@ products:
     eanConfidence: provisional
     gameSystems: [warhammer-underworlds]
     category: game-accessory
-    status: current
-    basis: {status: retailer, category: code, gameSystems: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: code}
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/wh-underworlds-arena-mortis-deutsch
     evidence: [ret-radaddel:/wh-underworlds-arena-mortis-deutsch]
   - id: games-workshop/whisperblade-hb
@@ -8431,6 +8435,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: unknown}
+    firstListed: '2026-10-31'
     url: https://radaddel.de/products/whisperblade-hb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/whisperblade-hb-englisch-games-workshop-radaddel.webp?v=1793409209
     evidence: [ret-radaddel:whisperblade-hb-englisch]
@@ -8453,6 +8458,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: lexicon, gameSystems: unknown}
+    firstListed: '2026-11-07'
     url: https://radaddel.de/products/white-dwarf-530-nov-26-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/white-dwarf-530-nov-26-deutsch-games-workshop-radaddel.webp?v=1794014038
     evidence: [ret-radaddel:white-dwarf-530-nov-26-deutsch]
@@ -8504,6 +8510,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: setting, settings: code}
+    firstListed: '2026-11-07'
     url: https://radaddel.de/products/wrath-of-terra-the-scouring-book-2-hb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/wrath-of-terra-the-scouring-book-2-hb-englisch-games-workshop-radaddel.webp?v=1794014031
     evidence: [ret-radaddel:wrath-of-terra-the-scouring-book-2-hb-englisch]

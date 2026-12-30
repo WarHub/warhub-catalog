@@ -345,6 +345,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 23.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Dark-Angels-Interrogator-Chaplain-2017
@@ -597,6 +598,7 @@ products:
     status: discontinued
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     withdrawnDate: '2026-09-25'
     priceGbp: 18.5
     priceDate: '2026-07-13'
@@ -624,6 +626,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 18.75
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Raven-Guard-Primaris-Upgrades-2020
@@ -953,7 +956,6 @@ products:
       - mfr-gw-trade:99070101063
       - ret-goblingaming:space-marines-primaris-librarian
       - ret-radaddel:/space-marines-primaris-librarian
-      - ret-radaddel:space-marines-librarian
   - id: games-workshop/99070101064
     name: Space Wolves Upgrades
     productCode: '99070101064'
@@ -965,10 +967,13 @@ products:
     faction: space-wolves
     category: miniatures
     status: discontinued
-    basis: {status: maker, category: code, gameSystems: code}
+    availability: in_stock
+    basis: {status: maker, category: code, gameSystems: mapped}
     firstListed: '2020-10-26'
     withdrawnDate: '2025-06-16'
-    evidence: [mfr-gw-trade:99070101064]
+    url: https://radaddel.de/products/space-wolves-upgrades
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/space-wolves-upgrades-games-workshop-radaddel_ac38c4b1-fa89-4961-800b-78490ae6c2c5.webp?v=1797123951
+    evidence: [mfr-gw-trade:99070101064, ret-radaddel:space-wolves-upgrades]
   - id: games-workshop/99070101065
     name: Iron Priest
     productCode: '99070101065'
@@ -2159,6 +2164,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 21.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Craftworlds-Spiritseer-2019
@@ -3313,6 +3319,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 19.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Succubus-2014
@@ -3730,6 +3737,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2026-09-29'
     priceGbp: 21.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/acolyte-iconward-2016
@@ -5088,6 +5096,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 22.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Kharadron-Overlords-Endrinmaster-2017
@@ -5367,7 +5376,7 @@ products:
     withdrawnDate: '2023-06-05'
     priceGbp: 9.0
     priceDate: '2018-02-09'
-    url: https://www.radaddel.de/soulblight-gravelords-necromancer
+    url: https://radaddel.de/products/soulblight-gravelords-necromancer
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/108109-soulblight-gravelords-necromancer-99120207206-1.webp?v=1781188493
     evidence:
       - arc-gw-webstore:/en-GB/The-Deathmages-Necromancer-2016
@@ -5523,7 +5532,7 @@ products:
     basis: {status: maker, category: code, gameSystems: mapped}
     firstListed: '2021-05-10'
     withdrawnDate: '2025-04-14'
-    url: https://www.radaddel.de/soulblight-gravelords-vampire-lord
+    url: https://radaddel.de/products/soulblight-gravelords-vampire-lord
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122661-soulblight-gravelords-vampire-lord-99120207204-1.webp?v=1781199309
     evidence:
       - mfr-gw-trade:99070207014
@@ -5627,7 +5636,7 @@ products:
     basis: {status: maker, category: code, gameSystems: mapped}
     firstListed: '2023-06-05'
     withdrawnDate: '2025-07-04'
-    url: https://www.radaddel.de/soulblight-gravelords-wight-king
+    url: https://radaddel.de/products/soulblight-gravelords-wight-king
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/108636-soulblight-gravelords-wight-king-99120207207-1.webp?v=1781188588
     evidence:
       - mfr-gw-trade:99070207020
@@ -5647,6 +5656,7 @@ products:
     status: current
     availability: out_of_stock
     basis: {status: maker, category: code, gameSystems: mapped}
+    firstListed: '2025-12-28'
     url: https://www.gamenerdz.com/warhammer-age-of-sigmar-ossiarch-bonereapers-mortisan-boneshaper
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/120563-ossiarch-bonereapers-mortisan-boneshaper-99120207208-1.webp?v=1785547437
     evidence:
@@ -5926,6 +5936,7 @@ products:
     status: current
     availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 29.5
     priceDate: '2026-07-13'
     url: https://www.warhammer.com/en-GB/shop/Ironjawz-Orruk-Megaboss
@@ -5953,6 +5964,7 @@ products:
     status: current
     availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 26.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Ironjawz-Orruk-Weirdnob-Shaman

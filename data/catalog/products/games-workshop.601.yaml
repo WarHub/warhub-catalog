@@ -402,6 +402,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: setting, settings: derived}
+    firstListed: '2025-12-28'
     url: https://www.goblingaming.co.uk/products/ciaphas-cain-hero-of-the-imperium
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/ciaphas-cain-hero-of-the-imperium-softback-warhamm.jpg?v=1560801977
     evidence:
@@ -1369,7 +1370,7 @@ products:
     basis: {status: maker, category: mapped, gameSystems: setting, settings: code}
     firstListed: '2024-09-02'
     withdrawnDate: '2026-03-30'
-    url: https://www.radaddel.de/temple-of-silence-englisch
+    url: https://radaddel.de/products/temple-of-silence-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129774-temple-of-silence-englisch-60100181358-1.webp?v=1781214887
     evidence:
       - mfr-gw-trade:60100181358
@@ -1662,6 +1663,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: setting, settings: derived}
+    firstListed: '2025-12-28'
     url: https://www.goblingaming.co.uk/products/ahriman-the-omnibus-sb
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/ahriman-the-omnibus-softback-warhammer-40k-the-bla.jpg?v=1560801994
     evidence:
@@ -2594,6 +2596,7 @@ products:
     status: discontinued
     basis: {status: maker, category: code, gameSystems: setting, settings: code}
     firstListed: '2025-06-23'
+    lastListed: '2026-07-14'
     withdrawnDate: '2026-05-22'
     url: https://www.radaddel.de/the-silent-king-pb-englisch
     evidence: [mfr-gw-trade:60100181513, ret-radaddel:/the-silent-king-pb-englisch]
@@ -2647,6 +2650,7 @@ products:
     status: discontinued
     basis: {status: maker, category: code, gameSystems: setting, settings: code}
     firstListed: '2025-06-23'
+    lastListed: '2026-07-14'
     withdrawnDate: '2026-04-20'
     url: https://www.radaddel.de/oaths-of-damnation-pb-englisch
     evidence: [mfr-gw-trade:60100181516, ret-radaddel:/oaths-of-damnation-pb-englisch]
@@ -2678,9 +2682,9 @@ products:
     settings: [warhammer-40k]
     category: book
     status: discontinued
-    availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: setting, settings: code}
     firstListed: '2025-06-09'
+    lastListed: '2026-08-25'
     withdrawnDate: '2026-05-22'
     url: https://www.radaddel.de/dominion-genesis-pb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/132229-dominion-genesis-pb-englisch-60100181518-1.webp?v=1781220218
@@ -2768,9 +2772,9 @@ products:
     settings: [warhammer-40k]
     category: book
     status: discontinued
-    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: setting, settings: code}
     firstListed: '2025-07-21'
+    lastListed: '2026-08-25'
     withdrawnDate: '2026-03-30'
     url: https://www.radaddel.de/broken-crusade-pb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/132466-broken-crusade-pb-englisch-60100181523-1.webp?v=1781220848
@@ -2918,9 +2922,9 @@ products:
     settings: [warhammer-40k]
     category: book
     status: discontinued
-    availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: setting, settings: code}
     firstListed: '2025-10-20'
+    lastListed: '2026-08-25'
     withdrawnDate: '2025-12-08'
     url: https://www.radaddel.de/death-and-duty-pb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/133191-death-and-duty-pb-englisch-60100181531-1.webp?v=1784586179
@@ -2991,7 +2995,7 @@ products:
     basis: {status: maker, category: mapped, gameSystems: setting, settings: code}
     firstListed: '2026-01-05'
     withdrawnDate: '2026-05-18'
-    url: https://www.radaddel.de/farsight-blade-of-truth-pb-englisch
+    url: https://tistaminis.com/products/farsight-blade-of-truth-pb-pre-order
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/133712-farsight-blade-of-truth-pb-englisch-60100181535-1.webp?v=1781229122
     evidence:
       - mfr-gw-trade:60100181535
@@ -6033,6 +6037,7 @@ products:
     status: discontinued
     basis: {status: maker, category: code, gameSystems: setting, settings: code}
     firstListed: '2023-10-16'
+    lastListed: '2026-07-14'
     withdrawnDate: '2026-05-22'
     url: https://www.radaddel.de/word-bearers-omnibus-englisch
     evidence: [mfr-gw-trade:60100181846, ret-radaddel:/word-bearers-omnibus-englisch]
@@ -7982,9 +7987,10 @@ products:
     language: en
     settings: [age-of-sigmar]
     category: book
-    status: current
-    basis: {status: retailer, category: code, gameSystems: setting, settings: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: setting, settings: code}
     firstListed: '2023-10-23'
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/the-vulture-lord-englisch
     evidence: [mfr-gw-trade:60100281316, ret-radaddel:/the-vulture-lord-englisch]
   - id: games-workshop/60100281317
@@ -8111,9 +8117,10 @@ products:
     language: en
     settings: [age-of-sigmar]
     category: book
-    status: current
-    basis: {status: retailer, category: code, gameSystems: setting, settings: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: setting, settings: code}
     firstListed: '2023-11-13'
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/the-last-volari-englisch
     evidence: [mfr-gw-trade:60100281325, ret-radaddel:/the-last-volari-englisch]
   - id: games-workshop/60100281326
@@ -8197,7 +8204,7 @@ products:
     availability: in_stock
     basis: {status: retailer, category: mapped, gameSystems: setting, settings: code}
     firstListed: '2025-12-15'
-    url: https://www.radaddel.de/gotrek-gurnisson-verminslayer-pb-englisch
+    url: https://radaddel.de/products/gotrek-gurnisson-verminslayer-pb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/133621-gotrek-gurnisson-verminslayer-pb-englisch-60100281330-1.webp?v=1781229390
     evidence:
       - mfr-gw-trade:60100281330
