@@ -523,6 +523,195 @@ ak-interactive:
         Copper: AKM033_01-scaled.jpg
         Brass: AKM034_01-scaled.jpg
       region: { x0: 0.31, y0: 0.71, x1: 0.33, y1: 0.73 }
+    # AK's own pictures, on the product pages of a shop. Here the stroke beside the tube.
+    - id: dense-acrylic-strokes
+      type: item-image
+      set: Artistic Dense Acrylic
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AKAD019, AKAD020, AKAD021, AKAD022, AKAD023, AKAD024, AKAD025, AKAD026, AKAD027, AKAD028, AKAD029, AKAD030, AKAD031, AKAD032, AKAD033, AKAD034, AKAD035, AKAD036]
+      spellings:
+        Paynes Grey: 1/7/1/80359_rd.jpg
+        Violet Grey: 3/7/1/80359_rd.jpg
+        Golden Flesh: 4/7/1/80359_rd.jpg
+        Pale Flesh: 5/7/1/80359_rd.jpg
+        Cold Skin: 6/7/1/80359_rd.jpg
+        Golden Yellow: 8/7/1/80359_rd.jpg
+        Intense Yellow: 0/8/1/80359_rd.jpg
+        Oxide Yellow: 1/8/1/80359_rd.jpg
+        Crimson: 2/8/1/80359_rd.jpg
+        Burgundy Wine Red: 3/8/1/80359_rd.jpg
+        Prussian Blue: 5/8/1/80359_rd.jpg
+        Dark Prussian Blue: 6/8/1/80359_rd.jpg
+        Oxford Blue: 8/8/1/80359_rd.jpg
+        Turquoise: 9/8/1/80359_rd.jpg
+        Napoleonic Green: 0/0/2/80359_rd.jpg
+        Moss Green: 3/0/2/80359_rd.jpg
+        Jade Green: 4/1/2/80359_rd.jpg
+        Lime Green: 7/1/2/80359_rd.jpg
+      region: { x0: 0.6, y0: 0.47, x1: 0.67, y1: 0.54 }
+    # The paste, spread on white. The snow is as white as what is behind it.
+    - id: terrain-spreads
+      type: item-image
+      set: Wargame Terrains
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AK1217, AK1218, AK1219, AK1220, AK1221, AK1222, AK1223, AK1224, AK1225, AK1226, AK1227, AK1228, AK1229, AK1230, AK1231, AK1232, AK1233, AK1234]
+      spellings:
+        Plague Ground: 2/9/9/46892_rd.jpg
+        Fire Land: 3/0/0/46893_rd.jpg
+        Shadow Soil: 7/0/0/46893_rd.jpg
+        Daemon Earth: 1/1/0/46893_rd.jpg
+        Sunrise Blaze: 5/1/0/46893_rd.jpg
+        Turquoise Mine: 9/1/0/46893_rd.jpg
+        Emerald Sphere: 3/2/0/46893_rd.jpg
+        Lunar Desert: 8/2/0/46893_rd.jpg
+        Dark Earth: 4/3/0/46893_rd.jpg
+        Muddy Ground: 8/3/0/46893_rd.jpg
+        Snow: 2/4/0/46893_rd.jpg
+        Asphalt: 6/4/0/46893_rd.jpg
+        Concrete: 1/5/0/46893_rd.jpg
+        Wet Ground: 0/6/0/46893_rd.jpg
+        Dry Ground: 4/6/0/46893_rd.jpg
+        Bloody Land: 8/6/0/46893_rd.jpg
+        Sorcery Ground: 2/7/0/46893_rd.jpg
+        Volcanic Earth: 7/7/0/46893_rd.jpg
+      rejectBackdrop: false
+      region: { x0: 0.42, y0: 0.5, x1: 0.58, y1: 0.62 }
+    # One stroke of the brush.
+    - id: wargame-pigment-strokes
+      type: item-image
+      set: Wargame Liquid Pigments
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AK1201, AK1203, AK1204, AK1206, AK1207, AK1208, AK1209, AK1210, AK1212, AK1214, AK1215]
+      spellings:
+        Acid Yellow: 4/1/9/46892_rd.jpg
+        Chaos Dirt: 7/2/9/46892_rd.jpg
+        Raider Earth: 0/3/9/46892_rd.jpg
+        Psychic Blue: 6/3/9/46892_rd.jpg
+        Light Rust Dust: 9/3/9/46892_rd.jpg
+        Dark Rust Dust: 2/4/9/46892_rd.jpg
+        Fire Breath: 5/4/9/46892_rd.jpg
+        Light Clay: 8/4/9/46892_rd.jpg
+        Green Oxide: 4/5/9/46892_rd.jpg
+        Medium Earth: 0/6/9/46892_rd.jpg
+        Desert Dust: 3/6/9/46892_rd.jpg
+      region: { x0: 0.35, y0: 0.5, x1: 0.42, y1: 0.53 }
+    # The foot of the jar, under the label.
+    - id: liquid-pigment-feet
+      type: item-image
+      set: Liquid Pigments
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AK14001, AK14002, AK14003, AK14004, AK14005, AK14006, AK14007, AK14008, AK14009, AK14010, AK14011, AK14012, AK14013, AK14014]
+      spellings:
+        Standard Rust: 4/9/6/56679_rd.jpg
+        Ochre Rust: 6/9/6/56679_rd.jpg
+        Old Rust: 8/9/6/56679_rd.jpg
+        Dark Earth: 0/0/7/56679_rd.jpg
+        Rubble Dust: 2/0/7/56679_rd.jpg
+        Concrete: 4/0/7/56679_rd.jpg
+        Beach Sand: 6/0/7/56679_rd.jpg
+        Vietnam Earth: 8/0/7/56679_rd.jpg
+        Light European Earth: 0/1/7/56679_rd.jpg
+        Ochre Earth: 2/1/7/56679_rd.jpg
+        Brick Dust: 4/1/7/56679_rd.jpg
+        Dry Mud: 6/1/7/56679_rd.jpg
+        Dark Mud: 8/1/7/56679_rd.jpg
+        Dust: 0/2/7/56679_rd.jpg
+      region: { x0: 0.45, y0: 0.748, x1: 0.55, y1: 0.768 }
+    # The strokes behind the marker. Those of the two aluminiums run from light to dark and are read in the middle.
+    - id: rc-marker-strokes
+      type: item-image
+      set: RC Markers
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [RCM010, RCM011, RCM032, RCM034]
+      spellings:
+        Aluminium: 1/9/8/62489_rd.jpg
+        Dark Aluminium: 4/9/8/62489_rd.jpg
+        Gun Metal: 9/7/9/62489_rd.jpg
+        Flat White: 3/8/9/62489_rd.jpg
+      region: { x0: 0.5, y0: 0.27, x1: 0.6, y1: 0.3 }
+    # The bottle above its label.
+    - id: microfiller-shoulders
+      type: item-image
+      set: Xtreme Metal
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AK757, AK758, AK759]
+      spellings:
+        Black Primer and Microfiller: 6/8/2/12373_rd.jpg
+        Grey Primer and Microfiller: 0/9/2/12373_rd.jpg
+        White Primer and Microfiller: 4/9/2/12373_rd.jpg
+      rejectBackdrop: false
+      region: { x0: 0.52, y0: 0.36, x1: 0.59, y1: 0.42 }
+    # The foot of the clear bottle. It stands at the right on wide pictures, on square ones at the right or in the middle.
+    - id: primer-bottle-feet-wide
+      type: item-image
+      set: Primer
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AK176, AK177, AK178]
+      spellings:
+        Dark Yellow Primer: 8/0/9/2978_rd.jpg
+        White Primer: 0/4/4/3289_rd.jpg
+        Black Primer: 2/4/4/3289_rd.jpg
+      rejectBackdrop: false
+      region: { x0: 0.68, y0: 0.87, x1: 0.74, y1: 0.895 }
+    - id: primer-bottle-foot-low
+      type: item-image
+      set: Primer
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AK175]
+      spellings:
+        Grey Primer: 6/0/9/2978_rd.png
+      rejectBackdrop: false
+      region: { x0: 0.68, y0: 0.9, x1: 0.74, y1: 0.93 }
+    - id: primer-bottle-feet-right
+      type: item-image
+      set: Primer
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AK179, AK180, AK181, AK182]
+      spellings:
+        Russian Primer: 7/2/7/5018_rd.jpg
+        Red Primer: 8/6/9/4235_rd.jpg
+        Desert Sand Primer: 0/3/7/5018_rd.jpg
+        Olive Drab Primer: 1/7/9/4235_rd.jpg
+      region: { x0: 0.7, y0: 0.91, x1: 0.78, y1: 0.94 }
+    - id: primer-bottle-feet-middle
+      type: item-image
+      set: Primer
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AK184, AK185]
+      spellings:
+        Rust Primer: 3/3/7/5018_rd.jpg
+        Tracks Primer: 6/3/7/5018_rd.jpg
+      region: { x0: 0.5, y0: 0.91, x1: 0.58, y1: 0.94 }
+    # The coloured band of the can, above the name.
+    - id: wargame-spray-bands
+      type: item-image
+      set: Spray
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AK1051, AK1055]
+      spellings:
+        Blue Berets: 1/6/3/45644_rd.jpg
+        Pretorian Yellow: 5/8/3/45644_rd.jpg
+      region: { x0: 0.41, y0: 0.722, x1: 0.44, y1: 0.738 }
+    # The glass between the lid and the label.
+    - id: uniform-filter-glass
+      type: item-image
+      set: Weathering Effects
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AK3017, AK3018, AK3019]
+      spellings:
+        Uniform Definition Filter Green Glaze: 2/3/8/17448_rd.jpg
+        Uniform Definition Filter Brown Glaze: 4/3/8/17448_rd.jpg
+        Uniform Definition Filter Dark Brown Glaze: 7/3/8/17448_rd.jpg
+      region: { x0: 0.54, y0: 0.455, x1: 0.6, y1: 0.48 }
+    # The bottle above its label.
+    - id: white-ink-glass
+      type: item-image
+      set: Inks
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AK16013]
+      spellings:
+        Inmaculate White: 0/5/9/57950_rd.jpg
+      region: { x0: 0.47, y0: 0.515, x1: 0.53, y1: 0.54 }
 army-painter:
   # No TAP chart PDF is code-anchored (posters/naming charts are name-keyed or raster-text;
   # /pages/downloads inventoried 2026-07-24), so the product photos are the source. Warpaints Air's
