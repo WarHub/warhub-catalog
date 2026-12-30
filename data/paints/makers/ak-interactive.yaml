@@ -52,8 +52,7 @@ ranges:
   Quick Markers: {type: Marker, container: marker}
   RC Markers: {type: Marker, container: marker}
   Metallic Markers: {type: Marker, container: marker}
-  # Pencils of paint that are drawn on like a marker. No container of the list fits.
-  Weathering Pencils: {type: Marker, typeIsFixed: true}
+  Weathering Pencils: {type: Marker, typeIsFixed: true, container: pencil} # of paint, and drawn on like a marker
   Acrylic Wash: {type: Wash, volumeMl: 17, container: dropper}
 names:
 - {isClear: true, range: Quick Markers}

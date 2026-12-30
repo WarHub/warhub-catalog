@@ -4621,7 +4621,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0275
     ean: '8432074002758'
-    details: {set: Acrylics, hex: '', volumeMl: 17, container: dropper, type: Standard, finish: Matte}
+    details: {set: Acrylics, hex: '#C1A84B', hexBasis: chart, volumeMl: 17, container: dropper, type: Standard, finish: Matte}
   - name: Giallo Mimetico 4
     id: ammo-mig/giallo-mimetico-4
     status: current
@@ -10136,7 +10136,8 @@ paints:
     ean: '8432074006213'
     details:
       set: DIO Drybrush
-      hex: ''
+      hex: '#E1E1E1'
+      hexBasis: chart
       volumeMl: 40
       container: jar
       type: Dry
@@ -12636,7 +12637,14 @@ paints:
     role: colour
     firstSeen: '2026-12-27'
     productCode: IONIC-0270
-    details: {set: Ionic Smart Colors, hex: '', volumeMl: 20, container: dropper, type: Standard, finish: Matte}
+    details:
+      set: Ionic Smart Colors
+      hex: '#B41470'
+      hexBasis: chart
+      volumeMl: 20
+      container: dropper
+      type: Standard
+      finish: Matte
   - name: Black Brown
     id: ammo-mig/black-brown
     status: current
@@ -15365,7 +15373,7 @@ paints:
     imageUrl: https://www.migjimenez.com/48886-large_default/ionic-mahogany.jpg
     priceEur: 4.05
     priceDate: '2026-12-30'
-    details: {set: Ionic Smart Inks, hex: '', volumeMl: 17, type: Ink, finish: Matte, opacity: transparent}
+    details: {set: Ionic Smart Inks, hex: '#3E2B24', hexBasis: chart, volumeMl: 17, type: Ink, finish: Matte, opacity: transparent}
   - name: Maple Ink
     id: ammo-mig/maple-ink
     status: current
@@ -15377,7 +15385,7 @@ paints:
     imageUrl: https://www.migjimenez.com/48887-large_default/ionic-maple.jpg
     priceEur: 4.05
     priceDate: '2026-12-30'
-    details: {set: Ionic Smart Inks, hex: '', volumeMl: 17, type: Ink, finish: Matte, opacity: transparent}
+    details: {set: Ionic Smart Inks, hex: '#372E25', hexBasis: chart, volumeMl: 17, type: Ink, finish: Matte, opacity: transparent}
   - name: Orange Ink
     id: ammo-mig/orange-ink
     status: current
@@ -19522,6 +19530,7 @@ paints:
   - name: Plasticator Thick
     id: ammo-mig/plasticator-thick
     status: current
+    colourless: true
     role: primer
     firstSeen: '2026-12-27'
     productCode: AMIG2076
@@ -19534,6 +19543,7 @@ paints:
   - name: Plasticator Thin
     id: ammo-mig/plasticator-thin
     status: current
+    colourless: true
     role: primer
     firstSeen: '2026-12-27'
     productCode: AMIG2075
@@ -20190,7 +20200,14 @@ paints:
     firstSeen: '2026-12-27'
     productCode: R-2204
     ean: '8432074122043'
-    details: {set: Rail Center - Nature Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Rail Center - Nature Effects
+      hex: '#4E3D2D'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Desert Dust
     id: ammo-mig/desert-dust
     status: current
@@ -20293,7 +20310,14 @@ paints:
     imageUrl: https://www.migjimenez.com/35148-large_default/rail-center-prairie-soil-35-ml.jpg
     priceEur: 5.13
     priceDate: '2026-12-30'
-    details: {set: Rail Center - Nature Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Rail Center - Nature Effects
+      hex: '#A7A06B'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Bare Metal
     id: ammo-mig/bare-metal-rail-center-oilbrushers
     status: current
@@ -20849,7 +20873,15 @@ paints:
     imageUrl: https://www.migjimenez.com/35137-large_default/rail-center-aged-wash-35-ml.jpg
     priceEur: 5.13
     priceDate: '2026-12-30'
-    details: {set: Rail Center - Washes, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Rail Center - Washes
+      hex: '#90867D'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Fresh Rust Wash
     id: ammo-mig/fresh-rust-wash
     status: current
@@ -22366,6 +22398,7 @@ paints:
     role: primer
     firstSeen: '2026-12-27'
     productCode: TTH106
+    ean: '7426842918908'
     details: {set: Titans Hobby, hex: '#113E1D', hexBasis: chart, volumeMl: 400, container: spray, type: Spray, finish: Matte}
   - name: Flesh Tone
     id: ammo-mig/flesh-tone
@@ -22693,7 +22726,7 @@ paints:
     imageUrl: https://www.migjimenez.com/29777-large_default/u-rust-powdered-oxide-35g.jpg
     priceEur: 14.13
     priceDate: '2026-12-30'
-    details: {set: U-Rust, hex: '', weightG: 35, type: Technical, finish: Matte}
+    details: {set: U-Rust, hex: '#8A8985', hexBasis: chart, weightG: 35, type: Technical, finish: Matte}
   - name: Rust Oxide Patina
     id: ammo-mig/rust-oxide-patina
     status: current

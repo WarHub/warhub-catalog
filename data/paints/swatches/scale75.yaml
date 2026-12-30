@@ -12,6 +12,12 @@ scale75:
     celestial-vault-metallics-inks-fluor:
       source: https://d1wgd08o7gfznj.cloudfront.net/uploads/gallery_images/f92c89cf-751f-4e73-b88f-ed4e3a5fc8bb/SSMC-001%20CELESTIAL%20VAULT%20COLOR%20CHART.jpg
       sourceSha256: 5984a26dc981babdf51b2b31d4f409d7827e11089b8b34f82096ec0da8f51440
+    prism-boreal:
+      source: https://images.beastsofwar.com/2022/12/Prism-Effects-Boreal-Lights-Examples-Scale75.jpg
+      sourceSha256: c55cc93a990da4b024263a14a7ba3e92b1eb21dcb85adebdf0d1709aca4886b4
+    prism-solar:
+      source: https://images.beastsofwar.com/2022/12/Prism-Effects-Solar-Flare-Examples-Scale75.jpg
+      sourceSha256: dd9579b6d9d0fb7a4419fed0efeb3e1adf5695473309c98a6216dc612f610438
   colours:
     Aluminium|Drop & Paint|SDP-108: {hex: '#B6B7C1', method: item-image, chart: dropper-drop-and-paint}
     Amber Alchemy|Metal N Alchemy Range|SC-93:
@@ -81,8 +87,23 @@ scale75:
     Blood & Wine Red|Scalecolor Games|SCG-02: {hex: '#D32629', method: item-image, chart: dropper-scalecolor-games}
     Blood Red|Drop & Paint|SDP-36: {hex: '#EC3C3E', method: item-image, chart: dropper-drop-and-paint}
     Blue Ink|Artist Range|SART-75: {hex: '#5253BC', method: item-image, chart: bottle-artist-inks}
+    Blue Sand|Prism Effect|SPE-02: {hex: '#5B769E', method: grid-image, chart: prism-boreal, page: 0}
     Bluish Grey|Drop & Paint|SDP-93: {hex: '#C0D2DC', method: item-image, chart: dropper-drop-and-paint}
     Bluish Metal|Drop & Paint|SDP-110: {hex: '#82A7B5', method: item-image, chart: dropper-drop-and-paint}
+    Boreal Beetle|Prism Effect|SPE-05:
+      hex: '#325B55'
+      method: grid-image
+      chart: prism-boreal
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#416E64'}
+          - {pos: 0.3, hex: '#416D63'}
+          - {pos: 0.5, hex: '#325B55'}
+          - {pos: 0.7, hex: '#294447'}
+          - {pos: 0.9, hex: '#202E38'}
     Bronzed Skin|Scalecolor Floww|SFL-18: {hex: '#EFBC75', method: item-image, chart: tube-floww}
     Brown Grey|Scale Color Range|SC-59: {hex: '#5A5356', method: item-image, chart: dropper-scale-color}
     Brown Sienna|Scalecolor Floww|SFL-22: {hex: '#A46D24', method: item-image, chart: tube-floww}
@@ -156,6 +177,20 @@ scale75:
     Complementary Orange|Drop & Paint|SDP-13: {hex: '#F8AF4E', method: item-image, chart: dropper-drop-and-paint}
     Complementary Violet|Drop & Paint|SDP-14: {hex: '#6059C7', method: item-image, chart: dropper-drop-and-paint}
     Confederate Grey|Drop & Paint|SDP-91: {hex: '#C4BFB9', method: item-image, chart: dropper-drop-and-paint}
+    Copper Fire|Prism Effect|SPE-10:
+      hex: '#8D3C10'
+      method: grid-image
+      chart: prism-solar
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#A84919'}
+          - {pos: 0.3, hex: '#A54919'}
+          - {pos: 0.5, hex: '#8D3C10'}
+          - {pos: 0.7, hex: '#65250A'}
+          - {pos: 0.9, hex: '#421608'}
     Coral Red|Drop & Paint|SDP-34: {hex: '#F56D62', method: item-image, chart: dropper-drop-and-paint}
     Crater Orange|Mystic Colors|SMC-10: {hex: '#EA5724', method: grid-image, chart: celestial-vault, page: 0}
     Crimson|Drop & Paint|SDP-50: {hex: '#D6464D', method: item-image, chart: dropper-drop-and-paint}
@@ -167,6 +202,20 @@ scale75:
     Dark Peony Purple|Scalecolor Games|SCG-10: {hex: '#9A2A3A', method: item-image, chart: dropper-scalecolor-games}
     Dark Prussian Blue|Drop & Paint|SDP-21: {hex: '#2C3249', method: item-image, chart: dropper-drop-and-paint}
     Dark Violet|Drop & Paint|SDP-52: {hex: '#B33966', method: item-image, chart: dropper-drop-and-paint}
+    Dead Star|Prism Effect|SPE-08:
+      hex: '#A3A797'
+      method: grid-image
+      chart: prism-boreal
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#B1B59F'}
+          - {pos: 0.3, hex: '#AFB4A1'}
+          - {pos: 0.5, hex: '#A3A797'}
+          - {pos: 0.7, hex: '#8D8F8A'}
+          - {pos: 0.9, hex: '#757978'}
     Decayed Metal|Metal N Alchemy Range|SC-87:
       method: item-image
       chart: stroke-metal-n-alchemy
@@ -231,6 +280,20 @@ scale75:
           - {pos: 0.5, hex: '#90B5A4'}
           - {pos: 0.7, hex: '#99BBAC'}
           - {pos: 0.9, hex: '#A7C5B8'}
+    Emerald Dimension|Prism Effect|SPE-06:
+      hex: '#688673'
+      method: grid-image
+      chart: prism-boreal
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#648378'}
+          - {pos: 0.3, hex: '#698476'}
+          - {pos: 0.5, hex: '#688673'}
+          - {pos: 0.7, hex: '#637A65'}
+          - {pos: 0.9, hex: '#516947'}
     Emerald Green|Drop & Paint|SDP-77: {hex: '#30786F', method: item-image, chart: dropper-drop-and-paint}
     Eryn Green|Scalecolor Games|SCG-17: {hex: '#243A35', method: item-image, chart: dropper-scalecolor-games}
     Field Grey|Scale Color Range|SC-46: {hex: '#596558', method: item-image, chart: dropper-scale-color}
@@ -254,13 +317,69 @@ scale75:
     Gelbbraun|Warfront Range|SW-06: {hex: '#B39759', method: item-image, chart: dropper-warfront}
     Gemini Blue|Mystic Colors|SMC-06: {hex: '#322783', method: grid-image, chart: celestial-vault, page: 0}
     Glorious Yellow|Drop & Paint|SDP-42: {hex: '#E9C748', method: item-image, chart: dropper-drop-and-paint}
+    Golden Coral|Prism Effect|SPE-09:
+      hex: '#AA725A'
+      method: grid-image
+      chart: prism-solar
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#B37759'}
+          - {pos: 0.3, hex: '#B1785B'}
+          - {pos: 0.5, hex: '#AA725A'}
+          - {pos: 0.7, hex: '#965846'}
+          - {pos: 0.9, hex: '#7B3835'}
     Golden Flesh|Drop & Paint|SDP-01: {hex: '#FBDBB6', method: item-image, chart: dropper-drop-and-paint}
+    Golden Moon|Prism Effect|SPE-01:
+      hex: '#A6A185'
+      method: grid-image
+      chart: prism-boreal
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#A7A484'}
+          - {pos: 0.3, hex: '#B0AD8C'}
+          - {pos: 0.5, hex: '#A6A185'}
+          - {pos: 0.7, hex: '#8A8B79'}
+          - {pos: 0.9, hex: '#6B706A'}
     Golden Yellow|Drop & Paint|SDP-45: {hex: '#F8DE53', method: item-image, chart: dropper-drop-and-paint}
     Graphene Grey|Scale Color Range|SC-58: {hex: '#3E4451', method: item-image, chart: dropper-scale-color}
     Graphite Grey|Drop & Paint|SDP-90: {hex: '#464E5F', method: item-image, chart: dropper-drop-and-paint}
     Graugrün|Warfront Range|SW-07: {hex: '#9A894E', method: item-image, chart: dropper-warfront}
     Green Earth|Drop & Paint|SDP-88: {hex: '#887B55', method: item-image, chart: dropper-drop-and-paint}
     Green Ink|Artist Range|SART-76: {hex: '#00885B', method: item-image, chart: bottle-artist-inks, confidence: medium}
+    Green Pearl|Prism Effect|SPE-03:
+      hex: '#6C8887'
+      method: grid-image
+      chart: prism-boreal
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#70918D'}
+          - {pos: 0.3, hex: '#769792'}
+          - {pos: 0.5, hex: '#6C8887'}
+          - {pos: 0.7, hex: '#5A6F76'}
+          - {pos: 0.9, hex: '#475665'}
+    Green Sun|Prism Effect|SPE-07:
+      hex: '#9F9624'
+      method: grid-image
+      chart: prism-boreal
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#A3A132'}
+          - {pos: 0.3, hex: '#A3A232'}
+          - {pos: 0.5, hex: '#9F9624'}
+          - {pos: 0.7, hex: '#928310'}
+          - {pos: 0.9, hex: '#827004'}
     Green Toad|Drop & Paint|SDP-73: {hex: '#40653B', method: item-image, chart: dropper-drop-and-paint}
     Green-eyed Monster|Scalecolor Games|SCG-21: {hex: '#1AC8B1', method: item-image, chart: dropper-scalecolor-games}
     Greenish Blue|Drop & Paint|SDP-25: {hex: '#2E5C77', method: item-image, chart: dropper-drop-and-paint}
@@ -340,6 +459,20 @@ scale75:
     Medium Skin|Drop & Paint|SDP-02: {hex: '#F4DCCB', method: item-image, chart: dropper-drop-and-paint}
     Medium Yellow|Scalecolor Floww|SFL-02: {hex: '#F1DE17', method: item-image, chart: tube-floww}
     Melange Brown|Scalecolor Games|SCG-36: {hex: '#D97D27', method: item-image, chart: dropper-scalecolor-games}
+    Metallic Rose|Prism Effect|SPE-15:
+      hex: '#624941'
+      method: grid-image
+      chart: prism-solar
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#6A584A'}
+          - {pos: 0.3, hex: '#695549'}
+          - {pos: 0.5, hex: '#624941'}
+          - {pos: 0.7, hex: '#563734'}
+          - {pos: 0.9, hex: '#47272A'}
     Meteor Orange|Mystic Colors|SMC-22: {hex: '#EC6708', method: grid-image, chart: celestial-vault-metallics-inks-fluor, page: 0}
     Miami Orange|Drop & Paint|SDP-57: {hex: '#F8DD58', method: item-image, chart: dropper-drop-and-paint}
     Milan Pink|Scalecolor Games|SCG-06: {hex: '#DEBDAC', method: item-image, chart: dropper-scalecolor-games}
@@ -404,6 +537,12 @@ scale75:
     Olive Green|Scalecolor Floww|SFL-11: {hex: '#4E743A', method: item-image, chart: tube-floww}
     Olivgrün 44|Warfront Range|SW-26: {hex: '#6F7F4E', method: item-image, chart: dropper-warfront}
     Olivgrün|Warfront Range|SW-01: {hex: '#687741', method: item-image, chart: dropper-warfront}
+    Ophiuchus|Mystic Colors|SMC-13:
+      hex: '#5A771B'
+      method: estimate
+      chart: vault-bottle
+      source: https://scale75.com/cdn/shop/files/6284.jpg?v=1754469386
+      confidence: medium
     Orange Ink|Artist Range|SART-77: {hex: '#FE6E46', method: item-image, chart: bottle-artist-inks}
     Orange Oxide|Drop & Paint|SDP-62: {hex: '#E4744D', method: item-image, chart: dropper-drop-and-paint}
     Pale Emerald Green|Scalecolor Games|SCG-12: {hex: '#BFC387', method: item-image, chart: dropper-scalecolor-games}
@@ -434,6 +573,7 @@ scale75:
     Petroleum Grey|Scale Color Range|SC-57: {hex: '#403839', method: item-image, chart: dropper-scale-color}
     Pine Green|Drop & Paint|SDP-69: {hex: '#364642', method: item-image, chart: dropper-drop-and-paint}
     Pink Flesh|Drop & Paint|SDP-07: {hex: '#FADAD0', method: item-image, chart: dropper-drop-and-paint}
+    Pink Nacre|Prism Effect|SPE-04: {hex: '#8C7C88', method: grid-image, chart: prism-boreal, page: 0}
     Pink Of Desire|Scalecolor Games|SCG-18: {hex: '#E79888', method: item-image, chart: dropper-scalecolor-games}
     Pinky Gold|Drop & Paint|SDP-118: {hex: '#CDB4B3', method: item-image, chart: dropper-drop-and-paint}
     Pisces Cyan|Mystic Colors|SMC-23: {hex: '#009FE3', method: grid-image, chart: celestial-vault-metallics-inks-fluor, page: 0}
@@ -455,6 +595,7 @@ scale75:
           - {pos: 0.5, hex: '#BC7756'}
           - {pos: 0.7, hex: '#C17C5A'}
           - {pos: 0.9, hex: '#CA8563'}
+    Purple Quasar|Prism Effect|SPE-11: {hex: '#6C5C61', method: grid-image, chart: prism-solar, page: 0}
     Purplish Metal|Drop & Paint|SDP-112: {hex: '#AEA6C4', method: item-image, chart: dropper-drop-and-paint}
     Rainy Grey|Scale Color Range|SC-60: {hex: '#757474', method: item-image, chart: dropper-scale-color}
     Raw Umber|Scalecolor Floww|SFL-20: {hex: '#67462F', method: item-image, chart: tube-floww}
@@ -490,9 +631,37 @@ scale75:
     Sexy Zombie Skin|Scalecolor Games|SCG-15: {hex: '#CAD6D2', method: item-image, chart: dropper-scalecolor-games}
     Siesta Blue|Scalecolor Games|SCG-25: {hex: '#1B2A3B', method: item-image, chart: dropper-scalecolor-games}
     Silver Moon|Mystic Colors|SMC-18: {hex: '#86909E', method: grid-image, chart: celestial-vault-metallics-inks-fluor, page: 0}
+    Silver Sun|Prism Effect|SPE-13:
+      hex: '#7E7055'
+      method: grid-image
+      chart: prism-solar
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#978A66'}
+          - {pos: 0.3, hex: '#938764'}
+          - {pos: 0.5, hex: '#7E7055'}
+          - {pos: 0.7, hex: '#5B5149'}
+          - {pos: 0.9, hex: '#3D3B38'}
     Sinner Flesh|Scalecolor Games|SCG-14: {hex: '#DFC6BB', method: item-image, chart: dropper-scalecolor-games}
     Slate Grey|Warfront Range|SW-42: {hex: '#3D362F', method: item-image, chart: dropper-warfront}
     Smoke Grey|Warfront Range|SW-41: {hex: '#795F56', method: item-image, chart: dropper-warfront}
+    Solar Sand|Prism Effect|SPE-12:
+      hex: '#956A47'
+      method: grid-image
+      chart: prism-solar
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#A17966'}
+          - {pos: 0.3, hex: '#9E745D'}
+          - {pos: 0.5, hex: '#956A47'}
+          - {pos: 0.7, hex: '#805A1C'}
+          - {pos: 0.9, hex: '#6D4C08'}
     Solar Yellow|Mystic Colors|SMC-03: {hex: '#FEED01', method: grid-image, chart: celestial-vault, page: 0}
     Spearmint|Drop & Paint|SDP-76: {hex: '#C8E7C7', method: item-image, chart: dropper-drop-and-paint}
     Spring Green|Drop & Paint|SDP-67: {hex: '#AFE157', method: item-image, chart: dropper-drop-and-paint}
@@ -500,6 +669,20 @@ scale75:
     Steel|Drop & Paint|SDP-107: {hex: '#A0A3A9', method: item-image, chart: dropper-drop-and-paint}
     Stencil Yellow|Scalecolor Floww|SFL-10: {hex: '#EED442', method: item-image, chart: tube-floww}
     Stone Grey|Scalecolor Floww|SFL-12: {hex: '#ADA3AF', method: item-image, chart: tube-floww}
+    Sulfur Ore|Prism Effect|SPE-16:
+      hex: '#7A7B4C'
+      method: grid-image
+      chart: prism-solar
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#80835B'}
+          - {pos: 0.3, hex: '#80845D'}
+          - {pos: 0.5, hex: '#7A7B4C'}
+          - {pos: 0.7, hex: '#6F6B32'}
+          - {pos: 0.9, hex: '#615619'}
     Sunset Yellow|Drop & Paint|SDP-41: {hex: '#F5CF56', method: item-image, chart: dropper-drop-and-paint}
     Survival Skin|Scalecolor Games|SCG-13: {hex: '#DCAC80', method: item-image, chart: dropper-scalecolor-games}
     Swamp Green|Scalecolor Floww|SFL-23: {hex: '#313831', method: item-image, chart: tube-floww}
@@ -578,6 +761,20 @@ scale75:
     Violet Blue|Drop & Paint|SDP-31: {hex: '#4F498D', method: item-image, chart: dropper-drop-and-paint}
     Violet Grey|Drop & Paint|SDP-96: {hex: '#7D788F', method: item-image, chart: dropper-drop-and-paint}
     Violet Ink|Artist Range|SART-78: {hex: '#543C6F', method: item-image, chart: bottle-artist-inks}
+    Violet Sunset|Prism Effect|SPE-14:
+      hex: '#733D65'
+      method: grid-image
+      chart: prism-solar
+      page: 0
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#784A78'}
+          - {pos: 0.3, hex: '#764471'}
+          - {pos: 0.5, hex: '#733D65'}
+          - {pos: 0.7, hex: '#663350'}
+          - {pos: 0.9, hex: '#552137'}
     Violet|Drop & Paint|SDP-49: {hex: '#383299', method: item-image, chart: dropper-drop-and-paint}
     Virgo White|Mystic Colors|SMC-01: {hex: '#FFFFFF', method: grid-image, chart: celestial-vault, page: 0}
     Vulcan Orange|Fantasy & Games Range|SFG-37: {hex: '#8E592B', method: item-image, chart: dropper-fantasy-games}
