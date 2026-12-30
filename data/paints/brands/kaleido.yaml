@@ -2557,7 +2557,7 @@ paints:
     imageUrl: https://cdn.shopify.com/s/files/1/0728/5866/5281/files/kp104.jpg?v=1754165271
     priceUsd: 7.99
     priceDate: '2026-12-27'
-    details: {set: Primers, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Gloss}
+    details: {set: Primers, hex: '#000000', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Gloss}
   - name: Primer Black
     id: kaleido/primer-black
     status: current
@@ -2738,7 +2738,14 @@ paints:
     imageUrl: https://cdn.shopify.com/s/files/1/0728/5866/5281/files/KC009.jpg?v=1775533242
     priceUsd: 3.49
     priceDate: '2026-12-27'
-    details: {set: Translucent Colors, hex: '', volumeMl: 20, container: bottle, type: Transparent, opacity: transparent}
+    details:
+      set: Translucent Colors
+      hex: '#D5A5F8'
+      hexBasis: chart
+      volumeMl: 20
+      container: bottle
+      type: Transparent
+      opacity: transparent
   - name: Clear Red
     id: kaleido/clear-red
     status: current

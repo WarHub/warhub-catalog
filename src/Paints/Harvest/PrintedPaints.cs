@@ -21,6 +21,7 @@ internal static class PrintedPaints
                 SourceUrl = range.Url ?? PageOf(brand.List!),
                 Source = brand.List!.Source,
                 VolumeMl = paint.VolumeMl ?? range.VolumeMl,
+                WeightG = paint.WeightG ?? range.WeightG,
                 Container = paint.Container ?? range.Container,
                 Type = paint.Type ?? range.Type,
                 Finish = paint.Finish ?? brand.List!.Finishes.FirstOrDefault(given => given.Value.Contains(paint.Number ?? paint.Code, StringComparer.Ordinal)).Key,

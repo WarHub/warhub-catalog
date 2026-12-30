@@ -58,6 +58,9 @@ public static class SwatchRun
             case StatedColours stated:
                 ChartColours.TakeStated(brand, stated);
                 return Task.CompletedTask;
+            case SameColours same:
+                ChartColours.TakeSame(brand, same);
+                return Task.CompletedTask;
             case GwTiles tiles:
                 return TileColours.Read(brand, tiles, refetch, stop);
             case var _ when ChartColours.CopyOf(chart) is null && brand.Downloads.AreOff:

@@ -61,6 +61,7 @@ public sealed record PrintedRange
     public string? Type { get; init; }
     public Status? Status { get; init; }
     public int? VolumeMl { get; init; }
+    public int? WeightG { get; init; }
     public Container? Container { get; init; }
     public bool? SoldSeparately { get; init; }
     /// <summary>The maker gave the numbers of these paints to new ones, so a number means one of these only together with its name.</summary>
@@ -100,6 +101,7 @@ public sealed record PrintedPaint
     public IReadOnlyList<string> OtherBarcodes { get; init; } = [];
     public string? NameZh { get; init; }
     public int? VolumeMl { get; init; }
+    public int? WeightG { get; init; }
     public Container? Container { get; init; }
     public string? Type { get; init; }
     public bool? Metallic { get; init; }

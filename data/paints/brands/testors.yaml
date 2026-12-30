@@ -1907,7 +1907,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: 292430A
     ean: '0020066308469'
-    details: {set: Craft Paint, hex: '', volumeMl: 59, container: bottle, type: Standard, finish: Matte}
+    details: {set: Craft Paint, hex: '#F8F8F9', hexBasis: estimate, volumeMl: 59, container: bottle, type: Standard, finish: Matte}
   - name: Clear Flat
     id: testors/clear-flat-createfx-acrylic-clear-finish
     status: discontinued
@@ -2678,7 +2678,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '1258'
     ean: '0075611125800'
-    details: {set: Enamel Spray, hex: '', volumeMl: 89, container: spray, type: Spray, finish: Matte}
+    details: {set: Enamel Spray, hex: '#F8F8F9', hexBasis: estimate, volumeMl: 89, container: spray, type: Spray, finish: Matte}
   - name: Gold
     id: testors/gold-enamel-spray
     status: current
@@ -3239,7 +3239,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '1168'
     ean: '0075611116808'
-    details: {set: Enamel, hex: '', volumeMl: 7, container: bottle, type: Standard, finish: Matte}
+    details: {set: Enamel, hex: '#F8F8F9', hexBasis: estimate, volumeMl: 7, container: bottle, type: Standard, finish: Matte}
   - name: Flat Yellow
     id: testors/flat-yellow
     status: current
@@ -8811,7 +8811,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '222643'
     ean: '0020066135621'
-    details: {set: Paint Pens, hex: '', volumeMl: 10, container: marker, type: Marker, finish: Gloss}
+    details: {set: Paint Pens, hex: '#000000', hexBasis: estimate, volumeMl: 10, container: marker, type: Marker, finish: Gloss}
   - name: Metallic Gold
     id: testors/metallic-gold-paint-pens
     status: current
@@ -8822,7 +8822,8 @@ paints:
     ean: '0020066133658'
     details:
       set: Paint Pens
-      hex: ''
+      hex: '#8D754F'
+      hexBasis: estimate
       volumeMl: 10
       container: marker
       type: Marker
@@ -8838,7 +8839,8 @@ paints:
     ean: '0020066133665'
     details:
       set: Paint Pens
-      hex: ''
+      hex: '#C7C3C0'
+      hexBasis: estimate
       volumeMl: 10
       container: marker
       type: Marker
@@ -8852,7 +8854,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '215123'
     ean: '0020066133429'
-    details: {set: Paint Pens, hex: '', volumeMl: 10, container: marker, type: Marker, finish: Satin}
+    details: {set: Paint Pens, hex: '#000000', hexBasis: estimate, volumeMl: 10, container: marker, type: Marker, finish: Satin}
   - name: Satin Espresso
     id: testors/satin-espresso
     status: current
@@ -8870,7 +8872,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '215154'
     ean: '0020066133474'
-    details: {set: Paint Pens, hex: '', volumeMl: 10, container: marker, type: Marker, finish: Satin}
+    details: {set: Paint Pens, hex: '#AC1F2D', hexBasis: estimate, volumeMl: 10, container: marker, type: Marker, finish: Satin}
   - name: Satin Sapphire
     id: testors/satin-sapphire
     status: current
@@ -8888,7 +8890,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '215153'
     ean: '0020066133467'
-    details: {set: Paint Pens, hex: '', volumeMl: 10, container: marker, type: Marker, finish: Satin}
+    details: {set: Paint Pens, hex: '#F8F8F9', hexBasis: estimate, volumeMl: 10, container: marker, type: Marker, finish: Satin}
   - name: Dullcote
     id: testors/dullcote-primers-clears-thinners-1160
     status: current
@@ -8941,7 +8943,14 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '1237'
     ean: '0075611123707'
-    details: {set: 'Primers, Clears & Thinners', hex: '', volumeMl: 89, container: spray, type: Primer, finish: Satin}
+    details:
+      set: Primers, Clears & Thinners
+      hex: '#727D85'
+      hexBasis: estimate
+      volumeMl: 89
+      container: spray
+      type: Primer
+      finish: Satin
   - name: High Gloss Clear
     id: testors/high-gloss-clear
     status: current
@@ -8958,7 +8967,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '340912'
     ean: '0020066431303'
-    details: {set: Specialty Spray, hex: '', volumeMl: 89, container: spray, type: Spray, finish: Gloss}
+    details: {set: Specialty Spray, hex: '#000000', hexBasis: estimate, volumeMl: 89, container: spray, type: Spray, finish: Gloss}
   - name: Blue Galaxy
     id: testors/blue-galaxy
     status: current
@@ -8982,7 +8991,8 @@ paints:
     ean: '0075611796307'
     details:
       set: Specialty Spray
-      hex: ''
+      hex: '#C99762'
+      hexBasis: estimate
       volumeMl: 74
       container: spray
       type: Spray
@@ -8997,7 +9007,8 @@ paints:
     ean: '0075611796291'
     details:
       set: Specialty Spray
-      hex: ''
+      hex: '#909497'
+      hexBasis: estimate
       volumeMl: 74
       container: spray
       type: Spray
@@ -9028,7 +9039,8 @@ paints:
     ean: '0020066453558'
     details:
       set: Specialty Spray
-      hex: ''
+      hex: '#D9D8DD'
+      hexBasis: estimate
       volumeMl: 89
       container: spray
       type: Spray

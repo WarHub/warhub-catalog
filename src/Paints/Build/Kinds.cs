@@ -32,8 +32,8 @@ internal static partial class Kinds
         var hints = maker.Names.Where(hint => Fits(hint, paint)).ToList();
         var role = decided ?? hints.FirstOrDefault(hint => hint.Role is not null)?.Role ?? RoleOfName(paint.Name) ?? range.Role;
         var isMetallic = stated.IsMetallic ?? IsMetallic(paint, range, role);
-        // A medium or a varnish leaves no colour. What a source shows for one is the paper, the bottle or a stand-in.
-        var colourless = paint.Colourless ?? (IsColourless(role) ? true : null);
+        // A medium, a varnish or a clear primer leaves no colour. What a source shows for one is the paper, the bottle or a stand-in.
+        var colourless = paint.Colourless ?? (IsColourless(role) || hints.Any(hint => hint.IsColourless) ? true : null);
         var details = colourless == true ? paint.Details.WithoutColour() : paint.Details;
         var finish = stated.Finish ?? (isMetallic ? Metallic : null) ?? range.Finish ?? hints.FirstOrDefault(hint => hint.Finish is not null)?.Finish
             ?? FinishOfName(paint) ?? maker.Finish;
@@ -68,11 +68,11 @@ internal static partial class Kinds
         SeeThrough.Contains(paint.Details.Type) || IsClear(paint, maker.Names.Where(hint => Fits(hint, paint)));
 
     /// <summary>
-    /// A colour that soaks in, is worn or is fired looks as what it is put on, and one number does not say how flakes, a shift
-    /// or a glow look. None of these stands in for another paint.
+    /// A colour that soaks in, is worn or is fired looks as what it is put on, one number does not say how flakes, a shift or a
+    /// glow look, and an estimate is too rough to compare. None of these stands in for another paint.
     /// </summary>
     public static bool HasEquivalents(Paint paint) => paint.Details.Type is not ("Dye" or "Wax" or "Face Paint" or "Ceramic Glaze")
-        && !paint.Details.Effects.Any(effect => effect is Effect.ColourShift or Effect.Glitter or Effect.Glow);
+        && !paint.Details.Effects.Any(effect => effect is Effect.ColourShift or Effect.Glitter or Effect.Glow) && paint.Details.HexBasis != HexBasis.Estimate;
 
     /// <summary>The words name a metal, and do not only sound like one.</summary>
     public static bool NamesMetal(string words) => (Metal().IsMatch(words) && !NotTheMetal().IsMatch(words)) || MetallicWord().IsMatch(words);

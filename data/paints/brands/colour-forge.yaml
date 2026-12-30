@@ -499,7 +499,17 @@ paints:
     priceDate: '2026-12-23'
     details:
       set: Spray
-      hex: ''
+      hex: '#5C5D5F'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#4A4A4C'}
+          - {pos: 0.3, hex: '#525254'}
+          - {pos: 0.5, hex: '#5C5D5F'}
+          - {pos: 0.7, hex: '#696A6D'}
+          - {pos: 0.9, hex: '#78797C'}
       volumeMl: 500
       container: spray
       type: Spray

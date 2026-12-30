@@ -157,6 +157,20 @@ colour-forge:
       method: item-image
       chart: colour-browser
       source: https://thecolourforge.com/wp-content/uploads/colour-compare-buttons/standard-grey.png
+    Steelforge Silver|Spray|47726:
+      hex: '#5C5D5F'
+      method: item-image
+      chart: colour-browser-metal
+      source: https://thecolourforge.com/wp-content/uploads/colour-compare-buttons/steelforge-silver.png
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#4A4A4C'}
+          - {pos: 0.3, hex: '#525254'}
+          - {pos: 0.5, hex: '#5C5D5F'}
+          - {pos: 0.7, hex: '#696A6D'}
+          - {pos: 0.9, hex: '#78797C'}
     Sunset Yellow|Spray|47730:
       hex: '#B49232'
       method: item-image

@@ -16,22 +16,24 @@ internal static class Swatches
 
     /// <summary>
     /// What can only be told of a paint that covers, once its kind is known: its maker's own chart may count before the list,
-    /// and where nobody shows a colour, the number of a standard in its name says it. Of a metal such a chart has to show the sheen.
+    /// and where nobody shows a colour, the number of a standard in its name says it. Of a metal such a chart has to show the sheen,
+    /// unless it is named after a standard that is a metal itself.
     /// </summary>
     public static Paint ColourCovering(Brand brand, Paint paint)
     {
         if (brand.Swatches.GetValueOrDefault(PaintKey.Of(paint))?.Gradient is { Shows: Shows.Sheen } sheen)
             return OfMaker(brand, paint) is var (tone, from) ? paint with { Details = paint.Details.Coloured(tone, from) with { Gradient = sheen } } : paint;
-        if (paint.Role != Role.Colour || paint.Details.Effects.Any(effect => effect != Effect.Fluorescent) || paint.Details.Finish == Kinds.Metallic || Kinds.IsSeeThrough(brand.Maker, paint)) return paint;
-        return (OfMaker(brand, paint) ?? OfStandard(brand, paint)) is var (hex, basis) ? paint with { Details = paint.Details.Coloured(hex, basis) } : paint;
+        if (paint.Role != Role.Colour || paint.Details.Effects.Any(effect => effect is not (Effect.Fluorescent or Effect.Metallic)) || Kinds.IsSeeThrough(brand.Maker, paint)) return paint;
+        var isMetal = paint.Details.Finish == Kinds.Metallic || paint.Details.Effects.Contains(Effect.Metallic);
+        return ((isMetal ? null : OfMaker(brand, paint)) ?? OfStandard(brand, paint, isMetal)) is var (hex, basis) ? paint with { Details = paint.Details.Coloured(hex, basis) } : paint;
     }
 
     private static (string Hex, HexBasis Basis)? OfMaker(Brand brand, Paint paint) =>
         paint.Details is { Hex.Length: > 0, HexBasis: null } && brand.Swatches.GetValueOrDefault(PaintKey.Of(paint)) is { Hex: { } hex } swatch
         && brand.Maker.ChartsBeforeList.Contains(swatch.Chart, StringComparer.Ordinal) ? (hex, BasisOf(swatch.Method)) : null;
 
-    private static (string Hex, HexBasis Basis)? OfStandard(Brand brand, Paint paint) =>
-        paint.Details.WantsColour && brand.Standards.Select(standard => standard.ColourIn(paint.Name)).OfType<string>().Distinct(StringComparer.Ordinal).ToList() is [var hex]
+    private static (string Hex, HexBasis Basis)? OfStandard(Brand brand, Paint paint, bool isMetal) =>
+        paint.Details.WantsColour && brand.Standards.Select(standard => standard.ColourIn(paint.Name, isMetal)).OfType<string>().Distinct(StringComparer.Ordinal).ToList() is [var hex]
             ? (hex, HexBasis.Standard) : null;
 
     private static HexBasis BasisOf(string method) => method switch
@@ -40,6 +42,7 @@ internal static class Swatches
         "svg-fill" => HexBasis.SvgFill,
         "stated-by-shop" => HexBasis.Shop,
         "stated-by-community" => HexBasis.Community,
+        "estimate" => HexBasis.Estimate,
         _ => HexBasis.Chart,
     };
 }

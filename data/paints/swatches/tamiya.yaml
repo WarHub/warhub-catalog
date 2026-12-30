@@ -69,6 +69,7 @@ tamiya:
     Copper|Polycarbonate Paint|PC-14: {hex: '#CC5102', code: '82014', method: stated, chart: old-catalogue}
     Copper|Polycarbonate Spray|PS-14: {hex: '#CC5103', method: item-image, chart: tile-polycarbonate}
     Corsa gray|Polycarbonate Spray|PS-32: {hex: '#A6C6B7', method: item-image, chart: tile-polycarbonate}
+    Dark blue|Polycarbonate Spray|69944: {hex: '#02142E', method: estimate, chart: same-colour}
     Dark brown|Panel Line Accent Color|87140: {hex: '#262623', method: item-image, chart: photo-panel-line, confidence: medium}
     Dark copper|Acrylics Flat|XF-28: {hex: '#9B5F3B', method: item-image, chart: tile-acrylic-flat}
     Dark copper|Enamels Flat|XF-28: {hex: '#9B5F3B', method: item-image, chart: tile-enamel-flat}
@@ -97,6 +98,7 @@ tamiya:
     Field blue|Enamels Flat|XF-50: {hex: '#374047', method: item-image, chart: tile-enamel-flat}
     Field grey|Acrylics Flat|XF-65: {hex: '#67856B', method: item-image, chart: tile-acrylic-flat}
     Field grey|Enamels Flat|XF-65: {hex: '#67856B', method: item-image, chart: tile-enamel-flat}
+    Fine surface primer L light gray|Primer Spray|87064: {hex: '#C1C6BF', method: estimate, chart: same-colour}
     Fine surface primer L oxide red|Primer Spray|87160: {hex: '#A37A46', method: item-image, chart: photo-primer-spray, confidence: medium}
     Fine surface primer L pink|Primer Spray|87146: {hex: '#FFDBD5', method: item-image, chart: photo-primer-spray}
     Fine surface primer L white|Primer Spray|87044: {hex: '#F1F4FA', method: item-image, chart: photo-primer-spray}
@@ -161,6 +163,34 @@ tamiya:
     Gun metal|Polycarbonate Spray|PS-23: {hex: '#4F5457', method: item-image, chart: tile-polycarbonate}
     Hull red|Acrylics Flat|XF-9: {hex: '#3D0D00', method: item-image, chart: tile-acrylic-flat}
     Hull red|Enamels Flat|XF-9: {hex: '#3D0D00', method: item-image, chart: tile-enamel-flat}
+    Iridescent pink/gold|Polycarbonate Spray|PS-47:
+      hex: '#E3D5C6'
+      method: item-image
+      chart: tile-iridescent
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#92455F'}
+          - {pos: 0.3, hex: '#B8808D'}
+          - {pos: 0.5, hex: '#E3D5C6'}
+          - {pos: 0.7, hex: '#AE9050'}
+          - {pos: 0.9, hex: '#8D6821'}
+    Iridescent purple/green|Polycarbonate Spray|PS-46:
+      hex: '#DBDADB'
+      method: item-image
+      chart: tile-iridescent
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#7E65A1'}
+          - {pos: 0.3, hex: '#AB97BE'}
+          - {pos: 0.5, hex: '#DBDADB'}
+          - {pos: 0.7, hex: '#8E9D84'}
+          - {pos: 0.9, hex: '#617963'}
     J.A. green|Acrylics Flat|XF-13: {hex: '#334A1E', method: item-image, chart: tile-acrylic-flat}
     J.A. green|Enamels Flat|XF-13: {hex: '#334A1E', method: item-image, chart: tile-enamel-flat}
     J.A. grey|Acrylics Flat|XF-14: {hex: '#B4C98E', method: item-image, chart: tile-acrylic-flat}
@@ -173,6 +203,7 @@ tamiya:
     Khaki drab|Enamels Flat|XF-51: {hex: '#293310', method: item-image, chart: tile-enamel-flat}
     Khaki|Acrylics Flat|XF-49: {hex: '#7E7741', method: item-image, chart: tile-acrylic-flat}
     Khaki|Enamels Flat|XF-49: {hex: '#7E7741', method: item-image, chart: tile-enamel-flat}
+    Lame flake|Polycarbonate Spray|PS-53: {hex: '#36331E', method: item-image, chart: tile-flakes, confidence: medium}
     Leaf green|Scenic Spray|TD-2: {hex: '#45A828', code: '85502', method: stated, chart: old-catalogue}
     Lemon syrup|Decoration Color|D-4: {hex: '#F6DC47', method: item-image, chart: photo-decoration}
     Lemon yellow|Acrylics Gloss|X-8: {hex: '#FEE600', method: item-image, chart: tile-acrylic-gloss}
@@ -190,6 +221,11 @@ tamiya:
     Light green|Polycarbonate Spray|PS-8: {hex: '#66B921', method: item-image, chart: tile-polycarbonate}
     Light grey|Acrylics Flat|XF-66: {hex: '#66757A', method: item-image, chart: tile-acrylic-flat}
     Light grey|Enamels Flat|XF-66: {hex: '#66757A', method: item-image, chart: tile-enamel-flat}
+    Light sand metallic|Tamiya Spray|89973:
+      hex: '#C4AA91'
+      method: item-image
+      chart: chips-elsewhere
+      source: https://www.rcjaz.co.uk/images/tamiya/tools_paints/paints_spray/spray_ts/b_89973.jpg
     Light sea grey|Acrylics Flat|XF-25: {hex: '#7A8BA9', method: item-image, chart: tile-acrylic-flat}
     Light sea grey|Enamels Flat|XF-25: {hex: '#7A8BA9', method: item-image, chart: tile-enamel-flat}
     Liquid surface primer white|Primer|87096: {hex: '#EBEAE6', method: item-image, chart: photo-primer}
@@ -253,6 +289,11 @@ tamiya:
     Park green|Enamels Gloss|X-28: {hex: '#34A44E', method: item-image, chart: tile-enamel-gloss}
     Park green|Polycarbonate Paint|PC-21: {hex: '#1A9431', code: '82021', method: stated, chart: old-catalogue}
     Park green|Polycarbonate Spray|PS-21: {hex: '#1C9432', method: item-image, chart: tile-polycarbonate}
+    Pastel gray|Polycarbonate Spray|89920:
+      hex: '#B6BFC6'
+      method: item-image
+      chart: chips-elsewhere
+      source: https://www.rcjaz.co.uk/images/tamiya/tools_paints/paints_spray/spray_ps/b_89920.jpg
     Pavement effect, dark gray|Diorama Texture Paint|87115: {hex: '#4D5259', method: item-image, chart: photo-texture, confidence: medium}
     Pavement effect, light gray|Diorama Texture Paint|87116: {hex: '#A0A1A3', method: item-image, chart: photo-texture, confidence: medium}
     Pearl white|Polycarbonate Spray|PS-57: {hex: '#FFFFFF', method: item-image, chart: tile-polycarbonate}
@@ -315,6 +356,8 @@ tamiya:
     Strawberry syrup|Decoration Color|D-7: {hex: '#F25237', method: item-image, chart: photo-decoration}
     Strawberry|Decoration Color|D-2: {hex: '#DE2927', method: item-image, chart: photo-decoration}
     Super white|Mini 4WD Spray|MS-7: {hex: '#FFFFFF', code: '85307', method: stated, chart: old-catalogue}
+    Surface primer L gray|Primer Spray|87042: {hex: '#C1C6BF', method: estimate, chart: same-colour}
+    Surface primer gray|Primer Spray|87026: {hex: '#C1C6BF', method: estimate, chart: same-colour}
     Titanium gold|Acrylics Gloss|X-31: {hex: '#CDBB73', method: item-image, chart: tile-acrylic-gloss}
     Titanium gold|Enamels Gloss|X-31: {hex: '#CDBB73', method: item-image, chart: tile-enamel-gloss}
     Titanium silver|Acrylics Gloss|X-32: {hex: '#CDCCB8', method: item-image, chart: tile-acrylic-gloss}

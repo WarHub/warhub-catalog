@@ -170,7 +170,7 @@ Hand-authored files hold the decisions: `data/catalog/matches.yaml`, `overrides.
 `set-refs.yaml`, `retained-eans.yaml` and `withdrawn-eans.yaml`; everything under
 `data/catalog/sources/`, `taxonomy/` and `mappings/`; and `data/paints/overrides.yaml`,
 `brand-order.yaml`, `swatch-sources.yaml`, `store-sources.yaml`, `confirmed-barcodes.yaml` (barcodes made of a
-paint's number that a page states too), `makers/`, `charts/` and `lists/` (a maker's printed colour list, read by
+paint's number that a page states too), `pages/` (barcodes, pictures and shop pages found one by one), `makers/`, `charts/` and `lists/` (a maker's printed colour list, read by
 hand, with the paints that only others state; the harvest turns it into paints, finishes, and what the maker withdrew or
 replaced).
 

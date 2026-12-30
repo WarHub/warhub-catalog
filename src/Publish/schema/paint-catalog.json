@@ -67,8 +67,8 @@
           "description": "The one colour that stands for this paint. A paint of the type `Ceramic Glaze` gets its colour in the kiln: see `type`."
         },
         "hexBasis": {
-          "enum": ["gw-tile", "svg-fill", "chart", "override", "standard", "shop", "community"],
-          "description": "Where `hex` came from, when the catalog recorded it: `gw-tile` (sampled from the manufacturer's storefront tile), `svg-fill` (the fill a vector storefront tile declares), `chart` (another swatch chart the catalog read, or a colour the manufacturer states as a number), `override` (set by hand after research), `standard` (the name of the paint states the number of a colour standard such as FS 595, RAL or BS 381C, and this is the colour of that standard), or `shop` or `community` (stated by a shop or a hobbyist, not by the manufacturer: an approximation, used only where nothing better is known). Absent when unknown -- a hex taken from the upstream paint list states no basis -- and whenever `hex` is absent."
+          "enum": ["gw-tile", "svg-fill", "chart", "override", "standard", "shop", "community", "estimate"],
+          "description": "Where `hex` came from, when the catalog recorded it: `gw-tile` (sampled from the manufacturer's storefront tile), `svg-fill` (the fill a vector storefront tile declares), `chart` (another swatch chart the catalog read, or a colour the manufacturer states as a number), `override` (set by hand after research), `standard` (the name of the paint states the number of a colour standard such as FS 595, RAL or BS 381C, and this is the colour of that standard), or `shop` or `community` (stated by a shop or a hobbyist, not by the manufacturer: an approximation, used only where nothing better is known), or `estimate` (nobody shows this paint, so it has the colour of its cap or bottle in a picture, or of the manufacturer's own paint of the same colour in another range: good enough to draw it, not to compare it, so such a paint has no `equivalents`). Absent when unknown -- a hex taken from the upstream paint list states no basis -- and whenever `hex` is absent."
         },
         "gradient": {
           "$ref": "#/$defs/gradient",
@@ -136,7 +136,7 @@
         },
         "url": { "type": "string", "description": "The manufacturer's page of this paint; where it has none for each paint, that of the range, which several paints then share. Of a paint that is no longer sold it is the last page known, and may be gone. Absent when no page of the manufacturer was read." },
         "shopUrl": { "type": "string", "description": "A page where a shop sells this paint, found by the barcode. One shop of perhaps many, and never the one in `url`; it says nothing of stock. Absent when no shop that the catalog reads states the barcode." },
-        "imageUrl": { "type": "string" },
+        "imageUrl": { "type": "string", "description": "A picture of the paint: the maker's, or that of a shop which sells what carries the barcode, where the maker's is not known." },
         "priceGbp": { "type": "number", "description": "What the maker asks for it in its own shop or list, or asked last. A shop's price for another maker's paint is not given. The same holds for the other three currencies." },
         "priceUsd": { "type": "number" },
         "priceEur": { "type": "number" },

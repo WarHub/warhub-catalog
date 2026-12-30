@@ -93,6 +93,8 @@ names:
 - {role: varnish, range: Gundam Marker, name: '^Clear (Gloss|Matt)$'}
 - {role: cleaner, range: Gundam Marker, name: '^Erasure Marker\b'}
 - {role: medium, name: '^Shade Off Marker$'}
+# They hold paint on metal and resin, and dry clear.
+- {isColourless: true, name: '^Mr (Metal Primer-R|Primer Clear Type)$'}
 # They run into the lines or are wiped off again, and let the paint under them show.
 - {isClear: true, range: Gundam Marker Panel Lining}
 - {isClear: true, range: Gundam Marker Real Touch}

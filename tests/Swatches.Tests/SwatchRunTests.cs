@@ -356,6 +356,28 @@ public sealed class SwatchRunTests : IDisposable
     }
 
     [Fact]
+    public async Task A_paint_that_nobody_shows_takes_the_colour_of_another_and_says_so()
+    {
+        shop.WriteBrand("acme", $"name: White, productCode: A1, {Details("Base", "#FAFAFA")}", $"name: White Primer, {Details("Primers", "")}", $"name: Snow, productCode: A3, {Details("Base", "#EEEEEE")}",
+            $"name: Grey Primer, productCode: A4, {Details("Primers", "")}", $"name: Clear Primer, productCode: A5, colourless: true, {Details("Primers", "")}");
+        Charts("{id: like, type: same-colour, colours: {White Primer|Primers: A1, A3: A1, A4: Grey|Base, A5: A1, A9: A1, White|Base: A4}}");
+        Assert.Equal(0, await shop.Run(offline: true));
+        var (key, entry) = Assert.Single(shop.Swatches("acme"));
+        Assert.Equal(("White Primer|Primers|", "#FAFAFA", null, "estimate", "like"), (key, entry.Hex, entry.Source, entry.Method, entry.Chart));
+        foreach (var fault in (string[])["Grey|Base is no paint of the catalog", "A9 is no paint of the catalog", "A4 has no colour to give to White|Base"])
+            Assert.Contains($"  like: {fault}", shop.Log, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task What_is_read_off_a_cap_is_an_estimate()
+    {
+        shop.WriteBrand("acme", $"name: One, productCode: A1, imageUrl: '{Chart}', {Details("Base", "")}");
+        Charts("{id: caps, type: item-image, isEstimate: true, region: {x0: 0, y0: 0.5, x1: 0.4, y1: 1}}");
+        Assert.Equal(0, await shop.Run());
+        Assert.Equal((Red.Hex, "estimate"), (shop.Swatches("acme")["One|Base|A1"].Hex, shop.Swatches("acme")["One|Base|A1"].Method));
+    }
+
+    [Fact]
     public async Task A_colour_stated_without_a_code_is_that_of_the_paint_which_the_harvest_found_on_the_page()
     {
         shop.WriteBrand("acme", $"name: One, {Details("Base", "")}", $"name: Two, {Details("Inks", "")}", $"name: Three, {Details("Base", "")}", $"name: Four, {Details("Base", "")}");

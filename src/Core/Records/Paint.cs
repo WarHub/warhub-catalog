@@ -72,7 +72,7 @@ public sealed record PaintDetails
     public HexBasis? HexBasis { get; init; }
     /// <summary>The colour is missing, or neither the maker nor the list shows it. A colour of the maker takes its place.</summary>
     [JsonIgnore]
-    public bool WantsColour => Hex.Length == 0 || HexBasis is Core.HexBasis.Standard or Core.HexBasis.Shop or Core.HexBasis.Community;
+    public bool WantsColour => Hex.Length == 0 || HexBasis is Core.HexBasis.Standard or Core.HexBasis.Shop or Core.HexBasis.Community or Core.HexBasis.Estimate;
     public Gradient? Gradient { get; init; }
     public string? ColourFamily { get; init; }
     public string? ColourGroup { get; init; }

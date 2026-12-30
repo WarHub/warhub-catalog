@@ -1,4 +1,4 @@
-# The table is a seller's, so its pictures are not the maker's.
+# A service makes some of the pictures small.
 upstream: []
 harvest:
   ranges:
@@ -10,11 +10,11 @@ harvest:
     10080: {name: Gung-ho Green}
 rows:
   mfr-trans-atlantis:
-  - {name: Sorcerer’s Cloak, sku: '10017', imageUrl: 'https://shop/picture.jpg', ean: '5060951920166'}
+  - {name: Sorcerer’s Cloak, sku: '10017', imageUrl: 'https://i0.wp.com/shop/picture.png?resize=50%2C50&ssl=1', ean: '5060951920166'}
   - {name: Dragon’s Gold, sku: '10044', hints: {line: Metallic}}
   - {name: Gung-ho Green, sku: '10080'}
 expected:
   additions:
   - {name: Dragon's Gold, set: Acrylic, productCode: '10044', metallic: true, sourceUrl: 'https://shop/10044', source: mfr-trans-atlantis}
   - {name: Gung-ho Green, set: Acrylic, productCode: '10080', metallic: false, sourceUrl: 'https://shop/10080', source: mfr-trans-atlantis}
-  - {name: Sorcerer's Cloak, set: Acrylic, productCode: '10017', ean: '5060951920166', metallic: false, sourceUrl: 'https://shop/10017', source: mfr-trans-atlantis}
+  - {name: Sorcerer's Cloak, set: Acrylic, productCode: '10017', ean: '5060951920166', imageUrl: 'https://shop/picture.png', metallic: false, sourceUrl: 'https://shop/10017', source: mfr-trans-atlantis}

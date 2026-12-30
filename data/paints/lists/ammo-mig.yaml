@@ -659,15 +659,15 @@ ammo-mig:
     - set: U-Rust
       soldSeparately: false
       paints:
-        AMIG2250: {name: Powdered Oxide}
-        AMIG2251: {name: Deep Oxide}
-        AMIG2252: {name: Black Oxide}
-        AMIG2253: {name: Black Oxide Transparent}
-        AMIG2254: {name: Rust Oxide Patina}
-        AMIG2255: {name: Copper Blue Patina}
-        AMIG2256: {name: Oxide Grime}
-        AMIG2257: {name: Rust Reactor Type 1}
-        AMIG2258: {name: Rust Reactor Type 2}
+        AMIG2250: {name: Powdered Oxide, weightG: 35}
+        AMIG2251: {name: Deep Oxide, volumeMl: 40}
+        AMIG2252: {name: Black Oxide, volumeMl: 40}
+        AMIG2253: {name: Black Oxide Transparent, volumeMl: 40}
+        AMIG2254: {name: Rust Oxide Patina, volumeMl: 40}
+        AMIG2255: {name: Copper Blue Patina, volumeMl: 40}
+        AMIG2256: {name: Oxide Grime, volumeMl: 40}
+        AMIG2257: {name: Rust Reactor Type 1, volumeMl: 15}
+        AMIG2258: {name: Rust Reactor Type 2, volumeMl: 15}
     - set: Winterizer
       soldSeparately: false
       paints:

@@ -473,6 +473,7 @@ public class ListedBrandTests
     [InlineData("#112233", HexBasis.Chart, "#112233", HexBasis.Chart)] // the maker's stays
     [InlineData("#112233", null, "#112233", null)]
     [InlineData("#112233", HexBasis.Community, "#EE0000", HexBasis.Shop)]
+    [InlineData("#112233", HexBasis.Estimate, "#EE0000", HexBasis.Shop)]
     [InlineData("", null, "#EE0000", HexBasis.Shop)]
     public void A_colour_of_a_shop_fills_an_empty_one_and_changes_none_of_the_maker(string was, HexBasis? wasBasis, string hex, HexBasis? basis)
     {
@@ -668,15 +669,15 @@ public class ListedBrandTests
     public void The_number_of_a_standard_in_the_name_says_the_colour_where_nobody_shows_it()
     {
         const string Rest = "set: Base, source: mfr-acme, sourceUrl: https://a";
-        string[] names = ["FS16375 Ghost Grey", "Grey (RAL 7021)", "Grey FS36375 / FS36320", "FS99999 Grey", "Steel FS36375", "FS36375 Wash", "FS 36320 Shown", "FS36320 Shop"];
+        string[] names = ["FS16375 Ghost Grey", "Grey (RAL 7021)", "Grey FS36375 / FS36320", "FS99999 Grey", "Steel FS36375", "FS36375 Wash", "FS 36320 Shown", "FS36320 Shop", "Steel FS37178"];
         var small = new Small
         {
             Additions = $"[{string.Join(", ", names.Select(name => $"{{name: {name}, {Rest}}}"))}]",
-            Standards = @"{FS: {title: t, source: u, number: 'FS ?([0-9]{5})', sheens: ['3', '1'], colours: {'36375': '#9BA3AA', '36320': '#777F86'}}, RAL: {title: t, source: u, number: 'RAL ?([0-9]{4})', colours: {'7021': '#2E3234'}}}",
+            Standards = @"{FS: {title: t, source: u, number: 'FS ?([0-9]{5})', sheens: ['3', '1'], metals: ['17178'], colours: {'36375': '#9BA3AA', '36320': '#777F86', '17178': '#8F9293'}}, RAL: {title: t, source: u, number: 'RAL ?([0-9]{4})', colours: {'7021': '#2E3234'}}}",
             Swatches = "{FS 36320 Shown|Base: {hex: '#70787F', method: pdf-chart, chart: c}, FS36320 Shop|Base: {hex: '#111111', method: stated-by-shop, chart: c}}",
         };
         var hexes = names.Select(name => small.Paints.Single(paint => paint.Name == name).Details).Select(details => $"{details.Hex} {details.HexBasis}").ToList();
-        Assert.Equal(["#9BA3AA Standard", "#2E3234 Standard", " ", " ", " ", " ", "#70787F Chart", "#777F86 Standard"], hexes);
+        Assert.Equal(["#9BA3AA Standard", "#2E3234 Standard", " ", " ", " ", " ", "#70787F Chart", "#777F86 Standard", "#8F9293 Standard"], hexes);
     }
 
     [Theory]

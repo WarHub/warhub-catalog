@@ -16,6 +16,8 @@ public sealed record PaintInputs
     public required IReadOnlyDictionary<string, SwatchFile> Swatches { get; init; }
     public IReadOnlyDictionary<string, ColourStandard> Standards { get; init; } = ReadOnlyDictionary<string, ColourStandard>.Empty;
     public required PaintOverrides Overrides { get; init; }
+    /// <summary>By brand, the shops whose pages were found one by one.</summary>
+    public IReadOnlyDictionary<string, IReadOnlyList<PageShop>> Pages { get; init; } = ReadOnlyDictionary<string, IReadOnlyList<PageShop>>.Empty;
     /// <summary>The catalog as it was published. No paint ever leaves it, and it alone knows the ids.</summary>
     public required IReadOnlyList<BrandFile> Archive { get; init; }
     /// <summary>Left out by a check: it counts runs, and a check is none.</summary>
@@ -32,6 +34,7 @@ public sealed record PaintInputs
         Swatches = data.Swatches,
         Standards = data.ColourStandards,
         Overrides = data.PaintOverrides,
+        Pages = data.PaintPages,
         Archive = data.Brands,
     };
 }

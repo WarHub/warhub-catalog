@@ -337,6 +337,13 @@ each, before it is published that way. If it leaves the colour that the source s
 `colourless: true` is for what leaves no colour and has another role, such as a clear primer. The maker's own
 description must say what it is.
 
+### A paint has no barcode, no picture or no page, and a shop shows one
+
+Write the page into `data/paints/pages/<brand>.yaml`, under the shop: the id of the paint without its brand, and of
+`url`, `ean`, `otherEans` and `imageUrl` what the page states. Open the page first: the name and the number on it must be
+those of the paint, and the size too where the paint is sold in two. A barcode that another paint has stops the command.
+For a whole shop, write a reader instead ([store-sources.yaml](../data/paints/store-sources.yaml)).
+
 ### A barcode in `calculatedEans` is right, or wrong
 
 Nobody states it: we made it of the paint's number. If a page or the pot shows it beside the number or the name, add

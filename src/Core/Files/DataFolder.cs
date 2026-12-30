@@ -23,6 +23,7 @@ public sealed class DataFolder(string root)
     public const string HarvestFolder = "paints/harvest";
     public const string SwatchesFolder = "paints/swatches";
     public const string StoresFolder = "paints/stores";
+    public const string PagesFolder = "paints/pages";
     public const string ConfirmedBarcodesFile = "paints/confirmed-barcodes.yaml";
     public const string SwatchReviewFolder = "review/swatches";
     public const string PaintLivenessFile = "state/paint-liveness.yaml";
@@ -92,6 +93,9 @@ public sealed class DataFolder(string root)
     public IReadOnlyDictionary<string, StoreFile> Stores => field ??= UnderSlug<StoreFile>(StoresFolder);
 
     public IReadOnlyList<BarcodePage> ConfirmedBarcodes => field ??= ReadOr(ConfirmedBarcodesFile, Read<IReadOnlyList<BarcodePage>>, []);
+
+    /// <summary>By brand, the shops whose pages were found one by one.</summary>
+    public IReadOnlyDictionary<string, IReadOnlyList<PageShop>> PaintPages => field ??= UnderSlug<IReadOnlyList<PageShop>>(PagesFolder);
 
     public IReadOnlyDictionary<string, MakerList> MakerLists => field ??= UnderSlug<MakerList>("paints/lists");
 

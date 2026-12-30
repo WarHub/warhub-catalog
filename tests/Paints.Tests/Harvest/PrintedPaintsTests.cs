@@ -29,6 +29,13 @@ public class PrintedPaintsTests
     }
 
     [Fact]
+    public void A_powder_has_a_weight()
+    {
+        var harvest = Read("ranges: [{set: Pigments, weightG: 5, paints: [{name: Rust}, {name: Soot, weightG: 6}]}]");
+        Assert.Equal([5, 6], harvest.Additions.Select(paint => paint.WeightG));
+    }
+
+    [Fact]
     public void A_list_says_which_of_its_paints_only_others_than_the_maker_name()
     {
         var harvest = Read("ranges: [{set: Colors, statedBy: maker-print, paints: {A1: {name: Black}, A2: {name: White, statedBy: shop}}}, {set: Inks, paints: {B1: {name: Red}}}]");

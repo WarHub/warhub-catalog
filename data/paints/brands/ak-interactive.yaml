@@ -10127,7 +10127,8 @@ paints:
     priceDate: '2026-12-27'
     details:
       set: Glow Precision Fluor
-      hex: ''
+      hex: '#FFFFFF'
+      hexBasis: estimate
       volumeMl: 30
       container: jar
       type: Technical
@@ -11528,7 +11529,8 @@ paints:
     priceDate: '2026-12-27'
     details:
       set: Metallic Markers
-      hex: ''
+      hex: '#BD500B'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -11546,7 +11548,8 @@ paints:
     priceDate: '2026-12-27'
     details:
       set: Metallic Markers
-      hex: ''
+      hex: '#9E6806'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -11564,7 +11567,8 @@ paints:
     priceDate: '2026-12-27'
     details:
       set: Metallic Markers
-      hex: ''
+      hex: '#AF6D2E'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -12726,7 +12730,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2025/03/AKM003.jpg
     priceEur: 2.15
     priceDate: '2026-12-27'
-    details: {set: Playmarkers, hex: '', volumeMl: 5, container: marker, type: Marker, finish: Matte}
+    details: {set: Playmarkers, hex: '#FFFFFF', hexBasis: estimate, volumeMl: 5, container: marker, type: Marker, finish: Matte}
   - name: Wood
     id: ak-interactive/wood-playmarkers
     status: current
@@ -12817,7 +12821,14 @@ paints:
     role: primer
     firstSeen: '2026-08-09'
     productCode: AK11253
-    details: {set: Primer (3rd Gen), hex: '', volumeMl: 18, container: dropper, type: Primer, finish: Matte}
+    details:
+      set: Primer (3rd Gen)
+      hex: '#C0C1C5'
+      hexBasis: estimate
+      volumeMl: 18
+      container: dropper
+      type: Primer
+      finish: Matte
   - name: Minium Red Surface Primer
     id: ak-interactive/minium-red-surface-primer
     status: current
@@ -14071,7 +14082,15 @@ paints:
     role: colour
     firstSeen: '2026-08-09'
     productCode: AK17082
-    details: {set: Quick Gen, hex: '', volumeMl: 18, container: dropper, type: Contrast, finish: Matte, opacity: transparent}
+    details:
+      set: Quick Gen
+      hex: '#7393A5'
+      hexBasis: estimate
+      volumeMl: 18
+      container: dropper
+      type: Contrast
+      finish: Matte
+      opacity: transparent
   - name: Wood
     id: ak-interactive/wood
     status: current
@@ -15303,6 +15322,7 @@ paints:
     role: colour
     firstSeen: '2026-12-27'
     productCode: RCM035
+    ean: '8435568347106'
     url: https://ak-interactive.com/product/soft-pink-rc-marker/
     imageUrl: https://ak-interactive.com/wp-content/uploads/2026/11/RCM035.jpg
     priceEur: 1.61
@@ -18038,7 +18058,17 @@ paints:
     additionalEans: ['8435568326668']
     details:
       set: Super Chrome
-      hex: ''
+      hex: '#DDDDDD'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#C1C1C1'}
+          - {pos: 0.3, hex: '#CECECE'}
+          - {pos: 0.5, hex: '#DDDDDD'}
+          - {pos: 0.7, hex: '#F0F0F0'}
+          - {pos: 0.9, hex: '#FEFEFE'}
       volumeMl: 60
       container: bottle
       type: Metallic
@@ -18265,7 +18295,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2023/09/AK465-PURE-BLACK.jpg
     priceEur: 4.96
     priceDate: '2026-12-27'
-    details: {set: True Metal, hex: '', volumeMl: 20, container: tube, type: Standard, finish: Matte}
+    details: {set: True Metal, hex: '#212121', hexBasis: estimate, volumeMl: 20, container: tube, type: Standard, finish: Matte}
   - name: Silver
     id: ak-interactive/silver-true-metal
     status: current
@@ -19201,7 +19231,14 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2024/11/AK4063.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Weathering Effects
+      hex: '#563A2F'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Brown Streaking Grime For Red Hulls
     id: ak-interactive/brown-streaking-grime-for-red-hulls
     status: current
@@ -19680,7 +19717,14 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2024/11/AK4062.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Weathering Effects
+      hex: '#B9A179'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Light Dust Deposit
     id: ak-interactive/light-dust-deposit-weathering-effects
     status: current
@@ -19688,7 +19732,14 @@ paints:
     role: colour
     firstSeen: '2026-12-23'
     productCode: AK7013
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Weathering Effects
+      hex: '#B9A179'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Light Grey Precision Panel Liner
     id: ak-interactive/light-grey-precision-panel-liner
     status: current
@@ -19712,7 +19763,14 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2015/02/AK4111-4.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Weathering Effects
+      hex: '#BE7845'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Light Rust Wash
     id: ak-interactive/light-rust-wash
     status: current
@@ -19740,7 +19798,15 @@ paints:
     role: colour
     firstSeen: '2026-12-23'
     productCode: AK7011
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Weathering Effects
+      hex: '#94492E'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Medium Rust Deposits
     id: ak-interactive/medium-rust-deposits
     status: current
@@ -19812,7 +19878,15 @@ paints:
     role: colour
     firstSeen: '2026-12-23'
     productCode: AK7003
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Weathering Effects
+      hex: '#8B8B8B'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Ocher For Sand / Light Filter For Wood
     id: ak-interactive/ocher-for-sand-light-filter-for-wood
     status: current
@@ -19965,7 +20039,14 @@ paints:
     role: colour
     firstSeen: '2026-12-23'
     productCode: AK7021
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Weathering Effects
+      hex: '#AAA78F'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Raw Umber Greenish Precision Panel Liner
     id: ak-interactive/raw-umber-greenish-precision-panel-liner
     status: current
@@ -20017,7 +20098,14 @@ paints:
     role: colour
     firstSeen: '2026-12-23'
     productCode: AK7002
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Weathering Effects
+      hex: '#593B32'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Salt Streaks For Ships
     id: ak-interactive/salt-streaks-for-ships
     status: current
@@ -20041,7 +20129,14 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2024/11/AK4061.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Weathering Effects
+      hex: '#D4B978'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Sepia Precision Panel Liner
     id: ak-interactive/sepia-precision-panel-liner
     status: current
@@ -20074,7 +20169,14 @@ paints:
     role: colour
     firstSeen: '2026-12-23'
     productCode: AK7012
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Weathering Effects
+      hex: '#48433B'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Slimy Grime Dark
     id: ak-interactive/slimy-grime-dark
     status: current
@@ -20207,7 +20309,14 @@ paints:
     role: colour
     firstSeen: '2026-12-23'
     productCode: AK7001
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Weathering Effects
+      hex: '#453C36'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Track Wash
     id: ak-interactive/track-wash
     status: current
