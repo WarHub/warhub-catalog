@@ -96,10 +96,12 @@ names:
 - {isClear: true, range: Plannosaurus Marker}
 - {isClear: true, range: Mr Hobby Marker, code: '^CM10[1-3]$'}
 - {isClear: true, range: 30 Minutes Missions Marker, code: '^TM12$'}
+- {effects: [fluorescent], range: Gundam Assemble Color, name: '^FL '}
 - {role: varnish, name: '^GGX Super Clear IV$|^(GGX|Super) Clear (III )?UV Cut\b|^Smooth Pearl Coat$'}
 - {role: medium, name: '^Gold Pearl Base$'}
 - {role: texture, range: Yakumo, name: ' Mud$'}
 - {role: pigment, range: Yakumo, name: '^(Europe Dust|Dry Earth|Light Dust|Earth & Grime)$'}
 - {isClear: true, name: '^smoke(\s+(gr[ae]y|blue))?$'}
 harvest:
-  codes: {GZN/GM01: GM01, GNZ/GM301: GM301, GNZ/GM302: GM302, NH06: NF06, GNZT104: T104, GNZT108: T108, GNZT117: T117}
+  # GGX1 and GGX2 are LG1 and LG2 in a smaller bottle. EWC01 to EWC08 are what the European Union gets of WC01 to WC08.
+  codes: {GGX1: LG1, GGX2: LG2, EWC01: WC01, EWC02: WC02, EWC03: WC03, EWC04: WC04, EWC05: WC05, EWC06: WC06, EWC07: WC07, EWC08: WC08, GM301P: GM301, GM302P: GM302, GM303P: GM303, GZN/GM01: GM01, GNZ/GM301: GM301, GNZ/GM302: GM302, NH06: NF06, GNZT104: T104, GNZT108: T108, GNZT117: T117}

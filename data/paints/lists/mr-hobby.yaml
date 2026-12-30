@@ -870,7 +870,7 @@ mr-hobby:
         PSM04: {name: 'Plannosaurus Brown'}
         PSM05: {name: 'Plannosaurus Yellow'}
         PSM06: {name: 'Plannosaurus Blue'}
-    # The maker's European site, which also sells what the Japanese lists do not have. It prints the barcode of each paint. GGX1
+    # The maker's European site, which also sells what the Japanese lists do not have. GGX1
     # White and GGX2 Black are left out: they are LG1 and LG2 in a bottle of 18 ml.
     - set: Mr Color 40th Anniversary Edition
       volumeMl: 10
@@ -926,6 +926,39 @@ mr-hobby:
         HLP01: {name: Rena Ando Stella Pink, barcode: '4973028929300'}
         HLP02: {name: Erika Ishikawa Stella Red, barcode: '4973028929317'}
         HLP09: {name: Matoi Ohoto Stella Pearl White, barcode: '4973028929386'}
+    # The third part of the series. FL is fluorescent.
+    - set: Gundam Assemble Color
+      volumeMl: 10
+      url: https://mrhobby-europe.com/products/gundam/gundam-assemble-color/
+      paints:
+        NGA29: {name: FL Yellow}
+        NGA30: {name: FL Orange}
+        NGA31: {name: FL Pink}
+        NGA32: {name: FL Green}
+        NGA33: {name: FL Red}
+        NGA34: {name: FL Blue}
+        NGA37: {name: Lemon Yellow, finish: Matte}
+        NGA38: {name: Red Brown, finish: Matte}
+        NGA39: {name: Bright Red, finish: Matte}
+        NGA40: {name: Magenta Red, finish: Matte}
+        NGA41: {name: Forest Green, finish: Matte}
+        NGA42: {name: Burnt Iron, finish: Metallic}
+        NGA43: {name: Steel, finish: Metallic}
+        NGA44: {name: Pale Green, finish: Matte}
+        NGA45: {name: Dark Green, finish: Matte}
+    - set: Thinners and Cleaners
+      volumeMl: 50
+      container: bottle
+      url: https://mrhobby-europe.com/products/thinners/weathering-color/mr-weathering-color-thinner/
+      paints:
+        WCT201: {name: Mr Weathering Color Thinner 50 ml}
+    - set: Thinners and Cleaners
+      status: discontinued
+      container: bottle
+      url: https://mrhobby-europe.com/products/thinners/acrysion-color/
+      paints:
+        T302: {name: Acrysion Thinner 110 ml, volumeMl: 110}
+        T303: {name: Acrysion Thinner 250 ml, volumeMl: 250}
     # Limited runs of Gundam colours, by one hobby site. XUG07 and XUG09 were first sold as XUG04 and XUG05, for another
     # kit. Super-Hobby has XUG07 and XUG08 too, and 1001hobbies states the barcode of XUG08.
     - set: Mr Color Gundam Color

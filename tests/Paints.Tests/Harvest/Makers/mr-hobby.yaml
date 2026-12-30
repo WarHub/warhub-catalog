@@ -1,4 +1,5 @@
 # The site has a page for a series, with the codes in it. The archive writes 1 for its C1, 01 for some, and SP for its S.
+# The distributor has a page for each paint. Its barcode is another's in no shop.
 harvest:
   codes: {WC19: WC18}
   ranges:
@@ -24,6 +25,14 @@ rows:
   - {name: TWO SERIES, sku: C1～WC18, url: 'https://maker/8'}
   - {name: TURNED ROUND, sku: C9～C1, url: 'https://maker/6'}
   - {name: SINCE, sku: 1-2026, url: 'https://maker/7'}
+  mfr-mr-hobby-europe:
+  - {name: Mr. Color Black, sku: C2, ean: '4973028001082', url: 'https://europe/c2', imageUrl: 'https://europe/c2.jpg'}
+  - {name: Mr. Color Spray Orange, sku: S2, ean: '4973028001099', url: 'https://europe/s2', imageUrl: 'https://europe/s2.jpg'}
+  - {name: Mr. Color Brown, sku: C7, ean: '4973028001112', url: 'https://europe/c7'}
+  - {name: Aqueous Red, sku: H3, url: 'https://europe/h3'}
+  - {name: a paint of the list, sku: WC18, ean: '4973028001037', url: 'https://europe/wc18', ml: 50}
+  - {name: the same in another bottle, sku: WC19, ean: '4973028001129', url: 'https://europe/wc19', imageUrl: 'https://europe/wc19.jpg'}
+  - {name: Weathering Liner, sku: PP202, ean: '4973028001105', url: 'https://europe/pp202'}
 archive:
 - {name: White, set: Mr. Color, code: '1'}
 - {name: Black, set: Mr. Color, code: '02'}
@@ -38,6 +47,7 @@ stores:
 - {sku: C1, ean: '4973028101010', name: the second shop, url: 'https://other/1', store: other}
 - {sku: GUNZE-C-001, ean: '4973028001013', name: the first shop, url: 'https://aztoyhobby/1', store: aztoyhobby}
 - {sku: C1, ean: '4973028101010', name: a third shop, url: 'https://third/1', store: third}
+- {sku: C2, ean: '4973028001112', name: with the barcode of another, url: 'https://other/13', store: other}
 - {sku: C99, ean: '4973028001068', name: a code that the maker does not have, url: 'https://other/7', store: other}
 - {sku: H01, ean: '49012354', name: a small pot of it, url: 'https://other/12', store: other}
 - {sku: H01, ean: '4973028001020', name: on no page of the maker, url: 'https://other/2', store: other}
@@ -53,16 +63,19 @@ stores:
 - {sku: MT606, ean: '4973028001051', name: a tool, url: 'https://other/6', store: other}
 expected:
   enrich:
-    Red|Aqueous: {sku: H3, ean: '49012347', sourceUrl: 'https://other/11', source: other}
+    Black|Mr. Color: {sku: C2, ean: '4973028001082', imageUrl: 'https://europe/c2.jpg', sourceUrl: 'https://europe/c2', source: mfr-mr-hobby-europe}
+    Brown|Mr. Color: {sku: C7, ean: '4973028001112', sourceUrl: 'https://europe/c7', source: mfr-mr-hobby-europe}
+    Red|Aqueous: {sku: H3, ean: '49012347', sourceUrl: 'https://europe/h3', source: mfr-mr-hobby-europe}
     White|Aqueous: {sku: H01, finish: Gloss, ean: '4973028001020', additionalEans: ['49012354'], sourceUrl: 'https://other/2', source: other}
     White|Mr. Color: {sku: C1, finish: Gloss, ean: '4973028001013', additionalEans: ['4973028101010'], sourceUrl: 'https://maker/1', source: mfr-mr-hobby+aztoyhobby}
   additions:
-  - {name: Orange, set: Mr. Color Spray, productCode: SP2, ean: '4973028001075', sourceUrl: 'https://maker/chart.pdf', source: mr-hobby-chart}
-  - {name: Shade Brown, set: Mr. Weathering Color, productCode: WC18, ean: '4973028001037', volumeMl: 40, sourceUrl: 'https://maker/3', source: mr-hobby-chart}
+  - {name: Orange, set: Mr. Color Spray, productCode: SP2, ean: '4973028001075', additionalEans: ['4973028001099'], imageUrl: 'https://europe/s2.jpg', sourceUrl: 'https://europe/s2', source: mfr-mr-hobby-europe}
+  - {name: Shade Brown, set: Mr. Weathering Color, productCode: WC18, ean: '4973028001037', additionalEans: ['4973028001129'], volumeMl: 40, imageUrl: 'https://europe/wc19.jpg', sourceUrl: 'https://europe/wc18', source: mfr-mr-hobby-europe}
   candidates:
   - {name: Mr.COLOR SPRAY, sku: S01-03, url: 'https://maker/2', source: mfr-mr-hobby, reason: 'codes of a known range absent from catalog: S03'}
   - {name: WEATHERING COLOR, sku: 'WC018,20', url: 'https://maker/3', source: mfr-mr-hobby, reason: 'codes of a known range absent from catalog: WC20'}
   - {name: WEATHERING LINER, sku: PP201-203, url: 'https://maker/4', source: mfr-mr-hobby, reason: manufacturer range absent from catalog (3 codes)}
+  - {name: Weathering Liner, sku: PP202, url: 'https://europe/pp202', source: mfr-mr-hobby-europe, reason: manufacturer range not in catalog}
   - {name: a liner, sku: PP201, url: 'https://other/5', source: other, reason: manufacturer range not in catalog}
   - {name: SINCE, sku: 1-2026, url: 'https://maker/7', source: mfr-mr-hobby, reason: product number is not a code range}
   - {name: TOOL, sku: C1・Tool, url: 'https://maker/5', source: mfr-mr-hobby, reason: product number is not a code range}
@@ -70,6 +83,7 @@ expected:
   - {name: TWO SERIES, sku: C1～WC18, url: 'https://maker/8', source: mfr-mr-hobby, reason: product number is not a code range}
   - {name: not Japanese, sku: H3, url: 'https://third/12', source: third, reason: rejected barcode 40123455}
   - {name: a wrong last digit, sku: S01, url: 'https://other/9', source: other, reason: rejected barcode 4973028001060}
+  - {name: with the barcode of another, sku: C2, url: 'https://other/13', source: other, reason: 'rejected barcode 4973028001112: 007 has it too'}
   - {name: not Japanese, sku: S1, url: 'https://other/4', source: other, reason: rejected barcode 5060843100102}
   - {name: a code that the maker does not have, sku: C99, url: 'https://other/7', source: other, reason: 'store-only code (tool/finish, or a range the catalog lacks)'}
   - {name: a tool, sku: MT606, url: 'https://other/6', source: other, reason: 'store-only code (tool/finish, or a range the catalog lacks)'}

@@ -6,47 +6,73 @@ namespace WarHub.Catalog.Paints;
 
 /// <summary>
 /// The maker's site has a page for each series, with its codes as "C1～C189、C301": no paint, but it tells which codes are
-/// its own. Its colour list has the finishes and the paints that nobody else names; the barcodes are the shops'.
+/// its own. Its distributor in Europe has a page for each paint, and its colour list the finishes and the paints that nobody
+/// else names. What the distributor does not sell gets its barcode from shops.
 /// </summary>
 internal static partial class MrHobby
 {
+    private const string Distributor = "mfr-mr-hobby-europe";
+
+    /// <summary>What a page of the distributor or of a shop states of an article.</summary>
+    /// <param name="Page">Its facts, where it is the distributor's.</param>
+    private sealed record Stated(string Number, string Name, string? Ean, string? Url, string Source, Addition? Page = null);
+
     public static void AddBarcodes(BrandReading brand)
     {
         var added = brand.Added.ToDictionary(entry => Canonical(entry.Paint.ProductCode!), StringComparer.Ordinal);
         var site = ReadSite(brand, added);
         foreach (var (code, entry) in added)
             if (site.TryGetValue(code, out var page)) entry.Paint = entry.Paint with { SourceUrl = page.Url };
-        var items = brand.StoreItems.Select(item =>
+        var pages = brand.Rows(Distributor).Where(row => row.Sku is not null).Select(row => new Stated(row.Sku!, row.Name, row.Ean, row.Url, row.SourceId, row.Page()));
+        // The distributor comes last: where a pot got a new barcode, the paint is published under the one that shops state.
+        var items = brand.StoreItems.Select(item => new Stated(item.Sku, item.Name, item.Ean, item.Url, item.Store)).Concat(pages).Select(item =>
         {
-            var number = (item.Sku.StartsWith("GUNZE-", StringComparison.Ordinal) ? item.Sku["GUNZE-".Length..] : item.Sku).Replace("-", "", StringComparison.Ordinal);
+            var number = (item.Number.StartsWith("GUNZE-", StringComparison.Ordinal) ? item.Number["GUNZE-".Length..] : item.Number).Replace("-", "", StringComparison.Ordinal);
             var code = Canonical(brand.Rules.Codes.GetValueOrDefault(number, number));
-            return (Item: item, Number: number, Code: code, Ean: Ours(item.Ean), Paint: InArchive(brand, code, site.ContainsKey(code)));
+            return (Item: item, Number: number, Code: code, Ean: Ours(item.Ean ?? ""), Paint: InArchive(brand, code, item.Page is not null || site.ContainsKey(code)));
         }).ToList();
-        var holders = items.Where(row => row.Paint is not null && row.Ean is not null).ToLookup(row => row.Ean!, row => row.Paint!, StringComparer.Ordinal);
+        // A barcode that the distributor states is of that paint, whatever a shop says.
+        var holders = items.Where(row => row.Paint is not null && row.Ean is not null).GroupBy(row => row.Ean!, StringComparer.Ordinal)
+            .SelectMany(same => same.Any(row => row.Item.Page is not null) ? same.Where(row => row.Item.Page is not null) : same).ToLookup(row => row.Ean!, row => row.Paint!, StringComparer.Ordinal);
         // Where a pot has a short barcode too, the one with the company's number stays the first.
         foreach (var (item, number, code, ean, paint) in items.OrderBy(row => row.Ean is { Length: 8 }))
         {
-            // The maker's list has some under the archive's code, and that one is theirs.
-            var entry = added.GetValueOrDefault(code) ?? added.GetValueOrDefault(Canonical(paint?.ProductCode ?? ""));
-            if (entry is null && paint is null) Refuse(site.ContainsKey(code) ? "manufacturer range not in catalog" : "store-only code (tool/finish, or a range the catalog lacks)");
+            var entry = AddedAs(code, paint);
+            var page = site.GetValueOrDefault(code);
+            if (entry is null && paint is null) Refuse(item.Page is not null || page.Url is not null ? "manufacturer range not in catalog" : "store-only code (tool/finish, or a range the catalog lacks)");
+            else if (item.Ean is null) continue;
             else if (ean is null) Refuse($"rejected barcode {item.Ean}");
             else if (paint is not null && CodeBarcodes.OtherWith(brand, ean, paint, holders[ean]) is { } other) Refuse($"rejected barcode {item.Ean}: {other.ProductCode} has it too");
             else if (entry is not null) AddBarcode(entry, ean);
             else
             {
                 entry = brand.EntryOf(paint!);
-                var page = site.GetValueOrDefault(code);
                 if (entry.Paint.Ean is null) entry.Paint = entry.Paint with
                 {
                     ProductCode = page.Code ?? number,
                     SourceUrl = page.Url ?? item.Url ?? "",
-                    Source = page.Url is null ? item.Store : $"mfr-mr-hobby+{item.Store}",
+                    Source = page.Url is null ? item.Source : $"mfr-mr-hobby+{item.Source}",
                 };
                 AddBarcode(entry, ean);
             }
 
-            void Refuse(string reason) => brand.Refuse(item.Name, number, item.Url, item.Store, reason);
+            void Refuse(string reason) => brand.Refuse(item.Name, number, item.Url, item.Source, reason);
         }
+        // A page of the same paint in another bottle counts where its own page says nothing.
+        foreach (var (item, number, code, _, paint) in items.OrderBy(row => row.Code == Canonical(row.Number)))
+        {
+            if (item.Page is not { } page || (AddedAs(code, paint) ?? (paint is null ? null : brand.EntryOf(paint))) is not { } entry) continue;
+            entry.Paint = entry.Paint with
+            {
+                ProductCode = entry.Paint.ProductCode ?? number,
+                SourceUrl = page.SourceUrl,
+                Source = page.Source,
+                ImageUrl = page.ImageUrl ?? entry.Paint.ImageUrl,
+            };
+        }
+
+        // The maker's list has some under the archive's code, and that one is theirs.
+        Entry? AddedAs(string code, Paint? paint) => added.GetValueOrDefault(code) ?? added.GetValueOrDefault(Canonical(paint?.ProductCode ?? ""));
     }
 
     /// <summary>

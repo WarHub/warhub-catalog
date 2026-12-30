@@ -32,7 +32,7 @@ public static partial class SitemapPaints
         void IJsonOnDeserialized.OnDeserialized()
         {
             if (Page?.Price is not null && Currency is null) throw new JsonException("page finds a price, and no currency says of which money");
-            foreach (var pattern in (string?[])[UrlInclude, ProductUrl, Shelves, Page?.Name, Page?.Mpn, Page?.Ml, Page?.Price, Page?.ImageUrl, Page?.Description, Page?.Hex]) DataPattern.Check(pattern);
+            foreach (var pattern in (string?[])[UrlInclude, ProductUrl, Shelves, Page?.Name, Page?.Mpn, Page?.Ean, Page?.Ml, Page?.Price, Page?.ImageUrl, Page?.Description, Page?.Hex]) DataPattern.Check(pattern);
         }
     }
 
@@ -40,7 +40,7 @@ public static partial class SitemapPaints
     /// <param name="Mpn">The maker's number.</param>
     /// <param name="Description">The text that lists what a box holds.</param>
     /// <param name="Hex">The colour, as a number.</param>
-    public sealed record Patterns(string? Name = null, string? Mpn = null, string? Ml = null, string? Price = null, string? ImageUrl = null, string? Description = null, string? Hex = null);
+    public sealed record Patterns(string? Name = null, string? Mpn = null, string? Ml = null, string? Price = null, string? ImageUrl = null, string? Description = null, string? Hex = null, string? Ean = null);
 
     /// <summary>What a product's page says.</summary>
     public sealed record Facts : IPageFacts
@@ -128,6 +128,7 @@ public static partial class SitemapPaints
         {
             Name = Said(page.Name) ?? facts.Name,
             Mpn = Said(page.Mpn) ?? facts.Mpn,
+            Ean = page.Ean is null ? facts.Ean : Barcode.Digits(Said(page.Ean)),
             Ml = Said(page.Ml) is { } size ? int.Parse(size, CultureInfo.InvariantCulture) : facts.Ml,
             Prices = page.Price is null ? facts.Prices : Prices.Of(currency!.Value, Prices.Printed(Said(page.Price))),
             ImageUrl = Said(page.ImageUrl) is { } picture ? Links.Whole(picture, baseUrl) : facts.ImageUrl,

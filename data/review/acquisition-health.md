@@ -1,6 +1,6 @@
 ## Acquisition health
 
-5 of 62 sources were not read by their latest run:
+5 of 63 sources were not read by their latest run:
 
 | source | status | run | why | recent runs |
 |---|---|---|---|---|
@@ -47,6 +47,7 @@
 | mfr-mission-models | 2026-12-24 | True | 280 | 0 | ok 1 | barcodes_found=0, detail_fetch_errors=0, details_fetched=0, enumeration_capped=0, enumeration_capped_by_400=0, fetched_pages=3, kept_paint_products=280, out_of_scope_vendor=48, products_seen=329, skipped_type=1, skipped_unknown_vendor=0 |
 | mfr-monument | 2026-12-23 |  | 255 |  | ok 1 |  |
 | mfr-mr-hobby | 2026-12-27 | True | 162 | 0 | ok 2 | details_fetched=28 |
+| mfr-mr-hobby-europe | 2026-12-30 | True | 1090 | 0 | ok 1 | details_fetched=1090, products_seen=1090 |
 | mfr-mr-paint | 2026-12-24 | True | 624 | 0 | ok 1 | fetched_pages=11, products_seen=624, skipped_unknown_vendor=0 |
 | mfr-northstar | 2026-12-26 | True | 4110 | 0 | ok 2 | excluded_keys=2, excluded_retracted=0, fetched_pages=427, products_seen=4112, skipped_shelves=2, skipped_unknown_vendor=0 |
 | mfr-osprey | 2026-12-25 | True | 202 | 0 | ok 1 | electronic_only=25, fetched_pages=472, gone=1, other_imprints=232, products_seen=202 |
