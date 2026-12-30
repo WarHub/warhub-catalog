@@ -1025,6 +1025,69 @@ vallejo:
           '77.016': { x: 519, y: 360 }, '77.017': { x: 227.4, y: 585.3 }, '77.018': { x: 256.8, y: 585.3 } }
       gradientStops: 5
       sample: { x0: 0.03, y0: 0.9, x1: 0.97, y1: 0.97 }
+    # What each of the grounds looks like, over the whole picture, on the product pages of a shop.
+    - id: ground-textures
+      type: item-image
+      set: Diorama FX
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: ['26.301', '26.302', '26.303', '26.304', '26.305', '26.306', '26.307', '26.308', '26.309', '26.310', '26.311', '26.312', '26.313', '26.314', '26.315', '26.316', '26.317', '26.318', '26.319', '26.320']
+      spellings:
+        Alkaline White 0.5-1 mm: 4/6/5/64591_rd.jpg
+        Alkaline White 1-2 mm: 6/6/5/64591_rd.jpg
+        Alkaline White 2-5 mm: 1/7/6/64591_rd.jpg
+        Mars Red 0.2-0.6 mm: 0/8/6/64591_rd.jpg
+        Mars Red 1-2 mm: 2/8/6/64591_rd.jpg
+        Mars Red 2-5 mm: 5/8/6/64591_rd.jpg
+        Granite Grey 0.2-0.6 mm: 7/8/6/64591_rd.jpg
+        Granite Grey 0.5-2 mm: 9/8/6/64591_rd.jpg
+        Granite Grey 2-5 mm: 1/9/6/64591_rd.jpg
+        Moss Green 0.1-1 mm: 3/9/6/64591_rd.jpg
+        Moss Green 0.5-2 mm: 6/9/6/64591_rd.jpg
+        Moss Green 2-5 mm: 8/9/6/64591_rd.jpg
+        Arid Yellow 0.1-0.6 mm: 1/0/7/64591_rd.jpg
+        Arid Yellow 0.5-2 mm: 3/0/7/64591_rd.jpg
+        Arid Yellow 2-5 mm: 5/0/7/64591_rd.jpg
+        Vulcan Black 0.1-0.6 mm: 7/0/7/64591_rd.jpg
+        Vulcan Black 0.1-2 mm: 9/0/7/64591_rd.jpg
+        Vulcan Black 2-5 mm: 1/1/7/64591_rd.jpg
+        Warm Orange 0.1-0.6 mm: 3/1/7/64591_rd.jpg
+        Warm Orange 0.1-1 mm: 5/1/7/64591_rd.jpg
+      rejectBackdrop: false
+      maxSpread: 100
+      region: { x0: 0.05, y0: 0.2, x1: 0.95, y1: 0.95 }
+    # The foot of the jar, under the label.
+    - id: earth-jar-feet
+      type: item-image
+      set: Diorama FX
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: ['26.217', '26.218', '26.219', '26.812']
+      spellings:
+        Desert Sand: 8/0/9/1876_rd.jpg
+        Dark Earth: 2/1/9/1876_rd.jpg
+        Brown Earth: 6/1/9/1876_rd.jpg
+        Black Mud: 6/7/3/15096_rd.jpg
+      region: { x0: 0.35, y0: 0.822, x1: 0.6, y1: 0.835 }
+    # Bottles without a corner. Their foot is within 5 (CIEDE2000) of the corner's colour for the four paints of which both are known.
+    - id: model-air-bottle-feet
+      type: item-image
+      set: Model Air
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: ['71.410', '71.411', '71.412', '71.413', '71.415']
+      spellings:
+        AII Zashchitnyi Camouflage Green: 0/2/8/28991_rd.jpg
+        A-19F Grass Green: 6/2/8/28991_rd.jpg
+        VVS Grey Blue: 1/3/8/28991_rd.jpg
+        A-18F Light Blue: 9/3/8/28991_rd.jpg
+        A-21 Light Greyish Brown: 6/4/8/28991_rd.jpg
+      region: { x0: 0.44, y0: 0.94, x1: 0.52, y1: 0.965 }
+    - id: model-air-corner
+      type: item-image
+      set: Model Air
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: ['71.414']
+      spellings:
+        AEH-9 Light Grey: 1/4/8/28991_rd.jpg
+      region: { x0: 0.03, y0: 0.22, x1: 0.2, y1: 0.42 }
 monument-pro-acryl:
   # The maker's own swatch list, from its colour chart page (monumenthobbies.com/pages/color-brochure).
   # Each paint is a flat disc 104 px wide, read at its top edge, above the name and the big letter that
@@ -1705,6 +1768,156 @@ mr-hobby:
       barePrefix: { 3: SP, 5: H, 7: N }
       chip: { minWidth: 28, maxWidth: 46, minHeight: 18, maxHeight: 30 }
       badge: '#EE1D23'
+    # The maker's chart of the colours for soft vinyl. Not read: the white, which is bare paper, the clear, and the three
+    # metals, which are drawn in one manner and not in their colour (Metallic Black is blue).
+    - id: soft-pvc-chart
+      type: grid-image
+      url: https://www.mr-hobby.com/uploads/products/color_lineup/01KK15Q1TWMJ1T6T875RF1M1YK.png
+      set: Color for Soft PVC
+      grid: { cellWidth: 170, cellHeight: 104 }
+      places: {
+        SVC02: {x: 181.6, y: 7}, SVC03: {x: 359.2, y: 7}, SVC04: {x: 536.8, y: 7},
+        SVC05: {x: 4, y: 121}, SVC09: {x: 4, y: 237}, SVC10: {x: 181.6, y: 237}, SVC11: {x: 359.2, y: 237}
+      }
+      sample: { x0: 0.54, y0: 0.1, x1: 0.94, y1: 0.6 }
+    # The shop of Mr. Hobby Europe photographs each paint. Read is only what is seen through much glass: the caps are 12
+    # off the printed colours in the median (CIEDE2000, 17 paints), and the narrow neck of a pot lies in shadow.
+    - id: weathering-bottles
+      type: item-image
+      urlTemplate: https://mrhobby-europe.com/wp-content/uploads/{name}
+      onlyCodes: [WC01, WC02, WC03, WC05, WC06, WC07, WC08, WC09, WC10, WC12]
+      spellings:
+        Multi Black: 2024/09/WC-01.jpg
+        Ground Brown: 2024/09/WC-02.jpg
+        Stain Brown: 2024/09/WC-03.jpg
+        Multi White: 2024/09/WC-05.jpg
+        Multi Gray: 2024/09/WC-06.jpg
+        Grayish Brown: 2024/09/WC-07.jpg
+        Rust Orange: 2024/09/WC-08.jpg
+        Shade Blue: 2024/09/WC-09.jpg
+        Spot Yellow: 2024/09/WC-10.jpg
+        Face Green: 2024/09/WC-12.jpg
+      rejectBackdrop: false
+      region: { x0: 0.4, y0: 0.56, x1: 0.7, y1: 0.585 }
+    # Not shaken there. The maker's page has it mixed.
+    - id: weathering-bottle-mixed
+      type: item-image
+      set: Mr Weathering Color Filter Liquid
+      urlTemplate: https://www.mr-hobby.com/uploads/products/{name}
+      onlyCodes: [WC11]
+      spellings:
+        Layer Violet: 01JZ6TFJGAQCSX1S9R02RGSQCH.png
+      region: { x0: 0.25, y0: 0.54, x1: 0.75, y1: 0.57 }
+    # Its solvent stands clear above the paint.
+    - id: weathering-bottle-settled
+      type: item-image
+      set: Mr Weathering Color
+      urlTemplate: https://mrhobby-europe.com/wp-content/uploads/{name}
+      onlyCodes: [WC04]
+      spellings:
+        Sandy Wash: 2024/09/WC-04.jpg
+      region: { x0: 0.55, y0: 0.585, x1: 0.8, y1: 0.61 }
+    # Not Mud Brown, whose glass mirrors the studio, and not Mud Red, whose paste is brown and whose label is red.
+    - id: weathering-pastes
+      type: item-image
+      set: Mr Weathering Paste
+      urlTemplate: https://mrhobby-europe.com/wp-content/uploads/{name}
+      onlyCodes: [WP04]
+      spellings:
+        Mud Yellow: 2024/09/WP-04.jpg
+      region: { x0: 0.35, y0: 0.4, x1: 0.65, y1: 0.425 }
+    - id: weathering-paste-white
+      type: item-image
+      set: Mr Weathering Paste
+      urlTemplate: https://mrhobby-europe.com/wp-content/uploads/{name}
+      onlyCodes: [WP02]
+      spellings:
+        Mud White: 2024/09/WP-02.jpg
+      region: { x0: 0.55, y0: 0.4, x1: 0.7, y1: 0.425 }
+    # The maker's pictures of its surfacers, on the product pages of a shop: the glass between cap and label.
+    - id: surfacers-white
+      type: item-image
+      set: Mr Surfacer
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [SF283, SF285, SF291]
+      spellings:
+        Mr Base White 1000: 8/5/5/719_rd.jpg
+        Mr Surfacer 500: 4/5/5/719_rd.jpg
+        Mr Finishing Surfacer 1500 White: 9/0/8/19096_rd.jpg
+      rejectBackdrop: false
+      region: { x0: 0.4, y0: 0.34, x1: 0.65, y1: 0.4 }
+    - id: surfacers
+      type: item-image
+      set: Mr Surfacer
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [SF284, SF290]
+      spellings:
+        Mr Surfacer 1000: 0/5/5/719_rd.jpg
+        Mr Mahogany Surfacer 1000: 1/2/7/6238_rd.png
+      region: { x0: 0.55, y0: 0.36, x1: 0.7, y1: 0.41 }
+    - id: surfacer-black
+      type: item-image
+      set: Mr Surfacer
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [SF288]
+      spellings:
+        Mr Finishing Surfacer 1500 Black: 2/1/6/3142_rd.png
+      region: { x0: 0.4, y0: 0.355, x1: 0.65, y1: 0.385 }
+    - id: surfacer-pink
+      type: item-image
+      set: Mr Surfacer
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [SF292]
+      spellings:
+        Mr Finishing Surfacer 1500 Pink: 9/7/4/39583_rd.jpg
+      region: { x0: 0.35, y0: 0.375, x1: 0.65, y1: 0.4 }
+    - id: surfacers-low
+      type: item-image
+      set: Mr Surfacer
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [SF287, SF294]
+      spellings:
+        Mr Primer Surfacer 1000: 7/6/4/2092_rd.jpg
+        Mr Surfacer 1000 Dark Gray: 8/3/9/79686_rd.jpg
+      region: { x0: 0.55, y0: 0.41, x1: 0.68, y1: 0.45 }
+    - id: surfacer-small
+      type: item-image
+      set: Mr Surfacer
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [SF286]
+      spellings:
+        Mr Surfacer 1200: 6/4/5/719_rd.jpg
+      region: { x0: 0.52, y0: 0.41, x1: 0.62, y1: 0.445 }
+    # A sphere in the paint, behind the pot.
+    - id: super-metallic-spheres
+      type: item-image
+      set: Mr Color Super Metallic 2
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [SM207, SM208, SM209]
+      spellings:
+        Super Rich Gold: 0/2/3/44709_rd.jpg
+        Super Duralumin: 3/2/3/44709_rd.jpg
+        Super Copper: 5/2/3/44709_rd.jpg
+      showsSheen: true
+      maxSpread: 100
+      region: { x0: 0.62, y0: 0.15, x1: 0.85, y1: 0.5 }
+    - id: super-metallic-tile
+      type: item-image
+      set: Mr Color Super Metallic
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [SM07]
+      spellings:
+        Super Plate Silver: 7/5/8/484_rd.jpg
+      region: { x0: 0.2, y0: 0.2, x1: 0.8, y1: 0.8 }
+    # The chip printed on the box.
+    - id: exam-blue-chip
+      type: item-image
+      set: Mr Color Gundam Color
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [XUG07]
+      spellings:
+        Exam Blue 1: 0/2/3/62126_rd.jpg
+      region: { x0: 0.55, y0: 0.6, x1: 0.88, y1: 0.88 }
 p3:
   # FOUR charts across TWO ranges that must never be confused, so every one is set-scoped: the
   # relaunched `P3 Paints` and the original `Privateer Press Formula P3*`. A chart that spilled
@@ -3569,6 +3782,160 @@ ammo-mig:
     - {id: shop-acrylic-water, type: item-image, set: Acrylic Water, skipCodes: [AMIG2245], region: *vignette} # one is clear
     - {id: shop-quake-crackle, type: item-image, set: Quake Crackle, region: {x0: 0.17, y0: 0.5, x1: 0.37, y1: 0.7}}
     - {id: shop-acrylic-pastes, type: item-image, set: Acrylic Pastes, region: {x0: 0.23, y0: 0.6, x1: 0.41, y1: 0.78}}
+    # The same pictures of paints that AMMO's own shop does not show any more, on the product pages of another.
+    - id: reseller-a-stand
+      type: item-image
+      set: A-Stand
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AMIG2302, AMIG2303, AMIG2304, AMIG2306, AMIG2307, AMIG2308, AMIG2314, AMIG2316, AMIG2317, AMIG2318, AMIG2319, AMIG2320, AMIG2321, AMIG2322, AMIG2324, AMIG2351, AMIG2450, AMIG2451, AMIG2455, AMIG2460]
+      spellings:
+        Dark Aluminium: 5/6/5/50547_rd.jpg
+        Pale Burnt Metal: 8/6/5/50547_rd.jpg
+        Polished Aluminium: 0/7/5/50547_rd.jpg
+        Chrome for Plastic: 6/7/5/50547_rd.jpg
+        Pale Gold: 8/7/5/50547_rd.jpg
+        Polished Brass: 0/8/5/50547_rd.jpg
+        Stainless Steel: 8/9/5/50547_rd.jpg
+        Dull Aluminium: 2/0/6/50547_rd.jpg
+        Gold Titanium: 5/0/6/50547_rd.jpg
+        Airframe Aluminium: 7/0/6/50547_rd.jpg
+        Gunmetal: 7/1/6/50547_rd.jpg
+        Burnt Iron: 2/3/6/50547_rd.jpg
+        Engine Manifold: 8/3/6/50547_rd.jpg
+        Black Chrome: 7/5/6/50547_rd.jpg
+        High-Shine Plus Aluminium: 5/6/6/50547_rd.jpg
+        Gloss Black Base Primer: 7/7/6/50547_rd.jpg
+        Bright Silver Candy Base: 1/2/8/50547_rd.jpg
+        Candy Red: 3/2/8/50547_rd.jpg
+        Candy Golden Yellow: 2/7/8/50547_rd.jpg
+        Candy Indigo: 6/9/8/50547_rd.jpg
+      showsSheen: true
+      maxSpread: 100
+      region: { x0: 0.185, y0: 0.49, x1: 0.345, y1: 0.65 }
+    - id: reseller-a-stand-white
+      type: item-image
+      set: A-Stand
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AMIG2352]
+      spellings:
+        'White Primer & Microfiller': 2/8/6/50547_rd.jpg
+      rejectBackdrop: false
+      region: { x0: 0.2, y0: 0.51, x1: 0.31, y1: 0.61 }
+    # The left of the drop, between its light middle and its dark rim. There the median distance (CIE76) to the matt
+    # shader of the same name is 8.
+    - id: reseller-shaders
+      type: item-image
+      set: Shaders
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AMIG0850, AMIG0851, AMIG0852, AMIG0853, AMIG0854, AMIG0855, AMIG0856, AMIG0857, AMIG0858, AMIG0859, AMIG0861, AMIG0862, AMIG0863, AMIG0864, AMIG0865, AMIG0866, AMIG0867, AMIG0868, AMIG0869]
+      spellings:
+        Orange: 9/6/3/32156_rd.jpg
+        Light Rust: 1/1/8/32164_rd.jpg
+        Earth: 6/1/8/32164_rd.jpg
+        Dirt: 4/2/8/32164_rd.jpg
+        Grime: 9/2/8/32164_rd.jpg
+        Starship Filth: 1/3/8/32164_rd.jpg
+        Light Grey: 3/3/8/32164_rd.jpg
+        Navy Grey: 5/3/8/32164_rd.jpg
+        Ash Black: 7/3/8/32164_rd.jpg
+        Violet: 9/3/8/32164_rd.jpg
+        Marine Blue: 3/4/8/32164_rd.jpg
+        Night Blue: 5/4/8/32164_rd.jpg
+        Light Green: 7/4/8/32164_rd.jpg
+        Light Olive Green: 9/4/8/32164_rd.jpg
+        Military Green: 1/5/8/32164_rd.jpg
+        Dark Green: 3/5/8/32164_rd.jpg
+        Yellow: 5/5/8/32164_rd.jpg
+        Candy Red: 7/5/8/32164_rd.jpg
+        Light Clay: 9/5/8/32164_rd.jpg
+      region: { x0: 0.165, y0: 0.56, x1: 0.19, y1: 0.62 }
+    # Not the white, whose heap is mostly shadow, and not Polished Metal, which is a photo of a cable.
+    - id: reseller-pigments
+      type: item-image
+      set: Pigments
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AMIG3002, AMIG3006, AMIG3007, AMIG3017, AMIG3028]
+      spellings:
+        Light Dust: 9/3/1/4551_rd.jpg
+        Light Rust: 1/5/1/4551_rd.jpg
+        Dark Earth: 4/5/1/4551_rd.jpg
+        Primer Red: 5/0/1/4551_rd.jpg
+        City Dark Dust: 1/2/0/27964_rd.jpg
+      region: { x0: 0.19, y0: 0.52, x1: 0.36, y1: 0.7 }
+    - id: reseller-pigments-metal
+      type: item-image
+      set: Pigments
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AMIG3040]
+      spellings:
+        Chrome: 8/7/2/60729_rd.jpg
+      maxSpread: 100
+      region: { x0: 0.19, y0: 0.52, x1: 0.36, y1: 0.7 }
+    # Tan Grey (AMIG1610) is drawn blue, against its name.
+    - id: reseller-panel-line-washes
+      type: item-image
+      set: Panel Line Washes
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AMIG1607, AMIG1609]
+      spellings:
+        Sky Grey: 6/0/5/7050_rd.jpg
+        Storm Grey: 2/1/5/7050_rd.jpg
+      region: { x0: 0.17, y0: 0.5, x1: 0.35, y1: 0.65 }
+    - id: reseller-acrylic-filters
+      type: item-image
+      set: Acrylic Filters
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AMIG0804, AMIG0815, AMIG0822, AMIG0824, AMIG0829]
+      spellings:
+        Starship Filth: 0/7/4/41788_rd.jpg
+        Green Black: 1/1/5/41788_rd.jpg
+        Ochre: 4/3/5/41788_rd.jpg
+        Tan: 8/3/5/41788_rd.jpg
+        Pale Blue: 0/5/5/41788_rd.jpg
+      region: { x0: 0.68, y0: 0.395, x1: 0.82, y1: 0.43 }
+    # The dot at the end of the bar that shows how the colour changes while it dries.
+    - id: reseller-terraform
+      type: item-image
+      set: Terraform
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AMIG2170, AMIG2172, AMIG2173, AMIG2176, AMIG2177, AMIG2178, AMIG2179, AMIG2180]
+      spellings:
+        Thin Concrete: 2/5/2/47114_rd.jpg
+        Asphalt: 5/6/2/47114_rd.jpg
+        Beach Sand: 8/6/2/47114_rd.jpg
+        Wet Sand: 7/7/2/47114_rd.jpg
+        Ballast: 9/7/2/47114_rd.jpg
+        Road Sand: 2/8/2/47114_rd.jpg
+        Concrete: 8/8/2/47114_rd.jpg
+        Wall Whitewashing: 3/9/2/47114_rd.jpg
+      rejectBackdrop: false
+      region: { x0: 0.785, y0: 0.88, x1: 0.815, y1: 0.91 }
+    - id: reseller-acrylic-textures
+      type: item-image
+      set: Acrylic Textures
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AMIG2155]
+      spellings:
+        Muddy Ground: 8/4/8/43815_rd.jpg
+      maxSpread: 100
+      region: { x0: 0.2, y0: 0.5, x1: 0.35, y1: 0.65 }
+    - id: reseller-dio-drybrush
+      type: item-image
+      set: DIO Drybrush
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AMIG0648]
+      spellings:
+        Clean Bone: 9/9/2/53198_rd.jpg
+      rejectBackdrop: false
+      region: { x0: 0.1, y0: 0.61, x1: 0.25, y1: 0.7 }
+    - id: reseller-quake-crackle
+      type: item-image
+      set: Quake Crackle
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [AMIG2182]
+      spellings:
+        Crackle Base: 7/5/5/50548_rd.png
+      region: { x0: 0.17, y0: 0.5, x1: 0.37, y1: 0.7 }
 reaper:
   # Reaper's old site showed each paint as a square in its colour with the name on it. The Internet Archive has the
   # squares of whole lines; of the colours withdrawn before 2011 it has only the chart of February 2009, where
@@ -3882,6 +4249,55 @@ lifecolor:
         'Chamois Francais': 20020331190611id_/http://astromodel.it:80/cip/ua144
         'Gris Blue Francais': 20010908172725id_/http://astromodel.it:80/cip/ua145
         'Vert Pomme': 20020410191936id_/http://astromodel.it:80/cip/ua146
+    # The same cards of paints that the maker's shop does not show any more, on the product pages of another. Not UA 244 and UA 247,
+    # which are a grey and a blue grey by name and tan and white on their cards, and not UA 7001, half of which is a white shine.
+    - id: reseller-cards
+      type: item-image
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [LC24, LC25, LC26, LC32, LC38, LC39, LC55, LC58, LC65, LC66, LC67, LC68, UA543]
+      spellings:
+        Matt Natural Metal: 2/2/2/55420_rd.jpg
+        Matt Gold: 4/6/0/1462_rd.jpg
+        Matt Gun Metal: 4/2/2/55420_rd.jpg
+        Matt Rust 1: 1/8/0/1462_rd.jpg
+        Matt Rust 2: 8/2/2/55420_rd.jpg
+        Matt Vert Artillerie: 0/1/1/1462_rd.jpg
+        Gloss Orange: 1/3/1/1462_rd.jpg
+        Gloss Pale Blue: 9/3/1/1462_rd.jpg
+        Gloss Tan: 5/5/1/1462_rd.jpg
+        Gloss Raw Sienna: 9/5/1/1462_rd.jpg
+        Gloss Brown: 3/6/1/1462_rd.jpg
+        Gloss Light Grey: 8/7/0/57399_rd.jpg
+        Musta: 7/3/2/57399_rd.jpg
+      rejectBackdrop: false
+      region: { x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.6 }
+    # The glass between the lid and the label.
+    - id: fluorescent-jars
+      type: item-image
+      set: Basic Color
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [LC22, LC23]
+      spellings:
+        Matt Fluorescent Red: 2/4/4/62103_rd.jpg
+        Matt Fluorescent Orange: 4/4/4/62103_rd.jpg
+      region: { x0: 0.4, y0: 0.504, x1: 0.56, y1: 0.516 }
+    - id: fluorescent-jar-yellow
+      type: item-image
+      set: Basic Color
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [LC29]
+      spellings:
+        Matt Fluorescent Yellow: 6/4/4/62103_rd.jpg
+      region: { x0: 0.4, y0: 0.51, x1: 0.56, y1: 0.53 }
+    - id: reseller-pigment-card
+      type: item-image
+      set: Dry Pigments
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [PG117]
+      spellings:
+        Ash: 9/6/6/55439_rd.jpg
+      rejectBackdrop: false
+      region: { x0: 0.1, y0: 0.35, x1: 0.9, y1: 0.95 }
 gaianotes:
   # The maker's colour chart writes the colour of each plain range into the page. It has none for the colours of
   # the series after films and games, of which the site shows a bottle. Those pictures are not read: cap and glass
@@ -4344,6 +4760,20 @@ hataka:
       grid: { originX: 1188, originY: 21, cellWidth: 92, cellHeight: 76.14, cols: 1, rows: 8 }
       codes: { prefix: HTK-C, list: ['103', '221', '220', '264', '319', '320', '321', '265'] }
       sample: { x0: 0.05, y0: 0.03, x1: 0.95, y1: 0.15 }
+    # The same strokes, on the product pages of a shop.
+    - id: reseller-strokes
+      type: item-image
+      urlTemplate: https://www.super-hobby.com/zdjecia/{name}
+      onlyCodes: [HTK-B320, HTK-B321, HTK-B344, HTK-B345, HTK-B346, HTK-C344, HTK-C345, HTK-C346, HTK-A344, HTK-A345, HTK-A346]
+      spellings:
+        Medium Sea Blue: 1/3/3/61541_rd.jpg
+        Extra Light Sea Blue: 2/3/3/61541_rd.jpg
+        Dark Mediterranean Blue: 5/7/6/79721_rd.jpg
+        Light Mediterranean Blue: 0/8/6/79721_rd.jpg
+        RAF Sky Blue: 1/8/6/79721_rd.jpg
+      rejectBackdrop: false
+      maxSpread: 5
+      region: { x0: 0.38, y0: 0.22, x1: 0.62, y1: 0.45 }
 instar:
   # INSTAR's shop showed a flat disc for each paint of its first two ranges; the Internet Archive has those of 31. The other
   # ranges show bottles only. The shop itself answers with a check for bots, so only the archive is asked.

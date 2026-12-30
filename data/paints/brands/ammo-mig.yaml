@@ -22,7 +22,17 @@ paints:
     ean: '8432074023180'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#8F8F8F'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#242424'}
+          - {pos: 0.3, hex: '#535353'}
+          - {pos: 0.5, hex: '#8F8F8F'}
+          - {pos: 0.7, hex: '#B8B8B8'}
+          - {pos: 0.9, hex: '#D8D8D8'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -95,7 +105,17 @@ paints:
     ean: '8432074023227'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#A3A3A1'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#1A1917'}
+          - {pos: 0.3, hex: '#565553'}
+          - {pos: 0.5, hex: '#A3A3A1'}
+          - {pos: 0.7, hex: '#C7C7C6'}
+          - {pos: 0.9, hex: '#ECECEB'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -122,7 +142,17 @@ paints:
     ean: '8432074024507'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#A2A2A2'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#636363'}
+          - {pos: 0.3, hex: '#7D7D7D'}
+          - {pos: 0.5, hex: '#A2A2A2'}
+          - {pos: 0.7, hex: '#CDCDCD'}
+          - {pos: 0.9, hex: '#EDEDED'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -149,7 +179,17 @@ paints:
     ean: '8432074023203'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#564942'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#3A2F2B'}
+          - {pos: 0.3, hex: '#4A3C37'}
+          - {pos: 0.5, hex: '#564942'}
+          - {pos: 0.7, hex: '#62534C'}
+          - {pos: 0.9, hex: '#726158'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -242,7 +282,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2455
     ean: '8432074024552'
-    details: {set: A-Stand, hex: '', volumeMl: 30, container: bottle, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: A-Stand
+      hex: '#C97115'
+      hexBasis: chart
+      volumeMl: 30
+      container: bottle
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Candy Indigo
     id: ammo-mig/candy-indigo
     status: current
@@ -250,7 +298,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2460
     ean: '8432074024606'
-    details: {set: A-Stand, hex: '', volumeMl: 30, container: bottle, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: A-Stand
+      hex: '#402979'
+      hexBasis: chart
+      volumeMl: 30
+      container: bottle
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Candy Lemon Yellow
     id: ammo-mig/candy-lemon-yellow
     status: current
@@ -298,7 +354,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2451
     ean: '8432074024514'
-    details: {set: A-Stand, hex: '', volumeMl: 30, container: bottle, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: A-Stand
+      hex: '#BC1F32'
+      hexBasis: chart
+      volumeMl: 30
+      container: bottle
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Candy Ruby Red
     id: ammo-mig/candy-ruby-red
     status: current
@@ -377,7 +441,17 @@ paints:
     ean: '8432074023067'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#B3B3B3'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#3A3A3A'}
+          - {pos: 0.3, hex: '#7D7D7D'}
+          - {pos: 0.5, hex: '#B3B3B3'}
+          - {pos: 0.7, hex: '#D6D6D6'}
+          - {pos: 0.9, hex: '#F4F4F4'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -421,7 +495,17 @@ paints:
     ean: '8432074023029'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#8C8C8C'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#2C2C2C'}
+          - {pos: 0.3, hex: '#5C5C5C'}
+          - {pos: 0.5, hex: '#8C8C8C'}
+          - {pos: 0.7, hex: '#AAAAAA'}
+          - {pos: 0.9, hex: '#C1C1C1'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -436,7 +520,17 @@ paints:
     ean: '8432074023166'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#A4A4A4'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#828282'}
+          - {pos: 0.3, hex: '#9A9A9A'}
+          - {pos: 0.5, hex: '#A4A4A4'}
+          - {pos: 0.7, hex: '#ACACAC'}
+          - {pos: 0.9, hex: '#B7B7B7'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -480,7 +574,17 @@ paints:
     ean: '8432074023210'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#7B5B4B'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#3E261D'}
+          - {pos: 0.3, hex: '#684739'}
+          - {pos: 0.5, hex: '#7B5B4B'}
+          - {pos: 0.7, hex: '#8C6B5A'}
+          - {pos: 0.9, hex: '#9E7E6D'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -493,7 +597,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2351
     ean: '8432074023517'
-    details: {set: A-Stand, hex: '', volumeMl: 30, container: bottle, type: Primer, finish: Gloss}
+    details: {set: A-Stand, hex: '#272627', hexBasis: chart, volumeMl: 30, container: bottle, type: Primer, finish: Gloss}
   - name: Gold Titanium
     id: ammo-mig/gold-titanium
     status: current
@@ -503,7 +607,17 @@ paints:
     ean: '8432074023173'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#C9C5B4'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#4B4832'}
+          - {pos: 0.3, hex: '#928E7A'}
+          - {pos: 0.5, hex: '#C9C5B4'}
+          - {pos: 0.7, hex: '#E9E7D6'}
+          - {pos: 0.9, hex: '#FAFAED'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -542,7 +656,17 @@ paints:
     ean: '8432074023197'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#717171'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#232323'}
+          - {pos: 0.3, hex: '#4A4A4A'}
+          - {pos: 0.5, hex: '#717171'}
+          - {pos: 0.7, hex: '#8F8F8F'}
+          - {pos: 0.9, hex: '#ACACAC'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -586,7 +710,17 @@ paints:
     ean: '8432074023241'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#D6D6D6'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#414141'}
+          - {pos: 0.3, hex: '#8F8F8F'}
+          - {pos: 0.5, hex: '#D6D6D6'}
+          - {pos: 0.7, hex: '#F1F1F1'}
+          - {pos: 0.9, hex: '#FEFEFE'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -838,7 +972,17 @@ paints:
     ean: '8432074023036'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#ABA294'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#41392B'}
+          - {pos: 0.3, hex: '#76715F'}
+          - {pos: 0.5, hex: '#ABA294'}
+          - {pos: 0.7, hex: '#D1CABE'}
+          - {pos: 0.9, hex: '#E2DDD2'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -853,7 +997,17 @@ paints:
     ean: '8432074023074'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#BFAB5E'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#5A4315'}
+          - {pos: 0.3, hex: '#9E8841'}
+          - {pos: 0.5, hex: '#BFAB5E'}
+          - {pos: 0.7, hex: '#DECC79'}
+          - {pos: 0.9, hex: '#F3E493'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -868,7 +1022,17 @@ paints:
     ean: '8432074023043'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#E0E1E1'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#444441'}
+          - {pos: 0.3, hex: '#A0A0A0'}
+          - {pos: 0.5, hex: '#E0E1E1'}
+          - {pos: 0.7, hex: '#F3F4F5'}
+          - {pos: 0.9, hex: '#FDFEFE'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -883,7 +1047,17 @@ paints:
     ean: '8432074023081'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#B3A154'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#4E3B10'}
+          - {pos: 0.3, hex: '#927F37'}
+          - {pos: 0.5, hex: '#B3A154'}
+          - {pos: 0.7, hex: '#D2C371'}
+          - {pos: 0.9, hex: '#E7D986'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -939,7 +1113,17 @@ paints:
     ean: '8432074023142'
     details:
       set: A-Stand
-      hex: ''
+      hex: '#A6A6A6'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#343434'}
+          - {pos: 0.3, hex: '#767676'}
+          - {pos: 0.5, hex: '#A6A6A6'}
+          - {pos: 0.7, hex: '#C9C9C9'}
+          - {pos: 0.9, hex: '#DFDFDF'}
       volumeMl: 30
       container: bottle
       type: Metallic
@@ -1135,7 +1319,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2352
     ean: '8432074023524'
-    details: {set: A-Stand, hex: '', volumeMl: 30, container: bottle, type: Primer, finish: Matte}
+    details: {set: A-Stand, hex: '#FBFBFB', hexBasis: chart, volumeMl: 30, container: bottle, type: Primer, finish: Matte}
   - name: Basic Skin Tone
     id: ammo-mig/basic-skin-tone-acrylic-colors-for-figures
     status: current
@@ -2464,7 +2648,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0815
     ean: '8432074008156'
-    details: {set: Acrylic Filters, hex: '', volumeMl: 15, container: dropper, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Acrylic Filters
+      hex: '#364B29'
+      hexBasis: chart
+      volumeMl: 15
+      container: dropper
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Khaki Green
     id: ammo-mig/khaki-green-acrylic-filters
     status: current
@@ -2612,7 +2804,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0822
     ean: '8432074008224'
-    details: {set: Acrylic Filters, hex: '', volumeMl: 15, container: dropper, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Acrylic Filters
+      hex: '#6D4C27'
+      hexBasis: chart
+      volumeMl: 15
+      container: dropper
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Olive Drab
     id: ammo-mig/olive-drab-acrylic-filters
     status: current
@@ -2660,7 +2860,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0829
     ean: '8432074008293'
-    details: {set: Acrylic Filters, hex: '', volumeMl: 15, container: dropper, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Acrylic Filters
+      hex: '#464F59'
+      hexBasis: chart
+      volumeMl: 15
+      container: dropper
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Phthalo Green
     id: ammo-mig/phthalo-green-acrylic-filters
     status: current
@@ -2788,7 +2996,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0804
     ean: '8432074008040'
-    details: {set: Acrylic Filters, hex: '', volumeMl: 15, container: dropper, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Acrylic Filters
+      hex: '#5A564F'
+      hexBasis: chart
+      volumeMl: 15
+      container: dropper
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Tan
     id: ammo-mig/tan
     status: current
@@ -2796,7 +3012,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0824
     ean: '8432074008248'
-    details: {set: Acrylic Filters, hex: '', volumeMl: 15, container: dropper, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Acrylic Filters
+      hex: '#9C7F5A'
+      hexBasis: chart
+      volumeMl: 15
+      container: dropper
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Turquoise
     id: ammo-mig/turquoise-acrylic-filters
     status: current
@@ -3008,7 +3232,7 @@ paints:
     imageUrl: https://www.migjimenez.com/25781-large_default/vignettes-muddy-ground.jpg
     priceEur: 5.99
     priceDate: '2026-12-29'
-    details: {set: Acrylic Textures, hex: '', volumeMl: 100, container: jar, type: Technical, finish: Gloss}
+    details: {set: Acrylic Textures, hex: '#443E34', hexBasis: chart, volumeMl: 100, container: jar, type: Technical, finish: Gloss}
   - name: Sand Ground
     id: ammo-mig/sand-ground
     status: current
@@ -9660,7 +9884,7 @@ paints:
     imageUrl: https://www.migjimenez.com/32927-large_default/drybrush-clean-bone.jpg
     priceEur: 3.99
     priceDate: '2026-12-29'
-    details: {set: DIO Drybrush, hex: '', volumeMl: 40, container: jar, type: Dry, finish: Matte}
+    details: {set: DIO Drybrush, hex: '#FAFBED', hexBasis: chart, volumeMl: 40, container: jar, type: Dry, finish: Matte}
   - name: Copper
     id: ammo-mig/copper-dio-drybrush
     status: current
@@ -18198,7 +18422,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG1607
     ean: '8432074016076'
-    details: {set: Panel Line Washes, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Panel Line Washes
+      hex: '#7E858B'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Stone Grey for Black
     id: ammo-mig/stone-grey-for-black
     status: current
@@ -18226,7 +18458,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG1609
     ean: '8432074016090'
-    details: {set: Panel Line Washes, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Panel Line Washes
+      hex: '#687176'
+      hexBasis: chart
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Tan Grey
     id: ammo-mig/tan-grey
     status: suspected-discontinued
@@ -18364,7 +18604,8 @@ paints:
     priceDate: '2026-12-29'
     details:
       set: Pigments
-      hex: ''
+      hex: '#868281'
+      hexBasis: chart
       volumeMl: 35
       container: jar
       type: Technical
@@ -18377,7 +18618,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG3028
     ean: '8432074030287'
-    details: {set: Pigments, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Pigments, hex: '#4A462A', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Concrete
     id: ammo-mig/concrete-pigments
     status: current
@@ -18429,7 +18670,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG3007
     ean: '8432074030072'
-    details: {set: Pigments, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Pigments, hex: '#6F4C34', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Dark Forest Green
     id: ammo-mig/dark-forest-green
     status: current
@@ -18696,7 +18937,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG3002
     ean: '8432074030027'
-    details: {set: Pigments, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Pigments, hex: '#9E9886', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Light Rust
     id: ammo-mig/light-rust-pigments
     status: current
@@ -18704,7 +18945,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG3006
     ean: '8432074030065'
-    details: {set: Pigments, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Pigments, hex: '#A8572C', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Lime Green
     id: ammo-mig/lime-green-pigments
     status: current
@@ -18932,7 +19173,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG3017
     ean: '8432074030171'
-    details: {set: Pigments, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details: {set: Pigments, hex: '#612620', hexBasis: chart, volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Pure Green
     id: ammo-mig/pure-green-pigments
     status: current
@@ -19325,7 +19566,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2182
     ean: '8432074021827'
-    details: {set: Quake Crackle, hex: '', volumeMl: 40, container: jar, type: Technical, finish: Matte}
+    details: {set: Quake Crackle, hex: '#C9C6C6', hexBasis: chart, volumeMl: 40, container: jar, type: Technical, finish: Matte}
   - name: Dry Season Clay
     id: ammo-mig/dry-season-clay
     status: current
@@ -21082,7 +21323,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0858
     ean: '8432074008583'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#3B3A38'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Candy Red
     id: ammo-mig/candy-red-shaders
     status: current
@@ -21090,7 +21339,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0868
     ean: '8432074008682'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#C58874'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Dark Green
     id: ammo-mig/dark-green-shaders
     status: current
@@ -21098,7 +21355,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0866
     ean: '8432074008668'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#929876'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Dirt
     id: ammo-mig/dirt-shaders
     status: current
@@ -21106,7 +21371,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0853
     ean: '8432074008538'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#7D6E5C'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Earth
     id: ammo-mig/earth-shaders
     status: current
@@ -21114,7 +21387,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0852
     ean: '8432074008521'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#C3A99A'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Grime
     id: ammo-mig/grime-shaders
     status: current
@@ -21122,7 +21403,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0854
     ean: '8432074008545'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#B6A696'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Light Clay
     id: ammo-mig/light-clay-shaders
     status: current
@@ -21130,7 +21419,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0869
     ean: '8432074008699'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#D4B89C'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Light Green
     id: ammo-mig/light-green-shaders
     status: current
@@ -21138,7 +21435,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0863
     ean: '8432074008637'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#B6C17E'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Light Grey
     id: ammo-mig/light-grey-shaders
     status: current
@@ -21146,7 +21451,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0856
     ean: '8432074008569'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#C2C1C2'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Light Olive Green
     id: ammo-mig/light-olive-green-shaders
     status: current
@@ -21154,7 +21467,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0864
     ean: '8432074008644'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#BAB883'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Light Rust
     id: ammo-mig/light-rust-shaders
     status: current
@@ -21162,7 +21483,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0851
     ean: '8432074008514'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#D4915F'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Marine Blue
     id: ammo-mig/marine-blue-shaders
     status: current
@@ -21170,7 +21499,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0861
     ean: '8432074008613'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#98ABC6'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Military Green
     id: ammo-mig/military-green-shaders
     status: current
@@ -21178,7 +21515,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0865
     ean: '8432074008651'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#96A26B'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Navy Grey
     id: ammo-mig/navy-grey-shaders
     status: current
@@ -21186,7 +21531,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0857
     ean: '8432074008576'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#9F9F9F'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Night Blue
     id: ammo-mig/night-blue-shaders
     status: current
@@ -21194,7 +21547,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0862
     ean: '8432074008620'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#738091'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Orange
     id: ammo-mig/orange-shaders
     status: current
@@ -21202,7 +21563,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0850
     ean: '8432074008507'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#DC9E4B'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Sky Blue
     id: ammo-mig/sky-blue-shaders
     status: current
@@ -21230,7 +21599,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0855
     ean: '8432074008552'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#9B968A'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Violet
     id: ammo-mig/violet-shaders
     status: current
@@ -21238,7 +21615,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0859
     ean: '8432074008590'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#B69CBA'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Yellow
     id: ammo-mig/yellow-shaders
     status: current
@@ -21246,7 +21631,15 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG0867
     ean: '8432074008675'
-    details: {set: Shaders, hex: '', volumeMl: 10, container: dropper, type: Transparent, finish: Matte, opacity: transparent}
+    details:
+      set: Shaders
+      hex: '#E2CC64'
+      hexBasis: chart
+      volumeMl: 10
+      container: dropper
+      type: Transparent
+      finish: Matte
+      opacity: transparent
   - name: Damp Earth
     id: ammo-mig/damp-earth-splashes
     status: current
@@ -21636,7 +22029,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2172
     ean: '8432074021728'
-    details: {set: Terraform, hex: '', volumeMl: 100, container: jar, type: Technical, finish: Matte}
+    details: {set: Terraform, hex: '#535353', hexBasis: chart, volumeMl: 100, container: jar, type: Technical, finish: Matte}
   - name: Ballast
     id: ammo-mig/ballast
     status: current
@@ -21644,7 +22037,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2177
     ean: '8432074021773'
-    details: {set: Terraform, hex: '', volumeMl: 100, container: jar, type: Technical, finish: Matte}
+    details: {set: Terraform, hex: '#848484', hexBasis: chart, volumeMl: 100, container: jar, type: Technical, finish: Matte}
   - name: Beach Sand
     id: ammo-mig/beach-sand
     status: current
@@ -21652,7 +22045,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2173
     ean: '8432074021735'
-    details: {set: Terraform, hex: '', volumeMl: 100, container: jar, type: Technical, finish: Matte}
+    details: {set: Terraform, hex: '#D3C0BC', hexBasis: chart, volumeMl: 100, container: jar, type: Technical, finish: Matte}
   - name: Clay
     id: ammo-mig/clay-terraform
     status: current
@@ -21672,7 +22065,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2179
     ean: '8432074021797'
-    details: {set: Terraform, hex: '', volumeMl: 100, container: jar, type: Technical, finish: Matte}
+    details: {set: Terraform, hex: '#D7D7D7', hexBasis: chart, volumeMl: 100, container: jar, type: Technical, finish: Matte}
   - name: Pacific Sand
     id: ammo-mig/pacific-sand
     status: current
@@ -21704,7 +22097,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2178
     ean: '8432074021780'
-    details: {set: Terraform, hex: '', volumeMl: 100, container: jar, type: Technical, finish: Matte}
+    details: {set: Terraform, hex: '#D6C1A4', hexBasis: chart, volumeMl: 100, container: jar, type: Technical, finish: Matte}
   - name: Thin Concrete
     id: ammo-mig/thin-concrete
     status: suspected-discontinued
@@ -21712,7 +22105,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2170
     ean: '8432074021704'
-    details: {set: Terraform, hex: '', volumeMl: 100, container: jar, type: Technical, finish: Matte}
+    details: {set: Terraform, hex: '#BFBCB7', hexBasis: chart, volumeMl: 100, container: jar, type: Technical, finish: Matte}
   - name: Wall Whitewashing
     id: ammo-mig/wall-whitewashing
     status: current
@@ -21720,7 +22113,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2180
     ean: '8432074021803'
-    details: {set: Terraform, hex: '', volumeMl: 100, container: jar, type: Technical, finish: Matte}
+    details: {set: Terraform, hex: '#E6E2DF', hexBasis: chart, volumeMl: 100, container: jar, type: Technical, finish: Matte}
   - name: Wet Sand
     id: ammo-mig/wet-sand-terraform
     status: current
@@ -21728,7 +22121,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: AMIG2176
     ean: '8432074021766'
-    details: {set: Terraform, hex: '', volumeMl: 100, container: jar, type: Technical, finish: Matte}
+    details: {set: Terraform, hex: '#B09F83', hexBasis: chart, volumeMl: 100, container: jar, type: Technical, finish: Matte}
   - name: Bare Metal
     id: ammo-mig/bare-metal
     status: current

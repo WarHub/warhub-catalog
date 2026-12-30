@@ -5163,7 +5163,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: SVC02
     ean: '4973028733891'
-    details: {set: Color for Soft PVC, hex: '', volumeMl: 18, container: jar, type: Standard, finish: Matte}
+    details: {set: Color for Soft PVC, hex: '#231916', hexBasis: chart, volumeMl: 18, container: jar, type: Standard, finish: Matte}
   - name: Blue
     id: mr-hobby/blue-color-for-soft-pvc
     status: current
@@ -5171,14 +5171,14 @@ paints:
     firstSeen: '2026-12-23'
     productCode: SVC05
     ean: '4973028733921'
-    details: {set: Color for Soft PVC, hex: '', volumeMl: 18, container: jar, type: Standard, finish: Matte}
+    details: {set: Color for Soft PVC, hex: '#004EA2', hexBasis: chart, volumeMl: 18, container: jar, type: Standard, finish: Matte}
   - name: Brown
     id: mr-hobby/brown-color-for-soft-pvc
     status: current
     role: colour
     firstSeen: '2026-12-23'
     productCode: SVC10
-    details: {set: Color for Soft PVC, hex: '', volumeMl: 18, container: jar, type: Standard, finish: Matte}
+    details: {set: Color for Soft PVC, hex: '#963409', hexBasis: chart, volumeMl: 18, container: jar, type: Standard, finish: Matte}
   - name: Gloss Clear
     id: mr-hobby/gloss-clear
     status: current
@@ -5208,14 +5208,14 @@ paints:
     role: colour
     firstSeen: '2026-12-23'
     productCode: SVC11
-    details: {set: Color for Soft PVC, hex: '', volumeMl: 18, container: jar, type: Standard, finish: Matte}
+    details: {set: Color for Soft PVC, hex: '#556770', hexBasis: chart, volumeMl: 18, container: jar, type: Standard, finish: Matte}
   - name: Green
     id: mr-hobby/green-color-for-soft-pvc
     status: current
     role: colour
     firstSeen: '2026-12-23'
     productCode: SVC09
-    details: {set: Color for Soft PVC, hex: '', volumeMl: 18, container: jar, type: Standard, finish: Matte}
+    details: {set: Color for Soft PVC, hex: '#003A12', hexBasis: chart, volumeMl: 18, container: jar, type: Standard, finish: Matte}
   - name: Metallic Black
     id: mr-hobby/metallic-black
     status: current
@@ -5238,7 +5238,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: SVC03
     ean: '4973028733907'
-    details: {set: Color for Soft PVC, hex: '', volumeMl: 18, container: jar, type: Standard, finish: Matte}
+    details: {set: Color for Soft PVC, hex: '#E60013', hexBasis: chart, volumeMl: 18, container: jar, type: Standard, finish: Matte}
   - name: Silver
     id: mr-hobby/silver-color-for-soft-pvc
     status: current
@@ -5269,7 +5269,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: SVC04
     ean: '4973028733914'
-    details: {set: Color for Soft PVC, hex: '', volumeMl: 18, container: jar, type: Standard, finish: Matte}
+    details: {set: Color for Soft PVC, hex: '#FFE100', hexBasis: chart, volumeMl: 18, container: jar, type: Standard, finish: Matte}
   - name: Oarai Brown
     id: mr-hobby/oarai-brown
     status: current
@@ -8165,7 +8165,7 @@ paints:
     role: colour
     firstSeen: '2026-12-29'
     productCode: XUG07
-    details: {set: Mr Color Gundam Color, hex: '', volumeMl: 18, container: jar, type: Standard}
+    details: {set: Mr Color Gundam Color, hex: '#1B3160', hexBasis: chart, volumeMl: 18, container: jar, type: Standard}
   - name: Exam Blue 2
     id: mr-hobby/exam-blue-2
     status: suspected-discontinued
@@ -9774,7 +9774,17 @@ paints:
     ean: '4973028506532'
     details:
       set: Mr Color Super Metallic 2
-      hex: ''
+      hex: '#C19F80'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#90623F'}
+          - {pos: 0.3, hex: '#AD8563'}
+          - {pos: 0.5, hex: '#C19F80'}
+          - {pos: 0.7, hex: '#D5B79C'}
+          - {pos: 0.9, hex: '#ECD3BC'}
       volumeMl: 10
       container: jar
       type: Metallic
@@ -9790,7 +9800,17 @@ paints:
     additionalEans: ['4973028718751']
     details:
       set: Mr Color Super Metallic 2
-      hex: ''
+      hex: '#969494'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#686359'}
+          - {pos: 0.3, hex: '#75716A'}
+          - {pos: 0.5, hex: '#969494'}
+          - {pos: 0.7, hex: '#C4C2C6'}
+          - {pos: 0.9, hex: '#FDFDFE'}
       volumeMl: 10
       container: jar
       type: Metallic
@@ -9900,7 +9920,17 @@ paints:
     ean: '4973028506518'
     details:
       set: Mr Color Super Metallic 2
-      hex: ''
+      hex: '#C5BBAA'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#93846B'}
+          - {pos: 0.3, hex: '#A69A85'}
+          - {pos: 0.5, hex: '#C5BBAA'}
+          - {pos: 0.7, hex: '#E5DDCD'}
+          - {pos: 0.9, hex: '#FBF4E5'}
       volumeMl: 10
       container: jar
       type: Metallic
@@ -10024,7 +10054,8 @@ paints:
     productCode: SM07
     details:
       set: Mr Color Super Metallic
-      hex: ''
+      hex: '#D5D4DA'
+      hexBasis: chart
       volumeMl: 18
       container: jar
       type: Metallic
@@ -13333,7 +13364,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: SF283
     ean: '4973028515978'
-    details: {set: Mr Surfacer, hex: '', volumeMl: 40, container: jar, type: Primer}
+    details: {set: Mr Surfacer, hex: '#E5E5E5', hexBasis: chart, volumeMl: 40, container: jar, type: Primer}
   - name: Mr Finishing Surfacer 1500 Black
     id: mr-hobby/mr-finishing-surfacer-1500-black-mr-surfacer
     status: current
@@ -13341,7 +13372,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: SF288
     ean: '4973028420203'
-    details: {set: Mr Surfacer, hex: '', volumeMl: 40, container: jar, type: Primer}
+    details: {set: Mr Surfacer, hex: '#010101', hexBasis: chart, volumeMl: 40, container: jar, type: Primer}
   - name: Mr Finishing Surfacer 1500 Gray
     id: mr-hobby/mr-finishing-surfacer-1500-gray-mr-surfacer
     status: current
@@ -13357,7 +13388,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: SF292
     ean: '4973028505993'
-    details: {set: Mr Surfacer, hex: '', volumeMl: 40, container: jar, type: Primer}
+    details: {set: Mr Surfacer, hex: '#D99488', hexBasis: chart, volumeMl: 40, container: jar, type: Primer}
   - name: Mr Finishing Surfacer 1500 White
     id: mr-hobby/mr-finishing-surfacer-1500-white-mr-surfacer
     status: current
@@ -13365,7 +13396,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: SF291
     ean: '4973028631166'
-    details: {set: Mr Surfacer, hex: '', volumeMl: 40, container: jar, type: Primer}
+    details: {set: Mr Surfacer, hex: '#E5E5E5', hexBasis: chart, volumeMl: 40, container: jar, type: Primer}
   - name: Mr Mahogany Surfacer 1000
     id: mr-hobby/mr-mahogany-surfacer-1000-mr-surfacer
     status: current
@@ -13373,7 +13404,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: SF290
     ean: '4973028420838'
-    details: {set: Mr Surfacer, hex: '', volumeMl: 40, container: jar, type: Primer}
+    details: {set: Mr Surfacer, hex: '#423635', hexBasis: chart, volumeMl: 40, container: jar, type: Primer}
   - name: Mr Primer Surfacer 1000
     id: mr-hobby/mr-primer-surfacer-1000-mr-surfacer
     status: current
@@ -13381,7 +13412,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: SF287
     ean: '4973028935479'
-    details: {set: Mr Surfacer, hex: '', volumeMl: 40, container: jar, type: Primer}
+    details: {set: Mr Surfacer, hex: '#A39E8F', hexBasis: chart, volumeMl: 40, container: jar, type: Primer}
   - name: Mr Surfacer 1000 Dark Gray
     id: mr-hobby/mr-surfacer-1000-dark-gray
     status: current
@@ -13389,7 +13420,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: SF294
     ean: '4973028503845'
-    details: {set: Mr Surfacer, hex: '', volumeMl: 40, container: jar, type: Primer}
+    details: {set: Mr Surfacer, hex: '#798086', hexBasis: chart, volumeMl: 40, container: jar, type: Primer}
   - name: Mr Surfacer 1000
     id: mr-hobby/mr-surfacer-1000-mr-surfacer
     status: current
@@ -13398,7 +13429,7 @@ paints:
     productCode: SF284
     ean: '4973028515992'
     additionalEans: ['4973028734973']
-    details: {set: Mr Surfacer, hex: '', volumeMl: 40, container: jar, type: Primer}
+    details: {set: Mr Surfacer, hex: '#979490', hexBasis: chart, volumeMl: 40, container: jar, type: Primer}
   - name: Mr Surfacer 1200
     id: mr-hobby/mr-surfacer-1200-mr-surfacer
     status: current
@@ -13407,7 +13438,7 @@ paints:
     productCode: SF286
     ean: '4973028519884'
     additionalEans: ['4973028734980']
-    details: {set: Mr Surfacer, hex: '', volumeMl: 40, container: jar, type: Primer}
+    details: {set: Mr Surfacer, hex: '#91928C', hexBasis: chart, volumeMl: 40, container: jar, type: Primer}
   - name: Mr Surfacer 500
     id: mr-hobby/mr-surfacer-500-mr-surfacer
     status: current
@@ -13416,7 +13447,7 @@ paints:
     productCode: SF285
     ean: '4973028516005'
     additionalEans: ['4973028734546']
-    details: {set: Mr Surfacer, hex: '', volumeMl: 40, container: jar, type: Primer}
+    details: {set: Mr Surfacer, hex: '#C1C2C2', hexBasis: chart, volumeMl: 40, container: jar, type: Primer}
   - name: Face Green
     id: mr-hobby/face-green
     status: current
@@ -13424,7 +13455,14 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WC12
     ean: '4973028631111'
-    details: {set: Mr Weathering Color Filter Liquid, hex: '', volumeMl: 40, container: jar, type: Wash, opacity: transparent}
+    details:
+      set: Mr Weathering Color Filter Liquid
+      hex: '#3A593A'
+      hexBasis: chart
+      volumeMl: 40
+      container: jar
+      type: Wash
+      opacity: transparent
   - name: Glaze Red
     id: mr-hobby/glaze-red
     status: current
@@ -13440,7 +13478,14 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WC11
     ean: '4973028631104'
-    details: {set: Mr Weathering Color Filter Liquid, hex: '', volumeMl: 40, container: jar, type: Wash, opacity: transparent}
+    details:
+      set: Mr Weathering Color Filter Liquid
+      hex: '#894B96'
+      hexBasis: chart
+      volumeMl: 40
+      container: jar
+      type: Wash
+      opacity: transparent
   - name: Shade Blue
     id: mr-hobby/shade-blue-mr-weathering-color-filter-liquid
     status: current
@@ -13448,7 +13493,14 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WC09
     ean: '4973028631081'
-    details: {set: Mr Weathering Color Filter Liquid, hex: '', volumeMl: 40, container: jar, type: Wash, opacity: transparent}
+    details:
+      set: Mr Weathering Color Filter Liquid
+      hex: '#0C3869'
+      hexBasis: chart
+      volumeMl: 40
+      container: jar
+      type: Wash
+      opacity: transparent
   - name: Spot Yellow
     id: mr-hobby/spot-yellow
     status: current
@@ -13456,7 +13508,14 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WC10
     ean: '4973028631098'
-    details: {set: Mr Weathering Color Filter Liquid, hex: '', volumeMl: 40, container: jar, type: Wash, opacity: transparent}
+    details:
+      set: Mr Weathering Color Filter Liquid
+      hex: '#EFCE49'
+      hexBasis: chart
+      volumeMl: 40
+      container: jar
+      type: Wash
+      opacity: transparent
   - name: Grayish Brown
     id: mr-hobby/grayish-brown
     status: current
@@ -13464,7 +13523,14 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WC07
     ean: '4973028112177'
-    details: {set: Mr Weathering Color, hex: '', volumeMl: 40, container: jar, type: Wash, opacity: transparent}
+    details:
+      set: Mr Weathering Color
+      hex: '#8C7557'
+      hexBasis: chart
+      volumeMl: 40
+      container: jar
+      type: Wash
+      opacity: transparent
   - name: Ground Brown
     id: mr-hobby/ground-brown-mr-weathering-color
     status: current
@@ -13472,7 +13538,14 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WC02
     ean: '4973028928860'
-    details: {set: Mr Weathering Color, hex: '', volumeMl: 40, container: jar, type: Wash, opacity: transparent}
+    details:
+      set: Mr Weathering Color
+      hex: '#291E17'
+      hexBasis: chart
+      volumeMl: 40
+      container: jar
+      type: Wash
+      opacity: transparent
   - name: Light Grayish
     id: mr-hobby/light-grayish
     status: current
@@ -13496,7 +13569,14 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WC01
     ean: '4973028928853'
-    details: {set: Mr Weathering Color, hex: '', volumeMl: 40, container: jar, type: Wash, opacity: transparent}
+    details:
+      set: Mr Weathering Color
+      hex: '#2F2C2D'
+      hexBasis: chart
+      volumeMl: 40
+      container: jar
+      type: Wash
+      opacity: transparent
   - name: Multi Gray
     id: mr-hobby/multi-gray
     status: current
@@ -13504,7 +13584,14 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WC06
     ean: '4973028112160'
-    details: {set: Mr Weathering Color, hex: '', volumeMl: 40, container: jar, type: Wash, opacity: transparent}
+    details:
+      set: Mr Weathering Color
+      hex: '#6F7074'
+      hexBasis: chart
+      volumeMl: 40
+      container: jar
+      type: Wash
+      opacity: transparent
   - name: Multi White
     id: mr-hobby/multi-white
     status: current
@@ -13512,7 +13599,14 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WC05
     ean: '4973028112153'
-    details: {set: Mr Weathering Color, hex: '', volumeMl: 40, container: jar, type: Wash, opacity: transparent}
+    details:
+      set: Mr Weathering Color
+      hex: '#E8E8E8'
+      hexBasis: chart
+      volumeMl: 40
+      container: jar
+      type: Wash
+      opacity: transparent
   - name: Ocher Soil
     id: mr-hobby/ocher-soil
     status: current
@@ -13528,7 +13622,14 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WC08
     ean: '4973028112658'
-    details: {set: Mr Weathering Color, hex: '', volumeMl: 40, container: jar, type: Wash, opacity: transparent}
+    details:
+      set: Mr Weathering Color
+      hex: '#C68657'
+      hexBasis: chart
+      volumeMl: 40
+      container: jar
+      type: Wash
+      opacity: transparent
   - name: Sandy Wash
     id: mr-hobby/sandy-wash
     status: current
@@ -13536,7 +13637,14 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WC04
     ean: '4973028111514'
-    details: {set: Mr Weathering Color, hex: '', volumeMl: 40, container: jar, type: Wash, opacity: transparent}
+    details:
+      set: Mr Weathering Color
+      hex: '#CDBCA9'
+      hexBasis: chart
+      volumeMl: 40
+      container: jar
+      type: Wash
+      opacity: transparent
   - name: Shade Brown
     id: mr-hobby/shade-brown-mr-weathering-color
     status: current
@@ -13552,7 +13660,14 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WC03
     ean: '4973028928877'
-    details: {set: Mr Weathering Color, hex: '', volumeMl: 40, container: jar, type: Wash, opacity: transparent}
+    details:
+      set: Mr Weathering Color
+      hex: '#663326'
+      hexBasis: chart
+      volumeMl: 40
+      container: jar
+      type: Wash
+      opacity: transparent
   - name: White Dust
     id: mr-hobby/white-dust
     status: current
@@ -13632,7 +13747,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WP02
     ean: '4973028630848'
-    details: {set: Mr Weathering Paste, hex: '', volumeMl: 40, container: jar, type: Technical}
+    details: {set: Mr Weathering Paste, hex: '#A2947B', hexBasis: chart, volumeMl: 40, container: jar, type: Technical}
   - name: Mud Yellow
     id: mr-hobby/mud-yellow
     status: current
@@ -13640,7 +13755,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: WP04
     ean: '4973028631128'
-    details: {set: Mr Weathering Paste, hex: '', volumeMl: 40, container: jar, type: Technical}
+    details: {set: Mr Weathering Paste, hex: '#B2925D', hexBasis: chart, volumeMl: 40, container: jar, type: Technical}
   - name: Wet Clear
     id: mr-hobby/wet-clear
     status: current
