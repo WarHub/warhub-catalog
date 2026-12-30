@@ -21,6 +21,8 @@ rows:
   - {name: Lacquer SEALER, sku: X1}
   - {name: Lacquer L2 THINNER 250ml, sku: L2-250}
   - {name: Lacquer L2 THINNER 60ml, sku: L2-60}
+  - {name: Lacquer L6 OLIVE 10ml, sku: L6-10}
+  - {name: Lacquer L6 OLIVE, sku: L6}
   - {name: Lacquer WASH, sku: X2, hints: {collections: [Wash]}}
   - {name: Lacquer Set (box), sku: S1}
   - {name: Cup, sku: C1}
@@ -29,6 +31,7 @@ expected:
   - {name: Deep Red, set: Lacquers, productCode: P77, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/123456', source: mfr-acme}
   - {name: Grau RLM 02, set: Lacquers, productCode: L1, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/L1', source: mfr-acme}
   - {name: Night Blue, set: Lacquers, productCode: L4a, volumeMl: 30, container: bottle, status: suspected-discontinued, sourceUrl: 'https://shop/L4a', source: mfr-acme}
+  - {name: Olive, set: Lacquers, productCode: L6, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/L6', source: mfr-acme}
   - {name: Sea Blue, set: Lacquers, productCode: L5a, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/LAC-5a', source: mfr-acme}
   - {name: Sky Blue, set: Lacquers, productCode: L3a, volumeMl: 30, container: bottle, sourceUrl: 'https://shop/L3a', source: mfr-acme}
   - {name: Thinner, set: Lacquers, productCode: L2, volumeMl: 60, container: bottle, sourceUrl: 'https://shop/L2-60', source: mfr-acme}
@@ -37,6 +40,7 @@ expected:
   - {name: Wash, set: Washes, productCode: X2, volumeMl: 15, sourceUrl: 'https://shop/X2', source: mfr-acme}
   candidates:
   - {name: Thinner, sku: L2, url: 'https://shop/L2-250', source: mfr-acme, reason: a larger bottle of a paint that is here already}
+  - {name: Olive, sku: L6, url: 'https://shop/L6-10', source: mfr-acme, reason: a smaller bottle of a paint that is here already}
   - {name: Lacquer Set (box), sku: S1, url: 'https://shop/S1', source: mfr-acme, reason: boxed set -- crosses to the product catalog}
   - {name: Lacquer SEALER, sku: X1, url: 'https://shop/X1', source: mfr-acme, reason: it fits no range of the brand}
   - {name: Cup, sku: C1, url: 'https://shop/C1', source: mfr-acme, reason: its title is not that of a paint}

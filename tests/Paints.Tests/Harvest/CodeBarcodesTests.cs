@@ -116,6 +116,13 @@ public class CodeBarcodesTests
         Assert.Equal(("5060843100119", 0), (paint.Ean, paint.AdditionalEans.Count));
     }
 
+    [Fact]
+    public void The_published_barcode_makes_room_when_a_shop_says_it_is_of_another_size()
+    {
+        var both = $"{Item("A1", "5060843100102").Replace("}", ", volumeMl: 17}", StringComparison.Ordinal)}, {Item("A1", "5060843100119").Replace("}", ", volumeMl: 10}", StringComparison.Ordinal)}";
+        Assert.Equal("5060843100102", Read(Begins, "{name: Black, set: Colors, code: A1, volumeMl: 17, ean: '5060843100119'}", both).Enrich["Black|Colors"].Ean);
+    }
+
     [Theory]
     [InlineData("{name: Sky (Early), set: Colors, code: A1}", true)]
     [InlineData("{name: Sky Early FS 15102, set: Colors, code: A1}", true)]
