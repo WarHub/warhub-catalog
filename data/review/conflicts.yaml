@@ -74,6 +74,14 @@ conflicts:
       - ean: '8435568326910'
         sources: [ret-sceneryworkshop]
   - type: ean-mismatch
+    entity: army-painter/PS6084
+    chosen: '5713799608405'
+    assertions:
+      - ean: '5713799608405'
+        sources: [mfr-armypainter]
+      - ean: '5713799800601'
+        sources: [ret-radaddel]
+  - type: ean-mismatch
     entity: cmon/SIF107
     chosen: '0889696005625'
     assertions:

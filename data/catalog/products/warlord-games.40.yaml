@@ -401,7 +401,7 @@ products:
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
     firstListed: '2025-01-22'
-    url: https://www.radaddel.de/bolt-action-compendium
+    url: https://radaddel.de/products/bolt-action-compendium
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/131035-bolt-action-compendium-401010052-1.webp?v=1781217704
     evidence: [ret-radaddel:/bolt-action-compendium, ret-radaddel:bolt-action-compendium, ret-tistaminis:bolt-action-compendium]
   - id: warlord-games/401010052_PDF
@@ -840,7 +840,8 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: code}
-    url: https://www.radaddel.de/bolt-action-3rd-edition-regelbuch-deutsch
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/bolt-action-3rd-edition-regelbuch-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/132547-bolt-action-3rd-edition-regelbuch-deutsch-401030003-1.webp?v=1784585866
     evidence: [ret-radaddel:/bolt-action-3rd-edition-regelbuch-deutsch, ret-radaddel:bolt-action-3rd-edition-regelbuch-deutsch]
   - id: warlord-games/401032001
@@ -854,7 +855,8 @@ products:
     status: current
     availability: out_of_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
-    url: https://www.radaddel.de/armeebuch-deutschland-dritte-edition-deutsch
+    firstListed: '2026-05-20'
+    url: https://radaddel.de/products/armeebuch-deutschland-dritte-edition-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135574-armeebuch-deutschland-dritte-edition-deutsch-401032001-1.webp?v=1781232251
     evidence: [ret-radaddel:/armeebuch-deutschland-dritte-edition-deutsch, ret-radaddel:armeebuch-deutschland-dritte-edition-deutsch]
   - id: warlord-games/401510001
@@ -865,11 +867,11 @@ products:
     gameSystems: [bolt-action]
     category: miniatures
     packaging: set
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: code}
     firstListed: '2022-05-19'
-    url: https://www.radaddel.de/band-of-brothers-bolt-action-starter-set-2.-edition-engl.
+    lastListed: '2026-08-25'
+    url: https://web.archive.org/web/20220519032141/https://tistaminis.com/products/bolt-action-band-of-brothers-us-and-german-core-starter-armies-new
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/116128-band-of-brothers-bolt-action-starter-set-2_-edition-engl_-401510001-1.webp?v=1781228801
     evidence:
       - arc-tistaminis:/products/bolt-action-band-of-brothers-us-and-german-core-starter-armies-new
@@ -1029,9 +1031,9 @@ products:
     faction: german
     category: miniatures
     packaging: starter
-    status: current
-    availability: out_of_stock
-    basis: {status: retailer, category: code, gameSystems: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: code}
+    lastListed: '2026-12-17'
     priceGbp: 93.0
     priceDate: '2026-07-07'
     url: https://store.warlordgames.com/products/battle-of-the-bulge-german-language-bolt-action-third-edition-starter-set
@@ -2615,7 +2617,7 @@ products:
     category: miniatures
     materials: [resin, metal]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
     firstListed: '2017-06-16'
     priceGbp: 32.0
@@ -2675,7 +2677,7 @@ products:
     category: miniatures
     materials: [plastic, resin, metal]
     status: current
-    availability: out_of_stock
+    availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
     firstListed: '2022-03-25'
     priceGbp: 25.5
@@ -2872,7 +2874,7 @@ products:
     category: miniatures
     materials: [resin, metal]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
     firstListed: '2022-01-14'
     priceGbp: 24.5
@@ -5842,6 +5844,7 @@ products:
     status: suspected-discontinued
     availability: in_stock
     basis: {status: dropped, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 123.0
     priceDate: '2026-07-13'
     url: https://store.warlordgames.com/products/us-army-starter-army

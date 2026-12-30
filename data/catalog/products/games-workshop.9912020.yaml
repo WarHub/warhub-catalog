@@ -494,7 +494,7 @@ products:
     withdrawnDate: '2023-03-20'
     priceGbp: 34.5
     priceDate: '2015-09-23'
-    url: https://www.radaddel.de/blades-of-khorne-wrathmongers
+    url: https://radaddel.de/products/blades-of-khorne-wrathmongers
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/114992-blades-of-khorne-wrathmongers-99120201248-1.webp?v=1781190818
     evidence:
       - arc-gw-webstore:/en-GB/Khorne-Bloodbound-Skullreapers
@@ -1555,6 +1555,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 35.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Endless-Spells-Disciples-Of-Tzeentch-2020
@@ -2360,6 +2361,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 41.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Hedonites-Of-Slaanesh-Myrmidesh-Painbringers-2020
@@ -2848,9 +2850,10 @@ products:
     gameSystems: [age-of-sigmar]
     faction: disciples-of-tzeentch
     category: miniatures
-    status: current
-    basis: {status: retailer, category: code, gameSystems: code}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: code}
     firstListed: '2024-09-09'
+    lastListed: '2026-07-14'
     url: https://www.radaddel.de/disciples-of-tzeentch-spearhead
     evidence: [mfr-gw-trade:99120201193, ret-radaddel:/disciples-of-tzeentch-spearhead]
   - id: games-workshop/99120201194
@@ -3276,7 +3279,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
-    firstListed: '2026-02-04'
+    firstListed: '2026-01-19'
     priceGbp: 37.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/maggotkin-of-nurgle-pox-wretches-2026
@@ -3302,7 +3305,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
-    firstListed: '2026-01-23'
+    firstListed: '2026-01-19'
     priceGbp: 26.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/maggotkin-of-nurgle-spoilpox-scrivener-2026
@@ -3457,6 +3460,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 23.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/maggotkin-of-nurgle-rotbringer-sorcerer-2021
@@ -3481,6 +3485,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 13.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Rotbringers-Lord-of-Plagues
@@ -3505,6 +3510,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 22.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Nurgle-Rotbringers-Lord-Of-Blights-2018
@@ -3656,7 +3662,7 @@ products:
     status: current
     availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
-    firstListed: '2026-02-20'
+    firstListed: '2026-01-19'
     priceGbp: 32.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/maggotkin-of-nurgle-cankerborn-2026
@@ -3681,7 +3687,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
-    firstListed: '2026-02-20'
+    firstListed: '2026-01-19'
     priceGbp: 51.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/maggotkin-of-nurgle-court-of-gelgus-pust-2026
@@ -3708,6 +3714,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 20.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Rotbringers-Gutrot-Spume
@@ -3732,6 +3739,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 44.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Khorne-Bloodbound-Blood-Warriors
@@ -4083,6 +4091,7 @@ products:
     evidence:
       - mfr-gw-algolia:P-265767-99120201268
       - mfr-gw-trade:99120201268
+      - ret-radaddel:slaves-to-darkness-legion-of-damnation-legion-der-verdammnis
       - ret-tistaminis:slaves-to-darkness-legion-of-damnation-pre-order
   - id: games-workshop/99120201269
     name: Oath Fulfilled
@@ -4373,8 +4382,9 @@ products:
     faction: grand-alliance-order
     category: miniatures
     materials: [plastic]
-    status: current
-    basis: {status: retailer, category: code, gameSystems: stated}
+    status: suspected-discontinued
+    basis: {status: dropped, category: code, gameSystems: stated}
+    lastListed: '2026-07-14'
     priceGbp: 29.5
     priceDate: '2026-07-07'
     url: https://www.warhammer.com/en-GB/shop/Collegiate-Arcane-Mystic-Battle-Wizards
@@ -4895,6 +4905,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2026-05-20'
     priceGbp: 25.0
     priceDate: '2026-07-13'
     url: https://www.warhammer.com/en-GB/shop/cities-of-sigmar-mallus-forgepriest-2026
@@ -5174,6 +5185,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2026-05-20'
     priceGbp: 30.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/cities-of-sigmar-jorvan-kreel-heir-of-the-kraken-2026
@@ -5872,6 +5884,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 37.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Sylvaneth-Spite-Revenants
@@ -5977,6 +5990,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 41.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Sylvaneth-Warsong-Revenant-2021
@@ -6100,6 +6114,7 @@ products:
     status: discontinued
     basis: {status: maker, category: code, gameSystems: code}
     firstListed: '2024-04-22'
+    lastListed: '2026-07-14'
     withdrawnDate: '2026-03-16'
     url: https://www.radaddel.de/sylvaneth-spearhead
     evidence: [mfr-gw-trade:99120204048, ret-radaddel:/sylvaneth-spearhead]
@@ -7115,6 +7130,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 37.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Endrinriggers-2017
@@ -7143,6 +7159,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 37.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Kharadron-Overlords-Grundstok-Thunderers-2017
@@ -8207,6 +8224,7 @@ products:
     status: current
     availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 30.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Pestilens-Plague-Monks
@@ -9670,7 +9688,7 @@ products:
     withdrawnDate: '2022-08-15'
     priceGbp: 27.5
     priceDate: '2018-07-06'
-    url: https://www.radaddel.de/nighthaunt-lady-olyinder-mortarch-of-grief
+    url: https://radaddel.de/products/nighthaunt-lady-olyinder-mortarch-of-grief
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/123786-nighthaunt-lady-olyinder-mortarch-of-grief-99120207242-1.webp?v=1781202403
     evidence:
       - arc-gw-webstore:/en-GB/Nighthaunt-Lady-Olynder-2018
@@ -10051,7 +10069,7 @@ products:
     basis: {status: maker, category: code, gameSystems: mapped}
     firstListed: '2021-05-10'
     withdrawnDate: '2023-03-20'
-    url: https://www.radaddel.de/soulblight-gravelords-lauka-vai-mother-of-nightmares
+    url: https://radaddel.de/products/soulblight-gravelords-lauka-vai-mother-of-nightmares
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122662-soulblight-gravelords-lauka-vai-mother-of-nightmares-99120207229-1.webp?v=1781199313
     evidence:
       - mfr-gw-trade:99120207086
@@ -10093,6 +10111,7 @@ products:
     status: discontinued
     basis: {status: maker, category: code, gameSystems: code}
     firstListed: '2021-05-17'
+    lastListed: '2026-07-14'
     withdrawnDate: '2025-07-04'
     url: https://www.radaddel.de/soulblight-gravelords-belladamma-volga-first-of-the-vyrkos
     evidence: [mfr-gw-trade:99120207088, ret-radaddel:/soulblight-gravelords-belladamma-volga-first-of-the-vyrkos]
@@ -10107,16 +10126,12 @@ products:
     faction: soulblight-gravelords
     category: miniatures
     status: discontinued
-    availability: in_stock
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: code, gameSystems: code}
     firstListed: '2021-05-17'
+    lastListed: '2026-07-14'
     withdrawnDate: '2023-05-01'
     url: https://www.radaddel.de/soulblight-gravelords-radukar-the-beast
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122693-soulblight-gravelords-radukar-the-beast-99120207232-1.webp?v=1781199328
-    evidence:
-      - mfr-gw-trade:99120207089
-      - ret-radaddel:/soulblight-gravelords-radukar-the-beast
-      - ret-radaddel:soulblight-gravelords-radukar-the-beast
+    evidence: [mfr-gw-trade:99120207089, ret-radaddel:/soulblight-gravelords-radukar-the-beast]
   - id: games-workshop/99120207090
     name: Krulghast Cruciator
     productCode: '99120207090'
@@ -10172,7 +10187,7 @@ products:
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
     firstListed: '2021-05-10'
-    url: https://www.radaddel.de/soulblight-gravelords-deadwalker-zombies
+    url: https://radaddel.de/products/soulblight-gravelords-deadwalker-zombies
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122658-soulblight-gravelords-deadwalker-zombies-99120207234-1.webp?v=1781199301
     evidence:
       - mfr-gw-trade:99120207092
@@ -10226,11 +10241,11 @@ products:
     faction: soulblight-gravelords
     category: miniatures
     status: discontinued
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: code, gameSystems: mapped}
     firstListed: '2021-05-10'
     withdrawnDate: '2023-06-05'
-    url: https://www.radaddel.de/soulblight-gravelords-blood-knights
+    url: https://radaddel.de/products/soulblight-gravelords-blood-knights
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122659-soulblight-gravelords-blood-knights-99120207238-1.webp?v=1781199305
     evidence:
       - mfr-gw-trade:99120207095
@@ -10264,7 +10279,7 @@ products:
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
     firstListed: '2022-05-09'
-    url: https://www.radaddel.de/nighthaunt-craventhrone-guard
+    url: https://radaddel.de/products/nighthaunt-craventhrone-guard
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/123811-nighthaunt-craventhrone-guard-99120207224-1.webp?v=1781228730
     evidence: [mfr-gw-trade:99120207097, ret-radaddel:/nighthaunt-craventhrone-guard, ret-radaddel:nighthaunt-craventhrone-guard]
   - id: games-workshop/99120207098
@@ -10379,7 +10394,7 @@ products:
     basis: {status: maker, category: code, gameSystems: mapped}
     firstListed: '2022-05-09'
     withdrawnDate: '2025-08-18'
-    url: https://www.radaddel.de/nighthaunt-awlrach-the-drowner
+    url: https://radaddel.de/products/nighthaunt-awlrach-the-drowner
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/123809-nighthaunt-awlrach-the-drowner-99120207225-1.webp?v=1781202407
     evidence:
       - arc-wargameportal:/products/awlrach-the-drowner
@@ -10536,7 +10551,7 @@ products:
     basis: {status: maker, category: code, gameSystems: mapped}
     firstListed: '2022-05-16'
     withdrawnDate: '2025-07-28'
-    url: https://www.radaddel.de/nighthaunt-spirit-hosts
+    url: https://radaddel.de/products/nighthaunt-spirit-hosts
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/113494-nighthaunt-spirit-hosts-99120207228-1.webp?v=1781190257
     evidence: [mfr-gw-trade:99120207116, ret-radaddel:/nighthaunt-spirit-hosts, ret-radaddel:nighthaunt-spirit-hosts]
   - id: games-workshop/99120207117
@@ -10554,7 +10569,7 @@ products:
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
     firstListed: '2022-04-25'
-    url: https://www.radaddel.de/nighthaunt-myrmourn-banshees
+    url: https://radaddel.de/products/nighthaunt-myrmourn-banshees
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/118449-nighthaunt-myrmourn-banshees-99120207230-1.webp?v=1781228898
     evidence: [mfr-gw-trade:99120207117, ret-radaddel:/nighthaunt-myrmourn-banshees, ret-radaddel:nighthaunt-myrmourn-banshees]
   - id: games-workshop/99120207118
@@ -10572,7 +10587,7 @@ products:
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
     firstListed: '2022-05-23'
-    url: https://www.radaddel.de/nighthaunt-black-coach
+    url: https://radaddel.de/products/nighthaunt-black-coach
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/118646-nighthaunt-black-coach-99120207231-1.webp?v=1781228789
     evidence:
       - arc-wargameportal:/products/black-coach
@@ -10593,6 +10608,7 @@ products:
     status: discontinued
     basis: {status: maker, category: code, gameSystems: code}
     firstListed: '2022-06-20'
+    lastListed: '2026-07-14'
     withdrawnDate: '2025-09-08'
     url: https://www.radaddel.de/nighthaunt-reikenor-the-grimhailer
     evidence: [mfr-gw-trade:99120207119, ret-radaddel:/nighthaunt-reikenor-the-grimhailer]
@@ -10630,7 +10646,7 @@ products:
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
     firstListed: '2022-05-09'
-    url: https://www.radaddel.de/nighthaunt-kurdoss-valentian-the-craven-king
+    url: https://radaddel.de/products/nighthaunt-kurdoss-valentian-the-craven-king
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/123810-nighthaunt-kurdoss-valentian-the-craven-king-99120207239-1.webp?v=1781228734
     evidence:
       - mfr-gw-trade:99120207121
@@ -10652,7 +10668,7 @@ products:
     basis: {status: maker, category: code, gameSystems: mapped}
     firstListed: '2022-05-30'
     withdrawnDate: '2025-09-08'
-    url: https://www.radaddel.de/nighthaunt-dreadblade-harrows
+    url: https://radaddel.de/products/nighthaunt-dreadblade-harrows
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/118567-nighthaunt-dreadblade-harrows-99120207241-1.webp?v=1781193074
     evidence: [mfr-gw-trade:99120207122, ret-radaddel:/nighthaunt-dreadblade-harrows, ret-radaddel:nighthaunt-dreadblade-harrows]
   - id: games-workshop/99120207123
@@ -10927,7 +10943,7 @@ products:
     availability: in_stock
     basis: {status: maker, category: code, gameSystems: mapped}
     firstListed: '2025-03-22'
-    url: https://www.radaddel.de/soulblight-gravelords-dire-wolves
+    url: https://radaddel.de/products/soulblight-gravelords-dire-wolves
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122689-soulblight-gravelords-dire-wolves-99120207235-1.webp?v=1781199321
     evidence:
       - arc-wargameportal:/products/belladamma-volga-first-of-the-vyrkos
@@ -11235,6 +11251,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 95.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Deathlords-Nagash
@@ -11339,6 +11356,7 @@ products:
     status: current
     availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 41.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Ossiarch-Bonereapers-Kavalos-Deathriders-2019
@@ -11417,6 +11435,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 39.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Ossiarch-Bonereapers-Necropolis-Stalkers-2019
@@ -12406,6 +12425,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2026-03-01'
     priceGbp: 25.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/ossiarch-bonereapers-mortisan-soulreaper-2026
@@ -12631,6 +12651,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 39.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Soulblight-Gravelords-Radukar-The-Beast-2021
@@ -12641,6 +12662,7 @@ products:
       - mfr-gw-trade:99120207232
       - ret-gamenerdz:/warhammer-age-of-sigmar-soulblight-gravelords-radukar-the-beast-4th-edition
       - ret-goblingaming:radukar-the-beast-soulblight-gravelords
+      - ret-radaddel:soulblight-gravelords-radukar-the-beast
   - id: games-workshop/99120207233
     name: Reikenor the Grimhailer
     productCode: '99120207233'
@@ -12655,6 +12677,7 @@ products:
     status: current
     availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 30.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Etb-Nighthaunt-Reikenor-The-Grimhailer-2018
@@ -12915,6 +12938,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 26.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/nighthaunt-knight-of-the-shrouds-2025
@@ -13455,6 +13479,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 44.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Seraphon-Realmshaper-Engine-2020
@@ -15296,6 +15321,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 92.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Ironjawz-Orruk-Gordrakk-on-Bigteef
@@ -15356,7 +15382,7 @@ products:
     basis: {status: maker, category: code, gameSystems: mapped}
     firstListed: '2023-01-23'
     withdrawnDate: '2025-07-21'
-    url: https://www.radaddel.de/gloomspite-gitz-stabbas
+    url: https://radaddel.de/products/gloomspite-gitz-stabbas
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/125845-gloomspite-gitz-stabbas-99120209148-1.webp?v=1781207497
     evidence: [mfr-gw-trade:99120209095, ret-radaddel:/gloomspite-gitz-stabbas, ret-radaddel:gloomspite-gitz-stabbas]
   - id: games-workshop/99120209096
@@ -16238,6 +16264,7 @@ products:
     status: current
     availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 41.5
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Gloomspite-Gitz-Rockgut-Troggoths-2019
@@ -16342,6 +16369,7 @@ products:
     status: current
     availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 29.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Gloomspte-Gitz-Loonboss-On-Giant-Cave-Squig-2020
@@ -16367,6 +16395,7 @@ products:
     status: current
     availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 67.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/gloomspite-gitz-trugg-the-troggoth-king-2024
