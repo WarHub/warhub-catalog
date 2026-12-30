@@ -12,6 +12,30 @@ mr-hobby:
     colour-list-en:
       source: https://www.mr-hobby.com/uploads/catalogs/01KFWR0BFQHA6TGDVX1ZQM4TBG.pdf
       sourceSha256: fe6bb17193a4fe41d19611a95efd28b1c42430fc0b4f213e32d5f6342210c3e2
+    dragon-quest-chart:
+      source: https://www.mr-hobby.com/uploads/products/color_lineup/01KWAYGSSA80EZ11YT2PPMBN0Q.png
+      sourceSha256: 09fc1f8f0245efed8a277143d18eecd11d992dea81d7e43c4791ac5b7ee8eb20
+    gundam-assemble-chart:
+      source: https://www.mr-hobby.com/uploads/products/color_lineup/01M88JA55858J2QM0YPYPMPK1Z.jpg
+      sourceSha256: 1a2a4ec3378898b4c80596fcb373b7884642c5ebc1103852f860e03fc09795d3
+    gundam-spray-chart:
+      source: https://www.mr-hobby.com/uploads/products/color_lineup/01KKFY4S0V1MYBJT0WNWWFPY74.jpg
+      sourceSha256: 7160fc40eeed52eef6203a5410292041a3debb2eba01b2202a9c534b21167112
+    initial-d-chart:
+      source: https://www.mr-hobby.com/uploads/products/color_lineup/01KVSQ7CHWXTMJJMNWEZHP9MSN.png
+      sourceSha256: 6ab6ccd20e50a9f24cc6af7f70c4acc4bf3d4391b42b78468a807875435fdcfe
+    mf-ghost-chart:
+      source: https://www.mr-hobby.com/uploads/products/color_lineup/01KVSQ7MQXJZWTN4DQ82NX9Z8H.png
+      sourceSha256: 2c511678e9d9da3e5d855471955b9915ddad1748d9523c2776767ebc1457a1d6
+    new-ms-senki-chart:
+      source: https://www.mr-hobby.com/uploads/products/color_lineup/01KVSFTHH938F3GJDAM1YVDX82.png
+      sourceSha256: 4e379e660cc60c75a747c30420061069aa1839845797212bb14b170e25ee1e14
+    plated-silver-chip:
+      source: https://www.mr-hobby.com/uploads/catalogs/01KFWR0BFQHA6TGDVX1ZQM4TBG.pdf
+      sourceSha256: fe6bb17193a4fe41d19611a95efd28b1c42430fc0b4f213e32d5f6342210c3e2
+    real-touch-chart:
+      source: https://www.mr-hobby.com/uploads/products/color_lineup/01JHQ7J26NA65B1YG29NWAQPHX.jpg
+      sourceSha256: a725ff9e8f4a77d740074490a82b5fbd7db942851b8a4e8fda4f984eb5883b8b
     soft-pvc-chart:
       source: https://www.mr-hobby.com/uploads/products/color_lineup/01KK15Q1TWMJ1T6T875RF1M1YK.png
       sourceSha256: 5aa66bf686a63438cd859fe8efb4a97c71afb7f4d31642c805595a8f9a6289e7
@@ -63,11 +87,14 @@ mr-hobby:
     Body Color A|Aqueous 30 Minutes Sisters Color|HMS01: {hex: '#F2CEAF', method: pdf-cells, chart: colour-list-en, page: 12}
     Body Color B|Aqueous 30 Minutes Sisters Color|HMS02: {hex: '#F9E1C7', method: pdf-cells, chart: colour-list-en, page: 12}
     Body Color C|Aqueous 30 Minutes Sisters Color|HMS03: {hex: '#E0A689', method: pdf-cells, chart: colour-list-en, page: 12}
+    Bright Red|Gundam Assemble Color|NGA39: {hex: '#E34D3C', method: grid-image, chart: gundam-assemble-chart, page: 0}
     British Green|Mr Color Revival|CRE03: {hex: '#364A3E', method: pdf-cells, chart: colour-list-en, page: 1}
     Brown (Liner Type)|Gundam Marker Panel Lining|GM03: {hex: '#723147', method: pdf-cells, chart: colour-list-en, page: 14}
     Brown (Pour Type)|Gundam Marker Panel Lining|GM303: {hex: '#744237', method: pdf-cells, chart: colour-list-en, page: 14}
     Brown|Color for Soft PVC|SVC10: {hex: '#963409', method: grid-image, chart: soft-pvc-chart, page: 0}
     Brunhild White|Legend of the Galactic Heroes Color|XGC01: {hex: '#E0E1DE', method: pdf-cells, chart: colour-list-en, page: 3}
+    Bunta Blue|Initial D Color|GXD04: {hex: '#014099', method: grid-image, chart: initial-d-chart, page: 0}
+    Burnt Iron|Gundam Assemble Color|NGA42: {hex: '#B09F96', method: grid-image, chart: gundam-assemble-chart, page: 0, confidence: medium}
     Burnt Iron|Mr Color Spray|SP61: {hex: '#563934', method: pdf-cells, chart: colour-list-en, page: 3}
     Burnt Iron|Mr Hobby Marker|CM05: {hex: '#AFA195', method: pdf-cells, chart: colour-list-en, page: 8, confidence: medium}
     Burnt Umber|Mr Weathering Paint Gouache|WT06: {hex: '#B1A4A1', method: pdf-cells, chart: colour-list-en, page: 9}
@@ -102,6 +129,7 @@ mr-hobby:
     Dark Chocolate|Acrysion Sweets Color|ND06: {hex: '#4B331F', method: pdf-cells, chart: colour-chart-2026, page: 8}
     Dark Gray "Dunkel Grau"|Aqueous Hobby Color|H513: {hex: '#3A4B59', method: pdf-cells, chart: colour-list-en, page: 6}
     Dark Gray FS36176|Mr Color|394: {hex: '#5C626C', method: pdf-cells, chart: colour-chart-2026, page: 1}
+    Dark Green|Gundam Assemble Color|NGA45: {hex: '#30683B', method: grid-image, chart: gundam-assemble-chart, page: 0}
     Dark Streaking Grime|Yakumo|MIG02: {hex: '#5C2F1C', method: pdf-cells, chart: colour-list-en, page: 11}
     Dark Wash|Yakumo|MIG01: {hex: '#614F28', method: pdf-cells, chart: colour-list-en, page: 11}
     Deactive Black|Aqueous Gundam SEED Color|HUG106: {hex: '#231F20', method: pdf-cells, chart: colour-list-en, page: 12}
@@ -129,6 +157,12 @@ mr-hobby:
       method: item-image
       chart: exam-blue-chip
       source: https://www.super-hobby.com/zdjecia/0/2/3/62126_rd.jpg
+    FL Blue|Gundam Assemble Color|NGA34: {hex: '#2780B8', method: grid-image, chart: gundam-assemble-chart, page: 0}
+    FL Green|Gundam Assemble Color|NGA32: {hex: '#8BC463', method: grid-image, chart: gundam-assemble-chart, page: 0}
+    FL Orange|Gundam Assemble Color|NGA30: {hex: '#ED6F35', method: grid-image, chart: gundam-assemble-chart, page: 0}
+    FL Pink|Gundam Assemble Color|NGA31: {hex: '#EE86AB', method: grid-image, chart: gundam-assemble-chart, page: 0}
+    FL Red|Gundam Assemble Color|NGA33: {hex: '#EA4A1A', method: grid-image, chart: gundam-assemble-chart, page: 0}
+    FL Yellow|Gundam Assemble Color|NGA29: {hex: '#FFF100', method: grid-image, chart: gundam-assemble-chart, page: 0}
     Face Green|Mr Weathering Color Filter Liquid|WC12:
       hex: '#3A593A'
       method: item-image
@@ -143,9 +177,11 @@ mr-hobby:
     Fluorescent Pink|Aqueous Hobby Color|H99: {hex: '#ED0372', method: pdf-cells, chart: colour-list-en, page: 5}
     Fluorescent Red|Aqueous Hobby Color|H101: {hex: '#EE1D23', method: pdf-cells, chart: colour-list-en, page: 5}
     Fluorescent Yellow|Aqueous Hobby Color|H97: {hex: '#FFF101', method: pdf-cells, chart: colour-list-en, page: 5}
+    Forest Green|Gundam Assemble Color|NGA41: {hex: '#3E9747', method: grid-image, chart: gundam-assemble-chart, page: 0}
     Free Planets Alliance Standard Battleship Green|Legend of the Galactic Heroes Color|XGC03: {hex: '#859E78', method: pdf-cells, chart: colour-list-en, page: 3}
     Freedom Blue|Aqueous Gundam SEED Color|HUG107: {hex: '#0078BF', method: pdf-cells, chart: colour-list-en, page: 12}
     Fresh Dark Mud|Yakumo|MIG07: {hex: '#543A1F', method: pdf-cells, chart: colour-list-en, page: 11}
+    Fresh Pink|Lascivus Decor Liner|LDL01: {hex: '#E47A82', method: pdf-cells, chart: colour-list-en, page: 4}
     Fuel & Oil|Yakumo|MIG13: {hex: '#230A07', method: pdf-cells, chart: colour-list-en, page: 11}
     GGX Black|Mr Color GGX|LG2: {hex: '#231F20', method: pdf-cells, chart: colour-list-en, page: 0}
     GGX White|Mr Color GGX|LG1: {hex: '#FFFFFF', method: pdf-cells, chart: colour-list-en, page: 0}
@@ -155,6 +191,7 @@ mr-hobby:
     GQuuuuuuX White|Aqueous Gundam GQuuuuuuX Color|HGQ01: {hex: '#E0E8EC', method: pdf-cells, chart: colour-chart-2026, page: 12}
     GQuuuuuuX Yellow|Aqueous Gundam GQuuuuuuX Color|HGQ03: {hex: '#F79447', method: pdf-cells, chart: colour-chart-2026, page: 12}
     Ginsenka|Aqueous Classy'n Dressy|HCD04: {hex: '#FEE6D3', method: pdf-cells, chart: colour-list-en, page: 6}
+    Glaze Red|Mr Weathering Color Filter Liquid|WC13: {hex: '#D90F0B', method: item-image, chart: weathering-bottles-tall, confidence: medium}
     Glow White|Aqueous Hobby Color HJ|HJ01: {hex: '#FEF0E0', method: pdf-cells, chart: colour-chart-2026, page: 6}
     Gold|Gundam Assemble Color|NGA13: {hex: '#D1B37A', method: pdf-cells, chart: colour-chart-2026, page: 19, confidence: medium}
     Gold|Mr Hobby Marker|CM01: {hex: '#E0B631', method: pdf-cells, chart: colour-list-en, page: 8, confidence: medium}
@@ -218,7 +255,7 @@ mr-hobby:
     Gundam New White|Gundam Marker|GM166: {hex: '#FFFFFF', method: pdf-cells, chart: colour-list-en, page: 15}
     Gundam Pharact Gray|Aqueous Gundam The Witch from Mercury Color|XHUG08: {hex: '#616777', method: pdf-cells, chart: colour-list-en, page: 12}
     Gundam Pink Fluorescent|Gundam Marker|GM14: {hex: '#F287B6', method: pdf-cells, chart: colour-list-en, page: 13}
-    Gundam Plated Silver|Gundam Marker EX|XGM100: {hex: '#221F1F', method: pdf-cells, chart: colour-list-en, page: 13, confidence: medium}
+    Gundam Plated Silver|Gundam Marker EX|XGM100: {hex: '#989998', method: grid-image, chart: plated-silver-chip, page: 13, confidence: medium}
     Gundam Purple|Gundam Marker|GM169: {hex: '#472F87', method: pdf-cells, chart: colour-list-en, page: 15}
     Gundam Red (Fine Edge)|Gundam Marker|GM46: {hex: '#D7171F', method: pdf-cells, chart: colour-list-en, page: 15}
     Gundam Red Gold|Gundam Marker|GM167: {hex: '#DBAF31', method: pdf-cells, chart: colour-list-en, page: 15}
@@ -238,6 +275,10 @@ mr-hobby:
     Infinite Justice Type II Red|Aqueous Gundam SEED Freedom Color|HUG306: {hex: '#CB556A', method: pdf-cells, chart: colour-list-en, page: 12}
     Intermediate Blue|Mr Color Spray|SP72: {hex: '#24869D', method: pdf-cells, chart: colour-list-en, page: 3}
     Justice Pink|Aqueous Gundam SEED Color|HUG108: {hex: '#B66886', method: pdf-cells, chart: colour-list-en, page: 12}
+    Kanata Red|MF Ghost Color|GXM86: {hex: '#C30E23', method: grid-image, chart: mf-ghost-chart, page: 0}
+    Keisuke Yellow|Initial D Color|GXD02: {hex: '#FFF212', method: grid-image, chart: initial-d-chart, page: 0}
+    Killing Machine Metallic Dark Blue|Aqueous Dragon Quest Color|HDQ103: {hex: '#413A93', method: grid-image, chart: dragon-quest-chart, page: 0}
+    Killing Machine Metallic Light Blue|Aqueous Dragon Quest Color|HDQ102: {hex: '#00A7DC', method: grid-image, chart: dragon-quest-chart, page: 0}
     Launcher Strike Green|Aqueous Gundam SEED Color|HUG102: {hex: '#3B5B52', method: pdf-cells, chart: colour-list-en, page: 12}
     Lavender|Aqueous Classy'n Dressy|HCD01: {hex: '#E0D5E9', method: pdf-cells, chart: colour-list-en, page: 6}
     Layer Violet|Mr Weathering Color Filter Liquid|WC11:
@@ -246,9 +287,11 @@ mr-hobby:
       chart: weathering-bottle-mixed
       source: https://www.mr-hobby.com/uploads/products/01JZ6TFJGAQCSX1S9R02RGSQCH.png
       confidence: medium
+    Lemon Yellow|Gundam Assemble Color|NGA37: {hex: '#F1F0B8', method: grid-image, chart: gundam-assemble-chart, page: 0}
     Light Blue|Gundam Assemble Color|NGA36: {hex: '#00BAF1', method: pdf-cells, chart: colour-chart-2026, page: 19}
     Light Dust|Mr Weathering Paint Gouache|WT05: {hex: '#D2C8B6', method: pdf-cells, chart: colour-list-en, page: 9}
     Light Dust|Yakumo|MIG12: {hex: '#F7F3C5', method: pdf-cells, chart: colour-list-en, page: 11}
+    Light Grayish|Mr Weathering Color|WC15: {hex: '#A58D70', method: item-image, chart: weathering-bottles-tall, confidence: medium}
     Light Gray|Gundam Assemble Color|NGA10: {hex: '#CACBCC', method: pdf-cells, chart: colour-chart-2026, page: 19}
     Light Green|Gundam Assemble Color|NGA08: {hex: '#B7B88D', method: pdf-cells, chart: colour-chart-2026, page: 19}
     Light Mud Brown|Mr Weathering Paint Gouache|WT03: {hex: '#6E675E', method: pdf-cells, chart: colour-list-en, page: 9}
@@ -264,9 +307,15 @@ mr-hobby:
     Live Concert Pink|Aqueous Gundam SEED Destiny Color|HUG207: {hex: '#F17097', method: pdf-cells, chart: colour-list-en, page: 12}
     Luminous Metallic Green|Gundam Marker EX|XGM06: {hex: '#74C697', method: pdf-cells, chart: colour-list-en, page: 13, confidence: medium}
     MEPE Holographic Yellow|Gundam Marker EX|XGM203: {hex: '#E3D563', method: pdf-cells, chart: colour-list-en, page: 13}
+    MS Dunkelgelb 1|Aqueous Gundam New MS Senki Color|XHUG101: {hex: '#BFB187', method: grid-image, chart: new-ms-senki-chart, page: 0}
+    MS Dunkelgelb 2|Aqueous Gundam New MS Senki Color|XHUG102: {hex: '#AA9363', method: grid-image, chart: new-ms-senki-chart, page: 0}
+    MS Olivgrün|Aqueous Gundam New MS Senki Color|XHUG103: {hex: '#47481E', method: grid-image, chart: new-ms-senki-chart, page: 0}
     MS Phantom Gray|Aqueous Gundam Color|HUG07: {hex: '#04010F', method: pdf-cells, chart: colour-list-en, page: 12}
+    MS Phantom Gray|Gundam Color Spray|SG15: {hex: '#030210', method: grid-image, chart: gundam-spray-chart, page: 0}
     MS Titans Blue 1|Aqueous Gundam Color|HUG08: {hex: '#080917', method: pdf-cells, chart: colour-list-en, page: 12}
+    MS Titans Blue 1|Gundam Color Spray|SG16: {hex: '#0C0819', method: grid-image, chart: gundam-spray-chart, page: 0}
     MS Titans Blue 2|Aqueous Gundam Color|HUG09: {hex: '#080E58', method: pdf-cells, chart: colour-list-en, page: 12}
+    MS Titans Blue 2|Gundam Color Spray|SG17: {hex: '#050B59', method: grid-image, chart: gundam-spray-chart, page: 0}
     MS-06S Pink|Gundam Color for Builders|UG23: {hex: '#F05970', method: pdf-cells, chart: colour-list-en, page: 12}
     MS-06S Red|Gundam Color for Builders|UG22: {hex: '#723236', method: pdf-cells, chart: colour-list-en, page: 12}
     MSV Brown Green|Gundam Marker|GM189: {hex: '#423D35', method: pdf-cells, chart: colour-chart-2026, page: 15}
@@ -275,7 +324,9 @@ mr-hobby:
     MSV Dark Yellow|Gundam Marker|GM185: {hex: '#C2AF87', method: pdf-cells, chart: colour-list-en, page: 15}
     MSV Light Blue|Gundam Marker|GM188: {hex: '#9BB4B7', method: pdf-cells, chart: colour-chart-2026, page: 15}
     MSV Red Brown|Gundam Marker|GM186: {hex: '#48393A', method: pdf-cells, chart: colour-list-en, page: 15}
+    Magenta Red|Gundam Assemble Color|NGA40: {hex: '#DB526E', method: grid-image, chart: gundam-assemble-chart, page: 0}
     Magenta|Aqueous Primary Color Pigments|HCR2: {hex: '#ED028C', method: pdf-cells, chart: colour-list-en, page: 6}
+    Matt Umber|Mr Weathering Color|WC17: {hex: '#7F7364', method: item-image, chart: weathering-bottles-large}
     Medium Gray FS36251|Mr Color|395: {hex: '#8B8E94', method: pdf-cells, chart: colour-chart-2026, page: 1}
     Metal Slime Silver|Aqueous Dragon Quest Color|HDQ101: {hex: '#CFD2D5', method: pdf-cells, chart: colour-chart-2026, page: 11, confidence: medium}
     Metallic Black|Gundam Marker|GM172: {hex: '#4E4742', method: pdf-cells, chart: colour-list-en, page: 15, confidence: medium}
@@ -307,6 +358,7 @@ mr-hobby:
       method: item-image
       chart: surfacer-black
       source: https://www.super-hobby.com/zdjecia/2/1/6/3142_rd.png
+    Mr Finishing Surfacer 1500 Gray|Mr Surfacer|SF289: {hex: '#909596', method: item-image, chart: surfacer-gray, confidence: medium}
     Mr Finishing Surfacer 1500 Pink|Mr Surfacer|SF292:
       hex: '#D99488'
       method: item-image
@@ -372,6 +424,7 @@ mr-hobby:
     Nuts White|Mr Color Lascivus|CL08: {hex: '#FEFBF5', method: pdf-cells, chart: colour-list-en, page: 4}
     Oarai Brown|Girls und Panzer Color|XGP102: {hex: '#6E3518', method: pdf-cells, chart: colour-chart-2026, page: 11}
     Ocean Blue|Gundam Assemble Color|NGA28: {hex: '#03629C', method: pdf-cells, chart: colour-chart-2026, page: 19}
+    Ocher Soil|Mr Weathering Color|WC16: {hex: '#8E7655', method: item-image, chart: weathering-bottles-large}
     Olive (Pour Type)|Gundam Marker Panel Lining|GM313: {hex: '#014C33', method: pdf-cells, chart: colour-list-en, page: 14}
     Orange 1 (Pour Type)|Gundam Marker Panel Lining|GM312: {hex: '#F15929', method: pdf-cells, chart: colour-list-en, page: 14}
     Orange Yellow|Gundam Assemble Color|NGA35: {hex: '#F68C1F', method: pdf-cells, chart: colour-chart-2026, page: 19}
@@ -379,8 +432,10 @@ mr-hobby:
     Orange|Gundam Assemble Color|NGA19: {hex: '#F15929', method: pdf-cells, chart: colour-chart-2026, page: 19}
     Orange|Mr Color Spray|SP59: {hex: '#F36421', method: pdf-cells, chart: colour-list-en, page: 3}
     Pale Blue-Green|Mr Color Lascivus Aura|CL108: {hex: '#00A6AF', method: pdf-cells, chart: colour-list-en, page: 4}
+    Pale Green|Gundam Assemble Color|NGA44: {hex: '#ABD7CA', method: grid-image, chart: gundam-assemble-chart, page: 0}
     Pale Orange|Mr Color Bome Flesh Set|BC01: {hex: '#F9B49A', method: pdf-cells, chart: colour-list-en, page: 4}
     Parker Gun Metallic|Little Armory Color|LAC102: {hex: '#514946', method: pdf-cells, chart: colour-list-en, page: 3}
+    Passion Pink|Lascivus Decor Liner|LDL02: {hex: '#F48A9B', method: pdf-cells, chart: colour-list-en, page: 4}
     Pearl Gold|Gundam Marker EX|XGM302: {hex: '#E4C97A', method: pdf-cells, chart: colour-chart-2026, page: 13, confidence: medium}
     Pearl White|Gundam Marker EX|XGM301: {hex: '#ECECE4', method: pdf-cells, chart: colour-chart-2026, page: 13, confidence: medium}
     Phantom Grey|Gundam Marker|GM38: {hex: '#04010F', method: pdf-cells, chart: colour-list-en, page: 15}
@@ -403,6 +458,17 @@ mr-hobby:
     RX-78-2 Gundam Red|Aqueous Gundam Color|HUG04: {hex: '#EE1D23', method: pdf-cells, chart: colour-list-en, page: 12}
     RX-78-2 Gundam White|Aqueous Gundam Color|HUG01: {hex: '#EBF3F6', method: pdf-cells, chart: colour-list-en, page: 12}
     RX-78-2 Gundam Yellow|Aqueous Gundam Color|HUG03: {hex: '#FCBA13', method: pdf-cells, chart: colour-list-en, page: 12}
+    Real Touch Blue 1|Gundam Marker Real Touch|GM403: {hex: '#004193', method: grid-image, chart: real-touch-chart, page: 0}
+    Real Touch Brown 1|Gundam Marker Real Touch|GM407: {hex: '#853C2D', method: grid-image, chart: real-touch-chart, page: 0}
+    Real Touch Gray 1|Gundam Marker Real Touch|GM401: {hex: '#596186', method: grid-image, chart: real-touch-chart, page: 0}
+    Real Touch Gray 2|Gundam Marker Real Touch|GM402: {hex: '#575560', method: grid-image, chart: real-touch-chart, page: 0}
+    Real Touch Gray 3|Gundam Marker Real Touch|GM406: {hex: '#000000', method: grid-image, chart: real-touch-chart, page: 0}
+    Real Touch Green 1|Gundam Marker Real Touch|GM408: {hex: '#2A6340', method: grid-image, chart: real-touch-chart, page: 0}
+    Real Touch Orange 1|Gundam Marker Real Touch|GM405: {hex: '#F18336', method: grid-image, chart: real-touch-chart, page: 0}
+    Real Touch Pink 1|Gundam Marker Real Touch|GM410: {hex: '#F6C2CE', method: grid-image, chart: real-touch-chart, page: 0}
+    Real Touch Red 1|Gundam Marker Real Touch|GM404: {hex: '#85005B', method: grid-image, chart: real-touch-chart, page: 0}
+    Real Touch Yellow 1|Gundam Marker Real Touch|GM409: {hex: '#F6A347', method: grid-image, chart: real-touch-chart, page: 0}
+    Red Brown|Gundam Assemble Color|NGA38: {hex: '#58403E', method: grid-image, chart: gundam-assemble-chart, page: 0}
     Red Gundam Pink|Aqueous Gundam GQuuuuuuX Color|HGQ06: {hex: '#F05A67', method: pdf-cells, chart: colour-chart-2026, page: 12}
     Red Gundam Red|Aqueous Gundam GQuuuuuuX Color|HGQ07: {hex: '#BF2640', method: pdf-cells, chart: colour-chart-2026, page: 12}
     Red for Char Aznable|Aqueous Gundam Color|HUG06: {hex: '#892E4F', method: pdf-cells, chart: colour-list-en, page: 12}
@@ -443,6 +509,7 @@ mr-hobby:
       chart: weathering-bottles
       source: https://mrhobby-europe.com/wp-content/uploads/2024/09/WC-09.jpg
     Shade Brown|Gundam Assemble Color Shade|NGA202: {hex: '#3E210A', method: pdf-cells, chart: colour-chart-2026, page: 19}
+    Shade Brown|Mr Weathering Color|WC18: {hex: '#40372E', method: item-image, chart: weathering-bottles-large}
     Shade Purple|Gundam Assemble Color Shade|NGA204: {hex: '#652D91', method: pdf-cells, chart: colour-chart-2026, page: 19}
     She-Slime Orange|Aqueous Dragon Quest Color|HDQ02: {hex: '#F7931D', method: pdf-cells, chart: colour-chart-2026, page: 11}
     Shine Silver (Fine Edge)|Gundam Marker|GM179: {hex: '#C8C8C7', method: pdf-cells, chart: colour-list-en, page: 15, confidence: medium}
@@ -470,6 +537,7 @@ mr-hobby:
     Stainless Silver|Little Armory Color|LAC103: {hex: '#A8A9AD', method: pdf-cells, chart: colour-list-en, page: 3}
     Steel Haze Dark Blue|Armored Core Color|XAC01: {hex: '#3C4F6E', method: pdf-cells, chart: colour-chart-2026, page: 11}
     Steel Haze Dark Brown|Armored Core Color|XAC02: {hex: '#442D25', method: pdf-cells, chart: colour-chart-2026, page: 11}
+    Steel|Gundam Assemble Color|NGA43: {hex: '#423839', method: grid-image, chart: gundam-assemble-chart, page: 0}
     Stella Amazonite|Aqueous LINKL PLANET Color|HLP114: {hex: '#6FC9C4', method: pdf-cells, chart: colour-chart-2026, page: 11, confidence: medium}
     Stella Baby Blue|Aqueous LINKL PLANET Color|HLP111: {hex: '#C6DEEA', method: pdf-cells, chart: colour-chart-2026, page: 11, confidence: medium}
     Stella Byzantium|Aqueous LINKL PLANET Color|HLP116: {hex: '#936D8E', method: pdf-cells, chart: colour-chart-2026, page: 11, confidence: medium}
@@ -548,6 +616,7 @@ mr-hobby:
           - {pos: 0.9, hex: '#FBF4E5'}
     Sword Impulse Red|Aqueous Gundam SEED Destiny Color|HUG201: {hex: '#D82628', method: pdf-cells, chart: colour-list-en, page: 12}
     Sword Strike Blue|Aqueous Gundam SEED Color|HUG101: {hex: '#5582AB', method: pdf-cells, chart: colour-list-en, page: 12}
+    Takumi White|Initial D Color|GXD01: {hex: '#F3F4F4', method: grid-image, chart: initial-d-chart, page: 0}
     Titans Blue|Gundam Marker|GM170: {hex: '#080E58', method: pdf-cells, chart: colour-list-en, page: 15}
     Trans-Am Highlight Red|Gundam Color for Builders|UG25: {hex: '#EF3875', method: pdf-cells, chart: colour-list-en, page: 12}
     Trans-Am Holographic Red|Gundam Marker EX|XGM202: {hex: '#A57797', method: pdf-cells, chart: colour-list-en, page: 13}
@@ -564,9 +633,11 @@ mr-hobby:
     Velvet Red|Mr Color Velvet|CV01: {hex: '#93342B', method: pdf-cells, chart: colour-list-en, page: 1, confidence: medium}
     Warm Gray|Aqueous Hobby Color HJ|HJ08: {hex: '#86736C', method: pdf-cells, chart: colour-chart-2026, page: 6}
     Well Browned|Acrysion Sweets Color|ND03: {hex: '#7A5240', method: pdf-cells, chart: colour-chart-2026, page: 8}
+    White Dust|Mr Weathering Color|WC14: {hex: '#EAE3CA', method: item-image, chart: weathering-bottles-tall}
     White Gold|Gundam Marker EX|XGM07: {hex: '#DCC38A', method: pdf-cells, chart: colour-list-en, page: 13, confidence: medium}
     White Green|Gundam Assemble Color|NGA26: {hex: '#D3EAD9', method: pdf-cells, chart: colour-chart-2026, page: 19}
     White Pearl|Aqueous Hobby Color|H151: {hex: '#EBEBE3', method: pdf-cells, chart: colour-list-en, page: 6, confidence: medium}
+    White Pearl|Lascivus Decor Liner|LDL03: {hex: '#DDDEE0', method: pdf-cells, chart: colour-list-en, page: 4, confidence: medium}
     White|Gundam Assemble Color|NGA01: {hex: '#EBF3F6', method: pdf-cells, chart: colour-chart-2026, page: 19}
     White|Mr Weathering Paint Gouache|WT01: {hex: '#FFFFFF', method: pdf-cells, chart: colour-list-en, page: 9}
     Wine Red|Acrysion Classy'n Dressy|NF07: {hex: '#A22951', method: pdf-cells, chart: colour-list-en, page: 7}

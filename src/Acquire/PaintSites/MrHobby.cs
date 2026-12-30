@@ -6,7 +6,7 @@ namespace WarHub.Catalog.Acquire;
 
 /// <summary>
 /// Mr. Hobby's own site. It shows series and no bottles: one item is <c>Mr.COLOR C1~C189</c>. No page states a barcode or a
-/// price; an item's own page adds the size.
+/// price; an item's own page adds the size. The English site lacks what is new, so the Japanese one is read for that.
 /// </summary>
 public static partial class MrHobby
 {
@@ -34,9 +34,9 @@ public static partial class MrHobby
         var options = run.Scope<Options>();
         var maker = run.Maker(options.Manufacturer);
         var found = new List<(Tile Tile, string Line)>();
-        foreach (var category in options.Categories)
+        foreach (var (language, category) in from language in (string[])["en", "ja"] from category in options.Categories select (language, category))
         {
-            var list = $"/en/products/category/{category.Id}";
+            var list = $"/{language}/products/category/{category.Id}";
             for (var (page, isLast) = (1, false); !isLast; page++)
             {
                 var html = await run.Site.GetText(page == 1 ? list : $"{list}?page={page}", stop);
@@ -47,7 +47,7 @@ public static partial class MrHobby
         var items = found.GroupBy(entry => entry.Tile.Id, StringComparer.Ordinal).ToList();
         var counts = new Tally();
         var pages = await run.Cursor<PagesReadOnce<Facts>>().ReadDue(run, items.ToDictionary(item => item.Key, item => item.First().Tile.Url, StringComparer.Ordinal), counts, (_, html) => FactsOf(html), stop);
-        return new([.. items.Select(item => ToRow(item.First().Tile, pages.Of(item.Key), maker, item.Select(entry => entry.Line)))], Full: true) { Cursor = pages, Counts = counts };
+        return new([.. items.Select(item => ToRow(item.First().Tile, pages.Of(item.Key), maker, item.Select(entry => entry.Line).Distinct(StringComparer.Ordinal)))], Full: true) { Cursor = pages, Counts = counts };
     }
 
     public static IReadOnlyList<Tile> Tiles(string html) => [.. Item().Matches(html).Select(item => item.Groups[1].Value).Select(item =>
@@ -96,7 +96,7 @@ public static partial class MrHobby
     [GeneratedRegex(@"class=""products__item-tag[^""]*"">(.*?)</p>", RegexOptions.CultureInvariant | RegexOptions.Singleline)] private static partial Regex ItemTag();
 
     [GeneratedRegex(@"<h3 class=""common__square-title"">(.*?)</h3>", RegexOptions.CultureInvariant | RegexOptions.Singleline)] private static partial Regex PageName();
-    [GeneratedRegex(@"Product Number\s*:([^<]+)", RegexOptions.CultureInvariant)] private static partial Regex PageNumber();
+    [GeneratedRegex(@"(?:Product Number|製品番号)\s*:([^<]+)", RegexOptions.CultureInvariant)] private static partial Regex PageNumber();
     // "Net Amount: 10ml", "NET：18ml". A size in the name is the size of a set's bottles.
     [GeneratedRegex(@"\bNET(?:\s+Amount)?\s*[:：]\s*([0-9]+)\s*ml\b", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)] private static partial Regex Net();
     [GeneratedRegex(@"class=""products__img js-thumb""[^>]*?data-src=""([^""]+)""", RegexOptions.CultureInvariant)] private static partial Regex PagePicture();

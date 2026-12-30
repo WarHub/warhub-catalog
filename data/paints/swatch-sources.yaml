@@ -1754,6 +1754,15 @@ mr-hobby:
   # Left out are the pages of tools and sets. The weathering paints are photographs there, and the
   # primers have no chip.
   charts:
+    # In the English list. Drawn as a mirror, with a black band where a chip is read. The silver is to the left of the band.
+    - id: plated-silver-chip
+      type: grid-image
+      url: https://www.mr-hobby.com/uploads/catalogs/01KFWR0BFQHA6TGDVX1ZQM4TBG.pdf
+      page: 13
+      set: Gundam Marker EX
+      grid: { cellWidth: 50, cellHeight: 19 }
+      places: { XGM100: {x: 326, y: 505} }
+      sample: { x0: 0.38, y0: 0.15, x1: 0.62, y1: 0.9 }
     - id: colour-list-en
       type: pdf-cells
       url: https://www.mr-hobby.com/uploads/catalogs/01KFWR0BFQHA6TGDVX1ZQM4TBG.pdf
@@ -1780,6 +1789,65 @@ mr-hobby:
         SVC05: {x: 4, y: 121}, SVC09: {x: 4, y: 237}, SVC10: {x: 181.6, y: 237}, SVC11: {x: 359.2, y: 237}
       }
       sample: { x0: 0.54, y0: 0.1, x1: 0.94, y1: 0.6 }
+    # The maker's site has a chart on the page of some series. Read is what the two lists do not show in colour. Where both show a
+    # paint, they agree. Each cell takes in the code beside the chip, because an even one passes for paper.
+    - id: gundam-assemble-chart
+      type: grid-image
+      url: https://www.mr-hobby.com/uploads/products/color_lineup/01M88JA55858J2QM0YPYPMPK1Z.jpg
+      set: Gundam Assemble Color
+      grid: { cellWidth: 75, cellHeight: 37 }
+      places: {
+        NGA29: {x: 216, y: 769}, NGA30: {x: 303, y: 769}, NGA31: {x: 390, y: 769}, NGA32: {x: 477, y: 769}, NGA33: {x: 564, y: 769},
+        NGA34: {x: 652, y: 769}, NGA37: {x: 1302, y: 391}, NGA38: {x: 1389, y: 391}, NGA39: {x: 780, y: 570}, NGA40: {x: 867, y: 570},
+        NGA41: {x: 954, y: 570}, NGA42: {x: 1041, y: 570}, NGA43: {x: 1128, y: 570}, NGA44: {x: 1215, y: 570}, NGA45: {x: 1302, y: 570}
+      }
+      sample: { x0: 0.41, y0: 0.1, x1: 0.93, y1: 0.9 }
+    - id: real-touch-chart
+      type: grid-image
+      url: https://www.mr-hobby.com/uploads/products/color_lineup/01JHQ7J26NA65B1YG29NWAQPHX.jpg
+      set: Gundam Marker Real Touch
+      grid: { cellWidth: 89, cellHeight: 33 }
+      places: {
+        GM401: {x: 95, y: 12}, GM402: {x: 185, y: 12}, GM403: {x: 275, y: 12}, GM404: {x: 364, y: 12}, GM405: {x: 454, y: 12},
+        GM406: {x: 544, y: 12}, GM407: {x: 634, y: 12}, GM408: {x: 724, y: 12}, GM409: {x: 814, y: 12}, GM410: {x: 904, y: 12}
+      }
+      sample: { x0: 0.44, y0: 0.1, x1: 0.94, y1: 0.9 }
+    - id: gundam-spray-chart
+      type: grid-image
+      url: https://www.mr-hobby.com/uploads/products/color_lineup/01KKFY4S0V1MYBJT0WNWWFPY74.jpg
+      set: Gundam Color Spray
+      grid: { cellWidth: 220, cellHeight: 97 }
+      places: { SG15: {x: 916, y: 188}, SG16: {x: 1144, y: 188}, SG17: {x: 1372, y: 188} }
+      sample: { x0: 0.42, y0: 0.1, x1: 0.94, y1: 0.9 }
+    - id: dragon-quest-chart
+      type: grid-image
+      url: https://www.mr-hobby.com/uploads/products/color_lineup/01KWAYGSSA80EZ11YT2PPMBN0Q.png
+      set: Aqueous Dragon Quest Color
+      grid: { cellWidth: 236, cellHeight: 127 }
+      places: { HDQ102: {x: 250, y: 201}, HDQ103: {x: 495, y: 201} }
+      sample: { x0: 0.86, y0: 0.7, x1: 0.97, y1: 0.93 } # beside the shine that is drawn over it
+    - id: new-ms-senki-chart
+      type: grid-image
+      url: https://www.mr-hobby.com/uploads/products/color_lineup/01KVSFTHH938F3GJDAM1YVDX82.png
+      set: Aqueous Gundam New MS Senki Color
+      grid: { cellWidth: 475, cellHeight: 201 }
+      places: { XHUG101: {x: 7, y: 5}, XHUG102: {x: 509, y: 5}, XHUG103: {x: 1011, y: 5} }
+      sample: { x0: 0.39, y0: 0.1, x1: 0.93, y1: 0.9 }
+    - id: mf-ghost-chart
+      type: grid-image
+      url: https://www.mr-hobby.com/uploads/products/color_lineup/01KVSQ7MQXJZWTN4DQ82NX9Z8H.png
+      set: MF Ghost Color
+      grid: { cellWidth: 245, cellHeight: 105 }
+      places: { GXM86: {x: 4, y: 6} }
+      sample: { x0: 0.39, y0: 0.1, x1: 0.93, y1: 0.9 }
+    # Not read: GXD03, a white that is bare paper.
+    - id: initial-d-chart
+      type: grid-image
+      url: https://www.mr-hobby.com/uploads/products/color_lineup/01KVSQ7CHWXTMJJMNWEZHP9MSN.png
+      set: Initial D Color
+      grid: { cellWidth: 166, cellHeight: 72 }
+      places: { GXD01: {x: 5, y: 7}, GXD02: {x: 183, y: 7}, GXD04: {x: 541, y: 7} }
+      sample: { x0: 0.40, y0: 0.1, x1: 0.93, y1: 0.9 }
     # The shop of Mr. Hobby Europe photographs each paint. Read is only what is seen through much glass: the caps are 12
     # off the printed colours in the median (CIEDE2000, 17 paints), and the narrow neck of a pot lies in shadow.
     - id: weathering-bottles
@@ -1799,6 +1867,22 @@ mr-hobby:
         Face Green: 2024/09/WC-12.jpg
       rejectBackdrop: false
       region: { x0: 0.4, y0: 0.56, x1: 0.7, y1: 0.585 }
+    - id: weathering-bottles-tall
+      type: item-image
+      onlyCodes: [WC13, WC14, WC15]
+      urlPrefix: https://mrhobby-europe.com/
+      rejectBackdrop: false
+      region: { x0: 0.35, y0: 0.55, x1: 0.65, y1: 0.58 }
+    - id: weathering-bottles-large
+      type: item-image
+      onlyCodes: [WC16, WC17, WC18]
+      urlPrefix: https://mrhobby-europe.com/
+      region: { x0: 0.42, y0: 0.53, x1: 0.62, y1: 0.555 }
+    - id: surfacer-gray
+      type: item-image
+      onlyCodes: [SF289]
+      urlPrefix: https://mrhobby-europe.com/
+      region: { x0: 0.35, y0: 0.365, x1: 0.65, y1: 0.4 }
     # Not shaken there. The maker's page has it mixed.
     - id: weathering-bottle-mixed
       type: item-image
