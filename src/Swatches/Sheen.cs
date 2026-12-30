@@ -11,7 +11,6 @@ public static class Sheen
     private static readonly decimal[] Places = [0.1m, 0.3m, 0.5m, 0.7m, 0.9m]; // the outer tenths are an edge or a glare
     private const double Around = 0.05;
     private const double Flat = 5; // CIEDE2000 from end to end: a chip this even is printed in one colour and shows no sheen
-    private const double Near = 10; // CIEDE2000, up to which one paint may still stand in for another
 
     public static bool IsOn(Paint paint) => paint.Details.Effects.Any(effect => effect is Effect.Metallic or Effect.Pearl);
 
@@ -27,10 +26,6 @@ public static class Sheen
     /// <summary>What a gradient of this paint runs through.</summary>
     public static Gradient? GradientOf(Reading reading, Paint paint, Chart chart) => reading.Stops.Count == 0 ? null : new Gradient(Axis.Horizontal,
         IsOn(paint) && chart.ShowsSheen ? Shows.Sheen : Shift.IsOn(paint) ? Shows.Shift : Shows.Thickness, reading.Stops);
-
-    /// <summary>Whether a paint that has its colour may take its run from here: the colour has to be in it.</summary>
-    public static bool Fits(Reading reading, Paint paint) =>
-        reading.Stops.Count > 0 && reading.Stops.Min(stop => Rgb.Parse(stop.Hex).DeltaE(Rgb.Parse(paint.Details.Hex))) <= Near;
 
     public static IReadOnlyList<GradientStop> StopsOf(RgbImage picture)
     {

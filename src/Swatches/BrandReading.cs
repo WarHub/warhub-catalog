@@ -50,8 +50,8 @@ public sealed class BrandReading(string slug, DataFolder data, Downloads downloa
     }
 
     /// <summary>
-    /// Gives a paint that has its colour the run from its shadow to its light, if the colour is in it, or notes that this chart
-    /// has none. An entry that it has keeps all else.
+    /// Notes for a paint that has its colour the run from its shadow to its light, or that this chart has none. Where the colour
+    /// is not in the run, the middle of it is noted too, and the build decides. An entry that it has keeps all else.
     /// </summary>
     public void AddSheen(Paint paint, Reading reading, SwatchEntry entry)
     {
@@ -60,7 +60,8 @@ public sealed class BrandReading(string slug, DataFolder data, Downloads downloa
         var earlier = found.GetValueOrDefault(key);
         if (earlier?.Gradient is not null) return;
         var held = earlier ?? Committed.GetValueOrDefault(key) ?? entry with { Hex = null };
-        found[key] = Sheen.Fits(reading, paint) ? held with { Gradient = entry.Gradient, HasSheen = null } : held with { Gradient = null, HasSheen = false };
+        found[key] = reading.Stops.Count == 0 ? held with { Gradient = null, HasSheen = false }
+            : held with { Gradient = entry.Gradient, HasSheen = null, Hex = held.Hex ?? (entry.Gradient!.Holds(paint.Details.Hex) ? null : entry.Hex) };
     }
 
     /// <summary>Gives a paint that has its colour the hues that it shifts through. They are many, so the colour need not be one of them.</summary>
@@ -73,7 +74,7 @@ public sealed class BrandReading(string slug, DataFolder data, Downloads downloa
 
     /// <summary>The picture of this metal or pearl may still have a sheen to give.</summary>
     public bool WantsSheen(Paint paint) =>
-        Sheen.IsOn(paint) && paint.Details.Gradient is null && Committed.GetValueOrDefault(PaintKey.Of(paint).ToString())?.HasSheen != false;
+        Sheen.IsOn(paint) && paint.Details.Gradient is null && Committed.GetValueOrDefault(PaintKey.Of(paint).ToString()) is not ({ HasSheen: false } or { Gradient: not null });
 
     /// <param name="part">For a chart with several sheets, which one this is.</param>
     public void AddSheet(Chart chart, byte[] sheet, string part = "") => files.Bytes($"{DataFolder.SwatchReviewFolder}/{slug}-{chart.Id}{part}.jpg", sheet);

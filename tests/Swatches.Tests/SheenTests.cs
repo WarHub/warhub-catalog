@@ -70,28 +70,31 @@ public sealed class SheenTests : IDisposable
 
     [Theory]
     [InlineData("#5A5A5A", true)] // a tone of the run
-    [InlineData("#C81E28", false)] // the picture shows another paint
-    public async Task A_metal_that_has_its_colour_keeps_it_and_takes_the_run_that_holds_it(string hex, bool hasRun)
+    [InlineData("#C81E28", false)] // the picture shows another colour
+    public async Task Of_a_metal_that_has_its_colour_the_run_is_noted_and_the_middle_of_it_when_the_colour_is_not_in_it(string hex, bool isIn)
     {
         shop.WriteBrand("acme", $"name: One, productCode: '1', {Details("Base", hex, ", effects: [metallic]")}");
         shop.Files[Picture] = Brushed.ToPng();
         await Read();
         var entry = shop.Swatches("acme")["One|Base|1"];
-        Assert.Equal((null, hasRun ? Shows.Sheen : null, hasRun ? null : false), (entry.Hex, entry.Gradient?.Shows, entry.HasSheen));
+        Assert.Equal((Shows.Sheen, null), (entry.Gradient!.Shows, entry.HasSheen));
+        Assert.Equal(isIn ? null : entry.Gradient.Stops[2].Hex, entry.Hex);
     }
 
-    [Fact]
-    public async Task A_picture_that_had_no_sheen_to_give_is_not_asked_for_again()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task A_picture_that_was_read_for_a_sheen_is_not_asked_for_again(bool shines)
     {
         // The chart reads forty pictures of coloured paints to be compared. Those are the first ones by code.
         shop.WriteBrand("acme", [.. Enumerable.Range(0, 40).Select(i => $"name: N{i}, productCode: '0{i:D2}', {Details("Base", "#FFFFFF")}"), $"name: One, productCode: '1', {Details("Base", "#C81E28", ", effects: [metallic]")}"]);
-        shop.Files[Picture] = Brushed.ToPng();
+        shop.Files[Picture] = (shines ? Brushed : Draw(100, 20, (_, _) => Red)).ToPng();
         await Read();
         Assert.Contains(Picture, shop.Asked, StringComparer.Ordinal);
         shop.Asked.Clear();
         await Read();
         Assert.DoesNotContain(Picture, shop.Asked, StringComparer.Ordinal);
-        Assert.False(shop.Swatches("acme")["One|Base|1"].HasSheen);
+        Assert.Equal((shines ? null : false, shines), (shop.Swatches("acme")["One|Base|1"].HasSheen, shop.Swatches("acme")["One|Base|1"].Gradient is not null));
     }
 
     [Fact]
