@@ -6,6 +6,9 @@
 # says that such tiles can be trusted, and where no other colour is known.
 reaper:
   charts:
+    box-09917:
+      source: https://flipsidegaming.com/cdn/shop/files/09917_w_1_2.jpg?v=1755921597
+      sourceSha256: 0d244088d9ddc0b65207fd28d03bc970efc7987c8d0bc594a818a1095e3fd6a3
     triads-2009-page-1:
       source: https://web.archive.org/web/20140309002033id_/http://www.reapermini.com:80/misc/MSP_swatches_all.pdf
       sourceSha256: afcb5114978392a0ae8bdad005f9ee3f26bcc868a612354b8e8c446148012236
@@ -22,6 +25,12 @@ reaper:
     Amaryllis Pink|Master Series Paints Core Colors|29154: {hex: '#B05F67', method: stated-by-community, chart: colour-list}
     Amethyst|Pro Paints|8053: {hex: '#161127', method: item-image, chart: squares-pro}
     Ancient Oak|MSP Remastered|26044: {hex: '#3C4D45', method: stated-by-community, chart: colour-list}
+    Angelic Gold|Master Series Paints Core Colors|9614:
+      hex: '#D0A834'
+      method: item-image
+      chart: strip-09806-gold
+      source: https://cdn.shopify.com/s/files/1/1138/0520/products/1_8d05d20f-1003-4eab-8e12-247581e94a46.png?v=1639664206
+      confidence: medium
     Antique Rose|Master Series Paints Core Colors|9139: {hex: '#AA4F48', method: grid-image, chart: triads-2009-page-2, page: 1}
     Aqua Green|Pro Paints|8309: {hex: '#6BBBB9', method: item-image, chart: squares-pro}
     Aquamarine Blue|Master Series Paints Core Colors|9678: {hex: '#737979', method: stated-by-community, chart: colour-list}
@@ -43,11 +52,21 @@ reaper:
     Autumn Orange|Pro Paints 2008|19012: {hex: '#D3711B', method: item-image, chart: squares-pro-2008, confidence: medium}
     Barrow Grey|MSP Remastered|26142: {hex: '#25272C', method: stated-by-community, chart: colour-list}
     Barrow Grey|Master Series Paints Core Colors|29203: {hex: '#09171A', method: stated-by-community, chart: colour-list}
+    Beachcomber|Master Series Paints Core Colors|:
+      hex: '#D6B189'
+      method: estimate
+      chart: triad-beachcomber
+      source: https://www.fantization.com/images/products/detail/9821.jpg
     Beacon Yellow|Master Series Paints Core Colors|61124: {hex: '#FFE401', method: item-image, chart: squares-core}
     Big Top Red|Master Series Paints Core Colors|9663: {hex: '#DA2E1A', method: stated-by-community, chart: colour-list}
     Black Indigo|Master Series Paints Core Colors|9328: {hex: '#151B35', method: item-image, chart: bottle-photos}
     Black Ink Wash|Pro Paints|8207: {hex: '#000000', method: item-image, chart: squares-pro}
     Black Ink|Pro Paints 2008|19107: {hex: '#000000', method: item-image, chart: squares-pro-2008}
+    Black Knight Liner|MSP Remastered|26141:
+      hex: '#0B0611'
+      method: estimate
+      chart: painted-26141
+      source: https://birdwithabrush.com/wp-content/uploads/2026/04/rmsr-green-white-black.jpg
     Black Primer|MSP Remastered|26190: {hex: '#111111', method: stated-by-community, chart: colour-list}
     Blackened Brown|MSP Remastered|26106: {hex: '#372F2C', method: stated-by-community, chart: colour-list}
     Blackened Steel|MSP Remastered|26175: {hex: '#2B2525', method: estimate, chart: same-colour}
@@ -95,6 +114,11 @@ reaper:
     Burnt Orange|Pro Paints|8054: {hex: '#C59100', method: item-image, chart: squares-pro}
     Candleflame Orange|Pro Paints 2008|19010: {hex: '#F58220', method: item-image, chart: squares-pro-2008, confidence: medium}
     Candlelight Yellow|MSP Remastered|26033: {hex: '#ECAB00', method: stated-by-community, chart: colour-list}
+    Candy White|Master Series Paints Core Colors|:
+      hex: '#D9D8C7'
+      method: estimate
+      chart: triad-candy-white
+      source: https://www.fantization.com/images/products/detail/9818.jpg
     Capellan Sunrise|CAV Ultra-Colors|73420: {hex: '#ED8530', method: stated-by-shop, chart: colour-list}
     Carnival Purple|Master Series Paints Core Colors|9325: {hex: '#692B78', method: item-image, chart: bottle-photos}
     Cat's Eye Base|Master Series Paints Core Colors|61130: {hex: '#9D580A', method: item-image, chart: squares-core}
@@ -102,9 +126,25 @@ reaper:
     Catseye Green|Pro Paints 2008|19023: {hex: '#8DC53F', method: item-image, chart: squares-pro-2008, confidence: medium}
     Caucasian Flesh|Pro Paints 2008|19070: {hex: '#E6B179', method: item-image, chart: squares-pro-2008, confidence: medium}
     Caucasian Flesh|Pro Paints|8029: {hex: '#FEECD9', method: item-image, chart: squares-pro}
+    Cavern Shadow|Master Series Paints Core Colors|:
+      hex: '#524758'
+      method: estimate
+      chart: triad-cavern-shadow
+      source: https://www.fantization.com/images/products/detail/9827.jpg
+      confidence: medium
     Cerulean Blue|MSP Remastered|26074: {hex: '#0640A3', method: stated-by-community, chart: colour-list}
     Chestnut Brown|Pro Paints 2008|19057: {hex: '#973A1F', method: item-image, chart: squares-pro-2008, confidence: medium}
     Chestnut|Pro Paints|8026: {hex: '#96480A', method: item-image, chart: squares-pro}
+    Chocolate Bar|Master Series Paints Core Colors|9612:
+      hex: '#572107'
+      method: item-image
+      chart: discs-elsewhere
+      source: https://cdn.shopify.com/s/files/1/1138/0520/files/1_8e7a50fa-f789-4902-b94e-b25a8a3dbd8b.png?v=1706016500
+    Chrysalis Copper Metallic (ReaperCon Limited Edition)|Master Series Paints Core Colors|29245:
+      hex: '#9E785F'
+      method: estimate
+      chart: bottle-29245
+      source: https://cdn.shopify.com/s/files/1/1138/0520/files/1_d1607ea5-081e-4123-8d24-e1652a38dc95.png?v=1793989779
     Chum Red|Master Series Paints Bones|9505: {hex: '#7B0002', method: item-image, chart: bottle-photos}
     Cinder Brown|Master Series Paints Core Colors|9178: {hex: '#432528', method: grid-image, chart: triads-2009-page-2, page: 1}
     Clouded Sea|Master Series Paints Core Colors|9194: {hex: '#317C79', method: grid-image, chart: triads-2009-page-2, page: 1}
@@ -118,7 +158,17 @@ reaper:
     Coral|Pro Paints|8305: {hex: '#ED6A8E', method: item-image, chart: squares-pro}
     Cornflower|Pro Paints|8310: {hex: '#388EC9', method: item-image, chart: squares-pro}
     Corporeal Shadow|Master Series Paints Core Colors|9685: {hex: '#02113D', method: stated-by-community, chart: colour-list}
+    Cranberry Red|Master Series Paints Core Colors|9613:
+      hex: '#7B0002'
+      method: item-image
+      chart: strip-09806-red
+      source: https://cdn.shopify.com/s/files/1/1138/0520/products/1_8d05d20f-1003-4eab-8e12-247581e94a46.png?v=1639664206
     Creamy Ivory|MSP Remastered|26134: {hex: '#E2D3B6', method: stated-by-community, chart: colour-list}
+    Creamy Mayo|Master Series Paints Core Colors|:
+      hex: '#D0CA9B'
+      method: estimate
+      chart: triad-creamy-mayo
+      source: https://www.fantization.com/images/products/detail/9828.jpg
     Crimson Red|CAV Ultra-Colors|73414: {hex: '#813235', method: stated-by-shop, chart: colour-list}
     Crimson Red|Pro Paints 2008|19001: {hex: '#720E10', method: item-image, chart: squares-pro-2008}
     Crowberry|Master Series Paints Core Colors|29184: {hex: '#AD5669', method: item-image, chart: bottle-photos, confidence: medium}
@@ -129,6 +179,11 @@ reaper:
     Dark Flesh|Pro Paints 2008|19076: {hex: '#392202', method: item-image, chart: squares-pro-2008, confidence: medium}
     Dark Purple|Pro Paints|8016: {hex: '#67246D', method: item-image, chart: squares-pro}
     Dark Skin|MSP Remastered|26152: {hex: '#654F42', method: stated, chart: colour-list}
+    Darkreach Glow|Master Series Paints Core Colors|:
+      hex: '#9D6063'
+      method: estimate
+      chart: triad-darkreach-glow
+      source: https://www.fantization.com/images/products/detail/9827.jpg
     Darksteel Purple|Master Series Paints Core Colors|9654: {hex: '#562A75', method: stated-by-community, chart: colour-list}
     Dawn Pink|MSP Remastered|26016: {hex: '#FD626E', method: stated-by-community, chart: colour-list}
     Deadrose Red|Pro Paints 2008|19005: {hex: '#9E2F29', method: item-image, chart: squares-pro-2008, confidence: medium}
@@ -144,19 +199,28 @@ reaper:
     Desert Yellow|Pro Paints 2008|19017: {hex: '#C8AB28', method: item-image, chart: squares-pro-2008, confidence: medium}
     Dove Gray|Pro Paints|8022: {hex: '#E5E8EB', method: item-image, chart: squares-pro}
     Doxy Blush|Master Series Paints Bones|9498: {hex: '#F26E7C', method: item-image, chart: bottle-photos}
+    Dragon Belly|Master Series Paints Core Colors|29174: {hex: '#E8D9A3', method: grid-image, chart: box-09917, page: 0}
     Dragon Black|Pro Paints 2008|19089: {hex: '#000000', method: item-image, chart: squares-pro-2008}
     Dragon Black|Pro Paints|8042: {hex: '#000000', method: item-image, chart: squares-pro}
     Dragon Blue|MSP Remastered|26075: {hex: '#1A59BC', method: stated-by-community, chart: colour-list}
     Dragon Blue|Pro Paints 2008|19036: {hex: '#006CB7', method: item-image, chart: squares-pro-2008}
     Dragon Blue|Pro Paints|8014: {hex: '#0072BB', method: item-image, chart: squares-pro}
+    Dragon Brass|Master Series Paints Core Colors|29171: {hex: '#6F6036', method: grid-image, chart: box-09917, page: 0}
     Dragon Bronze|MSP Remastered|26168: {hex: '#9F8D5B', method: estimate, chart: same-colour}
     Dragon Gold|MSP Remastered|26170: {hex: '#C59448', method: estimate, chart: same-colour}
     Dragon Green|MSP Remastered|26047: {hex: '#39584B', method: stated-by-community, chart: colour-list}
+    Dragon Horn|Master Series Paints Core Colors|29173: {hex: '#FFFCF1', method: grid-image, chart: box-09917, page: 0}
     Dragon Red|Pro Paints|8003: {hex: '#D02F1D', method: item-image, chart: squares-pro}
+    Dragon Silver|Master Series Paints Core Colors|29172: {hex: '#A8A09E', method: grid-image, chart: box-09917, page: 0}
     Dragon Turtle Teal|MSP Remastered|26063: {hex: '#1E4943', method: stated, chart: colour-list}
     Dragon White|Pro Paints 2008|19077: {hex: '#FEFEFE', method: item-image, chart: squares-pro-2008, confidence: medium}
     Dragon White|Pro Paints|8041: {hex: '#FFFFFF', method: item-image, chart: squares-pro}
     Dragonfolk Red|Master Series Paints Core Colors|29146: {hex: '#925B53', method: stated-by-community, chart: colour-list}
+    Dreidel Blue|Master Series Paints Core Colors|9616:
+      hex: '#0156A7'
+      method: item-image
+      chart: discs-elsewhere
+      source: https://cdn.shopify.com/s/files/1/1138/0520/files/1_84784fbb-69aa-47f0-b2e3-7cdee8f0895b.png?v=1706017126
     Driftwood Brown|MSP Remastered|26122: {hex: '#826F52', method: stated-by-community, chart: colour-list}
     Drow Blush|MSP Remastered|26095: {hex: '#60566C', method: stated-by-community, chart: colour-list}
     Drow Blush|Master Series Paints Core Colors|29199: {hex: '#6C4265', method: stated-by-community, chart: colour-list}
@@ -214,6 +278,11 @@ reaper:
     Fresh Brick|Master Series Paints Core Colors|29193: {hex: '#98282E', method: stated-by-community, chart: colour-list}
     Frost Blue|MSP Remastered|26078: {hex: '#7BB8E7', method: stated-by-community, chart: colour-list}
     Frost|Pro Paints|8311: {hex: '#47A6BB', method: item-image, chart: squares-pro}
+    Funeral Pyrite Metallic (ReaperCon Limited Edition)|Master Series Paints Core Colors|29242:
+      hex: '#51504A'
+      method: estimate
+      chart: bottle-29242
+      source: https://cdn.shopify.com/s/files/1/1138/0520/files/1_e74d8ec6-aeb4-4ac7-8a3c-89799e005fa5.png?v=1793964843
     GREL Flesh|Master Series Paints Core Colors|61118: {hex: '#C9BBD2', method: item-image, chart: squares-core}
     Gemstone Purple|Pro Paints 2008|19050: {hex: '#73498A', method: item-image, chart: squares-pro-2008}
     Ghost White|MSP Remastered|26126: {hex: '#C2D4E6', method: stated-by-community, chart: colour-list}
@@ -233,12 +302,22 @@ reaper:
     Gold Silk|Pro Paints|8303: {hex: '#F9D63E', method: item-image, chart: squares-pro}
     Golden Blonde Hair|MSP Remastered|26040: {hex: '#D7AB6A', method: stated-by-community, chart: colour-list}
     Golden Brown|Pro Paints 2008|19060: {hex: '#4C2A04', method: item-image, chart: squares-pro-2008}
+    Golden Fleece|Master Series Paints Core Colors|:
+      hex: '#DCB85D'
+      method: estimate
+      chart: triad-golden-fleece
+      source: https://www.fantization.com/images/products/detail/9822.jpg
     Golden Flesh|Pro Paints 2008|19072: {hex: '#BC8E52', method: item-image, chart: squares-pro-2008}
     Golden Glow|MSP Remastered|26036: {hex: '#F5C65B', method: stated-by-community, chart: colour-list}
     Golden Leather|MSP Remastered|26121: {hex: '#B78758', method: stated-by-community, chart: colour-list}
     Golden Skin|MSP Remastered|26160: {hex: '#C09868', method: stated-by-community, chart: colour-list}
     Goldenrod Yellow|Pro Paints 2008|19016: {hex: '#E9B615', method: item-image, chart: squares-pro-2008, confidence: medium}
     Gothic Crimson|Master Series Paints Core Colors|9686: {hex: '#A20455', method: stated-by-community, chart: colour-list}
+    Graham Cracker|Master Series Paints Core Colors|9610:
+      hex: '#B28B62'
+      method: item-image
+      chart: discs-elsewhere
+      source: https://cdn.shopify.com/s/files/1/1138/0520/files/1_17ca741b-82ae-4b0f-a20f-495145d31bdf.png?v=1706015962
     Granite Grey|Pro Paints 2008|19082: {hex: '#BAC2C6', method: item-image, chart: squares-pro-2008, confidence: medium}
     Granite|Pro Paints|8021: {hex: '#B0B5B8', method: item-image, chart: squares-pro}
     Green Griffin|MSP Remastered|26059: {hex: '#6F866D', method: stated-by-community, chart: colour-list}
@@ -255,6 +334,11 @@ reaper:
       method: item-image
       chart: cav-squares
       source: https://cdn.shopify.com/s/files/1/2796/5038/files/73411.jpg?v=1773152331
+    Gutter Grime|Master Series Paints Core Colors|29107:
+      hex: '#6C6C2E'
+      method: item-image
+      chart: squares-elsewhere
+      source: https://cdn.shopify.com/s/files/1/1138/0520/products/29107.jpg?v=1624462885
     HD Arctic Grey|Master Series Paints High Density|29854: {hex: '#CED8D7', method: item-image, chart: squares-hd}
     HD Armor Grey|Master Series Paints High Density|29837: {hex: '#0D1719', method: item-image, chart: squares-hd}
     HD Ash Grey|Master Series Paints High Density|29833: {hex: '#3A4D54', method: item-image, chart: squares-hd}
@@ -316,6 +400,11 @@ reaper:
     Hawkwood|Pro Paints|8050: {hex: '#CE944A', method: item-image, chart: squares-pro}
     Hazard Yellow (HD)|Master Series Paints Core Colors|61120: {hex: '#FDB016', method: item-image, chart: squares-core}
     Heart Throb Pink|Master Series Paints Core Colors|9600: {hex: '#C0342F', method: stated-by-community, chart: colour-list}
+    Heartbreaker Purple|Master Series Paints Core Colors|:
+      hex: '#ABA8BB'
+      method: estimate
+      chart: triad-heartbreaker-purple
+      source: https://www.fantization.com/images/products/detail/9817.jpg
     Hellborn Red|Master Series Paints Core Colors|29147: {hex: '#A1301A', method: stated-by-community, chart: colour-list}
     Hellborn Skin|MSP Remastered|26164: {hex: '#B76F73', method: stated-by-community, chart: colour-list}
     Heraldic Red|MSP Remastered|26009: {hex: '#CC3336', method: stated-by-community, chart: colour-list}
@@ -338,6 +427,12 @@ reaper:
     Inquisitor Purple|CAV Ultra-Colors|73423: {hex: '#854158', method: stated-by-shop, chart: colour-list}
     Ivory|Pro Paints|8038: {hex: '#FFF4D5', method: item-image, chart: squares-pro}
     Ivy Green|Pro Paints 2008|19030: {hex: '#004011', method: item-image, chart: squares-pro-2008}
+    Ketchup Red|Master Series Paints Core Colors|:
+      hex: '#C57864'
+      method: estimate
+      chart: triad-ketchup-red
+      source: https://www.fantization.com/images/products/detail/9828.jpg
+      confidence: medium
     Kilt Green|Pro Paints 2008|19020: {hex: '#056F3A', method: item-image, chart: squares-pro-2008, confidence: medium}
     Kilt Green|Pro Paints|8009: {hex: '#00A065', method: item-image, chart: squares-pro}
     Kirin Pink|MSP Remastered|26017: {hex: '#FF8F98', method: stated-by-community, chart: colour-list}
@@ -419,6 +514,12 @@ reaper:
     Olive Green|Pro Paints 2008|19024: {hex: '#5B7B26', method: item-image, chart: squares-pro-2008}
     Olive Skin|MSP Remastered|26156: {hex: '#715A36', method: stated-by-community, chart: colour-list}
     Olive|Pro Paints|8035: {hex: '#64761D', method: item-image, chart: squares-pro}
+    Olympus Blue|Master Series Paints Core Colors|:
+      hex: '#57606D'
+      method: estimate
+      chart: triad-olympus-blue
+      source: https://www.fantization.com/images/products/detail/9822.jpg
+      confidence: medium
     Orc Flesh|Pro Paints|8033: {hex: '#DDDDC9', method: item-image, chart: squares-pro}
     Orc Skin|MSP Remastered|26061: {hex: '#9CA089', method: stated-by-community, chart: colour-list}
     Orchid Purple|MSP Remastered|26097: {hex: '#593C46', method: stated-by-community, chart: colour-list}
@@ -438,6 +539,11 @@ reaper:
     Pharaoh's Tomb|MSP Remastered|26039: {hex: '#D0B55C', method: stated-by-community, chart: colour-list}
     Phoenix Flame|MSP Remastered|26020: {hex: '#A73927', method: stated-by-community, chart: colour-list}
     Photonic Orange|CAV Ultra-Colors|73416: {hex: '#D55629', method: stated-by-shop, chart: colour-list}
+    Phthalo Green|Master Series Paints Core Colors|29225:
+      hex: '#0E4A42'
+      method: estimate
+      chart: bottle-29225
+      source: https://cdn.shopify.com/s/files/1/1138/0520/files/ReaperCon_2024_Hall_of_Fame_Triad_09887.png?v=1743781435
     Pieces of Eight|Master Series Paints Bones|9501: {hex: '#473E36', method: item-image, chart: bottle-photos}
     Pine Green|MSP Remastered|26046: {hex: '#3A463F', method: stated-by-community, chart: colour-list}
     Pine|Pro Paints|8058: {hex: '#7EA175', method: item-image, chart: squares-pro}
@@ -488,9 +594,19 @@ reaper:
     Ruddy Flesh|Pro Paints|8031: {hex: '#F4C1A5', method: item-image, chart: squares-pro}
     Ruddy Leather|MSP Remastered|26113: {hex: '#5B3F3A', method: stated-by-community, chart: colour-list}
     Ruddy Skin|MSP Remastered|26153: {hex: '#6C4B29', method: stated-by-community, chart: colour-list}
+    Rudolph Red|Master Series Paints Core Colors|29176:
+      hex: '#D93F3F'
+      method: item-image
+      chart: squares-elsewhere
+      source: https://cdn.shopify.com/s/files/1/1138/0520/products/MSPRudolphRed.jpg?v=1677508954
     Runic Glow|MSP Remastered|26104: {hex: '#AE588A', method: stated, chart: colour-list}
     Runic Purple|MSP Remastered|26102: {hex: '#8D5C92', method: stated-by-community, chart: colour-list}
     Russet Brown|MSP Remastered|26108: {hex: '#403122', method: stated-by-community, chart: colour-list}
+    Rust Monster Hide|Master Series Paints Core Colors|29227:
+      hex: '#7D523F'
+      method: estimate
+      chart: bottle-29227
+      source: https://cdn.shopify.com/s/files/1/1138/0520/files/ReaperCon_2024_Hall_of_Fame_Triad_09887.png?v=1743781435
     Rusted Anchor|Master Series Paints Core Colors|29150: {hex: '#6D3A31', method: stated-by-community, chart: colour-list}
     Rusted Brown|Pro Paints 2008|19062: {hex: '#B63F1E', method: item-image, chart: squares-pro-2008}
     Rusty Red|Pro Paints 2008|19007: {hex: '#B72C1B', method: item-image, chart: squares-pro-2008, confidence: medium}
@@ -529,12 +645,18 @@ reaper:
     Solid Blue|Pro Paints 2008|19040: {hex: '#00585F', method: item-image, chart: squares-pro-2008}
     Somber Blue|Pro Paints 2008|19039: {hex: '#003D3B', method: item-image, chart: squares-pro-2008}
     Sparkling Amethyst|MSP Remastered|26187: {hex: '#B2AFCA', method: estimate, chart: same-colour}
+    Sparkling Sapphire|MSP Remastered|26186: {hex: '#A8B9C9', method: estimate, chart: same-colour}
     Spectral Glow|MSP Remastered|26066: {hex: '#6AADBA', method: stated-by-community, chart: colour-list}
     Spectral White|Pro Paints 2008|19080: {hex: '#E2F4FD', method: item-image, chart: squares-pro-2008}
     Spring Yellow|Pro Paints|8006: {hex: '#FEF199', method: item-image, chart: squares-pro}
     Spruce Green|Master Series Paints Core Colors|9615: {hex: '#009184', method: estimate, chart: same-colour}
     Squog Green|Master Series Paints Bones|9508: {hex: '#5A863B', method: item-image, chart: bottle-photos}
     Stained Olive|Pro Paints 2008|19027: {hex: '#384208', method: item-image, chart: squares-pro-2008}
+    Starlight Steel Metallic (ReaperCon Limited Edition)|Master Series Paints Core Colors|29244:
+      hex: '#687083'
+      method: estimate
+      chart: bottle-29244
+      source: https://cdn.shopify.com/s/files/1/1138/0520/files/1_a25d2b1f-e810-45b5-8643-a9bd38072926.png?v=1793965401
     Steed Green|Master Series Paints Core Colors|29183: {hex: '#386D67', method: item-image, chart: bottle-photos}
     Steely Blue|Master Series Paints Core Colors|29198: {hex: '#011D42', method: stated-by-community, chart: colour-list}
     Steely Blue|Master Series Paints Core Colors|9151: {hex: '#07182D', method: grid-image, chart: triads-2009-page-2, page: 1}
@@ -559,6 +681,11 @@ reaper:
     Surf Aqua|MSP Remastered|26069: {hex: '#3E90B7', method: stated-by-community, chart: colour-list}
     T-Gel Blue|CAV Ultra-Colors|73422: {hex: '#3C4C80', method: stated-by-shop, chart: colour-list}
     Tanned Skin|MSP Remastered|26159: {hex: '#AC7D60', method: stated-by-community, chart: colour-list}
+    Tanning Lotion|Master Series Paints Core Colors|:
+      hex: '#B88A6C'
+      method: estimate
+      chart: triad-tanning-lotion
+      source: https://www.fantization.com/images/products/detail/9821.jpg
     Tarnished Brass|MSP Remastered|26169: {hex: '#513B01', method: estimate, chart: same-colour}
     Tarnished Steel|MSP Remastered|26178: {hex: '#8B8A88', method: estimate, chart: same-colour}
     Tawny Skin|MSP Remastered|26157: {hex: '#9F7252', method: stated-by-community, chart: colour-list}
@@ -566,11 +693,26 @@ reaper:
     Temple Bleu|CAV Ultra-Colors|73412: {hex: '#22657F', method: stated-by-shop, chart: colour-list}
     Terra Nova Tundra (HD)|Master Series Paints Core Colors|61101: {hex: '#CB862B', method: item-image, chart: squares-core}
     Terran Khaki|CAV Ultra-Colors|73424: {hex: '#C3B090', method: stated-by-shop, chart: colour-list}
+    Third Degree|Master Series Paints Core Colors|:
+      hex: '#B48075'
+      method: estimate
+      chart: triad-third-degree
+      source: https://www.fantization.com/images/products/detail/9821.jpg
+    Tinted Black Gloss|Master Series Paints Core Colors|29221:
+      hex: '#3A3A3A'
+      method: item-image
+      chart: discs-elsewhere
+      source: https://cdn.shopify.com/s/files/1/1138/0520/files/Tinted_Black_Gloss_29221.png?v=1743783903
     Tinted Blue Gloss|Master Series Paints Core Colors|29219: {hex: '#3B7AB0', method: item-image, chart: bottle-photos}
     Tinted Golden Gloss|Master Series Paints Core Colors|29217: {hex: '#BAA121', method: item-image, chart: bottle-photos}
     Tinted Green Gloss|Master Series Paints Core Colors|29218: {hex: '#517933', method: item-image, chart: bottle-photos}
     Tinted Purple Gloss|Master Series Paints Core Colors|29220: {hex: '#382948', method: item-image, chart: bottle-photos}
     Tinted Red Gloss|Master Series Paints Core Colors|29216: {hex: '#AE373C', method: item-image, chart: bottle-photos}
+    Toasted Marshmallow|Master Series Paints Core Colors|9611:
+      hex: '#E2E2E2'
+      method: item-image
+      chart: discs-elsewhere
+      source: https://cdn.shopify.com/s/files/1/1138/0520/files/1_1cc8ee2b-e28e-4d61-8a94-d447d496fa59.png?v=1706016366
     Tower Stone|MSP Remastered|26129: {hex: '#C1BCB3', method: stated-by-community, chart: colour-list}
     Treasure Map|Master Series Paints Bones|9499: {hex: '#F4D49B', method: item-image, chart: bottle-photos}
     Troll Flesh|Pro Paints|8049: {hex: '#454E36', method: item-image, chart: squares-pro}
@@ -586,6 +728,11 @@ reaper:
     Umber Brown|Pro Paints 2008|19064: {hex: '#1C0502', method: item-image, chart: squares-pro-2008}
     Uniform Blue|Pro Paints 2008|19041: {hex: '#29677A', method: item-image, chart: squares-pro-2008}
     Uniform Brown|Pro Paints 2008|19065: {hex: '#906923', method: item-image, chart: squares-pro-2008, confidence: medium}
+    Violet Fungus|Master Series Paints Core Colors|:
+      hex: '#7B5B6E'
+      method: estimate
+      chart: triad-violet-fungus
+      source: https://www.fantization.com/images/products/detail/9827.jpg
     Violet Liner|Master Series Paints Core Colors|9114: {hex: '#430038', method: grid-image, chart: triads-2009-page-2, page: 1}
     Violet Red|MSP Remastered|26006: {hex: '#8C3D43', method: stated-by-community, chart: colour-list}
     Viper Green|MSP Remastered|26051: {hex: '#46752D', method: stated-by-community, chart: colour-list}
@@ -621,6 +768,7 @@ reaper:
     Wood Shading Ink|Pro Paints|8206: {hex: '#8B7059', method: item-image, chart: squares-pro}
     Woodland Brown|Pro Paints 2008|19054: {hex: '#A17037', method: item-image, chart: squares-pro-2008}
     Woodland Brown|Pro Paints|8024: {hex: '#9A6D41', method: item-image, chart: squares-pro}
+    Wyrm Red|Master Series Paints Core Colors|29170: {hex: '#E82430', method: grid-image, chart: box-09917, page: 0}
     Yellow Ochre|Master Series Paints Core Colors|9331: {hex: '#CC7822', method: item-image, chart: bottle-photos}
     Yellow Olive|Pro Paints 2008|19028: {hex: '#65691D', method: item-image, chart: squares-pro-2008}
     Zenith Yellow|MSP Remastered|26038: {hex: '#FBF4BA', method: stated-by-community, chart: colour-list}

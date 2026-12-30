@@ -40,17 +40,19 @@ revell:
         - {name: FS 36152}
         - {name: FS 36270}
         - {name: FS 34226}
+    # Revell gives three of them as FS 35052, FS 36270 and FS 35044. The colours are those of the standard, and for FS 35052,
+    # which the edition that we have lacks, that of federalstandardcolor.com.
     - set: Model Color
       url: https://revell.com/products/362039090-model-color-modern-airliner-8x-18ml
       soldSeparately: false
       paints:
-        - {name: Lufthansa Old Blue}
+        - {name: Lufthansa Old Blue, hex: '#00285C', hexStatedBy: community}
         - {name: Lufthansa Yellow}
         - {name: Lufthansa Blue New Livery}
-        - {name: British Airways Blue}
+        - {name: British Airways Blue, hex: '#353945', hexStatedBy: community}
         - {name: White}
         - {name: Aluminium}
-        - {name: Condor Grey}
+        - {name: Condor Grey, hex: '#82888B', hexStatedBy: community}
     # Modellbau König and PB Tech state six times 5 g.
     - set: Weathering Set
       url: https://revell.com/products/390669090-weathering-set-6-pigments
