@@ -11512,7 +11512,8 @@ paints:
     priceDate: '2026-12-27'
     details:
       set: Metallic Markers
-      hex: ''
+      hex: '#BBBBBB'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -14796,7 +14797,8 @@ paints:
     priceDate: '2026-12-27'
     details:
       set: RC Markers
-      hex: ''
+      hex: '#B18518'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -15342,7 +15344,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2026/11/RCM040.jpg
     priceEur: 1.61
     priceDate: '2026-12-27'
-    details: {set: RC Markers, hex: '', container: marker, type: Marker, finish: Matte}
+    details: {set: RC Markers, hex: '#226868', hexBasis: estimate, container: marker, type: Marker, finish: Matte}
   - name: Tungsten Armor
     id: ak-interactive/tungsten-armor
     status: current
@@ -15425,7 +15427,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2025/11/AK1060_.jpg
     priceEur: 9.5
     priceDate: '2026-07-23'
-    details: {set: Spray, hex: '', volumeMl: 400, container: spray, type: Spray, finish: Matte}
+    details: {set: Spray, hex: '#F1E9E6', hexBasis: estimate, volumeMl: 400, container: spray, type: Spray, finish: Matte}
   - name: Cold Blood Turquoise
     id: ak-interactive/cold-blood-turquoise
     status: current
@@ -15473,7 +15475,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2018/06/AK1016-1.jpg
     priceEur: 6.2
     priceDate: '2026-07-23'
-    details: {set: Spray, hex: '', volumeMl: 150, container: spray, type: Spray, finish: Matte}
+    details: {set: Spray, hex: '#C6C6C6', hexBasis: chart, volumeMl: 150, container: spray, type: Spray, finish: Matte}
   - name: Fine Primer Black
     id: ak-interactive/fine-primer-black
     status: current
@@ -15521,7 +15523,7 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2018/06/AK1017-1.jpg
     priceEur: 6.2
     priceDate: '2026-07-23'
-    details: {set: Spray, hex: '', volumeMl: 150, container: spray, type: Spray, finish: Matte}
+    details: {set: Spray, hex: '#C6C6C6', hexBasis: chart, volumeMl: 150, container: spray, type: Spray, finish: Matte}
   - name: Flesh Base
     id: ak-interactive/flesh-base
     status: current
@@ -16687,7 +16689,14 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2026/03/AK11263.jpg
     priceEur: 2.27
     priceDate: '2026-07-23'
-    details: {set: Standard (3rd Gen), hex: '', volumeMl: 18, container: dropper, type: Standard, finish: Matte}
+    details:
+      set: Standard (3rd Gen)
+      hex: '#DADADA'
+      hexBasis: estimate
+      volumeMl: 18
+      container: dropper
+      type: Standard
+      finish: Matte
   - name: German Field Grey
     id: ak-interactive/german-field-grey
     status: current
@@ -16911,7 +16920,14 @@ paints:
     role: colour
     firstSeen: '2026-08-09'
     productCode: AK11388
-    details: {set: Standard (3rd Gen), hex: '', volumeMl: 18, container: dropper, type: Standard, finish: Matte}
+    details:
+      set: Standard (3rd Gen)
+      hex: '#F7E6BB'
+      hexBasis: chart
+      volumeMl: 18
+      container: dropper
+      type: Standard
+      finish: Matte
   - name: Hull Red
     id: ak-interactive/hull-red
     status: current
@@ -19440,7 +19456,14 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2015/11/AK675-2.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Weathering Effects
+      hex: '#A49E8E'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Decay Effect
     id: ak-interactive/decay-effect
     status: current
@@ -19836,7 +19859,14 @@ paints:
     imageUrl: https://ak-interactive.com/wp-content/uploads/2015/11/AK676-2.jpg
     priceEur: 3.1
     priceDate: '2026-08-09'
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Weathering Effects
+      hex: '#445F34'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Neutral Grey Filter
     id: ak-interactive/neutral-grey-filter
     status: current

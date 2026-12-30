@@ -2052,7 +2052,17 @@ paints:
     priceDate: '2026-12-27'
     details:
       set: Real Colors - Civil (Dropper)
-      hex: ''
+      hex: '#C8C6D4'
+      hexBasis: estimate
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#BBC5DC'}
+          - {pos: 0.3, hex: '#B5BCDD'}
+          - {pos: 0.5, hex: '#C8C6D4'}
+          - {pos: 0.7, hex: '#D3B2D2'}
+          - {pos: 0.9, hex: '#C5BFDA'}
       volumeMl: 18
       container: dropper
       type: Standard

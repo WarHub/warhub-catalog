@@ -44,8 +44,8 @@
 # (run the command and look at them whenever a chart URL/revision changes).
 ak-real-color:
   # The catalogue data/paints/lists/ak-real-color.yaml is read from. Each code has a 33 pt square to
-  # its left. Two are left without a colour: the varnishes, whose squares are grey gradients, and
-  # RC850 Holographic Pearl, whose square is a photograph of every colour at once.
+  # its left. The varnishes, whose squares are grey gradients, are left without a colour, and RC850 Holographic
+  # Pearl, whose square is a photograph of every colour at once, has a chart of its own below.
   charts:
     - id: catalogue-2026
       url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
@@ -58,6 +58,8 @@ ak-real-color:
       codePattern: 'RC82[1-6]'
       pages: [38]
       sample: { dx: -38, dy: 4, width: 6, height: 21 }
+    # AK's card for the pearl: the hues that it runs through, from left to right.
+    - { id: card-850, type: item-image, onlyCodes: [RC850], isEstimate: true, gradientStops: 5, maxSpread: 255, rejectBackdrop: false, urlTemplate: 'https://cdn11.bigcommerce.com/s-r6jixyssca/images/stencil/1280x1280/products/85793/114330/image_1775004345206__44071.1775057617.jpg', region: { x0: 0.02, y0: 0.3, x1: 0.98, y1: 0.36 } }
 ak-interactive:
   charts:
     - id: quickgen-dossier
@@ -725,6 +727,7 @@ ak-interactive:
         AK1304: AK11197
         AK1301: AK11191
         AK1303: AK453
+        AK1302: AK477
         AK11253: AK11241
         AK7011: AK046
         AK7003: AK677
@@ -741,6 +744,30 @@ ak-interactive:
         AK4111: AK706
         AK4061: AK1024
         AK4063: AKAD017
+    # AK's own colour cards and the paint in its jars, as other shops show them.
+    - id: card-primers
+      type: item-image
+      onlyCodes: [AK1016, AK1017]
+      urlTemplate: 'https://www.alphaspel.se/media/products/{name}'
+      spellings: { Fine Metal Primer: 78bd6262-383d-44d3-9f03-dd375b829f0e, Fine Resin Primer: ca52b97d-b8c3-4d57-be6f-c2fa65b31b72 }
+      rejectBackdrop: false
+      region: { x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.7 }
+    - { id: label-11690, type: item-image, onlyCodes: [AK11388], urlTemplate: 'https://www.michtoy.com/michtoy2015/products/AKI-11690-2.jpg', region: { x0: 0.55, y0: 0.67, x1: 0.6, y1: 0.75 } }
+    - { id: jar-675, type: item-image, onlyCodes: [AK675], isEstimate: true, urlTemplate: 'https://aztoyhobby.com/cdn/shop/files/AK675-1.jpg?v=1774946319', region: { x0: 0.63, y0: 0.868, x1: 0.9, y1: 0.9 } }
+    - { id: jar-676, type: item-image, onlyCodes: [AK676], isEstimate: true, urlTemplate: 'https://www.michtoy.com/michtoy2013/products/AKI-676a.jpg', region: { x0: 0.4, y0: 0.862, x1: 0.65, y1: 0.888 } }
+    # White crystals when dry; the bottle shows the medium as white too.
+    - { id: bottle-11263, type: item-image, onlyCodes: [AK11263], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://gnomishbazaar.com/cdn/shop/files/AK11263_1200x1200.jpg?v=1744668884', region: { x0: 0.43, y0: 0.4, x1: 0.57, y1: 0.418 } }
+    # A figure in one plain coat, on the page of the primer.
+    - { id: figure-1060, type: item-image, onlyCodes: [AK1060], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.alphaspel.se/media/products/c79263ed-04f5-4126-b485-e674777256a4', region: { x0: 0.6, y0: 0.43, x1: 0.65, y1: 0.49 } }
+    # The stroke of a metallic marker, printed from dark to light.
+    - id: card-markers
+      type: item-image
+      onlyCodes: [RCM040, RCM051]
+      isEstimate: true
+      urlTemplate: 'https://www.alphaspel.se/media/products/{name}'
+      spellings: { Ancient Gold: cd489ee2-3c36-469b-ae1c-3ed6e9fefbf0, Titan Green Alloy: 8fb7bad9-ae0c-4368-839d-36f6e8a56fb3 }
+      maxSpread: 255
+      region: { x0: 0.385, y0: 0.12, x1: 0.42, y1: 0.29 }
 army-painter:
   # No TAP chart PDF is code-anchored (posters/naming charts are name-keyed or raster-text;
   # /pages/downloads inventoried 2026-07-24), so the product photos are the source. Warpaints Air's
@@ -1268,6 +1295,8 @@ monument-pro-acryl:
         MPAP-013: '003P'
         MPAR-P02: '002P'
         MPAR-P03: '003P'
+    # The field behind the name on Monument's cans has the colour of the primer: it is black on Black and white on White.
+    - { id: label-grey-primer, type: item-image, onlyCodes: [MPAR-P05], isEstimate: true, urlTemplate: 'https://cdn.shopify.com/s/files/1/0542/1514/7693/files/MatteGrey1000x1000_0.25x.png?v=1728400221', region: { x0: 0.47, y0: 0.716, x1: 0.53, y1: 0.73 } }
 humbrol:
   # The maker's shop (uk.humbrol.com) draws a flat splash of the paint beside its container. The same
   # pictures are where the archive's own Humbrol colours came from (2026-12-23: median distance 1). A
@@ -1427,7 +1456,7 @@ tamiya:
       region: { x0: 0.15, y0: 0.3, x1: 0.55, y1: 0.65 }
     # The cap of the can, which Tamiya makes in the colour of the paint.
     - { id: cap-elsewhere, type: item-image, set: Polycarbonate Spray, onlyCodes: ['89911'], isEstimate: true, rejectBackdrop: false,
-        urlTemplate: 'https://tamiyabase.com/images/stories/paints/prod_89911.jpg', region: { x0: 0.42, y0: 0.17, x1: 0.55, y1: 0.36 } }
+        urlTemplate: 'https://www.hobbycorner.co.nz/user/images/11716_540_670.jpg?t=1704101525', region: { x0: 0.44, y0: 0.27, x1: 0.56, y1: 0.4 } }
 turbo-dork:
   # The band on the label. Of a turboshift it runs through the hues from left to right, of a zenishift from top to bottom. The
   # light on it is the same on every metal, drawn with the bottle, so it says nothing of their sheen.
@@ -2194,6 +2223,33 @@ mr-hobby:
         urlTemplate: 'https://image.sofmap.com/images/product/large/4973028503340.jpg', region: { x0: 0.4, y0: 0.03, x1: 0.6, y1: 0.05 } }
     - { id: cap-gx, type: item-image, set: Mr Metallic Color GX, onlyCodes: [GX218], isEstimate: true, rejectBackdrop: false,
         urlTemplate: 'https://image.sofmap.com/images/product/large/4973028508642.jpg', region: { x0: 0.4, y0: 0.12, x1: 0.6, y1: 0.24 } }
+    # The maker's disc in the paint, on black, with the number over it.
+    - id: metallic-gx-discs
+      type: item-image
+      set: Mr Metallic Color GX
+      showsSheen: true
+      maxSpread: 255
+      urlTemplate: 'https://tsurumai-hobby.jp/images/item/gsicreos/{name}.jpg'
+      onlyCodes: [GX201, GX202, GX203, GX204, GX205, GX206, GX207, GX208, GX209, GX210, GX211, GX212, GX213, GX214, GX215, GX216, GX217]
+      region: { x0: 0.22, y0: 0.34, x1: 0.78, y1: 0.76 }
+      spellings:
+        Metal Black: '4973028033328'
+        Metal Red: '4973028033335'
+        Metal Yellow: '4973028033342'
+        Metal Blue: '4973028033359'
+        Metal Green: '4973028033366'
+        Metal Purple: '4973028033373'
+        Metal Violet: '4973028033380'
+        Rough Silver: '4973028033397'
+        Red Gold: '4973028033403'
+        Blue Gold: '4973028033410'
+        Metal Yellow Green: '4973028033953'
+        Metal Peach: '4973028033960'
+        White Silver: '4973028033984'
+        Ice Silver: '4973028033991'
+        Metal Bloody Red: '4973028420005'
+        Metal Dark Blue: '4973028420012'
+        Rough Gold: '4973028420029'
 p3:
   # FOUR charts across TWO ranges that must never be confused, so every one is set-scoped: the
   # relaunched `P3 Paints` and the original `Privateer Press Formula P3*`. A chart that spilled
@@ -2668,10 +2724,13 @@ revell:
         region: { x0: 0.45, y0: 0.40, x1: 0.55, y1: 0.55 } }
     - { id: cloud-silk, type: item-image, set: Spray Color - Silk, rejectBackdrop: false,
         region: { x0: 0.45, y0: 0.40, x1: 0.55, y1: 0.55 } }
-    # Paints that only the boxes with a kit hold, named as those of the ranges are.
+    - { id: colour-list, type: stated, source: revell-boxes }
+    # Paints that only the boxes with a kit hold, named as those of the ranges are. The safety sheet of the primer 39804 calls it
+    # "weiß matt", so it takes the white of the other primer.
     - id: same-colour
       type: same-colour
       colours:
+        '39804': '39622'
         Aluminium|Model Color: '36199'
         White|Model Color: '36105'
         Lufthansa Yellow|Model Color: '36310'
@@ -4436,6 +4495,7 @@ reaper:
         '26178': '9206'
         '26181': '9207'
         '29815': '9472'
+        '26186': '9104'
         '9615': '29846'
         Mustard Yellow|Master Series Paints Core Colors: '29807'
     # Reaper's squares of the CAV colours, as a shop shows them.
@@ -4448,6 +4508,65 @@ reaper:
         Gunmetal: https://cdn.shopify.com/s/files/1/2796/5038/files/73411.jpg?v=1773152331
         Warmaster Bronze: https://cdn.shopify.com/s/files/1/2796/5038/files/73413.jpg?v=1773152584
       region: { x0: 0.05, y0: 0.04, x1: 0.2, y1: 0.12 }
+    # Reaper's newest triads, by the paint in the bottle between lid and label, as Fantization shows them.
+    - { id: triad-beachcomber, type: item-image, set: Master Series Paints Core Colors, onlyCodes: [Beachcomber], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.fantization.com/images/products/detail/9821.jpg', region: { x0: 0.16, y0: 0.51, x1: 0.3, y1: 0.535 } }
+    - { id: triad-tanning-lotion, type: item-image, set: Master Series Paints Core Colors, onlyCodes: [Tanning Lotion], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.fantization.com/images/products/detail/9821.jpg', region: { x0: 0.41, y0: 0.512, x1: 0.55, y1: 0.537 } }
+    - { id: triad-third-degree, type: item-image, set: Master Series Paints Core Colors, onlyCodes: [Third Degree], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.fantization.com/images/products/detail/9821.jpg', region: { x0: 0.66, y0: 0.525, x1: 0.8, y1: 0.55 } }
+    - { id: triad-olympus-blue, type: item-image, set: Master Series Paints Core Colors, onlyCodes: [Olympus Blue], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.fantization.com/images/products/detail/9822.jpg', region: { x0: 0.15, y0: 0.475, x1: 0.3, y1: 0.503 } }
+    - { id: triad-golden-fleece, type: item-image, set: Master Series Paints Core Colors, onlyCodes: [Golden Fleece], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.fantization.com/images/products/detail/9822.jpg', region: { x0: 0.4, y0: 0.475, x1: 0.55, y1: 0.498 } }
+    - { id: triad-cavern-shadow, type: item-image, set: Master Series Paints Core Colors, onlyCodes: [Cavern Shadow], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.fantization.com/images/products/detail/9827.jpg', region: { x0: 0.14, y0: 0.468, x1: 0.3, y1: 0.497 } }
+    - { id: triad-violet-fungus, type: item-image, set: Master Series Paints Core Colors, onlyCodes: [Violet Fungus], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.fantization.com/images/products/detail/9827.jpg', region: { x0: 0.42, y0: 0.472, x1: 0.55, y1: 0.498 } }
+    - { id: triad-darkreach-glow, type: item-image, set: Master Series Paints Core Colors, onlyCodes: [Darkreach Glow], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.fantization.com/images/products/detail/9827.jpg', region: { x0: 0.67, y0: 0.475, x1: 0.8, y1: 0.5 } }
+    - { id: triad-ketchup-red, type: item-image, set: Master Series Paints Core Colors, onlyCodes: [Ketchup Red], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.fantization.com/images/products/detail/9828.jpg', region: { x0: 0.15, y0: 0.465, x1: 0.3, y1: 0.5 } }
+    - { id: triad-creamy-mayo, type: item-image, set: Master Series Paints Core Colors, onlyCodes: [Creamy Mayo], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.fantization.com/images/products/detail/9828.jpg', region: { x0: 0.42, y0: 0.465, x1: 0.55, y1: 0.495 } }
+    - { id: triad-heartbreaker-purple, type: item-image, set: Master Series Paints Core Colors, onlyCodes: [Heartbreaker Purple], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.fantization.com/images/products/detail/9817.jpg', region: { x0: 0.43, y0: 0.508, x1: 0.53, y1: 0.522 } }
+    - { id: triad-candy-white, type: item-image, set: Master Series Paints Core Colors, onlyCodes: [Candy White], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.fantization.com/images/products/detail/9818.jpg', region: { x0: 0.27, y0: 0.507, x1: 0.36, y1: 0.528 } }
+    # The box of the dragon colours (09917) prints a disc for each, with its name and the number it had at first.
+    - id: box-09917
+      type: grid-image
+      url: https://flipsidegaming.com/cdn/shop/files/09917_w_1_2.jpg?v=1755921597
+      set: Master Series Paints Core Colors
+      grid: { cellWidth: 56, cellHeight: 56 }
+      places:
+        '29170': { x: 173, y: 107 }
+        '29171': { x: 298, y: 168 }
+        '29172': { x: 360, y: 168 }
+        '29173': { x: 421, y: 168 }
+        '29174': { x: 485, y: 168 }
+      sample: { x0: 0.32, y0: 0.84, x1: 0.68, y1: 0.93 }
+    # Painted and scanned by a hobbyist, who says that the scan is not corrected.
+    - { id: painted-26141, type: item-image, onlyCodes: ['26141'], isEstimate: true, urlTemplate: 'https://birdwithabrush.com/wp-content/uploads/2026/04/rmsr-green-white-black.jpg', region: { x0: 0.735, y0: 0.66, x1: 0.8, y1: 0.715 } }
+    # Reaper's own discs and squares, each with number and name, as Mighty Lancer Games shows them.
+    - id: discs-elsewhere
+      type: item-image
+      set: Master Series Paints Core Colors
+      onlyCodes: ['9610', '9611', '9612', '9616', '29221']
+      rejectBackdrop: false
+      urlTemplate: '{name}'
+      spellings:
+        Graham Cracker: https://cdn.shopify.com/s/files/1/1138/0520/files/1_17ca741b-82ae-4b0f-a20f-495145d31bdf.png?v=1706015962
+        Toasted Marshmallow: https://cdn.shopify.com/s/files/1/1138/0520/files/1_1cc8ee2b-e28e-4d61-8a94-d447d496fa59.png?v=1706016366
+        Chocolate Bar: https://cdn.shopify.com/s/files/1/1138/0520/files/1_8e7a50fa-f789-4902-b94e-b25a8a3dbd8b.png?v=1706016500
+        Dreidel Blue: https://cdn.shopify.com/s/files/1/1138/0520/files/1_84784fbb-69aa-47f0-b2e3-7cdee8f0895b.png?v=1706017126
+        Tinted Black Gloss: https://cdn.shopify.com/s/files/1/1138/0520/files/Tinted_Black_Gloss_29221.png?v=1743783903
+      region: { x0: 0.35, y0: 0.8, x1: 0.6, y1: 0.85 }
+    - id: squares-elsewhere
+      type: item-image
+      set: Master Series Paints Core Colors
+      onlyCodes: ['29107', '29176']
+      urlTemplate: '{name}'
+      spellings:
+        Gutter Grime: https://cdn.shopify.com/s/files/1/1138/0520/products/29107.jpg?v=1624462885
+        Rudolph Red: https://cdn.shopify.com/s/files/1/1138/0520/products/MSPRudolphRed.jpg?v=1677508954
+      region: { x0: 0.05, y0: 0.05, x1: 0.95, y1: 0.17 }
+    - { id: strip-09806-red, type: item-image, onlyCodes: ['9613'], urlTemplate: 'https://cdn.shopify.com/s/files/1/1138/0520/products/1_8d05d20f-1003-4eab-8e12-247581e94a46.png?v=1639664206', region: { x0: 0.02, y0: 0.03, x1: 0.25, y1: 0.1 } }
+    - { id: strip-09806-gold, type: item-image, onlyCodes: ['9614'], urlTemplate: 'https://cdn.shopify.com/s/files/1/1138/0520/products/1_8d05d20f-1003-4eab-8e12-247581e94a46.png?v=1639664206', region: { x0: 0.01, y0: 0.36, x1: 0.1, y1: 0.64 } }
+    # Paints of ReaperCon, by the paint in the bottle between lid and label, or at its bottom.
+    - { id: bottle-29225, type: item-image, onlyCodes: ['29225'], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/1138/0520/files/ReaperCon_2024_Hall_of_Fame_Triad_09887.png?v=1743781435', region: { x0: 0.25, y0: 0.493, x1: 0.38, y1: 0.508 } }
+    - { id: bottle-29227, type: item-image, onlyCodes: ['29227'], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/1138/0520/files/ReaperCon_2024_Hall_of_Fame_Triad_09887.png?v=1743781435', region: { x0: 0.44, y0: 0.493, x1: 0.56, y1: 0.508 } }
+    - { id: bottle-29242, type: item-image, onlyCodes: ['29242'], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/1138/0520/files/1_e74d8ec6-aeb4-4ac7-8a3c-89799e005fa5.png?v=1793964843', region: { x0: 0.45, y0: 0.84, x1: 0.56, y1: 0.865 } }
+    - { id: bottle-29244, type: item-image, onlyCodes: ['29244'], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/1138/0520/files/1_a25d2b1f-e810-45b5-8643-a9bd38072926.png?v=1793965401', region: { x0: 0.5, y0: 0.505, x1: 0.55, y1: 0.52 } }
+    - { id: bottle-29245, type: item-image, onlyCodes: ['29245'], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/1138/0520/files/1_d1607ea5-081e-4123-8d24-e1652a38dc95.png?v=1793989779', region: { x0: 0.42, y0: 0.48, x1: 0.46, y1: 0.505 } }
 warcolours:
   # The shop draws a circle in the colour of each paint. For most ranges that is a measured colour; for the Nostalgia range
   # it is often just the colour of that name (orangered), so those come from the charts that the maker sells them by. The
@@ -7972,6 +8091,10 @@ testors:
         Green Copper: https://www.rustoleum.com/-/media/FB805C4D980043E8B01030E46DB3F283.png
       region: { x0: 0.4, y0: 0.1, x1: 0.46, y1: 0.21 }
     - { id: label-turquoise-waters, type: item-image, onlyCodes: ['352455'], isEstimate: true, urlTemplate: 'https://www.rustoleum.com/-/media/43993546475C4248919544774232A5AE.png', region: { x0: 0.4, y0: 0.42, x1: 0.46, y1: 0.49 } }
+    # The three blots on the box of the glow set: a pink, an orange and a green one, in the order of the bottles above them.
+    - { id: glow-rockstar, type: item-image, set: Craft Paint, onlyCodes: [Rockstar], isEstimate: true, urlTemplate: 'https://www.rustoleum.com/-/media/98866C0D40CE45C9A0E160FA620E1515.png', region: { x0: 0.32, y0: 0.83, x1: 0.38, y1: 0.87 } }
+    - { id: glow-toucan, type: item-image, set: Craft Paint, onlyCodes: [Toucan], isEstimate: true, urlTemplate: 'https://www.rustoleum.com/-/media/98866C0D40CE45C9A0E160FA620E1515.png', region: { x0: 0.47, y0: 0.83, x1: 0.53, y1: 0.87 } }
+    - { id: glow-alien-green, type: item-image, set: Craft Paint, onlyCodes: [Alien Green], isEstimate: true, urlTemplate: 'https://www.rustoleum.com/-/media/98866C0D40CE45C9A0E160FA620E1515.png', region: { x0: 0.62, y0: 0.83, x1: 0.68, y1: 0.87 } }
 floquil:
   charts:
     - id: chart-2003

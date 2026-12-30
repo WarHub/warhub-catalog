@@ -740,6 +740,10 @@ mr-hobby:
   Wet Clear|Mr Weathering Paste:
     colourless: true
 
+  # Upstream has H367, a number that Mr. Hobby does not use. Shops sell H467 under this name, next to H466 Purple Red (2026-12-30).
+  Carmine Red|Aqueous Hobby Color:
+    productCode: H467
+
   # Upstream's first row in each range has no name, and every name below stands one row too high: `MS White` had the code, colour and barcode of
   # MS Blue. The maker's lists and the shop's titles give the right order. The record keeps its id and name and gets the rest of that name.
   # `RX-78 Yellow`, left over at the end of the sprays, is the jar UG21.
@@ -1172,10 +1176,13 @@ scale75:
   # codes and barcodes: https://www.coloursofwarriors.com/en/scale-75-paints/ (read 2026-12-23).
   Primer Surface White|Primers:
     productCode: PR-001
+    isDiscontinued: true
   Primer Surface Black|Primers:
     productCode: PR-002
+    isDiscontinued: true
   Primer Surface Gray|Primers:
     productCode: PR-003
+    isDiscontinued: true
 
   # The colours of the seven under `retract:` that upstream misspells. The shop, from which these records come, gives none.
   Arctic Blue|Artist Range:
