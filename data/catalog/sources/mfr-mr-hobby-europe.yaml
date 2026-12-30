@@ -1,0 +1,46 @@
+id: mfr-mr-hobby-europe
+kind: manufacturer
+makes: [mr-hobby]
+# Feeds the PAINT catalog: `warhub paints` reads these rows. Without this line `warhub products` would
+# publish every paint a second time, as a product.
+catalog: paints
+strategy: sitemap-sd-paints
+baseUrl: https://mrhobby-europe.com
+scope:
+  # The maker's distributor in Europe. Each paint has a page with the maker's code, its barcode and its picture. The size there
+  # is not always the size that the maker prints, so `warhub paints` does not take it.
+  manufacturer: Mr Hobby
+  sitemaps:
+    - https://mrhobby-europe.com/paints-sitemap.xml
+    - https://mrhobby-europe.com/gundam-sitemap.xml
+    - https://mrhobby-europe.com/finishing-materials-sitemap.xml
+    - https://mrhobby-europe.com/thinners-sitemap.xml
+  # Left out are the glues, the putties, the modelling materials and the airbrush that the markers fit into.
+  urlInclude: '/products/(?:paints|gundam(?!/gundam-marker-airbrush)|finishing-materials/(?:surfacer|top-coat|primer)|thinners)/'
+  # A paint can stand on two shelves, with the same end of its address.
+  productUrl: '/products/(?<category>.+)/(?<id>[^/]+)/$'
+  page:
+    name: '<h2 class="hl--squares hl--squares-small">(.*?)</h2>'
+    mpn: '>Code Creos:</span>\s*<span[^>]*>(.*?)</'
+    # Five pages show a rounded number, "4,97303E+12".
+    ean: '>EAN:</span>\s*<span[^>]*>\s*([0-9]{8,14})\s*</'
+    ml: '>Filling Volume:</span>\s*<span[^>]*>\s*([0-9]+) *ml'
+    imageUrl: '(?:product-single__slide">\s*<img|<img(?=[^>]* class="p-image))[^>]* src="([^"]+)"'
+politeness:
+  # Its robots.txt allows everything (read 2026-12-30).
+  rps: 0.7
+contract:
+  # 1090 pages on 2026-12-30.
+  minCount: 980
+  maxDropPct: 20
+  requiredFieldRates:
+    name: 1.0
+    sku: 0.95
+    ean: 0.95
+# Boxed sets are PRODUCTS, not paints: `warhub products` takes exactly the rows picked here.
+crossoverToProducts:
+  reason: >
+    These rows are one box or palette of several colours each, by its name and by the shelf that it stands on.
+  category: paint-set
+  anyOf:
+    - codeMatches: '^(CS|GMS|XGMS|CMS|TMS|PSMS|WY|WTS|PP|CLC)[0-9]+$|^(HS30|NS30|HEVS01)$'

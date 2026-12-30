@@ -49,11 +49,11 @@ public class SitemapPaintsTests
     public void A_shop_without_such_data_is_read_by_patterns()
     {
         var source = Shop("""
-            scope: {manufacturer: acme, currency: gbp, contents: codes, contentsCode: 'X-[0-9]', contentsOf: Set, page: {name: '<h1>(.*?)</h1>', mpn: '<i>(.*?)</i>', ml: '([0-9]+) ml', price: 'value="(.*?)"',
+            scope: {manufacturer: acme, currency: gbp, contents: codes, contentsCode: 'X-[0-9]', contentsOf: Set, page: {name: '<h1>(.*?)</h1>', mpn: '<i>(.*?)</i>', ean: '<b>(.*?)</b>', ml: '([0-9]+) ml', price: 'value="(.*?)"',
              imageUrl: 'href="(.*?)"', description: '<div>(.*?)</div>'}}
             """);
-        var row = RowOf("<h1>\n Set &amp; more</h1><i>S1</i> 17 ml <a value=\"3.10\" href=\"/1.jpg\"><div>This set holds\nX-1, X-2 &lt;b&gt;</div>", source)!;
-        Assert.Equal(("Set & more", "S1", "https://shop.test/1.jpg", new Prices(Gbp: 3.1m)), (row.Name, row.Sku, row.ImageUrl, row.Prices));
+        var row = RowOf("<h1>\n Set &amp; more</h1><i>S1</i> <b>5060843 100102</b> 17 ml <a value=\"3.10\" href=\"/1.jpg\"><div>This set holds\nX-1, X-2 &lt;b&gt;</div>", source)!;
+        Assert.Equal(("Set & more", "S1", "5060843100102", "https://shop.test/1.jpg", new Prices(Gbp: 3.1m)), (row.Name, row.Sku, row.Ean, row.ImageUrl, row.Prices));
         Assert.Equal("""{"category":"paint","categorySlug":"inks","contentCodes":["X-1","X-2"],"ml":17}""", JsonSerializer.Serialize(row.Hints, Json.Strict));
     }
 

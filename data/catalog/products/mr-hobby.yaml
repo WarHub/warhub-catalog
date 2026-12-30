@@ -1,16 +1,64 @@
 manufacturer: mr-hobby
 products:
+  - id: mr-hobby/CLC101
+    name: LASCIVUS Decor Marshmallow Type
+    productCode: CLC101
+    ean: '4973028929669'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-lascivus/lascivus-decor-marshmallow-type/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/CLC-101-928x1024.jpg
+    evidence: [mfr-mr-hobby-europe:lascivus-decor-marshmallow-type]
+  - id: mr-hobby/CLC102
+    name: LASCIVUS Decor Peach Type
+    productCode: CLC102
+    ean: '4973028929676'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-lascivus/lascivus-decor-peach-type/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/CLC-102-781x1024.jpg
+    evidence: [mfr-mr-hobby-europe:lascivus-decor-peach-type]
+  - id: mr-hobby/CLC103
+    name: LASCIVUS Decor Milk Tea Type
+    productCode: CLC103
+    ean: '4973028929683'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-lascivus/lascivus-decor-milk-tea-type/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/CLC-103-848x1024.jpg
+    evidence: [mfr-mr-hobby-europe:lascivus-decor-milk-tea-type]
+  - id: mr-hobby/CLC201
+    name: LASCIVUS Decor Pearl Color
+    productCode: CLC201
+    ean: '4973028434538'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-lascivus/lascivus-decor-pearl-color/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2026/06/CLC-201.jpg
+    evidence: [mfr-mr-hobby-europe:lascivus-decor-pearl-color]
   - id: mr-hobby/CMS01
     name: Mr. Hobby Marker Metallic Set
     productCode: CMS01
     ean: '4973028929584'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
-    status: suspected-discontinued
-    basis: {status: unverified, category: stated, gameSystems: not-applicable}
-    lastListed: '2026-12-27'
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
     url: https://www.mr-hobby.com/en/record-download/catalog/23
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2025/04/CMS-01.jpg
     contents:
       - {code: CM01, name: Gold}
       - {code: CM02, name: Silver}
@@ -19,104 +67,179 @@ products:
       - {code: CM05, name: Burnt Iron}
       - {code: CM100, name: Shade Off Marker}
     contentsFrom: stated
-    evidence: [bdb-1001hobbies:826869, seed-curated:mr-hobby/cms01]
-  - id: mr-hobby/CS551
-    name: Bome Color Set
-    productCode: CS551
+    evidence: [bdb-1001hobbies:826869, mfr-mr-hobby-europe:mr-hobby-marker-metallic-set, seed-curated:mr-hobby/cms01]
+  - id: mr-hobby/CS513
+    name: Mechanical Color Set Ver. Yellow
+    productCode: CS513
+    ean: '4973028111576'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/9
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JKD447JPFGTVEXPV78Y24SQM.jpg
+    url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-set/mechanical-color-set-ver-yellow/
+    evidence: [mfr-mr-hobby-europe:mechanical-color-set-ver-yellow]
+  - id: mr-hobby/CS532
+    name: HMM Zoids Color Set
+    productCode: CS532
+    ean: '4973028111101'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-set/hmm-zoids-color-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/CS-532.jpg
+    evidence: [mfr-mr-hobby-europe:hmm-zoids-color-set]
+  - id: mr-hobby/CS551
+    name: Bome Color Set
+    productCode: CS551
+    ean: '4973028535020'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-set/flesh-color-set-for-figure/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/CS-551.jpg
     contents:
       - {code: BC01, name: Pale Orange}
       - {code: BC02, name: Carrot Orange}
       - {code: BC03, name: Milky Peach}
       - {code: BC04, name: Coral Pink}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:9]
+    evidence: [mfr-mr-hobby-europe:flesh-color-set-for-figure, mfr-mr-hobby:9]
   - id: mr-hobby/CS581
     name: 'Mr. Color Modulation Set: Olive Drab'
     productCode: CS581
     ean: '4973028111194'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
-    status: suspected-discontinued
-    basis: {status: unverified, category: stated, gameSystems: not-applicable}
-    lastListed: '2026-12-27'
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
     url: https://www.mr-hobby.com/en/record-download/catalog/30
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/CS-581.jpg
     contents:
       - {code: C38, name: Olive Drab 2}
       - {code: CMC01, name: Olive Drab Highlight 1}
       - {code: CMC02, name: Olive Drab Highlight 2}
       - {code: CMC03, name: Olive Drab Shadow}
     contentsFrom: stated
-    evidence: [bdb-1001hobbies:676272, seed-curated:mr-hobby/cs581]
+    evidence: [bdb-1001hobbies:676272, mfr-mr-hobby-europe:color-modulation-set-olive-drab-ver, seed-curated:mr-hobby/cs581]
   - id: mr-hobby/CS582
     name: 'Mr. Color Modulation Set: Dark Yellow'
     productCode: CS582
     ean: '4973028111293'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
-    status: suspected-discontinued
-    basis: {status: unverified, category: stated, gameSystems: not-applicable}
-    lastListed: '2026-12-27'
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
     url: https://www.mr-hobby.com/en/record-download/catalog/30
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/CS-582.jpg
     contents:
       - {code: C39, name: Dark Yellow}
       - {code: CMC04, name: Dark Yellow Highlight 1}
       - {code: CMC05, name: Dark Yellow Highlight 2}
       - {code: CMC06, name: Dark Yellow Shadow}
     contentsFrom: stated
-    evidence: [bdb-1001hobbies:676273, seed-curated:mr-hobby/cs582]
+    evidence: [bdb-1001hobbies:676273, mfr-mr-hobby-europe:color-modulation-set-dark-yellow-ver, seed-curated:mr-hobby/cs582]
   - id: mr-hobby/CS583
     name: 'Mr. Color Modulation Set: German Gray'
     productCode: CS583
     ean: '4973028111309'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
-    status: suspected-discontinued
-    basis: {status: unverified, category: stated, gameSystems: not-applicable}
-    lastListed: '2026-12-27'
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
     url: https://www.mr-hobby.com/en/record-download/catalog/30
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/CS-583.jpg
     contents:
       - {code: C40, name: German Gray}
       - {code: CMC07, name: German Gray Highlight 1}
       - {code: CMC08, name: German Gray Highlight 2}
       - {code: CMC09, name: German Gray Shadow}
     contentsFrom: stated
-    evidence: [bdb-1001hobbies:676274, seed-curated:mr-hobby/cs583]
+    evidence: [bdb-1001hobbies:676274, mfr-mr-hobby-europe:color-modulation-set-german-grey-ver, seed-curated:mr-hobby/cs583]
   - id: mr-hobby/CS584
     name: 'Mr. Color Modulation Set: Russian Green'
     productCode: CS584
+    ean: '4973028631142'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
-    status: suspected-discontinued
-    basis: {status: unverified, category: stated, gameSystems: not-applicable}
-    lastListed: '2026-12-27'
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
     url: https://www.mr-hobby.com/en/record-download/catalog/30
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/CS-584.jpg
     contents:
       - {code: CMC10, name: Russian Green}
       - {code: CMC11, name: Russian Green Highlight 1}
       - {code: CMC12, name: Russian Green Highlight 2}
       - {code: CMC13, name: Russian Green Shadow}
     contentsFrom: stated
-    evidence: [seed-curated:mr-hobby/cs584]
-  - id: mr-hobby/GMS105
-    name: Gundam Marker Basic Set
-    productCode: GMS105
-    ean: '4973028505627'
-    eanConfidence: provisional
+    evidence: [mfr-mr-hobby-europe:color-modulation-set-russian-green-ver, seed-curated:mr-hobby/cs584]
+  - id: mr-hobby/CS669
+    name: Ace Combat UNF Ridgebacks Squadron Colors
+    productCode: CS669
+    ean: '4973028111132'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/71
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMEGMC5W55VS2456Q4SRK4WG.jpg
+    url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-set/ace-combat-unf-ridgebacks-squadron-colors/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/CS-669.jpg
+    evidence: [mfr-mr-hobby-europe:ace-combat-unf-ridgebacks-squadron-colors]
+  - id: mr-hobby/CS883
+    name: Gamillas Color Set 1
+    productCode: CS883
+    ean: '4973028420494'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-set/gamillas-color-set-1/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/CS-883.jpg
+    evidence: [mfr-mr-hobby-europe:gamillas-color-set-1]
+  - id: mr-hobby/CS886
+    name: Gamillas Darold Color Set
+    productCode: CS886
+    ean: '4973028420784'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-set/gamillas-darold-color-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/CS-886-1024x532.jpg
+    evidence: [mfr-mr-hobby-europe:gamillas-darold-color-set]
+  - id: mr-hobby/CS889
+    name: Domelaze The 3rd Color Set
+    productCode: CS889
+    ean: '4973028111033'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-set/domelaze-the-3rd-color-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/CS-889.jpg
+    evidence: [mfr-mr-hobby-europe:domelaze-the-3rd-color-set]
+  - id: mr-hobby/GMS105
+    name: Gundam Marker Basic Set
+    productCode: GMS105
+    ean: '4973028505627'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/gundam/gundam-marker-set/gundam-marker-basic-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AMS-105.jpg
     contents:
       - {code: GM06, name: Gundam Blue}
       - {code: GM07, name: Gundam Red}
@@ -125,16 +248,18 @@ products:
       - {code: GM21, name: Gray (Brush Type)}
       - {code: GM22, name: Gundam Gun Metallic}
     contentsFrom: stated
-    evidence: [bdb-1001hobbies:654631, mfr-mr-hobby:71]
+    evidence: [bdb-1001hobbies:654631, mfr-mr-hobby-europe:gundam-marker-basic-set, mfr-mr-hobby:71]
   - id: mr-hobby/GMS108
     name: Gundam Marker Zeon Marker Set
     productCode: GMS108
+    ean: '4973028505634'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/72
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMEHATM08TDH9GJ6W1NB850G.jpg
+    url: https://mrhobby-europe.com/products/gundam/gundam-marker-set/gundam-zeon-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AMS-108.jpg
     contents:
       - {code: GM34, name: Char Pink}
       - {code: GM35, name: Char Red}
@@ -143,16 +268,18 @@ products:
       - {code: GM38, name: Phantom Grey}
       - {code: GM39, name: Zeon Grey}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:72]
+    evidence: [mfr-mr-hobby-europe:gundam-zeon-set, mfr-mr-hobby:72]
   - id: mr-hobby/GMS109
     name: Gundam Marker Gundam Seed Basic Set
     productCode: GMS109
+    ean: '4973028505641'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/73
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMEHCR2PRR3TYB985XYT497Z.jpg
+    url: https://mrhobby-europe.com/products/gundam/gundam-marker-set/gundam-seed-basic-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AMS-109.jpg
     contents:
       - {code: GM40, name: Seed Red}
       - {code: GM41, name: Seed Yellow}
@@ -161,16 +288,18 @@ products:
       - {code: GM44, name: Seed Grey}
       - {code: GM45, name: Seed Dark Blue}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:73]
+    evidence: [mfr-mr-hobby-europe:gundam-seed-basic-set, mfr-mr-hobby:73]
   - id: mr-hobby/GMS110
     name: Gundam Marker Fine Edge Set 1
     productCode: GMS110
+    ean: '4973028505603'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/74
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JHQ8F2X6H4B7NY7Z4472Z5MV.jpg
+    url: https://mrhobby-europe.com/products/gundam/gundam-marker-set/gundam-fine-edge-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AMS-110.jpg
     contents:
       - {code: GM46, name: Gundam Red (Fine Edge)}
       - {code: GM47, name: Gundam Yellow (Fine Edge)}
@@ -179,16 +308,18 @@ products:
       - {code: GM50, name: Gundam Fluorescent Pink (Fine Edge)}
       - {code: GM51, name: Gundam Metallic Green (Fine Edge)}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:74]
+    evidence: [mfr-mr-hobby-europe:gundam-fine-edge-set, mfr-mr-hobby:74]
   - id: mr-hobby/GMS112
     name: Real Touch Marker Set 1
     productCode: GMS112
+    ean: '4973028507034'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/75
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMEHHN79TTK48AJXE2JTZ3T9.jpg
+    url: https://mrhobby-europe.com/products/gundam/gundam-marker-set/gundam-real-touch-marker-set-1/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AMS-112.jpg
     contents:
       - {code: GM401, name: Real Touch Gray 1}
       - {code: GM402, name: Real Touch Gray 2}
@@ -197,16 +328,18 @@ products:
       - {code: GM405, name: Real Touch Orange 1}
       - {code: GM400, name: Shade Off Marker}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:75]
+    evidence: [mfr-mr-hobby-europe:gundam-real-touch-marker-set-1, mfr-mr-hobby:75]
   - id: mr-hobby/GMS113
     name: Real Touch Marker Set 2
     productCode: GMS113
+    ean: '4973028507041'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/76
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMEHKTYXN76TK9PWTF3BZ963.jpg
+    url: https://mrhobby-europe.com/products/gundam/gundam-marker-set/gundam-real-touch-market-set-2/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AMS-113.jpg
     contents:
       - {code: GM406, name: Real Touch Gray 3}
       - {code: GM407, name: Real Touch Brown 1}
@@ -215,16 +348,18 @@ products:
       - {code: GM410, name: Real Touch Pink 1}
       - {code: GM400, name: Shade Off Marker}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:76]
+    evidence: [mfr-mr-hobby-europe:gundam-real-touch-market-set-2, mfr-mr-hobby:76]
   - id: mr-hobby/GMS121
     name: Gundam Metallic Marker Set
     productCode: GMS121
+    ean: '4973028505658'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/77
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMEHN8YZSWSHWJF5ZQEVJDQ5.jpg
+    url: https://mrhobby-europe.com/products/gundam/gundam-marker-set/gundam-metallic-marker-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AMS-121.jpg
     contents:
       - {code: GM151, name: Metallic Gold}
       - {code: GM152, name: Metallic Silver}
@@ -233,16 +368,18 @@ products:
       - {code: GM155, name: Metallic Red}
       - {code: GM20, name: Black (Brush Type)}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:77]
+    evidence: [mfr-mr-hobby-europe:gundam-metallic-marker-set, mfr-mr-hobby:77]
   - id: mr-hobby/GMS122
     name: Gundam Pouring Inking Pen Set
     productCode: GMS122
+    ean: '4973028505665'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/78
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JKZ604VBBRXQGTFVCE8VEMBE.jpg
+    url: https://mrhobby-europe.com/products/gundam/gundam-marker-set/gundam-pouring-inking-pen-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AMS-122.jpg
     contents:
       - {code: GM302, name: Gray (Pour Type)}
       - {code: GM303, name: Brown (Pour Type)}
@@ -251,16 +388,18 @@ products:
       - {code: GM313, name: Olive (Pour Type)}
       - {code: GM300, name: Erasure Marker}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:78]
+    evidence: [mfr-mr-hobby-europe:gundam-pouring-inking-pen-set, mfr-mr-hobby:78]
   - id: mr-hobby/GMS124
     name: Gundam Marker Advanced Set
     productCode: GMS124
+    ean: '4973028505672'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/79
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMEEMQDS7NMFS1B81VXBX3PB.jpg
+    url: https://mrhobby-europe.com/products/gundam/gundam-marker-set/gundam-marker-advanced-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AMS-124.jpg
     contents:
       - {code: GM166, name: Gundam New White}
       - {code: GM167, name: Gundam Red Gold}
@@ -269,16 +408,18 @@ products:
       - {code: GM170, name: Titans Blue}
       - {code: GM171, name: Char Pink 2}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:79]
+    evidence: [mfr-mr-hobby-europe:gundam-marker-advanced-set, mfr-mr-hobby:79]
   - id: mr-hobby/GMS125
     name: Gundam Metallic Marker Set 2
     productCode: GMS125
+    ean: '4973028736984'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/80
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMEEQKHWBFBRGA6GQH5QGND1.jpg
+    url: https://mrhobby-europe.com/products/gundam/gundam-marker-set/gundam-metallic-marker-set-2/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AMS-125.jpg
     contents:
       - {code: GM172, name: Metallic Black}
       - {code: GM173, name: Metallic Dark Blue}
@@ -287,16 +428,18 @@ products:
       - {code: GM176, name: Metallic Pink}
       - {code: GM177, name: Shine Silver}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:80]
+    evidence: [mfr-mr-hobby-europe:gundam-metallic-marker-set-2, mfr-mr-hobby:80]
   - id: mr-hobby/GMS126
     name: Gundam Marker Fine Edge Set 2
     productCode: GMS126
+    ean: '4973028505498'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/81
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JKYZTDNK4JYE5HQQK7SJPZ24.jpg
+    url: https://mrhobby-europe.com/products/gundam/gundam-marker-set/gundam-marker-fine-edge-set-2/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AMS-126.jpg
     contents:
       - {code: GM178, name: Gundam Gold (Fine Edge)}
       - {code: GM179, name: Shine Silver (Fine Edge)}
@@ -305,16 +448,18 @@ products:
       - {code: GM182, name: Cosmo Metallic Blue (Fine Edge)}
       - {code: GM183, name: Gundam Mecha Grey (Fine Edge)}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:81]
+    evidence: [mfr-mr-hobby-europe:gundam-marker-fine-edge-set-2, mfr-mr-hobby:81]
   - id: mr-hobby/GMS127
     name: Gundam Marker MSV Set
     productCode: GMS127
+    ean: '4973028506600'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/82
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JKYZFKWWEJEYSMMQB1EKT72H.jpg
+    url: https://mrhobby-europe.com/products/gundam/gundam-marker-set/gundam-marker-msv-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AMS-127.jpg
     contents:
       - {code: GM185, name: MSV Dark Yellow}
       - {code: GM186, name: MSV Red Brown}
@@ -323,18 +468,31 @@ products:
       - {code: GM189, name: MSV Brown Green}
       - {code: GM190, name: MSV Dark Grey}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:82]
-  - id: mr-hobby/HS30
-    name: Aqueous Hobby Color Starter Set
-    productCode: HS30
-    ean: '4973028739572'
-    eanConfidence: provisional
+    evidence: [mfr-mr-hobby-europe:gundam-marker-msv-set, mfr-mr-hobby:82]
+  - id: mr-hobby/HEVS01
+    name: Aqueous Evangelion Color Evangelion Unit-01 Set
+    productCode: HEVS01
+    ean: '4973028930054'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/40
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JKD3CYVHD6P1JQQCVYXS88YH.jpg
+    url: https://mrhobby-europe.com/products/paints/collaboration-paints/aqueous-evangelion-color/aqueous-evangelion-color-evangelion-unit-01-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2026/07/HEVS-01-1024x740.jpg
+    evidence: [mfr-mr-hobby-europe:aqueous-evangelion-color-evangelion-unit-01-set]
+  - id: mr-hobby/HS30
+    name: Aqueous Hobby Color Starter Set
+    productCode: HS30
+    ean: '4973028929485'
+    eanConfidence: confirmed
+    additionalEans: ['4973028739572']
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/aqueous-hobby-color/aqueous-hobby-color-set/aqueous-hobby-color-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2026/07/HS-30_01.jpg
     contents:
       - {code: H1, name: White}
       - {code: H2, name: Black}
@@ -345,16 +503,18 @@ products:
       - {code: H8, name: Silver}
       - {code: H9, name: Gold}
     contentsFrom: stated
-    evidence: [bdb-1001hobbies:676039, mfr-mr-hobby:40]
+    evidence: [bdb-1001hobbies:676039, mfr-mr-hobby-europe:aqueous-hobby-color-set, mfr-mr-hobby:40]
   - id: mr-hobby/NS30
     name: Acrysion Starter Set
     productCode: NS30
+    ean: '4973028929492'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/112
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JKD4065ZR2V8R1CG0ZD5NNBD.jpg
+    url: https://mrhobby-europe.com/products/paints/acrysion-color/acrysion-color-set/acrysion-color-starter-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/NS-30-1024x765.jpg
     contents:
       - {code: N1, name: White}
       - {code: N2, name: Black}
@@ -363,48 +523,112 @@ products:
       - {code: N5, name: Blue}
       - {code: N6, name: Green}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:112]
-  - id: mr-hobby/PSMS01
-    name: Plannosaurus Marker Tyrannosaurus Set
-    productCode: PSMS01
+    evidence: [mfr-mr-hobby-europe:acrysion-color-starter-set, mfr-mr-hobby:112]
+  - id: mr-hobby/PP101
+    name: Weathering Pastel Set 1
+    productCode: PP101
+    ean: '4973028135152'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/95
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMEJA79Z2AC7V6FD6YQYW95T.jpg
+    url: https://mrhobby-europe.com/products/paints/weathering-color/weathering-pastel-set/weathering-pastel-set-1/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/PP-101-583x1024.jpg
+    evidence: [mfr-mr-hobby-europe:weathering-pastel-set-1]
+  - id: mr-hobby/PP102
+    name: Weathering Pastel Set 2
+    productCode: PP102
+    ean: '4973028135954'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/weathering-color/weathering-pastel-set/weathering-pastel-set-2/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/PP-102.jpg
+    evidence: [mfr-mr-hobby-europe:weathering-pastel-set-2]
+  - id: mr-hobby/PP201
+    name: Mr. Weathering Liner RUST Color Set
+    productCode: PP201
+    ean: '4973028420555'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/weathering-color/weathering-liner/mr-weathering-liner-rust-color-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/PP-201.jpg
+    evidence: [mfr-mr-hobby-europe:mr-weathering-liner-rust-color-set]
+  - id: mr-hobby/PP202
+    name: Mr. Weathering Liner MUD Color Set
+    productCode: PP202
+    ean: '4973028420562'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/weathering-color/weathering-liner/mr-weathering-liner-mud-color-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/PP-202.jpg
+    evidence: [mfr-mr-hobby-europe:mr-weathering-liner-mud-color-set]
+  - id: mr-hobby/PP203
+    name: Mr. Weathering Liner SNOW Color Set
+    productCode: PP203
+    ean: '4973028420579'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/weathering-color/weathering-liner/mr-weathering-liner-snow-color-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/PP-203.jpg
+    evidence: [mfr-mr-hobby-europe:mr-weathering-liner-snow-color-set]
+  - id: mr-hobby/PSMS01
+    name: Plannosaurus Marker Tyrannosaurus Set
+    productCode: PSMS01
+    ean: '4973028928785'
+    eanConfidence: confirmed
+    category: paint-set
+    packaging: set
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
+    url: https://mrhobby-europe.com/products/paints/collaboration-paints/plannosaurus/plannosaurus-marker-tyrannosaurus-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2025/04/PSMS-01.jpg
     contents:
       - {code: PSM01, name: Plannosaurus Black}
       - {code: PSM02, name: Plannosaurus Green}
       - {code: PSM03, name: Plannosaurus Red}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:95]
+    evidence: [mfr-mr-hobby-europe:plannosaurus-marker-tyrannosaurus-set, mfr-mr-hobby:95]
   - id: mr-hobby/PSMS02
     name: Plannosaurus Marker Triceratops / Stegosaurus Set
     productCode: PSMS02
+    ean: '4973028928792'
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/96
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMEJC3PPEFW9BB569TCQ0AT2.jpg
+    url: https://mrhobby-europe.com/products/paints/collaboration-paints/plannosaurus/plannosaurus-marker-triceratops-stegosaurus-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2025/04/PSMS-02.jpg
     contents:
       - {code: PSM04, name: Plannosaurus Brown}
       - {code: PSM05, name: Plannosaurus Yellow}
       - {code: PSM06, name: Plannosaurus Blue}
     contentsFrom: stated
-    evidence: [mfr-mr-hobby:96]
+    evidence: [mfr-mr-hobby-europe:plannosaurus-marker-triceratops-stegosaurus-set, mfr-mr-hobby:96]
   - id: mr-hobby/TMS01
     name: 30 Minutes Missions Marker Set for Weapons and Frame
     productCode: TMS01
     ean: '4973028507720'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/119
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMEJE0TCHCHEP8NSW87A9S56.jpg
+    url: https://mrhobby-europe.com/products/paints/collaboration-paints/30-minutes-missions/30-minutes-missions-marker-for-weapons-and-frame/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2025/06/TMS-01.jpg
     contents:
       - {code: TM01, name: 30MM Frame Gray}
       - {code: TM02, name: 30MM Gold (Ultra Fine Tip)}
@@ -413,18 +637,21 @@ products:
       - {code: TM05, name: 30MM Metallic Green (Ultra Fine Tip)}
       - {code: TM06, name: 30MM Black}
     contentsFrom: stated
-    evidence: [bdb-super-hobby:/products/TMS01-30-Minutes-Missions-Weapons-Frame-Marker-Set.html, mfr-mr-hobby:119]
+    evidence:
+      - bdb-super-hobby:/products/TMS01-30-Minutes-Missions-Weapons-Frame-Marker-Set.html
+      - mfr-mr-hobby-europe:30-minutes-missions-marker-for-weapons-and-frame
+      - mfr-mr-hobby:119
   - id: mr-hobby/TMS02
     name: 30 Minutes Missions Marker Basic Set
     productCode: TMS02
     ean: '4973028507737'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/120
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMEJFF44PW2QEC1VJJB0DGAP.png
+    url: https://mrhobby-europe.com/products/paints/collaboration-paints/30-minutes-missions/30-minutes-missions-marker-basic-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2025/06/TMS-02-688x1024.jpg
     contents:
       - {code: TM07, name: 30MM White}
       - {code: TM08, name: 30MM Blue Purple}
@@ -433,18 +660,21 @@ products:
       - {code: TM11, name: 30MM Dark Grey}
       - {code: TM12, name: 30MM Pouring Pen}
     contentsFrom: stated
-    evidence: [bdb-super-hobby:/products/TMS02-30-Minutes-Missions-Marker-Basic-Set.html, mfr-mr-hobby:120]
+    evidence:
+      - bdb-super-hobby:/products/TMS02-30-Minutes-Missions-Marker-Basic-Set.html
+      - mfr-mr-hobby-europe:30-minutes-missions-marker-basic-set
+      - mfr-mr-hobby:120
   - id: mr-hobby/WTS01
     name: Water-Based Weathering Paint Gouache 6 Color Set
     productCode: WTS01
     ean: '4973028506679'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/106
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMECW4GEDWW3WX11AGX35F26.jpg
+    url: https://mrhobby-europe.com/products/paints/weathering-color/weathering-gouache-set/water-based-weathering-paint-gouache-6-color-set/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/WTS-01.jpg
     contents:
       - {code: WT01, name: White}
       - {code: WT02, name: Black}
@@ -453,110 +683,113 @@ products:
       - {code: WT05, name: Light Dust}
       - {code: WT06, name: Burnt Umber}
     contentsFrom: stated
-    evidence: [bdb-1001hobbies:796504, mfr-mr-hobby:106]
+    evidence: [bdb-1001hobbies:796504, mfr-mr-hobby-europe:water-based-weathering-paint-gouache-6-color-set, mfr-mr-hobby:106]
   - id: mr-hobby/WY01
     name: 'Yakumo Color Set A: WWII Western Front'
     productCode: WY01
     ean: '4973028737288'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/108
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMECDT075857207GF4V4NXAX.jpg
+    url: https://mrhobby-europe.com/products/paints/weathering-color/yakumo-set/yakumo-color-set-a-wwii-western-front/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2025/01/WY-01-1024x850.jpg
     contents:
       - {code: MIG01, name: Dark Wash}
       - {code: MIG02, name: Dark Streaking Grime}
       - {code: MIG03, name: Dry Mud}
       - {code: MIG04, name: Europe Dust}
     contentsFrom: stated
-    evidence: [bdb-1001hobbies:844283, mfr-mr-hobby:108]
+    evidence: [bdb-1001hobbies:844283, mfr-mr-hobby-europe:yakumo-color-set-a-wwii-western-front, mfr-mr-hobby:108]
   - id: mr-hobby/WY02
     name: 'Yakumo Color Set B: WWII Eastern Front'
     productCode: WY02
     ean: '4973028737295'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/2508
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMECJPH2S4P2PV950RG8T3PT.jpg
+    url: https://mrhobby-europe.com/products/paints/weathering-color/yakumo-set/yakumo-color-set-b-wwii-eastern-front/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2025/01/WY-02-1024x850.jpg
     contents:
       - {code: MIG05, name: Winter Wash}
       - {code: MIG06, name: Winter Streaking Grime}
       - {code: MIG07, name: Fresh Dark Mud}
       - {code: MIG08, name: Dry Earth}
     contentsFrom: stated
-    evidence: [bdb-1001hobbies:796505, mfr-mr-hobby:2508]
+    evidence: [bdb-1001hobbies:796505, mfr-mr-hobby-europe:yakumo-color-set-b-wwii-eastern-front, mfr-mr-hobby:2508]
   - id: mr-hobby/WY03
     name: 'Yakumo Color Set C: Afrika Korps'
     productCode: WY03
     ean: '4973028737301'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
     basis: {status: maker, category: stated, gameSystems: not-applicable}
-    url: https://www.mr-hobby.com/en/products/detail/2509
-    imageUrl: https://www.mr-hobby.com/uploads/products/01JMECG5PR633V36ZNM7YHVDTG.jpg
+    url: https://mrhobby-europe.com/products/paints/weathering-color/yakumo-set/yakumo-color-set-c-wwii-afrika-korps/
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2025/01/WY-03-1024x850.jpg
     contents:
       - {code: MIG09, name: Sand Filter}
       - {code: MIG10, name: Desert Wash}
       - {code: MIG11, name: Gray Streaking Grime}
       - {code: MIG12, name: Light Dust}
     contentsFrom: stated
-    evidence: [bdb-1001hobbies:796506, mfr-mr-hobby:2509]
+    evidence: [bdb-1001hobbies:796506, mfr-mr-hobby-europe:yakumo-color-set-c-wwii-afrika-korps, mfr-mr-hobby:2509]
   - id: mr-hobby/WY04
     name: 'Yakumo Color Set D: Basics'
     productCode: WY04
     ean: '4973028737318'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
-    status: suspected-discontinued
-    basis: {status: unverified, category: stated, gameSystems: not-applicable}
-    lastListed: '2026-12-27'
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
     url: https://www.mr-hobby.com/en/record-download/catalog/30
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2025/01/WY-04-1024x852.jpg
     contents:
       - {code: MIG13, name: Fuel & Oil}
       - {code: MIG14, name: Earth & Grime}
       - {code: MIG15, name: Chipping}
       - {code: MIG16, name: Rust}
     contentsFrom: stated
-    evidence: [bdb-1001hobbies:796507, seed-curated:mr-hobby/wy04]
+    evidence: [bdb-1001hobbies:796507, mfr-mr-hobby-europe:yakumo-color-set-d-wwii-basics, seed-curated:mr-hobby/wy04]
   - id: mr-hobby/XGMS100
     name: Gundam Marker EX Plated Silver & EX Gold 2 Types Set
     productCode: XGMS100
     ean: '4973028922332'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
-    status: suspected-discontinued
-    basis: {status: unverified, category: stated, gameSystems: not-applicable}
-    lastListed: '2026-12-27'
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
     url: https://www.mr-hobby.com/en/record-download/catalog/23
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/XGMS-100.jpg
     contents:
       - {code: XGM100, name: Gundam Plated Silver}
       - {code: XGM07, name: White Gold}
       - {code: XGM08, name: Yellow Gold}
     contentsFrom: stated
-    evidence: [bdb-1001hobbies:844189, seed-curated:mr-hobby/xgms100]
+    evidence: [bdb-1001hobbies:844189, mfr-mr-hobby-europe:gundam-marker-ex-plated-silver-gold, seed-curated:mr-hobby/xgms100]
   - id: mr-hobby/XGMS200
     name: Gundam Marker EX Holographic Marker 3 Color Set
     productCode: XGMS200
     ean: '4973028502718'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
-    status: suspected-discontinued
-    basis: {status: unverified, category: stated, gameSystems: not-applicable}
-    lastListed: '2026-12-27'
+    status: current
+    basis: {status: maker, category: stated, gameSystems: not-applicable}
     url: https://www.mr-hobby.com/ja/record-download/catalog/28
+    imageUrl: https://mrhobby-europe.com/wp-content/uploads/2026/06/XGMS-200.jpg
     contents:
       - {code: XGM203, name: MEPE Holographic Yellow}
       - {code: XGM204, name: Wing of Light Holographic Blue}
       - {code: XGM205, name: Psycho-Frame Holographic Green}
     contentsFrom: stated
-    evidence: [bdb-super-hobby:/products/XGMS200-Gundam-Marker-EX-Holographic-Set.html, seed-curated:mr-hobby/xgms200]
+    evidence:
+      - bdb-super-hobby:/products/XGMS200-Gundam-Marker-EX-Holographic-Set.html
+      - mfr-mr-hobby-europe:gundam-marker-ex-set
+      - seed-curated:mr-hobby/xgms200
