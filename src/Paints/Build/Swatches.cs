@@ -9,15 +9,19 @@ internal static class Swatches
     {
         if (swatches.GetValueOrDefault(PaintKey.Of(paint)) is not { } swatch) return paint;
         var details = paint.Details.Hex.Length == 0 && swatch.Hex is { } hex ? paint.Details.Coloured(hex, BasisOf(swatch.Method)) : paint.Details;
-        return paint with { Details = details with { Gradient = details.Gradient ?? swatch.Gradient } };
+        // A picture may show a metal in another colour than the list, and what an earlier run took from it is still in the brand's file.
+        var gradient = details.Gradient ?? swatch.Gradient;
+        return paint with { Details = details with { Gradient = gradient is { Shows: Shows.Sheen } && !gradient.Holds(details.Hex) ? null : gradient } };
     }
 
     /// <summary>
     /// What can only be told of a paint that covers, once its kind is known: its maker's own chart may count before the list,
-    /// and where nobody shows a colour, the number of a standard in its name says it.
+    /// and where nobody shows a colour, the number of a standard in its name says it. Of a metal such a chart has to show the sheen.
     /// </summary>
     public static Paint ColourCovering(Brand brand, Paint paint)
     {
+        if (brand.Swatches.GetValueOrDefault(PaintKey.Of(paint))?.Gradient is { Shows: Shows.Sheen } sheen)
+            return OfMaker(brand, paint) is var (tone, from) ? paint with { Details = paint.Details.Coloured(tone, from) with { Gradient = sheen } } : paint;
         if (paint.Role != Role.Colour || paint.Details.Effects.Any(effect => effect != Effect.Fluorescent) || paint.Details.Finish == Kinds.Metallic || Kinds.IsSeeThrough(brand.Maker, paint)) return paint;
         return (OfMaker(brand, paint) ?? OfStandard(brand, paint)) is var (hex, basis) ? paint with { Details = paint.Details.Coloured(hex, basis) } : paint;
     }

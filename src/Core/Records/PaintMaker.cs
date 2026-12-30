@@ -25,7 +25,8 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     public IReadOnlyList<string> ArcturusRepeats { get; init; } = [];
     /// <summary>
     /// The charts of the maker, by their ids in <c>swatch-sources.yaml</c>, that count before the colour of that list: for a paint
-    /// that covers. A metal, a wash or an ink looks in print as it does nowhere else, so there the list stays.
+    /// that covers. A metal, a wash or an ink looks in print as it does nowhere else, so there the list stays, unless the
+    /// chart shows a metal's sheen and the list's colour is not in it.
     /// </summary>
     public IReadOnlyList<string> ChartsBeforeList { get; init; } = [];
     /// <summary>For a brand that goes on under another name.</summary>

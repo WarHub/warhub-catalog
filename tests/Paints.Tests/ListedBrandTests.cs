@@ -640,6 +640,30 @@ public class ListedBrandTests
         Assert.Equal(["data/paints/makers/acme.yaml: chartsBeforeList: no colour was read off the chart 'gone'"], small.Notices);
     }
 
+    [Theory]
+    [InlineData("#7A5C2A", "", "#7A5C2A", true)] // the colour of the list is in the run
+    [InlineData("#62732F", "", "#62732F", false)]
+    [InlineData("#62732F", "chartsBeforeList: [photos]", "#C09A40", true)]
+    [InlineData("#7A5C2A", "chartsBeforeList: [photos]", "#7A5C2A", true)]
+    public void A_metal_takes_the_run_that_holds_its_colour_or_both_from_a_chart_that_people_trust(string listed, string maker, string hex, bool hasRun)
+    {
+        const string Run = "gradient: {axis: horizontal, shows: sheen, stops: [{pos: 0.1, hex: '#7A5C2A'}, {pos: 0.5, hex: '#C09A40'}, {pos: 0.9, hex: '#EED58A'}]}";
+        var middle = listed == "#62732F" ? "hex: '#C09A40', " : ""; // it is noted only where the run lacks the colour
+        var first = Build();
+        Assert.Equal((hex, hasRun), (first.Details.Hex, first.Details.Gradient is not null));
+        Assert.Equal(hex == listed ? null : HexBasis.Chart, first.Details.HexBasis);
+
+        // The next run finds the paint in the brand's file, and makes the same of it.
+        var next = Build(first);
+        Assert.Equal((hex, hasRun, first.Details.HexBasis), (next.Details.Hex, next.Details.Gradient is not null, next.Details.HexBasis));
+
+        Paint Build(params Paint[] published) => new Small
+        {
+            Maker = maker, Upstream = [$"Gold|A4|Base|{listed}"], Published = published,
+            Swatches = $"{{Gold|Base|A4: {{{middle}chart: photos, method: item-image, source: s, {Run}}}}}",
+        }["acme/gold"];
+    }
+
     [Fact]
     public void The_number_of_a_standard_in_the_name_says_the_colour_where_nobody_shows_it()
     {

@@ -52,11 +52,20 @@ army-painter:
           - {pos: 0.7, hex: '#C5CE41'}
           - {pos: 0.9, hex: '#D5DD45'}
     Aztec Gold|Speedpaint Set 2.0|WP2075P:
+      hex: '#BFA71D'
       method: item-image
       chart: speedpaint-metal-heads
       source: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP2075P_1.jpg
       confidence: medium
-      hasSheen: false
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#574601'}
+          - {pos: 0.3, hex: '#967F09'}
+          - {pos: 0.5, hex: '#BFA71D'}
+          - {pos: 0.7, hex: '#DBC345'}
+          - {pos: 0.9, hex: '#F7E693'}
     Azure Magic|Warpaints Air|AW1486P:
       method: item-image
       chart: air-metal-busts
@@ -102,11 +111,20 @@ army-painter:
           - {pos: 0.7, hex: '#A76153'}
           - {pos: 0.9, hex: '#B6675B'}
     Brazen Copper|Speedpaint Set 2.0|WP2073P:
+      hex: '#BA786B'
       method: item-image
       chart: speedpaint-metal-heads
       source: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP2073P_1.jpg
       confidence: medium
-      hasSheen: false
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#48110A'}
+          - {pos: 0.3, hex: '#964A3D'}
+          - {pos: 0.5, hex: '#BA786B'}
+          - {pos: 0.7, hex: '#CE9588'}
+          - {pos: 0.9, hex: '#E0B1A4'}
     Brigandine Brown|Warpaints Fanatic|WP3073P: {hex: '#2B1F20', method: item-image, chart: fanatic-bottles}
     Bright Gold|Warpaints Air|AW1144P:
       method: item-image
@@ -309,11 +327,20 @@ army-painter:
           - {pos: 0.7, hex: '#D3A400'}
           - {pos: 0.9, hex: '#E6B100'}
     Glittering Loot|Speedpaint Set 2.0|WP2070P:
+      hex: '#D89A09'
       method: item-image
       chart: speedpaint-metal-heads
       source: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP2070P_1.jpg
       confidence: medium
-      hasSheen: false
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#884A00'}
+          - {pos: 0.3, hex: '#BE7C05'}
+          - {pos: 0.5, hex: '#D89A09'}
+          - {pos: 0.7, hex: '#E9B21E'}
+          - {pos: 0.9, hex: '#FBD570'}
     Gloss Varnish|Warpaints Fanatic|WP3173P: {hex: '#D8D6D0', method: item-image, chart: fanatic-bottles}
     Golden Armour|Speedpaint Marker|SM1028:
       hex: '#A76800'
@@ -426,11 +453,20 @@ army-painter:
           - {pos: 0.7, hex: '#D8B967'}
           - {pos: 0.9, hex: '#EBC86E'}
     Hoard Bronze|Speedpaint Set 2.0|WP2074P:
+      hex: '#9D6830'
       method: item-image
       chart: speedpaint-metal-heads
       source: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/WP2074P_1.jpg
       confidence: medium
-      hasSheen: false
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#401901'}
+          - {pos: 0.3, hex: '#74400D'}
+          - {pos: 0.5, hex: '#9D6830'}
+          - {pos: 0.7, hex: '#C08C54'}
+          - {pos: 0.9, hex: '#E6B881'}
     Hobgoblin Yellow|GameMaster Paint Set|: {hex: '#FBECAB', method: grid-image, chart: gamemaster-wilderness-adventures, page: 0}
     Holy White|Speedpaint Marker|SM1036: {hex: '#ECECEC', method: grid-image, chart: speedpaint-marker-cubes-of-eight, page: 0}
     Hoplite Gold|Speedpaint Marker|SM1026:
@@ -544,11 +580,20 @@ army-painter:
     Plasma Coil Glow|Warpaints Fanatic|WP3176P: {hex: '#2EA5C5', method: item-image, chart: fanatic-bottles}
     Plasmatic Bolt|Speedpaint Marker|SM1042: {hex: '#47B9AF', method: grid-image, chart: speedpaint-marker-cubes-of-eight, page: 0}
     Plate Mail Metal|Warpaints Air|AW1130P:
+      hex: '#C4C0B8'
       method: item-image
       chart: air-metal-busts
       source: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW1130P_1.jpg
       confidence: medium
-      hasSheen: false
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#4D4C47'}
+          - {pos: 0.3, hex: '#A19D95'}
+          - {pos: 0.5, hex: '#C4C0B8'}
+          - {pos: 0.7, hex: '#E0DDD5'}
+          - {pos: 0.9, hex: '#FCFBF7'}
     Plate Mail Metal|Warpaints Primer|CP3008:
       method: item-image
       chart: primer-metal-figures
@@ -673,11 +718,20 @@ army-painter:
     Swamp Ooze|GameMaster Paint Set|: {hex: '#915D35', method: stated, chart: colour-list}
     Tainted Garden|John Blanche Masterclass|WP4013P: {hex: '#323311', method: item-image, chart: masterclass-bottles, confidence: medium}
     Tainted Gold|Warpaints Air|AW1482P:
+      hex: '#C9B57C'
       method: item-image
       chart: air-metal-busts
       source: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW1482P_1.jpg
       confidence: medium
-      hasSheen: false
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#6D6137'}
+          - {pos: 0.3, hex: '#AF9C63'}
+          - {pos: 0.5, hex: '#C9B57C'}
+          - {pos: 0.7, hex: '#E1CE96'}
+          - {pos: 0.9, hex: '#FCEFC4'}
     Talos Bronze|Speedpaint Marker|SM1027:
       hex: '#BA6746'
       method: grid-image
@@ -715,11 +769,20 @@ army-painter:
     Tidal Wave|Speedpaint Marker|SM1050: {hex: '#017CBF', method: grid-image, chart: speedpaint-marker-cubes-of-seven, page: 0}
     True Blood|Warpaints Fanatic|WP3165P: {hex: '#7D1222', method: item-image, chart: fanatic-bottles}
     True Copper|Warpaints Air|AW1467P:
+      hex: '#94571F'
       method: item-image
       chart: air-metal-busts
       source: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW1467P_1.jpg
       confidence: medium
-      hasSheen: false
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#270D01'}
+          - {pos: 0.3, hex: '#723B0A'}
+          - {pos: 0.5, hex: '#94571F'}
+          - {pos: 0.7, hex: '#BE7C3B'}
+          - {pos: 0.9, hex: '#EFB96D'}
     Tundra Base|GameMaster Paint Set|: {hex: '#FFFFFF', method: stated, chart: colour-list}
     Turnbull Turquoise|John Blanche Masterclass|WP4016P: {hex: '#273F42', method: item-image, chart: masterclass-bottles}
     Tyrian Navy|Speedpaint Marker|SM1049: {hex: '#253F4E', method: grid-image, chart: speedpaint-marker-cubes-of-seven, page: 0}
@@ -735,11 +798,20 @@ army-painter:
     Warrior Skin|Speedpaint Marker|SM1055: {hex: '#A87351', method: grid-image, chart: speedpaint-marker-cubes-of-seven, page: 0}
     Waste Wash|GameMaster Paint Set|: {hex: '#935810', method: stated, chart: colour-list}
     Weapon Bronze|Warpaints Air|AW1133P:
+      hex: '#BD843D'
       method: item-image
       chart: air-metal-busts
       source: https://cdn.shopify.com/s/files/1/0781/9850/5747/files/AW1133P_1.jpg
       confidence: medium
-      hasSheen: false
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#411800'}
+          - {pos: 0.3, hex: '#92591A'}
+          - {pos: 0.5, hex: '#BD843D'}
+          - {pos: 0.7, hex: '#E1AE61'}
+          - {pos: 0.9, hex: '#FFE59E'}
     Weathered Skin|Warpaints Historical|WP4046P: {hex: '#AB7362', method: item-image, chart: historical-bottles}
     Webbing Green|Warpaints Historical|WP4053P: {hex: '#343D16', method: item-image, chart: historical-bottles}
     Webbing Khaki|Warpaints Historical|WP4056P: {hex: '#AD9B43', method: item-image, chart: historical-bottles}

@@ -91,7 +91,13 @@ public sealed record PaintDetails
 }
 
 /// <summary>A colour that runs from one shade to another, as a chip or tile shows it.</summary>
-public sealed record Gradient(Axis Axis, Shows Shows, IReadOnlyList<GradientStop> Stops);
+public sealed record Gradient(Axis Axis, Shows Shows, IReadOnlyList<GradientStop> Stops)
+{
+    private const double Near = 10; // CIEDE2000, up to which one paint may still stand in for another
+
+    /// <summary>Whether a colour is one that it runs through, or nearly.</summary>
+    public bool Holds(string hex) => hex.Length > 0 && Stops.Any(stop => Colour.DeltaE2000(Colour.ToLab(stop.Hex), Colour.ToLab(hex)) <= Near);
+}
 
 /// <summary><paramref name="Pos"/> is the share of the way, from 0 to 1.</summary>
 public sealed record GradientStop(decimal Pos, string Hex);
