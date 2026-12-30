@@ -82,7 +82,7 @@ public enum HexBasis { Chart, GwTile, SvgFill, Override, Standard, Shop, Communi
 /// </summary>
 public enum StatedBy { MakerPrint, Shop, Community, Unconfirmed }
 
-public enum Container { Dropper, Jar, Pot, Bottle, Spray, Tube, Tin, Marker }
+public enum Container { Dropper, Jar, Pot, Bottle, Spray, Tube, Tin, Marker, Pencil }
 
 public enum Axis { Horizontal, Vertical }
 

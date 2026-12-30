@@ -1425,6 +1425,9 @@ tamiya:
       spellings: { Pastel gray: spray_ps/b_89920.jpg, Light sand metallic: spray_ts/b_89973.jpg }
       onlyCodes: ['89920', '89973']
       region: { x0: 0.15, y0: 0.3, x1: 0.55, y1: 0.65 }
+    # The cap of the can, which Tamiya makes in the colour of the paint.
+    - { id: cap-elsewhere, type: item-image, set: Polycarbonate Spray, onlyCodes: ['89911'], isEstimate: true, rejectBackdrop: false,
+        urlTemplate: 'https://tamiyabase.com/images/stories/paints/prod_89911.jpg', region: { x0: 0.42, y0: 0.17, x1: 0.55, y1: 0.36 } }
 turbo-dork:
   # The band on the label. Of a turboshift it runs through the hues from left to right, of a zenishift from top to bottom. The
   # light on it is the same on every metal, drawn with the bottle, so it says nothing of their sheen.
@@ -1868,6 +1871,26 @@ scale75:
     rejectBackdrop: false
     maxSpread: 100
     region: *stroke
+  # The maker's painted balls, with the numbers on the stand: the row over a dark base, from the middle to the edge.
+  - id: prism-boreal
+    type: grid-image
+    url: https://images.beastsofwar.com/2022/12/Prism-Effects-Boreal-Lights-Examples-Scale75.jpg
+    set: Prism Effect
+    grid: { originX: 32.2, originY: 366.8, cellWidth: 92.5, cellHeight: 76, cols: 8, rows: 1 }
+    codes: { prefix: SPE-, start: 1, pad: 2, maxCount: 8 }
+    sample: { x0: 0.5, y0: 0.6, x1: 0.85, y1: 0.68 }
+    gradientStops: 5
+  - id: prism-solar
+    type: grid-image
+    url: https://images.beastsofwar.com/2022/12/Prism-Effects-Solar-Flare-Examples-Scale75.jpg
+    set: Prism Effect
+    grid: { originX: 32.2, originY: 363.6, cellWidth: 92.5, cellHeight: 76, cols: 8, rows: 1 }
+    codes: { prefix: SPE-, start: 9, pad: 2, maxCount: 8 }
+    sample: { x0: 0.5, y0: 0.6, x1: 0.85, y1: 0.68 }
+    gradientStops: 5
+  # The box that holds all 25 draws their bottles in the order of the numbers, five in a row; this one is in the middle.
+  - { id: vault-bottle, type: item-image, set: Mystic Colors, onlyCodes: [SMC-13], isEstimate: true, rejectBackdrop: false,
+      urlTemplate: 'https://scale75.com/cdn/shop/files/6284.jpg?v=1754469386', region: { x0: 0.465, y0: 0.427, x1: 0.482, y1: 0.436 } }
 mr-hobby:
   # The maker's own colour lists, the same two data/paints/lists/mr-hobby.yaml is read from.
   # The download links given there redirect to these files.
@@ -2653,6 +2676,8 @@ revell:
         White|Model Color: '36105'
         Lufthansa Yellow|Model Color: '36310'
         Lufthansa Blue New Livery|Model Color: '36350'
+    - { id: jar-basic, type: item-image, onlyCodes: ['39622'], rejectBackdrop: false,
+        urlTemplate: 'https://revell.com/cdn/shop/files/459405.webp?v=1754560382', region: { x0: 0.37, y0: 0.49, x1: 0.42, y1: 0.525 } }
 
 italeri:
   # The maker's colour list has a dot for each paint, whose colour is a number in the page. The six washes are
@@ -4279,6 +4304,41 @@ ammo-mig:
         IONIC-1708: { x: 132, y: 484 }
         IONIC-1709: { x: 133.6, y: 517.2 }
       sample: { x0: 0.4, y0: 0.4, x1: 0.53, y1: 0.64 }
+    # Pictures of the maker that its own site does not have, or no more, as shops show them. The jars are read between lid and label.
+    - id: jars-elsewhere
+      type: item-image
+      rejectBackdrop: false
+      onlyCodes: [R-2004, R-2200, R-2204]
+      urlTemplate: '{name}'
+      spellings:
+        Aged Wash: https://cdn11.bigcommerce.com/s-stpzw4awzh/images/stencil/1280x1280/products/30689/42517/migr2004__70438.1694121485.jpg?c=1
+        Prairie Soil: https://www.bnamodelworld.com/image/cache2/550x550_contain/catalog/amig/AMMO.R-2200.jpg?v=14
+        Dark Soil: https://www.scalemodelshop.co.uk/wp-content/uploads/2023/06/AMMO.R-2204_Dark-Soil.jpg
+      region: { x0: 0.67, y0: 0.45, x1: 0.8, y1: 0.475 }
+    - { id: disc-275, type: item-image, onlyCodes: [AMIG0275], rejectBackdrop: false,
+        urlTemplate: 'https://www.bnamodelworld.com/image/cache2/550x550_contain/catalog/amig/A.MIG-275.jpg?v=14', region: { x0: 0.18, y0: 0.48, x1: 0.38, y1: 0.68 } }
+    - { id: stroke-621, type: item-image, onlyCodes: [AMIG0621], rejectBackdrop: false,
+        urlTemplate: 'https://cdn.myshoptet.com/usr/www.htmodel.sk/user/shop/big/126445_amig0621.jpg?ff=1&x=1024&y=768&q=85&ts=63e36d21&sg=161563f2', region: { x0: 0.17, y0: 0.45, x1: 0.27, y1: 0.53 } }
+    - { id: powder-2250, type: item-image, onlyCodes: [AMIG2250], rejectBackdrop: false,
+        urlTemplate: 'https://www.michtoy.com/michtoy2013/products/AMIG-2250-1.jpg', region: { x0: 0.65, y0: 0.872, x1: 0.85, y1: 0.882 } }
+    # The boxes of two Ionic sets print a bar for each paint, with its name and number.
+    - id: box-0450
+      type: grid-image
+      url: https://www.alphaspel.se/media/products/767d5567-aba7-47c5-a366-3eedebe1fc35
+      set: Ionic Smart Inks
+      grid: { cellWidth: 60, cellHeight: 40 }
+      places:
+        IONIC-0380: { x: 600, y: 550 }
+        IONIC-0381: { x: 635, y: 542 }
+      sample: { x0: 0.38, y0: 0.38, x1: 0.6, y1: 0.6 }
+    - id: box-0451
+      type: grid-image
+      url: https://www.alphaspel.se/media/products/7ed850c0-1316-452b-8421-bf25a56190e5
+      set: Ionic Smart Colors
+      grid: { cellWidth: 60, cellHeight: 40 }
+      places:
+        IONIC-0270: { x: 624, y: 545 }
+      sample: { x0: 0.38, y0: 0.4, x1: 0.68, y1: 0.52 }
 reaper:
   # Reaper's old site showed each paint as a square in its colour with the name on it. The Internet Archive has the
   # squares of whole lines; of the colours withdrawn before 2011 it has only the chart of February 2009, where
@@ -4378,6 +4438,16 @@ reaper:
         '29815': '9472'
         '9615': '29846'
         Mustard Yellow|Master Series Paints Core Colors: '29807'
+    # Reaper's squares of the CAV colours, as a shop shows them.
+    - id: cav-squares
+      type: item-image
+      set: CAV Ultra-Colors
+      onlyCodes: ['73411', '73413']
+      urlTemplate: '{name}'
+      spellings:
+        Gunmetal: https://cdn.shopify.com/s/files/1/2796/5038/files/73411.jpg?v=1773152331
+        Warmaster Bronze: https://cdn.shopify.com/s/files/1/2796/5038/files/73413.jpg?v=1773152584
+      region: { x0: 0.05, y0: 0.04, x1: 0.2, y1: 0.12 }
 warcolours:
   # The shop draws a circle in the colour of each paint. For most ranges that is a measured colour; for the Nostalgia range
   # it is often just the colour of that name (orangered), so those come from the charts that the maker sells them by. The
@@ -7860,6 +7930,48 @@ testors:
         '352617': '1290'
         '79630': Gold|Acrylic
         '79629': '286130'
+    # Paints of a box of glitter (297588), by the blots on its top edge, each with the name of its paint in it.
+    - { id: glitter-star-dust, type: item-image, set: Craft Paint, onlyCodes: [Star Dust], isEstimate: true, urlTemplate: 'https://stevensonstoys.com/cdn/shop/files/297588.jpg?v=1713727750', region: { x0: 0.145, y0: 0.171, x1: 0.2, y1: 0.176 } }
+    - { id: glitter-red-rocket, type: item-image, set: Craft Paint, onlyCodes: ['297522'], isEstimate: true, urlTemplate: 'https://stevensonstoys.com/cdn/shop/files/297588.jpg?v=1713727750', region: { x0: 0.275, y0: 0.174, x1: 0.335, y1: 0.184 } }
+    - { id: glitter-moonbeam, type: item-image, set: Craft Paint, onlyCodes: [Moonbeam], isEstimate: true, urlTemplate: 'https://stevensonstoys.com/cdn/shop/files/297588.jpg?v=1713727750', region: { x0: 0.4, y0: 0.176, x1: 0.46, y1: 0.181 } }
+    - { id: glitter-black-diamond, type: item-image, set: Craft Paint, onlyCodes: [Black Diamond], isEstimate: true, urlTemplate: 'https://stevensonstoys.com/cdn/shop/files/297588.jpg?v=1713727750', region: { x0: 0.54, y0: 0.177, x1: 0.58, y1: 0.182 } }
+    - { id: glitter-star-gazer, type: item-image, set: Craft Paint, onlyCodes: [Star Gazer], isEstimate: true, urlTemplate: 'https://stevensonstoys.com/cdn/shop/files/297588.jpg?v=1713727750', region: { x0: 0.7, y0: 0.178, x1: 0.735, y1: 0.186 } }
+    - { id: glitter-emerald-city, type: item-image, set: Craft Paint, onlyCodes: [Emerald City], isEstimate: true, urlTemplate: 'https://stevensonstoys.com/cdn/shop/files/297588.jpg?v=1713727750', region: { x0: 0.8, y0: 0.174, x1: 0.86, y1: 0.181 } }
+    # The maker's cards of its markers and pens print the colour beside the name.
+    - id: card-weathering
+      type: item-image
+      set: Model Master Weathering Marker
+      onlyCodes: ['342894', '342895']
+      isEstimate: true
+      rejectBackdrop: false
+      urlTemplate: '{name}'
+      spellings:
+        Mud: https://www.rustoleum.com/-/media/8E2F497C8E3B4F33BA67444E32686D0C.png
+        Grime: https://www.rustoleum.com/-/media/907DF437EDD643338F17B79EFF10D747.png
+      region: { x0: 0.535, y0: 0.158, x1: 0.6, y1: 0.172 }
+    - { id: card-earth, type: item-image, onlyCodes: ['342892'], isEstimate: true, urlTemplate: 'https://www.rustoleum.com/-/media/00F19416686E4FCF911F7F76328C88C0.png', region: { x0: 0.385, y0: 0.183, x1: 0.435, y1: 0.195 } }
+    - id: card-pens
+      type: item-image
+      set: Paint Pens
+      onlyCodes: ['222644', '215155']
+      isEstimate: true
+      urlTemplate: '{name}'
+      spellings:
+        Satin Espresso: https://www.rustoleum.com/-/media/EEADF0A250A34D178A6EC5D63A5B326F.png
+        Satin Sapphire: https://www.rustoleum.com/-/media/3352A9906F5A46E1A2EFF48DEA9FEDA0.png
+      region: { x0: 0.565, y0: 0.788, x1: 0.585, y1: 0.8 }
+    # Paints whose hue shifts. Blue Galaxy and Green Copper by the cap of the maker's own can of the same paint, Rust-Oleum Color Shift; the
+    # maker's file for the first is called ColorShift_GalaxyBlue. Turquoise Waters by the label of its bottle.
+    - id: cap-color-shift
+      type: item-image
+      onlyCodes: ['340909', '340911']
+      isEstimate: true
+      urlTemplate: '{name}'
+      spellings:
+        Blue Galaxy: https://www.rustoleum.com/-/media/1F15565957B648969163B9EBCF4677CE.png
+        Green Copper: https://www.rustoleum.com/-/media/FB805C4D980043E8B01030E46DB3F283.png
+      region: { x0: 0.4, y0: 0.1, x1: 0.46, y1: 0.21 }
+    - { id: label-turquoise-waters, type: item-image, onlyCodes: ['352455'], isEstimate: true, urlTemplate: 'https://www.rustoleum.com/-/media/43993546475C4248919544774232A5AE.png', region: { x0: 0.4, y0: 0.42, x1: 0.46, y1: 0.49 } }
 floquil:
   charts:
     - id: chart-2003

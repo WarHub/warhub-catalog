@@ -211,7 +211,7 @@ ak-interactive:
     - set: 'Pastes & Textures'
       soldSeparately: false
       paints:
-        AK8085: {name: Stirred Earth Splatter Effects}
+        AK8085: {name: Stirred Earth Splatter Effects, volumeMl: 35} # as BNA Model World titles it; no page read says it of the next three
         AK8086: {name: Dirt Splatter Effects}
         AK8087: {name: Wet Ground Splatter Effects}
         AK8088: {name: Snow Texture}
@@ -504,14 +504,16 @@ ak-interactive:
       paints:
         AK17082: {name: Wolf Blue Grey}
     # Two paints that the shop has no more and AK's own pages of sets still name: AK11253 in AK8252 to AK8255, AK11388 in AK11690
-    # and AK11691.
+    # and AK11691. A search of the shops found neither alone (2026-12-30).
     # No page states the range of AK11388. Its number follows the last one of AFV, and its two sets are of figures.
     - set: Primer (3rd Gen)
       url: https://ak-interactive.com/product/all-in-one-set-box-1-charvins-facade/
+      soldSeparately: false
       paints:
         AK11253: {name: Grey Primer}
     - set: Standard (3rd Gen)
       url: https://ak-interactive.com/product/wwii-luftwaffe-pilot-uniform-colors/
+      soldSeparately: false
       paints:
         AK11388: {name: Harness & Uniform Belts}
   absent:

@@ -933,10 +933,12 @@ reaper:
     # Of Reaper's newest triads, 09817, 09818, 09821, 09822, 09827 and 09828, by the pages of Fantization and Mighty
     # Lancer Games. No page gives their numbers: Fantization's 29242 and 29243 for the first two are those of Funeral
     # Pyrite and Glistening Garnet at Reaper. The Medusa Green of the triad 09822 is left out: Reaper has one already,
-    # in the colours of Pathfinder (89521), and no page says if it is that.
+    # in the colours of Pathfinder (89521), and no page says if it is that. A search
+    # of the shops found none of them as a single bottle (2026-12-30).
     - set: Master Series Paints Core Colors
       url: 'https://www.fantization.com/MSP_Triads_Store.aspx'
       statedBy: shop
+      soldSeparately: false
       paints:
         - {name: Heartbreaker Purple}
         - {name: Candy White}

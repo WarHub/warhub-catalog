@@ -4,6 +4,10 @@ maker: tamiya
 website: https://www.tamiya.com
 hobbies: [scale-models]
 arcturus: Tamiya
+barcodeBlock: '4950344'
+# Of the items of five digits 43 stated barcodes fit and one does not (87183, 2026-12-30). Of the special cans (89xxx) only 89911 is
+# among the 43: few shops have a page of them.
+barcodeCodes: '89[0-9]{3}'
 ranges:
   Acrylics Flat: {type: Standard, volumeMl: 23, container: jar}
   Acrylics Gloss: {type: Standard, volumeMl: 23, container: jar}

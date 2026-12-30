@@ -9,6 +9,12 @@ ammo-mig:
     atom-conversion-chart:
       source: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
       sourceSha256: c83cf48bae5f91ab7bc4a1357bc7730f7fca87044660a00c1b04db6223132c14
+    box-0450:
+      source: https://www.alphaspel.se/media/products/767d5567-aba7-47c5-a366-3eedebe1fc35
+      sourceSha256: 97988ba3ab0e0e9e07fa20c8a4bd381186259458ad55f4a494e05558e63afeea
+    box-0451:
+      source: https://www.alphaspel.se/media/products/7ed850c0-1316-452b-8421-bf25a56190e5
+      sourceSha256: 8d5081c8e9cf46a938cbe9506ffffb8f55be851bca8682833415c70e47a367d7
     catalogue-2023-figures-left:
       source: https://web.archive.org/web/20240718140719id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Products_compressed.pdf
       sourceSha256: 37d02ec87580e4691fd5e88fd274571b5441edd3972b2f886d17c8fce8ba599e
@@ -43,6 +49,12 @@ ammo-mig:
     50's 60's Rosso Corsa|Cobra Motor|AMIG0312: {hex: '#EC3E31', method: item-image, chart: shop-cobra}
     AMMO Yellow|Oilbrushers|AMIG3502: {hex: '#FEC41F', method: grid-image, chart: catalogue-2023-oilbrushers-1, page: 62}
     Afrika Korps Wash|Acrylic Washes|AMIG0701: {hex: '#514137', method: item-image, chart: shop-acrylic-washes, confidence: medium}
+    Aged Wash|Rail Center - Washes|R-2004:
+      hex: '#90867D'
+      method: item-image
+      chart: jars-elsewhere
+      source: https://cdn11.bigcommerce.com/s-stpzw4awzh/images/stencil/1280x1280/products/30689/42517/migr2004__70438.1694121485.jpg?c=1
+      confidence: medium
     Air Superiority Blue|ATOM|ATOM-20121: {hex: '#9CCBDB', method: pdf-chart, chart: atom-conversion-chart, page: 1, confidence: medium}
     Airfield Dust|Pigments|AMIG3011: {hex: '#C3A97B', method: item-image, chart: shop-pigments, confidence: medium}
     Airframe Aluminium|A-Stand|AMIG2318:
@@ -185,6 +197,7 @@ ammo-mig:
     Beige Pink|Acrylic Colors for Figures|F-558: {hex: '#E6B682', method: item-image, chart: shop-figures}
     Beige/White|Ionic Smart Markers|IONIC-1701: {hex: '#E1DDC4', method: grid-image, chart: two-easy-markers-2, page: 0}
     Beige|Matt Shaders|AMIG0729: {hex: '#EDE0C9', method: item-image, chart: shop-matt-shaders}
+    Big Bang Pink|Ionic Smart Colors|IONIC-0270: {hex: '#B41470', method: grid-image, chart: box-0451, page: 0}
     Bile Green|ATOM|ATOM-20087: {hex: '#D9D367', method: pdf-chart, chart: atom-conversion-chart, page: 1, confidence: medium}
     Bile Green|Matt Shaders|AMIG0745: {hex: '#C3CB59', method: item-image, chart: shop-matt-shaders}
     Black Brown|ATOM|ATOM-20063: {hex: '#3A1E14', method: pdf-chart, chart: atom-conversion-chart, page: 1}
@@ -568,6 +581,12 @@ ammo-mig:
     Dark Rust|Rail Center|R-0033: {hex: '#A2453F', method: pdf-chart, chart: rail-center-2023, page: 7}
     Dark Sand|DIO Drybrush|AMIG0620: {hex: '#C9A67E', method: item-image, chart: shop-dio-drybrush}
     Dark Sea Blue|Panel Line Washes|AMIG1603: {hex: '#030A27', method: item-image, chart: shop-panel-line-washes}
+    Dark Soil|Rail Center - Nature Effects|R-2204:
+      hex: '#4E3D2D'
+      method: item-image
+      chart: jars-elsewhere
+      source: https://www.scalemodelshop.co.uk/wp-content/uploads/2023/06/AMMO.R-2204_Dark-Soil.jpg
+      confidence: medium
     Dark Streaking Grime|Streaking Effects|AMIG1206: {hex: '#66574D', method: item-image, chart: shop-streaking-effects, confidence: medium}
     Dark Wash|Acrylic Washes|AMIG0708: {hex: '#473A32', method: item-image, chart: shop-acrylic-washes, confidence: medium}
     Dark Wash|Rail Center - Acrylic Washes|R-2457: {hex: '#6E6B5B', method: item-image, chart: shop-rail-center-acrylic-washes, confidence: medium}
@@ -750,6 +769,11 @@ ammo-mig:
     Gelbbraun 8020|ATOM|ATOM-20015: {hex: '#F3D182', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
     German Field Grey|Titans Hobby|TTH119: {hex: '#5F5F55', method: item-image, chart: shop-titans-hobby}
     German Sand Beige RAL 8031|ATOM|ATOM-20006: {hex: '#D5B87D', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
+    Giallo Mimetico 3|Acrylics|AMIG0275:
+      hex: '#C1A84B'
+      method: item-image
+      chart: disc-275
+      source: https://www.bnamodelworld.com/image/cache2/550x550_contain/catalog/amig/A.MIG-275.jpg?v=14
     Giallo Mimetico 4|Acrylics|AMIG0272: {hex: '#9C8152', method: item-image, chart: shop-acrylics}
     Giallo Modena|Cobra Motor|AMIG0305: {hex: '#F0CB0D', method: item-image, chart: shop-cobra}
     Glacier Pink|ATOM|ATOM-20038: {hex: '#EBC8C3', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
@@ -1028,6 +1052,11 @@ ammo-mig:
     Light Grey|Titans Hobby|TTH102: {hex: '#95989A', method: grid-image, chart: catalogue-2023-titans-hobby, page: 22}
     Light Khaki Green|DIO Drybrush|AMIG0634: {hex: '#AAB16E', method: item-image, chart: shop-dio-drybrush}
     Light Lilac Grey|Matt Shaders|AMIG0753: {hex: '#B0B0CF', method: item-image, chart: shop-matt-shaders}
+    Light Metal|DIO Drybrush|AMIG0621:
+      hex: '#E1E1E1'
+      method: item-image
+      chart: stroke-621
+      source: https://cdn.myshoptet.com/usr/www.htmodel.sk/user/shop/big/126445_amig0621.jpg?ff=1&x=1024&y=768&q=85&ts=63e36d21&sg=161563f2
     Light Ochre|Acrylic Colors for Figures|F-562: {hex: '#BCB28E', method: item-image, chart: shop-figures}
     Light Olive Drab|Matt Shaders|AMIG0741: {hex: '#C6C96E', method: item-image, chart: shop-matt-shaders}
     Light Olive Green|DIO Drybrush|AMIG0608: {hex: '#C4B888', method: item-image, chart: shop-dio-drybrush}
@@ -1102,6 +1131,8 @@ ammo-mig:
           - {pos: 0.7, hex: '#9F9A91'}
           - {pos: 0.9, hex: '#BFBAB3'}
     Magus Purple Wash|Ionic Smart Washes|IONIC-0407: {hex: '#553E5A', method: item-image, chart: shop-ionic-washes}
+    Mahogany Ink|Ionic Smart Inks|IONIC-0380: {hex: '#3E2B24', method: grid-image, chart: box-0450, page: 0}
+    Maple Ink|Ionic Smart Inks|IONIC-0381: {hex: '#372E25', method: grid-image, chart: box-0450, page: 0}
     Marine Blue|ATOM|ATOM-20103: {hex: '#00385C', method: pdf-chart, chart: atom-conversion-chart, page: 1}
     Marine Blue|Acrylic Colors for Figures|F-518: {hex: '#043655', method: grid-image, chart: catalogue-2023-figures-left, page: 41}
     Marine Blue|Acrylic Filters|AMIG0808: {hex: '#38587A', method: item-image, chart: shop-acrylic-filters, confidence: medium}
@@ -1394,6 +1425,18 @@ ammo-mig:
           - {pos: 0.5, hex: '#B3A154'}
           - {pos: 0.7, hex: '#D2C371'}
           - {pos: 0.9, hex: '#E7D986'}
+    Powdered Oxide|U-Rust|AMIG2250:
+      hex: '#8A8985'
+      method: item-image
+      chart: powder-2250
+      source: https://www.michtoy.com/michtoy2013/products/AMIG-2250-1.jpg
+      confidence: medium
+    Prairie Soil|Rail Center - Nature Effects|R-2200:
+      hex: '#A7A06B'
+      method: item-image
+      chart: jars-elsewhere
+      source: https://www.bnamodelworld.com/image/cache2/550x550_contain/catalog/amig/AMMO.R-2200.jpg?v=14
+      confidence: medium
     Primer Red|Pigments|AMIG3017:
       hex: '#612620'
       method: item-image

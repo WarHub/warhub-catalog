@@ -5814,7 +5814,14 @@ paints:
     role: colour
     firstSeen: '2026-12-29'
     productCode: SMC-13
-    details: {set: Mystic Colors, hex: '', volumeMl: 17, container: dropper, type: Standard, finish: Matte}
+    details:
+      set: Mystic Colors
+      hex: '#5A771B'
+      hexBasis: estimate
+      volumeMl: 17
+      container: dropper
+      type: Standard
+      finish: Matte
   - name: Pisces Cyan
     id: scale75/pisces-cyan
     status: current
@@ -5988,7 +5995,8 @@ paints:
     productCode: SPE-02
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#5B769E'
+      hexBasis: chart
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6003,7 +6011,17 @@ paints:
     productCode: SPE-05
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#325B55'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#416E64'}
+          - {pos: 0.3, hex: '#416D63'}
+          - {pos: 0.5, hex: '#325B55'}
+          - {pos: 0.7, hex: '#294447'}
+          - {pos: 0.9, hex: '#202E38'}
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6018,7 +6036,17 @@ paints:
     productCode: SPE-10
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#8D3C10'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#A84919'}
+          - {pos: 0.3, hex: '#A54919'}
+          - {pos: 0.5, hex: '#8D3C10'}
+          - {pos: 0.7, hex: '#65250A'}
+          - {pos: 0.9, hex: '#421608'}
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6033,7 +6061,17 @@ paints:
     productCode: SPE-08
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#A3A797'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#B1B59F'}
+          - {pos: 0.3, hex: '#AFB4A1'}
+          - {pos: 0.5, hex: '#A3A797'}
+          - {pos: 0.7, hex: '#8D8F8A'}
+          - {pos: 0.9, hex: '#757978'}
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6048,7 +6086,17 @@ paints:
     productCode: SPE-06
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#688673'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#648378'}
+          - {pos: 0.3, hex: '#698476'}
+          - {pos: 0.5, hex: '#688673'}
+          - {pos: 0.7, hex: '#637A65'}
+          - {pos: 0.9, hex: '#516947'}
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6063,7 +6111,17 @@ paints:
     productCode: SPE-09
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#AA725A'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#B37759'}
+          - {pos: 0.3, hex: '#B1785B'}
+          - {pos: 0.5, hex: '#AA725A'}
+          - {pos: 0.7, hex: '#965846'}
+          - {pos: 0.9, hex: '#7B3835'}
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6078,7 +6136,17 @@ paints:
     productCode: SPE-01
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#A6A185'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#A7A484'}
+          - {pos: 0.3, hex: '#B0AD8C'}
+          - {pos: 0.5, hex: '#A6A185'}
+          - {pos: 0.7, hex: '#8A8B79'}
+          - {pos: 0.9, hex: '#6B706A'}
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6093,7 +6161,17 @@ paints:
     productCode: SPE-03
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#6C8887'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#70918D'}
+          - {pos: 0.3, hex: '#769792'}
+          - {pos: 0.5, hex: '#6C8887'}
+          - {pos: 0.7, hex: '#5A6F76'}
+          - {pos: 0.9, hex: '#475665'}
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6108,7 +6186,17 @@ paints:
     productCode: SPE-07
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#9F9624'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#A3A132'}
+          - {pos: 0.3, hex: '#A3A232'}
+          - {pos: 0.5, hex: '#9F9624'}
+          - {pos: 0.7, hex: '#928310'}
+          - {pos: 0.9, hex: '#827004'}
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6123,7 +6211,17 @@ paints:
     productCode: SPE-15
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#624941'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#6A584A'}
+          - {pos: 0.3, hex: '#695549'}
+          - {pos: 0.5, hex: '#624941'}
+          - {pos: 0.7, hex: '#563734'}
+          - {pos: 0.9, hex: '#47272A'}
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6138,7 +6236,8 @@ paints:
     productCode: SPE-04
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#8C7C88'
+      hexBasis: chart
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6153,7 +6252,8 @@ paints:
     productCode: SPE-11
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#6C5C61'
+      hexBasis: chart
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6168,7 +6268,17 @@ paints:
     productCode: SPE-13
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#7E7055'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#978A66'}
+          - {pos: 0.3, hex: '#938764'}
+          - {pos: 0.5, hex: '#7E7055'}
+          - {pos: 0.7, hex: '#5B5149'}
+          - {pos: 0.9, hex: '#3D3B38'}
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6183,7 +6293,17 @@ paints:
     productCode: SPE-12
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#956A47'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#A17966'}
+          - {pos: 0.3, hex: '#9E745D'}
+          - {pos: 0.5, hex: '#956A47'}
+          - {pos: 0.7, hex: '#805A1C'}
+          - {pos: 0.9, hex: '#6D4C08'}
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6198,7 +6318,17 @@ paints:
     productCode: SPE-16
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#7A7B4C'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#80835B'}
+          - {pos: 0.3, hex: '#80845D'}
+          - {pos: 0.5, hex: '#7A7B4C'}
+          - {pos: 0.7, hex: '#6F6B32'}
+          - {pos: 0.9, hex: '#615619'}
       volumeMl: 17
       container: dropper
       type: Colorshift
@@ -6213,7 +6343,17 @@ paints:
     productCode: SPE-14
     details:
       set: Prism Effect
-      hex: ''
+      hex: '#733D65'
+      hexBasis: chart
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#784A78'}
+          - {pos: 0.3, hex: '#764471'}
+          - {pos: 0.5, hex: '#733D65'}
+          - {pos: 0.7, hex: '#663350'}
+          - {pos: 0.9, hex: '#552137'}
       volumeMl: 17
       container: dropper
       type: Colorshift

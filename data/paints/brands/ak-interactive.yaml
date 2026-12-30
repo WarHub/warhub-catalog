@@ -7281,6 +7281,7 @@ paints:
     role: varnish
     firstSeen: '2026-12-23'
     productCode: AK8077
+    ean: '8435568330573'
     details: {set: Auxiliary Products, hex: '', volumeMl: 60, container: bottle, type: Varnish, finish: Gloss}
   - name: Odorless Thinner
     id: ak-interactive/odorless-thinner-auxiliary-products-ak049
@@ -11803,6 +11804,7 @@ paints:
     role: texture
     firstSeen: '2026-12-23'
     productCode: AK897
+    ean: '8436535572415'
     details: {set: Pastes & Textures, hex: '', volumeMl: 75, container: jar, type: Technical, finish: Matte}
   - name: Green Mossy Texture
     id: ak-interactive/green-mossy-texture
@@ -11941,7 +11943,7 @@ paints:
     role: texture
     firstSeen: '2026-12-23'
     productCode: AK8085
-    details: {set: Pastes & Textures, hex: '', container: jar, type: Technical, finish: Matte}
+    details: {set: Pastes & Textures, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Terrains Asphalt
     id: ak-interactive/terrains-asphalt
     status: current
@@ -12818,6 +12820,7 @@ paints:
   - name: Grey Primer
     id: ak-interactive/grey-primer-primer-3rd-gen-ak11253
     status: current
+    soldSeparately: false
     role: primer
     firstSeen: '2026-08-09'
     productCode: AK11253
@@ -15334,6 +15337,7 @@ paints:
     role: colour
     firstSeen: '2026-12-27'
     productCode: RCM040
+    ean: '8435568356146'
     url: https://ak-interactive.com/product/titan-green-alloy-rc-marker/
     imageUrl: https://ak-interactive.com/wp-content/uploads/2026/11/RCM040.jpg
     priceEur: 1.61
@@ -15345,6 +15349,7 @@ paints:
     role: colour
     firstSeen: '2026-12-27'
     productCode: RCM048
+    ean: '8435568356221'
     url: https://ak-interactive.com/product/tungsten-armor-rc-marker/
     imageUrl: https://ak-interactive.com/wp-content/uploads/2026/11/RCM048.jpg
     priceEur: 1.61
@@ -16902,6 +16907,7 @@ paints:
   - name: Harness & Uniform Belts
     id: ak-interactive/harness-uniform-belts
     status: current
+    soldSeparately: false
     role: colour
     firstSeen: '2026-08-09'
     productCode: AK11388
@@ -20207,6 +20213,7 @@ paints:
     role: colour
     firstSeen: '2026-08-09'
     productCode: AK638
+    ean: '8435568326460'
     url: https://ak-interactive.com/product/starship-atmospheric-dirt/
     imageUrl: https://ak-interactive.com/wp-content/uploads/2023/02/AK638-1.jpg
     priceEur: 3.1
@@ -20218,6 +20225,7 @@ paints:
     role: colour
     firstSeen: '2026-08-09'
     productCode: AK636
+    ean: '8435568326446'
     url: https://ak-interactive.com/product/starship-detail-wash/
     imageUrl: https://ak-interactive.com/wp-content/uploads/2023/02/AK636.jpg
     priceEur: 3.1
@@ -20237,6 +20245,7 @@ paints:
     role: colour
     firstSeen: '2026-08-09'
     productCode: AK637
+    ean: '8435568326453'
     url: https://ak-interactive.com/product/starship-streaking-grime/
     imageUrl: https://ak-interactive.com/wp-content/uploads/2023/02/AK637-1.jpg
     priceEur: 3.1
@@ -20497,6 +20506,7 @@ paints:
       set: Weathering Pencils
       hex: '#A2A6A6'
       hexBasis: chart
+      container: pencil
       type: Marker
       finish: Metallic
       effects: [metallic]
@@ -20507,7 +20517,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10001
     ean: '8436564929020'
-    details: {set: Weathering Pencils, hex: '#040404', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#040404', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Bronze
     id: ak-interactive/bronze-weathering-pencils
     status: current
@@ -20519,6 +20529,7 @@ paints:
       set: Weathering Pencils
       hex: '#6D5D2D'
       hexBasis: chart
+      container: pencil
       type: Marker
       finish: Metallic
       effects: [metallic]
@@ -20529,7 +20540,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10029
     ean: '8436564929303'
-    details: {set: Weathering Pencils, hex: '#CCC190', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#CCC190', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Chipping Color
     id: ak-interactive/chipping-color-weathering-pencils
     status: current
@@ -20537,7 +20548,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10019
     ean: '8436564929204'
-    details: {set: Weathering Pencils, hex: '#402F35', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#402F35', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Concrete Marks
     id: ak-interactive/concrete-marks
     status: current
@@ -20545,7 +20556,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10027
     ean: '8436564929280'
-    details: {set: Weathering Pencils, hex: '#8F9184', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#8F9184', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Copper
     id: ak-interactive/copper-weathering-pencils
     status: current
@@ -20557,6 +20568,7 @@ paints:
       set: Weathering Pencils
       hex: '#966C51'
       hexBasis: chart
+      container: pencil
       type: Marker
       finish: Metallic
       effects: [metallic]
@@ -20571,6 +20583,7 @@ paints:
       set: Weathering Pencils
       hex: '#76716E'
       hexBasis: chart
+      container: pencil
       type: Marker
       finish: Metallic
       effects: [metallic]
@@ -20581,7 +20594,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10022
     ean: '8436564929235'
-    details: {set: Weathering Pencils, hex: '#0C2D71', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#0C2D71', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Dark Chipping for Wood
     id: ak-interactive/dark-chipping-for-wood
     status: current
@@ -20589,7 +20602,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10017
     ean: '8436564929181'
-    details: {set: Weathering Pencils, hex: '#8C5A28', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#8C5A28', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Dark Green
     id: ak-interactive/dark-green-weathering-pencils
     status: current
@@ -20597,7 +20610,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10008
     ean: '8436564929099'
-    details: {set: Weathering Pencils, hex: '#1B5533', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#1B5533', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Dark Grey
     id: ak-interactive/dark-grey-weathering-pencils
     status: current
@@ -20605,7 +20618,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10024
     ean: '8436564929259'
-    details: {set: Weathering Pencils, hex: '#525858', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#525858', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Dark Rust
     id: ak-interactive/dark-rust-weathering-pencils
     status: current
@@ -20613,7 +20626,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10013
     ean: '8436564929143'
-    details: {set: Weathering Pencils, hex: '#6C3528', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#6C3528', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Dirty White
     id: ak-interactive/dirty-white-weathering-pencils
     status: current
@@ -20621,7 +20634,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10005
     ean: '8436564929068'
-    details: {set: Weathering Pencils, hex: '#D7D4D2', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#D7D4D2', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Dust / Rainmarks
     id: ak-interactive/dust-rainmarks
     status: current
@@ -20629,7 +20642,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10026
     ean: '8436564929273'
-    details: {set: Weathering Pencils, hex: '#C2B6A9', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#C2B6A9', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Earth Brown
     id: ak-interactive/earth-brown-weathering-pencils
     status: current
@@ -20637,7 +20650,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10028
     ean: '8436564929297'
-    details: {set: Weathering Pencils, hex: '#5B452A', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#5B452A', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Gold
     id: ak-interactive/gold-weathering-pencils
     status: current
@@ -20649,6 +20662,7 @@ paints:
       set: Weathering Pencils
       hex: '#837350'
       hexBasis: chart
+      container: pencil
       type: Marker
       finish: Metallic
       effects: [metallic]
@@ -20659,7 +20673,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10021
     ean: '8436564929228'
-    details: {set: Weathering Pencils, hex: '#6D7B79', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#6D7B79', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Gun Metal (Graphite)
     id: ak-interactive/gun-metal-graphite
     status: current
@@ -20671,6 +20685,7 @@ paints:
       set: Weathering Pencils
       hex: '#545A59'
       hexBasis: chart
+      container: pencil
       type: Marker
       finish: Metallic
       effects: [metallic]
@@ -20681,7 +20696,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10023
     ean: '8436564929242'
-    details: {set: Weathering Pencils, hex: '#2099DA', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#2099DA', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Light Chipping for Wood
     id: ak-interactive/light-chipping-for-wood
     status: current
@@ -20689,7 +20704,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10016
     ean: '8436564929174'
-    details: {set: Weathering Pencils, hex: '#BB9459', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#BB9459', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Light Green
     id: ak-interactive/light-green-weathering-pencils
     status: current
@@ -20697,7 +20712,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10007
     ean: '8436564929082'
-    details: {set: Weathering Pencils, hex: '#769815', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#769815', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Light Rust
     id: ak-interactive/light-rust-weathering-pencils
     status: current
@@ -20705,7 +20720,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10011
     ean: '8436564929129'
-    details: {set: Weathering Pencils, hex: '#AA4723', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#AA4723', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Medium Rust
     id: ak-interactive/medium-rust-weathering-pencils
     status: current
@@ -20713,7 +20728,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10012
     ean: '8436564929136'
-    details: {set: Weathering Pencils, hex: '#973C27', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#973C27', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Neutral Grey
     id: ak-interactive/neutral-grey-weathering-pencils
     status: current
@@ -20721,7 +20736,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10025
     ean: '8436564929266'
-    details: {set: Weathering Pencils, hex: '#9B9FA2', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#9B9FA2', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Olive Green
     id: ak-interactive/olive-green-weathering-pencils
     status: current
@@ -20729,7 +20744,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10006
     ean: '8436564929075'
-    details: {set: Weathering Pencils, hex: '#635C21', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#635C21', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Red Primer
     id: ak-interactive/red-primer-weathering-pencils
     status: current
@@ -20737,7 +20752,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10020
     ean: '8436564929211'
-    details: {set: Weathering Pencils, hex: '#A64041', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#A64041', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Red
     id: ak-interactive/red-weathering-pencils
     status: current
@@ -20745,7 +20760,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10031
     ean: '8436564929327'
-    details: {set: Weathering Pencils, hex: '#D5072F', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#D5072F', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Rubber
     id: ak-interactive/rubber
     status: current
@@ -20753,7 +20768,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10002
     ean: '8436564929037'
-    details: {set: Weathering Pencils, hex: '#322E2A', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#322E2A', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Sand
     id: ak-interactive/sand-weathering-pencils
     status: current
@@ -20761,7 +20776,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10009
     ean: '8436564929105'
-    details: {set: Weathering Pencils, hex: '#C5A676', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#C5A676', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Sepia
     id: ak-interactive/sepia-weathering-pencils
     status: current
@@ -20769,7 +20784,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10010
     ean: '8436564929112'
-    details: {set: Weathering Pencils, hex: '#6D5543', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#6D5543', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Smoke
     id: ak-interactive/smoke-weathering-pencils
     status: current
@@ -20777,7 +20792,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10003
     ean: '8436564929044'
-    details: {set: Weathering Pencils, hex: '#192018', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#192018', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Streaking Dirt
     id: ak-interactive/streaking-dirt
     status: current
@@ -20785,7 +20800,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10030
     ean: '8436564929310'
-    details: {set: Weathering Pencils, hex: '#624D24', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#624D24', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Strong Ocher
     id: ak-interactive/strong-ocher
     status: current
@@ -20793,7 +20808,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10014
     ean: '8436564929150'
-    details: {set: Weathering Pencils, hex: '#CC5D17', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#CC5D17', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Vivid Orange
     id: ak-interactive/vivid-orange
     status: current
@@ -20801,7 +20816,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10015
     ean: '8436564929167'
-    details: {set: Weathering Pencils, hex: '#F34C0E', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#F34C0E', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: White
     id: ak-interactive/white-weathering-pencils
     status: current
@@ -20809,7 +20824,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10004
     ean: '8436564929051'
-    details: {set: Weathering Pencils, hex: '#D5D6D2', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#D5D6D2', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Yellow
     id: ak-interactive/yellow-weathering-pencils
     status: current
@@ -20817,7 +20832,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: AK10032
     ean: '8436564929334'
-    details: {set: Weathering Pencils, hex: '#F5CB05', hexBasis: chart, type: Marker, finish: Matte}
+    details: {set: Weathering Pencils, hex: '#F5CB05', hexBasis: chart, container: pencil, type: Marker, finish: Matte}
   - name: Black Primer and Microfiller
     id: ak-interactive/black-primer-and-microfiller
     status: current
