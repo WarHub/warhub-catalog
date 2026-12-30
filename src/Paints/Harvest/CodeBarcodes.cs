@@ -17,13 +17,14 @@ internal static partial class CodeBarcodes
     }
 
     /// <summary>
-    /// Adds barcodes to a paint. The one it is published under stays its first, because the others may only be of a newer label.
+    /// Adds barcodes to a paint. The one it is published under stays its first, because the others may only be of a newer label,
+    /// unless a shop says that it is of a bottle of <paramref name="anotherSize"/>.
     /// </summary>
-    public static Entry State(BrandReading brand, Paint paint, IReadOnlyList<string> barcodes)
+    public static Entry State(BrandReading brand, Paint paint, IReadOnlyList<string> barcodes, IReadOnlySet<string>? anotherSize = null)
     {
         var entry = brand.EntryOf(paint);
         if (entry.Paint.Ean is { } own && barcodes.All(barcode => barcode == own || entry.Paint.AdditionalEans.Contains(barcode, StringComparer.Ordinal))) return entry;
-        var first = entry.Paint.Ean ?? paint.Ean ?? barcodes[0];
+        var first = entry.Paint.Ean ?? (paint.Ean is { } published && anotherSize?.Contains(published) != true ? published : barcodes[0]);
         entry.Paint = entry.Paint with
         {
             Ean = barcodes.Contains(first, StringComparer.Ordinal) ? first : entry.Paint.Ean,
@@ -72,6 +73,7 @@ internal static partial class CodeBarcodes
         foreach (var (number, paint) in numbered) byCode[Comparable(brand.Maker, number)] = paint;
         foreach (var (number, paint) in numbered) byCode[number] = paint; // 57 and 057 may be two paints
         var stated = new List<(Paint Paint, StoreItem Item)>();
+        var anotherSize = new HashSet<string>(StringComparer.Ordinal);
         foreach (var (row, article, code) in rows)
         {
             // A spreadsheet drops the 0 before a UPC. Most numbers of 11 digits are none, so only one of the maker's own gets it back.
@@ -82,14 +84,18 @@ internal static partial class CodeBarcodes
                 : IsOfMaker(barcode) || shops[(code, barcode)].Skip(1).Any();
             if (!isConfirmed || Barcode.Canonical(barcode) is null) Refuse(item, $"rejected barcode {barcode}");
             else if (byCode.GetValueOrDefault(article, byCode.GetValueOrDefault(code)!) is not { } paint) Refuse(item, code.Length == 0 ? "no paint that is sold has this name alone" : "no paint of the catalog has this code");
-            else if (item.VolumeMl is { } size && paint.Details.VolumeMl is { } own && size != own) Refuse(item, $"rejected barcode {barcode}: it is of {size} ml, and the paint has {own}");
+            else if (item.VolumeMl is { } size && paint.Details.VolumeMl is { } own && size != own)
+            {
+                anotherSize.Add(barcode);
+                Refuse(item, $"rejected barcode {barcode}: it is of {size} ml, and the paint has {own}");
+            }
             else stated.Add((paint, item));
         }
         var holders = stated.ToLookup(row => row.Item.Ean, row => row.Paint, StringComparer.Ordinal);
         foreach (var said in stated.Where(row => IsOnlyOf(row.Paint, row.Item)).GroupBy(row => row.Paint.Id, StringComparer.Ordinal))
         {
             var (paint, first) = said.First();
-            var entry = State(brand, paint, [.. said.Select(row => row.Item.Ean)]);
+            var entry = State(brand, paint, [.. said.Select(row => row.Item.Ean)], anotherSize);
             entry.Paint = entry.Paint.Or(new() { Name = "", Set = "", SourceUrl = first.Url, Source = first.Store });
         }
 

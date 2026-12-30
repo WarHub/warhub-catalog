@@ -26,14 +26,14 @@ internal static partial class SmallShops
             return brand.Placed(row, shop.Capitals ? page with { Name = Titles.Capitalised(page.Name, brand.Rules) } : page, range).WithSize(row);
         }, code: brand.AsWeWrite);
 
-        // A paint in two sizes, each on a page of its own, is one paint: that of the smaller bottle.
+        // A paint in two sizes, each on a page of its own, is one paint: that of the size its range has, or else of the smallest bottle.
         foreach (var bottles in brand.Added.Select(entry => entry.Paint).Where(paint => paint is { ProductCode: not null, VolumeMl: not null }).GroupBy(paint => paint.ProductCode, StringComparer.Ordinal).ToList())
         {
-            var kept = bottles.MinBy(paint => paint.VolumeMl)!;
-            foreach (var larger in bottles.Where(paint => paint.VolumeMl > kept.VolumeMl))
+            var kept = bottles.FirstOrDefault(paint => brand.Rules.Ranges.Any(range => range.Set == paint.Set && range.VolumeMl == paint.VolumeMl)) ?? bottles.MinBy(paint => paint.VolumeMl)!;
+            foreach (var other in bottles.Where(paint => paint.VolumeMl != kept.VolumeMl))
             {
-                brand.Added.RemoveAll(entry => ReferenceEquals(entry.Paint, larger));
-                brand.Refuse(kept.Name, larger.ProductCode, larger.SourceUrl, larger.Source, "a larger bottle of a paint that is here already");
+                brand.Added.RemoveAll(entry => ReferenceEquals(entry.Paint, other));
+                brand.Refuse(kept.Name, other.ProductCode, other.SourceUrl, other.Source, $"a {(other.VolumeMl > kept.VolumeMl ? "larger" : "smaller")} bottle of a paint that is here already");
             }
         }
     }
