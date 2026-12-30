@@ -116,13 +116,15 @@ public class KindsTests
                   - {name: '^blood', isClear: true, finish: Gloss}
                   - {range: Base, code: '^a9', role: texture}
                   - {name: '^blood', role: medium, finish: Satin}
+                  - {name: '^clear primer', role: primer, isColourless: true}
                 """,
-            Added = ["Blood|Base (discontinued)|A99", "Blood Varnish|Base|A97", "Bloody|Base Two|A98", "Blood Red|Base", "Blood Matt|Base", "Blood Spray|Sprays", "Satin Red|Base", "Red|Base"],
+            Added = ["Blood|Base (discontinued)|A99", "Blood Varnish|Base|A97", "Bloody|Base Two|A98", "Blood Red|Base", "Blood Matt|Base", "Blood Spray|Sprays", "Satin Red|Base", "Red|Base", "Clear Primer|Base", "Primer|Base"],
             Overrides = "acme: {Blood Red|Base: {role: primer}}",
         };
         foreach (var id in (string[])["acme/blood", "acme/blood-varnish"]) Assert.Equal((Role.Texture, "Gloss"), (small[id].Role, small[id].Details.Finish));
         Assert.Equal((Role.Medium, "Gloss"), (small["acme/bloody"].Role, small["acme/bloody"].Details.Finish));
         Assert.Equal((Role.Primer, Role.Colour), (small["acme/blood-red"].Role, small["acme/red"].Role));
+        Assert.Equal((Role.Primer, true, Role.Primer, (bool?)null), (small["acme/clear-primer"].Role, small["acme/clear-primer"].Colourless, small["acme/primer"].Role, small["acme/primer"].Colourless));
         // The range, then a line of the file, then the name, then what the brand mostly is.
         Assert.Equal(("Satin", "Gloss", "Satin", "Matte"), (small["acme/blood-spray"].Details.Finish, small["acme/blood-matt"].Details.Finish, small["acme/satin-red"].Details.Finish, small["acme/red"].Details.Finish));
     }

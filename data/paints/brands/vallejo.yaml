@@ -2367,7 +2367,7 @@ paints:
     imageUrl: https://cdn.shopify.com/s/files/1/0999/0963/2330/files/vallejo-artist-acrylic-200ml-427.jpg?v=1774444948
     priceEur: 13.95
     priceDate: '2026-12-23'
-    details: {set: Artist Acrylic, hex: '', volumeMl: 200, container: bottle, type: Standard, finish: Satin}
+    details: {set: Artist Acrylic, hex: '#FEE401', hexBasis: chart, volumeMl: 200, container: bottle, type: Standard, finish: Satin}
   - name: Primrose Cadmium Yellow
     id: vallejo/primrose-cadmium-yellow
     status: current
@@ -2915,7 +2915,7 @@ paints:
     imageUrl: https://cdn.shopify.com/s/files/1/0999/0963/2330/files/vallejo-auxiliary-products-black-gesso-500ml-28491.jpg?v=1793261435
     priceEur: 21.95
     priceDate: '2026-12-23'
-    details: {set: Auxiliaries, hex: '', volumeMl: 500, container: jar, type: Primer, finish: Matte}
+    details: {set: Auxiliaries, hex: '#000000', hexBasis: estimate, volumeMl: 500, container: jar, type: Primer, finish: Matte}
   - name: Black Lava
     id: vallejo/black-lava
     status: current
@@ -2992,6 +2992,7 @@ paints:
   - name: Clear Gesso
     id: vallejo/clear-gesso
     status: current
+    colourless: true
     role: primer
     firstSeen: '2026-12-27'
     productCode: '27.495'
@@ -3909,7 +3910,7 @@ paints:
     imageUrl: https://cdn.shopify.com/s/files/1/0999/0963/2330/files/vallejo-studio-acrylic-gesso-750ml-33.jpg?v=1781784041
     priceEur: 20.95
     priceDate: '2026-12-23'
-    details: {set: Auxiliaries, hex: '', volumeMl: 750, container: jar, type: Primer, finish: Matte}
+    details: {set: Auxiliaries, hex: '#FFFFFF', hexBasis: estimate, volumeMl: 750, container: jar, type: Primer, finish: Matte}
   - name: Textile Medium
     id: vallejo/textile-medium-auxiliaries
     status: current
@@ -4024,7 +4025,7 @@ paints:
     imageUrl: https://cdn.shopify.com/s/files/1/0999/0963/2330/files/vallejo-auxiliary-products-white-gesso-85ml-28100.jpg?v=1793261434
     priceEur: 4.95
     priceDate: '2026-12-23'
-    details: {set: Auxiliaries, hex: '', volumeMl: 85, container: jar, type: Primer, finish: Matte}
+    details: {set: Auxiliaries, hex: '#FFFFFF', hexBasis: estimate, volumeMl: 85, container: jar, type: Primer, finish: Matte}
   - name: White Pumice
     id: vallejo/white-pumice
     status: current
@@ -6541,7 +6542,7 @@ paints:
     priceEur: 3.27
     priceDate: '2026-12-23'
     supersedes: [vallejo/dark-green-game-air]
-    details: {set: Game Air, hex: '', volumeMl: 18, container: dropper, type: Air, finish: Matte}
+    details: {set: Game Air, hex: '#252D22', hexBasis: chart, volumeMl: 18, container: dropper, type: Air, finish: Matte}
   - name: Dead Flesh
     id: vallejo/dead-flesh-game-air-72-735
     status: suspected-discontinued
@@ -22924,7 +22925,8 @@ paints:
     priceDate: '2026-12-23'
     details:
       set: Textile Color
-      hex: ''
+      hex: '#FFFFFF'
+      hexBasis: chart
       volumeMl: 60
       container: bottle
       type: Fabric
@@ -23004,7 +23006,8 @@ paints:
     priceDate: '2026-12-23'
     details:
       set: Textile Color
-      hex: ''
+      hex: '#FFFFFF'
+      hexBasis: chart
       volumeMl: 60
       container: bottle
       type: Fabric

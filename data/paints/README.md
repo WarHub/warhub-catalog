@@ -22,6 +22,7 @@ People write these:
 | `charts/` | charts that their maker has taken from its site, unchanged. They are the maker's work, kept as the source of what we say from them; `swatch-sources.yaml` says where each is from, and `makers/p3.yaml` for the two that no program reads |
 | `store-sources.yaml` | the shops from which barcodes are read, for brands whose maker states none, the most trusted shop first |
 | `confirmed-barcodes.yaml` | barcodes that we make of the maker's number and that a page states too, by page |
+| `pages/<brand>.yaml` | what single pages of shops that no reader reads state of a paint: its barcode, its picture, or only that it is sold there. It fills what the paint lacks and takes the place of nothing but a calculated barcode |
 
 Commands write these. Do not edit them:
 
@@ -72,7 +73,10 @@ Commands write these. Do not edit them:
 - `hexBasis` says how a colour was read: `chart`, `gw-tile` and `svg-fill` (Games Workshop's pictures), or
   `override` when a person set it. `standard` marks the colour of a standard whose number the paint's name states,
   where neither its maker nor the list shows one. `shop` and `community` mark a colour that only a shop or a hobbyist states: it
-  fills an empty one, never of a mirror, a shifting paint or one with flakes, and any colour of the maker takes its place. It is
+  fills an empty one, never of a mirror, a shifting paint or one with flakes, and any colour of the maker takes its place.
+  `estimate` marks a paint that nobody shows: it has the colour of its cap or bottle in a picture, or of the maker's own paint
+  of the same colour in another range. It is there to draw the paint, takes no part in equivalents, and gives way to every
+  other colour. `swatches/<brand>.yaml` names the chart that gave it. `hexBasis` is
   absent for a colour that a list states. The list counts before a chart, but for the charts
   that `chartsBeforeList` in the maker's file names.
 - `effects`, `opacity`, `gradient` and `shiftColours` say how a paint looks where one flat colour does not:

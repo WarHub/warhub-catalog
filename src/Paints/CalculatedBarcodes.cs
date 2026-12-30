@@ -10,13 +10,14 @@ public static class CalculatedBarcodes
 {
     /// <param name="products">Their barcodes all come from evidence.</param>
     public static IReadOnlySet<string> Run(IReadOnlyList<BrandFile> brands, IReadOnlyDictionary<string, PaintMaker> makers, IReadOnlyList<Product> products,
-        IEnumerable<HarvestFile> harvests, IEnumerable<MakerList> lists, IEnumerable<StoreFile> stores, IEnumerable<BarcodePage> pages, PaintOverrides decided)
+        IEnumerable<HarvestFile> harvests, IEnumerable<MakerList> lists, IEnumerable<StoreFile> stores, IEnumerable<BarcodePage> pages, IEnumerable<PaintPage> found, PaintOverrides decided)
     {
         var stated = products.SelectMany(product => product.Barcodes)
             .Concat(harvests.SelectMany(OfHarvest))
             .Concat(lists.SelectMany(list => list.Ranges).SelectMany(range => range.Paints).SelectMany(paint => paint.OtherBarcodes.Append(paint.Barcode)).Select(Barcode.Canonical).OfType<string>())
             .Concat(stores.SelectMany(store => store.Items).Select(item => Barcode.Canonical(item.Ean)).OfType<string>())
             .Concat(pages.SelectMany(page => page.Barcodes))
+            .Concat(found.SelectMany(page => page.Barcodes).Select(Barcode.Canonical).OfType<string>())
             .Concat(OfPeople(decided)).ToHashSet(StringComparer.Ordinal);
         // A barcode that was made of a number the paint no longer has is still ours, so what counts is the maker's block, not the number.
         return brands.SelectMany(brand => makers[brand.BrandSlug].BarcodeBlock is { } block

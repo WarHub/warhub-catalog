@@ -11,7 +11,7 @@ ever sold, for other programs to use.
 4. **Products and paints overlap on purpose.** A pot of paint is both, and its barcode joins them.
    Within each half, one release has one record.
 5. **Evidence, not guesses.** Every value comes from a source we can name, the maker's own word first.
-   What nobody states stays empty.
+   What nobody states stays empty. An estimate says that it is one, and what it was made from.
 6. **Be a good guest.** We read sites slowly, say who we are, and do not ask twice for the same thing.
    Where a site turns us away, we look in web archives. We never publish dealer prices, or a product
    before its maker has announced it.

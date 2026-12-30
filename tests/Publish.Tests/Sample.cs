@@ -31,6 +31,9 @@ internal static class Sample
         new HashSet<string>(StringComparer.Ordinal) { "2000000000060" },
         // The first page of ash grey is on the maker's own site.
         new[] { ("2000000000046", "https://brightone.example/shop/b-10"), ("2000000000046", "https://shop.example/ash"), ("2000000000053", "https://other-shop.example/ash") }.ToLookup(page => page.Item1, page => page.Item2, StringComparer.Ordinal),
+        // Moss has no barcode. Its first page is one of a shop that shows no picture.
+        new[] { ("vale/moss", new PaintPage { Url = "https://shop.example/moss" }), ("vale/moss", new PaintPage { ImageUrl = "https://other-shop.example/moss.jpg" }), ("brightone/ash-grey", new PaintPage { ImageUrl = "https://shop.example/never.jpg" }) }
+            .ToLookup(page => page.Item1, page => page.Item2, StringComparer.Ordinal),
         Data.Taxonomy);
 
     public static Provenance Provenance { get; } = new()

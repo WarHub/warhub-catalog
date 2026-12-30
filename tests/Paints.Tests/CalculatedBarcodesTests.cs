@@ -37,15 +37,17 @@ public class CalculatedBarcodesTests
         Assert.Equal($"{First} {Second}", Run(brands, list: "barcode: '9900000010011'")); // a wrong check digit
         Assert.Equal(Second, Run(brands, shop: new("1001", First, "Red", "https://a", "shop")));
         Assert.Equal(First, Run(brands, page: Second));
+        Assert.Equal(First, Run(brands, found: Second));
         Assert.Equal(Second, Run(brands, decided: $"ruled: {{Red|Base: {{ean: '{First}'}}}}"));
         Assert.Equal($"{First} {Second}", Run(brands, decided: $"ruled: {{Red|Base: {{additionalEans: ['{Second}']}}}}")); // kept, not read
     }
 
-    private static string Run(IReadOnlyList<BrandFile> brands, IReadOnlyList<Product>? products = null, string? harvest = null, string? list = null, StoreItem? shop = null, string? page = null, string decided = "{}") =>
+    private static string Run(IReadOnlyList<BrandFile> brands, IReadOnlyList<Product>? products = null, string? harvest = null, string? list = null, StoreItem? shop = null, string? page = null, string? found = null, string decided = "{}") =>
         string.Join(' ', CalculatedBarcodes.Run(brands, Makers, products ?? [], harvest is null ? [] : [Yaml.Parse<HarvestFile>(harvest, "harvest")],
             list is null ? [] : [Yaml.Parse<MakerList>($"{{source: s, lists: [], ranges: [{{set: Base, paints: {{'1001': {{name: Red, {list}}}}}}}]}}", "list")],
             shop is null ? [] : [new() { Stores = new Dictionary<string, StoreSnapshot>(StringComparer.Ordinal), Items = [shop] }],
-            page is null ? [] : [new() { Title = "A page", Url = "https://a", Read = Small.Today, Barcodes = [page] }], Yaml.Parse<PaintOverrides>(decided, "overrides.yaml")).Order(StringComparer.Ordinal));
+            page is null ? [] : [new() { Title = "A page", Url = "https://a", Read = Small.Today, Barcodes = [page] }],
+            found is null ? [] : [new() { Url = "https://a", OtherEans = [found] }], Yaml.Parse<PaintOverrides>(decided, "overrides.yaml")).Order(StringComparer.Ordinal));
 
     private static BrandFile Brand(string slug, string first, params string[] others) => new()
     {

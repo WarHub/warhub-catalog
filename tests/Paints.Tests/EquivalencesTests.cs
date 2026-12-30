@@ -125,6 +125,13 @@ public class EquivalencesTests
         Assert.Empty(found);
     }
 
+    [Fact]
+    public void An_estimated_colour_is_too_rough_to_compare()
+    {
+        var found = Run(Of("a", ("Grey", Grey)), With(Of("b", ("Primer", Grey)), paint => paint with { Details = paint.Details with { HexBasis = HexBasis.Estimate } }));
+        Assert.Empty(found);
+    }
+
     private static BrandFile Of(string slug, params (string Name, string Hex)[] paints) =>
         new() { Brand = slug, BrandSlug = slug, Source = "", License = "", Paints = [.. paints.Select(paint => Was($"{slug}/{paint.Name}", paint.Name, hex: paint.Hex))] };
 

@@ -85,11 +85,12 @@ internal static partial class SmallShops
     }
 
     public static void TwoThinCoats(BrandReading brand) =>
-        // The table is a seller's, and so are its pictures.
-        brand.Read(brand.Rows("mfr-trans-atlantis"), (row, page) => brand.Placed(row, page) with { Name = Titles.Capitalised(page.Name.Replace('’', '\''), brand.Rules), ImageUrl = null });
+        // Some pictures in the table come through a service that makes them small. The maker's own file is the large one.
+        brand.Read(brand.Rows("mfr-trans-atlantis"), (row, page) => brand.Placed(row, page) with { Name = Titles.Capitalised(page.Name.Replace('’', '\''), brand.Rules), ImageUrl = page.ImageUrl is { } picture ? PictureService().Replace(picture, "https://$1") : null });
 
     [GeneratedRegex(@"^P3 Paints:\s*", RegexOptions.CultureInvariant)] private static partial Regex P3Title();
     [GeneratedRegex(@"(?: Spray Primer| Spray|\s*\*)\z", RegexOptions.CultureInvariant)] private static partial Regex AfterTtCombat();
+    [GeneratedRegex(@"^https://i[0-9]\.wp\.com/([^?]+).*\z", RegexOptions.CultureInvariant)] private static partial Regex PictureService();
     [GeneratedRegex("^Turbo Dork ", RegexOptions.CultureInvariant)] private static partial Regex BeforeTurboDork();
     [GeneratedRegex(@"\s+-\s+([0-9]+)\s?ml\z", RegexOptions.CultureInvariant)] private static partial Regex LargeBottle();
 }

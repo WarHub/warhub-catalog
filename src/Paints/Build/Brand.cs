@@ -33,6 +33,7 @@ internal sealed class Brand
     public IReadOnlyDictionary<PaintKey, SwatchEntry> Swatches { get; }
 
     public IEnumerable<ColourStandard> Standards => inputs.Standards.Values;
+    public IReadOnlyList<PageShop> Pages => Of(inputs.Pages, []);
     public RosterFile? Roster => inputs.Rosters.GetValueOrDefault(Slug);
     public HarvestFile Harvest => inputs.Harvests.GetValueOrDefault(Slug) ?? new();
     public string? UpstreamList => Maker.Arcturus is { } name ? inputs.Arcturus.GetValueOrDefault(name) : null;

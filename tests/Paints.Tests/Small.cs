@@ -23,6 +23,8 @@ internal sealed class Small
     public string[] Added { get; init; } = [];
     public string Swatches { get; init; } = "{}";
     public string Standards { get; init; } = "{}";
+    /// <summary>The paints of one shop whose pages were found one by one.</summary>
+    public string? Found { get; init; }
     /// <summary>The whole of <c>overrides.yaml</c>.</summary>
     public string Overrides { get; init; } = "{}";
     public Paint[] Published { get; init; } = [];
@@ -59,6 +61,7 @@ internal sealed class Small
         Swatches = Yaml.Parse<Dictionary<string, SwatchFile>>($"acme:\n  colours: {Indented(Swatches)}", "swatches"),
         Standards = Yaml.Parse<Dictionary<string, ColourStandard>>(Standards, "standards.yaml"),
         Overrides = Yaml.Parse<PaintOverrides>(Overrides, "overrides.yaml"),
+        Pages = Found is null ? new(StringComparer.Ordinal) : Yaml.Parse<Dictionary<string, IReadOnlyList<PageShop>>>($"acme: [{{shop: A shop, read: '2026-12-25', paints: {Found}}}]", "pages"),
         Archive = [.. Published.GroupBy(paint => paint.Id.Split('/')[0], StringComparer.Ordinal).Select(brand => new BrandFile { Brand = brand.Key, BrandSlug = brand.Key, Source = "", License = "", RetiredIds = brand.Key == "acme" ? RetiredIds : [], Paints = [.. brand] })],
         Liveness = Liveness,
     };

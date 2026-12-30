@@ -27,6 +27,7 @@ FS:
   source: https://people.csail.mit.edu/jaffer/Color/FED-STD-595C.txt
   number: '\bF\.?S\.?[ -]?([123][0-9]{4})\b'
   sheens: ['3', '2', '1'] # flat, semigloss, gloss
+  metals: ['17043', '17178', '27043'] # gold and aluminium
   colours:
     '10032': '#29170E'
     '10045': '#51403B'
@@ -618,6 +619,7 @@ RAL:
   title: RAL Classic
   source: https://en.wikipedia.org/wiki/List_of_RAL_colours
   number: '\bRAL[ -]?([0-9]{4})\b'
+  metals: ['1035', '1036', '3032', '3033', '4011', '4012', '5025', '5026', '6035', '6036', '7048', '8029', '9006', '9007', '9022', '9023'] # pearls, and the two aluminiums
   colours:
     '1000': '#CDBA88'
     '1001': '#D0B084'

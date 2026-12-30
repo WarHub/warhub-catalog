@@ -34,6 +34,7 @@ ranges:
   Panel Line Accent Color: {type: Wash, volumeMl: 10, container: jar}
 names:
 - {role: medium, name: '^Chipping liquid$'}
+- {isColourless: true, name: '^(Metal primer|Primer for nylon & polypropylene)$'}
 - {isClear: true, name: '^smoke(\s+(gr[ae]y|blue))?$'}
 # An X is a gloss paint and an XF a flat one, in the markers as in the jars.
 - {finish: Gloss, range: Paint Markers, code: '^X-'}

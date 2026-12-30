@@ -33,6 +33,12 @@ ammo-mig:
     rail-center-2023-first:
       source: https://web.archive.org/web/20240718225045id_/https://zaratren.com/img/cms/AMMO-Catalogue-2023_AMMO-Rail-Center_compressed.pdf
       sourceSha256: 871d84b7d6cd4aca5ae735c6c54767152e42b6cb128aa928ec4722a2d4e9e109
+    two-easy-markers-1:
+      source: https://www.alphaspel.se/media/products/68680554-6548-418c-9eba-12a03155df48
+      sourceSha256: 1a8213769bd2c7d24428cc7db405ef3f3fe3915a8529d26b1fe3d6ff4a75af7d
+    two-easy-markers-2:
+      source: https://www.alphaspel.se/media/products/636d4ab4-5806-4257-9cb0-c36306a4590b
+      sourceSha256: d6926fb7db8bf1df8561817b61777ca2b8d9f67f5e82a1db0123046f05c03382
   colours:
     50's 60's Rosso Corsa|Cobra Motor|AMIG0312: {hex: '#EC3E31', method: item-image, chart: shop-cobra}
     AMMO Yellow|Oilbrushers|AMIG3502: {hex: '#FEC41F', method: grid-image, chart: catalogue-2023-oilbrushers-1, page: 62}
@@ -96,9 +102,11 @@ ammo-mig:
     Aotake Blue|ATOM|ATOM-20176: {hex: '#558BDA', method: pdf-chart, chart: atom-conversion-chart, page: 2, confidence: medium}
     Aotake Blue|Acrylics|AMIG0267: {hex: '#627CB4', method: item-image, chart: shop-acrylics, confidence: medium}
     Aotake Green|ATOM|ATOM-20175: {hex: '#5A9F77', method: pdf-chart, chart: atom-conversion-chart, page: 2, confidence: medium}
+    Aotake Green|Acrylics|AMIG0268: {hex: '#5A9F77', method: estimate, chart: same-colour}
     Aquamarine|ATOM|ATOM-20116: {hex: '#00CFC8', method: pdf-chart, chart: atom-conversion-chart, page: 1, confidence: medium}
     Arid Dry Ground|Acrylic Textures|AMIG2150: {hex: '#BBB3A0', method: item-image, chart: shop-acrylic-textures, confidence: medium}
     Armoured Glass|A-Stand|AMIG2406: {hex: '#1C9E8C', method: item-image, chart: shop-a-stand, confidence: medium}
+    Army Green/Sand Yellow|Ionic Smart Markers|IONIC-1712: {hex: '#9B953F', method: grid-image, chart: two-easy-markers-2, page: 0}
     Army Green|Pigments|AMIG3019: {hex: '#3F3B24', method: item-image, chart: shop-pigments, confidence: medium}
     Ash Black|Matt Shaders|AMIG0759: {hex: '#5C5954', method: item-image, chart: shop-matt-shaders}
     Ash Black|Rail Center - Matt Shaders|R-2403: {hex: '#595855', method: item-image, chart: shop-rail-center-matt-shaders}
@@ -175,6 +183,7 @@ ammo-mig:
     Beige Leather|Cobra Motor|AMIG0302: {hex: '#E0BD91', method: item-image, chart: shop-cobra}
     Beige Pink|ATOM|ATOM-20044: {hex: '#FFB37C', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
     Beige Pink|Acrylic Colors for Figures|F-558: {hex: '#E6B682', method: item-image, chart: shop-figures}
+    Beige/White|Ionic Smart Markers|IONIC-1701: {hex: '#E1DDC4', method: grid-image, chart: two-easy-markers-2, page: 0}
     Beige|Matt Shaders|AMIG0729: {hex: '#EDE0C9', method: item-image, chart: shop-matt-shaders}
     Bile Green|ATOM|ATOM-20087: {hex: '#D9D367', method: pdf-chart, chart: atom-conversion-chart, page: 1, confidence: medium}
     Bile Green|Matt Shaders|AMIG0745: {hex: '#C3CB59', method: item-image, chart: shop-matt-shaders}
@@ -204,9 +213,12 @@ ammo-mig:
     Black Smoke|Ionic Smart Pigments|IONIC-1367: {hex: '#151313', method: item-image, chart: shop-ionic-pigments}
     Black Wash|Acrylic Washes|AMIG0711: {hex: '#373A44', method: item-image, chart: shop-acrylic-washes, confidence: medium}
     Black Wash|Ionic Smart Washes|IONIC-0401: {hex: '#282A2E', method: item-image, chart: shop-ionic-washes, confidence: medium}
+    Black/Dark Grey|Ionic Smart Markers|IONIC-1700: {hex: '#1A1C1B', method: grid-image, chart: two-easy-markers-2, page: 0}
+    Black|Missing Link|AMIG0411: {hex: '#0D0A0F', method: estimate, chart: same-colour}
     Black|Oilbrushers|AMIG3500: {hex: '#0D0A0F', method: grid-image, chart: catalogue-2023-oilbrushers-1, page: 62}
     Black|Pigments|AMIG3001: {hex: '#151314', method: item-image, chart: shop-pigments}
     Black|Rail Center - Oilbrushers|R-2600: {hex: '#1B191A', method: item-image, chart: shop-rail-center-oilbrushers}
+    Black|Rail Center - Primers|R-0451: {hex: '#181818', method: estimate, chart: same-colour}
     Black|Titans Hobby|TTH100: {hex: '#05060A', method: grid-image, chart: catalogue-2023-titans-hobby, page: 22}
     Bleached Bone|Ionic Drybrush|IONIC-1419: {hex: '#E9E8D6', method: item-image, chart: shop-ionic-drybrush}
     Blood Red|ATOM|ATOM-20031: {hex: '#D12B24', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
@@ -215,6 +227,7 @@ ammo-mig:
     Blue Canvas|Cobra Motor|AMIG0330: {hex: '#5D7CC2', method: item-image, chart: shop-cobra}
     Blue Dirt|Panel Line Washes|AMIG1619: {hex: '#3B4B4B', method: item-image, chart: shop-panel-line-washes}
     Blue Gray|ATOM|ATOM-20134: {hex: '#6A8A98', method: pdf-chart, chart: atom-conversion-chart, page: 2, confidence: medium}
+    Blue Gray|Missing Link|AMIG0417: {hex: '#6A8A98', method: estimate, chart: same-colour}
     Blue Grey|Panel Line Washes|AMIG1613: {hex: '#627D88', method: item-image, chart: shop-panel-line-washes}
     Blue Ink|Ionic Smart Inks|IONIC-0385: {hex: '#2551B2', method: item-image, chart: shop-ionic-inks, confidence: medium}
     Blue Wash|Acrylic Washes|AMIG0706: {hex: '#505457', method: item-image, chart: shop-acrylic-washes, confidence: medium}
@@ -264,6 +277,7 @@ ammo-mig:
           - {pos: 0.5, hex: '#A2A2A2'}
           - {pos: 0.7, hex: '#CDCDCD'}
           - {pos: 0.9, hex: '#EDEDED'}
+    Bright Silver Highlight|Ionic Real Heavy Metal|IONIC-0840: {hex: '#EBEBEB', method: estimate, chart: same-colour}
     Bright Silver Metallic Wash|Ionic Real Heavy Metal|IONIC-0820: {hex: '#B6B6B6', method: item-image, chart: shop-ionic-metal, confidence: medium}
     Bright Turquoise|Ionic Drybrush|IONIC-1409: {hex: '#48C5DB', method: item-image, chart: shop-ionic-drybrush}
     Bright Violet|Acrylic Colors for Figures|F-539: {hex: '#75658C', method: grid-image, chart: catalogue-2023-figures-right, page: 41}
@@ -277,6 +291,7 @@ ammo-mig:
     Brown Leather|Cobra Motor|AMIG0319: {hex: '#C79151', method: item-image, chart: shop-cobra}
     Brown Orange|Acrylic Colors for Figures|F-557: {hex: '#A67D54', method: item-image, chart: shop-figures}
     Brown Oxide|Ionic Drybrush|IONIC-1401: {hex: '#5E4131', method: item-image, chart: shop-ionic-drybrush}
+    Brown Oxide|Rail Center - Primers|R-0453: {hex: '#412017', method: estimate, chart: same-colour}
     Brown Primer & Microfiller|A-Stand|AMIG2353: {hex: '#A49C75', method: item-image, chart: shop-a-stand}
     Brown Wash for Dark Yellow|Acrylic Washes|AMIG0700: {hex: '#4A3E2F', method: item-image, chart: shop-acrylic-washes, confidence: medium}
     Brown Wash for Sand|Acrylic Washes|AMIG0707: {hex: '#5D534A', method: item-image, chart: shop-acrylic-washes, confidence: medium}
@@ -287,6 +302,7 @@ ammo-mig:
     Brown for Dark Yellow|Filters|AMIG1511: {hex: '#796962', method: item-image, chart: shop-filters, confidence: medium}
     Brown for Desert Yellow|Filters|AMIG1504: {hex: '#7B6C47', method: item-image, chart: shop-filters, confidence: medium}
     Brown for White|Filters|AMIG1500: {hex: '#8E5E4D', method: item-image, chart: shop-filters, confidence: medium}
+    Brown/Clay|Ionic Smart Markers|IONIC-1710: {hex: '#8D6947', method: grid-image, chart: two-easy-markers-2, page: 0}
     Brown|ATOM|ATOM-20057: {hex: '#673B29', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
     Bubble White|Ionic Smart Colors|IONIC-0203: {hex: '#C1D1E1', method: item-image, chart: shop-ionic}
     Buff|Acrylic Colors for Figures|F-563: {hex: '#A6A37D', method: item-image, chart: shop-figures}
@@ -352,8 +368,11 @@ ammo-mig:
     Carmine|ATOM|ATOM-20032: {hex: '#BE2718', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
     Chipping|ATOM|ATOM-20064: {hex: '#2C0607', method: pdf-chart, chart: atom-conversion-chart, page: 1}
     Chipping|DIO Drybrush|AMIG0618: {hex: '#5E4131', method: item-image, chart: shop-dio-drybrush}
+    Chocolate Brown/Earth|Ionic Smart Markers|IONIC-1715: {hex: '#56453F', method: grid-image, chart: two-easy-markers-2, page: 0}
     Chocolate Brown|Matt Shaders|AMIG0756: {hex: '#845F40', method: item-image, chart: shop-matt-shaders}
     Chocolate Brown|Pigments|AMIG3060: {hex: '#402B28', method: item-image, chart: shop-pigments, confidence: medium}
+    Chrome Effect for Black Gloss|Cobra Motor|AMIG0343: {hex: '#B3B3B3', method: estimate, chart: same-colour}
+    Chrome Marker|Ionic Smart Markers|IONIC-0577: {hex: '#B3B3B3', method: estimate, chart: same-colour}
     Chrome for Lexan|A-Stand|AMIG2313:
       hex: '#D7D7D7'
       method: item-image
@@ -521,6 +540,7 @@ ammo-mig:
     Dark Green|ATOM|ATOM-20092: {hex: '#00482D', method: pdf-chart, chart: atom-conversion-chart, page: 1}
     Dark Green|Acrylic Colors for Figures|F-556: {hex: '#4B4F38', method: item-image, chart: shop-figures}
     Dark Green|Matt Shaders|AMIG0739: {hex: '#939E62', method: item-image, chart: shop-matt-shaders}
+    Dark Green|Missing Link|AMIG0412: {hex: '#243625', method: estimate, chart: same-colour}
     Dark Green|Oilbrushers|AMIG3507: {hex: '#243625', method: grid-image, chart: catalogue-2023-oilbrushers-1, page: 62}
     Dark Green|Rail Center - Matt Shaders|R-2408: {hex: '#A4AF6E', method: item-image, chart: shop-rail-center-matt-shaders}
     Dark Green|Shaders|AMIG0866:
@@ -540,9 +560,11 @@ ammo-mig:
     Dark Olive Green 2|Acrylics|AMIG0276: {hex: '#242A1D', method: item-image, chart: shop-acrylics}
     Dark Olive Green FS 34130|Acrylic Colors for Figures|F-503: {hex: '#4D5F46', method: grid-image, chart: catalogue-2023-figures-left, page: 41}
     Dark Olive Green|ATOM|ATOM-20072: {hex: '#6A6709', method: pdf-chart, chart: atom-conversion-chart, page: 1}
+    Dark Purple/Purple|Ionic Smart Markers|IONIC-1707: {hex: '#4C3C8B', method: grid-image, chart: two-easy-markers-1, page: 0}
     Dark Red Brown|Panel Line Washes|AMIG1605: {hex: '#54221B', method: item-image, chart: shop-panel-line-washes}
     Dark Russian 4BO FS-34259|Ionic Smart Colors|IONIC-1003: {hex: '#344710', method: item-image, chart: shop-ionic}
     Dark Rust|ATOM|ATOM-20047: {hex: '#972908', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
+    Dark Rust|Missing Link|AMIG0413: {hex: '#893B24', method: estimate, chart: same-colour}
     Dark Rust|Rail Center|R-0033: {hex: '#A2453F', method: pdf-chart, chart: rail-center-2023, page: 7}
     Dark Sand|DIO Drybrush|AMIG0620: {hex: '#C9A67E', method: item-image, chart: shop-dio-drybrush}
     Dark Sea Blue|Panel Line Washes|AMIG1603: {hex: '#030A27', method: item-image, chart: shop-panel-line-washes}
@@ -568,10 +590,12 @@ ammo-mig:
     Deep Oxide|U-Rust|AMIG2251: {hex: '#964F38', method: item-image, chart: shop-u-rust, confidence: medium}
     Deep Rust|Rail Center - Pigments|R-2303: {hex: '#732B1B', method: item-image, chart: shop-rail-center-pigments, confidence: medium}
     Desert Dust|Ionic Smart Pigments|IONIC-1377: {hex: '#B39073', method: item-image, chart: shop-ionic-pigments, confidence: medium}
+    Desert Dust|Rail Center - Nature Effects|R-2203: {hex: '#B39073', method: estimate, chart: same-colour}
     Desert Sand|ATOM|ATOM-20007: {hex: '#D6B77F', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
     Desert Yellow|Titans Hobby|TTH111: {hex: '#8C702F', method: grid-image, chart: catalogue-2023-titans-hobby, page: 22}
     Dirt|Acrylic Filters|AMIG0800: {hex: '#5E5246', method: item-image, chart: shop-acrylic-filters, confidence: medium}
     Dirt|Matt Shaders|AMIG0736: {hex: '#907C69', method: item-image, chart: shop-matt-shaders}
+    Dirt|Missing Link|AMIG0410: {hex: '#907C69', method: estimate, chart: same-colour}
     Dirt|Rail Center - Matt Shaders|R-2405: {hex: '#8E7A67', method: item-image, chart: shop-rail-center-matt-shaders}
     Dirt|Shaders|AMIG0853:
       hex: '#7D6E5C'
@@ -633,9 +657,11 @@ ammo-mig:
     Dwarf Flesh|Matt Shaders|AMIG0733: {hex: '#CD9B74', method: item-image, chart: shop-matt-shaders}
     Earth Brown|ATOM|ATOM-20052: {hex: '#A24C27', method: pdf-chart, chart: atom-conversion-chart, page: 0}
     Earth Clay|Oilbrushers|AMIG3524: {hex: '#6B3421', method: grid-image, chart: catalogue-2023-oilbrushers-2, page: 63}
+    Earthy Yellow/Yellow|Ionic Smart Markers|IONIC-1705: {hex: '#E0C055', method: grid-image, chart: two-easy-markers-1, page: 0}
     Earth|ATOM|ATOM-20051: {hex: '#8E613C', method: pdf-chart, chart: atom-conversion-chart, page: 0}
     Earth|DIO Drybrush|AMIG0619: {hex: '#9E7758', method: item-image, chart: shop-dio-drybrush}
     Earth|Matt Shaders|AMIG0735: {hex: '#C49C86', method: item-image, chart: shop-matt-shaders}
+    Earth|Missing Link|AMIG0409: {hex: '#964E2D', method: estimate, chart: same-colour}
     Earth|Nature Effects|AMIG1403: {hex: '#8E8173', method: item-image, chart: shop-nature-effects, confidence: medium}
     Earth|Oilbrushers|AMIG3514: {hex: '#964E2D', method: grid-image, chart: catalogue-2023-oilbrushers-1, page: 62}
     Earth|Rail Center - Matt Shaders|R-2406: {hex: '#D1B09D', method: item-image, chart: shop-rail-center-matt-shaders}
@@ -670,8 +696,10 @@ ammo-mig:
     FS 34159 Green Grey|Acrylics|AMIG0277: {hex: '#5C6256', method: item-image, chart: shop-acrylics}
     Factory Dirt Ground|Pigments|AMIG3030: {hex: '#818A67', method: item-image, chart: shop-pigments, confidence: medium}
     Faded Green|ATOM|ATOM-20085: {hex: '#AECB85', method: pdf-chart, chart: atom-conversion-chart, page: 1}
+    Faded Green|Missing Link|AMIG0408: {hex: '#AECB85', method: estimate, chart: same-colour}
     Faded Yellow|ATOM|ATOM-20016: {hex: '#E1D378', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
     Faded Yellow|DIO Drybrush|AMIG0624: {hex: '#ECE482', method: item-image, chart: shop-dio-drybrush}
+    Faded Yellow|Missing Link|AMIG0402: {hex: '#D8CD73', method: estimate, chart: same-colour}
     Farm Dark Earth|Pigments|AMIG3027: {hex: '#241E11', method: item-image, chart: shop-pigments}
     Fern Green|ATOM|ATOM-20091: {hex: '#005E23', method: pdf-chart, chart: atom-conversion-chart, page: 1}
     Field Green|Oilbrushers|AMIG3506: {hex: '#3D4225', method: grid-image, chart: catalogue-2023-oilbrushers-1, page: 62}
@@ -685,6 +713,7 @@ ammo-mig:
     Flesh Tone Ink|Ionic Smart Inks|IONIC-0389: {hex: '#993623', method: item-image, chart: shop-ionic-inks, confidence: medium}
     Flesh Tone|Titans Hobby|TTH115: {hex: '#F4B0A0', method: grid-image, chart: catalogue-2023-titans-hobby, page: 22}
     Flesh|DIO Drybrush|AMIG0635: {hex: '#E59363', method: item-image, chart: shop-dio-drybrush}
+    Flesh|Missing Link|AMIG0406: {hex: '#F4CCAA', method: estimate, chart: same-colour}
     Fluor Blue|Pigments|AMIG3039: {hex: '#1370F2', method: item-image, chart: shop-pigments, confidence: medium}
     Fluor Coral Red|Pigments|AMIG3035: {hex: '#F5503A', method: item-image, chart: shop-pigments, confidence: medium}
     Fluor Fuchsia|Pigments|AMIG3037: {hex: '#FA3982', method: item-image, chart: shop-pigments, confidence: medium}
@@ -697,19 +726,27 @@ ammo-mig:
     Fluorescent Green|Ionic Smart Pigments|IONIC-1358: {hex: '#3ACB0D', method: item-image, chart: shop-ionic-pigments, confidence: medium}
     Fluorescent Orange|Ionic Smart Pigments|IONIC-1359: {hex: '#FF8238', method: item-image, chart: shop-ionic-pigments, confidence: medium}
     Fluorescent Yellow|Ionic Smart Pigments|IONIC-1360: {hex: '#E2EC3B', method: item-image, chart: shop-ionic-pigments}
+    Forest Green/Leaf Green|Ionic Smart Markers|IONIC-1702: {hex: '#728256', method: grid-image, chart: two-easy-markers-2, page: 0}
     Forest Green|ATOM|ATOM-20093: {hex: '#005B36', method: pdf-chart, chart: atom-conversion-chart, page: 1, confidence: medium}
     Freight Red|Rail Center|R-0025: {hex: '#A2422C', method: pdf-chart, chart: rail-center-2023, page: 6}
     French Blue|ATOM|ATOM-20105: {hex: '#006B7A', method: pdf-chart, chart: atom-conversion-chart, page: 1, confidence: medium}
     French Blue|Acrylic Filters|AMIG0807: {hex: '#435873', method: item-image, chart: shop-acrylic-filters, confidence: medium}
+    Fresh Dust|Rail Center - Nature Effects|R-2201: {hex: '#968C71', method: estimate, chart: same-colour}
+    Fresh Engine Oil|Effects Brushers|AMIG1800: {hex: '#5B524C', method: estimate, chart: same-colour}
     Fresh Engine Oil|Nature Effects|AMIG1408: {hex: '#5B524C', method: item-image, chart: shop-nature-effects, confidence: medium}
     Fresh Mud|Nature Effects|AMIG1402: {hex: '#635744', method: item-image, chart: shop-nature-effects, confidence: medium}
+    Fresh Oil Staining|Rail Center - Nature Effects|R-2206: {hex: '#5B524C', method: estimate, chart: same-colour}
+    Fresh Rust Wash|Rail Center - Washes|R-2001: {hex: '#A9582C', method: estimate, chart: same-colour}
     Fresh Rust|Ionic Drybrush|IONIC-1398: {hex: '#F7BE26', method: item-image, chart: shop-ionic-drybrush}
     Fresh Rust|Ionic Smart Pigments|IONIC-1373: {hex: '#A9582C', method: item-image, chart: shop-ionic-pigments, confidence: medium}
     Fresh Rust|Rail Center - Pigments|R-2304: {hex: '#A9582D', method: item-image, chart: shop-rail-center-pigments, confidence: medium}
+    Fresh Streaking Dust|Rail Center - Streaking Effects|R-2104: {hex: '#D8CAB0', method: estimate, chart: same-colour}
     Frost Grey|Cobra Motor|AMIG0335: {hex: '#CED4DD', method: item-image, chart: shop-cobra}
     Fuchsia|ATOM|ATOM-20034: {hex: '#EB288F', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
     Fuel Staining|Rail Center - Nature Effects|R-2207: {hex: '#604624', method: item-image, chart: shop-rail-center-nature, confidence: medium}
+    Fuel Stains|Effects Brushers|AMIG1801: {hex: '#A69066', method: estimate, chart: same-colour}
     Fuel Stains|Nature Effects|AMIG1409: {hex: '#A69066', method: item-image, chart: shop-nature-effects, confidence: medium}
+    Garnet Pink/Grape Fruit Pink|Ionic Smart Markers|IONIC-1708: {hex: '#EFAE9A', method: grid-image, chart: two-easy-markers-1, page: 0}
     Gelbbraun 8020|ATOM|ATOM-20015: {hex: '#F3D182', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
     German Field Grey|Titans Hobby|TTH119: {hex: '#5F5F55', method: item-image, chart: shop-titans-hobby}
     German Sand Beige RAL 8031|ATOM|ATOM-20006: {hex: '#D5B87D', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
@@ -776,6 +813,7 @@ ammo-mig:
     Grey for White|Filters|AMIG1501: {hex: '#6D6C68', method: item-image, chart: shop-filters, confidence: medium}
     Grey for Yellow Sand|Filters|AMIG1505: {hex: '#736D5D', method: item-image, chart: shop-filters, confidence: medium}
     Grey|ATOM|ATOM-20135: {hex: '#8F9399', method: pdf-chart, chart: atom-conversion-chart, page: 2, confidence: medium}
+    Grey|Rail Center - Primers|R-0452: {hex: '#6B6B6B', method: estimate, chart: same-colour}
     Grigio Thalasse|Cobra Motor|AMIG0344:
       hex: '#E3E3E3'
       method: item-image
@@ -837,6 +875,7 @@ ammo-mig:
           - {pos: 0.5, hex: '#717171'}
           - {pos: 0.7, hex: '#8F8F8F'}
           - {pos: 0.9, hex: '#ACACAC'}
+    Gunship Grey FS 36118|Titans Hobby|TTH125: {hex: '#3F4551', method: estimate, chart: same-colour}
     Hazelnut|Matt Shaders|AMIG0731: {hex: '#F3CC52', method: item-image, chart: shop-matt-shaders}
     Heavy Earth|Heavy Mud|AMIG1704: {hex: '#60482F', method: item-image, chart: shop-heavy-mud, confidence: medium}
     Hellblau RLM 65|ATOM|ATOM-20127: {hex: '#C5DFE6', method: pdf-chart, chart: atom-conversion-chart, page: 2, confidence: medium}
@@ -929,6 +968,7 @@ ammo-mig:
     Khaki Green|ATOM|ATOM-20025: {hex: '#CAC677', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
     Khaki Green|Acrylic Colors for Figures|F-554: {hex: '#C2BE72', method: item-image, chart: shop-figures}
     Khaki Green|Acrylic Filters|AMIG0812: {hex: '#735D21', method: item-image, chart: shop-acrylic-filters, confidence: medium}
+    Khaki Green|Missing Link|AMIG0415: {hex: '#545035', method: estimate, chart: same-colour}
     Khaki Grey|Acrylic Colors for Figures|F-560: {hex: '#867553', method: item-image, chart: shop-figures}
     Khaki Grey|Ionic Smart Colors|IONIC-1016: {hex: '#887C46', method: item-image, chart: shop-ionic}
     Kursk Soil|Nature Effects|AMIG1400: {hex: '#A49C64', method: item-image, chart: shop-nature-effects, confidence: medium}
@@ -940,6 +980,7 @@ ammo-mig:
     Lichen Green|Ionic Smart Colors|IONIC-1014: {hex: '#6D6912', method: item-image, chart: shop-ionic}
     Light Blue|ATOM|ATOM-20122: {hex: '#C6DFE9', method: pdf-chart, chart: atom-conversion-chart, page: 2, confidence: medium}
     Light Blue|DIO Drybrush|AMIG0613: {hex: '#C8DDDE', method: item-image, chart: shop-dio-drybrush}
+    Light Blue|Missing Link|AMIG0405: {hex: '#B4CEDB', method: estimate, chart: same-colour}
     Light Brick|DIO Drybrush|AMIG0626: {hex: '#C69D34', method: item-image, chart: shop-dio-drybrush}
     Light Brown|Acrylic Colors for Figures|F-531: {hex: '#80694A', method: grid-image, chart: catalogue-2023-figures-right, page: 41}
     Light Clay|Matt Shaders|AMIG0730: {hex: '#EFD1A1', method: item-image, chart: shop-matt-shaders}
@@ -966,6 +1007,7 @@ ammo-mig:
     Light Green Livery|Rail Center|R-0015: {hex: '#497043', method: pdf-chart, chart: rail-center-2023, page: 6}
     Light Green|Ionic Drybrush|IONIC-1397: {hex: '#DCE4CD', method: item-image, chart: shop-ionic-drybrush}
     Light Green|Matt Shaders|AMIG0743: {hex: '#BED067', method: item-image, chart: shop-matt-shaders}
+    Light Green|Missing Link|AMIG0403: {hex: '#93AF75', method: estimate, chart: same-colour}
     Light Green|Shaders|AMIG0863:
       hex: '#B6C17E'
       method: item-image
@@ -1064,6 +1106,7 @@ ammo-mig:
     Marine Blue|Acrylic Colors for Figures|F-518: {hex: '#043655', method: grid-image, chart: catalogue-2023-figures-left, page: 41}
     Marine Blue|Acrylic Filters|AMIG0808: {hex: '#38587A', method: item-image, chart: shop-acrylic-filters, confidence: medium}
     Marine Blue|Matt Shaders|AMIG0748: {hex: '#A1B6D3', method: item-image, chart: shop-matt-shaders}
+    Marine Blue|Missing Link|AMIG0404: {hex: '#2D4775', method: estimate, chart: same-colour}
     Marine Blue|Oilbrushers|AMIG3527: {hex: '#2D4775', method: grid-image, chart: catalogue-2023-oilbrushers-2, page: 63}
     Marine Blue|Shaders|AMIG0861:
       hex: '#98ABC6'
@@ -1090,6 +1133,7 @@ ammo-mig:
     Medium Brown|Streakingbrushers|AMIG1250: {hex: '#774539', method: pdf-chart, chart: leaflet-weathering-streakingbrushers, page: 1}
     Medium Earth|Rail Center - Pigments|R-2302: {hex: '#846C4A', method: item-image, chart: shop-rail-center-pigments, confidence: medium}
     Medium German Yellow|DIO Drybrush|AMIG0617: {hex: '#D7C765', method: item-image, chart: shop-dio-drybrush}
+    Medium Gray|Missing Link|AMIG0418: {hex: '#A5A6A8', method: estimate, chart: same-colour}
     Medium Green|DIO Drybrush|AMIG0606: {hex: '#B7BD91', method: item-image, chart: shop-dio-drybrush}
     Medium Green|Rail Center|R-0035: {hex: '#04633B', method: pdf-chart, chart: rail-center-2023, page: 7}
     Medium Grey|Acrylic Filters|AMIG0805: {hex: '#565656', method: item-image, chart: shop-acrylic-filters, confidence: medium}
@@ -1155,6 +1199,7 @@ ammo-mig:
           - {pos: 0.7, hex: '#D9D9D9'}
           - {pos: 0.9, hex: '#F4F4F4'}
     Mitsubishi Interior Green|Acrylics|AMIG0270: {hex: '#646A22', method: item-image, chart: shop-acrylics}
+    Mocha/Brown|Ionic Smart Markers|IONIC-1709: {hex: '#81574F', method: grid-image, chart: two-easy-markers-1, page: 0}
     Moist Ground|Heavy Mud|AMIG1703: {hex: '#8A7B6C', method: item-image, chart: shop-heavy-mud, confidence: medium}
     Molten Red Base|Ionic Real Heavy Metal|IONIC-0804: {hex: '#F37D69', method: item-image, chart: shop-ionic-metal, confidence: medium}
     Molten Red Highlight|Ionic Real Heavy Metal|IONIC-0844: {hex: '#FDD3BF', method: item-image, chart: shop-ionic-metal, confidence: medium}
@@ -1171,11 +1216,15 @@ ammo-mig:
     NASCAR White|Pigments|AMIG3041: {hex: '#A9A189', method: item-image, chart: shop-pigments, confidence: medium}
     NATO Black|ATOM|ATOM-20161: {hex: '#302D2E', method: pdf-chart, chart: atom-conversion-chart, page: 2}
     NATO Black|Acrylics|AMIG0278: {hex: '#302B28', method: item-image, chart: shop-acrylics}
+    NATO Black|Titans Hobby|TTH123: {hex: '#302B28', method: estimate, chart: same-colour}
     NATO Brown|ATOM|ATOM-20061: {hex: '#503029', method: pdf-chart, chart: atom-conversion-chart, page: 1, confidence: medium}
+    NATO Brown|Titans Hobby|TTH122: {hex: '#412C27', method: estimate, chart: same-colour}
     NATO Green|ATOM|ATOM-20066: {hex: '#474F36', method: pdf-chart, chart: atom-conversion-chart, page: 1, confidence: medium}
+    NATO Green|Titans Hobby|TTH124: {hex: '#424733', method: estimate, chart: same-colour}
     Nakajima Interior Green|ATOM|ATOM-20139: {hex: '#ACA590', method: pdf-chart, chart: atom-conversion-chart, page: 2}
     Nakajima Interior Green|Acrylics|AMIG0269: {hex: '#958F37', method: item-image, chart: shop-acrylics}
     Natural Flesh|Matt Shaders|AMIG0728: {hex: '#E2B3B7', method: item-image, chart: shop-matt-shaders}
+    Navy Blue/Royal Blue|Ionic Smart Markers|IONIC-1703: {hex: '#445578', method: grid-image, chart: two-easy-markers-1, page: 0}
     Navy Blue|ATOM|ATOM-20106: {hex: '#567BA1', method: pdf-chart, chart: atom-conversion-chart, page: 1}
     Navy Grey|Matt Shaders|AMIG0755: {hex: '#A09F9D', method: item-image, chart: shop-matt-shaders}
     Navy Grey|Shaders|AMIG0857:
@@ -1199,6 +1248,7 @@ ammo-mig:
     North Africa Dust|Nature Effects|AMIG1404: {hex: '#AFAD8E', method: item-image, chart: shop-nature-effects, confidence: medium}
     North Africa Dust|Pigments|AMIG3003: {hex: '#D2AF6C', method: item-image, chart: shop-pigments, confidence: medium}
     Ocean Blue|ATOM|ATOM-20102: {hex: '#212441', method: pdf-chart, chart: atom-conversion-chart, page: 1, confidence: medium}
+    Ocean Grey/Blue Grey|Ionic Smart Markers|IONIC-1714: {hex: '#5C797C', method: grid-image, chart: two-easy-markers-2, page: 0}
     Ocean Grey|ATOM|ATOM-20137: {hex: '#71808A', method: pdf-chart, chart: atom-conversion-chart, page: 2, confidence: medium}
     Ocean Grey|Cobra Motor|AMIG0336: {hex: '#C1C7D1', method: item-image, chart: shop-cobra}
     Ocher Sand|Rail Center|R-0027: {hex: '#A9845A', method: pdf-chart, chart: rail-center-2023, page: 7}
@@ -1214,6 +1264,7 @@ ammo-mig:
       chart: reseller-acrylic-filters
       source: https://www.super-hobby.com/zdjecia/4/3/5/41788_rd.jpg
       confidence: medium
+    Ochre|Missing Link|AMIG0416: {hex: '#D7722B', method: estimate, chart: same-colour}
     Ochre|Oilbrushers|AMIG3515: {hex: '#D7722B', method: grid-image, chart: catalogue-2023-oilbrushers-1, page: 62}
     Ochre|Pigments|AMIG3061: {hex: '#9F812C', method: item-image, chart: shop-pigments, confidence: medium}
     Off White|Cobra Motor|AMIG0301: {hex: '#E2E1DC', method: item-image, chart: shop-cobra}
@@ -1232,11 +1283,14 @@ ammo-mig:
     Olivgrün|ATOM|ATOM-20079: {hex: '#566039', method: pdf-chart, chart: atom-conversion-chart, page: 1, confidence: medium}
     Orange Brown|Panel Line Washes|AMIG1616: {hex: '#7A460F', method: item-image, chart: shop-panel-line-washes}
     Orange Ink|Ionic Smart Inks|IONIC-0392: {hex: '#F0612E', method: item-image, chart: shop-ionic-inks, confidence: medium}
+    Orange Red/Light Orange|Ionic Smart Markers|IONIC-1711: {hex: '#A24428', method: grid-image, chart: two-easy-markers-2, page: 0}
+    Orange Red/Orange|Ionic Smart Markers|IONIC-1706: {hex: '#A2452C', method: grid-image, chart: two-easy-markers-1, page: 0}
     Orange Rust|Acrylic Colors for Figures|F-559: {hex: '#AC6D1C', method: item-image, chart: shop-figures}
     Orange Transparent|Cobra Motor|AMIG0359: {hex: '#DF6725', method: item-image, chart: shop-cobra}
     Orange|ATOM|ATOM-20027: {hex: '#FF7E09', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
     Orange|Acrylic Filters|AMIG0818: {hex: '#C56B22', method: item-image, chart: shop-acrylic-filters, confidence: medium}
     Orange|Matt Shaders|AMIG0722: {hex: '#E3A85A', method: item-image, chart: shop-matt-shaders}
+    Orange|Missing Link|AMIG0407: {hex: '#E7731E', method: estimate, chart: same-colour}
     Orange|Shaders|AMIG0850:
       hex: '#DC9E4B'
       method: item-image
@@ -1290,6 +1344,7 @@ ammo-mig:
           - {pos: 0.5, hex: '#BFAB5E'}
           - {pos: 0.7, hex: '#DECC79'}
           - {pos: 0.9, hex: '#F3E493'}
+    Pale Green/Yellow Green|Ionic Smart Markers|IONIC-1713: {hex: '#819A82', method: grid-image, chart: two-easy-markers-2, page: 0}
     Pale Greenish Grey|Rail Center|R-0034: {hex: '#B7B598', method: pdf-chart, chart: rail-center-2023, page: 7}
     Pale Grey (RLM 76)|ATOM|ATOM-20130: {hex: '#AFCAC4', method: pdf-chart, chart: atom-conversion-chart, page: 2, confidence: medium}
     Pale Grey|Ionic Drybrush|IONIC-1396: {hex: '#BEBDBB', method: item-image, chart: shop-ionic-drybrush}
@@ -1398,6 +1453,7 @@ ammo-mig:
     Raptor Shuttle Turquoise|Oilbrushers|AMIG3533: {hex: '#0D2C3A', method: grid-image, chart: catalogue-2023-oilbrushers-2, page: 63}
     Red Brick|ATOM|ATOM-20053: {hex: '#A04314', method: pdf-chart, chart: atom-conversion-chart, page: 0}
     Red Brown|Acrylic Colors for Figures|F-532: {hex: '#644236', method: grid-image, chart: catalogue-2023-figures-right, page: 41}
+    Red Brown|Missing Link|AMIG0419: {hex: '#644236', method: estimate, chart: same-colour}
     Red Brown|Rail Center|R-0029: {hex: '#822923', method: pdf-chart, chart: rail-center-2023, page: 7}
     Red Brown|Streakingbrushers|AMIG1252: {hex: '#3B1B19', method: pdf-chart, chart: leaflet-weathering-streakingbrushers, page: 1}
     Red Ink|Ionic Smart Inks|IONIC-0387: {hex: '#EB2219', method: item-image, chart: shop-ionic-inks, confidence: medium}
@@ -1466,6 +1522,7 @@ ammo-mig:
     Rust|ATOM|ATOM-20045: {hex: '#DA5D2F', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
     Rust|Acrylic Filters|AMIG0821: {hex: '#7E4824', method: item-image, chart: shop-acrylic-filters, confidence: medium}
     Rust|DIO Drybrush|AMIG0612: {hex: '#E3743C', method: item-image, chart: shop-dio-drybrush}
+    Rust|Missing Link|AMIG0414: {hex: '#912827', method: estimate, chart: same-colour}
     Rust|Oilbrushers|AMIG3510: {hex: '#912827', method: grid-image, chart: catalogue-2023-oilbrushers-1, page: 62}
     Rust|Rail Center - Oilbrushers|R-2604: {hex: '#7F2614', method: item-image, chart: shop-rail-center-oilbrushers}
     Rust|Rail Center|R-0024: {hex: '#CB6843', method: pdf-chart, chart: rail-center-2023, page: 6}
@@ -1479,6 +1536,7 @@ ammo-mig:
     Sandgelb RLM 79|ATOM|ATOM-20024: {hex: '#DAA43A', method: pdf-chart, chart: atom-conversion-chart, page: 0, confidence: medium}
     Sand|Acrylic Filters|AMIG0816: {hex: '#8A6919', method: item-image, chart: shop-acrylic-filters, confidence: medium}
     Sand|Pigments|AMIG3012: {hex: '#B7A075', method: item-image, chart: shop-pigments, confidence: medium}
+    Sand|Rail Center - Primers|R-0454: {hex: '#B7A371', method: estimate, chart: same-colour}
     Sapphire Blue|ATOM|ATOM-20118: {hex: '#B9CCE9', method: pdf-chart, chart: atom-conversion-chart, page: 1, confidence: medium}
     Sapphire Blue|Acrylic Colors for Figures|F-519: {hex: '#A9BEDF', method: grid-image, chart: catalogue-2023-figures-left, page: 41}
     Sapphire Blue|DIO Drybrush|AMIG0630: {hex: '#08A3D9', method: item-image, chart: shop-dio-drybrush}
@@ -1720,6 +1778,7 @@ ammo-mig:
     War-torn Earth|Ionic Smart Pigments|IONIC-1374: {hex: '#5A4B36', method: item-image, chart: shop-ionic-pigments, confidence: medium}
     Warm Dirty Grey|Streakingbrushers|AMIG1257: {hex: '#3F5053', method: pdf-chart, chart: leaflet-weathering-streakingbrushers, page: 1}
     Warm Skin Tone|Acrylic Colors for Figures|F-550: {hex: '#AF846F', method: grid-image, chart: catalogue-2023-figures-right, page: 41}
+    Warm Skin/Light Skin|Ionic Smart Markers|IONIC-1716: {hex: '#D4B69E', method: grid-image, chart: two-easy-markers-2, page: 0}
     Warm Skin|ATOM|ATOM-20043: {hex: '#CC9A7D', method: pdf-chart, chart: atom-conversion-chart, page: 0}
     Washable Dust|ATOM|ATOM-20178: {hex: '#B4935A', method: pdf-chart, chart: atom-conversion-chart, page: 2, confidence: medium}
     Washable Sand|ATOM|ATOM-20179: {hex: '#E7BB7D', method: pdf-chart, chart: atom-conversion-chart, page: 2, confidence: medium}
@@ -1762,10 +1821,12 @@ ammo-mig:
     White|DIO Drybrush|AMIG0600: {hex: '#FFFFFF', method: item-image, chart: shop-dio-drybrush}
     White|Oilbrushers|AMIG3501: {hex: '#FFFFFF', method: item-image, chart: shop-oilbrushers}
     White|Rail Center - Oilbrushers|R-2601: {hex: '#FFFFFF', method: item-image, chart: shop-rail-center-oilbrushers}
+    White|Rail Center - Primers|R-0450: {hex: '#E4E4E4', method: estimate, chart: same-colour}
     White|Rail Center|R-0003: {hex: '#FFFFFF', method: item-image, chart: shop-rail-center}
     White|Titans Hobby|TTH101: {hex: '#E9E9E1', method: grid-image, chart: catalogue-2023-titans-hobby, page: 22}
     Wild River Waters|Acrylic Water|AMIG2243: {hex: '#92877D', method: item-image, chart: shop-acrylic-water, confidence: medium}
     Williams Blue|Cobra Motor|AMIG0331: {hex: '#4885E6', method: item-image, chart: shop-cobra}
+    Wine Red/Red|Ionic Smart Markers|IONIC-1704: {hex: '#9F2F3A', method: grid-image, chart: two-easy-markers-1, page: 0}
     Winter Grime|Streakingbrushers|AMIG1255: {hex: '#394141', method: pdf-chart, chart: leaflet-weathering-streakingbrushers, page: 1}
     Winter Soil|Pigments|AMIG3029: {hex: '#3A2D16', method: item-image, chart: shop-pigments, confidence: medium}
     Wooden Deck|Titans Hobby|TTH118: {hex: '#6C6753', method: grid-image, chart: catalogue-2023-titans-hobby, page: 22}

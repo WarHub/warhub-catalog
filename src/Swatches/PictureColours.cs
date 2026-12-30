@@ -40,7 +40,7 @@ internal static partial class PictureColours
             {
                 Hex = reading.Colour.Hex,
                 Code = paint.ProductCode,
-                Method = "item-image",
+                Method = chart.IsEstimate ? ChartColours.Estimate : "item-image",
                 Chart = chart.Id,
                 Source = chart.UrlTemplate is null ? null : url,
                 Confidence = reading.Confidence,

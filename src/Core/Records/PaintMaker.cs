@@ -124,6 +124,8 @@ public sealed record PaintHint : IJsonOnDeserialized
     public string? Finish { get; init; }
     /// <summary>A clear colour, through which the one below shows.</summary>
     public bool IsClear { get; init; }
+    /// <summary>It leaves no colour at all, as a clear primer does. A medium, a varnish and a cleaner need no line for it.</summary>
+    public bool IsColourless { get; init; }
     /// <summary>All that the paint does, whatever its name and range say. An empty list: it only sounds so.</summary>
     public IReadOnlyList<Effect>? Effects { get; init; }
     public Opacity? Opacity { get; init; }

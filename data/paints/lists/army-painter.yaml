@@ -17,8 +17,9 @@
 #
 # Three GameMaster sets hold "15 x 18 ml Warpaints Fanatic paints" with labels of their own, and the
 # picture of each names all 15. Seven names are those of Warpaints Fanatic paints, and those are the same paint
-# (data/catalog/overrides.yaml, `contents`). The other names the maker uses for no single bottle, and says of none
-# which Fanatic colour it is, so each is a paint of these boxes. The cap tells the kind, as the label says: white
+# (data/catalog/overrides.yaml, `contents`). The other names the maker uses for no single bottle, so each is a paint of
+# these boxes. A chart of the maker (`gamemaster-comparison` in swatch-sources.yaml) draws their colours and names the
+# Fanatic paint that each is nearest to. The cap tells the kind, as the label says: white
 # acrylic, black metallic, red wash, green effect. Rosy Skin of the Adventure Starter is not the Rosy Skin that the
 # shop sells (Warpaints Historical, WP4035P).
 army-painter:
@@ -42,6 +43,9 @@ army-painter:
     - title: 'GameMaster: Dungeons & Cavern Core Set (its contents, and the pictures GM1001P_2 and GM1001P_5)'
       url: https://thearmypainter.com/products/gamemaster-gamemaster-dungeons-cavern-core-set-gm1001p
       read: '2026-12-27'
+    - title: 'How to build: Dungeons & Caverns, the guide in the Core Set (its colours, on pages 14 and 15)'
+      url: https://cdn.shopify.com/s/files/1/0636/1232/1970/files/Dungeons_and_Caverns_Guidebook_web.pdf
+      read: '2026-12-30'
     - title: 'GameMaster: Desert & Arid Wastes Terrain Kit (the picture of its contents)'
       url: https://thearmypainter.com/products/gamemaster-gamemaster-terrain-kit-desert-arid-wastes-gm4001p
       read: '2026-12-28'
@@ -115,15 +119,15 @@ army-painter:
       url: https://thearmypainter.com/products/gamemaster-gamemaster-dungeons-cavern-core-set-gm1001p
       soldSeparately: false
       paints:
-        - {name: Dungeon Base, volumeMl: 50}
-        - {name: Cavern Base, volumeMl: 50}
-        - {name: Brink Black}
-        - {name: Dungeon Highlights}
-        - {name: Dungeon Effects}
-        - {name: Cavern Highlights}
-        - {name: Cavern Effects}
-        - {name: Grotto Slime}
-        - {name: Subterrain Wash, type: Wash}
+        - {name: Dungeon Base, hex: '#676B71', volumeMl: 50}
+        - {name: Cavern Base, hex: '#796351', volumeMl: 50}
+        - {name: Brink Black, hex: '#000000'}
+        - {name: Dungeon Highlights, hex: '#A9A8A5'}
+        - {name: Dungeon Effects, hex: '#FFFFFF'}
+        - {name: Cavern Highlights, hex: '#975B08'}
+        - {name: Cavern Effects, hex: '#DBAB86'}
+        - {name: Grotto Slime, hex: '#AF9D47'}
+        - {name: Subterrain Wash, hex: '#4B621B', type: Wash}
     - set: Speedpaint Marker
       url: https://thearmypainter.com/products/speedpaint-marker-speedpaint-marker-mega-set-sm8004p
       paints:
@@ -245,8 +249,8 @@ army-painter:
         - {name: Hazard Yellow, hex: '#FEE201'}
         - {name: Battlefield Brown, hex: '#91510B'}
         - {name: PPC Blue, hex: '#02A8E4'}
-        - {name: Factory Primer, type: Primer}
-        - {name: Actuator Metal, metallic: true}
+        - {name: Factory Primer, hex: '#F3EFEF', type: Primer}
+        - {name: Actuator Metal, hex: '#69656B', metallic: true}
     - set: BattleTech Paint Set
       url: 'https://store.catalystgamelabs.com/products/battletech-mercenaries-paint-set'
       statedBy: maker-print

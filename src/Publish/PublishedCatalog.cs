@@ -10,7 +10,7 @@ namespace WarHub.Catalog.Publish;
 /// <param name="CalculatedEans">The barcodes of paints that no source states.</param>
 /// <param name="ShopPages">By barcode, the pages of shops that sell what carries it, the one to show first.</param>
 public sealed record PublishInputs(IReadOnlyList<Product> Products, IReadOnlyList<BrandFile> Brands, IReadOnlyList<string> BrandOrder, IReadOnlyDictionary<string, PaintMaker> Makers,
-    IReadOnlyDictionary<string, BoxedSet> Sets, IReadOnlyList<Equivalence> Equivalences, IReadOnlySet<string> CalculatedEans, ILookup<string, string> ShopPages, Taxonomy Taxonomy);
+    IReadOnlyDictionary<string, BoxedSet> Sets, IReadOnlyList<Equivalence> Equivalences, IReadOnlySet<string> CalculatedEans, ILookup<string, string> ShopPages, ILookup<string, PaintPage> PaintPages, Taxonomy Taxonomy);
 
 public sealed record GameWithProducts(Game Game, IReadOnlyList<PublishedProduct> Products);
 
@@ -42,8 +42,10 @@ public sealed partial record PublishedCatalog
         var games = products.SelectMany(product => product.GameSystems.Select(game => (Game: game, product.Published)))
             .GroupBy(entry => entry.Game, entry => entry.Published, StringComparer.Ordinal).OrderBy(game => game.Key, StringComparer.Ordinal);
         var lookalikes = Lookalikes(inputs);
+        var pictures = inputs.Products.Where(product => product.ImageUrl is not null).OrderBy(product => product.Id, StringComparer.Ordinal)
+            .SelectMany(product => product.Barcodes, (product, barcode) => (barcode, product.ImageUrl)).ToLookup(entry => entry.barcode, entry => entry.ImageUrl!, StringComparer.Ordinal);
         var brands = inputs.Brands.OrderBy(brand => brand.BrandSlug, StringComparer.Ordinal).Select(brand => new BrandWithPaints(Publish(brand, inputs),
-            [.. brand.Paints.OrderBy(paint => paint.Id, StringComparer.Ordinal).Select(paint => Publish(paint, brand, lookalikes[paint.Id], barcodes, inputs))])).ToList();
+            [.. brand.Paints.OrderBy(paint => paint.Id, StringComparer.Ordinal).Select(paint => Publish(paint, brand, lookalikes[paint.Id], barcodes, inputs) with { ImageUrl = PictureOf(paint) })])).ToList();
         return new()
         {
             Products = ByName(products.Select(product => product.Published)),
@@ -55,6 +57,8 @@ public sealed partial record PublishedCatalog
             Barcodes = barcodes,
             Sets = inputs.Sets.OrderBy(set => set.Key, StringComparer.Ordinal).ToDictionary(set => set.Key, set => Publish(set.Value), StringComparer.Ordinal),
         };
+
+        string? PictureOf(Paint paint) => paint.ImageUrl ?? paint.Barcodes.SelectMany(barcode => pictures[barcode]).FirstOrDefault() ?? inputs.PaintPages[paint.Id].FirstOrDefault(page => page.ImageUrl is not null)?.ImageUrl;
     }
 
     /// <summary>By name and then barcode. The products must come by maker and id.</summary>
@@ -119,7 +123,7 @@ public sealed partial record PublishedCatalog
     {
         // A page on the maker's own site is the maker's, whoever read it, and no second place to buy the paint.
         var maker = HostOf(inputs.Makers[brand.BrandSlug].Website);
-        var pages = paint.Barcodes.SelectMany(barcode => inputs.ShopPages[barcode]).ToLookup(page => HostOf(page) == maker);
+        var pages = paint.Barcodes.SelectMany(barcode => inputs.ShopPages[barcode]).Concat(inputs.PaintPages[paint.Id].Select(found => found.Url).OfType<string>()).ToLookup(page => HostOf(page) == maker);
         return Publish(paint, brand.Brand, paint.Url ?? pages[true].FirstOrDefault(), pages[false].FirstOrDefault(page => HostOf(page) != HostOf(paint.Url)), lookalikes, barcodes, inputs);
     }
 
@@ -155,7 +159,6 @@ public sealed partial record PublishedCatalog
         Skus = paint.Skus,
         Url = page,
         ShopUrl = shop,
-        ImageUrl = paint.ImageUrl,
         PriceGbp = paint.PriceGbp,
         PriceUsd = paint.PriceUsd,
         PriceEur = paint.PriceEur,

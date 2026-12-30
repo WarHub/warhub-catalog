@@ -20,7 +20,7 @@ public sealed record SwatchEntry
     public string? Hex { get; init; }
     /// <summary>Left out where the key has it.</summary>
     public string? Code { get; init; }
-    /// <summary>The kind of chart it was read from; for tiles of Games Workshop, <c>gw-tile</c> or <c>svg-fill</c>; <c>stated-by-shop</c> or <c>stated-by-community</c> for the word of others than the maker.</summary>
+    /// <summary>The kind of chart it was read from; for tiles of Games Workshop, <c>gw-tile</c> or <c>svg-fill</c>; <c>stated-by-shop</c> or <c>stated-by-community</c> for the word of others than the maker; <c>estimate</c> where nobody shows the paint.</summary>
     public required string Method { get; init; }
     /// <summary>The id of the chart in <c>swatch-sources.yaml</c>.</summary>
     public required string Chart { get; init; }

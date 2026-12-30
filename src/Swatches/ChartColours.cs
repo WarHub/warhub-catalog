@@ -7,6 +7,7 @@ namespace WarHub.Catalog.Swatches;
 internal static class ChartColours
 {
     private const string Stated = "stated";
+    public const string Estimate = "estimate";
 
     /// <summary>The file in the repository that is read in place of the chart's address.</summary>
     public static string? CopyOf(Chart chart) => chart switch
@@ -129,6 +130,22 @@ internal static class ChartColours
         }
         brand.Log($"/{chart.Id}: {stated.Count} colours stated");
     }
+
+    public static void TakeSame(BrandReading brand, SameColours chart)
+    {
+        foreach (var (label, like) in chart.Colours)
+        {
+            var (paint, other) = (Labelled(brand, label), Labelled(brand, like));
+            if (paint is null || other is null) brand.Refuse(chart, $"{(paint is null ? label : like)} is no paint of the catalog");
+            else if (other.Details.Hex.Length == 0) brand.Refuse(chart, $"{like} has no colour to give to {label}");
+            else if (paint.Details.WantsColour && paint.Colourless != true)
+                brand.AddStated(PaintKey.Of(paint), new SwatchEntry { Hex = other.Details.Hex, Code = paint.ProductCode, Method = Estimate, Chart = chart.Id });
+        }
+        brand.Log($"/{chart.Id}: {chart.Colours.Count} colours taken from others");
+    }
+
+    private static Paint? Labelled(BrandReading brand, string label) =>
+        label.Contains('|', StringComparison.Ordinal) ? brand.Paints.Meant(PaintKey.Parse(label)) : brand.Paints.WithCode(label).FirstOrDefault();
 
     private static string MethodOf(StatedBy? who) => who switch
     {

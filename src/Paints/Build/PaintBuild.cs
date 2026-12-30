@@ -27,9 +27,10 @@ public static class PaintBuild
     {
         var (makers, o) = (inputs.Makers.Keys, inputs.Overrides);
         var decided = o.Brands.Keys.Concat(o.Aliases.Keys).Concat(o.Retract.Keys).Concat(o.FormerIds.Keys).Concat(o.Adopt.Keys);
+        var paged = inputs.Pages.Keys.Except(makers, StringComparer.Ordinal).Select(slug => new Problem($"data/{DataFolder.PagesFolder}/{slug}.yaml", null, $"'{slug}' has no file in data/paints/makers"));
         return makers.Except(inputs.BrandOrder, StringComparer.Ordinal).Select(slug => new Problem("data/paints/brand-order.yaml", null, $"the brand {slug} has no place in it"))
             .Concat(inputs.BrandOrder.Except(makers, StringComparer.Ordinal).Select(slug => new Problem("data/paints/brand-order.yaml", null, $"'{slug}' has no file in data/paints/makers")))
-            .Concat(decided.Except(makers, StringComparer.Ordinal).Select(slug => new Problem("data/paints/overrides.yaml", null, $"'{slug}' has no file in data/paints/makers")));
+            .Concat(decided.Except(makers, StringComparer.Ordinal).Select(slug => new Problem("data/paints/overrides.yaml", null, $"'{slug}' has no file in data/paints/makers"))).Concat(paged);
     }
 
     /// <summary>Null for a brand that no source names and that was never published.</summary>
@@ -42,6 +43,7 @@ public static class PaintBuild
         if (brand.Roster is null) drafts = SharedColours.BetweenSizes(brand.Archive, drafts);
         if (brand.Roster is null && liveness is not null) drafts = liveness.Count(brand, drafts);
         var (paints, retired) = Ids.Assign(brand, [.. drafts.Select(draft => draft.Paint)], today);
+        paints = FoundBarcodes.Add(brand, paints);
         foreach (var fault in paints.Select(Kinds.Fault).OfType<string>()) brand.Fault(fault);
         var (source, license) = brand switch
         {

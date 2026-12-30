@@ -70,9 +70,10 @@ public enum StatusBasis { GwStorefront, AbsentFromGwStorefront, GwRegister, GwTr
 
 /// <summary>
 /// Where a colour comes from. <c>Standard</c>: the paint's name has the number of a colour standard. <c>Shop</c> and
-/// <c>Community</c> are the word of others than the maker. Any colour of the maker takes the place of these three.
+/// <c>Community</c> are the word of others than the maker. <c>Estimate</c>: nobody shows the paint, so it has the colour of its cap
+/// or of its namesake in another range. Any colour of the maker takes the place of these four.
 /// </summary>
-public enum HexBasis { Chart, GwTile, SvgFill, Override, Standard, Shop, Community }
+public enum HexBasis { Chart, GwTile, SvgFill, Override, Standard, Shop, Community, Estimate }
 
 /// <summary>
 /// Who says that a paint exists, where its maker's own word cannot be had: the maker's print in other hands, such as an

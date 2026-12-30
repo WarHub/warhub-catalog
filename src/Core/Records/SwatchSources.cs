@@ -40,6 +40,7 @@ public abstract record Chart
                 "grid-image" => Json.Part<GridImage>(ref reader),
                 "item-image" => Json.Part<ItemImage>(ref reader),
                 "stated" => Json.Part<StatedColours>(ref reader),
+                "same-colour" => Json.Part<SameColours>(ref reader),
                 "gw-tiles" => Json.Part<GwTiles>(ref reader),
                 _ => throw new JsonException($"'{kind}' is no type of chart"),
             };
@@ -143,6 +144,8 @@ public sealed record ItemImage : Chart
     public bool RejectBackdrop { get; init; } = true;
     /// <summary>How uneven the surface may be, as the standard deviation of a channel: 60 when left out.</summary>
     public int? MaxSpread { get; init; }
+    /// <summary>The region shows the cap or the bottle and not the paint, so what is read there is an estimate.</summary>
+    public bool IsEstimate { get; init; }
     /// <summary>For the paints whose hue shifts, and no other: so many hues are read, which lie side by side in an order.</summary>
     public int? GradientStops { get; init; }
 }
@@ -153,6 +156,16 @@ public sealed record StatedColours : Chart
     public required string Source { get; init; }
     /// <summary>Only the paints of these ranges, where the maker shows a stand-in for the others. Left out: all.</summary>
     public IReadOnlyList<string> Sets { get; init; } = [];
+}
+
+/// <summary>
+/// No picture: nobody shows these paints, but the same maker shows the same colour elsewhere, as a primer that is called white and the
+/// white of a range. What they get is an estimate, so it stands after the charts that show paint.
+/// </summary>
+public sealed record SameColours : Chart
+{
+    /// <summary>By the paint without a colour, the one whose colour it takes: each by its code, or as <c>Name|Range</c>.</summary>
+    public required IReadOnlyDictionary<string, string> Colours { get; init; }
 }
 
 /// <summary>The tiles of Games Workshop's shop for the releases of the brand's roster, checked against colours we know before they fill one.</summary>
