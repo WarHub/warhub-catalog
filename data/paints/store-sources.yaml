@@ -156,6 +156,13 @@ lifecolor:
       rps: 0.3
       sitemaps: *1001hobbies
       inAddress: '/\d+-lifecolor-(?<sku>lc\d{2}|\d{10})-(?:pot-)?(?<name>.*?)-(?:22|100)-?ml-(?<ean>\d{8,14})\.html$'
+    # Read for what the shop before it lacks. Its number is the maker's, and few of its pages state a barcode. LPW26 is another colour there.
+    - id: super-hobby
+      platform: pages
+      baseUrl: https://www.super-hobby.com
+      rps: 0.3
+      sitemaps: [/sitemap.xml]
+      inAddress: '/products/(?!.*uszkodz|LPW26-)(?<sku>(?:UA|LC|LPW|PG)[0-9]{2,4})-'
 
 italeri:
   # The maker's shop states no barcode.
