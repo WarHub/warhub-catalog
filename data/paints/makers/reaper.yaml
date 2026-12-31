@@ -45,4 +45,9 @@ harvest:
   - {set: Master Series Paints Bones, shelves: [Master Series Paints Bones]}
   - {set: Master Series Paints Pathfinder, shelves: [Master Series Paints Pathfinder Colors]}
   - {set: Master Series Paints High Density, shelves: [Master Series Paints High Density]}
+  paints: # Reaper's page names a picture that does not load, and the list has a shop's
+    '9496': {picture: false}
+    '29185': {picture: false}
+    '29186': {picture: false}
+    '29221': {picture: false}
   barcodes: {article: '(\d{5})'}
