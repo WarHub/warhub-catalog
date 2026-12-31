@@ -342,6 +342,7 @@ description must say what it is.
 Write the page into `data/paints/pages/<brand>.yaml`, under the shop: the id of the paint without its brand, and of
 `url`, `ean`, `otherEans` and `imageUrl` what the page states. Open the page first: the name and the number on it must be
 those of the paint, and the size too where the paint is sold in two. A barcode that another paint has stops the command.
+Its `imageUrl` counts before that of the sources, so a picture that no longer loads is replaced in the same way.
 For a whole shop, write a reader instead ([store-sources.yaml](../data/paints/store-sources.yaml)).
 
 ### A barcode in `calculatedEans` is right, or wrong

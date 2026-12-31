@@ -24,12 +24,18 @@ citadel-colour:
       url: https://web.archive.org/web/20110521025734/http://www.games-workshop.com:80/MEDIA_CustomProductCatalog/m220618a_Citadel_Washes
       page: '95'
       read: '2026-12-27'
+    - title: 'PaintStash, a list of hobbyists: three inks'
+      url: https://paint-stash.com/paints/citadel-warhammer-classic
+      read: '2026-12-31'
+    - title: 'Scalemates, whose users enter the colours: two paints of 2012'
+      url: https://www.scalemates.com/colors/citadel--672
+      read: '2026-12-31'
   ranges:
     # The pages of the ranges say: "One pot contains 12ml."
     - set: Base
       volumeMl: 12
       paints:
-        '99189950034': {name: Ceramite White}
+        '99189950034': {name: Ceramite White, hex: '#FFFFFF', hexStatedBy: community}
     # 99189955xxx was the range Texture, which became a part of the Technical one.
     - set: Technical
       volumeMl: 12
@@ -39,7 +45,7 @@ citadel-colour:
         '99189955003': {name: Lustrian Undergrowth}
         '99189955004': {name: Mourn Mountain Snow}
         '99189955005': {name: Blackfire Earth}
-        '99189956001': {name: Imperial Primer}
+        '99189956001': {name: Imperial Primer, hex: '#231F20', hexStatedBy: community}
         '99189956003': {name: Ardcoat Gloss Varnish}
         '99189956004': {name: Liquid Green Stuff}
     # In pots of 24 ml since October 2016.
@@ -211,11 +217,11 @@ citadel-colour:
     # because it may be the Flesh Wash that is.
     - set: Foundation (discontinued)
       paints:
-        '61-64': {name: Red Ink}
+        '61-64': {name: Red Ink, hex: '#BD1A39', hexStatedBy: community}
         '61-67': {name: Yellow Ink}
         '61-68': {name: Brown Ink}
-        '61-69': {name: Chestnut Ink}
-        '61-71': {name: Blue Ink}
+        '61-69': {name: Chestnut Ink, hex: '#6E3239', hexStatedBy: community}
+        '61-71': {name: Blue Ink, hex: '#005A99', hexStatedBy: community}
         '61-85': {name: Varnish}
     - set: Foundation Wash (discontinued)
       paints:

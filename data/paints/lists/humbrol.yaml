@@ -8,8 +8,9 @@
 # colour of its number.
 #
 # The colours of the first list are read from the list itself (data/paints/swatch-sources.yaml). For the paints that it
-# lacks, the old pages write the colour as a number: `hex`. Hemp (168) has none, because every list draws it bright
-# yellow. 37 and 57 have none, because their pages show only a photograph of the tin.
+# lacks, the old pages write the colour as a number: `hex`. Every list draws
+# Hemp (168) bright yellow, and the pages of 37 and 57 show only a photograph of the tin: these three have the colour that
+# people state.
 #
 # Not here: the boxes of six paints, which are products, and AD7551, a spray for structure that no page describes.
 humbrol:
@@ -30,6 +31,9 @@ humbrol:
     - title: The maker's shop, sprays, 2013, page 1 of 8
       url: https://web.archive.org/web/20130622041028/http://www.humbrol.com:80/shop/paints/spray-paints/
       read: '2026-12-27'
+    - title: 'Scalemates, whose users enter the colours: 37, 57 and 168'
+      url: https://www.scalemates.com/colors/humbrol--652
+      read: '2026-12-31'
   ranges:
     - set: Humbrol Enamels - Matt
       url: https://web.archive.org/web/20150501043252id_/http://www.humbrol.com/media/wysiwyg/Humbrol/PDFs/New_Humbrol_Wall_Chart.pdf
@@ -99,12 +103,12 @@ humbrol:
       url: https://web.archive.org/web/20201024182443/https://www.humbrol.com/uk-en/37-bright-green-matt-14ml-enamel-paint.html
       status: discontinued
       paints:
-        AA0037: {name: Bright Green, number: '37'}
+        AA0037: {name: Bright Green, number: '37', hex: '#60C42D', hexStatedBy: community}
     - set: Humbrol Enamels - Matt
       url: https://web.archive.org/web/20191207070228/https://www.humbrol.com/uk-en/shop/paints/57-pastel-pink-matt-14ml-enamel-paint.html
       status: discontinued
       paints:
-        AA0057: {name: Pastel Pink, number: '57'}
+        AA0057: {name: Pastel Pink, number: '57', hex: '#EEADB2', hexStatedBy: community}
     - set: Humbrol Enamels - Satin
       url: https://web.archive.org/web/20150501043252id_/http://www.humbrol.com/media/wysiwyg/Humbrol/PDFs/New_Humbrol_Wall_Chart.pdf
       status: discontinued
@@ -123,7 +127,7 @@ humbrol:
         AA1794: {name: Medium Sea Grey, number: '165'}
         AA1804: {name: Light Aircraft Grey, number: '166'}
         AA1818: {name: RAF Barley Grey, number: '167'}
-        AA1821: {name: Hemp, number: '168'}
+        AA1821: {name: Hemp, number: '168', hex: '#B6AA83', hexStatedBy: community}
         AA6330: {name: Dark Green, number: '195'}
         AA6344: {name: Light Grey, number: '196'}
     - set: Humbrol Enamels - Gloss

@@ -46,7 +46,7 @@ reaper:
     - title: 'MSP Remastered Equivalents, a painter''s list'
       url: https://docs.google.com/spreadsheets/d/1TYmRWoOwFUnbBry5SE9G-2kWRlVmhmuTb5Mn7HAam7E/edit?gid=0
       read: '2026-12-28'
-    - title: Reaper in PaintStash, a list of hobbyists
+    - title: Reaper in PaintStash, a list of hobbyists, also for the colours of withdrawn paints of which no page of the maker is left
       url: https://paint-stash.com/paints/reaper-miniatures-master-series-paints-2
       read: '2026-12-28'
     - title: Reaper in BrushForge, a list of hobbyists
@@ -86,15 +86,15 @@ reaper:
         '9118': {name: Dusky Grape}
         '9119': {name: Bruise Purple}
         '9120': {name: Faded Purple}
-        '9130': {name: Clear Orange, type: Transparent}
-        '9131': {name: Clear Viridian, type: Transparent}
-        '9132': {name: Clear Plum, type: Transparent}
+        '9130': {name: Clear Orange, type: Transparent, hex: '#FA9D35', hexStatedBy: community}
+        '9131': {name: Clear Viridian, type: Transparent, hex: '#018C55', hexStatedBy: community}
+        '9132': {name: Clear Plum, type: Transparent, hex: '#630055', hexStatedBy: community}
         '9139': {name: Antique Rose}
         '9140': {name: Blushing Rose}
         '9141': {name: Porcelain Rose}
         '9145': {name: Moth Green}
-        '9146': {name: Spring Green}
-        '9147': {name: Luminous Green}
+        '9146': {name: Spring Green, hex: '#A5CE4E', hexStatedBy: community}
+        '9147': {name: Luminous Green, hex: '#C7DD7B', hexStatedBy: community}
         '9151': {name: Steely Blue}
         '9152': {name: Military Blue}
         '9153': {name: Weathered Blue}
@@ -103,24 +103,24 @@ reaper:
         '9156': {name: Desert Sand}
         '9166': {name: Shadow Green}
         '9167': {name: Field Green}
-        '9169': {name: Muddy Clay}
-        '9170': {name: Terracotta Clay}
-        '9171': {name: Fired Clay}
+        '9169': {name: Muddy Clay, hex: '#71002C', hexStatedBy: community}
+        '9170': {name: Terracotta Clay, hex: '#8B3133', hexStatedBy: community}
+        '9171': {name: Fired Clay, hex: '#B55B52', hexStatedBy: community}
         '9172': {name: Stormcover Grey}
         '9173': {name: Coldstone Grey}
         '9174': {name: Icy Grey}
         '9178': {name: Cinder Brown}
         '9179': {name: Volcano Brown}
         '9180': {name: Ashen Brown}
-        '9181': {name: Bright Coral}
+        '9181': {name: Bright Coral, hex: '#E4382E', hexStatedBy: community}
         '9182': {name: Saffron Sunset}
-        '9183': {name: Cloud Pink}
-        '9184': {name: Serpentine Shadow}
-        '9185': {name: Reptus Green}
-        '9186': {name: Scaly Highlight}
+        '9183': {name: Cloud Pink, hex: '#DD3161', hexStatedBy: community}
+        '9184': {name: Serpentine Shadow, hex: '#003226', hexStatedBy: community}
+        '9185': {name: Reptus Green, hex: '#006B57', hexStatedBy: community}
+        '9186': {name: Scaly Highlight, hex: '#01A17D', hexStatedBy: community}
         '9190': {name: Sandy Brown}
-        '9191': {name: Sandy Tan}
-        '9192': {name: Sandy Yellow}
+        '9191': {name: Sandy Tan, hex: '#D8AC3F', hexStatedBy: community}
+        '9192': {name: Sandy Yellow, hex: '#EFCD52', hexStatedBy: community}
         '9193': {name: Stormy Sea}
         '9194': {name: Clouded Sea}
         '9195': {name: Sea Foam}
@@ -157,17 +157,17 @@ reaper:
         '61119': {name: Afterburn Grey, imageUrl: 'https://web.archive.org/web/20120509100602id_/http://www.reapermini.com/products/61119_g_thumb_1.jpg'}
         '61120': {name: Hazard Yellow (HD), imageUrl: 'https://web.archive.org/web/20120509094816id_/http://www.reapermini.com/products/61120_g_thumb_1.jpg'}
         '61121': {name: R.A.M. Black (HD), imageUrl: 'https://web.archive.org/web/20120509094654id_/http://www.reapermini.com/products/61121_g_thumb_1.jpg'}
-        '61122': {name: Durasheet Alloy, imageUrl: 'https://web.archive.org/web/20120509094628id_/http://www.reapermini.com/products/61122_g_thumb_1.jpg'}
+        '61122': {name: Durasheet Alloy, imageUrl: 'https://web.archive.org/web/20120509094628id_/http://www.reapermini.com/products/61122_g_thumb_1.jpg', hex: '#ABB9BC', hexStatedBy: community}
         '61123': {name: Skunkworks Gunmetal, imageUrl: 'https://web.archive.org/web/20120509094637id_/http://www.reapermini.com/products/61123_g_thumb_1.jpg'}
         '61124': {name: Beacon Yellow, imageUrl: 'https://web.archive.org/web/20120509094353id_/http://www.reapermini.com/products/61124_g_thumb_1.jpg'}
         '61125': {name: Fallout Grey, imageUrl: 'https://web.archive.org/web/20120509094333id_/http://www.reapermini.com/products/61125_g_thumb_1.jpg'}
         '61126': {name: Ash Grey, imageUrl: 'https://web.archive.org/web/20120509094430id_/http://www.reapermini.com/products/61126_g_thumb_1.jpg'}
         '61127': {name: Waveform Aquamarine, imageUrl: 'https://web.archive.org/web/20120509094520id_/http://www.reapermini.com/products/61127_g_thumb_1.jpg'}
-        '61128': {name: Gamma Shielding Gold, imageUrl: 'https://web.archive.org/web/20120509094210id_/http://www.reapermini.com/products/61128_g_thumb_1.jpg'}
+        '61128': {name: Gamma Shielding Gold, imageUrl: 'https://web.archive.org/web/20120509094210id_/http://www.reapermini.com/products/61128_g_thumb_1.jpg', hex: '#DA9128', hexStatedBy: community}
         '61129': {name: Coalition Blue, imageUrl: 'https://web.archive.org/web/20120509094154id_/http://www.reapermini.com/products/61129_g_thumb_1.jpg'}
         '61130': {name: 'Cat''s Eye Base', imageUrl: 'https://web.archive.org/web/20120509095321id_/http://www.reapermini.com/products/61130_g_thumb_1.jpg'}
         '61131': {name: Red Dust, imageUrl: 'https://web.archive.org/web/20120509095133id_/http://www.reapermini.com/products/61131_g_thumb_1.jpg'}
-        '61132': {name: Drillbit Metal, imageUrl: 'https://web.archive.org/web/20120509095053id_/http://www.reapermini.com/products/61132_g_thumb_1.jpg'}
+        '61132': {name: Drillbit Metal, imageUrl: 'https://web.archive.org/web/20120509095053id_/http://www.reapermini.com/products/61132_g_thumb_1.jpg', hex: '#482F19', hexStatedBy: community}
     # Paints that only a boxed set had, from the text on the page of the sets. ReaperCon Commemorative Colors Set
     # #2 (09983), whose 09608 our catalog has already.
     - set: Master Series Paints Core Colors
@@ -175,9 +175,9 @@ reaper:
       status: discontinued
       soldSeparately: false
       paints:
-        '9605': {name: Clear Orange, type: Transparent}
-        '9606': {name: Clear Phthalo Green, type: Transparent}
-        '9607': {name: Clear Phthalo Blue, type: Transparent}
+        '9605': {name: Clear Orange, type: Transparent, hex: '#D4643C', hexStatedBy: community}
+        '9606': {name: Clear Phthalo Green, type: Transparent, hex: '#168B81', hexStatedBy: community}
+        '9607': {name: Clear Phthalo Blue, type: Transparent, hex: '#092C7F', hexStatedBy: community}
         '9652': {name: Sophie Silver, finish: Metallic}
         '9660': {name: Powderburn Brown}
         '9661': {name: Pirate Gold, finish: Metallic}
@@ -210,23 +210,23 @@ reaper:
       status: discontinued
       soldSeparately: false
       paints:
-        '29128': {name: Goggler Green}
-        '29129': {name: Drow Skin}
-        '29130': {name: Bathalian Mauve}
-        '29131': {name: Troglodyte Tan}
-        '29132': {name: Darkreach Shadows}
-        '29133': {name: Burnished Platinum, finish: Metallic}
-        '29134': {name: Necromancer Purple}
+        '29128': {name: Goggler Green, hex: '#40433B', hexStatedBy: community}
+        '29129': {name: Drow Skin, hex: '#636167', hexStatedBy: community}
+        '29130': {name: Bathalian Mauve, hex: '#5C6383', hexStatedBy: community}
+        '29131': {name: Troglodyte Tan, hex: '#A7926F', hexStatedBy: community}
+        '29132': {name: Darkreach Shadows, hex: '#383F4A', hexStatedBy: community}
+        '29133': {name: Burnished Platinum, finish: Metallic, hex: '#817D88', hexStatedBy: community}
+        '29134': {name: Necromancer Purple, hex: '#983E5A', hexStatedBy: community}
         '29135': {name: Wraithsteel Metallic, finish: Metallic}
-        '29136': {name: Death Knight Black}
-        '29137': {name: Vampire Pallor}
-        '29138': {name: Gnawed Bone}
-        '29139': {name: Grave Gloom}
-        '29140': {name: Basilisk Green}
-        '29141': {name: Rogue Shadow}
-        '29142': {name: Hobgoblin Blue}
-        '29143': {name: Griffon Golden Brown}
-        '29144': {name: Torchlight}
+        '29136': {name: Death Knight Black, hex: '#514346', hexStatedBy: community}
+        '29137': {name: Vampire Pallor, hex: '#D0D8CA', hexStatedBy: community}
+        '29138': {name: Gnawed Bone, hex: '#CAAF74', hexStatedBy: community}
+        '29139': {name: Grave Gloom, hex: '#ACCCA4', hexStatedBy: community}
+        '29140': {name: Basilisk Green, hex: '#305439', hexStatedBy: community}
+        '29141': {name: Rogue Shadow, hex: '#3E3B3C', hexStatedBy: community}
+        '29142': {name: Hobgoblin Blue, hex: '#324F6B', hexStatedBy: community}
+        '29143': {name: Griffon Golden Brown, hex: '#845841', hexStatedBy: community}
+        '29144': {name: Torchlight, hex: '#FCCC16', hexStatedBy: community}
         '29145': {name: Forge Glow Metallic, finish: Metallic}
     # The Holiday Paint Set (09969) and the Dragon Colors Paint Set (09917), which the site still had in August 2026.
     - set: Master Series Paints Core Colors
@@ -779,15 +779,15 @@ reaper:
         '9656': {name: Elven Skin, hex: '#FCF0EB'}
         '9657': {name: Faded Black, hex: '#161417'}
         '9670': {name: Pumpkin Orange, hex: '#CB5A22'}
-        '9673': {name: Bright Silver, metallic: true, statedBy: community}
-        '9674': {name: Sky Steel, metallic: true}
-        '9675': {name: Shadow Silver, metallic: true}
+        '9673': {name: Bright Silver, metallic: true, statedBy: community, hex: '#A6BCB9', hexStatedBy: community}
+        '9674': {name: Sky Steel, metallic: true, hex: '#353F48', hexStatedBy: community}
+        '9675': {name: Shadow Silver, metallic: true, hex: '#545F71', hexStatedBy: community}
         '9694': {name: Retro Emerald, hex: '#3F8835'}
         '9695': {name: Retro Slate, hex: '#2C3F65'}
         '9696': {name: Retro Elderberry, hex: '#594160'}
         '9697': {name: Retro Gold Silk, hex: '#DBAE00'}
         '9698': {name: Retro Frost Satin, hex: '#3C6A93'}
-        '9699': {name: Retro Red Steel, metallic: true}
+        '9699': {name: Retro Red Steel, metallic: true, hex: '#5D180F', hexStatedBy: community}
     # By Saltire Games, a shop. The colours are by PaintStash, which has these names and numbers too and whose page
     # stands here.
     - set: Master Series Paints Core Colors
@@ -821,9 +821,9 @@ reaper:
         '29121': {name: Regulators Scarlet}
         '29122': {name: Green Titanium, metallic: true}
         '29125': {name: Hot Blue, metallic: true}
-        '29149': {name: Brinewind Brass, metallic: true}
-        '29151': {name: Black Pearl, metallic: true}
-        '29155': {name: Barrowgate Copper, metallic: true}
+        '29149': {name: Brinewind Brass, metallic: true, hex: '#A17A2F', hexStatedBy: community}
+        '29151': {name: Black Pearl, metallic: true, hex: '#443949', hexStatedBy: community}
+        '29155': {name: Barrowgate Copper, metallic: true, hex: '#2F0A02', hexStatedBy: community}
     # Of the same shop, with the colour by PaintStash, which has these names and numbers too and whose page stands
     # here.
     - set: Master Series Paints Core Colors
@@ -897,8 +897,8 @@ reaper:
       type: Colorshift
       status: suspected-discontinued
       paints:
-        '29231': {name: Magic Armor}
-        '29232': {name: Fairy Fire}
+        '29231': {name: Magic Armor, hex: '#384B75', hexStatedBy: community}
+        '29232': {name: Fairy Fire, hex: '#82913D', hexStatedBy: community}
     # By PaintStash alone, as far as we hold a page: others that name them were seen only as a search engine quotes them.
     # 29150 is among the paints that a painter used, too (birdwithabrush.com, June 2021).
     - set: Master Series Paints Core Colors
@@ -910,33 +910,33 @@ reaper:
         '29101': {name: Plasma Red}
         '29102': {name: Plasma Blue}
         '29103': {name: Plasma Yellow}
-        '29123': {name: Blue Titanium, metallic: true}
-        '29124': {name: Tungsten Plating, metallic: true}
-        '29126': {name: Aoki Steel, metallic: true}
-        '29127': {name: Afterburn, metallic: true}
+        '29123': {name: Blue Titanium, metallic: true, hex: '#5770A3', hexStatedBy: community}
+        '29124': {name: Tungsten Plating, metallic: true, hex: '#423126', hexStatedBy: community}
+        '29126': {name: Aoki Steel, metallic: true, hex: '#838998', hexStatedBy: community}
+        '29127': {name: Afterburn, metallic: true, hex: '#A9642B', hexStatedBy: community}
         '29146': {name: Dragonfolk Red, hex: '#925B53'}
         '29147': {name: Hellborn Red, hex: '#A1301A'}
         '29148': {name: Wildfolk Grey, hex: '#897A81'}
         '29150': {name: Rusted Anchor, hex: '#6D3A31', statedBy: community}
-        '29152': {name: Key Slime Pie, metallic: true}
+        '29152': {name: Key Slime Pie, metallic: true, hex: '#749124', hexStatedBy: community}
         '29175': {name: Wolfsbane Purple, hex: '#382D47'}
     # Reaper's own page names the twelve of its Pride set (09919).
     - set: Master Series Paints Core Colors
       url: 'https://web.archive.org/web/20250108123139/https://www.reapermini.com/paints/paint-sets'
       status: suspected-discontinued
       paints:
-        '29204': {name: Dancing Queen}
-        '29205': {name: Friends of Dorothy}
+        '29204': {name: Dancing Queen, hex: '#474473', hexStatedBy: community}
+        '29205': {name: Friends of Dorothy, hex: '#790009', hexStatedBy: community}
         '29206': {name: Betty White}
-        '29207': {name: Ace of Spades}
-        '29208': {name: Divine Love}
-        '29209': {name: Tea and Shade}
+        '29207': {name: Ace of Spades, hex: '#000000', hexStatedBy: community}
+        '29208': {name: Divine Love, hex: '#E0987F', hexStatedBy: community}
+        '29209': {name: Tea and Shade, hex: '#41241E', hexStatedBy: community}
         '29210': {name: Green Carnation}
-        '29211': {name: Lavish Lavender}
-        '29212': {name: Loud and Proud}
-        '29213': {name: Sapphic Sunset}
-        '29214': {name: Stage Lights}
-        '29215': {name: Coming Out}
+        '29211': {name: Lavish Lavender, hex: '#513B57', hexStatedBy: community}
+        '29212': {name: Loud and Proud, hex: '#D95877', hexStatedBy: community}
+        '29213': {name: Sapphic Sunset, hex: '#E4382E', hexStatedBy: community}
+        '29214': {name: Stage Lights, hex: '#F8D44A', hexStatedBy: community}
+        '29215': {name: Coming Out, hex: '#02A7DF', hexStatedBy: community}
     # Of Reaper's newest triads, 09817, 09818, 09821, 09822, 09827 and 09828, by the pages of Fantization and Mighty
     # Lancer Games. No page gives their numbers: Fantization's 29242 and 29243 for the first two are those of Funeral
     # Pyrite and Glistening Garnet at Reaper. The Medusa Green of the triad 09822 is left out: Reaper has one already,
@@ -976,14 +976,14 @@ reaper:
       statedBy: shop
       status: suspected-discontinued
       paints:
-        '29158': {name: Tempest Blue}
+        '29158': {name: Tempest Blue, hex: '#194485', hexStatedBy: community}
         '29159': {name: Templar Red}
-        '29160': {name: Gilded Yellow}
-        '29161': {name: Emerald Green}
-        '29162': {name: Darkbough Green}
-        '29163': {name: Mythos Magenta}
-        '29164': {name: Nox Black}
-        '29166': {name: Chestnut Brown}
+        '29160': {name: Gilded Yellow, hex: '#EB9F26', hexStatedBy: community}
+        '29161': {name: Emerald Green, hex: '#006852', hexStatedBy: community}
+        '29162': {name: Darkbough Green, hex: '#375650', hexStatedBy: community}
+        '29163': {name: Mythos Magenta, hex: '#6E2C40', hexStatedBy: community}
+        '29164': {name: Nox Black, hex: '#515256', hexStatedBy: community}
+        '29166': {name: Chestnut Brown, hex: '#7D544A', hexStatedBy: community}
         '29169': {name: Drow Violet}
     # These numbers are by PaintStash alone, and so is the twelfth, a Leather Brown. It numbers that one 29165, which is Boneshade at
     # Aetherworks, so it stands here without a number.

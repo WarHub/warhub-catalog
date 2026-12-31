@@ -58,7 +58,8 @@ public sealed partial record PublishedCatalog
             Sets = inputs.Sets.OrderBy(set => set.Key, StringComparer.Ordinal).ToDictionary(set => set.Key, set => Publish(set.Value), StringComparer.Ordinal),
         };
 
-        string? PictureOf(Paint paint) => paint.ImageUrl ?? paint.Barcodes.SelectMany(barcode => pictures[barcode]).FirstOrDefault() ?? inputs.PaintPages[paint.Id].FirstOrDefault(page => page.ImageUrl is not null)?.ImageUrl;
+        // A person looks a picture up where the sources have none, or one that no longer loads, so theirs goes first.
+        string? PictureOf(Paint paint) => inputs.PaintPages[paint.Id].FirstOrDefault(page => page.ImageUrl is not null)?.ImageUrl ?? paint.ImageUrl ?? paint.Barcodes.SelectMany(barcode => pictures[barcode]).FirstOrDefault();
     }
 
     /// <summary>By name and then barcode. The products must come by maker and id.</summary>

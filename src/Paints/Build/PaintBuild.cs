@@ -66,7 +66,7 @@ public static class PaintBuild
             brand.Note($"data/paints/makers/{brand.Slug}.yaml has no range '{set}', so its paints count as Standard and have no size");
         foreach (var chart in brand.Maker.ChartsBeforeList.Except(brand.Swatches.Values.Select(swatch => swatch.Chart), StringComparer.Ordinal))
             brand.Note($"data/paints/makers/{brand.Slug}.yaml: chartsBeforeList: no colour was read off the chart '{chart}'");
-        List<Draft> decided = [.. drafts.Select(draft => draft with { Paint = Swatches.ColourCovering(brand, Kinds.Decide(brand.Maker, draft.Paint, facts.KindOf(draft.Paint), draft.Decision?.Role)) })];
+        List<Draft> decided = [.. drafts.Select(draft => draft with { Paint = Swatches.ColourByKind(brand, Kinds.Decide(brand.Maker, draft.Paint, facts.KindOf(draft.Paint), draft.Decision?.Role)) })];
         NoteLostColours(brand, drafts.Zip(decided, (before, after) => (before.Paint, after.Paint)));
         return decided;
     }

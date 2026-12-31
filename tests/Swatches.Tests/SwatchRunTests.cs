@@ -213,6 +213,17 @@ public sealed class SwatchRunTests : IDisposable
     }
 
     [Fact]
+    public async Task Pictures_that_count_before_the_list_are_read_for_the_paints_that_it_colours()
+    {
+        shop.WriteBrand("acme", $"name: Red, productCode: A1, imageUrl: 'http://maker.test/red', {Details("Base", "#880000")}", $"name: Green, productCode: A2, imageUrl: 'http://maker.test/green', {Details("Base", "#008800", ", hexBasis: chart")}");
+        shop.Write("paints/makers/acme.yaml", "name: Acme\nmaker: acme\nchartsBeforeList: [tins]\n");
+        AddPictures();
+        Charts($"{{id: tins, {ByPicture}}}");
+        await shop.Run();
+        Assert.Equal(("Red|Base|A1", Red.Hex), (Assert.Single(shop.Swatches("acme")).Key, shop.Swatches("acme").Values.Single().Hex));
+    }
+
+    [Fact]
     public async Task A_picture_may_be_found_by_the_paints_number()
     {
         shop.WriteBrand("acme", $"name: Red, productCode: A1, imageUrl: 'http://maker.test/bottle', {Details("Base", "")}");

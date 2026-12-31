@@ -3366,7 +3366,15 @@ paints:
       - {code: '56189960246', ean: '5011921263066', region: JUC}
       - {code: '99189960246', ean: '5011921262359', region: ROW}
     supersedes: [citadel-colour/imperial-fist]
-    details: {set: Contrast, hex: '', volumeMl: 18, container: pot, type: Contrast, finish: Matte, opacity: transparent}
+    details:
+      set: Contrast
+      hex: '#FFD14D'
+      hexBasis: override
+      volumeMl: 18
+      container: pot
+      type: Contrast
+      finish: Matte
+      opacity: transparent
   - name: Ironjawz Yellow
     id: warhammer-colour/ironjawz-yellow
     status: current

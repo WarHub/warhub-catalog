@@ -2541,7 +2541,7 @@ paints:
     productCode: '99189950034'
     skus:
       - {code: '99189950034'}
-    details: {set: Base, hex: '', volumeMl: 12, container: pot, type: Base, finish: Matte}
+    details: {set: Base, hex: '#FFFFFF', hexBasis: community, volumeMl: 12, container: pot, type: Base, finish: Matte}
   - name: Corax White
     id: citadel-colour/corax-white-base
     status: discontinued
@@ -4549,7 +4549,15 @@ paints:
     skus:
       - {code: '99189960045', ean: '5011921145126', introduced: '2022-07-04'}
     supersededBy: warhammer-colour/imperial-fist
-    details: {set: Contrast, hex: '', volumeMl: 18, container: pot, type: Contrast, finish: Matte, opacity: transparent}
+    details:
+      set: Contrast
+      hex: '#FFD14D'
+      hexBasis: override
+      volumeMl: 18
+      container: pot
+      type: Contrast
+      finish: Matte
+      opacity: transparent
   - name: Ironjawz Yellow
     id: citadel-colour/ironjawz-yellow
     status: suspected-discontinued
@@ -6291,7 +6299,14 @@ paints:
     productCode: 61-71
     skus:
       - {code: 61-71}
-    details: {set: Foundation (discontinued), hex: '', container: pot, type: Ink, finish: Matte, opacity: transparent}
+    details:
+      set: Foundation (discontinued)
+      hex: '#005A99'
+      hexBasis: community
+      container: pot
+      type: Ink
+      finish: Matte
+      opacity: transparent
   - name: Boltgun Metal
     id: citadel-colour/boltgun-metal
     status: discontinued
@@ -6466,7 +6481,14 @@ paints:
     productCode: 61-69
     skus:
       - {code: 61-69}
-    details: {set: Foundation (discontinued), hex: '', container: pot, type: Ink, finish: Matte, opacity: transparent}
+    details:
+      set: Foundation (discontinued)
+      hex: '#6E3239'
+      hexBasis: community
+      container: pot
+      type: Ink
+      finish: Matte
+      opacity: transparent
   - name: Codex Grey
     id: citadel-colour/codex-grey
     status: discontinued
@@ -6940,7 +6962,14 @@ paints:
     productCode: 61-64
     skus:
       - {code: 61-64}
-    details: {set: Foundation (discontinued), hex: '', container: pot, type: Ink, finish: Matte, opacity: transparent}
+    details:
+      set: Foundation (discontinued)
+      hex: '#BD1A39'
+      hexBasis: community
+      container: pot
+      type: Ink
+      finish: Matte
+      opacity: transparent
   - name: Regal Blue
     id: citadel-colour/regal-blue
     status: discontinued
@@ -8546,7 +8575,8 @@ paints:
     priceDate: '2019-06-13'
     details:
       set: Layer
-      hex: ''
+      hex: '#8D806F'
+      hexBasis: estimate
       volumeMl: 12
       container: pot
       type: Layer
@@ -11198,7 +11228,7 @@ paints:
     productCode: '99189956001'
     skus:
       - {code: '99189956001'}
-    details: {set: Technical, hex: '', volumeMl: 12, container: pot, type: Technical, finish: Matte}
+    details: {set: Technical, hex: '#231F20', hexBasis: community, volumeMl: 12, container: pot, type: Technical, finish: Matte}
   - name: Lahmian Medium
     id: citadel-colour/lahmian-medium-technical
     status: discontinued

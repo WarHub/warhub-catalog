@@ -4,7 +4,8 @@
 #
 # Read by `warhub paints`. A paint under `ranges` is added to the brand (its barcode comes from
 # data/paints/stores/mr-hobby.yaml); a code under `finishes` states the finish of a paint the base
-# has. Colours are not here: they are sampled from the same lists (data/paints/swatch-sources.yaml).
+# has. Colours are sampled from the same lists
+# (data/paints/swatch-sources.yaml), and only those of paints that they have no more are here.
 #
 # `name` is the maker's English name. Where only the Japanese list prints the paint, `nameJa` is what
 # it prints and `name` a translation. `finish`: gloss is Gloss, semi-gloss Satin, matt and 3/4 matt
@@ -30,6 +31,15 @@ mr-hobby:
     - title: Gundam colour chart of a modeller's site
       url: https://www.mech9.com/p/gundam-color.html
       read: '2026-12-28'
+    - title: 'PaintStash, a list of hobbyists: the first Super Metallic'
+      url: https://paint-stash.com/paints/mr-hobby-mr-color-super-metallic
+      read: '2026-12-31'
+    - title: 'PaintStash, a list of hobbyists: colours of the anniversary'
+      url: https://paint-stash.com/paints/mr-hobby-mr-color-anniversary
+      read: '2026-12-31'
+    - title: 'PaintStash, a list of hobbyists: two of the Gundam colours'
+      url: https://paint-stash.com/paints/mr-hobby-gundam-color
+      read: '2026-12-31'
   ranges:
     - set: Mr Color
       volumeMl: 10
@@ -885,12 +895,12 @@ mr-hobby:
       volumeMl: 10
       url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-40th-anniversary-edition/
       paints:
-        AVC01: {name: Graphite Black, barcode: '4973028631470'}
-        AVC05: {name: Previous Blue, barcode: '4973028631760'}
+        AVC01: {name: Graphite Black, barcode: '4973028631470', hex: '#2E3027', hexStatedBy: community}
+        AVC05: {name: Previous Blue, barcode: '4973028631760', hex: '#0D0C11', hexStatedBy: community}
         AVC06: {name: Russian Aircraft Blue I, barcode: '4973028631777'}
-        AVC07: {name: Previous Red, barcode: '4973028631784'}
-        AVC08: {name: Russian Blood Red I, barcode: '4973028631890'}
-        AVC09: {name: Russian Blood Red II, barcode: '4973028631906'}
+        AVC07: {name: Previous Red, barcode: '4973028631784', hex: '#C41615', hexStatedBy: community}
+        AVC08: {name: Russian Blood Red I, barcode: '4973028631890', hex: '#D81205', hexStatedBy: community}
+        AVC09: {name: Russian Blood Red II, barcode: '4973028631906', hex: '#88170F', hexStatedBy: community}
     - set: Mr Color GGX
       volumeMl: 18
       url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-ggx/
@@ -1005,8 +1015,8 @@ mr-hobby:
         XUG03: {name: G-Self Blue}
         XUG06: {name: Hyakushiki Gold}
         XUG07: {name: Exam Blue 1, statedBy: shop}
-        XUG08: {name: Exam Blue 2, barcode: '4973028631852', statedBy: shop}
-        XUG09: {name: Nimbus Red}
+        XUG08: {name: Exam Blue 2, barcode: '4973028631852', statedBy: shop, hex: '#5956A2', hexStatedBy: community}
+        XUG09: {name: Nimbus Red, hex: '#EA121F', hexStatedBy: community}
     # Only in the box CS666 "J.A.S.D.F. Aluminized Old-Timer".
     - set: Mr Color
       statedBy: shop
@@ -1025,9 +1035,9 @@ mr-hobby:
       url: https://www.scalemodelshop.co.uk/18ml-super-metallic-super-fine-silver-mr-hobby-sm-01-p7765/
       paints:
         SM01: {name: Super Fine Silver, finish: Metallic}
-        SM02: {name: Super Gold, finish: Metallic, page: 'https://www.jadarhobby.pl/mrcolor-sm02-super-gold-18ml-p-5241.html?manufacturers_id=251'}
-        SM03: {name: Super Iron, finish: Metallic}
-        SM04: {name: Super Stainless, finish: Metallic}
+        SM02: {name: Super Gold, finish: Metallic, page: 'https://www.jadarhobby.pl/mrcolor-sm02-super-gold-18ml-p-5241.html?manufacturers_id=251', hex: '#CAA966', hexStatedBy: community}
+        SM03: {name: Super Iron, finish: Metallic, hex: '#BCBCBC', hexStatedBy: community}
+        SM04: {name: Super Stainless, finish: Metallic, hex: '#C6C6C6', hexStatedBy: community}
         SM05: {name: Super Titanium, finish: Metallic}
         SM06: {name: Super Chrome Silver, finish: Metallic}
         SM07: {name: Super Plate Silver, finish: Metallic, page: 'https://www.jadarhobby.pl/mrcolor-sm07-super-plate-silver-18ml-wthinner-p-15078.html?language=en'}

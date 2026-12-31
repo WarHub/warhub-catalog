@@ -642,6 +642,20 @@ public class ListedBrandTests
     }
 
     [Theory]
+    [InlineData("item-image", "photos", "#770000", "#BB9900")]
+    [InlineData("item-image", "other", "#880000", "#CCAA00")]
+    [InlineData("grid-image", "photos", "#880000", "#CCAA00")] // one print of many
+    public void Pictures_of_each_paint_that_people_trust_count_before_the_list_for_inks_and_metals_too(string method, string trusted, string wash, string gold)
+    {
+        var small = new Small
+        {
+            Maker = $"chartsBeforeList: [{trusted}]", Upstream = ["Red Wash|A3|Base|#880000", "Gold|A4|Base|#CCAA00"],
+            Swatches = $"{{Red Wash|Base|A3: {{hex: '#770000', chart: photos, method: {method}}}, Gold|Base|A4: {{hex: '#BB9900', chart: photos, method: {method}}}}}",
+        };
+        Assert.Equal((wash, gold), (small["acme/red-wash"].Details.Hex, small["acme/gold"].Details.Hex));
+    }
+
+    [Theory]
     [InlineData("#7A5C2A", "", "#7A5C2A", true)] // the colour of the list is in the run
     [InlineData("#62732F", "", "#62732F", false)]
     [InlineData("#62732F", "chartsBeforeList: [photos]", "#C09A40", true)]

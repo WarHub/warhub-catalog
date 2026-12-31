@@ -1897,7 +1897,7 @@ paints:
     ean: '4973028734577'
     url: https://mrhobby-europe.com/products/paints/aqueous-hobby-color/gunbuster-color/gunbuster-color-dark-gray/
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/HTN-03.jpg
-    details: {set: Aqueous GunBuster Color, hex: '', volumeMl: 18, container: jar, type: Standard}
+    details: {set: Aqueous GunBuster Color, hex: '#34343A', hexBasis: estimate, volumeMl: 18, container: jar, type: Standard}
   - name: Orange Yellow
     id: mr-hobby/orange-yellow-aqueous-gunbuster-color
     status: discontinued
@@ -1907,7 +1907,7 @@ paints:
     ean: '4973028734560'
     url: https://mrhobby-europe.com/products/paints/aqueous-hobby-color/gunbuster-color/gunbuster-color-orange-yellow/
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/HTN-02.jpg
-    details: {set: Aqueous GunBuster Color, hex: '', volumeMl: 18, container: jar, type: Standard}
+    details: {set: Aqueous GunBuster Color, hex: '#E28020', hexBasis: estimate, volumeMl: 18, container: jar, type: Standard}
   - name: Red
     id: mr-hobby/red-aqueous-gunbuster-color
     status: discontinued
@@ -1917,7 +1917,7 @@ paints:
     ean: '4973028734584'
     url: https://mrhobby-europe.com/products/paints/aqueous-hobby-color/gunbuster-color/gunbuster-color-red/
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/HTN-04.jpg
-    details: {set: Aqueous GunBuster Color, hex: '', volumeMl: 18, container: jar, type: Standard}
+    details: {set: Aqueous GunBuster Color, hex: '#A1021E', hexBasis: estimate, volumeMl: 18, container: jar, type: Standard}
   - name: Violet Gray
     id: mr-hobby/violet-gray
     status: discontinued
@@ -1927,7 +1927,7 @@ paints:
     ean: '4973028734553'
     url: https://mrhobby-europe.com/products/paints/aqueous-hobby-color/gunbuster-color/gunbuster-color-violet-gray/
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/HTN-01.jpg
-    details: {set: Aqueous GunBuster Color, hex: '', volumeMl: 18, container: jar, type: Standard}
+    details: {set: Aqueous GunBuster Color, hex: '#525260', hexBasis: estimate, volumeMl: 18, container: jar, type: Standard}
   - name: Gundam Top Coat UV Cut 75% Matt
     id: mr-hobby/gundam-top-coat-uv-cut-75-matt-aqueous-gundam-color
     status: current
@@ -5204,7 +5204,8 @@ paints:
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/HLP-02.jpg
     details:
       set: Aqueous LINKL PLANET Color
-      hex: ''
+      hex: '#F6343B'
+      hexBasis: estimate
       volumeMl: 18
       container: jar
       type: Metallic
@@ -5221,7 +5222,8 @@ paints:
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/HLP-08.jpg
     details:
       set: Aqueous LINKL PLANET Color
-      hex: ''
+      hex: '#934EA0'
+      hexBasis: estimate
       volumeMl: 18
       container: jar
       type: Metallic
@@ -5238,7 +5240,8 @@ paints:
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/HLP-09.jpg
     details:
       set: Aqueous LINKL PLANET Color
-      hex: ''
+      hex: '#F3F2F1'
+      hexBasis: estimate
       volumeMl: 18
       container: jar
       type: Metallic
@@ -5309,7 +5312,8 @@ paints:
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/HLP-01.jpg
     details:
       set: Aqueous LINKL PLANET Color
-      hex: ''
+      hex: '#EEBBC8'
+      hexBasis: estimate
       volumeMl: 18
       container: jar
       type: Metallic
@@ -9351,7 +9355,13 @@ paints:
     ean: '4973028631470'
     url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-40th-anniversary-edition/mr-color-40th-anniversary-edition-graphite-black/
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AVC-01.jpg
-    details: {set: Mr Color 40th Anniversary Edition, hex: '', volumeMl: 10, container: jar, type: Standard}
+    details:
+      set: Mr Color 40th Anniversary Edition
+      hex: '#2E3027'
+      hexBasis: community
+      volumeMl: 10
+      container: jar
+      type: Standard
   - name: Kitten Blue Pearl
     id: mr-hobby/kitten-blue-pearl
     status: current
@@ -9379,7 +9389,13 @@ paints:
     ean: '4973028631760'
     url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-40th-anniversary-edition/mr-color-40th-anniversary-edition-previous-blue/
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AVC-05.jpg
-    details: {set: Mr Color 40th Anniversary Edition, hex: '', volumeMl: 10, container: jar, type: Standard}
+    details:
+      set: Mr Color 40th Anniversary Edition
+      hex: '#0D0C11'
+      hexBasis: community
+      volumeMl: 10
+      container: jar
+      type: Standard
   - name: Previous Red
     id: mr-hobby/previous-red
     status: discontinued
@@ -9389,7 +9405,13 @@ paints:
     ean: '4973028631784'
     url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-40th-anniversary-edition/mr-color-40th-anniversary-edition-previous-red/
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AVC-07.jpg
-    details: {set: Mr Color 40th Anniversary Edition, hex: '', volumeMl: 10, container: jar, type: Standard}
+    details:
+      set: Mr Color 40th Anniversary Edition
+      hex: '#C41615'
+      hexBasis: community
+      volumeMl: 10
+      container: jar
+      type: Standard
   - name: Previous Silver
     id: mr-hobby/previous-silver
     status: current
@@ -9417,7 +9439,13 @@ paints:
     ean: '4973028631777'
     url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-40th-anniversary-edition/mr-color-40th-anniversary-edition-russian-aircraft-blue-i/
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AVC-06.jpg
-    details: {set: Mr Color 40th Anniversary Edition, hex: '', volumeMl: 10, container: jar, type: Standard}
+    details:
+      set: Mr Color 40th Anniversary Edition
+      hex: '#555C5A'
+      hexBasis: estimate
+      volumeMl: 10
+      container: jar
+      type: Standard
   - name: Russian Blood Red II
     id: mr-hobby/russian-blood-red-ii
     status: discontinued
@@ -9427,7 +9455,13 @@ paints:
     ean: '4973028631906'
     url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-40th-anniversary-edition/mr-color-40th-anniversary-edition-russian-blood-red-ii/
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AVC-09.jpg
-    details: {set: Mr Color 40th Anniversary Edition, hex: '', volumeMl: 10, container: jar, type: Standard}
+    details:
+      set: Mr Color 40th Anniversary Edition
+      hex: '#88170F'
+      hexBasis: community
+      volumeMl: 10
+      container: jar
+      type: Standard
   - name: Russian Blood Red I
     id: mr-hobby/russian-blood-red-i
     status: discontinued
@@ -9437,7 +9471,13 @@ paints:
     ean: '4973028631890'
     url: https://mrhobby-europe.com/products/paints/mr-color/mr-color-40th-anniversary-edition/mr-color-40th-anniversary-edition-russian-blood-red-i/
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/AVC-08.jpg
-    details: {set: Mr Color 40th Anniversary Edition, hex: '', volumeMl: 10, container: jar, type: Standard}
+    details:
+      set: Mr Color 40th Anniversary Edition
+      hex: '#D81205'
+      hexBasis: community
+      volumeMl: 10
+      container: jar
+      type: Standard
   - name: Carbon Gray
     id: mr-hobby/carbon-gray
     status: current
@@ -9727,7 +9767,7 @@ paints:
     ean: '4973028631852'
     url: https://mrhobby-europe.com/products/gundam/gundam-color/gundam-color-exam-blue-ii/
     imageUrl: https://mrhobby-europe.com/wp-content/uploads/2024/09/XUG-08.jpg
-    details: {set: Mr Color Gundam Color, hex: '', volumeMl: 18, container: jar, type: Standard}
+    details: {set: Mr Color Gundam Color, hex: '#5956A2', hexBasis: community, volumeMl: 18, container: jar, type: Standard}
   - name: G-Self Blue
     id: mr-hobby/g-self-blue
     status: suspected-discontinued
@@ -9997,7 +10037,7 @@ paints:
     role: colour
     firstSeen: '2026-12-29'
     productCode: XUG09
-    details: {set: Mr Color Gundam Color, hex: '', volumeMl: 18, container: jar, type: Standard}
+    details: {set: Mr Color Gundam Color, hex: '#EA121F', hexBasis: community, volumeMl: 18, container: jar, type: Standard}
   - name: Sinanju Red
     id: mr-hobby/sinanju-red
     status: suspected-discontinued
@@ -11784,7 +11824,8 @@ paints:
     ean: '4973028519822'
     details:
       set: Mr Color Super Metallic
-      hex: ''
+      hex: '#D7D6D7'
+      hexBasis: estimate
       volumeMl: 18
       container: jar
       type: Metallic
@@ -11800,7 +11841,8 @@ paints:
     ean: '4973028518870'
     details:
       set: Mr Color Super Metallic
-      hex: ''
+      hex: '#DBDADB'
+      hexBasis: estimate
       volumeMl: 18
       container: jar
       type: Metallic
@@ -11816,7 +11858,8 @@ paints:
     ean: '4973028518887'
     details:
       set: Mr Color Super Metallic
-      hex: ''
+      hex: '#CAA966'
+      hexBasis: community
       volumeMl: 18
       container: jar
       type: Metallic
@@ -11832,7 +11875,8 @@ paints:
     ean: '4973028518894'
     details:
       set: Mr Color Super Metallic
-      hex: ''
+      hex: '#BCBCBC'
+      hexBasis: community
       volumeMl: 18
       container: jar
       type: Metallic
@@ -11865,7 +11909,8 @@ paints:
     ean: '4973028518900'
     details:
       set: Mr Color Super Metallic
-      hex: ''
+      hex: '#C6C6C6'
+      hexBasis: community
       volumeMl: 18
       container: jar
       type: Metallic
@@ -11881,7 +11926,8 @@ paints:
     ean: '4973028519464'
     details:
       set: Mr Color Super Metallic
-      hex: ''
+      hex: '#DEDADC'
+      hexBasis: estimate
       volumeMl: 18
       container: jar
       type: Metallic
