@@ -534,7 +534,7 @@ products:
     category: miniatures
     materials: [resin, metal]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
     firstListed: '2024-11-01'
     priceGbp: 28.0
@@ -3014,7 +3014,10 @@ products:
     priceDate: '2026-12-25'
     url: https://store.warlordgames.com/products/chi-nu-medium-tank
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/402016004_Chi-NuMediumTank01.jpg?v=1786575160
-    evidence: [mfr-warlord-store:chi-nu-medium-tank, ret-tistaminis:bolt-action-japanese-chi-nu-medium-tank]
+    evidence:
+      - mfr-warlord-store:chi-nu-medium-tank
+      - ret-radaddel:typ-3-chi-nu-medium-tank
+      - ret-tistaminis:bolt-action-japanese-chi-nu-medium-tank
   - id: warlord-games/402018004
     name: Carro Armato M13 Platoon
     productCode: '402018004'
@@ -3072,7 +3075,7 @@ products:
     faction: british
     category: miniatures
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
     firstListed: '2019-02-15'
     priceGbp: 47.5
@@ -6328,7 +6331,7 @@ products:
     category: miniatures
     materials: [resin, metal]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: mapped}
     firstListed: '2016-09-30'
     priceGbp: 34.5

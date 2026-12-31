@@ -441,6 +441,8 @@ products:
   - id: ak-interactive/ABT760
     name: Tanks of the Wehrmacht WWII Carlos de Diego Vaquerizo
     productCode: ABT760
+    ean: '8435568346888'
+    eanConfidence: provisional
     category: book
     status: current
     availability: in_stock
@@ -837,7 +839,7 @@ products:
     role: pigment
     volumeMl: 35
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/ak-pigmente-medium-rust-90
@@ -1010,6 +1012,8 @@ products:
   - id: ak-interactive/AK062
     name: Streaking Effects Set
     productCode: AK062
+    ean: '8436535570626'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -1512,7 +1516,7 @@ products:
     role: colour
     volumeMl: 35
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/interior-wash-22
@@ -7735,7 +7739,7 @@ products:
     name: Tracks Surface Primer 100 ml
     productCode: AK11251
     ean: '8435568314269'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint
     role: primer
     volumeMl: 100
@@ -7757,14 +7761,13 @@ products:
     status: current
     availability: in_stock
     basis: {status: retailer, category: mapped, role: mapped, gameSystems: not-applicable}
-    firstListed: '2025-12-28'
+    firstListed: '2026-03-13'
     url: https://store.warlordgames.com/products/ultra-matt-varnish-100-ml
     imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/AK11252.jpg?v=1773327663
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/ultra-matte-varnish-100-ml
       - mfr-warlord-store:ultra-matt-varnish-100-ml
       - ret-goblingaming:ultra-matt-varnish-ak-3rd-gen-100ml
-      - ret-radaddel:ultra-matt-varnish-100-ml
       - ret-sceneryworkshop:141164536
   - id: ak-interactive/AK1126
     name: AK Oval Bases 90x52mm (4 Stück)
@@ -7843,7 +7846,7 @@ products:
     role: colour
     volumeMl: 18
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/ak-3gen-frost-effect-17-ml
@@ -7913,7 +7916,7 @@ products:
     role: colour
     volumeMl: 35
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/bronze-effect-35ml
@@ -11726,7 +11729,7 @@ products:
     name: Tracks & Wheels
     productCode: AK11672
     ean: '8435568311466'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
@@ -13384,7 +13387,7 @@ products:
     name: Transparent Colors Set
     productCode: AK11758
     ean: '8435568326934'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
@@ -14990,7 +14993,7 @@ products:
     role: colour
     volumeMl: 30
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     firstListed: '2026-08-28'
     url: https://radaddel.de/products/orange-glow-precision-fluor-30ml
@@ -15166,11 +15169,14 @@ products:
   - id: ak-interactive/AK1221
     name: Sunrise Blaze 100 ml.
     productCode: AK1221
+    ean: '8435568330955'
+    eanConfidence: provisional
     category: paint
+    role: texture
     volumeMl: 100
     status: current
     availability: in_stock
-    basis: {status: retailer, category: lexicon, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: paint-barcode, role: paint-archive, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/sunrise-blaze-100-ml
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/123938-sunrise-blaze-100-ml_-ak1221-1.webp?v=1781202646
@@ -15178,11 +15184,14 @@ products:
   - id: ak-interactive/AK1222
     name: Turquoise Mine 100 ml.
     productCode: AK1222
+    ean: '8435568330962'
+    eanConfidence: provisional
     category: paint
+    role: texture
     volumeMl: 100
     status: current
     availability: in_stock
-    basis: {status: retailer, category: lexicon, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: paint-barcode, role: paint-archive, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/turquoise-mine-100-ml
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/123939-turquoise-mine-100-ml_-ak1222-1.webp?v=1781202650
@@ -15496,6 +15505,8 @@ products:
   - id: ak-interactive/AK130014
     name: The Age of the Mainbattle Tank
     productCode: AK130014
+    ean: '8435568340398'
+    eanConfidence: provisional
     category: book
     status: current
     availability: in_stock
@@ -15507,6 +15518,8 @@ products:
   - id: ak-interactive/AK130015
     name: The Soviet Arsenal in the War in Ukraine
     productCode: AK130015
+    ean: '8435568342484'
+    eanConfidence: provisional
     category: book
     status: current
     availability: in_stock
@@ -15612,7 +15625,7 @@ products:
     name: U.S. ARMOR IN VIETNAM (English)
     productCode: AK130029
     ean: '8435568353299'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     language: en
     category: book
     status: current
@@ -16109,7 +16122,7 @@ products:
     name: Urban Set – Enamel Liquid Pigment – Pigmento Líquido
     productCode: AK14032
     ean: '8435568334922'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
@@ -16253,6 +16266,8 @@ products:
   - id: ak-interactive/AK14214
     name: THINNER Fruit Scene 35ml (164)
     productCode: AK14214
+    ean: '8435568335097'
+    eanConfidence: provisional
     category: paint
     role: medium
     volumeMl: 35
@@ -18097,7 +18112,7 @@ products:
     name: Timber – Ink Set
     productCode: AK16031
     ean: '8435568347267'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
@@ -18253,7 +18268,7 @@ products:
     name: Toad Green - The Inks 30ml
     productCode: AK16050
     ean: '8435568347366'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint
     role: colour
     volumeMl: 30
@@ -21961,7 +21976,7 @@ products:
     name: Streaking Grime for Light Grey Ships (13)
     productCode: AK305
     ean: '8436535573054'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint
     role: colour
     volumeMl: 35
@@ -22606,7 +22621,7 @@ products:
     name: True Metal Gold
     productCode: AK450
     ean: '8436535574501'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint
     role: colour
     volumeMl: 20
@@ -22621,7 +22636,7 @@ products:
     name: True Metal Old Bronze
     productCode: AK453
     ean: '8436535574532'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint
     role: colour
     volumeMl: 20
@@ -22636,7 +22651,7 @@ products:
     name: True Metal Copper
     productCode: AK454
     ean: '8436535574549'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint
     role: colour
     volumeMl: 20
@@ -22651,7 +22666,7 @@ products:
     name: True Metal Aluminium
     productCode: AK455
     ean: '8436535574556'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint
     role: colour
     volumeMl: 20
@@ -22666,7 +22681,7 @@ products:
     name: True Metal Dark Aluminium
     productCode: AK456
     ean: '8436535574563'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint
     role: colour
     volumeMl: 20
@@ -22681,7 +22696,7 @@ products:
     name: True Metal Steel
     productCode: AK457
     ean: '8436535574570'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint
     role: colour
     volumeMl: 20
@@ -22696,7 +22711,7 @@ products:
     name: True Metal Silver
     productCode: AK458
     ean: '8436535574587'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint
     role: colour
     volumeMl: 20
@@ -22710,10 +22725,14 @@ products:
   - id: ak-interactive/AK459
     name: True Metal Iron
     productCode: AK459
+    ean: '8436535574594'
+    eanConfidence: provisional
     category: paint
+    role: colour
+    volumeMl: 20
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/true-metal-iron
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/113685-true-metal-iron-ak459-1.webp?v=1781190337
@@ -22722,7 +22741,7 @@ products:
     name: True Metal Brass
     productCode: AK460
     ean: '8436535574600'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint
     role: colour
     volumeMl: 20
@@ -22737,7 +22756,7 @@ products:
     name: True Metal Gun Metal
     productCode: AK461
     ean: '8436535574617'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint
     role: colour
     volumeMl: 20
@@ -23187,6 +23206,8 @@ products:
   - id: ak-interactive/AK530
     name: TINT Inc. Issue 01
     productCode: AK530
+    ean: '8435568326248'
+    eanConfidence: provisional
     category: book
     status: current
     availability: in_stock
@@ -23518,11 +23539,14 @@ products:
   - id: ak-interactive/AK636
     name: Starship Detail Wash 35 ml. (50)
     productCode: AK636
+    ean: '8435568326446'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 35
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/starship-detail-wash-35-ml-50
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/128343-starship-detail-wash-35-ml_-50-ak636-1.webp?v=1781211533
@@ -23530,11 +23554,14 @@ products:
   - id: ak-interactive/AK637
     name: Starship Streaking Grime 35 ml. (51)
     productCode: AK637
+    ean: '8435568326453'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 35
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/starship-streaking-grime-35-ml-51
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/128344-starship-streaking-grime-35-ml_-51-ak637-1.webp?v=1781211535
@@ -23542,11 +23569,14 @@ products:
   - id: ak-interactive/AK638
     name: Starship Atmospheric Dirt 35 ml. (52)
     productCode: AK638
+    ean: '8435568326460'
+    eanConfidence: provisional
     category: paint
+    role: colour
     volumeMl: 35
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/starship-atmospheric-dirt-35-ml-52
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/128345-starship-atmospheric-dirt-35-ml_-52-ak638-1.webp?v=1781211536
@@ -24840,7 +24870,7 @@ products:
     category: hobby-auxiliary
     role: build
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: mapped, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/carving-foam-8mm-a4-size-305-x-228-mm
@@ -25205,7 +25235,7 @@ products:
     name: Summer Green Shrubberies
     productCode: AK8166
     ean: '8435568309548'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: hobby-auxiliary
     role: basing
     status: current
@@ -25233,7 +25263,7 @@ products:
     name: Summer Dark Green Shrubberies
     productCode: AK8168
     ean: '8435568309562'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: hobby-auxiliary
     role: basing
     status: current
@@ -26001,6 +26031,8 @@ products:
   - id: ak-interactive/AK8290
     name: Transparent UV Resin Water
     productCode: AK8290
+    ean: '8435568353497'
+    eanConfidence: provisional
     category: paint
     role: texture
     status: current
@@ -26472,7 +26504,7 @@ products:
     eanConfidence: provisional
     category: hobby-auxiliary
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/cutter-20-spare-blades-ak
@@ -26851,7 +26883,7 @@ products:
     eanConfidence: confirmed
     category: hobby-auxiliary
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/airbrush-holder
@@ -27981,7 +28013,7 @@ products:
     eanConfidence: provisional
     category: hobby-auxiliary
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/ak-wargames-laser-pointer
@@ -28016,6 +28048,8 @@ products:
   - id: ak-interactive/AK9541
     name: Steel Bristle Pencil
     productCode: AK9541
+    ean: '8435568350397'
+    eanConfidence: provisional
     category: hobby-auxiliary
     status: current
     availability: in_stock
@@ -28079,6 +28113,8 @@ products:
   - id: ak-interactive/AK9545-A
     name: Straight Blades for Scalpel Handle AK9545 (10 pcs.)
     productCode: AK9545-A
+    ean: '8435568350601'
+    eanConfidence: provisional
     category: hobby-auxiliary
     status: current
     availability: out_of_stock
@@ -28142,6 +28178,8 @@ products:
   - id: ak-interactive/AK9548
     name: Steel Work Block 300mm
     productCode: AK9548
+    ean: '8435568350465'
+    eanConfidence: provisional
     category: hobby-auxiliary
     status: current
     availability: in_stock
@@ -28214,7 +28252,7 @@ products:
     category: hobby-auxiliary
     role: tool
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     firstListed: '2026-03-01'
     url: https://radaddel.de/products/sanding-sponge-p2000
@@ -28251,7 +28289,7 @@ products:
     name: Tear-Off Paper Palette 15 Sheets
     productCode: AK9558
     ean: '8435568351004'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: hobby-auxiliary
     status: current
     availability: in_stock
@@ -28446,6 +28484,8 @@ products:
   - id: ak-interactive/AK9575
     name: Straight Precision Mini Scissors
     productCode: AK9575
+    ean: '8435568355842'
+    eanConfidence: provisional
     category: hobby-auxiliary
     status: current
     availability: in_stock
@@ -28570,6 +28610,8 @@ products:
   - id: ak-interactive/AK9750
     name: Tool & Accesory Case
     productCode: AK9750
+    ean: '8435568350977'
+    eanConfidence: provisional
     category: hobby-auxiliary
     status: current
     availability: in_stock
@@ -28581,6 +28623,8 @@ products:
   - id: ak-interactive/AK9751
     name: Total Weathering Effects Set
     productCode: AK9751
+    ean: '8435568350984'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -30055,10 +30099,14 @@ products:
   - id: ak-interactive/AKAD012
     name: Ultramarine Blue - Dense Acrylic
     productCode: AKAD012
+    ean: '8435568349032'
+    eanConfidence: provisional
     category: paint
+    role: colour
+    volumeMl: 20
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
+    basis: {status: retailer, category: mapped, role: paint-archive, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/ultramarine-blue-dense-acrylic
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/131675-ultramarine-blue-dense-acrylic-akad012-1.webp?v=1784585289
@@ -30705,7 +30753,7 @@ products:
     eanConfidence: confirmed
     category: hobby-auxiliary
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/ak-dry-brush-m-synthetic
@@ -30779,6 +30827,8 @@ products:
   - id: ak-interactive/AKB100
     name: Synthetic Cloth Case for Brushes
     productCode: AKB100
+    ean: '8435568346949'
+    eanConfidence: provisional
     category: hobby-auxiliary
     status: current
     availability: in_stock
@@ -30790,9 +30840,11 @@ products:
   - id: ak-interactive/AKB101
     name: Survival Weathering Brushes Set (5 brushes)
     productCode: AKB101
+    ean: '8435568346956'
+    eanConfidence: provisional
     category: hobby-auxiliary
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/survival-weathering-brushes-set-5-brushes
@@ -30801,6 +30853,8 @@ products:
   - id: ak-interactive/AKB102
     name: Tabletop Synthetic Brushes Set (3 brushes)
     productCode: AKB102
+    ean: '8435568346963'
+    eanConfidence: provisional
     category: hobby-auxiliary
     status: current
     availability: in_stock
@@ -30842,7 +30896,7 @@ products:
     eanConfidence: provisional
     category: hobby-auxiliary
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/precision-brushes-set-4-brushes
@@ -30851,6 +30905,8 @@ products:
   - id: ak-interactive/AKB110
     name: Synthetic Brushes Set
     productCode: AKB110
+    ean: '8435568347533'
+    eanConfidence: provisional
     category: hobby-auxiliary
     status: current
     availability: in_stock
@@ -30862,6 +30918,8 @@ products:
   - id: ak-interactive/AKB150
     name: Synthetic Brush Condition Fluid
     productCode: AKB150
+    ean: '8435568346970'
+    eanConfidence: provisional
     category: hobby-auxiliary
     status: current
     availability: in_stock
@@ -30901,7 +30959,7 @@ products:
     name: Tall Grass - Basing Bits (35 Teile)
     productCode: AKBIT0002
     ean: '8435568352810'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: hobby-auxiliary
     role: basing
     status: current
@@ -31003,7 +31061,7 @@ products:
     category: hobby-auxiliary
     role: basing
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: mapped, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/skulls-basing-bits-72-teile
@@ -31167,7 +31225,7 @@ products:
     name: Tombstones - Basing Bits (14 Teile)
     productCode: AKBIT0021
     ean: '8435568353268'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: hobby-auxiliary
     role: basing
     status: current
@@ -31458,6 +31516,8 @@ products:
   - id: ak-interactive/AKBIT0042
     name: Treasures - Basing Bits (17 Teile)
     productCode: AKBIT0042
+    ean: '8435568355972'
+    eanConfidence: provisional
     category: hobby-auxiliary
     role: basing
     status: current
@@ -31484,6 +31544,8 @@ products:
   - id: ak-interactive/AKBIT0044
     name: Thorn Plants - Basing Bits (18 Teile)
     productCode: AKBIT0044
+    ean: '8435568356559'
+    eanConfidence: provisional
     category: hobby-auxiliary
     role: basing
     status: current
@@ -33161,7 +33223,7 @@ products:
     eanConfidence: provisional
     category: hobby-auxiliary
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, role: unknown, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/ak-vorgeschnittene-magnete-rund-28-5mm
@@ -34068,7 +34130,7 @@ products:
     name: Starter Combo – QUICK Marker + 3GEN + Free Brush
     productCode: AKMQ111
     ean: '8435568355200'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     category: paint-set
     packaging: set
     status: current
@@ -37140,7 +37202,7 @@ products:
     category: paint
     role: colour
     status: current
-    availability: out_of_stock
+    availability: in_stock
     basis: {status: retailer, category: mapped, role: code, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/rc-markers-aluminium
@@ -37555,6 +37617,8 @@ products:
   - id: ak-interactive/RCM040
     name: Titan Green Alloy - RC Marker
     productCode: RCM040
+    ean: '8435568356146'
+    eanConfidence: provisional
     category: paint
     role: colour
     status: current
@@ -37665,6 +37729,8 @@ products:
   - id: ak-interactive/RCM048
     name: Tungsten Armor - RC Marker
     productCode: RCM048
+    ean: '8435568356221'
+    eanConfidence: provisional
     category: paint
     role: colour
     status: current
@@ -37998,6 +38064,8 @@ products:
   - id: ak-interactive/RCM114
     name: Tactical Machine Blue – RC Markers Set
     productCode: RCM114
+    ean: '8435568358713'
+    eanConfidence: provisional
     category: paint-set
     packaging: set
     status: current
@@ -39840,3 +39908,17 @@ products:
     url: https://radaddel.de/products/stencil-wood-graine-1-35
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/122558-stencil-wood-graine-135-rtd35635-1.webp?v=1781198976
     evidence: [ret-radaddel:stencil-wood-graine-1-35]
+  - id: ak-interactive/ultra-matt-varnish-100-ml
+    name: Ultra Matt Varnish 100 ml
+    ean: '8435568307049'
+    eanConfidence: provisional
+    category: paint
+    role: varnish
+    volumeMl: 100
+    status: current
+    availability: in_stock
+    basis: {status: retailer, category: mapped, role: lexicon, gameSystems: not-applicable}
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/ultra-matt-varnish-100-ml
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/126321-ultra-matt-varnish-100-ml-ak11252-1.webp?v=1781208260
+    evidence: [ret-radaddel:ultra-matt-varnish-100-ml]

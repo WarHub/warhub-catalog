@@ -1,9 +1,24 @@
 conflicts:
   - type: sku-group-ean-conflict
     source: ret-radaddel
+    sku: '128864'
+    keys: [ret-radaddel:/tau-empire-kroot-flesh-shaper, ret-radaddel:tau-empire-kroot-flesh-shaper]
+    eans: ['5011921204953', '5011921255634']
+  - type: sku-group-ean-conflict
+    source: ret-radaddel
+    sku: '128865'
+    keys: [ret-radaddel:/tau-empire-kroot-trail-shaper, ret-radaddel:tau-empire-kroot-trail-shaper]
+    eans: ['5011921204946', '5011921255610']
+  - type: sku-group-ean-conflict
+    source: ret-radaddel
     sku: '131282'
     keys: [ret-radaddel:/lorien-elf-commanders-lotr-good, ret-radaddel:lorien-elf-commanders-lotr-good]
     eans: ['5011921245789', '5011921911820']
+  - type: sku-group-ean-conflict
+    source: ret-radaddel
+    sku: '131285'
+    keys: [ret-radaddel:/thranduil-king-of-mirkwood-hobbit-good, ret-radaddel:thranduil-king-of-mirkwood-hobbit-good]
+    eans: ['5011921238699', '5011921245949']
   - type: cross-manufacturer-ean
     ean: '5060917994705'
     keys:
@@ -80,6 +95,14 @@ conflicts:
       - ean: '5713799608405'
         sources: [mfr-armypainter]
       - ean: '5713799800601'
+        sources: [ret-radaddel]
+  - type: ean-mismatch
+    entity: atomic-mass-games/SWL110
+    chosen: '0841333122140'
+    assertions:
+      - ean: '0841333122140'
+        sources: [legacy-catalog, ret-gamenerdz, ret-goblingaming]
+      - ean: '0841333129231'
         sources: [ret-radaddel]
   - type: ean-mismatch
     entity: cmon/SIF107

@@ -591,7 +591,7 @@ products:
     category: miniatures
     materials: [resin, metal]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: mapped}
     firstListed: '2016-01-22'
     priceGbp: 27.5
@@ -629,7 +629,7 @@ products:
     category: miniatures
     materials: [resin, metal]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
     firstListed: '2013-07-18'
     priceGbp: 15.0
@@ -997,7 +997,7 @@ products:
     models: 4
     materials: [metal]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
     firstListed: '2013-02-28'
     priceGbp: 15.0
@@ -2420,7 +2420,7 @@ products:
     category: miniatures
     materials: [resin, metal]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: mapped}
     firstListed: '2012-05-18'
     priceGbp: 24.5
@@ -2553,7 +2553,7 @@ products:
     category: miniatures
     materials: [resin, metal]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: mapped}
     firstListed: '2013-06-06'
     priceGbp: 33.5
@@ -4395,7 +4395,7 @@ products:
     category: miniatures
     materials: [resin, metal]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: mapped}
     firstListed: '2012-04-25'
     priceGbp: 29.0
@@ -4833,7 +4833,7 @@ products:
     category: miniatures
     materials: [resin]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: mapped}
     firstListed: '2014-08-08'
     priceGbp: 26.5
@@ -5019,6 +5019,22 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/finnish/finnish-75-pstk-40-anti-tank-gun
       - mfr-warlord-store:finnish-75-pstk-40-anti-tank-gun
+  - id: warlord-games/WGB-FN-32PL
+    name: Finnish 75 pstk/40 AT gun
+    productCode: WGB-FN-32PL
+    range: Bolt Action
+    gameSystems: [bolt-action]
+    category: miniatures
+    materials: [plastic, metal]
+    status: current
+    availability: in_stock
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2026-12-30'
+    priceGbp: 24.0
+    priceDate: '2026-12-31'
+    url: https://store.warlordgames.com/products/finnish-75-pstk-40-at-gun
+    imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/WGB-FN-32_Finnish75PSTK40ATG01.avif?v=1797522570
+    evidence: [mfr-warlord-store:finnish-75-pstk-40-at-gun]
   - id: warlord-games/WGB-FN-33
     name: Finnish 20 ITK/38 anti-aircraft gun
     productCode: WGB-FN-33
@@ -6088,6 +6104,22 @@ products:
       - legacy-catalog:warlord-games/bolt-action/german/fallschirmjager-75mm-pak-40-anti-tank-gun-1943-45
       - mfr-warlord-store:fallschirmjager-75mm-pak-40-anti-tank-gun-1943-45
       - ret-tistaminis:bolt-action-fallschirmjager-75mm-pak-40-anti-tank-gun-1943-45-new
+  - id: warlord-games/WGB-LFJ-10PL
+    name: Fallschirmjager 75mm PaK 40 anti-tank gun (1943-45)
+    productCode: WGB-LFJ-10PL
+    range: Bolt Action
+    gameSystems: [bolt-action]
+    category: miniatures
+    materials: [plastic, metal]
+    status: current
+    availability: out_of_stock
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2026-12-30'
+    priceGbp: 24.0
+    priceDate: '2026-12-31'
+    url: https://store.warlordgames.com/products/fallschirmjager-75mm-pak-40-anti-tank-gun-1943-46
+    imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/WGB-LFJ-10-Fallschirmjager-75mm-PaK-40-anti-tank-gun-_1943-45_1.avif?v=1797524723
+    evidence: [mfr-warlord-store:fallschirmjager-75mm-pak-40-anti-tank-gun-1943-46]
   - id: warlord-games/WGB-LFJ-11
     name: Fallschirmjager Kettenkrad (1943-45)
     productCode: WGB-LFJ-11
@@ -7715,7 +7747,7 @@ products:
     category: miniatures
     materials: [resin]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: mapped}
     firstListed: '2014-10-10'
     priceGbp: 26.5
@@ -8844,6 +8876,23 @@ products:
     evidence:
       - legacy-catalog:warlord-games/bolt-action/general/us-army-57mm-anti-tank-gun-m1-winter
       - mfr-warlord-store:us-army-57mm-anti-tank-gun-m1-winter
+  - id: warlord-games/WGB-WAI-28PL
+    name: US Army 57mm anti-tank gun M1 (Winter)
+    productCode: WGB-WAI-28PL
+    range: Bolt Action
+    gameSystems: [bolt-action]
+    category: miniatures
+    models: 1
+    materials: [plastic, metal]
+    status: current
+    availability: in_stock
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2026-12-30'
+    priceGbp: 18.0
+    priceDate: '2026-12-31'
+    url: https://store.warlordgames.com/products/us-army-57mm-anti-tank-gun-m1-winter-1
+    imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/WGB-WAI-28-US-Army-57mm-anti-tank-gun-M1-_Winter_1.avif?v=1797525852
+    evidence: [mfr-warlord-store:us-army-57mm-anti-tank-gun-m1-winter-1]
   - id: warlord-games/WGB-WAI-29
     name: US Army 3-inch anti-tank gun M5 (Winter)
     productCode: WGB-WAI-29
@@ -8970,6 +9019,22 @@ products:
       - ret-radaddel:/german-heer-75mm-pak-40-anti-tank-gun-winter
       - ret-radaddel:german-heer-75mm-pak-40-anti-tank-gun-winter
       - ret-tistaminis:bolt-action-german-heer-75mm-pak-40-anti-tank-gun-winter-new
+  - id: warlord-games/WGB-WHR-31PL
+    name: German Heer 75mm Pak 40 anti-tank gun (Winter)
+    productCode: WGB-WHR-31PL
+    range: Bolt Action
+    gameSystems: [bolt-action]
+    category: miniatures
+    materials: [plastic, metal]
+    status: current
+    availability: in_stock
+    basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2026-12-30'
+    priceGbp: 24.0
+    priceDate: '2026-12-31'
+    url: https://store.warlordgames.com/products/german-heer-75mm-pak-40-anti-tank-gun-winter-1
+    imageUrl: https://cdn.shopify.com/s/files/1/0255/0949/4864/files/WGB-WHR-31_GermanHeerWinterPaK40ATG01.webp?v=1797521767
+    evidence: [mfr-warlord-store:german-heer-75mm-pak-40-anti-tank-gun-winter-1]
   - id: warlord-games/WGB-WM-03
     name: Last Levy, the Defence of Berlin
     productCode: WGB-WM-03
@@ -9894,7 +9959,7 @@ products:
     category: miniatures
     materials: [resin, metal]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: mapped}
     firstListed: '2013-08-29'
     priceGbp: 41.0
@@ -9968,7 +10033,7 @@ products:
     category: miniatures
     materials: [resin, metal]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: mapped}
     firstListed: '2013-07-04'
     priceGbp: 33.5
@@ -9985,7 +10050,7 @@ products:
     category: miniatures
     materials: [resin, metal]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: mapped}
     firstListed: '2014-03-28'
     priceGbp: 43.0

@@ -678,7 +678,7 @@ products:
     name: Tactical Pack Alpha
     productCode: '280075'
     ean: '8436607716525'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: Infinity
     gameSystems: [infinity]
     category: miniatures
@@ -699,7 +699,7 @@ products:
     name: Tactical Pack Beta
     productCode: '280076'
     ean: '8436607716532'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: Infinity
     gameSystems: [infinity]
     category: miniatures
@@ -1367,6 +1367,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2026-11-15'
     priceEur: 24.5
     priceDate: '2026-07-13'
     url: https://store.corvusbelli.com/en/wargames/infinity/tech-bee-and-crabbot
@@ -1376,6 +1377,7 @@ products:
       - mfr-corvus-belli:infinity:tech-bee-and-crabbot
       - ret-gamenerdz:/infinity-panoceania-tech-bee-and-crabbot-ancillary-remote-unit
       - ret-goblingaming:infinity-tech-bee-crabbot-ancillary-remote-unit
+      - ret-radaddel:tech-bee-crabbot-ancillary-remote-unit
   - id: corvus-belli/280291
     name: 'Infinity: Panoceania Bagh-Mari Unit (HMG)'
     productCode: '280291'
@@ -4132,6 +4134,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2026-11-15'
     priceEur: 48.5
     priceDate: '2026-07-13'
     url: https://store.corvusbelli.com/en/wargames/infinity/tank-zensenbutai
@@ -4141,6 +4144,7 @@ products:
       - mfr-corvus-belli:infinity:tank-zensenbutai
       - ret-gamenerdz:/infinity-non-aligned-armies-na2-jsa-tanko-zensenbutai
       - ret-goblingaming:tanko-zensenbutai
+      - ret-radaddel:tanko-zensenbutai
   - id: corvus-belli/280730
     name: 'Infinity: Non-Aligned Armies NA2 - Keisotsu Butai'
     productCode: '280730'
@@ -6176,7 +6180,7 @@ products:
     name: Tarkshyas Interception Wing
     productCode: '280897'
     ean: '8436607715979'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: Infinity
     gameSystems: [infinity]
     faction: aleph
@@ -7147,7 +7151,7 @@ products:
     name: TAK Expansion Pack Alpha
     productCode: '281139'
     ean: '8436607713326'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: Infinity
     gameSystems: [infinity]
     faction: ariadna
@@ -9397,7 +9401,7 @@ products:
     name: Taowu, Mastermind and Schemer (Viral Pistol)
     productCode: '281364'
     ean: '8436607715955'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: Infinity
     gameSystems: [infinity]
     faction: yu-jing
@@ -10808,7 +10812,7 @@ products:
     name: Tunguska Triggermen
     productCode: '281541'
     ean: '8436607713128'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: Infinity
     gameSystems: [infinity]
     faction: nomads
@@ -13118,7 +13122,7 @@ products:
     name: Torchlight Expansion Pack Beta
     productCode: '282032'
     ean: '8436607712497'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: Infinity
     gameSystems: [infinity]
     faction: o-12
@@ -13162,7 +13166,7 @@ products:
     name: Tinker and Zetbot Remote
     productCode: '282034'
     ean: '8436607712862'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: Infinity
     gameSystems: [infinity]
     faction: o-12
@@ -13228,6 +13232,8 @@ products:
   - id: corvus-belli/282037
     name: Stormo Spec-Ops
     productCode: '282037'
+    ean: '8436607716143'
+    eanConfidence: provisional
     range: Infinity
     gameSystems: [infinity]
     faction: o-12
@@ -18453,27 +18459,6 @@ products:
     evidence:
       - legacy-catalog:corvus-belli/infinity/general/precinct-sigma-sentry-towers-2-prepainted-grey
       - mfr-corvus-belli:infinity:precinct-sigma-sentry-towers-2-prepainted-grey
-  - id: corvus-belli/tanko-zensenbutai-na2-jsa
-    name: Tanko Zensenbutai [NA2;JSA]
-    gameSystems: [infinity]
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: unknown, gameSystems: mapped}
-    firstListed: '2026-11-15'
-    url: https://radaddel.de/products/tanko-zensenbutai
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tanko-zensenbutai-na2jsa-corvus-belli-radaddel.webp?v=1798420692
-    evidence: [ret-radaddel:tanko-zensenbutai]
-  - id: corvus-belli/tech-bee-crabbot-ancillary-remote-unit
-    name: Tech Bee & Crabbot Ancillary Remote Unit
-    gameSystems: [infinity]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-11-15'
-    url: https://radaddel.de/products/tech-bee-crabbot-ancillary-remote-unit
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tech-bee-crabbot-ancillary-remote-unit-panoceania-corvus-belli-radaddel.webp?v=1798420444
-    evidence: [ret-radaddel:tech-bee-crabbot-ancillary-remote-unit]
   - id: corvus-belli/urban-fight-bases-round-55mm
     name: Urban Fight Bases, Round 55mm
     sku: B03429

@@ -4087,7 +4087,7 @@ products:
     category: miniatures
     materials: [plastic]
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
     firstListed: '2026-03-02'
     priceGbp: 70.0
@@ -4134,6 +4134,8 @@ products:
   - id: games-workshop/99120113104
     name: Ethereal
     productCode: '99120113104'
+    ean: '5011921255559'
+    eanConfidence: provisional
     supersedes: [games-workshop/99070113003]
     gameSystems: [warhammer-40k]
     faction: tau-empire
@@ -4263,6 +4265,7 @@ products:
       - mfr-gw-trade:99120113120
       - ret-gamenerdz:/warhammer-40k-t-au-empire-kroot-farstalkers
       - ret-goblingaming:tau-empire-kroot-farstalkers
+      - ret-radaddel:tau-empire-farstalker-kinband
       - ret-tistaminis:tau-empire-kroot-farstalkers
   - id: games-workshop/99120114001
     name: Kroot Carnivore Squad
