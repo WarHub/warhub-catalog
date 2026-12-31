@@ -2809,7 +2809,8 @@ products:
     name: Logray and Wicket
     productCode: SWL110
     ean: '0841333122140'
-    eanConfidence: confirmed
+    eanConfidence: conflicted
+    additionalEans: ['0841333129231']
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -3714,6 +3715,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     url: https://www.atomicmassgames.com/character/hello-there-general-obi-wan-kenobi-squad-pack/
     imageUrl: https://cdn.svc.asmodee.net/production-amgcom/uploads/2023/02/SWP06-Featured-Image-1.png
     evidence:
@@ -3721,6 +3723,8 @@ products:
       - mfr-atomicmass:hello-there-general-obi-wan-kenobi-squad-pack
       - ret-gamenerdz:/star-wars-shatterpoint-hello-there-general-obi-wan-kenobi-squad-pack
       - ret-goblingaming:hello-there-general-kenobi-squad-pack-star-wars-shatterpoint
+      - ret-radaddel:/star-wars-shatterpoint-hello-there-squad
+      - ret-radaddel:star-wars-shatterpoint-hello-there-squad
   - id: atomic-mass-games/SWP07
     name: Witches of Dathomir Squad Pack
     productCode: SWP07
@@ -3973,6 +3977,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     url: https://www.atomicmassgames.com/character/shatterpoint-measuring-tools/
     imageUrl: https://cdn.svc.asmodee.net/production-amgcom/uploads/2023/02/SWP20-Featured-Image.png
     evidence:
@@ -3980,6 +3985,8 @@ products:
       - mfr-atomicmass:shatterpoint-measuring-tools
       - ret-gamenerdz:/star-wars-shatterpoint-measuring-tools
       - ret-goblingaming:measuring-tools-star-wars-shatterpoint
+      - ret-radaddel:/star-wars-shatterpoint-measurement-tools
+      - ret-radaddel:star-wars-shatterpoint-measurement-tools
   - id: atomic-mass-games/SWP21
     name: Fear and Dead Men Squad Pack
     productCode: SWP21
@@ -4054,6 +4061,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     url: https://www.atomicmassgames.com/character/we-dont-need-their-scum-squad-pack/
     imageUrl: https://cdn.svc.asmodee.net/production-amgcom/uploads/2024/08/SWP25-Featured-Image.png
     evidence:
@@ -4061,6 +4069,8 @@ products:
       - mfr-atomicmass:we-dont-need-their-scum-squad-pack
       - ret-gamenerdz:/star-wars-shatterpoint-we-dont-need-their-scum-unit-pack
       - ret-goblingaming:we-don-t-need-their-scum-squad-pack-star-wars-shatterpoint
+      - ret-radaddel:/star-wars-shatterpoint-we-don-t-need-their-scum
+      - ret-radaddel:star-wars-shatterpoint-we-don-t-need-their-scum
   - id: atomic-mass-games/SWP26
     name: You Have Something I Want Squad Pack
     productCode: SWP26
@@ -4614,13 +4624,19 @@ products:
     name: 'Star Wars: Shatterpoint - Strategic Positions'
     productCode: SWP72
     ean: '0841333134112'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-shatterpoint]
     category: game-accessory
     status: current
+    availability: in_stock
     basis: {status: retailer, category: override, gameSystems: mapped}
+    firstListed: '2026-02-06'
     url: https://www.gamenerdz.com/star-wars-shatterpoint-strategic-positions
-    evidence: [ret-gamenerdz:/star-wars-shatterpoint-strategic-positions]
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/134129-star-wars-shatterpoint-strategic-positions-mission-pack-amge1004-1.webp?v=1781230086
+    evidence:
+      - ret-gamenerdz:/star-wars-shatterpoint-strategic-positions
+      - ret-radaddel:/star-wars-shatterpoint-strategic-positions-mission-pack
+      - ret-radaddel:star-wars-shatterpoint-strategic-positions-mission-pack
   - id: atomic-mass-games/SWP81
     name: I Am No Jedi Deluxe Duel Pack (Convention Exclusive)
     productCode: SWP81
@@ -4638,7 +4654,7 @@ products:
     name: 'Star Wars: Shatterpoint - Secure the Future - Squad Pack'
     productCode: SWP82
     ean: '0841333132873'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-shatterpoint]
     category: miniatures
     status: current
@@ -4655,7 +4671,7 @@ products:
     name: 'Star Wars: Shatterpoint - My Loyalty, My Life - Squad Pack'
     productCode: SWP83
     ean: '0841333132880'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-shatterpoint]
     category: miniatures
     status: current
@@ -4752,7 +4768,6 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
-    firstListed: '2025-12-28'
     url: https://www.atomicmassgames.com/character/mercenary-card-pack/
     imageUrl: https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2024/11/SWQ04-image0@500-1.webp
     evidence:
@@ -4760,8 +4775,6 @@ products:
       - mfr-atomicmass:mercenary-card-pack
       - ret-gamenerdz:/star-wars-legion-mercenary-card-pack
       - ret-goblingaming:mercenary-card-pack-star-wars-legion
-      - ret-radaddel:/star-wars-legion-mercenary-card-pack-englisch
-      - ret-radaddel:star-wars-legion-mercenary-card-pack-englisch
   - id: atomic-mass-games/SWQ05
     name: Rebel Alliance Unit Card Pack
     productCode: SWQ05
@@ -5016,15 +5029,19 @@ products:
     name: 'Star Wars: Legion - Imperial Mudtroopers'
     productCode: SWQ128
     ean: '0841333139070'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
-    basis: {status: retailer, category: code, gameSystems: code}
+    availability: out_of_stock
+    basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-11-24'
     url: https://www.gamenerdz.com/add-free-shipping-star-wars-legion-imperial-mudtroopers-preorder
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/star-wars-legion-imperial-mud-troopers-atomic-mass-games-radaddel.webp?v=1795568671
     evidence:
       - ret-gamenerdz:/add-free-shipping-star-wars-legion-imperial-mudtroopers-preorder
       - ret-gamenerdz:/star-wars-legion-imperial-mudtroopers
+      - ret-radaddel:star-wars-legion-imperial-mud-troopers
   - id: atomic-mass-games/SWQ13
     name: Customizable Rebel Officer and Agent
     productCode: SWQ13
@@ -5111,7 +5128,7 @@ products:
     name: LM-432 Crab Droids
     productCode: SWQ134
     ean: '0841333129002'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: 'Star Wars: Legion'
     gameSystems: [star-wars-legion]
     category: miniatures
@@ -5119,6 +5136,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     url: https://www.atomicmassgames.com/character/lm-432-crab-droids/
     imageUrl: https://cdn.svc.asmodee.net/production-amgcom/uploads/2024/11/SWQ134-Featured-Image.png
     evidence:
@@ -5126,6 +5144,8 @@ products:
       - mfr-atomicmass:lm-432-crab-droids
       - ret-gamenerdz:/star-wars-legion-lm-432-crab-droid-unit-expansion
       - ret-goblingaming:lm-432-crab-droids-expansion-star-wars-legion
+      - ret-radaddel:/star-wars-legion-lm-432-krabbendroiden
+      - ret-radaddel:star-wars-legion-lm-432-krabbendroiden
   - id: atomic-mass-games/SWQ135
     name: ARF Trooper Unit Expansion
     productCode: SWQ135
@@ -5258,7 +5278,7 @@ products:
     name: 'Star Wars: Legion - Guerilla Troopers'
     productCode: SWQ140
     ean: '0841333139643'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -5275,7 +5295,7 @@ products:
     name: 'Star Wars: Legion - Jedi BARC Speeder'
     productCode: SWQ141
     ean: '0841333139049'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -5292,7 +5312,7 @@ products:
     name: R2-D2 & C-3PO
     productCode: SWQ142
     ean: '0841333134907'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: 'Star Wars: Legion'
     gameSystems: [star-wars-legion]
     category: miniatures
@@ -5351,7 +5371,7 @@ products:
     name: 'Star Wars: Legion - Wet-Weather Gear Stormtroopers'
     productCode: SWQ147
     ean: '0841333139087'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -5406,7 +5426,7 @@ products:
     name: Rebel Troopers
     productCode: SWQ15
     ean: '0841333130381'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: 'Star Wars: Legion'
     gameSystems: [star-wars-legion]
     category: miniatures
@@ -5434,7 +5454,8 @@ products:
     packaging: set
     status: current
     availability: in_stock
-    basis: {status: maker, category: mapped, gameSystems: code}
+    basis: {status: maker, category: mapped, gameSystems: mapped}
+    firstListed: '2026-04-21'
     url: https://www.atomicmassgames.com/character/mandalorian-special-edition-army-box/
     imageUrl: https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2026/06/SWQ150-web@500.webp
     evidence:
@@ -5442,6 +5463,8 @@ products:
       - ret-gamenerdz:/star-wars-legion-mandalorian-army-box-special-edition
       - ret-gamenerdz:/star-wars-legion-mandalorian-army-box-special-edition-ding-dent
       - ret-goblingaming:mandalorian-army-box-special-edition-star-wars-legion
+      - ret-radaddel:/star-wars-legion-mandalorian-army-box
+      - ret-radaddel:star-wars-legion-mandalorian-army-box
   - id: atomic-mass-games/SWQ151
     name: 'Star Wars: Legion - Battle Deck Card Pack II'
     productCode: SWQ151
@@ -5940,7 +5963,7 @@ products:
     name: 'Star Wars: Legion - Imperial Death Troopers'
     productCode: SWQ205
     ean: '0841333135065'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -5993,7 +6016,7 @@ products:
     name: Heroes of the Clone Army
     productCode: SWQ21
     ean: '0841333134662'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: 'Star Wars: Legion'
     gameSystems: [star-wars-legion]
     category: miniatures
@@ -6070,7 +6093,7 @@ products:
     name: 'Star Wars: Legion - Swoop Bike Riders'
     productCode: SWQ238
     ean: '0841333140151'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -6221,6 +6244,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     url: https://www.atomicmassgames.com/character/grievous-wheel-bike/
     imageUrl: https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2025/07/SWQ31-web@500.webp
     evidence:
@@ -6228,6 +6252,8 @@ products:
       - mfr-atomicmass:grievous-wheel-bike
       - ret-gamenerdz:/star-wars-legion-general-grievous-tsmeu-6-wheel-bike
       - ret-goblingaming:general-grievous-tsmeu-6-wheel-bike-star-wars-legion
+      - ret-radaddel:/star-wars-legion-grievous-tsmeu-6-wheel-bike
+      - ret-radaddel:star-wars-legion-grievous-tsmeu-6-wheel-bike
   - id: atomic-mass-games/SWQ32
     name: TSMEU-6 Personal Wheel Bike
     productCode: SWQ32
@@ -6341,6 +6367,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     url: https://www.atomicmassgames.com/character/geonosian-warriors-unit-expansion-2/
     imageUrl: https://cdn.svc.asmodee.net/production-amgcom/uploads/image-converter/2025/01/SWQ37-Featured-Image.webp
     evidence:
@@ -6348,6 +6375,8 @@ products:
       - mfr-atomicmass:geonosian-warriors-unit-expansion-2
       - ret-gamenerdz:/star-wars-legion-geonosian-warriors-unit-expansion
       - ret-goblingaming:geonosian-warriors-unit-expansion-star-wars-legion
+      - ret-radaddel:/star-wars-legion-geonosian-warriors
+      - ret-radaddel:star-wars-legion-geonosian-warriors
   - id: atomic-mass-games/SWQ38
     name: Super Tactical Droid Commanders
     productCode: SWQ38
@@ -6528,20 +6557,24 @@ products:
     name: 'Star Wars: Legion - Maul & Sith Probe Operative'
     productCode: SWQ48
     ean: '0841333129255'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
-    basis: {status: retailer, category: code, gameSystems: code}
+    availability: in_stock
+    basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-12-15'
     url: https://www.gamenerdz.com/star-wars-legion-maul-sith-probe-operative
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/star-wars-legion-maul-sith-probe-droids-atomic-mass-games-radaddel.webp?v=1797296891
     evidence:
       - ret-gamenerdz:/star-wars-legion-maul-sith-probe-operative
       - ret-gamenerdz:/star-wars-legion-maul-sith-probe-operative-preorder
+      - ret-radaddel:star-wars-legion-maul-sith-probe-droids
   - id: atomic-mass-games/SWQ49
     name: 'Star Wars: Legion - Leaders of the Separatist Alliance'
     productCode: SWQ49
     ean: '0841333138479'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -6577,7 +6610,7 @@ products:
     name: 'Star Wars: Legion Raddaugh Gnasp Fluttercraft'
     productCode: SWQ51
     ean: '0841333135140'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -6666,7 +6699,7 @@ products:
     name: 'Star Wars: Legion - Han Solo & Chewbacca'
     productCode: SWQ57
     ean: '0841333139056'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -6709,10 +6742,15 @@ products:
     category: miniatures
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, gameSystems: code}
+    basis: {status: retailer, category: mapped, gameSystems: mapped}
+    firstListed: '2026-03-13'
     url: https://www.gamenerdz.com/star-wars-legion-wl0-5-speeder-tank
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/AMGSWQ59_1.webp?v=1779983600
-    evidence: [ret-gamenerdz:/star-wars-legion-wl0-5-speeder-tank, ret-goblingaming:wl0-5-speeder-tank-star-wars-legion]
+    evidence:
+      - ret-gamenerdz:/star-wars-legion-wl0-5-speeder-tank
+      - ret-goblingaming:wl0-5-speeder-tank-star-wars-legion
+      - ret-radaddel:/star-wars-legion-wlo-5-speeder-tank
+      - ret-radaddel:star-wars-legion-wlo-5-speeder-tank
   - id: atomic-mass-games/SWQ61
     name: 'Star Wars: Legion - DSD1 Dwarf Spider Droid'
     productCode: SWQ61
@@ -6755,7 +6793,7 @@ products:
     name: 'Star Wars: Legion - STAP Riders'
     productCode: SWQ66
     ean: '0841333135171'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -6790,7 +6828,7 @@ products:
     name: 'Star Wars: Legion - Pyke Syndicate Foot Soilders'
     productCode: SWQ70
     ean: '0841333135218'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -6987,7 +7025,7 @@ products:
     name: 'Star Wars: Legion - LAAT-le Patrol Transport'
     productCode: SWQ91
     ean: '0841333135164'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -7023,20 +7061,24 @@ products:
     name: 'Star Wars: Legion - NR-N99 Persuader Droid'
     productCode: SWQ96
     ean: '0841333135133'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
-    basis: {status: retailer, category: code, gameSystems: code}
+    availability: in_stock
+    basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-09-08'
     url: https://www.gamenerdz.com/star-wars-legion-nr-n99-persuader-droid
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/star-wars-legion-persuader-class-tank-droid-atomic-mass-games-radaddel.webp?v=1788917003
     evidence:
       - ret-gamenerdz:/star-wars-legion-nr-n99-persuader-droid
       - ret-gamenerdz:/star-wars-legion-nr-n99-persuader-droid-preorder
+      - ret-radaddel:star-wars-legion-persuader-class-tank-droid
   - id: atomic-mass-games/SWQ97
     name: 'Star Wars: Legion - Infantry Support Platform'
     productCode: SWQ97
     ean: '0841333135157'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -7058,10 +7100,15 @@ products:
     category: miniatures
     status: current
     availability: in_stock
-    basis: {status: retailer, category: mapped, gameSystems: code}
+    basis: {status: retailer, category: mapped, gameSystems: mapped}
+    firstListed: '2026-03-13'
     url: https://www.gamenerdz.com/star-wars-legion-imperial-probe-droids
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/files/AMGSWQ98_1.webp?v=1779982924
-    evidence: [ret-gamenerdz:/star-wars-legion-imperial-probe-droids, ret-goblingaming:imperial-probe-droids-star-wars-legion]
+    evidence:
+      - ret-gamenerdz:/star-wars-legion-imperial-probe-droids
+      - ret-goblingaming:imperial-probe-droids-star-wars-legion
+      - ret-radaddel:/star-wars-legion-imperial-probe-droid
+      - ret-radaddel:star-wars-legion-imperial-probe-droid
   - id: atomic-mass-games/SWZ01
     name: 'Star Wars: X-Wing Second Edition Core Set'
     productCode: SWZ01
@@ -7723,6 +7770,8 @@ products:
       - ret-radaddel:star-wars-legion-aufwertungskarten-set-deutsch
   - id: atomic-mass-games/star-wars-legion-galaktische-republik-kommandokarten-set
     name: 'Star Wars: Legion – Galaktische Republik Kommandokarten-Set'
+    ean: '0841333134051'
+    eanConfidence: provisional
     gameSystems: [star-wars-legion]
     category: game-accessory
     status: current
@@ -7736,6 +7785,8 @@ products:
       - ret-radaddel:star-wars-legion-galaktische-republik-kommandokarten-set
   - id: atomic-mass-games/star-wars-legion-galaktisches-imperium-einheitenkarten-set
     name: 'Star Wars: Legion – Galaktisches Imperium Einheitenkarten-Set'
+    ean: '0841333133870'
+    eanConfidence: provisional
     gameSystems: [star-wars-legion]
     category: game-accessory
     status: current
@@ -7749,6 +7800,8 @@ products:
       - ret-radaddel:star-wars-legion-galaktisches-imperium-einheitenkarten-set
   - id: atomic-mass-games/star-wars-legion-galaktisches-imperium-kommandokarten-set
     name: 'Star Wars: Legion – Galaktisches Imperium Kommandokarten-Set'
+    ean: '0841333134020'
+    eanConfidence: provisional
     gameSystems: [star-wars-legion]
     category: game-accessory
     status: current
@@ -7762,6 +7815,8 @@ products:
       - ret-radaddel:star-wars-legion-galaktisches-imperium-kommandokarten-set
   - id: atomic-mass-games/star-wars-legion-gefechtskarten-set-deutsch
     name: 'Star Wars: Legion – Gefechtskarten-Set (deutsch)'
+    ean: '0841333134853'
+    eanConfidence: provisional
     gameSystems: [star-wars-legion]
     category: game-accessory
     status: current
@@ -7771,96 +7826,27 @@ products:
     url: https://radaddel.de/products/star-wars-legion-gefechtskarten-set-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/132757-star-wars-legion-gefechtskarten-set-deutsch-amgd1223-1.webp?v=1781221521
     evidence: [ret-radaddel:/star-wars-legion-gefechtskarten-set-deutsch, ret-radaddel:star-wars-legion-gefechtskarten-set-deutsch]
-  - id: atomic-mass-games/star-wars-legion-geonosian-warriors
-    name: 'Star Wars: Legion – Geonosian Warriors'
+  - id: atomic-mass-games/star-wars-legion-mercenary-card-pack-english
+    name: 'Star Wars: Legion - Mercenary Card Pack (English)'
+    ean: '0841333133818'
+    eanConfidence: provisional
     gameSystems: [star-wars-legion]
-    category: miniatures
+    category: game-accessory
     status: current
     availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
     firstListed: '2025-12-28'
-    url: https://radaddel.de/products/star-wars-legion-geonosian-warriors
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/131805-star-wars-legion-geonosian-warriors-amgd1210-1.webp?v=1781219321
-    evidence: [ret-radaddel:/star-wars-legion-geonosian-warriors, ret-radaddel:star-wars-legion-geonosian-warriors]
-  - id: atomic-mass-games/star-wars-legion-grievous-tsmeu-6-wheel-bike
-    name: 'Star Wars: Legion – Grievous’ TSMEU-6 Wheel Bike'
-    gameSystems: [star-wars-legion]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2025-12-28'
-    url: https://radaddel.de/products/star-wars-legion-grievous-tsmeu-6-wheel-bike
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/132822-star-wars-legion-grievous-tsmeu-6-wheel-bike-amgd1240-1.webp?v=1781221633
-    evidence: [ret-radaddel:/star-wars-legion-grievous-tsmeu-6-wheel-bike, ret-radaddel:star-wars-legion-grievous-tsmeu-6-wheel-bike]
-  - id: atomic-mass-games/star-wars-legion-imperial-mud-troopers
-    name: 'Star Wars: Legion - Imperial Mud Troopers'
-    gameSystems: [star-wars-legion]
-    category: miniatures
-    status: current
-    availability: out_of_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-11-24'
-    url: https://radaddel.de/products/star-wars-legion-imperial-mud-troopers
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/star-wars-legion-imperial-mud-troopers-atomic-mass-games-radaddel.webp?v=1795568671
-    evidence: [ret-radaddel:star-wars-legion-imperial-mud-troopers]
-  - id: atomic-mass-games/star-wars-legion-imperial-probe-droid
-    name: 'Star Wars: Legion - Imperial Probe Droid'
-    gameSystems: [star-wars-legion]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-03-13'
-    url: https://radaddel.de/products/star-wars-legion-imperial-probe-droid
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135194-star-wars-legion-imperial-probe-droid-amgd1272-1.webp?v=1781231049
-    evidence: [ret-radaddel:/star-wars-legion-imperial-probe-droid, ret-radaddel:star-wars-legion-imperial-probe-droid]
-  - id: atomic-mass-games/star-wars-legion-lm-432-krabbendroiden
-    name: 'Star Wars: Legion - LM-432-Krabbendroiden'
-    gameSystems: [star-wars-legion]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2025-12-28'
-    url: https://radaddel.de/products/star-wars-legion-lm-432-krabbendroiden
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/130650-star-wars-legion-lm-432-krabbendroiden-amgd1200-1.webp?v=1781216723
-    evidence: [ret-radaddel:/star-wars-legion-lm-432-krabbendroiden, ret-radaddel:star-wars-legion-lm-432-krabbendroiden]
-  - id: atomic-mass-games/star-wars-legion-mandalorian-army-box
-    name: 'Star Wars: Legion - Mandalorian Army Box'
-    gameSystems: [star-wars-legion]
-    category: miniatures
-    status: current
-    availability: out_of_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-04-21'
-    url: https://radaddel.de/products/star-wars-legion-mandalorian-army-box
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135462-star-wars-legion-mandalorian-army-box-amgd1289-1.webp?v=1781231876
-    evidence: [ret-radaddel:/star-wars-legion-mandalorian-army-box, ret-radaddel:star-wars-legion-mandalorian-army-box]
-  - id: atomic-mass-games/star-wars-legion-maul-sith-probe-droids
-    name: 'Star Wars: Legion - Maul & Sith Probe Droids'
-    gameSystems: [star-wars-legion]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-12-15'
-    url: https://radaddel.de/products/star-wars-legion-maul-sith-probe-droids
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/star-wars-legion-maul-sith-probe-droids-atomic-mass-games-radaddel.webp?v=1797296891
-    evidence: [ret-radaddel:star-wars-legion-maul-sith-probe-droids]
-  - id: atomic-mass-games/star-wars-legion-persuader-class-tank-droid
-    name: 'Star Wars: Legion - Persuader-Class Tank Droid'
-    gameSystems: [star-wars-legion]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-09-08'
-    url: https://radaddel.de/products/star-wars-legion-persuader-class-tank-droid
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/star-wars-legion-persuader-class-tank-droid-atomic-mass-games-radaddel.webp?v=1788917003
-    evidence: [ret-radaddel:star-wars-legion-persuader-class-tank-droid]
+    url: https://radaddel.de/products/star-wars-legion-mercenary-card-pack-englisch
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/132379-star-wars-legion-mercenary-card-pack-englisch-swq04-1.webp?v=1784585725
+    evidence:
+      - ret-radaddel:/star-wars-legion-mercenary-card-pack-englisch
+      - ret-radaddel:/star-wars-legion-soeldner-kartenset
+      - ret-radaddel:star-wars-legion-mercenary-card-pack-englisch
+      - ret-radaddel:star-wars-legion-soldner-kartenset
   - id: atomic-mass-games/star-wars-legion-rebellen-allianz-kommandokarten-set
     name: 'Star Wars: Legion – Rebellen-Allianz Kommandokarten-Set'
+    ean: '0841333133993'
+    eanConfidence: provisional
     gameSystems: [star-wars-legion]
     category: game-accessory
     status: current
@@ -7874,6 +7860,8 @@ products:
       - ret-radaddel:star-wars-legion-rebellen-allianz-kommandokarten-set
   - id: atomic-mass-games/star-wars-legion-rebellenallianz-einheitenkarten-set
     name: 'Star Wars: Legion – Rebellenallianz Einheitenkarten-Set'
+    ean: '0841333133849'
+    eanConfidence: provisional
     gameSystems: [star-wars-legion]
     category: game-accessory
     status: current
@@ -7887,6 +7875,8 @@ products:
       - ret-radaddel:star-wars-legion-rebellenallianz-einheitenkarten-set
   - id: atomic-mass-games/star-wars-legion-separatisten-allianz-einheitenkarten-set
     name: 'Star Wars: Legion – Separatisten-Allianz Einheitenkarten-Set'
+    ean: '0841333133931'
+    eanConfidence: provisional
     gameSystems: [star-wars-legion]
     category: game-accessory
     status: current
@@ -7900,6 +7890,8 @@ products:
       - ret-radaddel:star-wars-legion-separatisten-allianz-einheitenkarten-set
   - id: atomic-mass-games/star-wars-legion-separatisten-allianz-kommandokarten-set
     name: 'Star Wars: Legion – Separatisten-Allianz Kommandokarten-Set'
+    ean: '0841333134082'
+    eanConfidence: provisional
     gameSystems: [star-wars-legion]
     category: game-accessory
     status: current
@@ -7911,19 +7903,10 @@ products:
     evidence:
       - ret-radaddel:/star-wars-legion-separatisten-allianz-kommandokarten-set
       - ret-radaddel:star-wars-legion-separatisten-allianz-kommandokarten-set
-  - id: atomic-mass-games/star-wars-legion-soldner-kartenset
-    name: 'Star Wars: Legion – Söldner Kartenset'
-    gameSystems: [star-wars-legion]
-    category: game-accessory
-    status: current
-    availability: out_of_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2025-12-28'
-    url: https://radaddel.de/products/star-wars-legion-soldner-kartenset
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/132370-star-wars-legion-soldner-kartenset-amgd1218-1.webp?v=1781220589
-    evidence: [ret-radaddel:/star-wars-legion-soeldner-kartenset, ret-radaddel:star-wars-legion-soldner-kartenset]
   - id: atomic-mass-games/star-wars-legion-tie-ln-fighter
     name: 'Star Wars: Legion - TIE/LN-Fighter'
+    ean: '0841333141196'
+    eanConfidence: provisional
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -7935,6 +7918,8 @@ products:
     evidence: [ret-radaddel:star-wars-legion-tie-ln-fighter]
   - id: atomic-mass-games/star-wars-legion-v-wing-fighter
     name: 'Star Wars: Legion - V-Wing Fighter'
+    ean: '0841333140670'
+    eanConfidence: provisional
     gameSystems: [star-wars-legion]
     category: miniatures
     status: current
@@ -7944,19 +7929,10 @@ products:
     url: https://radaddel.de/products/star-wars-legion-v-wing-fighter
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/star-wars-legion-v-wing-fighter-atomic-mass-games-radaddel.webp?v=1797296916
     evidence: [ret-radaddel:star-wars-legion-v-wing-fighter]
-  - id: atomic-mass-games/star-wars-legion-wlo-5-speeder-tank
-    name: 'Star Wars: Legion - WLO-5 Speeder Tank'
-    gameSystems: [star-wars-legion]
-    category: miniatures
-    status: current
-    availability: out_of_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-03-13'
-    url: https://radaddel.de/products/star-wars-legion-wlo-5-speeder-tank
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/135197-star-wars-legion-wlo-5-speeder-tank-amgd1274-1.webp?v=1781231024
-    evidence: [ret-radaddel:/star-wars-legion-wlo-5-speeder-tank, ret-radaddel:star-wars-legion-wlo-5-speeder-tank]
   - id: atomic-mass-games/star-wars-shatterpoint-grundspiel
     name: Star Wars Shatterpoint Grundspiel
+    ean: '0841333120788'
+    eanConfidence: provisional
     gameSystems: [star-wars-shatterpoint]
     category: miniatures
     packaging: set
@@ -7967,54 +7943,6 @@ products:
     url: https://radaddel.de/products/star-wars-shatterpoint-grundspiel
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/125084-star-wars-shatterpoint-grundspiel-amgd1001-1.webp?v=1781205060
     evidence: [ret-radaddel:/star-wars-shatterpoint-grundspiel, ret-radaddel:star-wars-shatterpoint-grundspiel]
-  - id: atomic-mass-games/star-wars-shatterpoint-hello-there-squad
-    name: 'Star Wars Shatterpoint: Hello There Squad'
-    gameSystems: [star-wars-shatterpoint]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2025-12-28'
-    url: https://radaddel.de/products/star-wars-shatterpoint-hello-there-squad
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/125081-star-wars-shatterpoint-hello-there-squad-amgd1004-1.webp?v=1781205051
-    evidence: [ret-radaddel:/star-wars-shatterpoint-hello-there-squad, ret-radaddel:star-wars-shatterpoint-hello-there-squad]
-  - id: atomic-mass-games/star-wars-shatterpoint-measurement-tools
-    name: 'Star Wars Shatterpoint: Measurement Tools'
-    gameSystems: [star-wars-shatterpoint]
-    category: game-accessory
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2025-12-28'
-    url: https://radaddel.de/products/star-wars-shatterpoint-measurement-tools
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/125082-star-wars-shatterpoint-measurement-tools-amgd1007-1.webp?v=1781205054
-    evidence: [ret-radaddel:/star-wars-shatterpoint-measurement-tools, ret-radaddel:star-wars-shatterpoint-measurement-tools]
-  - id: atomic-mass-games/star-wars-shatterpoint-strategic-positions-mission-pack
-    name: 'Star Wars: Shatterpoint – Strategic Positions Mission Pack'
-    gameSystems: [star-wars-shatterpoint]
-    category: game-accessory
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-02-06'
-    url: https://radaddel.de/products/star-wars-shatterpoint-strategic-positions-mission-pack
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/134129-star-wars-shatterpoint-strategic-positions-mission-pack-amge1004-1.webp?v=1781230086
-    evidence:
-      - ret-radaddel:/star-wars-shatterpoint-strategic-positions-mission-pack
-      - ret-radaddel:star-wars-shatterpoint-strategic-positions-mission-pack
-  - id: atomic-mass-games/star-wars-shatterpoint-we-don-t-need-their-scum
-    name: 'Star Wars Shatterpoint: We Don’t Need Their Scum'
-    gameSystems: [star-wars-shatterpoint]
-    category: miniatures
-    status: current
-    availability: out_of_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2025-12-28'
-    url: https://radaddel.de/products/star-wars-shatterpoint-we-don-t-need-their-scum
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129838-star-wars-shatterpoint-we-dont-need-their-scum-amgd1036-1.webp?v=1781215038
-    evidence:
-      - ret-radaddel:/star-wars-shatterpoint-we-don-t-need-their-scum
-      - ret-radaddel:star-wars-shatterpoint-we-don-t-need-their-scum
   - id: atomic-mass-games/thor-and-valkyrie-marvel-crisis-protocol-character-pack
     name: Thor and Valkyrie - Marvel Crisis Protocol Character Pack
     sku: FFGMSG11

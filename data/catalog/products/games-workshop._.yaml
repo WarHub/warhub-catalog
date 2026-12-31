@@ -4320,18 +4320,6 @@ products:
     url: https://radaddel.de/products/khazalite-holds-valayan-guardians
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/khazalite-holds-valayan-guardians-valaya-wachterinnen-games-workshop-radaddel.webp?v=1794186218
     evidence: [ret-radaddel:khazalite-holds-valayan-guardians, ret-tistaminis:khazalite-holds-valayan-guardians-pre-order]
-  - id: games-workshop/kill-team-approved-ops-cards-2026
-    name: 'Kill Team: Approved Ops Cards 2026'
-    sku: 102-07-26
-    gameSystems: [kill-team]
-    category: game-accessory
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: code}
-    firstListed: '2026-12-05'
-    url: https://tistaminis.com/products/kill-team-approved-ops-cards-2026
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_12_TR-102-0760050199063KillTeamApprovedOperationsCardPackENG.jpg?v=1796441847
-    evidence: [ret-tistaminis:kill-team-approved-ops-cards-2026]
   - id: games-workshop/kill-team-datacards-novitiates
     name: 'Kill Team Datacards: Novitiates'
     shortCode: 103-58
@@ -5210,17 +5198,6 @@ products:
     url: https://www.sceneryworkshop.nl/en/stirland-mud-technical-paint-24ml-27-26.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171367/image.jpg
     evidence: [ret-sceneryworkshop:128283906]
-  - id: games-workshop/stormcast-eternals-annihilation-host-heer-der-vernichtung
-    name: 'Stormcast Eternals: Annihilation Host / Heer der Vernichtung'
-    gameSystems: [age-of-sigmar]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-11-14'
-    url: https://radaddel.de/products/stormcast-eternals-annihilation-host-heer-der-vernichtung
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/stormcast-eternals-annihilation-host-heer-der-vernichtung-games-workshop-radaddel.webp?v=1794622279
-    evidence: [ret-radaddel:stormcast-eternals-annihilation-host-heer-der-vernichtung]
   - id: games-workshop/stormcast-eternals-knight-questor-larissa-shadowstalke
     name: Stormcast Eternals Knight Questor Larissa Shadowstalke
     sku: WH40KPROMOLARISSA
@@ -5296,17 +5273,30 @@ products:
       - {name: Eldar Flesh}
     contentsFrom: description
     evidence: [arc-gw-webstore-sets:20140616105536/en-GB/Tanned-Flesh-Paint-Drop, arc-gw-webstore:/en-GB/Tanned-Flesh-Paint-Drop]
-  - id: games-workshop/tau-empire-farstalker-kinband
-    name: 'Tau Empire: Farstalker Kinband'
+  - id: games-workshop/tau-empire-kroot-flesh-shaper
+    name: 'Tau Empire: Kroot Flesh Shaper'
+    ean: '5011921255634'
+    eanConfidence: provisional
     gameSystems: [warhammer-40k]
-    category: miniatures
     status: current
     availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-07-25'
-    url: https://radaddel.de/products/tau-empire-farstalker-kinband
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tau-empire-farstalker-kinband-games-workshop-radaddel.webp?v=1785551670
-    evidence: [ret-radaddel:tau-empire-farstalker-kinband]
+    basis: {status: retailer, category: unknown, gameSystems: mapped}
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/tau-empire-kroot-flesh-shaper
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/128864-tau-empire-kroot-flesh-shaper-99070113008-1.webp?v=1781228404
+    evidence: [ret-radaddel:tau-empire-kroot-flesh-shaper]
+  - id: games-workshop/tau-empire-kroot-trail-shaper
+    name: 'Tau Empire: Kroot Trail Shaper'
+    ean: '5011921255610'
+    eanConfidence: provisional
+    gameSystems: [warhammer-40k]
+    status: current
+    availability: in_stock
+    basis: {status: retailer, category: unknown, gameSystems: mapped}
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/tau-empire-kroot-trail-shaper
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/128865-tau-empire-kroot-trail-shaper-99070113007-1.webp?v=1781228400
+    evidence: [ret-radaddel:tau-empire-kroot-trail-shaper]
   - id: games-workshop/terminatus-stone-dry-paint-12ml
     name: Terminatus Stone - Dry Paint - 12ml
     shortCode: 23-11
@@ -5339,6 +5329,8 @@ products:
     evidence: [ret-sceneryworkshop:128283955]
   - id: games-workshop/terras-zorn-the-scouring-buch-2-deutsch
     name: 'Terras Zorn: The Scouring Buch 2 (deutsch)'
+    ean: '9781836095316'
+    eanConfidence: provisional
     language: de
     settings: [warhammer-40k]
     category: book
@@ -5361,22 +5353,11 @@ products:
     priceDate: '2019-12-13'
     url: https://web.archive.org/web/20191213080000/https://www.games-workshop.com/en-GB/The-Child-Foretold-2019
     evidence: [arc-gw-webstore:/en-GB/The-Child-Foretold-2019]
-  - id: games-workshop/the-horus-heresy-saga-galaxy-in-flames
-    name: 'The Horus Heresy Saga: Galaxy in Flames'
-    sku: BL3370
-    ean: '9781836095378'
-    eanConfidence: provisional
-    settings: [warhammer-40k]
-    category: book
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: mapped, gameSystems: setting, settings: code}
-    firstListed: '2026-10-31'
-    url: https://tistaminis.com/products/the-horus-heresy-saga-galaxy-in-flames-pre-order
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_10_TR-BL3370-60100181567BlackLibraryGalaxyinFlamesENG.jpg?v=1793415044
-    evidence: [ret-tistaminis:the-horus-heresy-saga-galaxy-in-flames-pre-order]
   - id: games-workshop/the-horus-heresy-saga-galaxy-in-flames-pb-english
     name: 'The Horus Heresy Saga: Galaxy In Flames (Pb) (English)'
+    sku: BL3370
+    ean: '9781836095378'
+    eanConfidence: confirmed
     language: en
     settings: [warhammer-40k]
     category: book
@@ -5386,9 +5367,14 @@ products:
     firstListed: '2026-10-31'
     url: https://radaddel.de/products/the-horus-heresy-saga-galaxy-in-flames-pb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/the-horus-heresy-saga-galaxy-in-flames-pb-englisch-games-workshop-radaddel.webp?v=1793409196
-    evidence: [ret-radaddel:the-horus-heresy-saga-galaxy-in-flames-pb-englisch]
+    evidence:
+      - ret-radaddel:the-horus-heresy-saga-galaxy-in-flames-pb-englisch
+      - ret-tistaminis:the-horus-heresy-saga-galaxy-in-flames-pre-order
   - id: games-workshop/the-horus-heresy-saga-the-flight-of-the-eisenstein-hb-english
     name: 'The Horus Heresy Saga: The Flight of the Eisenstein (Hb) (English)'
+    sku: BL3367
+    ean: '9781836095477'
+    eanConfidence: confirmed
     language: en
     settings: [warhammer-40k]
     category: book
@@ -5398,12 +5384,14 @@ products:
     firstListed: '2026-10-31'
     url: https://radaddel.de/products/the-horus-heresy-saga-the-flight-of-the-eisenstein-hb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/the-horus-heresy-saga-the-flight-of-the-eisenstein-hb-englisch-games-workshop-radaddel.webp?v=1793409272
-    evidence: [ret-radaddel:the-horus-heresy-saga-the-flight-of-the-eisenstein-hb-englisch]
+    evidence:
+      - ret-radaddel:the-horus-heresy-saga-the-flight-of-the-eisenstein-hb-englisch
+      - ret-tistaminis:thh-saga-the-flight-of-the-eisenstein-hb-pre-order
   - id: games-workshop/the-lords-of-silence-hb-english
     name: The Lords of Silence (Hb) (English)
     sku: BL3325
     ean: '9781836093657'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     language: en
     category: book
     status: current
@@ -5465,20 +5453,6 @@ products:
     basis: {status: retailer, category: paint-barcode, role: paint-archive, gameSystems: not-applicable}
     url: https://www.gamenerdz.com/the-warhammer-tech-pro-paint-shading-medium-18ml
     evidence: [ret-gamenerdz:/the-warhammer-tech-pro-paint-shading-medium-18ml]
-  - id: games-workshop/thh-saga-the-flight-of-the-eisenstein-hb
-    name: THH Saga the Flight of the Eisenstein HB
-    sku: BL3367
-    ean: '9781836095477'
-    eanConfidence: provisional
-    settings: [warhammer-40k]
-    category: book
-    status: current
-    availability: out_of_stock
-    basis: {status: retailer, category: mapped, gameSystems: setting, settings: code}
-    firstListed: '2026-10-31'
-    url: https://tistaminis.com/products/thh-saga-the-flight-of-the-eisenstein-hb-pre-order
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_10_TR-BL3367l60040181507BlackLibraryFlightoftheEisensteinENG.jpg?v=1793415044
-    evidence: [ret-tistaminis:thh-saga-the-flight-of-the-eisenstein-hb-pre-order]
   - id: games-workshop/thondia-brown-base-paint-12ml
     name: Thondia Brown - Base Paint - 12ml
     shortCode: 21-58
@@ -5494,21 +5468,11 @@ products:
     url: https://www.sceneryworkshop.nl/en/thondia-brown-layer-paint-12ml-21-58.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171182/image.jpg
     evidence: [ret-sceneryworkshop:128283708]
-  - id: games-workshop/throne-questoris-hb
-    name: Throne Questoris (HB)
-    sku: BL3368
-    ean: '9781836095415'
-    eanConfidence: provisional
-    category: book
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    firstListed: '2026-11-21'
-    url: https://tistaminis.com/products/throne-questoris-hb-pre-order
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_11_TR-BL336860040181508BlackLibraryThroneQuestorisENG.jpg?v=1795230937
-    evidence: [ret-tistaminis:throne-questoris-hb-pre-order]
   - id: games-workshop/throne-questoris-royal-hardback-english
     name: Throne Questoris (Royal Hardback) (English)
+    sku: BL3368
+    ean: '9781836095415'
+    eanConfidence: confirmed
     language: en
     category: book
     status: current
@@ -5517,78 +5481,12 @@ products:
     firstListed: '2026-11-21'
     url: https://radaddel.de/products/throne-questoris-royal-hardback-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/throne-questoris-royal-hardback-englisch-games-workshop-radaddel.webp?v=1795223658
-    evidence: [ret-radaddel:throne-questoris-royal-hardback-englisch]
-  - id: games-workshop/tomb-kings-of-khemri-battle-march-army-gefechtsmarsch-armee
-    name: 'Tomb Kings of Khemri: Battle March Army / Gefechtsmarsch-Armee'
-    gameSystems: [the-old-world]
-    category: miniatures
-    packaging: set
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-11-21'
-    url: https://radaddel.de/products/tomb-kings-of-khemri-battle-march-army-gefechtsmarsch-armee
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-battle-march-army-gefechtsmarsch-armee-games-workshop-radaddel.webp?v=1795223575
-    evidence: [ret-radaddel:tomb-kings-of-khemri-battle-march-army-gefechtsmarsch-armee]
-  - id: games-workshop/tomb-kings-of-khemri-skeleton-archers-skelettbogenschutzen
-    name: 'Tomb Kings of Khemri: Skeleton Archers / Skelettbogenschützen'
-    gameSystems: [the-old-world]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-11-21'
-    url: https://radaddel.de/products/tomb-kings-of-khemri-skeleton-archers-skelettbogenschutzen
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-skeleton-archers-skelettbogenschutzen-games-workshop-radaddel.webp?v=1795223600
-    evidence: [ret-radaddel:tomb-kings-of-khemri-skeleton-archers-skelettbogenschutzen]
-  - id: games-workshop/tomb-kings-of-khemri-skeleton-chariots-skelettstreitwagen
-    name: 'Tomb Kings of Khemri: Skeleton Chariots / Skelettstreitwagen'
-    gameSystems: [the-old-world]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-11-21'
-    url: https://radaddel.de/products/tomb-kings-of-khemri-skeleton-chariots-skelettstreitwagen
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-skeleton-chariots-skelettstreitwagen-games-workshop-radaddel.webp?v=1795223664
-    evidence: [ret-radaddel:tomb-kings-of-khemri-skeleton-chariots-skelettstreitwagen]
-  - id: games-workshop/tomb-kings-of-khemri-skeleton-horsemen-skelettreiter
-    name: 'Tomb Kings of Khemri: Skeleton Horsemen / Skelettreiter'
-    gameSystems: [the-old-world]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-11-21'
-    url: https://radaddel.de/products/tomb-kings-of-khemri-skeleton-horsemen-skelettreiter
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-skeleton-horsemen-skelettreiter-games-workshop-radaddel.webp?v=1795223588
-    evidence: [ret-radaddel:tomb-kings-of-khemri-skeleton-horsemen-skelettreiter]
-  - id: games-workshop/tomb-kings-of-khemri-skeleton-warriors-skelettkrieger
-    name: 'Tomb Kings of Khemri: Skeleton Warriors / Skelettkrieger'
-    gameSystems: [the-old-world]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-11-21'
-    url: https://radaddel.de/products/tomb-kings-of-khemri-skeleton-warriors-skelettkrieger
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-skeleton-warriors-skelettkrieger-games-workshop-radaddel.webp?v=1795223611
-    evidence: [ret-radaddel:tomb-kings-of-khemri-skeleton-warriors-skelettkrieger]
-  - id: games-workshop/treachery-unbound-pb
-    name: Treachery Unbound (PB)
-    sku: BL3364
-    ean: '9781836094722'
-    eanConfidence: provisional
-    category: book
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    firstListed: '2026-10-24'
-    url: https://tistaminis.com/products/treachery-unbound-pb
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_10_TR-BL336460100181565BlackLibraryTreacheryUnboundENG.jpg?v=1793847428
-    evidence: [ret-tistaminis:treachery-unbound-pb]
+    evidence: [ret-radaddel:throne-questoris-royal-hardback-englisch, ret-tistaminis:throne-questoris-hb-pre-order]
   - id: games-workshop/treachery-unbound-pb-english
     name: Treachery Unbound (Pb) (English)
+    sku: BL3364
+    ean: '9781836094722'
+    eanConfidence: confirmed
     language: en
     category: book
     status: current
@@ -5597,7 +5495,7 @@ products:
     firstListed: '2026-10-24'
     url: https://radaddel.de/products/treachery-unbound-pb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/treachery-unbound-pb-englisch-games-workshop-radaddel.webp?v=1792804108
-    evidence: [ret-radaddel:treachery-unbound-pb-englisch]
+    evidence: [ret-radaddel:treachery-unbound-pb-englisch, ret-tistaminis:treachery-unbound-pb]
   - id: games-workshop/typhus-corrosion-technical-paint-12ml
     name: Typhus Corrosion - Technical Paint - 12ml
     shortCode: 27-10
@@ -5613,28 +5511,6 @@ products:
     url: https://www.sceneryworkshop.nl/en/typhus-corrosion-technical-paint-12ml-27-10.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171352/image.jpg
     evidence: [ret-sceneryworkshop:128283894]
-  - id: games-workshop/tyranids-trygon-morgon
-    name: 'Tyranids: Trygon / Morgon'
-    gameSystems: [warhammer-40k]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-09-29'
-    url: https://radaddel.de/products/tyraniden-trygon-tyraniden-morgon
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tyranids-trygon-morgon-games-workshop-radaddel.webp?v=1790730593
-    evidence: [ret-radaddel:tyraniden-trygon-tyraniden-morgon]
-  - id: games-workshop/tyranids-tyrannocyte-sporocyst-mucolid-spore
-    name: 'Tyranids: Tyrannocyte/Sporocyst & Mucolid Spore'
-    gameSystems: [warhammer-40k]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-09-29'
-    url: https://radaddel.de/products/tyranid-tyrannocyte
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tyranids-tyrannocytesporocyst-mucolid-spore-games-workshop-radaddel.webp?v=1790730600
-    evidence: [ret-radaddel:tyranid-tyrannocyte]
   - id: games-workshop/tyrant-skull-dry-paint-12ml
     name: Tyrant Skull - Dry Paint - 12ml
     shortCode: 23-10
@@ -6356,9 +6232,10 @@ products:
     basis: {status: retailer, category: code, gameSystems: mapped}
     firstListed: '2026-11-21'
     url: https://www.gamenerdz.com/warhammer-the-old-world-tomb-kings-of-khemri-skeleton-archers
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_11_TR-07-2099122717014WarhammertheOldWorldTombKingsofKhemriSkeletonArchers.jpg?v=1795230938
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-skeleton-archers-skelettbogenschutzen-games-workshop-radaddel.webp?v=1795223600
     evidence:
       - ret-gamenerdz:/warhammer-the-old-world-tomb-kings-of-khemri-skeleton-archers
+      - ret-radaddel:tomb-kings-of-khemri-skeleton-archers-skelettbogenschutzen
       - ret-tistaminis:tomb-kings-of-khemri-skeleton-archers-pre-order
   - id: games-workshop/warhammer-the-old-world-tomb-kings-of-khemri-skeleton-chariots-2026
     name: 'Warhammer: The Old World - Tomb Kings of Khemri - Skeleton Chariots (2026)'
@@ -6373,9 +6250,10 @@ products:
     basis: {status: retailer, category: code, gameSystems: mapped}
     firstListed: '2026-11-21'
     url: https://www.gamenerdz.com/warhammer-the-old-world-tomb-kings-of-khemri-skeleton-chariots-2026
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_11_TR-07-2299122717016WarhammertheOldWorldTombKingsofKhemriChariots.jpg?v=1795230938
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/tomb-kings-of-khemri-skeleton-chariots-skelettstreitwagen-games-workshop-radaddel.webp?v=1795223664
     evidence:
       - ret-gamenerdz:/warhammer-the-old-world-tomb-kings-of-khemri-skeleton-chariots-2026
+      - ret-radaddel:tomb-kings-of-khemri-skeleton-chariots-skelettstreitwagen
       - ret-tistaminis:tomb-kings-of-khemri-skeleton-chariots-pre-order
   - id: games-workshop/warhammer-tone-pro-paint-blackstone-void-1-12ml
     name: 'Warhammer Tone Pro Paint: Blackstone Void 1 (12ml)'
@@ -8497,7 +8375,7 @@ products:
     role: colour
     volumeMl: 12
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: paint-barcode, role: paint-archive, gameSystems: not-applicable}
     url: https://www.sceneryworkshop.nl/en/wraithbone-base-paint-12ml-21-53.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171177/image.jpg

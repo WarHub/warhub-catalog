@@ -640,7 +640,7 @@ products:
     role: colour
     volumeMl: 12
     status: discontinued
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, role: mapped, gameSystems: not-applicable}
     firstListed: '2022-06-27'
     withdrawnDate: '2026-03-09'
@@ -2744,7 +2744,7 @@ products:
     role: colour
     volumeMl: 12
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, role: mapped, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/base-runelord-brass-12ml-21-55
@@ -6360,7 +6360,7 @@ products:
     role: colour
     volumeMl: 12
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, role: mapped, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/layer-karak-stone-22-35
@@ -7524,7 +7524,7 @@ products:
     role: colour
     volumeMl: 12
     status: suspected-discontinued
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: dropped, category: code, role: paint-archive, gameSystems: not-applicable}
     releaseDate: '2019-06-08'
     priceGbp: 2.75
@@ -9150,7 +9150,7 @@ products:
     role: colour
     volumeMl: 18
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: maker, category: mapped, role: mapped, gameSystems: not-applicable}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/shade-seraphim-sepia-18ml-24-23
@@ -9742,7 +9742,6 @@ products:
       - ret-gamenerdz:/citadel-technical-paint-blood-for-the-blood-god-12ml
       - ret-goblingaming:technical-blood-for-the-blood-god
       - ret-radaddel:/technical-blood-for-the-blood-god-27-05
-      - ret-radaddel:technical-blood-for-the-blood-god-27-05
       - ret-sceneryworkshop:128283890
   - id: games-workshop/99189956061
     name: Nihilakh Oxide 12ml
@@ -9766,7 +9765,6 @@ products:
       - ret-gamenerdz:/citadel-technical-paint-nihilakh-oxide-12ml
       - ret-goblingaming:technical-nihilakh-oxide
       - ret-radaddel:/technical-nihilakh-oxide-27-06
-      - ret-radaddel:technical-nihilakh-oxide-27-06
       - ret-sceneryworkshop:128283891
   - id: games-workshop/99189956062
     name: Nurgles Rot 12ml
@@ -9789,7 +9787,6 @@ products:
       - ret-gamenerdz:/citadel-technical-paint-nurgles-rot-12ml
       - ret-goblingaming:technical-nurgles-rot
       - ret-radaddel:/technical-nurgles-rot-27-09
-      - ret-radaddel:technical-nurgles-rot-27-09
       - ret-sceneryworkshop:128283892
   - id: games-workshop/99189956063
     name: Typhus Corrosion
@@ -9813,7 +9810,6 @@ products:
       - ret-gamenerdz:/citadel-technical-paint-typhus-corrosion-12ml
       - ret-goblingaming:technical-typhus-corrosion
       - ret-radaddel:/technical-typhus-corrosion-27-10
-      - ret-radaddel:technical-typhus-corrosion-27-10
   - id: games-workshop/99189956064
     name: 'Technical: Spiritstone Red (12ml)'
     productCode: '99189956064'
@@ -9827,7 +9823,6 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    firstListed: '2025-12-28'
     url: https://www.gamenerdz.com/citadel-technical-paint-spiritstone-red-12ml
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/citadel-technical-spiritstone-red-12ml.jpg?v=1560791970
     evidence:
@@ -9835,7 +9830,6 @@ products:
       - ret-gamenerdz:/citadel-technical-paint-spiritstone-red-12ml
       - ret-goblingaming:technical-spiritstone-red
       - ret-radaddel:/technical-spiritstone-red-12ml-27-12
-      - ret-radaddel:technical-spiritstone-red-12ml-27-12
       - ret-sceneryworkshop:128283895
   - id: games-workshop/99189956065
     name: 'Technical: Soulstone Blue (12ml)'
@@ -9858,7 +9852,6 @@ products:
       - ret-gamenerdz:/citadel-technical-paint-soulstone-blue-12ml
       - ret-goblingaming:technical-soulstone-blue
       - ret-radaddel:/technical-soulstone-blue-12ml-27-13
-      - ret-radaddel:technical-soulstone-blue-12ml-27-13
       - ret-sceneryworkshop:128283896
   - id: games-workshop/99189956066
     name: 'Technical: Waystone Green (12ml)'
@@ -9873,7 +9866,6 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    firstListed: '2025-12-28'
     url: https://www.gamenerdz.com/citadel-technical-paint-waystone-green-12ml
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/citadel-technical-waystone-green-12ml.jpg?v=1560791970
     evidence:
@@ -9881,7 +9873,6 @@ products:
       - ret-gamenerdz:/citadel-technical-paint-waystone-green-12ml
       - ret-goblingaming:technical-waystone-green
       - ret-radaddel:/technical-waystone-green-12ml-27-14
-      - ret-radaddel:technical-waystone-green-12ml-27-14
       - ret-sceneryworkshop:128283897
   - id: games-workshop/99189956067
     name: 'Technical: Mordant Earth (24ml)'
@@ -9952,7 +9943,6 @@ products:
       - ret-gamenerdz:/citadel-colour-technical-paint-agrellan-badland-24ml
       - ret-goblingaming:agrellan-badland-24ml
       - ret-radaddel:/technical-agrellan-badland-24ml-27-23
-      - ret-radaddel:technical-agrellan-badland-24ml-27-23
       - ret-sceneryworkshop:128283903
   - id: games-workshop/99189956070
     name: 'Technical: Martian Ironearth (24ml)'
@@ -9997,7 +9987,6 @@ products:
       - ret-gamenerdz:/citadel-colour-technical-paint-martian-ironcrust-24ml
       - ret-goblingaming:martian-ironcrust-24ml
       - ret-radaddel:/technical-martian-ironcrust-24ml-27-25
-      - ret-radaddel:technical-martian-ironcrust-24ml-27-25
   - id: games-workshop/99189956072
     name: 'Technical: Stirland Mud (24ml)'
     productCode: '99189956072'
@@ -10019,7 +10008,6 @@ products:
       - ret-gamenerdz:/citadel-colour-technical-paint-stirland-mud-24ml
       - ret-goblingaming:stirland-mud-24ml
       - ret-radaddel:/technical-stirland-mud-24ml-27-26
-      - ret-radaddel:technical-stirland-mud-24ml-27-26
   - id: games-workshop/99189956074
     name: 'Technical: Armageddon Dust (24ml)'
     productCode: '99189956074'
@@ -10042,7 +10030,6 @@ products:
       - ret-gamenerdz:/citadel-colour-technical-paint-armageddon-dust-24ml
       - ret-goblingaming:armageddon-dust-24ml
       - ret-radaddel:/technical-armageddon-dust-24ml-27-28
-      - ret-radaddel:technical-armageddon-dust-24ml-27-28
       - ret-sceneryworkshop:128283908
   - id: games-workshop/99189956076
     name: 'Technical: Astrogranite (24ml)'
@@ -10066,7 +10053,6 @@ products:
       - ret-gamenerdz:/citadel-colour-technical-paint-astrogranite-24ml
       - ret-goblingaming:astrogranite-24ml
       - ret-radaddel:/technical-astrogranite-24ml-27-30
-      - ret-radaddel:technical-astrogranite-24ml-27-30
       - ret-sceneryworkshop:165781533
   - id: games-workshop/99189956078
     name: 'Technical: Valhallan Blizzard (24ml)'
@@ -10089,7 +10075,6 @@ products:
       - ret-gamenerdz:/citadel-colour-technical-paint-valhallan-blizzard-24ml
       - ret-goblingaming:valhallan-blizzard-24ml
       - ret-radaddel:/technical-valhallan-blizzard-24ml-27-32
-      - ret-radaddel:technical-valhallan-blizzard-24ml-27-32
       - ret-sceneryworkshop:128283912
   - id: games-workshop/99189956079
     name: 'Technical: Lahmian Medium (24ml)'
@@ -10112,7 +10097,6 @@ products:
       - ret-gamenerdz:/citadel-technical-paint-lahmian-medium-24ml
       - ret-goblingaming:lahmian-medium-24ml
       - ret-radaddel:/technical-lahmian-medium-24ml-27-02
-      - ret-radaddel:technical-lahmian-medium-24ml-27-02
   - id: games-workshop/99189956080
     name: 'Technical: ''Ardcoat (24ml)'
     productCode: '99189956080'
@@ -10158,7 +10142,6 @@ products:
       - ret-gamenerdz:/citadel-colour-technical-paint-contrast-medium-24ml
       - ret-goblingaming:contrast-medium-24ml
       - ret-radaddel:/technical-contrast-medium-24ml-27-33
-      - ret-radaddel:technical-contrast-medium-24ml-27-33
   - id: games-workshop/99189956082
     name: 'Technical: Stormshield (24ml)'
     productCode: '99189956082'
@@ -10172,7 +10155,6 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    firstListed: '2025-12-28'
     url: https://www.gamenerdz.com/citadel-colour-technical-paint-stormshield-24ml
     imageUrl: https://cdn.shopify.com/s/files/1/0022/1947/4990/products/stormshield-technical-24ml-paint-citadel.png?v=1560808620
     evidence:
@@ -10180,7 +10162,6 @@ products:
       - ret-gamenerdz:/citadel-colour-technical-paint-stormshield-24ml
       - ret-goblingaming:stormshield-24ml
       - ret-radaddel:/technical-stormshield-24ml-27-34
-      - ret-radaddel:technical-stormshield-24ml-27-34
       - ret-sceneryworkshop:128283915
   - id: games-workshop/99189956083
     name: 'Technical: Tesseract Glow (18ml)'
@@ -10204,7 +10185,6 @@ products:
       - ret-gamenerdz:/citadel-technical-paint-tesseract-glow-18ml
       - ret-goblingaming:technical-tesseract-glow-18ml
       - ret-radaddel:/technical-tesseract-glow-18ml-27-35
-      - ret-radaddel:technical-tesseract-glow-18ml-27-35
       - ret-sceneryworkshop:128283916
   - id: games-workshop/99189956093
     name: 'Technical: Agrellan Badland 24ml ROW'
@@ -10217,9 +10197,12 @@ products:
     role: texture
     volumeMl: 24
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    firstListed: '2026-07-30'
-    evidence: [mfr-gw-trade:99189956093]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-agrellan-badland-24ml-27-23
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/technical-agrellan-badland-24ml-27-23-games-workshop-radaddel.webp?v=1794621631
+    evidence: [mfr-gw-trade:99189956093, ret-radaddel:technical-agrellan-badland-24ml-27-23]
   - id: games-workshop/99189956095
     name: 'Technical: Martian Ironcrust 24ml ROW'
     productCode: '99189956095'
@@ -10231,9 +10214,12 @@ products:
     role: texture
     volumeMl: 24
     status: current
+    availability: out_of_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    firstListed: '2026-07-30'
-    evidence: [mfr-gw-trade:99189956095]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-martian-ironcrust-24ml-27-25
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/technical-martian-ironcrust-24ml-27-25-games-workshop-radaddel.webp?v=1794621638
+    evidence: [mfr-gw-trade:99189956095, ret-radaddel:technical-martian-ironcrust-24ml-27-25]
   - id: games-workshop/99189956096
     name: 'Technical: Stirland Mud 24ml ROW'
     productCode: '99189956096'
@@ -10245,9 +10231,12 @@ products:
     role: texture
     volumeMl: 24
     status: current
+    availability: out_of_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
     firstListed: '2026-07-30'
-    evidence: [mfr-gw-trade:99189956096]
+    url: https://radaddel.de/products/technical-stirland-mud-24ml-27-26
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/technical-stirland-mud-24ml-27-26-games-workshop-radaddel_dd2f33ea.webp?v=1794622116
+    evidence: [mfr-gw-trade:99189956096, ret-radaddel:technical-stirland-mud-24ml-27-26]
   - id: games-workshop/99189956098
     name: 'Technical: Armageddon Dust 24ml ROW'
     productCode: '99189956098'
@@ -10259,9 +10248,12 @@ products:
     role: texture
     volumeMl: 24
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    firstListed: '2026-07-30'
-    evidence: [mfr-gw-trade:99189956098]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-armageddon-dust-24ml-27-28
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/technical-armageddon-dust-24ml-27-28-games-workshop-radaddel.webp?v=1794621649
+    evidence: [mfr-gw-trade:99189956098, ret-radaddel:technical-armageddon-dust-24ml-27-28]
   - id: games-workshop/99189956100
     name: 'Technical: Astrogranite 24ml ROW'
     productCode: '99189956100'
@@ -10273,9 +10265,12 @@ products:
     role: texture
     volumeMl: 24
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    firstListed: '2026-07-30'
-    evidence: [mfr-gw-trade:99189956100]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-astrogranite-24ml-27-30
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/technical-astrogranite-24ml-27-30-games-workshop-radaddel.webp?v=1794621655
+    evidence: [mfr-gw-trade:99189956100, ret-radaddel:technical-astrogranite-24ml-27-30]
   - id: games-workshop/99189956102
     name: 'Technical: Valhallan Blizzard 24ml ROW'
     productCode: '99189956102'
@@ -10287,8 +10282,12 @@ products:
     role: texture
     volumeMl: 24
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    evidence: [mfr-gw-trade:99189956102]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-valhallan-blizzard-24ml-27-32
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/technical-valhallan-blizzard-24ml-27-32-games-workshop-radaddel.webp?v=1794621660
+    evidence: [mfr-gw-trade:99189956102, ret-radaddel:technical-valhallan-blizzard-24ml-27-32]
   - id: games-workshop/99189956103
     name: 'Technical: Lahmian Medium 24ml ROW'
     productCode: '99189956103'
@@ -10300,9 +10299,12 @@ products:
     role: medium
     volumeMl: 24
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: mapped, gameSystems: not-applicable}
-    firstListed: '2026-07-30'
-    evidence: [mfr-gw-trade:99189956103]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-lahmian-medium-24ml-27-02
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/technical-lahmian-medium-24ml-27-02-games-workshop-radaddel.webp?v=1794621643
+    evidence: [mfr-gw-trade:99189956103, ret-radaddel:technical-lahmian-medium-24ml-27-02]
   - id: games-workshop/99189956121
     name: 'Technical: Blood for the Blood God 12ml ROW'
     productCode: '99189956121'
@@ -10314,8 +10316,12 @@ products:
     role: colour
     volumeMl: 12
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    evidence: [mfr-gw-trade:99189956121]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-blood-for-the-blood-god-27-05
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/technical-blood-for-the-blood-god-12ml-27-05-games-workshop-radaddel.webp?v=1790643913
+    evidence: [mfr-gw-trade:99189956121, ret-radaddel:technical-blood-for-the-blood-god-27-05]
   - id: games-workshop/99189956122
     name: 'Technical: Nihilakh Oxide 12ml ROW'
     productCode: '99189956122'
@@ -10327,8 +10333,12 @@ products:
     role: colour
     volumeMl: 12
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    evidence: [mfr-gw-trade:99189956122]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-nihilakh-oxide-27-06
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/technical-nihilakh-oxide-12ml-27-06-games-workshop-radaddel.webp?v=1790643915
+    evidence: [mfr-gw-trade:99189956122, ret-radaddel:technical-nihilakh-oxide-27-06]
   - id: games-workshop/99189956123
     name: 'Technical: Nurgle''s Rot 12ml ROW'
     productCode: '99189956123'
@@ -10340,8 +10350,12 @@ products:
     role: colour
     volumeMl: 12
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    evidence: [mfr-gw-trade:99189956123]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-nurgles-rot-27-09
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/technical-nurgles-rot-12ml-27-09-games-workshop-radaddel.webp?v=1790643916
+    evidence: [mfr-gw-trade:99189956123, ret-radaddel:technical-nurgles-rot-27-09]
   - id: games-workshop/99189956124
     name: 'Technical: Typhus Corrosion 12ml ROW'
     productCode: '99189956124'
@@ -10353,8 +10367,12 @@ products:
     role: colour
     volumeMl: 12
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    evidence: [mfr-gw-trade:99189956124]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-typhus-corrosion-27-10
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/technical-typhus-corrosion-12ml-27-10-games-workshop-radaddel.webp?v=1790643918
+    evidence: [mfr-gw-trade:99189956124, ret-radaddel:technical-typhus-corrosion-27-10]
   - id: games-workshop/99189956125
     name: 'Technical: Spiritstone Red 12ml ROW'
     productCode: '99189956125'
@@ -10366,8 +10384,12 @@ products:
     role: colour
     volumeMl: 12
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    evidence: [mfr-gw-trade:99189956125]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-spiritstone-red-12ml-27-12
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/115814-technical-spiritstone-red-12ml-27-12-9918995606406-1.webp?v=1781191345
+    evidence: [mfr-gw-trade:99189956125, ret-radaddel:technical-spiritstone-red-12ml-27-12]
   - id: games-workshop/99189956126
     name: 'Technical: Soulstone Blue 12ml ROW'
     productCode: '99189956126'
@@ -10379,8 +10401,12 @@ products:
     role: colour
     volumeMl: 12
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    evidence: [mfr-gw-trade:99189956126]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-soulstone-blue-12ml-27-13
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/115815-technical-soulstone-blue-12ml-27-13-9918995606506-1.webp?v=1781191347
+    evidence: [mfr-gw-trade:99189956126, ret-radaddel:technical-soulstone-blue-12ml-27-13]
   - id: games-workshop/99189956127
     name: 'Technical: Waystone Green 12ml ROW'
     productCode: '99189956127'
@@ -10392,8 +10418,12 @@ products:
     role: colour
     volumeMl: 12
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    evidence: [mfr-gw-trade:99189956127]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-waystone-green-12ml-27-14
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/115816-technical-waystone-green-12ml-27-14-9918995606606-1.webp?v=1781191349
+    evidence: [mfr-gw-trade:99189956127, ret-radaddel:technical-waystone-green-12ml-27-14]
   - id: games-workshop/99189956128
     name: 'Technical: Mordant Earth 24ml ROW'
     productCode: '99189956128'
@@ -10457,8 +10487,12 @@ products:
     role: medium
     volumeMl: 24
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: mapped, gameSystems: not-applicable}
-    evidence: [mfr-gw-trade:99189956132]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-contrast-medium-24ml-27-33
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/120045-technical-contrast-medium-24ml-27-33-9918995608106-1.webp?v=1781195696
+    evidence: [mfr-gw-trade:99189956132, ret-radaddel:technical-contrast-medium-24ml-27-33]
   - id: games-workshop/99189956133
     name: 'Technical: Stormshield Satin Varnish 24ml ROW'
     productCode: '99189956133'
@@ -10470,8 +10504,12 @@ products:
     role: varnish
     volumeMl: 24
     status: current
+    availability: out_of_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    evidence: [mfr-gw-trade:99189956133]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-stormshield-24ml-27-34
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/120046-technical-stormshield-24ml-27-34-9918995608206-1.webp?v=1781195698
+    evidence: [mfr-gw-trade:99189956133, ret-radaddel:technical-stormshield-24ml-27-34]
   - id: games-workshop/99189956134
     name: 'Technical: Tesseract Glow 18ml ROW'
     productCode: '99189956134'
@@ -10483,8 +10521,12 @@ products:
     role: colour
     volumeMl: 18
     status: current
+    availability: in_stock
     basis: {status: maker, category: mapped, role: paint-archive, gameSystems: not-applicable}
-    evidence: [mfr-gw-trade:99189956134]
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/technical-tesseract-glow-18ml-27-35
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/121585-technical-tesseract-glow-18ml-27-35-9918995608306-1.webp?v=1781197524
+    evidence: [mfr-gw-trade:99189956134, ret-radaddel:technical-tesseract-glow-18ml-27-35]
   - id: games-workshop/99189956135
     name: 'Technical: Blending Medium 18ml ROW'
     productCode: '99189956135'

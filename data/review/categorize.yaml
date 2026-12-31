@@ -1,19 +1,19 @@
 summary:
-  products: 52353
-  undecided: 782
-  byBasis: {code: 17887, lexicon: 256, mapped: 28537, override: 102, paint-barcode: 584, stated: 4205, unknown: 782}
-  decidedThisRun: 47264
+  products: 52335
+  undecided: 783
+  byBasis: {code: 17861, lexicon: 254, mapped: 28544, override: 102, paint-barcode: 586, stated: 4205, unknown: 783}
+  decidedThisRun: 47245
   gameSystemsByBasis:
     classified: 440
-    code: 7977
-    mapped: 7351
-    not-applicable: 16569
+    code: 7970
+    mapped: 7335
+    not-applicable: 16568
     override: 91
-    setting: 8045
-    stated: 9618
-    unknown: 2262
-  settingsByBasis: {code: 4686, derived: 25470, mapped: 3278, not-applicable: 16643, override: 3, unknown: 2273}
-  rolesByBasis: {code: 1723, lexicon: 49, mapped: 4054, none: 41056, override: 58, paint-archive: 3633, stated: 400, unknown: 1380}
+    setting: 8043
+    stated: 9628
+    unknown: 2260
+  settingsByBasis: {code: 4684, derived: 25457, mapped: 3278, not-applicable: 16642, override: 3, unknown: 2271}
+  rolesByBasis: {code: 1723, lexicon: 50, mapped: 4054, none: 41039, override: 58, paint-archive: 3640, stated: 400, unknown: 1371}
 conflicts:
   - entity: ak-interactive/AK011
     type: paint-barcode-vs-taxonomy
@@ -341,6 +341,7 @@ conflicts:
 deadClauses:
   - cmon name~\bSong of Ice & Fire Miniatures Game\b
   - cmon name~\bSong of Ice & Fire Miniatures Game\b.*\bCard Update Pack\b
+  - corvus-belli name~\((TAG|spitfire/ ?boarding shotgun|viral pistol|thunderbolt, light shotgun|chain rifle, panzerfaust|AP marksman rifle|engineer & remote)\)$|^(skyhounds|stingers|switchers|tarkshyas|tech bee|thamyris|the nazarova twins|yuan yuan|zeybek)\b
   - games-workshop code~^\d{4}1481\d{3}$
   - games-workshop name~\bBASING SET\b
   - games-workshop name~\bcitadel plastic glue\b
@@ -455,21 +456,21 @@ unmapped:
     - {value: tags=Oathmark, wouldDecide: 6}
     - {value: tags=Osprey Publishing, wouldDecide: 6}
     - {value: vendor=Osprey Publishing, wouldDecide: 6}
+    - {value: tags=Games Workshop, wouldDecide: 5}
     - {value: tags=SciFi Gelände, wouldDecide: 5}
+    - {value: vendor=Games Workshop, wouldDecide: 5}
     - {value: tags=Christmas Sale, wouldDecide: 4}
-    - {value: tags=Corvus Belli, wouldDecide: 3}
-    - {value: tags=Games Workshop, wouldDecide: 3}
     - {value: tags=Neuheiten Miniaturen, wouldDecide: 3}
     - {value: tags=Pre-Order, wouldDecide: 3}
-    - {value: vendor=Corvus Belli, wouldDecide: 3}
-    - {value: vendor=Games Workshop, wouldDecide: 3}
+    - {value: tags=Corvus Belli, wouldDecide: 2}
     - {value: tags=Deuslair, wouldDecide: 2}
     - {value: tags=Dungeons & Lasers Miniaturen, wouldDecide: 2}
-    - {value: tags=NA2, wouldDecide: 2}
+    - {value: tags=Tau Empire, wouldDecide: 2}
+    - {value: vendor=Corvus Belli, wouldDecide: 2}
     - {value: tags=ALEPH, wouldDecide: 1}
     - {value: tags=HH Grundboxen und Regelbücher, wouldDecide: 1}
     - {value: tags=HH Legiones Astartes, wouldDecide: 1}
-    - {value: tags=JSA, wouldDecide: 1}
+    - {value: tags=NA2, wouldDecide: 1}
     - {value: tags=Neuheiten Games Workshop, wouldDecide: 1}
     - {value: tags=OAKP103, wouldDecide: 1}
     - {value: tags=OAKP202, wouldDecide: 1}
