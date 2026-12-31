@@ -236,8 +236,11 @@ army-painter:
     # each box names them and shows them in their colours, measured on 2026-12-28: a flat hexagon for an acrylic
     # paint, a cube for a Speedpaint, whose top face is read, as for the markers. The metallics, the wash and the
     # primers have none.
+    # No page states a size. The boxes name the lines the paints are from (Speedpaint 2.0, Warpaints Fanatic, Warpaints)
+    # and show their dropper bottles, which hold 18 ml in each of these lines.
     - set: BattleTech Paint Set
       url: 'https://store.catalystgamelabs.com/products/battletech-paint-starter'
+      volumeMl: 18
       statedBy: maker-print
       soldSeparately: false
       paints:
@@ -253,6 +256,7 @@ army-painter:
         - {name: Actuator Metal, hex: '#69656B', metallic: true}
     - set: BattleTech Paint Set
       url: 'https://store.catalystgamelabs.com/products/battletech-mercenaries-paint-set'
+      volumeMl: 18
       statedBy: maker-print
       soldSeparately: false
       paints:

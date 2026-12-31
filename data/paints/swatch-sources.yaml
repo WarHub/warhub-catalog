@@ -739,6 +739,9 @@ ak-interactive:
         AK12108: AK11001
         AK17082: AKMQ034
         AK7021: AK074
+        # So AK's own page of the set they are in says.
+        AK7022: AK675
+        AK7024: AK2040
         AK4062: AK040
         AK7013: AK040
         AK4111: AK706
@@ -2735,6 +2738,9 @@ revell:
         White|Model Color: '36105'
         Lufthansa Yellow|Model Color: '36310'
         Lufthansa Blue New Livery|Model Color: '36350'
+    # The maker's picture has a wheel in this chrome beside the can. Read where its rim runs from light to dark.
+    - { id: wheel-chrome, type: item-image, onlyCodes: ['39628'], isEstimate: true, rejectBackdrop: false, maxSpread: 255,
+        urlTemplate: 'https://cdn.shopify.com/s/files/1/0751/6094/4854/files/39628_03_01.jpg?v=1765271092', region: { x0: 0.67, y0: 0.52, x1: 0.693, y1: 0.72 } }
     - { id: jar-basic, type: item-image, onlyCodes: ['39622'], rejectBackdrop: false,
         urlTemplate: 'https://revell.com/cdn/shop/files/459405.webp?v=1754560382', region: { x0: 0.37, y0: 0.49, x1: 0.42, y1: 0.525 } }
 
@@ -4398,14 +4404,46 @@ ammo-mig:
       places:
         IONIC-0270: { x: 624, y: 545 }
       sample: { x0: 0.38, y0: 0.4, x1: 0.68, y1: 0.52 }
+    # The blood effects, by the paint in the bottles on AMMO's pictures of the boxes, which Runeforge shows too: from the left the
+    # coagulant, the jar, then dried, A and B.
+    - { id: blood-0926, type: item-image, onlyCodes: [IONIC-0926], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/0935/4376/0170/files/blood-effects-set.jpg?v=1798397733', region: { x0: 0.2525, y0: 0.758, x1: 0.28, y1: 0.785 } }
+    - { id: blood-0927, type: item-image, onlyCodes: [IONIC-0927], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/0935/4376/0170/files/blood-effects-set.jpg?v=1798397733', region: { x0: 0.375, y0: 0.95, x1: 0.475, y1: 0.96 } }
+    - { id: blood-0922, type: item-image, onlyCodes: [IONIC-0922], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/0935/4376/0170/files/blood-effects-set.jpg?v=1798397733', region: { x0: 0.65, y0: 0.725, x1: 0.71, y1: 0.74 } }
+    - { id: blood-0923, type: item-image, onlyCodes: [IONIC-0923], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/0935/4376/0170/files/blood-effects-set.jpg?v=1798397733', region: { x0: 0.765, y0: 0.725, x1: 0.825, y1: 0.74 } }
+    - { id: blood-0924, type: item-image, onlyCodes: [IONIC-0924], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/0935/4376/0170/files/blood-effects-set.jpg?v=1798397733', region: { x0: 0.88, y0: 0.725, x1: 0.94, y1: 0.74 } }
+    - { id: blood-0931, type: item-image, onlyCodes: [IONIC-0931], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/0935/4376/0170/files/green-blood-effects-set_0a09a495-eb81-4bf6-be68-0d00b708c030.jpg?v=1798397734', region: { x0: 0.2525, y0: 0.758, x1: 0.28, y1: 0.785 } }
+    - { id: blood-0932, type: item-image, onlyCodes: [IONIC-0932], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/0935/4376/0170/files/green-blood-effects-set_0a09a495-eb81-4bf6-be68-0d00b708c030.jpg?v=1798397734', region: { x0: 0.375, y0: 0.95, x1: 0.475, y1: 0.96 } }
+    - { id: blood-0928, type: item-image, onlyCodes: [IONIC-0928], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/0935/4376/0170/files/green-blood-effects-set_0a09a495-eb81-4bf6-be68-0d00b708c030.jpg?v=1798397734', region: { x0: 0.65, y0: 0.725, x1: 0.71, y1: 0.74 } }
+    - { id: blood-0929, type: item-image, onlyCodes: [IONIC-0929], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/0935/4376/0170/files/green-blood-effects-set_0a09a495-eb81-4bf6-be68-0d00b708c030.jpg?v=1798397734', region: { x0: 0.765, y0: 0.725, x1: 0.825, y1: 0.74 } }
+    - { id: blood-0930, type: item-image, onlyCodes: [IONIC-0930], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/0935/4376/0170/files/green-blood-effects-set_0a09a495-eb81-4bf6-be68-0d00b708c030.jpg?v=1798397734', region: { x0: 0.88, y0: 0.725, x1: 0.94, y1: 0.74 } }
 reaper:
   # Reaper's old site showed each paint as a square in its colour with the name on it. The Internet Archive has the
   # squares of whole lines; of the colours withdrawn before 2011 it has only the chart of February 2009, where
   # the triads stand as three discs each. Its other paints have their colour from the list of miniature-paints.
-  # Its own sites, images.reapermini.com too, ask such readers as us to stay away (robots.txt), so only the archive is asked.
+  # Its own sites are read once, by hand: they ask such readers as us to stay away (robots.txt).
   rps: 0.15
   charts:
-    # What Reaper's page of MSP Remastered and Talon Games' of the CAV Ultra-Colors show as flat swatches.
+    # Reaper's own cards, a square or a disc in the colour with number and name on it. A metal is drawn with the same folds
+    # on each, so its middle tone is taken, from the edge where nothing is written.
+    - {id: cards-4, type: item-image, set: Master Series Paints Core Colors, rejectBackdrop: false, urlTemplate: 'https://images.reapermini.com/4/0{code}.jpg', region: &card {x0: 0.1, y0: 0.05, x1: 0.9, y1: 0.12},
+       onlyCodes: ['9601', '9604', '9651', '9653', '9660', '9662', '9667', '9668', '9672', '9676', '9677', '9678', '9679', '9684', '9685', '9686']}
+    - {id: cards-5, type: item-image, set: Master Series Paints Core Colors, rejectBackdrop: false, urlTemplate: 'https://images.reapermini.com/4/{code}.jpg', region: *card,
+       onlyCodes: ['29101', '29102', '29103', '29104', '29105', '29106', '29108', '29109', '29110', '29111', '29112', '29113', '29114', '29115']}
+    - {id: card-29815, type: item-image, onlyCodes: ['29815'], rejectBackdrop: false, urlTemplate: 'https://images.reapermini.com/4/29815.jpg', region: *card}
+    - {id: card-9666, type: item-image, onlyCodes: ['9666'], rejectBackdrop: false, urlTemplate: 'https://images.reapermini.com/4/09666_2.jpg', region: *card}
+    - {id: cards-metal, type: item-image, set: Master Series Paints Core Colors, onlyCodes: ['9652', '9661', '9665'], rejectBackdrop: false, maxSpread: 255,
+       urlTemplate: 'https://images.reapermini.com/4/0{code}.jpg', region: {x0: 0.01, y0: 0.02, x1: 0.06, y1: 0.98}}
+    - {id: discs-metal, type: item-image, set: Master Series Paints Core Colors, onlyCodes: ['29122', '29125'], rejectBackdrop: false, maxSpread: 255,
+       urlTemplate: 'https://images.reapermini.com/4/{code}_1.jpg', region: {x0: 0.1, y0: 0.25, x1: 0.2, y1: 0.75}}
+    - {id: disc-29230, type: item-image, onlyCodes: ['29230'], maxSpread: 255, urlTemplate: 'https://images.reapermini.com/4/29230.jpg', region: {x0: 0.3, y0: 0.66, x1: 0.7, y1: 0.8}}
+    - {id: discs, type: item-image, set: Master Series Paints Core Colors, urlTemplate: 'https://images.reapermini.com/4/{code}_1.jpg', region: &disc-foot {x0: 0.35, y0: 0.8, x1: 0.6, y1: 0.85},
+       onlyCodes: ['29117', '29118', '29119', '29120', '29121', '29153', '29154', '29156', '29157']}
+    - {id: disc-9615, type: item-image, onlyCodes: ['9615'], urlTemplate: 'https://images.reapermini.com/4/09615.jpg', region: *disc-foot}
+    - {id: disc-29116, type: item-image, onlyCodes: ['29116'], urlTemplate: 'https://images.reapermini.com/4/29116_2.jpg', region: *disc-foot}
+    - {id: disc-9694, type: item-image, onlyCodes: [Breast Cancer Awareness Pink], urlTemplate: 'https://images.reapermini.com/4/09694_2.jpg', region: *disc-foot}
+    - {id: disc-29185, type: item-image, onlyCodes: ['29185'], urlTemplate: 'https://web.archive.org/web/20250404074905id_/https://images.reapermini.com/4/29185_1.jpg', region: *disc-foot}
+    - {id: disc-29186, type: item-image, onlyCodes: ['29186'], urlTemplate: 'https://web.archive.org/web/20250404234037id_/https://images.reapermini.com/4/29186_1.jpg', region: *disc-foot}
+    # What the list states: colours by people who own the paints, where Reaper shows none, and Talon Games' of the CAV Ultra-Colors.
     - {id: colour-list, type: stated, source: reaper-archived-site}
     # A white square is a white paint. A metallic or pearly one runs from light to dark, so those paints get no colour.
     # A white square is a white paint. A metallic one runs from light to dark in the same way on all of a line, so those paints get
@@ -4469,34 +4507,10 @@ reaper:
         '9211': {x: 59.76, y: 574.2}
         '9212': {x: 36.72, y: 614.88}
         '9213': {x: 80.64, y: 614.88}
-    # MSP Remastered brings back paints of the older lines under new numbers, most of them not yet for sale. Of those whose colour the maker
-    # shows in both, the two are as near to each other as two charts of one paint are.
+    # The yellow of the triad 09828 has the name of an older paint, and no picture shows it apart.
     - id: same-colour
       type: same-colour
       colours:
-        '26174': '9124'
-        '26175': '9205'
-        '26140': '9066'
-        '26139': '9064'
-        '26168': '9449'
-        '26170': '9450'
-        '26176': '9126'
-        '26180': '9053'
-        '26091': '9507'
-        '26171': '9051'
-        '26167': '9197'
-        '26183': '9100'
-        '26182': '9054'
-        '26173': '9496'
-        '26184': '9125'
-        '26177': '9465'
-        '26187': '9105'
-        '26169': '9198'
-        '26178': '9206'
-        '26181': '9207'
-        '29815': '9472'
-        '26186': '9104'
-        '9615': '29846'
         Mustard Yellow|Master Series Paints Core Colors: '29807'
     # Reaper's squares of the CAV colours, as a shop shows them.
     - id: cav-squares
@@ -4534,8 +4548,6 @@ reaper:
         '29173': { x: 421, y: 168 }
         '29174': { x: 485, y: 168 }
       sample: { x0: 0.32, y0: 0.84, x1: 0.68, y1: 0.93 }
-    # Painted and scanned by a hobbyist, who says that the scan is not corrected.
-    - { id: painted-26141, type: item-image, onlyCodes: ['26141'], isEstimate: true, urlTemplate: 'https://birdwithabrush.com/wp-content/uploads/2026/04/rmsr-green-white-black.jpg', region: { x0: 0.735, y0: 0.66, x1: 0.8, y1: 0.715 } }
     # Reaper's own discs and squares, each with number and name, as Mighty Lancer Games shows them.
     - id: discs-elsewhere
       type: item-image
@@ -4567,6 +4579,311 @@ reaper:
     - { id: bottle-29242, type: item-image, onlyCodes: ['29242'], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/1138/0520/files/1_e74d8ec6-aeb4-4ac7-8a3c-89799e005fa5.png?v=1793964843', region: { x0: 0.45, y0: 0.84, x1: 0.56, y1: 0.865 } }
     - { id: bottle-29244, type: item-image, onlyCodes: ['29244'], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/1138/0520/files/1_a25d2b1f-e810-45b5-8643-a9bd38072926.png?v=1793965401', region: { x0: 0.5, y0: 0.505, x1: 0.55, y1: 0.52 } }
     - { id: bottle-29245, type: item-image, onlyCodes: ['29245'], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://cdn.shopify.com/s/files/1/1138/0520/files/1_d1607ea5-081e-4123-8d24-e1652a38dc95.png?v=1793989779', region: { x0: 0.42, y0: 0.48, x1: 0.46, y1: 0.505 } }
+    - { id: bottle-29243, type: item-image, onlyCodes: ['29243'], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://images.reapermini.com/4/29243_w_1.jpg', region: { x0: 0.44, y0: 0.832, x1: 0.56, y1: 0.846 } }
+    # Reaper's own digital swatches of MSP Remastered, from the page of its campaign: name and number stand at the foot of
+    # each. The metals are drawn, all with the same folds, so only their middle tone is taken. The picture of the metals still
+    # has the first numbers; the places here have the final ones.
+    - id: msp-remastered-01
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/052/943/905/aa23796ab46938bac8c64f7dbfe52c55_original.jpg?fit=scale-down&origin=ugc&q=92&v=1773424181&width=700&sig=1v6TVCpQD%2F84badm279K%2BL7uYr%2Fbl%2B3nTiRRwWeYJYI%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26001': {x: 19, y: 20} # Requiem Red
+        '26002': {x: 187, y: 18} # Burgundy Wine
+        '26003': {x: 353, y: 17} # Bloodstain Red
+        '26004': {x: 525, y: 20} # Auburn Hair
+        '26005': {x: 18, y: 186} # Kobold Scale
+        '26006': {x: 188, y: 187} # Violet Red
+        '26007': {x: 354, y: 187} # Blood Red
+        '26008': {x: 522, y: 189} # Infernal Red
+        '26009': {x: 19, y: 354} # Heraldic Red
+        '26010': {x: 186, y: 354} # Brilliant Red
+        '26011': {x: 354, y: 354} # Elemental Red
+        '26012': {x: 523, y: 354} # Magma Red
+        '26013': {x: 19, y: 522} # Earthen Red
+        '26014': {x: 187, y: 522} # Red Hair
+        '26015': {x: 354, y: 523} # Light Red Hair
+    - id: msp-remastered-02
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/052/944/047/d12443a542e03515d6ed9421ad016ba7_original.jpg?fit=scale-down&origin=ugc&q=92&v=1773424769&width=700&sig=6Z8XBQmM1P95qzdVL4f5PS7uPCWE6ZSxRrZMMUEgWaY%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26016': {x: 21, y: 18} # Dawn Pink
+        '26017': {x: 189, y: 19} # Kirin Pink
+        '26018': {x: 357, y: 19} # Blush Pink
+        '26019': {x: 523, y: 19} # Monster Maw
+    - id: msp-remastered-03
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/052/978/919/51ba2d4f93808dbea3fd36519dc4334c_original.jpg?fit=scale-down&origin=ugc&q=92&v=1773693365&width=700&sig=OZct8aB6GDRgsIrLE7Y2BAilexDMiFytsAUicmX1Df8%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26020': {x: 19, y: 19} # Phoenix Flame
+        '26021': {x: 188, y: 19} # Volcanic Orange
+        '26022': {x: 356, y: 19} # Lava Orange
+        '26023': {x: 523, y: 18} # Sunrise Orange
+        '26024': {x: 18, y: 184} # Elemental Orange
+        '26025': {x: 187, y: 186} # Fire Orange
+        '26026': {x: 355, y: 187} # Salamander Orange
+        '26027': {x: 523, y: 187} # Blazing Forge
+        '26028': {x: 19, y: 354} # Goblin Skin
+    - id: msp-remastered-04
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/053/067/805/12178706c83de0b1ed5c8386cfbabc98_original.jpg?fit=scale-down&origin=ugc&q=92&v=1774303991&width=700&sig=KZZBvLGAIExfBt2vbKFjTjwnyELFNa3CWSTGlXSFk8Y%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26029': {x: 18, y: 19} # Hakir Gold
+        '26030': {x: 188, y: 18} # Dark Blonde Hair
+        '26031': {x: 355, y: 18} # Earthen Yellow
+        '26032': {x: 523, y: 18} # Lantern Yellow
+        '26033': {x: 20, y: 185} # Candlelight Yellow
+        '26034': {x: 186, y: 186} # Elemental Yellow
+        '26035': {x: 354, y: 187} # Sun Yellow
+        '26036': {x: 523, y: 187} # Golden Glow
+        '26037': {x: 19, y: 353} # Lemon Yellow
+        '26038': {x: 189, y: 355} # Zenith Yellow
+        '26039': {x: 356, y: 354} # Pharaoh's Tomb
+        '26040': {x: 523, y: 355} # Golden Blonde Hair
+        '26041': {x: 18, y: 522} # Pale Blonde Hair
+    - id: msp-remastered-05
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/052/955/437/c28eb606f5077498e3a17b79df098041_original.jpg?fit=scale-down&origin=ugc&q=92&v=1773521489&width=700&sig=C%2BiF0Y0D9E89k9hp2nrIQd2sbiRUaHFdMoCOwhl6isQ%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26042': {x: 21, y: 20} # Elven Green
+        '26043': {x: 187, y: 19} # Forest Green
+        '26044': {x: 358, y: 19} # Ancient Oak
+        '26045': {x: 525, y: 21} # Boggy Green
+        '26046': {x: 19, y: 187} # Pine Green
+        '26047': {x: 187, y: 186} # Dragon Green
+        '26048': {x: 357, y: 186} # Elemental Green
+        '26049': {x: 525, y: 188} # Brilliant Green
+        '26050': {x: 21, y: 353} # Wilderness Green
+        '26051': {x: 188, y: 355} # Viper Green
+        '26052': {x: 356, y: 354} # Naga Green
+        '26053': {x: 523, y: 355} # Cat's-Eye Green
+        '26054': {x: 19, y: 521} # Moth Green
+        '26055': {x: 186, y: 523} # Dungeon Slime
+        '26056': {x: 355, y: 525} # Lizardman Green
+        '26057': {x: 525, y: 524} # Mossy Green
+        '26058': {x: 19, y: 691} # Meadow Green
+        '26059': {x: 188, y: 692} # Green Griffin
+        '26060': {x: 357, y: 692} # Hydra Green
+        '26061': {x: 525, y: 692} # Orc Skin
+        '26062': {x: 20, y: 860} # Ghoul Flesh
+    - id: msp-remastered-06
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/052/955/728/60cabf4579b35d891e17b4027f481971_original.jpg?fit=scale-down&origin=ugc&q=92&v=1773523932&width=700&sig=pcgqgwt4kXuVczZP7i8QTHcHvfHDLmTrk%2B5DjRBmvi4%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26063': {x: 18, y: 18} # Dragon Turtle Teal
+        '26064': {x: 187, y: 19} # Siren Song
+        '26065': {x: 355, y: 19} # Phantom Glow
+        '26066': {x: 521, y: 19} # Spectral Glow
+        '26067': {x: 19, y: 186} # Mermaid Scale
+        '26068': {x: 187, y: 187} # Marine Teal
+        '26069': {x: 354, y: 187} # Surf Aqua
+    - id: msp-remastered-07
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/052/991/949/ad54fc9cea7942068adea963ac8acf99_original.jpg?fit=scale-down&origin=ugc&q=92&v=1773766960&width=700&sig=AjbHg1%2FctvpNHfIWJ77JaXrdpT2ys2OXVZIhzckA4XA%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26070': {x: 19, y: 18} # Leviathan Blue
+        '26071': {x: 186, y: 18} # Sea Dragon Blue
+        '26072': {x: 355, y: 18} # Elemental Blue
+        '26073': {x: 523, y: 19} # Fathom Blue
+        '26074': {x: 19, y: 184} # Cerulean Blue
+        '26075': {x: 186, y: 185} # Dragon Blue
+        '26076': {x: 355, y: 187} # True Blue
+        '26077': {x: 523, y: 187} # Glacier Blue
+        '26078': {x: 19, y: 355} # Frost Blue
+        '26079': {x: 188, y: 355} # Blue Flame
+        '26080': {x: 355, y: 354} # Stormchaser Blue
+        '26081': {x: 523, y: 356} # Templar Blue
+        '26082': {x: 20, y: 522} # Sharkbite
+        '26083': {x: 187, y: 522} # Ashen Blue
+        '26084': {x: 356, y: 523} # Twilight Shadow
+        '26085': {x: 523, y: 524} # Snow Shadow
+    - id: msp-remastered-08
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/052/956/105/22d70f0e1f94d9ccac4aabc820a4ba79_original.jpg?fit=scale-down&origin=ugc&q=92&v=1773526978&width=700&sig=6pPuK0I8G3C%2FyTqwaPLukWNX%2BcVfDgSF40Pk%2FuuavT0%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26086': {x: 19, y: 19} # Shadow Dragon Indigo
+        '26087': {x: 187, y: 20} # Rich Indigo
+        '26088': {x: 355, y: 20} # Nightsky Indigo
+        '26089': {x: 523, y: 20} # Icy Violet
+    - id: msp-remastered-09
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/052/992/037/3a658f7652e3d89f994d9885a08d5db2_original.jpg?fit=scale-down&origin=ugc&q=92&v=1773767346&width=700&sig=ZcirWuBoYTEBBvEfBzxJvL7ZnARYtGk3bOC5V4kfYLM%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26090': {x: 21, y: 19} # Nightshade Purple
+        '26091': {x: 189, y: 18} # Kraken Ink
+        '26092': {x: 355, y: 19} # Monarch Purple
+        '26093': {x: 522, y: 19} # Styx Purple
+        '26094': {x: 18, y: 187} # Brutal Purple
+        '26095': {x: 189, y: 186} # Drow Blush
+        '26096': {x: 355, y: 188} # Imperial Purple
+        '26097': {x: 524, y: 188} # Orchid Purple
+        '26098': {x: 21, y: 354} # Elemental Magenta
+        '26099': {x: 188, y: 356} # Elemental Purple
+        '26100': {x: 355, y: 355} # Ritual Purple
+        '26101': {x: 525, y: 355} # Mystic Purple
+        '26102': {x: 20, y: 524} # Runic Purple
+        '26103': {x: 188, y: 524} # Pixie Purple
+        '26104': {x: 356, y: 524} # Runic Glow
+    - id: msp-remastered-10
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/052/977/204/699205b7428c0f30eddc600188348875_original.jpg?fit=scale-down&origin=ugc&q=92&v=1773685544&width=700&sig=6uOBw%2FPdGurW9qOftH4pE4F2Lxbz2IBKoxVv0D895q8%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26105': {x: 20, y: 20} # Walnut Brown
+        '26106': {x: 189, y: 21} # Blackened Brown
+        '26107': {x: 358, y: 19} # Stirge Brown
+        '26108': {x: 523, y: 20} # Russet Brown
+        '26109': {x: 19, y: 186} # Muddy Brown
+        '26110': {x: 188, y: 186} # Shield Brown
+        '26111': {x: 357, y: 187} # Nut Brown
+        '26112': {x: 522, y: 186} # Owlbear Brown
+        '26113': {x: 18, y: 354} # Ruddy Leather
+        '26114': {x: 187, y: 354} # Earthen Brown
+        '26115': {x: 356, y: 354} # Harvest Brown
+        '26116': {x: 525, y: 356} # Saddle Brown
+        '26117': {x: 19, y: 523} # Rich Leather
+        '26118': {x: 187, y: 524} # Oiled Leather
+        '26119': {x: 357, y: 523} # Griffin Brown
+        '26120': {x: 523, y: 523} # Leather Brown
+        '26121': {x: 19, y: 689} # Golden Leather
+        '26122': {x: 188, y: 691} # Driftwood Brown
+        '26123': {x: 355, y: 691} # Sandstone Brown
+        '26124': {x: 523, y: 691} # Gnawed Bone
+    - id: msp-remastered-11
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/053/068/193/334604acaf04ae3df8d4fb58881c3813_original.jpg?fit=scale-down&origin=ugc&q=92&v=1774306398&width=700&sig=ljeKuaG2gatOTOe%2BNU4aYjSMZB0yDQHUJzCY7RVsgPU%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26125': {x: 20, y: 23} # Pure White
+        '26126': {x: 189, y: 19} # Ghost White
+        '26127': {x: 357, y: 19} # Leather White
+        '26128': {x: 524, y: 20} # Linen White
+        '26129': {x: 20, y: 188} # Tower Stone
+        '26130': {x: 189, y: 187} # Maggot White
+        '26131': {x: 357, y: 188} # Polished Bone
+        '26132': {x: 523, y: 188} # Aged Bone
+        '26133': {x: 21, y: 355} # Desert Sands
+        '26134': {x: 189, y: 354} # Creamy Ivory
+    - id: msp-remastered-12
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/052/979/246/0e5797a8b37b0f665e5144ea76f0eb87_original.jpg?fit=scale-down&origin=ugc&q=92&v=1773694925&width=700&sig=9CxFt8cmSHX3WM2XEdGdqiDihCJpSSz%2BsOZGAjcEGdY%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26135': {x: 19, y: 19} # Pure Black
+        '26136': {x: 186, y: 20} # Noir Black
+        '26137': {x: 354, y: 18} # Nightmare Black
+        '26138': {x: 524, y: 18} # Coal Black
+        '26139': {x: 19, y: 187} # Brown Liner
+        '26140': {x: 188, y: 186} # Blue Liner
+        '26141': {x: 355, y: 188} # Black Knight Liner
+    - id: msp-remastered-13
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/053/068/172/5cc92acac62a31ec12595f5c26abe120_original.jpg?fit=scale-down&origin=ugc&q=92&v=1774306246&width=700&sig=rSPkj%2BlCPwts%2FnMkq8eLt3%2FLfM%2FrGxjUU1m4DBgsswI%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26142': {x: 19, y: 18} # Barrow Grey
+        '26143': {x: 187, y: 20} # Dark Elf Skin
+        '26144': {x: 356, y: 20} # Typhoon Grey
+        '26145': {x: 523, y: 20} # Stormy Grey
+        '26146': {x: 20, y: 188} # Stone Grey
+        '26147': {x: 189, y: 188} # Cloudy Grey
+        '26148': {x: 355, y: 189} # Rainy Grey
+        '26149': {x: 522, y: 189} # Weathered Stone
+        '26150': {x: 21, y: 357} # Misty Grey
+    - id: msp-remastered-14
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/052/980/353/2fcc8c7bc919d5f246a58af7ca951e02_original.jpg?fit=scale-down&origin=ugc&q=92&v=1773700706&width=700&sig=ZGC3Hn%2FGGQ4PlHjtvBz9A9QIiyLivuCMXD6aHgj4JYM%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26151': {x: 20, y: 19} # Ebony Skin
+        '26152': {x: 187, y: 19} # Dark Skin
+        '26153': {x: 356, y: 17} # Ruddy Skin
+        '26154': {x: 525, y: 19} # Flushed Skin
+        '26155': {x: 20, y: 186} # Lively Skin
+        '26156': {x: 186, y: 187} # Olive Skin
+        '26157': {x: 356, y: 189} # Tawny Skin
+        '26158': {x: 524, y: 187} # Bronzed Skin
+        '26159': {x: 20, y: 356} # Tanned Skin
+        '26160': {x: 186, y: 354} # Golden Skin
+        '26161': {x: 356, y: 353} # Rosy Skin
+        '26162': {x: 523, y: 354} # Fair Skin
+        '26163': {x: 19, y: 524} # Pale Skin
+        '26164': {x: 187, y: 524} # Hellborn Skin
+        '26165': {x: 356, y: 523} # Lip Pink
+        '26166': {x: 524, y: 524} # Dark Blush
+    - id: msp-remastered-15
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/052/991/281/85d41a917b5619ca3b13de6689303fbd_original.jpg?fit=scale-down&origin=ugc&q=92&v=1773764367&width=700&sig=au1rW0T7OlC5MD88kSKQT4eiBLJqMocKZrgYx57mFmI%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.68}
+      places:
+        '26168': {x: 19, y: 19} # Old Bronze
+        '26169': {x: 188, y: 18} # Dragon Bronze
+        '26170': {x: 355, y: 17} # Tarnished Brass
+        '26171': {x: 522, y: 19} # Dragon Gold
+        '26172': {x: 19, y: 186} # New Gold
+        '26173': {x: 188, y: 187} # Radiant Electrum
+        '26174': {x: 356, y: 187} # Reliquary Gold
+        '26175': {x: 523, y: 188} # Adamantium Black
+        '26176': {x: 22, y: 357} # Blackened Steel
+        '26177': {x: 187, y: 356} # Gunmetal Blue
+        '26178': {x: 354, y: 355} # Skeleton Key
+        '26179': {x: 523, y: 354} # Tarnished Steel
+        '26180': {x: 21, y: 524} # Rivet Steel
+        '26182': {x: 356, y: 524} # True Silver
+        '26183': {x: 524, y: 524} # Polished Silver
+        '26184': {x: 22, y: 691} # Pearl White
+        '26167': {x: 185, y: 693} # Scorched Metal
+        '26185': {x: 354, y: 691} # Sparkling Emerald
+        '26186': {x: 522, y: 691} # Sparkling Sapphire
+        '26187': {x: 20, y: 858} # Sparkling Amethyst
+    - id: msp-remastered-16
+      type: grid-image
+      set: MSP Remastered
+      url: 'https://i.kickstarter.com/assets/052/992/490/f6dfa1162b093fbb3cbff932a5665128_original.jpg?fit=scale-down&origin=ugc&q=92&v=1773769137&width=700&sig=NLVtwE6fpXweRt%2BmHWy2OXWf2pwfeKGMXUmWtVEFNXM%3D'
+      grid: {cellWidth: 150, cellHeight: 150}
+      sample: {x0: 0.1, y0: 0.06, x1: 0.9, y1: 0.62}
+      places:
+        '26188': {x: 22, y: 22} # White Primer
+        '26189': {x: 190, y: 20} # Grey Primer
+        '26190': {x: 356, y: 20} # Black Primer
 warcolours:
   # The shop draws a circle in the colour of each paint. For most ranges that is a measured colour; for the Nostalgia range
   # it is often just the colour of that name (orangered), so those come from the charts that the maker sells them by. The
