@@ -6,7 +6,8 @@
 # only TamiyaBase, a collectors' list of what Tamiya sold, has them. It has no PC-19, PC-20 and PC-22 to PC-25 either.
 #
 # The pages draw each paint as a hexagon of one flat colour (img/<item number>.gif beside the page), and the paint has that
-# colour here. Those of PC-3 and PC-7 are not in the archive.
+# colour here. Those of PC-3 and PC-7 are not in the archive: these two, like the five that neither page has, have the
+# colour that people state.
 #
 # The sprays with an item number of 899xx were sold for a time only and have no colour number. Four of them are not here,
 # because a paint of the same name stands in the same range under a number of its own: 89922 Bright mica red (PS-60), 89925
@@ -37,6 +38,12 @@ tamiya:
     - title: Tamiya sprays in the shop of the German distributor
       url: https://www.tamiya.de/tamiya_en/categories/colours-paints-airbrushes/ts-spray-colours/
       read: '2026-12-29'
+    - title: 'PaintStash, a list of hobbyists: withdrawn polycarbonate paints'
+      url: https://paint-stash.com/paints/tamiya-polycarbonate
+      read: '2026-12-31'
+    - title: 'PaintStash, a list of hobbyists: a spray sold for a time only'
+      url: https://paint-stash.com/paints/tamiya-ps-spray
+      read: '2026-12-31'
   finishes:
     Gloss: [LP-1, LP-2, LP-6, LP-7, LP-8, LP-9, LP-21, LP-39, LP-45, LP-50, LP-51, LP-52, LP-53, LP-67, LP-68, LP-69, LP-81,
             LP-82, LP-83, TS-7, TS-8, TS-9, TS-10, TS-11, TS-12, TS-13, TS-14, TS-15, TS-16, TS-22, TS-23, TS-24, TS-25,
@@ -56,11 +63,11 @@ tamiya:
       paints:
         82001: {name: White, number: PC-1, hex: '#FFFFFF'}
         82002: {name: Red, number: PC-2, hex: '#FF0000'}
-        82003: {name: Light blue, number: PC-3}
+        82003: {name: Light blue, number: PC-3, hex: '#02AFF3', hexStatedBy: community}
         82004: {name: Blue, number: PC-4, hex: '#0C2C84'}
         82005: {name: Black, number: PC-5, hex: '#333333'}
         82006: {name: Yellow, number: PC-6, hex: '#FFE600'}
-        82007: {name: Orange, number: PC-7}
+        82007: {name: Orange, number: PC-7, hex: '#E47429', hexStatedBy: community}
         82008: {name: Light green, number: PC-8, hex: '#66B821'}
         82009: {name: Green, number: PC-9, hex: '#183512'}
         82011: {name: Pink, number: PC-11, hex: '#F781BF'}
@@ -147,17 +154,17 @@ tamiya:
       statedBy: unconfirmed
       status: discontinued
       paints:
-        82010: {name: Purple, number: PC-10, page: 'https://tamiyabase.com/paint/82010-820xx'}
-        82013: {name: Gold, number: PC-13, metallic: true, page: 'https://tamiyabase.com/paint/82013-820xx'}
-        82015: {name: Metallic red, number: PC-15, metallic: true, page: 'https://tamiyabase.com/paint/82015-820xx'}
-        82016: {name: Metallic blue, number: PC-16, metallic: true, page: 'https://tamiyabase.com/paint/82016-820xx'}
-        82018: {name: Metallic purple, number: PC-18, metallic: true, page: 'https://tamiyabase.com/paint/82018-820xx'}
+        82010: {name: Purple, number: PC-10, page: 'https://tamiyabase.com/paint/82010-820xx', hex: '#654C8B', hexStatedBy: community}
+        82013: {name: Gold, number: PC-13, metallic: true, page: 'https://tamiyabase.com/paint/82013-820xx', hex: '#DBAA27', hexStatedBy: community}
+        82015: {name: Metallic red, number: PC-15, metallic: true, page: 'https://tamiyabase.com/paint/82015-820xx', hex: '#D72329', hexStatedBy: community}
+        82016: {name: Metallic blue, number: PC-16, metallic: true, page: 'https://tamiyabase.com/paint/82016-820xx', hex: '#1069A6', hexStatedBy: community}
+        82018: {name: Metallic purple, number: PC-18, metallic: true, page: 'https://tamiyabase.com/paint/82018-820xx', hex: '#454C81', hexStatedBy: community}
     - set: Polycarbonate Spray
       statedBy: unconfirmed
       status: discontinued
       paints:
         89912: {name: Iridescent blue/green, page: 'https://tamiyabase.com/paint/89912-899xx'}
-        89919: {name: Metallic wine red, metallic: true, page: 'https://tamiyabase.com/paint/89919-899xx'}
+        89919: {name: Metallic wine red, metallic: true, page: 'https://tamiyabase.com/paint/89919-899xx', hex: '#C9202B', hexStatedBy: community}
     - set: Polycarbonate Spray
       statedBy: unconfirmed
       paints:

@@ -61,6 +61,9 @@ ak-real-color:
     # AK's card for the pearl: the hues that it runs through, from left to right.
     - { id: card-850, type: item-image, onlyCodes: [RC850], isEstimate: true, gradientStops: 5, maxSpread: 255, rejectBackdrop: false, urlTemplate: 'https://cdn11.bigcommerce.com/s-r6jixyssca/images/stencil/1280x1280/products/85793/114330/image_1775004345206__44071.1775057617.jpg', region: { x0: 0.02, y0: 0.3, x1: 0.98, y1: 0.36 } }
 ak-interactive:
+  # Its server refuses a name with "bot" in it.
+  uaProfile: plain
+  rps: 0.5
   charts:
     - id: quickgen-dossier
       url: https://ak-masters.com/app/pdf/Dossier_QuickGen_AK.pdf
@@ -100,16 +103,31 @@ ak-interactive:
       pages: [12]
       set: Color Punch (3rd Gen)
       sample: { dx: 108, dy: 0.5, width: 24, height: 7 }
+    # The pictures of 2026: each bottle stands before a panel in the colour of the paint. Of the paints that AK's own table calls
+    # equal to one of Vallejo's, the panels are nearer to it than the list, which was read from that table and is yellower. So they
+    # count before the list. In AFV and Air the list is nearer to the standards that the paints are named after, and only
+    # those are read of which it contradicts the name.
+    # The panel of a clear colour runs from thin at the left to all but black at the right. The colour in the bottle is between them.
+    - id: thirdgen-clear-panel
+      type: item-image
+      set: Standard (3rd Gen)
+      onlyCodes: [AK11213, AK11214, AK11215, AK11216, AK11217, AK11218]
+      region: { x0: 0.50, y0: 0.34, x1: 0.57, y1: 0.70 }
+    # AK11260 to AK11262 are effects, splashed over the panel.
     - id: thirdgen-bottle-bg
       type: item-image
       set: Standard (3rd Gen)
-      # 2026/03 product shots: the studio background panel IS the paint colour.
-      # Calibration 2026-07-24 vs 40 coloured Standard paints: median dRGB 22.8, 78% within
-      # 40; all outliers are yellows (photo bg desaturates yellow, hue preserved). Fills only
-      # AK11260-62 (translucent effect fluids, splatter-art photos -> medium confidence;
-      # like Vallejo Water-FX these arguably need no flat hex -- override if the review says
-      # so; the entry also keeps the ongoing calibration stats either way).
-      region: { x0: 0.04, y0: 0.34, x1: 0.30, y1: 0.70 }
+      region: &panel { x0: 0.04, y0: 0.34, x1: 0.30, y1: 0.70 }
+    - { id: thirdgen-intense-panel, type: item-image, set: Intense (3rd Gen), region: *panel }
+    - { id: thirdgen-pastel-panel, type: item-image, set: Pastel (3rd Gen), rejectBackdrop: false, region: *panel }
+    # Light and shadow run across the panel of a metal, all of them drawn alike.
+    # The middle of these lies in shadow: brass, bronze and copper have the colour of other makers' in the lit corner.
+    - { id: thirdgen-metallic-corner, type: item-image, set: Metallic (3rd Gen), onlyCodes: [AK11191, AK11193, AK11194, AK11195, AK11196, AK11197], maxSpread: 255, region: { x0: 0.02, y0: 0.64, x1: 0.14, y1: 0.78 } }
+    - { id: thirdgen-metallic-panel, type: item-image, set: Metallic (3rd Gen), rejectBackdrop: false, maxSpread: 255, region: { x0: 0.04, y0: 0.30, x1: 0.56, y1: 0.76 } }
+    - { id: thirdgen-afv-panel, type: item-image, set: AFV (3rd Gen), onlyCodes: [AK11320, AK11352, AK11365, AK11369, AK11382, AK11385], region: *panel }
+    - { id: thirdgen-air-panel, type: item-image, set: Air (3rd Gen), onlyCodes: [AK11898], maxSpread: 255, region: { x0: 0.04, y0: 0.30, x1: 0.56, y1: 0.76 } }
+    # The disc at the upper left.
+    - { id: rust-deposits-disc, type: item-image, set: Weathering Effects, onlyCodes: [AK4111], region: { x0: 0.2, y0: 0.2, x1: 0.34, y1: 0.31 } }
     - id: briefcase-235
       type: grid-image
       url: https://ak-interactive.com/wp-content/uploads/2020/12/BRIEFCASE_235COLORS-CHART.jpg
@@ -135,6 +153,13 @@ ak-interactive:
       pages: [57]
       set: Abteilung 502 Oils
       sample: { dx: 8, dy: -33, width: 20, height: 19 }
+    # The oils that AK has withdrawn, in its table from the old numbers to the new ones.
+    - id: oils-withdrawn
+      url: https://ak-masters.com/app/pdf/Conversion_chart_ABT502OIL.pdf
+      codePattern: 'ABT(080|090|150|180|2(00|05|10|20|25|30|45|60)|5(00|20|25))'
+      pages: [0]
+      sample: { dx: 33, dy: 1, width: 20, height: 7 }
+    - { id: colour-list, type: stated, source: ak-catalogue }
     - id: dense-acrylics-catalogue-2026
       url: https://ak-masters.com/app/pdf/AK_Catalogue2026.pdf
       # A painted stroke under each label, with the name printed across its middle.
@@ -780,6 +805,8 @@ army-painter:
   charts:
     # The hexagons of the terrain kits and of the BattleTech boxes, measured once and written into the list.
     - { id: colour-list, type: stated, source: mfr-armypainter }
+    # The label is in the colour of the paint. The list has that of Archangel Red for it.
+    - { id: orange-magma-label, type: item-image, set: Warpaints Air, onlyCodes: [AW4106P], region: { x0: 0.44, y0: 0.6, x1: 0.54, y1: 0.63 } }
     # The picture of the Mega Set shows each marker as a cube with its name. The top face is read, above the name.
     # The faces of the metallics run from dark to light, and the left one is read as that run, under the name.
     - id: speedpaint-marker-cubes-of-eight
@@ -917,6 +944,7 @@ army-painter:
       type: same-colour
       colours:
         Tundra Effects|GameMaster Paint Set: Fairy Dust|Warpaints Air
+        Skeleton Bone|D&D Nolzur's Marvelous Pigments: Skeleton Bone|Warpaints
         Fairy Dust|Metallic Colours Paint Set: Fairy Dust|Warpaints Air
 colour-forge:
   charts:
@@ -937,6 +965,8 @@ colour-forge:
 two-thin-coats:
   rps: 0.5
   charts:
+    # The maker's disc of a wash is pale in the middle. It is read across, above the name.
+    - { id: wash-discs, type: item-image, set: Acrylic, onlyCodes: ['10176', '10178'], maxSpread: 255, region: { x0: 0.12, y0: 0.35, x1: 0.88, y1: 0.55 } }
     - id: dark-arts-2025
       type: grid-image
       # 1100x1000 PNG: 6 x 5 round swatches, each with a name below it and a skull over its top. No
@@ -1103,6 +1133,9 @@ vallejo:
       urlPrefix: https://eadn-wc03-13179282.nxedge.io/wp-content/uploads/2021/10/
       rejectBackdrop: false
       region: { x0: 0.15, y0: 0.38, x1: 0.35, y1: 0.50 }
+    # The corner of a candy colour runs from thin at the top to full at the foot. The list has them as thin as at the top, and the
+    # bottles are full.
+    - { id: candy-corner, type: item-image, set: Premium Airbrush Color, onlyCodes: ['62.071', '62.072', '62.073', '62.074', '62.075', '62.076', '62.077', '62.078', '62.079'], region: { x0: 0.0, y0: 0.8, x1: 0.08, y1: 0.95 } }
     # The boxes of The Shifters. Each chip is drawn from the one hue to the other, with a pale glow in its middle, so it is read along
     # its lower edge, where the glow is weakest.
     - id: catalogue-2026-shifters
@@ -1187,6 +1220,17 @@ vallejo:
     - { id: corner-game-air, type: item-image, set: Game Air, onlyCodes: ['76.028'], region: { x0: 0.03, y0: 0.22, x1: 0.2, y1: 0.42 } }
     - { id: corner-artist, type: item-image, set: Artist Acrylic, onlyCodes: ['17.427'], region: { x0: 0.03, y0: 0.22, x1: 0.2, y1: 0.42 } }
     - { id: corner-textile, type: item-image, set: Textile Color, onlyCodes: ['40.074', '40.570'], rejectBackdrop: false, region: { x0: 0.03, y0: 0.22, x1: 0.2, y1: 0.42 } }
+    # Vallejo's own colour of a paint that shops have left, and the painted disc beside the bottles of others.
+    - { id: field-71403, type: item-image, onlyCodes: ['71.403'], rejectBackdrop: false, urlTemplate: 'https://www.super-hobby.com/zdjecia/8/6/4/39902_rd.jpg', region: { x0: 0.2, y0: 0.2, x1: 0.8, y1: 0.8 } }
+    - id: shop-discs
+      type: item-image
+      set: Model Air
+      onlyCodes: ['71.240', '71.241', '71.243']
+      urlTemplate: 'https://www.airbrush-shop.cz/fotky20170/fotos/{name}'
+      spellings: { Sulfur Yellow: 20170_2926__vyr_2924_71240.jpg, Mint Green: 20170_2927__vyr_2925_71241.jpg, Ivory: _vyr_2924_71243.jpg }
+      region: { x0: 0.15, y0: 0.53, x1: 0.32, y1: 0.63 }
+    # Of what is in no shop any more, the colours that people state.
+    - { id: colour-list, type: stated, source: vallejo-catalogue }
     # A gesso is a primer in plain black or white.
     - id: same-colour
       type: same-colour
@@ -1354,6 +1398,7 @@ humbrol:
     - id: same-colour
       type: same-colour
       colours:
+        Hemp|Humbrol Acrylics (Pot) - Satin: Hemp|Humbrol Enamels - Satin
         Black|Humbrol Enamel Washes: Black|Humbrol Acrylics - Matt
         White|Humbrol Enamel Washes: White|Humbrol Acrylics - Matt
         Blue Grey|Humbrol Enamel Washes: Blue Grey|Humbrol Acrylics - Matt
@@ -1393,6 +1438,12 @@ tamiya:
       set: Acrylics Mini Flat
       rejectBackdrop: false
       region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
+    - id: tile-acrylic-mini-gloss
+      type: item-image
+      set: Acrylics Mini Gloss
+      urlPrefix: https://d7z22c0gz59ng.cloudfront.net/
+      rejectBackdrop: false
+      region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
     - id: tile-enamel-flat
       type: item-image
       set: Enamels Flat
@@ -1422,6 +1473,8 @@ tamiya:
       skipCodes: [PS-46, PS-47, PS-53]
       region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 }
     - { id: tile-marker, type: item-image, set: Paint Markers, rejectBackdrop: false, region: { x0: 0.22, y0: 0.72, x1: 0.42, y1: 0.82 } }
+    # The same hexagon beside a can made for a shop.
+    - { id: tile-69944, type: item-image, set: Polycarbonate Spray, onlyCodes: ['69944'], region: { x0: 0.6, y0: 0.33, x1: 0.72, y1: 0.42 } }
     # The lid is in the colour of the paint. The strip of glass under it is too narrow and too dark.
     - { id: photo-decoration, type: item-image, set: Decoration Color, rejectBackdrop: false, region: { x0: 0.4, y0: 0.2, x1: 0.6, y1: 0.35 } }
     # Glass between lid and label.
@@ -1486,6 +1539,10 @@ turbo-dork:
 green-stuff-world:
   rps: 0.5
   charts:
+  # Tiles that run from light to dark. A candy ink's and a wash's are read over the whole tile, an ink's at the end where it is solid.
+  - {id: tile-candy-inks, type: item-image, set: Candy Ink Metallic, maxSpread: 255, region: &tile {x0: 0.46, y0: 0.3, x1: 0.84, y1: 0.48}}
+  - {id: tile-washes, type: item-image, set: Wash Ink, maxSpread: 255, region: *tile}
+  - {id: tile-intensity-inks, type: item-image, set: Intensity Ink, region: {x0: 0.78, y0: 0.3, x1: 0.83, y1: 0.48}}
   - id: chip-dry-brush
     type: item-image
     set: Dry Brush
@@ -1923,6 +1980,9 @@ scale75:
   # The box that holds all 25 draws their bottles in the order of the numbers, five in a row; this one is in the middle.
   - { id: vault-bottle, type: item-image, set: Mystic Colors, onlyCodes: [SMC-13], isEstimate: true, rejectBackdrop: false,
       urlTemplate: 'https://scale75.com/cdn/shop/files/6284.jpg?v=1754469386', region: { x0: 0.465, y0: 0.427, x1: 0.482, y1: 0.436 } }
+  # Primers that Scale75 has taken from its shop, whose colour people state.
+  - { id: colour-list, type: stated, source: scale75-boxes }
+  - { id: same-colour, type: same-colour, colours: { SSPS-001: PR-001, Primer Spray Grey|Spray Primers: PR-003 } }
 mr-hobby:
   # The maker's own colour lists, the same two data/paints/lists/mr-hobby.yaml is read from.
   # The download links given there redirect to these files.
@@ -2187,14 +2247,20 @@ mr-hobby:
       isEstimate: true
       urlPrefix: https://mrhobby-europe.com/
       rejectBackdrop: false
-      onlyCodes: [HLP03, HLP04, HLP05, HLP06, HLP07, GGX3, GGX4, GGX5, GGX6, SVC06, SVC07, SVC08, AVC02, AVC03, AVC04, SM210, SM211, SM212, CM101, CM102, CM103, CKA01, GX121, GX122, B525]
+      onlyCodes: [HTN01, HTN02, HTN03, HTN04, HLP01, HLP02, HLP08, HLP09, AVC06, HLP03, HLP04, HLP05, HLP06, HLP07, GGX3, GGX4, GGX5, GGX6, SVC06, SVC07, SVC08, AVC02, AVC03, AVC04, SM210, SM211, SM212, CM101, CM102, CM103, CKA01, GX121, GX122, B525]
       regions:
         - { x0: 0.42, y0: 0.14, x1: 0.58, y1: 0.2 }
+    # Withdrawn paints whose colour people state.
+    - { id: colour-list, type: stated, source: mr-hobby-colour-list }
     # The cans hold what the jars of the same name do, and the water-based surfacers have the greys of the others: their caps are
     # dark whatever they hold.
     - id: same-colour
       type: same-colour
       colours:
+        # The first Super Metallic by the second.
+        SM01: SM201
+        SM05: SM205
+        SM06: SM206
         B505: SF284
         B519: SF284
         B506: SF285
@@ -2452,6 +2518,9 @@ citadel-colour:
         Technical: [Base, Layer]
         Tone Pro: [Base, Layer]
       gate: { median: 2.5, p90: 5.0, minN: 10 }
+    # Paints of before 2012 of which GW shows no tile, with the colours that people state.
+    - { id: colour-list, type: stated, source: gw-former-shops }
+    - { id: same-colour, type: same-colour, colours: { Runelord Brass|Layer: Runelord Brass|Base } }
 warhammer-colour:
   rps: 0.5
   charts:
@@ -3971,12 +4040,23 @@ ultracryl:
       rejectBackdrop: false
       region: { x0: 0.21, y0: 0.595, x1: 0.29, y1: 0.635 }
 ammo-mig:
-  # The chart data/paints/lists/ammo-mig.yaml is read from. In each row the fourth column is painted in the
-  # colour of the ATOM paint, a little lighter at the upper left. The numbers printed over it cover less than half,
-  # so the middle colour is that of the paint: measured beside the print it differs by 3 at most. The cells of the
-  # whites (20000, 20001, 20177) are bare paper and give no colour.
   rps: 0.5
   charts:
+    # In the pictures of AMMO's own shop a disc has the colour of the paint. For ATOM it is nearer to the standards that the paints
+    # are named after than the printed chart.
+    - {id: shop-atom, type: item-image, set: ATOM, rejectBackdrop: false, region: &disc {x0: 0.155, y0: 0.457, x1: 0.395, y1: 0.697}}
+    # The discs of the primers are nearer to their tanks and cans than what is printed in the catalogue. TTH102 and TTH106 have none.
+    - {id: shop-titans-discs, type: item-image, set: Titans Hobby, onlyCodes: [TTH100, TTH101, TTH103, TTH104, TTH105, TTH107, TTH108, TTH111, TTH112, TTH113, TTH115, TTH116, TTH118, TTH119, TTH120], rejectBackdrop: false, region: {x0: 0.815, y0: 0.552, x1: 0.831, y1: 0.578}}
+    - {id: shop-streakingbrushers, type: item-image, set: Streakingbrushers, region: {x0: 0.78, y0: 0.76, x1: 0.88, y1: 0.87}}
+    - {id: shop-one-shot-primers, type: item-image, set: Primers, onlyCodes: [AMIG2022, AMIG2023, AMIG2024, AMIG2026, AMIG2027, AMIG2028], rejectBackdrop: false, region: *disc}
+    - {id: shop-rail-center-primers, type: item-image, set: Rail Center - Primers, skipCodes: [R-0455], urlTemplate: 'https://www.bnamodelworld.com/image/cache2/1000x1000_contain/catalog/amig/AMMO.{code}.jpg', rejectBackdrop: false, region: {x0: 0.2, y0: 0.5, x1: 0.36, y1: 0.66}}
+    - {id: shop-acrylics-disc, type: item-image, set: Acrylics, onlyCodes: [AMIG0077], region: *disc}
+    - {id: shop-aotake, type: item-image, set: Acrylics, onlyCodes: [AMIG0268], urlTemplate: 'https://image.nobleknight.com/a/jpg1500/ammamig0268.jpg', maxSpread: 255, region: {x0: 0.26, y0: 0.58, x1: 0.42, y1: 0.68}}
+    - {id: shop-bright-silver, type: item-image, set: Ionic Real Heavy Metal, onlyCodes: [IONIC-0840], rejectBackdrop: false, maxSpread: 100, region: *disc}
+    # The chart data/paints/lists/ammo-mig.yaml is read from. In each row the fourth column is painted in the
+    # colour of the ATOM paint, a little lighter at the upper left. The numbers printed over it cover less than half,
+    # so the middle colour is that of the paint: measured beside the print it differs by 3 at most. The cells of the
+    # whites (20000, 20001, 20177) are bare paper and give no colour.
     - id: atom-conversion-chart
       url: https://www.promodelism.ro/wp-content/uploads/2024/10/ATOM-conversion-chart.pdf
       codePattern: 'ATOM-20[01][0-9]{2}'
@@ -4077,9 +4157,8 @@ ammo-mig:
       type: item-image
       setPrefix: Ionic Smart Colors
       rejectBackdrop: false
-      region: &disc {x0: 0.155, y0: 0.457, x1: 0.395, y1: 0.697}
+      region: *disc
     - {id: shop-ionic-metal, type: item-image, set: Ionic Real Heavy Metal, maxSpread: 100, region: *disc}
-    - {id: shop-atom, type: item-image, set: ATOM, rejectBackdrop: false, region: *disc}
     - {id: shop-figures, type: item-image, set: Acrylic Colors for Figures, rejectBackdrop: false, region: *disc}
     - {id: shop-rail-center, type: item-image, set: Rail Center, rejectBackdrop: false, region: *disc}
     # Older discs, a little further right, and ovals for the metals.
@@ -4298,7 +4377,6 @@ ammo-mig:
     - id: same-colour
       type: same-colour
       colours:
-        AMIG0268: ATOM-20175
         AMIG0411: AMIG3500
         AMIG0417: ATOM-20134
         AMIG0412: AMIG3507
@@ -4317,11 +4395,6 @@ ammo-mig:
         AMIG0407: AMIG0129
         AMIG0419: F-532
         AMIG0414: AMIG3510
-        R-0450: AMIG2022
-        R-0451: AMIG2023
-        R-0452: AMIG2024
-        R-0453: AMIG2026
-        R-0454: AMIG2027
         TTH122: AMIG0085
         TTH123: AMIG0278
         TTH124: AMIG0084
@@ -4333,7 +4406,6 @@ ammo-mig:
         R-2104: AMIG1258
         R-2201: AMIG0072
         R-2001: IONIC-1373
-        IONIC-0840: IONIC-0800
         AMIG0343: AMIG2306
         IONIC-0577: AMIG2306
     # The backs of the two boxes of 2-Easy Markers: two painted strokes for each marker, one for each end. The first is read,
@@ -4457,6 +4529,13 @@ reaper:
     - {id: squares-pro, type: item-image, urlPrefix: 'https://web.archive.org/', set: Pro Paints, rejectBackdrop: false,
        region: {x0: 0.03, y0: 0.04, x1: 0.13, y1: 0.12},
        skipCodes: ['8101', '8102', '8103', '8104', '8105', '8106', '8107', '8108', '8109', '8110', '8111', '8112', '8113', '8301']}
+    # Of a metal of the first line the left edge has every tone, from dark to light and back, so its middle one is taken. The
+    # later line is drawn from one corner to the other.
+    - {id: squares-pro-metals, type: item-image, urlPrefix: 'https://web.archive.org/', set: Pro Paints, rejectBackdrop: false, maxSpread: 255, region: {x0: 0.01, y0: 0.02, x1: 0.06, y1: 0.98},
+       onlyCodes: ['8101', '8102', '8103', '8104', '8105', '8106', '8107', '8108', '8109', '8110', '8111', '8112', '8113']}
+    - {id: squares-pro-white, type: item-image, onlyCodes: ['8301'], urlPrefix: 'https://web.archive.org/', set: Pro Paints, rejectBackdrop: false, region: {x0: 0.03, y0: 0.04, x1: 0.13, y1: 0.12}}
+    - {id: squares-2008-metals, type: item-image, urlPrefix: 'https://web.archive.org/', set: Pro Paints 2008, rejectBackdrop: false, maxSpread: 255, region: {x0: 0.03, y0: 0.08, x1: 0.09, y1: 0.92},
+       onlyCodes: ['19094', '19095', '19096', '19097', '19098', '19099', '19100', '19101', '19102', '19103', '19104']}
     - id: triads-2009-page-1
       type: grid-image
       url: &triads https://web.archive.org/web/20140309002033id_/http://www.reapermini.com:80/misc/MSP_swatches_all.pdf
@@ -4512,6 +4591,10 @@ reaper:
       type: same-colour
       colours:
         Mustard Yellow|Master Series Paints Core Colors: '29807'
+        # Reaper makes these again under a new number.
+        '9145': '9248'
+        '9182': '9247'
+        '9190': '9249'
     # Reaper's squares of the CAV colours, as a shop shows them.
     - id: cav-squares
       type: item-image
@@ -8348,10 +8431,89 @@ testors:
         '1795': {x: 344.6, y: 556.7}
         '1796': {x: 344.6, y: 578.7}
       sample: {x0: 0.3, y0: 0.3, x1: 0.7, y1: 0.7}
+    # Paints of Model Master of which the maker's charts show no colour, by people who own them.
+    - {id: colour-list, type: stated, source: testors-catalog-2025}
+    # The maker's own chart of 1996, for the web of that time. Its car colours are right in the main, half within 8 (CIEDE2000)
+    # of what people state, but its blues are too dark, so it stands after them. Left out: on it Racing Blue is pink, Graphite
+    # teal, Deep Pearlescent Purple blue and Copenhagen Blue all but black. Its military ones are of no use: Chrome Yellow is
+    # brown and RLM 72 violet.
+    - id: car-colours-1996
+      type: grid-image
+      url: https://inp.nsk.su/~bolkhov/sky_public_html/tmp/Testors/carcolor.jpg
+      grid: {cellWidth: 40, cellHeight: 30}
+      sample: {x0: 0.25, y0: 0.25, x1: 0.75, y1: 0.75}
+      places:
+        '2701': {x: 1, y: 1.0}
+        '2704': {x: 1, y: 121.4}
+        '2705': {x: 1, y: 161.6}
+        '2706': {x: 1, y: 201.8}
+        '2707': {x: 1, y: 241.9}
+        '2708': {x: 1, y: 282.1}
+        '2709': {x: 1, y: 322.2}
+        '2710': {x: 1, y: 362.3}
+        '2711': {x: 1, y: 402.5}
+        '2716': {x: 149.7, y: 81.3}
+        '2717': {x: 149.7, y: 121.4}
+        '2722': {x: 149.7, y: 322.2}
+        '2724': {x: 149.7, y: 402.5}
+        '2725': {x: 149.7, y: 442.6}
+        '2727': {x: 298.3, y: 41.1}
+        '2730': {x: 298.3, y: 161.6}
+        '2732': {x: 298.3, y: 241.9}
+        '2734': {x: 298.3, y: 322.2}
+        '2735': {x: 298.3, y: 362.4}
+        '2737': {x: 298.3, y: 442.6}
+        '2901': {x: 1, y: 1.0}
+        '2904': {x: 1, y: 121.4}
+        '2905': {x: 1, y: 161.6}
+        '2906': {x: 1, y: 201.8}
+        '2907': {x: 1, y: 241.9}
+        '2908': {x: 1, y: 282.1}
+        '2909': {x: 1, y: 322.2}
+        '2910': {x: 1, y: 362.3}
+        '2911': {x: 1, y: 402.5}
+        '2916': {x: 149.7, y: 81.3}
+        '2917': {x: 149.7, y: 121.4}
+        '2922': {x: 149.7, y: 322.2}
+        '2937': {x: 298.3, y: 442.6}
+        '2938': {x: 447, y: 1.0}
+        '2939': {x: 447, y: 41.1}
+        '2941': {x: 447, y: 121.4}
+        '2942': {x: 447, y: 161.6}
+        '2943': {x: 447, y: 201.8}
+        '2945': {x: 447, y: 282.1}
+        '2946': {x: 447, y: 322.2}
+        '2948': {x: 447, y: 402.5}
+        '2949': {x: 447, y: 442.6}
     # Pens, cans and primers whose name is that of a colour in another range.
     - id: same-colour
       type: same-colour
       colours:
+        # A can and an acrylic of Model Master have the colour of the bottle with the same end of its number.
+        '2902': '2702'
+        '2913': '2713'
+        '2914': '2714'
+        '2915': '2715'
+        '2918': '2718'
+        '2919': '2719'
+        '2920': '2720'
+        '2921': '2721'
+        '50135': '1735'
+        '50136': '1736'
+        '50180': '1780'
+        '50181': '1781'
+        '50185': '1785'
+        '50196': '1796'
+        '50313': '2713'
+        '50314': '2714'
+        '50315': '2715'
+        '50317': '2717'
+        '50318': '2718'
+        '50319': '2719'
+        '50323': '2723'
+        '50324': '2724'
+        '50327': '2727'
+        '50331': '2731'
         '1168': Flat White|Acrylic
         '1258': Flat White|Acrylic
         '215190': '292496A'

@@ -2,8 +2,8 @@
 # bottles, and the paints of the archive that neither has.
 #
 # Read by `warhub paints`. Each paint under `ranges` is added to the brand; `page` is its page on
-# Vallejo's former site, which printed no code. Colours are not here: they are sampled from the
-# catalogue (data/paints/swatch-sources.yaml).
+# Vallejo's former site, which printed no code. Colours are sampled from the
+# catalogue (data/paints/swatch-sources.yaml), and only those of paints that it has no more are here.
 vallejo:
   source: vallejo-catalogue
   lists:
@@ -17,6 +17,9 @@ vallejo:
     - title: 'WizKids: Prismatic Paints'
       url: https://wizkids.com/prismatic-paints/
       read: '2026-12-27'
+    - title: 'Scalemates, whose users enter the colours: withdrawn paints of Model Air'
+      url: https://www.scalemates.com/colors/vallejo-model-air--763
+      read: '2026-12-31'
   ranges:
     # Colour-shifting airbrush paints, p. 86. The catalogue has the three sets of six and no single
     # bottle. The names are the ones the shop prints on the sets' pages.
@@ -240,10 +243,10 @@ vallejo:
       paints:
         '71.240': {name: Sulfur Yellow, page: sulfur-yellow}
         '71.241': {name: Mint Green, page: mint-green}
-        '71.242': {name: Traffic Blue, page: traffic-blue}
+        '71.242': {name: Traffic Blue, page: traffic-blue, hex: '#005A8C', hexStatedBy: community}
         '71.243': {name: Ivory, page: ivory}
         '71.403': {name: Light Green, page: light-green}
-        '71.409': {name: Zashchitnyi Khaki, page: zashchitnyi-khaki}
+        '71.409': {name: Zashchitnyi Khaki, page: zashchitnyi-khaki, hex: '#625C46', hexStatedBy: community}
         '71.410': {name: AII Zashchitnyi Camouflage Green, page: aii-zashchitnyi-camouflage-green}
         '71.411': {name: A-19F Grass Green, page: a-19f-grass-green}
         '71.412': {name: VVS Grey Blue, page: vvs-grey-blue}
@@ -259,13 +262,13 @@ vallejo:
       volumeMl: 8
       container: dropper
       paints:
-        '71.223': {name: Green, page: green}
-        '71.225': {name: Light Green, page: light-green-2}
-        '71.230': {name: Light, page: light}
-        '71.231': {name: NATO Light, page: nato-light}
-        '71.252': {name: First Light, page: first-light-2}
-        '71.253': {name: First Light, page: first-light}
-        '71.254': {name: Bright, page: bright}
+        '71.223': {name: Green, page: green, hex: '#2C4326', hexStatedBy: community}
+        '71.225': {name: Light Green, page: light-green-2, hex: '#A3A371', hexStatedBy: community}
+        '71.230': {name: Light, page: light, hex: '#D9CB85', hexStatedBy: community}
+        '71.231': {name: NATO Light, page: nato-light, hex: '#256E50', hexStatedBy: community}
+        '71.252': {name: First Light, page: first-light-2, hex: '#506956', hexStatedBy: community}
+        '71.253': {name: First Light, page: first-light, hex: '#66443B', hexStatedBy: community}
+        '71.254': {name: Bright, page: bright, hex: '#949900', hexStatedBy: community}
     # The 18 ml droppers of washes and effects sold in jars and larger bottles otherwise, pp. 19, 20, 33.
     # The number after the dot is the large bottle's, and so is the name.
     - set: Wash FX
@@ -408,7 +411,7 @@ vallejo:
       volumeMl: 17
       container: dropper
       paints:
-        '71.421': {name: Pinkish White}
+        '71.421': {name: Pinkish White, hex: '#C7CDC9', hexStatedBy: community}
   # New Game Air paint: the old one it took over from. Vallejo's Game Color chart (CC266,
   # old.acrylicosvallejo.com/wp-content/uploads/2024/02/CC266-Game_Color-NewIC.pdf) prints the old Game
   # Air's number beside each Game Color, 72.728 beside 72.028 Dark Green, under the name the colour has

@@ -35,6 +35,9 @@ testors:
   - title: 'testors.com, CreateFX: specialty texture-spray, 2014'
     url: https://web.archive.org/web/20141031172731id_/http://www.testors.com:80/product-catalog/testors-brands/createfx/specialty-paint/texture-spray
     read: '2026-12-28'
+  - title: 'Scalemates: the colours of Model Master and Testors, which its users enter'
+    url: https://www.scalemates.com/colors/model-master--650
+    read: '2026-12-31'
   ranges:
   - set: Enamel
     paints:
@@ -366,6 +369,7 @@ testors:
       '1398': {name: Thinner, type: Technical, volumeMl: 30}
       '1399': {name: Cleaner, type: Technical, volumeMl: 30}
   - set: Model Master Enamel
+    hexStatedBy: community
     status: discontinued
     paints:
       '1701': {name: Military Brown FS 30117, finish: Matte}
@@ -427,19 +431,19 @@ testors:
       '1795': {name: Gun Metal, metallic: true}
       '1796': {name: Jet Exhaust, metallic: true}
       '1789': {name: Airbrush Thinner, type: Technical}
-      '2001': {name: Skin Tone Tint Base Light, finish: Matte}
+      '2001': {name: Skin Tone Tint Base Light, finish: Matte, hex: '#E6BC7F'}
       '2002': {name: Skin Tone Tint Base Dark, finish: Matte}
-      '2003': {name: Skin Tone Warm Tint, finish: Matte}
-      '2004': {name: Skin Tone Shadow Tint, finish: Matte}
-      '2005': {name: Burnt Umber, finish: Matte}
-      '2006': {name: Raw Umber, finish: Matte}
+      '2003': {name: Skin Tone Warm Tint, finish: Matte, hex: '#CB644B'}
+      '2004': {name: Skin Tone Shadow Tint, finish: Matte, hex: '#7F6437'}
+      '2005': {name: Burnt Umber, finish: Matte, hex: '#7D5C4E'}
+      '2006': {name: Raw Umber, finish: Matte, hex: '#553D39'}
       '2007': {name: Burnt Sienna, finish: Matte}
-      '2008': {name: Raw Sienna, finish: Matte}
-      '2009': {name: British Crimson, finish: Matte}
-      '2010': {name: Piping Pink, finish: Matte}
+      '2008': {name: Raw Sienna, finish: Matte, hex: '#D68A59'}
+      '2009': {name: British Crimson, finish: Matte, hex: '#7C2A05'}
+      '2010': {name: Piping Pink, finish: Matte, hex: '#E9B5CB'}
       '2011': {name: Cadmium Yellow Light, finish: Matte}
-      '2012': {name: Cobalt Blue, finish: Matte}
-      '2013': {name: Napoleonic Violet, finish: Matte}
+      '2012': {name: Cobalt Blue, finish: Matte, hex: '#0087CC'}
+      '2013': {name: Napoleonic Violet, finish: Matte, hex: '#837DBB'}
       '2014': {name: German Uniform Feldgrau, finish: Matte}
       '2015': {name: Flat Clear, type: Varnish, finish: Matte}
       '2016': {name: Semi-Gloss Clear, type: Varnish, finish: Satin}
@@ -466,26 +470,26 @@ testors:
       '2039': {name: Canadian Voodoo Grey FS 16515, finish: Gloss}
       '2040': {name: Aircraft Interior Black FS 37031, finish: Matte}
       '2041': {name: Fluorescent Red-Orange FS 28913, finish: Satin}
-      '2048': {name: RAF Azure Blue ANA 609, finish: Matte}
-      '2049': {name: 'RAF Sky "Type S" ANA 610', finish: Matte}
+      '2048': {name: RAF Azure Blue ANA 609, finish: Matte, hex: '#7499B6'}
+      '2049': {name: 'RAF Sky "Type S" ANA 610', finish: Matte, hex: '#B3BBA3'}
       '2050': {name: Olive Drab ANA 613, finish: Matte}
-      '2051': {name: Faded Olive Drab, finish: Matte}
-      '2052': {name: RAF Middlestone ANA 615, finish: Matte}
-      '2053': {name: Sand ANA 616, finish: Matte}
-      '2054': {name: Dark Earth ANA 617, finish: Matte}
-      '2055': {name: Navy Blue Gray, finish: Matte}
-      '2056': {name: RAF Medium Slate Grey, finish: Matte}
-      '2057': {name: RAF Ocean Grey, finish: Matte}
-      '2058': {name: RAF Medium Sea Grey, finish: Matte}
-      '2059': {name: RAF Dark Sea Grey, finish: Matte}
-      '2060': {name: RAF Dark Green, finish: Matte}
+      '2051': {name: Faded Olive Drab, finish: Matte, hex: '#6E6F4F'}
+      '2052': {name: RAF Middlestone ANA 615, finish: Matte, hex: '#95803D'}
+      '2053': {name: Sand ANA 616, finish: Matte, hex: '#F2D3A4'}
+      '2054': {name: Dark Earth ANA 617, finish: Matte, hex: '#6D6C40'}
+      '2055': {name: Navy Blue Gray, finish: Matte, hex: '#728488'}
+      '2056': {name: RAF Medium Slate Grey, finish: Matte, hex: '#585E2E'}
+      '2057': {name: RAF Ocean Grey, finish: Matte, hex: '#52676A'}
+      '2058': {name: RAF Medium Sea Grey, finish: Matte, hex: '#BABEBD'}
+      '2059': {name: RAF Dark Sea Grey, finish: Matte, hex: '#4F5D66'}
+      '2060': {name: RAF Dark Green, finish: Matte, hex: '#6E6C45'}
       '2061': {name: RAF P.R.U. Blue, finish: Matte}
-      '2062': {name: RAF Interior Green, finish: Matte}
-      '2063': {name: RAF Trainer Yellow, finish: Gloss}
+      '2062': {name: RAF Interior Green, finish: Matte, hex: '#798F61'}
+      '2063': {name: RAF Trainer Yellow, finish: Gloss, hex: '#EAB540'}
       '2071': {name: RLM 02 Grau, finish: Satin}
       '2072': {name: RLM 04 Gelb, finish: Satin}
       '2073': {name: RLM 23 Rot, finish: Satin}
-      '2074': {name: RLM 24 Dunkelblau, finish: Satin}
+      '2074': {name: RLM 24 Dunkelblau, finish: Satin, hex: '#0D375D'}
       '2075': {name: RLM 61 Dunkelbraun, finish: Satin}
       '2076': {name: RLM 62 Grun, finish: Satin}
       '2077': {name: RLM 63 Lichtgrau, finish: Satin}
@@ -503,54 +507,54 @@ testors:
       '2089': {name: RLM 80 Olivgrun, finish: Satin}
       '2090': {name: RLM 81 Braunviolett, finish: Satin}
       '2091': {name: RLM 82 Dunkelgrun, finish: Satin}
-      '2092': {name: RLM 83 Lichtgrun, finish: Satin}
+      '2092': {name: RLM 83 Lichtgrun, finish: Satin, hex: '#63713C'}
       '2094': {name: 'Schwarzgrau ''39-''43 RAL 7021', finish: Matte}
-      '2095': {name: Panzer Dunkelgelb 1943, finish: Matte}
+      '2095': {name: Panzer Dunkelgelb 1943, finish: Matte, hex: '#A9994C'}
       '2096': {name: Schokoladenbraun 1943 RAL 8017, finish: Matte}
-      '2097': {name: Panzer Olivgrun 1943, finish: Matte}
+      '2097': {name: Panzer Olivgrun 1943, finish: Matte, hex: '#476241'}
       '2098': {name: Afrika Khakibraun 1941 RAL 7008, finish: Matte}
       '2099': {name: Afrika Grunbraun 1941 RAL 8000, finish: Matte}
       '2100': {name: Signalbraun RAL 8002, finish: Matte}
       '2101': {name: Anthracitgrau RAL 7016, finish: Matte}
       '2102': {name: Afrika Braun 1942 RAL 8020, finish: Matte}
       '2103': {name: Afrika Dunkelgrau 1942 RAL 7027, finish: Matte}
-      '2104': {name: Panzer Interior Buff, finish: Satin}
-      '2105': {name: French Dark Blue Gray, finish: Matte}
-      '2106': {name: French Khaki, finish: Matte}
-      '2107': {name: French Chestnut}
-      '2108': {name: French Earth Brown}
-      '2109': {name: French Light Blue Gray}
+      '2104': {name: Panzer Interior Buff, finish: Satin, hex: '#F7E0B6'}
+      '2105': {name: French Dark Blue Gray, finish: Matte, hex: '#99A099'}
+      '2106': {name: French Khaki, finish: Matte, hex: '#706C3D'}
+      '2107': {name: French Chestnut, hex: '#4D423E'}
+      '2108': {name: French Earth Brown, hex: '#8D6A4A'}
+      '2109': {name: French Light Blue Gray, hex: '#71918C'}
       '2110': {name: Italian Sand, finish: Matte}
-      '2111': {name: Italian Dark Brown, finish: Matte}
+      '2111': {name: Italian Dark Brown, finish: Matte, hex: '#594D3D'}
       '2112': {name: Italian Olive Green, finish: Matte}
       '2113': {name: Italian Blue Gray, finish: Matte}
-      '2114': {name: Imperial Japanese Army Green, finish: Matte}
-      '2115': {name: Imperial Japanese Army Light Gray, finish: Matte}
-      '2116': {name: Imperial Japanese Navy Green, finish: Matte}
-      '2117': {name: Imperial Japanese Navy Sky Gray, finish: Gloss}
+      '2114': {name: Imperial Japanese Army Green, finish: Matte, hex: '#787C63'}
+      '2115': {name: Imperial Japanese Army Light Gray, finish: Matte, hex: '#C1CDC3'}
+      '2116': {name: Imperial Japanese Navy Green, finish: Matte, hex: '#0C3C26'}
+      '2117': {name: Imperial Japanese Navy Sky Gray, finish: Gloss, hex: '#ACB1AA'}
       '2118': {name: Imperial Japanese Deep Yellow, finish: Matte}
-      '2119': {name: Interior Metallic Blue, metallic: true}
-      '2120': {name: Russian Topside Gray, finish: Matte}
+      '2119': {name: Interior Metallic Blue, metallic: true, hex: '#649494'}
+      '2120': {name: Russian Topside Gray, finish: Matte, hex: '#BABBB3'}
       '2121': {name: Russian Underside Gray, finish: Matte}
-      '2122': {name: Russian Topside Green, finish: Matte}
-      '2123': {name: Russian Underside Blue, finish: Matte}
-      '2124': {name: Russian Earth Brown, finish: Matte}
-      '2125': {name: Russian Earth Gray, finish: Matte}
-      '2126': {name: Russian Topside Blue, finish: Matte}
+      '2122': {name: Russian Topside Green, finish: Matte, hex: '#3B4B24'}
+      '2123': {name: Russian Underside Blue, finish: Matte, hex: '#889CA5'}
+      '2124': {name: Russian Earth Brown, finish: Matte, hex: '#625930'}
+      '2125': {name: Russian Earth Gray, finish: Matte, hex: '#505244'}
+      '2126': {name: Russian Topside Blue, finish: Matte, hex: '#95B8CC'}
       '2127': {name: Russian Marker Red, finish: Matte}
       '2128': {name: Russian Marker Yellow, finish: Matte}
-      '2129': {name: Russian Armor Green, finish: Satin}
-      '2130': {name: Flanker Pale Blue, finish: Satin}
-      '2131': {name: Flanker Medium Blue, finish: Satin}
-      '2132': {name: Flanker Blue/Gray, finish: Satin}
-      '2133': {name: Fulcrum Gray, finish: Satin}
-      '2134': {name: Fulcrum Gray/Green, finish: Satin}
-      '2135': {name: Interior Blue/Green, finish: Satin}
-      '2136': {name: US Army/Marines Gulf Armor Sand, finish: Matte}
-      '2137': {name: British Gulf Armor Light Stone, finish: Matte}
+      '2129': {name: Russian Armor Green, finish: Satin, hex: '#405931'}
+      '2130': {name: Flanker Pale Blue, finish: Satin, hex: '#C0D8DA'}
+      '2131': {name: Flanker Medium Blue, finish: Satin, hex: '#92C4DB'}
+      '2132': {name: Flanker Blue/Gray, finish: Satin, hex: '#627E8A'}
+      '2133': {name: Fulcrum Gray, finish: Satin, hex: '#CBC7BC'}
+      '2134': {name: Fulcrum Gray/Green, finish: Satin, hex: '#B1C5C3'}
+      '2135': {name: Interior Blue/Green, finish: Satin, hex: '#5A998E'}
+      '2136': {name: US Army/Marines Gulf Armor Sand, finish: Matte, hex: '#C0A66D'}
+      '2137': {name: British Gulf Armor Light Stone, finish: Matte, hex: '#C7A25E'}
       '2138': {name: Israeli Armor Sand/Gray, finish: Matte}
       '2142': {name: Flat White FS 37925, finish: Matte}
-      '2143': {name: RLM 21 White, finish: Satin}
+      '2143': {name: RLM 21 White, finish: Satin, hex: '#FFFFFF'}
       '2144': {name: Gloss White FS 17925, finish: Gloss}
   - set: Model Master Enamel Spray
     status: discontinued
@@ -581,10 +585,11 @@ testors:
       '1993': {name: SAC Bomber Green FS 34159, finish: Matte}
       '1994': {name: Aggressor Gray FS 36251, finish: Matte}
   - set: Model Master Automotive Enamel
+    hexStatedBy: community
     status: discontinued
     paints:
       '2701': {name: Silver Blue Metallic, metallic: true}
-      '2702': {name: Arctic Blue Metallic, metallic: true}
+      '2702': {name: Arctic Blue Metallic, metallic: true, hex: '#447AA0'}
       '2703': {name: Copenhagen Blue Metallic, metallic: true}
       '2704': {name: Kiln Red Metallic, metallic: true}
       '2705': {name: Burgundy Red Metallic, metallic: true}
@@ -595,27 +600,27 @@ testors:
       '2710': {name: Sand Beige, finish: Gloss}
       '2711': {name: Anthracite Gray Metallic, metallic: true}
       '2712': {name: Graphite Metallic, metallic: true}
-      '2713': {name: Black Metallic, metallic: true}
-      '2714': {name: German Silver Metallic, metallic: true}
-      '2715': {name: French Blue, finish: Gloss}
+      '2713': {name: Black Metallic, metallic: true, hex: '#1D1815'}
+      '2714': {name: German Silver Metallic, metallic: true, hex: '#D4D5D0'}
+      '2715': {name: French Blue, finish: Gloss, hex: '#0167A5'}
       '2716': {name: British Green Metallic, metallic: true}
       '2717': {name: Bright Yellow, finish: Gloss}
-      '2718': {name: Guards Red, finish: Gloss}
-      '2719': {name: Italian Red, finish: Gloss}
-      '2720': {name: Classic White, finish: Gloss}
-      '2721': {name: Classic Black, finish: Gloss}
+      '2718': {name: Guards Red, finish: Gloss, hex: '#DA201B'}
+      '2719': {name: Italian Red, finish: Gloss, hex: '#E41B23'}
+      '2720': {name: Classic White, finish: Gloss, hex: '#FDFDFD'}
+      '2721': {name: Classic Black, finish: Gloss, hex: '#080808'}
       '2722': {name: Champagne Gold Metallic, metallic: true}
-      '2723': {name: Turn Signal Amber, finish: Gloss}
+      '2723': {name: Turn Signal Amber, finish: Gloss, hex: '#FDAF11'}
       '2724': {name: Stop Light Red, finish: Gloss}
       '2725': {name: Header Flat White, finish: Matte}
-      '2726': {name: Ford Engine Blue, finish: Gloss}
+      '2726': {name: Ford Engine Blue, finish: Gloss, hex: '#005C92'}
       '2727': {name: Ford/GM Engine Blue, finish: Gloss}
-      '2728': {name: Pontiac Engine Blue, finish: Gloss}
-      '2729': {name: Olds Engine Blue, finish: Gloss}
+      '2728': {name: Pontiac Engine Blue, finish: Gloss, hex: '#B5CBD9'}
+      '2729': {name: Olds Engine Blue, finish: Gloss, hex: '#0383B0'}
       '2730': {name: Chrysler Engine Blue, finish: Gloss}
-      '2731': {name: Chevrolet Engine Red, finish: Gloss}
+      '2731': {name: Chevrolet Engine Red, finish: Gloss, hex: '#FD0100'}
       '2732': {name: Chrysler Engine Red, finish: Gloss}
-      '2733': {name: Ford Engine Red, finish: Gloss}
+      '2733': {name: Ford Engine Red, finish: Gloss, hex: '#D33348'}
       '2734': {name: Silver Chrome Trim, metallic: true}
       '2735': {name: Black Chrome Trim, metallic: true}
       '2736': {name: Gloss Clear Top Coat, type: Varnish, finish: Gloss}
@@ -661,34 +666,37 @@ testors:
       '2949': {name: Transparent Black Window Tint, finish: Gloss}
   # Lacquers that are rubbed to a shine, but for those called non-buffing.
   - set: Model Master Metalizer
+    hexStatedBy: community
     status: discontinued
     paints:
-      '1401': {name: Aluminum Plate, metallic: true}
-      '1402': {name: Stainless Steel, metallic: true}
-      '1403': {name: Magnesium, metallic: true}
-      '1404': {name: Titanium, metallic: true}
-      '1405': {name: Gunmetal, metallic: true}
-      '1406': {name: Exhaust, metallic: true}
+      '1401': {name: Aluminum Plate, metallic: true, hex: '#E3E3E3'}
+      '1402': {name: Stainless Steel, metallic: true, hex: '#D4D3CC'}
+      '1403': {name: Magnesium, metallic: true, hex: '#ABACB0'}
+      '1404': {name: Titanium, metallic: true, hex: '#ADAEB2'}
+      '1405': {name: Gunmetal, metallic: true, hex: '#1C2029'}
+      '1406': {name: Exhaust, metallic: true, hex: '#B3B7B6'}
       '1409': {name: Metalizer Sealer, type: Varnish}
-      '1412': {name: Dark Anodonic Gray, metallic: true}
-      '1415': {name: Burnt Metal, metallic: true}
-      '1417': {name: Brass (Non-Buffing), metallic: true}
-      '1418': {name: Aluminum (Non-Buffing), metallic: true}
+      '1412': {name: Dark Anodonic Gray, metallic: true, hex: '#959597'}
+      '1415': {name: Burnt Metal, metallic: true, hex: '#645A58'}
+      '1417': {name: Brass (Non-Buffing), metallic: true, hex: '#B6A874'}
+      '1418': {name: Aluminum (Non-Buffing), metallic: true, hex: '#D9DADC'}
       '1419': {name: Metalizer Thinner, type: Technical}
-      '1420': {name: Steel (Non-Buffing), metallic: true}
-      '1423': {name: Gunmetal (Non-Buffing), metallic: true}
-      '1424': {name: Burnt Iron (Non-Buffing), metallic: true}
+      '1420': {name: Steel (Non-Buffing), metallic: true, hex: '#C0BBB8'}
+      '1423': {name: Gunmetal (Non-Buffing), metallic: true, hex: '#989A9D'}
+      '1424': {name: Burnt Iron (Non-Buffing), metallic: true, hex: '#A6A7AA'}
   - set: Model Master Metalizer Spray
+    hexStatedBy: community
     status: discontinued
     paints:
       '1451': {name: Aluminum Plate, metallic: true}
-      '1452': {name: Stainless Steel, metallic: true}
+      '1452': {name: Stainless Steel, metallic: true, hex: '#D4D3CC'}
       '1453': {name: Magnesium, metallic: true}
-      '1454': {name: Titanium, metallic: true}
-      '1455': {name: Gunmetal, metallic: true}
+      '1454': {name: Titanium, metallic: true, hex: '#BABBBF'}
+      '1455': {name: Gunmetal, metallic: true, hex: '#1C2029'}
       '1459': {name: Metalizer Sealer, type: Varnish}
   # The acrylics of 1997, before Acryl.
   - set: Model Master Acrylic Enamel
+    hexStatedBy: community
     status: discontinued
     paints:
       '50101': {name: Military Brown FS 30117, finish: Matte}
@@ -713,7 +721,7 @@ testors:
       '50131': {name: Aircraft Gray FS 16473, finish: Gloss}
       '50132': {name: Light Gray FS 36495, finish: Matte}
       '50133': {name: Camouflage Gray FS 36622, finish: Matte}
-      '50134': {name: Green Zinc Chromate}
+      '50134': {name: Green Zinc Chromate, hex: '#699734'}
       '50135': {name: Wood}
       '50136': {name: Leather}
       '50137': {name: Primer, type: Primer}
@@ -742,7 +750,7 @@ testors:
       '50192': {name: SAC Bomber Tan FS 34201, finish: Matte}
       '50193': {name: SAC Bomber Green FS 34159, finish: Matte}
       '50194': {name: Aggressor Gray FS 36251, finish: Matte}
-      '50195': {name: Gun Metal, metallic: true}
+      '50195': {name: Gun Metal, metallic: true, hex: '#20242D'}
       '50196': {name: Jet Exhaust, metallic: true}
       '50313': {name: Black Metallic, metallic: true}
       '50314': {name: German Silver Metallic, metallic: true}
@@ -765,24 +773,26 @@ testors:
       '286132': {name: Black, finish: Gloss}
       '286133': {name: White, finish: Gloss}
   - set: Model Master Acrylic Railroad Color
+    hexStatedBy: community
     statedBy: shop
     url: https://walthers.com/pages/archive
     status: discontinued
     paints:
       '4873': {name: Reefer White, finish: Matte}
       '4874': {name: Aged White, finish: Matte}
-      '4876': {name: Concrete, finish: Matte}
+      '4876': {name: Concrete, finish: Matte, hex: '#ADB095'}
       '4877': {name: Earth, finish: Matte}
       '4879': {name: Reefer Yellow, finish: Matte}
       '4880': {name: Caboose Red, finish: Matte}
-      '4881': {name: Boxcar Red, finish: Matte}
-      '4882': {name: Oxide Red, finish: Matte}
-      '4883': {name: Signal Green, finish: Matte}
-      '4885': {name: Railroad Tie Brown, finish: Matte}
+      '4881': {name: Boxcar Red, finish: Matte, hex: '#784240'}
+      '4882': {name: Oxide Red, finish: Matte, hex: '#52180D'}
+      '4883': {name: Signal Green, finish: Matte, hex: '#697E6D'}
+      '4885': {name: Railroad Tie Brown, finish: Matte, hex: '#4B4138'}
       '4886': {name: Reefer Gray, finish: Matte}
-      '4887': {name: Grimy Black, finish: Matte}
-      '4888': {name: Engine Black, finish: Matte}
+      '4887': {name: Grimy Black, finish: Matte, hex: '#595D5E'}
+      '4888': {name: Engine Black, finish: Matte, hex: '#33383B'}
   - set: Colors by Boyd
+    hexStatedBy: community
     statedBy: shop
     url: https://walthers.com/pages/archive
     status: discontinued
@@ -808,6 +818,7 @@ testors:
       '52719': {name: White Primer, type: Primer}
       '52720': {name: High Gloss Clearcoat, type: Varnish, finish: Gloss}
   - set: Colors by Boyd Spray
+    hexStatedBy: community
     statedBy: shop
     url: https://walthers.com/pages/archive
     status: discontinued
@@ -1006,6 +1017,7 @@ testors:
     paints:
       '1839': {name: Inca Gold, metallic: true}
   - set: Model Master Enamel
+    hexStatedBy: community
     statedBy: shop
     url: https://walthers.com/pages/archive
     status: discontinued
@@ -1014,7 +1026,7 @@ testors:
       '2151': {name: Oily Steel, metallic: true}
       '2153': {name: US Navy Natural Haze Gray}
       '2156': {name: US Navy 5-H Haze Gray}
-      '2177': {name: Light Rust}
+      '2177': {name: Light Rust, hex: '#D99647'}
   - set: Model Master Acryl
     statedBy: shop
     url: https://walthers.com/pages/archive
@@ -1025,12 +1037,13 @@ testors:
       '4638': {name: Gloss Clear Coat, type: Varnish, finish: Gloss, volumeMl: 30}
       '4683': {name: Chrome Yellow FS 13538, finish: Gloss}
   - set: Model Master Automotive Lacquer Spray
+    hexStatedBy: community
     statedBy: shop
     url: https://walthers.com/pages/archive
     status: discontinued
     paints:
       '28101': {name: Citrus Yellow Metallic, metallic: true}
-      '28102': {name: Ford Phoenician Yellow}
+      '28102': {name: Ford Phoenician Yellow, hex: '#F2E8B9'}
       '28103': {name: Chevrolet Daytona Yellow}
       '28104': {name: Chrysler Yellow}
       '28105': {name: Ford Grabber Orange}
@@ -1048,8 +1061,8 @@ testors:
       '28117': {name: Dodge Sublime Green}
       '28118': {name: Dodge Green-Go}
       '28119': {name: Chevrolet Emerald Green Metallic, metallic: true}
-      '28120': {name: Chevrolet Fathom Green Metallic, metallic: true}
-      '28121': {name: Plymouth Plum Crazy Metallic, metallic: true}
+      '28120': {name: Chevrolet Fathom Green Metallic, metallic: true, hex: '#455D5F'}
+      '28121': {name: Plymouth Plum Crazy Metallic, metallic: true, hex: '#635578'}
       '28122': {name: Ford Ultraviolet Pearl, metallic: true}
       '28123': {name: Plymouth Prowler Purple Metallic, metallic: true}
       '28124': {name: Dodge Panther Pink}
@@ -1078,6 +1091,7 @@ testors:
       '196003': {name: Lusterless Flat Clear, type: Varnish, finish: Matte}
       '196109': {name: Gloss Clear, type: Varnish, finish: Gloss}
   - set: Aztek Acrylic
+    hexStatedBy: community
     statedBy: shop
     url: https://walthers.com/pages/archive
     status: discontinued
@@ -1098,7 +1112,7 @@ testors:
       '9460': {name: Fluorescent Violet}
       '9461': {name: Fluorescent Magenta}
       '9462': {name: Fluorescent Hot Pink}
-      '9463': {name: Fluorescent Orange}
+      '9463': {name: Fluorescent Orange, hex: '#FF7F00'}
       '9464': {name: Fluorescent Yellow}
       '9465': {name: Fluorescent Green}
       '9470': {name: Pearl White, metallic: true}

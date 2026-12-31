@@ -20,7 +20,7 @@ internal static partial class PictureColours
             .DistinctBy(LabelOf, StringComparer.Ordinal)
             .Where(paint => chart.OnlyCodes.Count == 0 || chart.OnlyCodes.Contains(LabelOf(paint), StringComparer.Ordinal))
             .Where(paint => paint.Colourless != true && AddressOf(paint, chart) is not null) // the picture of a clear coat shows what is behind it
-            .ToLookup(paint => paint.Details.WantsColour || (chart.ShowsSheen && brand.WantsSheen(paint)) || (chart.GradientStops is not null && paint.Details.Gradient is null) || chart.SkipCodes.Contains(LabelOf(paint), StringComparer.Ordinal));
+            .ToLookup(paint => brand.Wants(paint, chart) || (chart.ShowsSheen && brand.WantsSheen(paint)) || (chart.GradientStops is not null && paint.Details.Gradient is null) || chart.SkipCodes.Contains(LabelOf(paint), StringComparer.Ordinal));
         var readings = new List<Reading>();
         var distances = new List<double>();
         var filled = 0;
@@ -47,7 +47,7 @@ internal static partial class PictureColours
                 Gradient = Sheen.GradientOf(reading, paint, chart),
                 HasSheen = chart.ShowsSheen && Sheen.IsOn(paint) && reading.Stops.Count == 0 ? false : null,
             };
-            if (paint.Details.WantsColour)
+            if (brand.Wants(paint, chart))
             {
                 filled++;
                 brand.Add(PaintKey.Of(paint), entry);

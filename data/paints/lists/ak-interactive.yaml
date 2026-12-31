@@ -32,6 +32,12 @@ ak-interactive:
     - title: 'Liquid pigments, the shop of AK in 2022 and 2024 (in the archive)'
       url: https://web.archive.org/web/20240301/https://ak-interactive.com/product-category/paints/liquid-pigments/
       read: '2026-12-27'
+    - title: 'PaintStash, a list of hobbyists: fluorescent pigments'
+      url: https://paint-stash.com/paints/ak-interactive-enamel-liquid-pigment
+      read: '2026-12-31'
+    - title: 'Scalemates, whose users enter the colours: Engine Grease'
+      url: https://www.scalemates.com/colors/abteilung-502--664
+      read: '2026-12-31'
   ranges:
     # Page 56. AK prints no size; its fixer, in the same jar, is 35 ml, and so are the pigments in the shops.
     - set: Pigments
@@ -315,7 +321,7 @@ ak-interactive:
       volumeMl: 20
       container: tube
       paints:
-        ABT160: {name: Engine Grease}
+        ABT160: {name: Engine Grease, hex: '#3C2E2D', hexStatedBy: community}
     # The pigments of that shop that AK's own does not sell. Each has its number from its page in the archive of
     # 2017 and 2018. AK has not said that it withdrew them. The numbers with an F had no P then: ABTF611 is
     # ABTPF611 today.
@@ -423,14 +429,14 @@ ak-interactive:
         AK1212: {name: Green Oxide}
         AK1214: {name: Medium Earth}
         AK1215: {name: Desert Dust}
-        AK1236: {name: Green Fluor}
+        AK1236: {name: Green Fluor, hex: '#9BDD30', hexStatedBy: community}
         AK1237: {name: Yellow Fluor}
-        AK1238: {name: Light Orange Fluor}
-        AK1239: {name: Orange Fluor}
-        AK1240: {name: Red Fluor}
-        AK1241: {name: Pink Fluor}
-        AK1242: {name: Purple Fluor}
-        AK1243: {name: Blue Fluor}
+        AK1238: {name: Light Orange Fluor, hex: '#ECB92D', hexStatedBy: community}
+        AK1239: {name: Orange Fluor, hex: '#E0762C', hexStatedBy: community}
+        AK1240: {name: Red Fluor, hex: '#DB5030', hexStatedBy: community}
+        AK1241: {name: Pink Fluor, hex: '#DE5E92', hexStatedBy: community}
+        AK1242: {name: Purple Fluor, hex: '#9D2FB9', hexStatedBy: community}
+        AK1243: {name: Blue Fluor, hex: '#629BF1', hexStatedBy: community}
     - set: Liquid Pigments
       url: https://web.archive.org/web/20240301/https://ak-interactive.com/product-category/paints/liquid-pigments/
       status: suspected-discontinued

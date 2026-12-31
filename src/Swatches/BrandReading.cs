@@ -10,6 +10,7 @@ public sealed class BrandReading(string slug, DataFolder data, Downloads downloa
     private readonly Dictionary<string, SwatchEntry> found = new(StringComparer.Ordinal);
     private readonly OutputFiles files = new(data.Root);
     private readonly List<string> differences = [], unusable = [];
+    private readonly IReadOnlyList<string> beforeList = data.PaintMakers.GetValueOrDefault(slug)?.ChartsBeforeList ?? [];
 
     public string Slug => slug;
     public DataFolder Data => data;
@@ -71,6 +72,10 @@ public sealed class BrandReading(string slug, DataFolder data, Downloads downloa
         var key = PaintKey.Of(paint).ToString();
         if (found.GetValueOrDefault(key)?.Gradient is null) found[key] = (Committed.GetValueOrDefault(key) ?? entry with { Hex = null }) with { Gradient = entry.Gradient };
     }
+
+    /// <summary>The paint has no colour, or one of the list that this chart counts before. Of a chart that shows sheens, <see cref="AddSheen"/> decides that.</summary>
+    public bool Wants(Paint paint, ItemImage chart) =>
+        paint.Details.WantsColour || (paint.Details.HexBasis is null && !chart.ShowsSheen && beforeList.Contains(chart.Id, StringComparer.Ordinal));
 
     /// <summary>The picture of this metal or pearl may still have a sheen to give.</summary>
     public bool WantsSheen(Paint paint) =>
