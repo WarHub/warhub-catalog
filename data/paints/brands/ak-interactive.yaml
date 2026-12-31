@@ -847,6 +847,7 @@ paints:
     role: pigment
     firstSeen: '2026-12-23'
     productCode: ABTP023
+    ean: '8435568301856'
     url: https://ak-interactive.com/product/black-smoke-2/
     imageUrl: https://ak-interactive.com/wp-content/uploads/2017/04/ABTP023-1.jpg
     priceEur: 3.47
@@ -11798,7 +11799,7 @@ paints:
     role: texture
     firstSeen: '2026-12-23'
     productCode: AK8086
-    details: {set: Pastes & Textures, hex: '', container: jar, type: Technical, finish: Matte}
+    details: {set: Pastes & Textures, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Easy Cast Texture
     id: ak-interactive/easy-cast-texture
     status: current
@@ -11880,7 +11881,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: AK8088
     ean: '8435568300989'
-    details: {set: Pastes & Textures, hex: '', container: jar, type: Technical, finish: Matte}
+    details: {set: Pastes & Textures, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Splatter Effects Accumulated Dust
     id: ak-interactive/splatter-effects-accumulated-dust
     status: current
@@ -12121,7 +12122,7 @@ paints:
     firstSeen: '2026-12-23'
     productCode: AK8087
     ean: '8435568300972'
-    details: {set: Pastes & Textures, hex: '', container: jar, type: Technical, finish: Matte}
+    details: {set: Pastes & Textures, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Yellow Lichen
     id: ak-interactive/yellow-lichen
     status: current
@@ -19054,6 +19055,7 @@ paints:
     role: medium
     firstSeen: '2026-12-27'
     productCode: AK14214
+    ean: '8435568335097'
     details: {set: Wargame Wash, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
   - name: Violet Wash
     id: ak-interactive/violet-wash
@@ -19471,7 +19473,14 @@ paints:
     role: colour
     firstSeen: '2026-12-23'
     productCode: AK7022
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Technical, finish: Matte}
+    details:
+      set: Weathering Effects
+      hex: '#A49E8E'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Technical
+      finish: Matte
   - name: Dust Effects
     id: ak-interactive/dust-effects
     status: current
@@ -20055,7 +20064,15 @@ paints:
     role: colour
     firstSeen: '2026-12-23'
     productCode: AK7024
-    details: {set: Weathering Effects, hex: '', volumeMl: 35, container: jar, type: Wash, finish: Matte, opacity: transparent}
+    details:
+      set: Weathering Effects
+      hex: '#342B29'
+      hexBasis: estimate
+      volumeMl: 35
+      container: jar
+      type: Wash
+      finish: Matte
+      opacity: transparent
   - name: Rain Marks For Nato Tanks
     id: ak-interactive/rain-marks-for-nato-tanks
     status: current

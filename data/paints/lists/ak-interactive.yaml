@@ -210,8 +210,9 @@ ak-interactive:
     # Page 57: the jars of the rally boxes (AK4089, AK4090 and AK4091 there, AK8089 to AK8091 in the shops).
     - set: 'Pastes & Textures'
       soldSeparately: false
+      volumeMl: 35 # as BNA Model World, Mojehobby, Hobbysta and Agtom say of one each
       paints:
-        AK8085: {name: Stirred Earth Splatter Effects, volumeMl: 35} # as BNA Model World titles it; no page read says it of the next three
+        AK8085: {name: Stirred Earth Splatter Effects}
         AK8086: {name: Dirt Splatter Effects}
         AK8087: {name: Wet Ground Splatter Effects}
         AK8088: {name: Snow Texture}
