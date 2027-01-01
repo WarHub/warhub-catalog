@@ -1124,7 +1124,7 @@ products:
     faction: chaos-space-marines
     category: book
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, gameSystems: mapped}
     firstListed: '2024-05-06'
     url: https://radaddel.de/products/chaos-space-marines-codex-deutsch
@@ -1240,7 +1240,7 @@ products:
     firstListed: '2025-12-28'
     withdrawnDate: '2026-07-24'
     url: https://radaddel.de/products/orks-codex-deutsch
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/128573-orks-codex-deutsch-4030103013-1.webp?v=1784588595
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/orks-codex-10te-edition-deutsch-games-workshop-radaddel.webp?v=1798765343
     evidence: [mfr-gw-trade:04030103013, ret-radaddel:/orks-codex-deutsch, ret-radaddel:orks-codex-deutsch]
   - id: games-workshop/04030103014
     name: 'Codex: Orks (Deutsch)'
@@ -1254,7 +1254,7 @@ products:
     faction: orks
     category: book
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, gameSystems: mapped}
     firstListed: '2026-08-14'
     url: https://radaddel.de/products/orks-codex-deutsch-1
@@ -1307,7 +1307,7 @@ products:
     faction: tyranids
     category: book
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: mapped, gameSystems: mapped}
     firstListed: '2025-12-28'
     url: https://radaddel.de/products/tyranids-codex-deutsch
@@ -6859,7 +6859,7 @@ products:
     priceDate: '2026-07-23'
     evidence: [mfr-gw-trade:04100281054]
   - id: games-workshop/04100281063
-    name: Der Krieg Um die Reiche der Sterblichen
+    name: Der Krieg um die Reiche der Sterblichen (deutsch)
     productCode: '04100281063'
     ean: '9781804078891'
     eanConfidence: confirmed
@@ -6872,7 +6872,7 @@ products:
     firstListed: '2025-12-28'
     withdrawnDate: '2026-09-21'
     url: https://radaddel.de/products/der-krieg-um-die-reiche-der-sterblichen
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129316-der-krieg-um-die-reiche-der-sterblichen-4100281063-1.webp?v=1784582066
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/der-krieg-um-die-reiche-der-sterblichen-deutsch-games-workshop-radaddel.webp?v=1798765332
     evidence:
       - mfr-gw-trade:04100281063
       - ret-radaddel:/der-krieg-um-die-reiche-der-sterblichen
@@ -7845,12 +7845,15 @@ products:
   - id: games-workshop/04249999673
     name: White Dwarf 531 (Dec 26) (deutsch)
     productCode: '04249999673'
+    ean: '5011921264766'
+    eanConfidence: provisional
     variantOf: games-workshop/60249999673
     language: de
+    gameSystems: [kill-team]
     category: book
     status: current
     availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: not-applicable}
+    basis: {status: retailer, category: code, gameSystems: code}
     firstListed: '2026-12-05'
     url: https://radaddel.de/products/white-dwarf-531-dec-26-deutsch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/white-dwarf-531-dec-26-deutsch-games-workshop-radaddel.webp?v=1796433733

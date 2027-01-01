@@ -5076,14 +5076,17 @@ products:
     name: 'Infinity: Ariadna - Varangian Guard'
     productCode: '280784'
     ean: '8436607715177'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     gameSystems: [infinity]
     faction: ariadna
     category: miniatures
     status: current
+    availability: in_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
+    firstListed: '2026-11-15'
     url: https://www.gamenerdz.com/infinity-ariadna-varangian-guard
-    evidence: [ret-gamenerdz:/infinity-ariadna-varangian-guard]
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/varangian-guard-na2-corvus-belli-radaddel.webp?v=1798421033
+    evidence: [ret-gamenerdz:/infinity-ariadna-varangian-guard, ret-radaddel:varangian-guard]
   - id: corvus-belli/280785
     name: Yuan Yuan (DA CCW)
     productCode: '280785'
@@ -7173,7 +7176,7 @@ products:
     name: Vystrel Mobile Artillery Regiment
     productCode: '281140'
     ean: '8436607713449'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: Infinity
     gameSystems: [infinity]
     faction: ariadna
@@ -9125,7 +9128,7 @@ products:
     name: White Banner Expansion Pack Beta
     productCode: '281351'
     ean: '8436607713227'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: Infinity
     gameSystems: [infinity]
     faction: yu-jing
@@ -11082,7 +11085,7 @@ products:
     name: Vortex Spec-Ops
     productCode: '281554'
     ean: '8436607716204'
-    eanConfidence: provisional
+    eanConfidence: confirmed
     range: Infinity
     gameSystems: [infinity]
     faction: nomads
@@ -18475,16 +18478,6 @@ products:
     evidence:
       - legacy-catalog:corvus-belli/infinity/general/urban-fight-bases-round-55mm
       - mfr-corvus-belli:infinity:urban-fight-bases-round-55mm
-  - id: corvus-belli/varangian-guard
-    name: Varangian Guard
-    gameSystems: [infinity]
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: unknown, gameSystems: mapped}
-    firstListed: '2026-11-15'
-    url: https://radaddel.de/products/varangian-guard
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/varangian-guard-na2-corvus-belli-radaddel.webp?v=1798421033
-    evidence: [ret-radaddel:varangian-guard]
   - id: corvus-belli/vortex-spec-ops-bundle
     name: Vortex Spec-Ops Bundle
     sku: HYPER-NOMADS

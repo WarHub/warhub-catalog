@@ -3583,7 +3583,7 @@ products:
     role: medium
     volumeMl: 24
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: paint-barcode, role: paint-archive, gameSystems: not-applicable}
     url: https://www.sceneryworkshop.nl/en/contrast-medium-technical-paint-24ml-27-33.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171374/image.jpg
@@ -4836,7 +4836,7 @@ products:
     role: colour
     volumeMl: 18
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: paint-barcode, role: paint-archive, gameSystems: not-applicable}
     url: https://www.sceneryworkshop.nl/en/ork-flesh-contrast-paint-18ml-29-22.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171405/image.jpg
@@ -5016,9 +5016,9 @@ products:
     category: paint
     role: colour
     volumeMl: 18
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: paint-barcode, role: paint-archive, gameSystems: not-applicable}
+    status: suspected-discontinued
+    basis: {status: dropped, category: paint-barcode, role: paint-archive, gameSystems: not-applicable}
+    lastListed: '2026-12-29'
     url: https://www.sceneryworkshop.nl/en/shyish-purple-contrast-paint-18ml-29-15.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171391/image.jpg
     evidence: [ret-sceneryworkshop:128283925]
@@ -5401,20 +5401,6 @@ products:
     url: https://radaddel.de/products/the-lords-of-silence-hb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/the-lords-of-silence-hb-englisch-games-workshop-radaddel.webp?v=1795223520
     evidence: [ret-radaddel:the-lords-of-silence-hb-englisch, ret-tistaminis:the-lords-of-silence-hb-pre-order]
-  - id: games-workshop/the-scouring-wrath-of-terra-hb
-    name: 'The Scouring: Wrath of Terra (HB)'
-    sku: BL3374
-    ean: '9781836095576'
-    eanConfidence: provisional
-    settings: [warhammer-40k]
-    category: book
-    status: current
-    availability: out_of_stock
-    basis: {status: retailer, category: mapped, gameSystems: setting, settings: code}
-    firstListed: '2026-11-07'
-    url: https://tistaminis.com/products/the-scouring-wrath-of-terra-hb-pre-order
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_11_TR-BL337460040181512BlackLibraryWrathOfTerraENG.jpg?v=1794020376
-    evidence: [ret-tistaminis:the-scouring-wrath-of-terra-hb-pre-order]
   - id: games-workshop/the-test-of-faith-eshort
     name: The Test of Faith (eshort)
     category: book
@@ -5578,6 +5564,8 @@ products:
     evidence: [ret-sceneryworkshop:128283745]
   - id: games-workshop/war-in-rohan-english
     name: War in Rohan (English)
+    ean: '9781785819452'
+    eanConfidence: provisional
     language: en
     gameSystems: [middle-earth]
     category: book
@@ -5610,7 +5598,7 @@ products:
     category: miniatures
     packaging: set
     status: current
-    availability: in_stock
+    availability: out_of_stock
     basis: {status: retailer, category: code, gameSystems: mapped}
     firstListed: '2026-07-11'
     url: https://www.gamenerdz.com/warhammer-40-000-getting-started-with-orks
@@ -5626,7 +5614,7 @@ products:
     category: miniatures
     packaging: set
     status: current
-    availability: out_of_stock
+    availability: in_stock
     basis: {status: retailer, category: code, gameSystems: code}
     firstListed: '2026-07-11'
     url: https://www.gamenerdz.com/warhammer-40-000-getting-started-with-space-marines
@@ -5741,17 +5729,6 @@ products:
     url: https://www.gamenerdz.com/warhammer-40k-introductory-set-2026
     imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/sundaypreview-jul05-40k_02-introset-abinlya75k.jpg?v=1783729421
     evidence: [ret-gamenerdz:/warhammer-40k-introductory-set-2026, ret-tistaminis:warhammer-40000-introductory-set-1]
-  - id: games-workshop/warhammer-40k-kill-team-approved-ops-card-pack-2026
-    name: 'Warhammer 40K: Kill Team - Approved Ops Card Pack 2026'
-    sku: GWS102-07-01
-    ean: '5011921263912'
-    eanConfidence: provisional
-    gameSystems: [kill-team]
-    category: game-accessory
-    status: current
-    basis: {status: retailer, category: code, gameSystems: code}
-    url: https://www.gamenerdz.com/warhammer-40k-kill-team-approved-ops-card-pack-2026-preorder
-    evidence: [ret-gamenerdz:/warhammer-40k-kill-team-approved-ops-card-pack-2026-preorder]
   - id: games-workshop/warhammer-40k-orks-boyz-paints
     name: 'Warhammer 40K: Orks - Boyz + Paints'
     shortCode: 60-05
@@ -8293,21 +8270,11 @@ products:
     lastListed: '2026-07-14'
     url: https://www.radaddel.de/wh-underworlds-arena-mortis-deutsch
     evidence: [ret-radaddel:/wh-underworlds-arena-mortis-deutsch]
-  - id: games-workshop/whisperblade-hb
-    name: Whisperblade (HB)
-    sku: BL3360
-    ean: '9781804076491'
-    eanConfidence: provisional
-    category: book
-    status: current
-    availability: out_of_stock
-    basis: {status: retailer, category: mapped, gameSystems: unknown}
-    firstListed: '2026-10-31'
-    url: https://tistaminis.com/products/whisperblade-hb-pre-order
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_10_TR-BL3360-60040281100BlackLibraryWhisperbladeENG.jpg?v=1793415044
-    evidence: [ret-tistaminis:whisperblade-hb-pre-order]
   - id: games-workshop/whisperblade-hb-english
     name: Whisperblade (Hb) (English)
+    sku: BL3360
+    ean: '9781804076491'
+    eanConfidence: confirmed
     language: en
     category: book
     status: current
@@ -8316,7 +8283,7 @@ products:
     firstListed: '2026-10-31'
     url: https://radaddel.de/products/whisperblade-hb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/whisperblade-hb-englisch-games-workshop-radaddel.webp?v=1793409209
-    evidence: [ret-radaddel:whisperblade-hb-englisch]
+    evidence: [ret-radaddel:whisperblade-hb-englisch, ret-tistaminis:whisperblade-hb-pre-order]
   - id: games-workshop/white-dwarf-525-cities-of-sigmar
     name: White Dwarf 525 - Cities of Sigmar
     sku: WD525
@@ -8330,6 +8297,8 @@ products:
     evidence: [ret-tistaminis:white-dwarf-525]
   - id: games-workshop/white-dwarf-530-nov-26-deutsch
     name: White Dwarf 530 (Nov-26) (deutsch)
+    ean: '5011921264759'
+    eanConfidence: provisional
     variantOf: games-workshop/white-dwarf-530-nov-26-english
     language: de
     category: book
@@ -8343,6 +8312,8 @@ products:
   - id: games-workshop/white-dwarf-530-nov-26-english
     name: White Dwarf 530 (Nov-26) (English)
     sku: WD11-60-26
+    ean: '5011921263905'
+    eanConfidence: provisional
     language: en
     category: book
     status: current
@@ -8382,6 +8353,9 @@ products:
     evidence: [ret-sceneryworkshop:128283703]
   - id: games-workshop/wrath-of-terra-the-scouring-book-2-hb-english
     name: 'Wrath of Terra: The Scouring Book 2 (Hb) (English)'
+    sku: BL3374
+    ean: '9781836095576'
+    eanConfidence: confirmed
     language: en
     settings: [warhammer-40k]
     category: book
@@ -8391,7 +8365,7 @@ products:
     firstListed: '2026-11-07'
     url: https://radaddel.de/products/wrath-of-terra-the-scouring-book-2-hb-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/wrath-of-terra-the-scouring-book-2-hb-englisch-games-workshop-radaddel.webp?v=1794014031
-    evidence: [ret-radaddel:wrath-of-terra-the-scouring-book-2-hb-englisch]
+    evidence: [ret-radaddel:wrath-of-terra-the-scouring-book-2-hb-englisch, ret-tistaminis:the-scouring-wrath-of-terra-hb-pre-order]
   - id: games-workshop/wyldwood-contrast-paint-18ml
     name: Wyldwood - Contrast Paint - 18ml
     shortCode: 29-30

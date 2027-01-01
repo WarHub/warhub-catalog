@@ -1,19 +1,19 @@
 summary:
-  products: 52335
+  products: 52337
   undecided: 783
-  byBasis: {code: 17861, lexicon: 254, mapped: 28544, override: 102, paint-barcode: 586, stated: 4205, unknown: 783}
-  decidedThisRun: 47245
+  byBasis: {code: 17860, lexicon: 254, mapped: 28547, override: 102, paint-barcode: 586, stated: 4205, unknown: 783}
+  decidedThisRun: 47247
   gameSystemsByBasis:
     classified: 440
-    code: 7970
-    mapped: 7335
-    not-applicable: 16568
+    code: 7971
+    mapped: 7338
+    not-applicable: 16566
     override: 91
-    setting: 8043
-    stated: 9628
+    setting: 8042
+    stated: 9629
     unknown: 2260
-  settingsByBasis: {code: 4684, derived: 25457, mapped: 3278, not-applicable: 16642, override: 3, unknown: 2271}
-  rolesByBasis: {code: 1723, lexicon: 49, mapped: 4054, none: 41039, override: 58, paint-archive: 3641, stated: 400, unknown: 1371}
+  settingsByBasis: {code: 4683, derived: 25462, mapped: 3278, not-applicable: 16640, override: 3, unknown: 2271}
+  rolesByBasis: {code: 1723, lexicon: 49, mapped: 4054, none: 41041, override: 58, paint-archive: 3647, stated: 400, unknown: 1365}
 conflicts:
   - entity: ak-interactive/AK011
     type: paint-barcode-vs-taxonomy
@@ -438,6 +438,11 @@ unmapped:
   ret-asmodee:
     - {value: productType=Marvel Multiverse, wouldDecide: 2}
     - {value: vendor=CMON Global Limited, wouldDecide: 2}
+  ret-gamenerdz:
+    - {value: breadcrumbs=Home, wouldDecide: 1}
+    - {value: breadcrumbs=Roleplaying, wouldDecide: 1}
+    - {value: breadcrumbs=Shadowrun, wouldDecide: 1}
+    - {value: 'breadcrumbs=Shadowrun 6E RPG: Street Wyrd', wouldDecide: 1}
   ret-radaddel:
     - {value: tags=Gaahleri, wouldDecide: 199}
     - {value: vendor=Gaahleri, wouldDecide: 199}
@@ -456,21 +461,19 @@ unmapped:
     - {value: tags=Oathmark, wouldDecide: 6}
     - {value: tags=Osprey Publishing, wouldDecide: 6}
     - {value: vendor=Osprey Publishing, wouldDecide: 6}
+    - {value: tags=Aktuelle Sonderangebote, wouldDecide: 5}
     - {value: tags=Games Workshop, wouldDecide: 5}
     - {value: tags=SciFi Gelände, wouldDecide: 5}
     - {value: vendor=Games Workshop, wouldDecide: 5}
-    - {value: tags=Christmas Sale, wouldDecide: 4}
     - {value: tags=Neuheiten Miniaturen, wouldDecide: 3}
     - {value: tags=Pre-Order, wouldDecide: 3}
-    - {value: tags=Corvus Belli, wouldDecide: 2}
     - {value: tags=Deuslair, wouldDecide: 2}
     - {value: tags=Dungeons & Lasers Miniaturen, wouldDecide: 2}
     - {value: tags=Tau Empire, wouldDecide: 2}
-    - {value: vendor=Corvus Belli, wouldDecide: 2}
     - {value: tags=ALEPH, wouldDecide: 1}
+    - {value: tags=Corvus Belli, wouldDecide: 1}
     - {value: tags=HH Grundboxen und Regelbücher, wouldDecide: 1}
     - {value: tags=HH Legiones Astartes, wouldDecide: 1}
-    - {value: tags=NA2, wouldDecide: 1}
     - {value: tags=Neuheiten Games Workshop, wouldDecide: 1}
     - {value: tags=OAKP103, wouldDecide: 1}
     - {value: tags=OAKP202, wouldDecide: 1}
@@ -479,6 +482,8 @@ unmapped:
     - {value: tags=OAKP303, wouldDecide: 1}
     - {value: tags=OAKP403, wouldDecide: 1}
     - {value: tags=Ogor Mawtribes, wouldDecide: 1}
+    - {value: tags=PCP002, wouldDecide: 1}
+    - {value: tags=PCP003, wouldDecide: 1}
   ret-sceneryworkshop:
     - {value: vendor=Gaahleri, wouldDecide: 25}
     - {value: vendor=Juweela, wouldDecide: 19}

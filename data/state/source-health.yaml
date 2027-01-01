@@ -133,12 +133,13 @@ sources:
       - {date: '2026-08-09', status: ok, observations: 1253}
   mfr-ammo:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
-    observations: 2270
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
+    observations: 2277
     fullSweep: true
-    markedMissed: 4
+    markedMissed: 8
     history:
+      - {date: '2027-01-01', status: ok, observations: 2277}
       - {date: '2026-12-31', status: ok, observations: 2270}
       - {date: '2026-12-30', status: ok, observations: 2263}
       - {date: '2026-12-29', status: ok, observations: 2264}
@@ -186,12 +187,13 @@ sources:
       - {date: '2026-12-25', status: ok, observations: 802}
   mfr-atomicmass:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 307
     fullSweep: true
     markedMissed: 0
     history:
+      - {date: '2027-01-01', status: ok, observations: 307}
       - {date: '2026-12-31', status: ok, observations: 307}
       - {date: '2026-12-30', status: ok, observations: 307}
       - {date: '2026-12-29', status: ok, observations: 307}
@@ -208,26 +210,28 @@ sources:
       - {date: '2026-07-13', status: ok, observations: 320}
   mfr-cmon-play:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 157
     fullSweep: true
     markedMissed: 0
     stats: {barcodes_found: 157, details_fetched: 157, products_seen: 157}
     history:
+      - {date: '2027-01-01', status: ok, observations: 157}
       - {date: '2026-12-31', status: ok, observations: 157}
       - {date: '2026-12-30', status: ok, observations: 157}
       - {date: '2026-12-29', status: ok, observations: 157}
       - {date: '2026-12-28', status: ok, observations: 157}
   mfr-colour-forge:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 203
     fullSweep: true
     markedMissed: 0
     stats: {excluded_keys: 14, products_seen: 217}
     history:
+      - {date: '2027-01-01', status: ok, observations: 203}
       - {date: '2026-12-31', status: ok, observations: 203}
       - {date: '2026-12-30', status: ok, observations: 203}
       - {date: '2026-12-29', status: ok, observations: 203}
@@ -250,13 +254,14 @@ sources:
       - {date: '2026-12-25', status: ok, observations: 356}
   mfr-corvus-belli:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
-    observations: 546
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
+    observations: 544
     fullSweep: true
-    markedMissed: 50
-    stats: {products_seen: 536, skipped_not_ours: 17}
+    markedMissed: 52
+    stats: {products_seen: 534, skipped_not_ours: 17}
     history:
+      - {date: '2027-01-01', status: ok, observations: 544}
       - {date: '2026-12-31', status: ok, observations: 546}
       - {date: '2026-12-30', status: ok, observations: 546}
       - {date: '2026-12-29', status: ok, observations: 546}
@@ -270,7 +275,6 @@ sources:
       - {date: '2026-12-17', status: ok, observations: 254}
       - {date: '2026-12-16', status: ok, observations: 255}
       - {date: '2026-12-14', status: ok, observations: 259}
-      - {date: '2026-12-11', status: ok, observations: 260}
   mfr-crusader:
     status: ok
     lastRun: '2026-12-26'
@@ -300,13 +304,14 @@ sources:
       - {date: '2026-12-27', status: ok, observations: 23}
   mfr-elriks:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 982
     fullSweep: true
     markedMissed: 0
     stats: {barcodes_found: 189, barcodes_not_taken: 792, details_fetched: 982, out_of_scope: 3011, products_seen: 3993}
     history:
+      - {date: '2027-01-01', status: ok, observations: 982}
       - {date: '2026-12-31', status: ok, observations: 982}
       - {date: '2026-12-30', status: ok, observations: 982}
       - {date: '2026-12-29', status: rate-limited}
@@ -316,13 +321,14 @@ sources:
       - {date: '2026-12-25', status: rate-limited}
   mfr-gamersgrass:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 277
     fullSweep: true
     markedMissed: 0
     stats: {excluded_keys: 2, products_seen: 279}
     history:
+      - {date: '2027-01-01', status: ok, observations: 277}
       - {date: '2026-12-31', status: ok, observations: 277}
       - {date: '2026-12-30', status: ok, observations: 277}
       - {date: '2026-12-29', status: rate-limited}
@@ -343,13 +349,14 @@ sources:
       - {date: '2026-12-23', status: ok, observations: 759}
   mfr-gw-algolia:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 2910
     fullSweep: true
-    markedMissed: 297
+    markedMissed: 298
     stats: {products_seen: 2910, reported_nbhits: 2911}
     history:
+      - {date: '2027-01-01', status: ok, observations: 2910}
       - {date: '2026-12-31', status: ok, observations: 2910}
       - {date: '2026-12-30', status: ok, observations: 2910}
       - {date: '2026-12-29', status: ok, observations: 2910}
@@ -363,7 +370,6 @@ sources:
       - {date: '2026-12-17', status: ok, observations: 2899}
       - {date: '2026-12-16', status: ok, observations: 2899}
       - {date: '2026-12-14', status: ok, observations: 2911}
-      - {date: '2026-12-11', status: ok, observations: 2911}
   mfr-gw-trade:
     status: ok
     lastRun: '2026-12-26'
@@ -508,13 +514,14 @@ sources:
       - {date: '2026-12-29', status: ok, observations: 191}
   mfr-italeri:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 293
     fullSweep: true
     markedMissed: 0
     stats: {excluded_keys: 1}
     history:
+      - {date: '2027-01-01', status: ok, observations: 293}
       - {date: '2026-12-31', status: ok, observations: 293}
       - {date: '2026-12-30', status: ok, observations: 293}
       - {date: '2026-12-29', status: ok, observations: 293}
@@ -535,13 +542,14 @@ sources:
       - {date: '2026-12-24', status: ok, observations: 101}
   mfr-manticgames:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 2914
     fullSweep: true
     markedMissed: 4
-    stats: {details_fetched: 30, excluded_keys: 1, gtins_found: 1, pages_gone: 2, products_seen: 2915}
+    stats: {details_fetched: 24, excluded_keys: 1, pages_gone: 3, products_seen: 2915}
     history:
+      - {date: '2027-01-01', status: ok, observations: 2914}
       - {date: '2026-12-31', status: ok, observations: 2914}
       - {date: '2026-12-30', status: ok, observations: 2914}
       - {date: '2026-12-29', status: ok, observations: 2914}
@@ -555,16 +563,16 @@ sources:
       - {date: '2026-12-17', status: ok, observations: 2914}
       - {date: '2026-12-16', status: ok, observations: 2914}
       - {date: '2026-12-14', status: ok, observations: 2913}
-      - {date: '2026-12-11', status: ok, observations: 2911}
   mfr-microart:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 1571
     fullSweep: true
     markedMissed: 0
     stats: {excluded_keys: 9}
     history:
+      - {date: '2027-01-01', status: ok, observations: 1571}
       - {date: '2026-12-31', status: ok, observations: 1571}
       - {date: '2026-12-30', status: ok, observations: 1571}
       - {date: '2026-12-29', status: ok, observations: 1571}
@@ -661,13 +669,14 @@ sources:
       - {date: '2026-12-25', status: ok, observations: 202}
   mfr-para-bellum:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 434
     fullSweep: true
     markedMissed: 15
     stats: {products_seen: 434}
     history:
+      - {date: '2027-01-01', status: ok, observations: 434}
       - {date: '2026-12-31', status: ok, observations: 434}
       - {date: '2026-12-30', status: ok, observations: 434}
       - {date: '2026-12-29', status: ok, observations: 434}
@@ -681,7 +690,6 @@ sources:
       - {date: '2026-12-17', status: ok, observations: 434}
       - {date: '2026-12-16', status: ok, observations: 434}
       - {date: '2026-12-14', status: ok, observations: 434}
-      - {date: '2026-12-11', status: ok, observations: 433}
   mfr-pegaso:
     status: ok
     lastRun: '2026-12-24'
@@ -752,8 +760,8 @@ sources:
       - {date: '2026-12-23', status: ok, observations: 556}
   mfr-steamforged:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 245
     fullSweep: true
     markedMissed: 353
@@ -765,6 +773,7 @@ sources:
       products_seen: 586
       skipped_unknown_vendor: 339
     history:
+      - {date: '2027-01-01', status: ok, observations: 245}
       - {date: '2026-12-31', status: ok, observations: 245}
       - {date: '2026-12-30', status: ok, observations: 245}
       - {date: '2026-12-29', status: ok, observations: 245}
@@ -778,7 +787,6 @@ sources:
       - {date: '2026-12-17', status: ok, observations: 245}
       - {date: '2026-12-16', status: ok, observations: 245}
       - {date: '2026-12-14', status: ok, observations: 245}
-      - {date: '2026-12-11', status: ok, observations: 245}
   mfr-tamiya:
     status: ok
     lastRun: '2026-12-23'
@@ -795,19 +803,14 @@ sources:
       - {date: '2026-12-23', status: ok, observations: 180}
   mfr-ttcombat:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
-    observations: 2318
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
+    observations: 2322
     fullSweep: true
     markedMissed: 0
-    stats:
-      barcodes_found: 612
-      detail_fetch_errors: 1
-      details_fetched: 643
-      details_throttled: 357
-      excluded_keys: 1
-      products_seen: 2319
+    stats: {barcodes_found: 510, details_fetched: 1000, excluded_keys: 1, products_seen: 2323}
     history:
+      - {date: '2027-01-01', status: ok, observations: 2322}
       - {date: '2026-12-31', status: ok, observations: 2318}
       - {date: '2026-12-30', status: ok, observations: 2318}
       - {date: '2026-12-29', status: rate-limited}
@@ -868,13 +871,14 @@ sources:
       - {date: '2026-12-23', status: ok, observations: 2317}
   mfr-warlord-store:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
-    observations: 5959
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
+    observations: 5926
     fullSweep: true
-    markedMissed: 127
-    stats: {barcodes_found: 1390, details_fetched: 2000, products_seen: 5974, skipped_unknown_vendor: 15}
+    markedMissed: 160
+    stats: {barcodes_found: 580, details_fetched: 2000, products_seen: 5941, skipped_unknown_vendor: 15}
     history:
+      - {date: '2027-01-01', status: ok, observations: 5926}
       - {date: '2026-12-31', status: ok, observations: 5959}
       - {date: '2026-12-30', status: ok, observations: 5947}
       - {date: '2026-12-29', status: ok, observations: 5951}
@@ -888,16 +892,16 @@ sources:
       - {date: '2026-12-17', status: ok, observations: 5927}
       - {date: '2026-12-16', status: ok, observations: 5927}
       - {date: '2026-12-14', status: rate-limited}
-      - {date: '2026-12-11', status: rate-limited}
   mfr-warmachine:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 665
     fullSweep: true
     markedMissed: 43
     stats: {barcodes_found: 502, detail_fetch_errors: 110, details_fetched: 665, products_seen: 817, skipped_unknown_vendor: 152}
     history:
+      - {date: '2027-01-01', status: ok, observations: 665}
       - {date: '2026-12-31', status: ok, observations: 665}
       - {date: '2026-12-30', status: ok, observations: 665}
       - {date: '2026-12-29', status: ok, observations: 665}
@@ -911,16 +915,16 @@ sources:
       - {date: '2026-12-17', status: ok, observations: 663}
       - {date: '2026-12-16', status: ok, observations: 663}
       - {date: '2026-12-14', status: ok, observations: 670}
-      - {date: '2026-12-11', status: ok, observations: 670}
   mfr-wyrd-store:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 617
     fullSweep: true
     markedMissed: 248
     stats: {barcodes_found: 545, details_fetched: 617, products_seen: 617}
     history:
+      - {date: '2027-01-01', status: ok, observations: 617}
       - {date: '2026-12-31', status: ok, observations: 617}
       - {date: '2026-12-30', status: ok, observations: 617}
       - {date: '2026-12-29', status: ok, observations: 617}
@@ -934,34 +938,35 @@ sources:
       - {date: '2026-12-17', status: ok, observations: 603}
       - {date: '2026-12-16', status: ok, observations: 610}
       - {date: '2026-12-14', status: ok, observations: 629}
-      - {date: '2026-12-11', status: ok, observations: 632}
   ret-asmodee:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 65
     fullSweep: true
     markedMissed: 0
     stats: {barcodes_found: 64, details_fetched: 65, out_of_scope: 2712, products_seen: 2777}
     history:
+      - {date: '2027-01-01', status: ok, observations: 65}
       - {date: '2026-12-31', status: ok, observations: 65}
       - {date: '2026-12-30', status: ok, observations: 65}
       - {date: '2026-12-29', status: ok, observations: 65}
       - {date: '2026-12-28', status: ok, observations: 65}
   ret-gamenerdz:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
-    observations: 981
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
+    observations: 487
     fullSweep: false
     markedMissed: 0
     stats:
       detail_fetch_errors: 10
       details_fetched: 1000
-      extraction_failed: 1
-      sitemap_urls_filtered: 6413
-      skipped_unknown_manufacturer: 8
+      extraction_failed: 13
+      sitemap_urls_filtered: 6361
+      skipped_unknown_manufacturer: 490
     history:
+      - {date: '2027-01-01', status: ok, observations: 487}
       - {date: '2026-12-31', status: ok, observations: 981}
       - {date: '2026-12-30', status: ok, observations: 867}
       - {date: '2026-12-29', status: ok, observations: 878}
@@ -975,13 +980,13 @@ sources:
       - {date: '2026-12-17', status: ok, observations: 848}
       - {date: '2026-12-16', status: ok, observations: 706}
       - {date: '2026-12-14', status: ok, observations: 833}
-      - {date: '2026-12-11', status: ok, observations: 927}
   ret-goblingaming:
     status: blocked
-    lastRun: '2026-12-31'
+    lastRun: '2027-01-01'
     lastRead: '2026-08-25'
     detail: failed to fetch /products.json?limit=250&page=1 (status=403)
     history:
+      - {date: '2027-01-01', status: blocked}
       - {date: '2026-12-31', status: blocked}
       - {date: '2026-12-30', status: blocked}
       - {date: '2026-12-29', status: blocked}
@@ -995,16 +1000,16 @@ sources:
       - {date: '2026-12-17', status: rate-limited}
       - {date: '2026-12-16', status: rate-limited}
       - {date: '2026-12-14', status: rate-limited}
-      - {date: '2026-12-11', status: rate-limited}
   ret-radaddel:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 9627
     fullSweep: true
     markedMissed: 4466
-    stats: {barcodes_found: 987, details_fetched: 1000, products_seen: 13036, skipped_unknown_vendor: 3409}
+    stats: {barcodes_found: 955, details_fetched: 1000, products_seen: 13038, skipped_unknown_vendor: 3411}
     history:
+      - {date: '2027-01-01', status: ok, observations: 9627}
       - {date: '2026-12-31', status: ok, observations: 9627}
       - {date: '2026-12-30', status: ok, observations: 9627}
       - {date: '2026-12-29', status: rate-limited}
@@ -1018,16 +1023,16 @@ sources:
       - {date: '2026-12-17', status: ok, observations: 8929}
       - {date: '2026-12-16', status: ok, observations: 8925}
       - {date: '2026-12-14', status: rate-limited}
-      - {date: '2026-12-11', status: rate-limited}
   ret-sceneryworkshop:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 3209
     fullSweep: true
     markedMissed: 4
     stats: {excluded_keys: 1, products_seen: 3713, skipped_unknown_vendor: 503}
     history:
+      - {date: '2027-01-01', status: ok, observations: 3209}
       - {date: '2026-12-31', status: ok, observations: 3209}
       - {date: '2026-12-30', status: ok, observations: 3207}
       - {date: '2026-12-29', status: ok, observations: 3209}
@@ -1039,18 +1044,19 @@ sources:
       - {date: '2026-12-23', status: ok, observations: 2994}
   ret-tistaminis:
     status: ok
-    lastRun: '2026-12-31'
-    lastRead: '2026-12-31'
+    lastRun: '2027-01-01'
+    lastRead: '2027-01-01'
     observations: 4843
     fullSweep: false
     markedMissed: 0
     stats:
-      barcodes_found: 1330
+      barcodes_found: 1382
       details_fetched: 1500
       enumeration_capped: 1
       products_seen: 25000
       skipped_unknown_vendor: 20157
     history:
+      - {date: '2027-01-01', status: ok, observations: 4843}
       - {date: '2026-12-31', status: ok, observations: 4843}
       - {date: '2026-12-30', status: ok, observations: 5067}
       - {date: '2026-12-29', status: ok, observations: 5067}
@@ -1064,4 +1070,3 @@ sources:
       - {date: '2026-12-17', status: ok, observations: 4078}
       - {date: '2026-12-16', status: rate-limited}
       - {date: '2026-12-14', status: rate-limited}
-      - {date: '2026-12-11', status: rate-limited}
