@@ -5,6 +5,22 @@
 # A tile of Games Workshop's shop has a `hex` only where data/review/swatches/<brand>-gw-tiles-calibration.yaml
 # says that such tiles can be trusted, and where no other colour is known.
 scale-modellers-supply:
+  charts:
+    box-tramway-brisbane:
+      source: https://cdn.shopify.com/s/files/1/0039/5565/4765/products/TWSET04Brisbane.jpg?v=1640236087
+      sourceSha256: 4c4037d5ae9039fd3c161b16c69f25160edf87b7d69a1b2ee5dbfbad5e2104c7
+    box-tramway-lamta:
+      source: https://cdn.shopify.com/s/files/1/0039/5565/4765/products/TWSET03LAMTA.jpg?v=1640236104
+      sourceSha256: 714818fbd37b08a6b327553aad410cad24f3235bd9e18d5d2f19f5d9d0f4a59e
+    box-tramway-sec-class:
+      source: https://cdn.shopify.com/s/files/1/0039/5565/4765/products/TWSET02SECClass.jpg?v=1640236120
+      sourceSha256: 5106ac340f9ad139a9850766268eedd0ee3d45f85d8c7626f3edb03d814c40f2
+    box-tramway-sydney:
+      source: https://cdn.shopify.com/s/files/1/0039/5565/4765/products/TWSET05SydneyTram.jpg?v=1653893249
+      sourceSha256: 1a4c7178aaa0807f986120f407880b03133e16cc65151e695043943d30f4f2d7
+    box-tramway-w-class:
+      source: https://cdn.shopify.com/s/files/1/0039/5565/4765/products/TWSET01WClass.jpg?v=1640236134
+      sourceSha256: f1d458268175cc63d4585ea02375ca1dc5dbc72cce4ab1e169c4b79d54d83444
   colours:
     AN Green|Premium|PL207: {hex: '#37915E', method: item-image, chart: tile}
     AN Grey|Premium|PL209: {hex: '#C0C2C1', method: item-image, chart: tile}
@@ -57,6 +73,7 @@ scale-modellers-supply:
           - {pos: 0.7, hex: '#196237'}
           - {pos: 0.9, hex: '#0B7127'}
     Aluminium|Metallic|PMT09: {hex: '#CDD7D9', method: item-image, chart: tile}
+    Amethyst|Crystal|CR04: {hex: '#9C8EB2', method: estimate, chart: tile-crystal}
     Anti Fouling Red|Premium|PL99: {hex: '#A74135', method: item-image, chart: tile}
     Aotaki Blue|Premium|PL198: {hex: '#32B0AF', method: item-image, chart: tile}
     Apple Green|Pearl|PRL01: {hex: '#9EEA6C', method: item-image, chart: tile}
@@ -64,10 +81,13 @@ scale-modellers-supply:
     Arctic Glow|Effects|EFF07: {hex: '#F8F9FD', method: item-image, chart: tile}
     Armour White|Mecha Colour|MC01: {hex: '#FBFBFB', method: item-image, chart: tile}
     Asteroid Silver|Auto Colour|PA53: {hex: '#EBEBEB', method: item-image, chart: tile}
+    Astral|Holoshift|HS02: {hex: '#403F58', method: estimate, chart: tile-of-tones, confidence: medium}
     Azure Blue FS35231|Premium|PL74: {hex: '#7189AD', method: item-image, chart: tile}
     Banana Yellow|Pearl|PRL13: {hex: '#F0E869', method: item-image, chart: tile}
     Barbados Green|Auto Colour|PA01: {hex: '#CDFF00', method: item-image, chart: tile}
     Barley Grey RAL7001|Premium|PL54: {hex: '#C3D1D4', method: item-image, chart: tile}
+    Berry Twist|Event Limited Edition|SMSLTD04: {hex: '#7D81B2', method: estimate, chart: bottle-limited-edition}
+    Black Grape|Event Limited Edition|SMSLTD09: {hex: '#554E5D', method: estimate, chart: bottle-limited-edition}
     Black Hole|Colour Shift Extreme|CN10:
       hex: '#4C0278'
       method: item-image
@@ -93,6 +113,20 @@ scale-modellers-supply:
     Blue Angels Yellow FS13655|Premium|PL175: {hex: '#FCE732', method: item-image, chart: tile}
     Blue Berry|Pearl|PRL11: {hex: '#34599F', method: item-image, chart: tile}
     Blue Black SCC No.14|Premium|PL150: {hex: '#393E41', method: item-image, chart: tile}
+    Blue Green Flip|Pearl|PRL10:
+      hex: '#51BFBE'
+      method: item-image
+      chart: tile-flip
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#75EF98'}
+          - {pos: 0.3, hex: '#64D8AA'}
+          - {pos: 0.5, hex: '#51BFBE'}
+          - {pos: 0.7, hex: '#3FA8D1'}
+          - {pos: 0.9, hex: '#369DD7'}
     Blue Grey FS35237|Premium|PL60: {hex: '#C2D3DA', method: item-image, chart: tile}
     Blue|Premium|PL04: {hex: '#1320A2', method: item-image, chart: tile}
     Boeing Grey FS16515|Premium|PL173: {hex: '#E7E7E9', method: item-image, chart: tile}
@@ -100,6 +134,7 @@ scale-modellers-supply:
     Braunviolett RLM81|Premium|PL192: {hex: '#6C302F', method: item-image, chart: tile}
     Bright Blue FS15187|Premium|PL37: {hex: '#2F91DC', method: item-image, chart: tile}
     Bright Gold|Metallic|PMT16: {hex: '#F9E401', method: item-image, chart: tile}
+    Brisbane Grey|Tramway|TW12: {hex: '#A8B3AD', method: grid-image, chart: box-tramway-brisbane, page: 0}
     British Brown SCC No.2|Premium|PL149: {hex: '#7E5F31', method: item-image, chart: tile}
     British Dark Olive|Premium|PL141: {hex: '#4C513D', method: item-image, chart: tile}
     British Green SCC No.7|Premium|PL153: {hex: '#545B39', method: item-image, chart: tile}
@@ -232,6 +267,7 @@ scale-modellers-supply:
           - {pos: 0.7, hex: '#CB351E'}
           - {pos: 0.9, hex: '#E27009'}
     Electric Blue|Pearl|PRL09: {hex: '#18339C', method: item-image, chart: tile}
+    Emerald|Crystal|CR03: {hex: '#8DB18B', method: estimate, chart: tile-crystal}
     Extra Dark Sea Grey BS640|Premium|PL222: {hex: '#4D545A', method: item-image, chart: tile}
     Federation Blue|Mecha Colour|MC03: {hex: '#2D6BC0', method: item-image, chart: tile}
     Field Blue RAL5008|Premium|PL36: {hex: '#485E6C', method: item-image, chart: tile}
@@ -261,6 +297,7 @@ scale-modellers-supply:
           - {pos: 0.5, hex: '#430491'}
           - {pos: 0.7, hex: '#510491'}
           - {pos: 0.9, hex: '#5B0491'}
+    Garnet|Crystal|CR02: {hex: '#D08B96', method: estimate, chart: tile-crystal}
     Gelb RLM04|Premium|PL180: {hex: '#ECD432', method: item-image, chart: tile}
     Gerbera Pink|Pearl|PRL12: {hex: '#D67CB9', method: item-image, chart: tile}
     German Basalt Grey RAL7012|Premium|PL135: {hex: '#4E4F49', method: item-image, chart: tile}
@@ -276,10 +313,26 @@ scale-modellers-supply:
     German Sand Yellow RAL7028 (Late War)|Premium|PL130: {hex: '#E4B52B', method: item-image, chart: tile}
     German Yellow Green RAL7028 (Variant - Early War)|Premium|PL129: {hex: '#D1C770', method: item-image, chart: tile}
     Glacier White|Auto Colour|PA04: {hex: '#F7F7F7', method: item-image, chart: tile}
+    Glow in the Dark|Effects|EFF01: {hex: '#DDFCB9', method: estimate, chart: tile-of-tones}
+    Golden Orange|Pearl|PRL18: {hex: '#F3BA61', method: estimate, chart: tile-of-tones}
     Gold|Metallic|PMT02: {hex: '#DDCC40', method: item-image, chart: tile}
     Grau RLM02|Premium|PL179: {hex: '#B2B2AA', method: item-image, chart: tile}
     Grauviolett RLM75|Premium|PL188: {hex: '#9CA1A4', method: item-image, chart: tile}
     Grecian Gold|Auto Colour|PA37: {hex: '#CFA769', method: item-image, chart: tile}
+    Green Gold Flip|Pearl|PRL06:
+      hex: '#96C580'
+      method: item-image
+      chart: tile-flip
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#E8E275'}
+          - {pos: 0.3, hex: '#C0D47A'}
+          - {pos: 0.5, hex: '#96C580'}
+          - {pos: 0.7, hex: '#6EB786'}
+          - {pos: 0.9, hex: '#5AB187'}
     Green|Premium|PL06: {hex: '#409240', method: item-image, chart: tile}
     Grey Green|Premium|PL94: {hex: '#D0D4C3', method: item-image, chart: tile}
     Grey|Wash|PLW03: {hex: '#7F7F7F', method: item-image, chart: tile}
@@ -309,6 +362,7 @@ scale-modellers-supply:
           - {pos: 0.9, hex: '#092A9A'}
     IJN Deck Tan|Premium|PL98: {hex: '#E5E4C8', method: item-image, chart: tile}
     Ice Blue|Pearl|PRL22: {hex: '#5EC2DC', method: item-image, chart: tile}
+    Ice Gold|Event Limited Edition|SMSLTD01: {hex: '#84ABB7', method: estimate, chart: bottle-limited-edition}
     Imperial Blue|Auto Colour|PA54: {hex: '#103049', method: item-image, chart: tile}
     Inca Gold|Metallic|PMT14: {hex: '#E4A927', method: item-image, chart: tile}
     Inner Frame Grey|Mecha Colour|MC05: {hex: '#8D9798', method: item-image, chart: tile}
@@ -326,6 +380,8 @@ scale-modellers-supply:
     Jet Black|Premium|PL30: {hex: '#000000', method: item-image, chart: tile}
     Khaki Green G3|Premium|PL137: {hex: '#534A23', method: item-image, chart: tile}
     Kure Grey (IJN)|Premium|PL95: {hex: '#7D97A6', method: item-image, chart: tile}
+    LAMTA Light Green|Tramway|TW09: {hex: '#B2D7C5', method: grid-image, chart: box-tramway-lamta, page: 0}
+    LAMTA Tram Roof|Tramway|TW10: {hex: '#2C5B49', method: grid-image, chart: box-tramway-lamta, page: 0}
     Lava|Colour Shift|CN06:
       hex: '#DEBF03'
       method: item-image
@@ -367,6 +423,7 @@ scale-modellers-supply:
     Medium Blue (Modern Russian)|Premium|PL79: {hex: '#96BECA', method: item-image, chart: tile}
     Medium Sea Grey|Premium|PL108: {hex: '#A9B7B8', method: item-image, chart: tile}
     Medium Z-Green|Mecha Colour|MC07: {hex: '#96A48B', method: item-image, chart: tile}
+    Meteorite|Event Limited Edition|SMSLTD07: {hex: '#DAD9D6', method: estimate, chart: bottle-limited-edition}
     MiG Radome Grey|Premium|PL80: {hex: '#BDC5B6', method: item-image, chart: tile}
     Mid Grey|Wildlife Colour|WC05: {hex: '#677075', method: item-image, chart: tile}
     Mid Stone FS30266|Premium|PL75: {hex: '#D8A822', method: item-image, chart: tile}
@@ -377,6 +434,7 @@ scale-modellers-supply:
     Mod Eagle Grey FS36176|Premium|PL117: {hex: '#85969D', method: item-image, chart: tile}
     Monterey Green|Auto Colour|PA16: {hex: '#4B6B3C', method: item-image, chart: tile}
     Moss Green|Pearl|PRL24: {hex: '#324237', method: item-image, chart: tile}
+    Mother of Pearl|Pearl|PRL23: {hex: '#D5D2D0', method: estimate, chart: tile-of-tones}
     NZ Dark Green FS14062|Premium|PL170: {hex: '#4F7F4F', method: item-image, chart: tile}
     Nebula|Colour Shift|CN02:
       hex: '#262A8C'
@@ -398,8 +456,10 @@ scale-modellers-supply:
     Nose Grey|Wildlife Colour|WC02: {hex: '#303135', method: item-image, chart: tile}
     Obsidian|Metallic|PMT18: {hex: '#252525', method: item-image, chart: tile}
     Ocean Grey FS36152|Premium|PL86: {hex: '#97A6A1', method: item-image, chart: tile}
+    Ocean Teal|Event Limited Edition|SMSLTD03: {hex: '#4B7988', method: estimate, chart: bottle-limited-edition}
     Old Gold|Metallic|PMT17: {hex: '#E8C104', method: item-image, chart: tile}
     Olive Drab SCC No.15|Premium|PL152: {hex: '#7B7953', method: item-image, chart: tile}
+    Olive Green|Pearl|PRL20: {hex: '#9B912D', method: estimate, chart: tile-of-tones}
     Olive|Premium|PL12: {hex: '#797129', method: item-image, chart: tile}
     Olive|Wash|PLW08: {hex: '#5C6603', method: item-image, chart: tile}
     Opaline Blue|Auto Colour|PA34: {hex: '#D5FFFE', method: item-image, chart: tile}
@@ -416,13 +476,32 @@ scale-modellers-supply:
     Petal Pink|Pearl|PRL02: {hex: '#EACBDB', method: item-image, chart: tile}
     Phantom Grey|Auto Colour|PA32: {hex: '#868581', method: item-image, chart: tile}
     Pilbara FS30109|Premium|PL34: {hex: '#BF8057', method: item-image, chart: tile}
+    Pine Lime|Event Limited Edition|SMSLTD06: {hex: '#83835E', method: estimate, chart: bottle-limited-edition}
+    Pineapple|Event Limited Edition|SMSLTD05: {hex: '#D2BD5A', method: estimate, chart: bottle-limited-edition}
+    Pink Champagne|Pearl|PRL19: {hex: '#E8BD88', method: estimate, chart: tile-of-tones}
+    Plasma|Event Limited Edition|SMSLTD08: {hex: '#E0DDE1', method: estimate, chart: bottle-limited-edition}
     Platinum Gold|Auto Colour|PA51: {hex: '#E2C49E', method: item-image, chart: tile}
     Platinum|Metallic|PMT19: {hex: '#4C5059', method: item-image, chart: tile}
     Polar White|Auto Colour|PA36: {hex: '#F8FAEF', method: item-image, chart: tile}
     Portland Stone BSC No.64|Premium|PL145: {hex: '#C8C2A0', method: item-image, chart: tile}
+    Prismatic Silver|Effects|EFF03: {hex: '#5E697E', method: estimate, chart: tile-of-tones, confidence: medium}
     Protective 4BO|Premium|PL84: {hex: '#53532D', method: item-image, chart: tile}
     Protective Green|Premium|PL82: {hex: '#59674E', method: item-image, chart: tile}
     Purple Grape|Pearl|PRL07: {hex: '#5341B9', method: item-image, chart: tile}
+    Purple Green Flip|Pearl|PRL08:
+      hex: '#91ACC3'
+      method: item-image
+      chart: tile-flip
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#C0ECB5'}
+          - {pos: 0.3, hex: '#A8CDBB'}
+          - {pos: 0.5, hex: '#91ACC3'}
+          - {pos: 0.7, hex: '#788ECA'}
+          - {pos: 0.9, hex: '#6D7ECC'}
     Purple|Premium|PL11: {hex: '#C174C6', method: item-image, chart: tile}
     Purr Pull|Auto Colour|PA31: {hex: '#7E3D75', method: item-image, chart: tile}
     Q1 Anti Glare|Premium|PL196: {hex: '#3B5063', method: item-image, chart: tile}
@@ -461,6 +540,7 @@ scale-modellers-supply:
     Red|Premium|PL03: {hex: '#E9210A', method: item-image, chart: tile}
     Reef Green|Auto Colour|PA25: {hex: '#5E6241', method: item-image, chart: tile}
     Reflective Green FS34082|Premium|PL171: {hex: '#5A7854', method: item-image, chart: tile}
+    Riveria Blue|Tramway|TW13: {hex: '#AEDDD7', method: grid-image, chart: box-tramway-brisbane, page: 0}
     Rocket Red MkII|Auto Colour|PA13: {hex: '#F15234', method: item-image, chart: tile}
     Rose Pink|Premium|PL65: {hex: '#F8B2BC', method: item-image, chart: tile}
     Royal Plum|Auto Colour|PA20: {hex: '#6F6B90', method: item-image, chart: tile}
@@ -468,11 +548,15 @@ scale-modellers-supply:
     Russian Interior|Premium|PL88: {hex: '#A2E2D2', method: item-image, chart: tile}
     Russian Sand|Premium|PL81: {hex: '#DCD7AD', method: item-image, chart: tile}
     SAC Bomber Green|Premium|PL218: {hex: '#AEB08B', method: item-image, chart: tile}
+    SEC Body Cream|Tramway|TW06: {hex: '#F9F0DF', method: grid-image, chart: box-tramway-sec-class, page: 0}
+    SEC Tram Green|Tramway|TW04: {hex: '#3A6146', method: grid-image, chart: box-tramway-sec-class, page: 0}
+    SEC Tram Roof|Tramway|TW05: {hex: '#E5E2B5', method: grid-image, chart: box-tramway-sec-class, page: 0}
     Saffron|Auto Colour|PA08: {hex: '#DA7339', method: item-image, chart: tile}
     Salamanca Red|Auto Colour|PA07: {hex: '#D8342A', method: item-image, chart: tile}
     Sandgelb RLM79|Premium|PL191: {hex: '#DCCB97', method: item-image, chart: tile}
     Sand|Premium|PL16: {hex: '#EAE7BA', method: item-image, chart: tile}
     Sand|Wash|PLW06: {hex: '#DBBA51', method: item-image, chart: tile}
+    Sapphire|Crystal|CR01: {hex: '#8991D8', method: estimate, chart: tile-crystal}
     Sasebo Grey (IJN)|Premium|PL97: {hex: '#4D5F69', method: item-image, chart: tile}
     School Bus Yellow|Premium|PL51: {hex: '#E2D224', method: item-image, chart: tile}
     Schwartzgrun RLM70|Premium|PL185: {hex: '#314220', method: item-image, chart: tile}
@@ -497,6 +581,7 @@ scale-modellers-supply:
     Spearmint Green|Pearl|PRL15: {hex: '#2DC1B3', method: item-image, chart: tile}
     Spruce Green|Premium|PL53: {hex: '#187A61', method: item-image, chart: tile}
     Stainless Steel|Metallic|PMT05: {hex: '#A1A1A1', method: item-image, chart: tile}
+    Star Burst|Holoshift|HS01: {hex: '#4D4C7B', method: estimate, chart: tile-of-tones, confidence: medium}
     Starlight Blue|Auto Colour|PA35: {hex: '#123B67', method: item-image, chart: tile}
     Steel|Metallic|PMT06: {hex: '#4A5050', method: item-image, chart: tile}
     Storm Grey|Premium|PL166: {hex: '#CFCFCD', method: item-image, chart: tile}
@@ -535,10 +620,15 @@ scale-modellers-supply:
     Surfacer Black|Primer|PLP02: {hex: '#1A1F22', method: item-image, chart: tile}
     Surfacer Grey|Primer|PLP01: {hex: '#BAC5C1', method: item-image, chart: tile}
     Surfacer White|Primer|PLP03: {hex: '#FFFFFF', method: item-image, chart: tile}
+    Sydney Cream|Tramway|TW15: {hex: '#D9C27E', method: grid-image, chart: box-tramway-sydney, page: 0}
+    Sydney Green|Tramway|TW14: {hex: '#647C66', method: grid-image, chart: box-tramway-sydney, page: 0}
+    Sydney Roof|Tramway|TW16: {hex: '#E0AC63', method: grid-image, chart: box-tramway-sydney, page: 0}
+    Sydney Skirting|Tramway|TW17: {hex: '#7B0304', method: grid-image, chart: box-tramway-sydney, page: 0}
     Tan FS20400|Premium|PL116: {hex: '#FAD294', method: item-image, chart: tile}
     Tangerine Orange|Auto Colour|PA06: {hex: '#FD662F', method: item-image, chart: tile}
     Teal|Premium|PL61: {hex: '#29545B', method: item-image, chart: tile}
     The Lone O'Ranger|Auto Colour|PA15: {hex: '#FF9F3E', method: item-image, chart: tile}
+    Topaz|Crystal|CR05: {hex: '#EFED88', method: estimate, chart: tile-crystal}
     Toxic Spill|Colour Shift|CN04:
       hex: '#C0B8C0'
       method: item-image
@@ -556,6 +646,7 @@ scale-modellers-supply:
     Track Red|Auto Colour|PA38: {hex: '#EF3A29', method: item-image, chart: tile}
     Trainer Yellow FS33538|Premium|PL162: {hex: '#F8CF13', method: item-image, chart: tile}
     Tropical Blue|Pearl|PRL27: {hex: '#098FE8', method: item-image, chart: tile}
+    Tropical Green|Event Limited Edition|SMSLTD02: {hex: '#0A8EA3', method: estimate, chart: bottle-limited-edition}
     Turquoise|Premium|PL41: {hex: '#83E2E6', method: item-image, chart: tile}
     Tuscan|Premium|PL212: {hex: '#7A3D3C', method: item-image, chart: tile}
     US Dark Gull Grey FS36231|Premium|PL118: {hex: '#9DAFAF', method: item-image, chart: tile}
@@ -569,6 +660,7 @@ scale-modellers-supply:
     US Olive Drab FS33070|Premium|PL167: {hex: '#646023', method: item-image, chart: tile}
     US Pale Brown FS30140|Premium|PL106: {hex: '#8B562E', method: item-image, chart: tile}
     US Sand Brown FS30277|Premium|PL226: {hex: '#B9A87D', method: item-image, chart: tile}
+    UV Reactive Blue|Effects|EFF02: {hex: '#5EE7F9', method: estimate, chart: tile-of-tones}
     Ultra Blue|Auto Colour|PA46: {hex: '#3EB3E8', method: item-image, chart: tile}
     Umber|Wash|PLW07: {hex: '#9B5611', method: item-image, chart: tile}
     Under Belly|Wildlife Colour|WC15: {hex: '#FAF1E0', method: item-image, chart: tile}
@@ -577,6 +669,7 @@ scale-modellers-supply:
     VR Blue (Australian Rail)|Premium|PL201: {hex: '#353245', method: item-image, chart: tile}
     VR Red|Premium|PL206: {hex: '#BC3249', method: item-image, chart: tile}
     VR Yellow (Australian Rail)|Premium|PL202: {hex: '#ECD16A', method: item-image, chart: tile}
+    Valance Grey|Tramway|TW11: {hex: '#7D8588', method: grid-image, chart: box-tramway-brisbane, page: 0}
     Valencia Orange|Auto Colour|PA47: {hex: '#FC7535', method: item-image, chart: tile}
     Vanguard Yellow|Mecha Colour|MC04: {hex: '#FFE72B', method: item-image, chart: tile}
     Venetian Red|Auto Colour|PA50: {hex: '#720C00', method: item-image, chart: tile}
@@ -611,6 +704,9 @@ scale-modellers-supply:
           - {pos: 0.5, hex: '#5C9749'}
           - {pos: 0.7, hex: '#436F60'}
           - {pos: 0.9, hex: '#2E4274'}
+    W Tram Cream|Tramway|TW03: {hex: '#F2F5DA', method: grid-image, chart: box-tramway-w-class, page: 0}
+    W Tram Green|Tramway|TW01: {hex: '#55A04E', method: grid-image, chart: box-tramway-w-class, page: 0}
+    W Tram Roof|Tramway|TW02: {hex: '#EBD687', method: grid-image, chart: box-tramway-w-class, page: 0}
     Wagon Oxide|Premium|PL210: {hex: '#8B4931', method: item-image, chart: tile}
     Warm Tone|HyperChrome|CHM02: {hex: '#8C8B86', method: item-image, chart: tile}
     White Pearl|Premium|PL28: {hex: '#FFFFFF', method: item-image, chart: tile}

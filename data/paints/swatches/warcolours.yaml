@@ -6,6 +6,33 @@
 # says that such tiles can be trusted, and where no other colour is known.
 warcolours:
   charts:
+    1914-set-1:
+      source: https://www.warcolours.com/image/catalog/1914/set%2001%20paints.png
+      sourceSha256: 47a0f8e029dc1613288ef2f552266c9fc46ae4e87d0b1d8e22d4a791a785bd39
+    1914-set-2:
+      source: https://www.warcolours.com/image/catalog/1914/set%2002%20paints.png
+      sourceSha256: 8bb84ab7575983f949ef29b38f43578a4e73a434d841639c01c511c82326dc70
+    1914-set-3:
+      source: https://www.warcolours.com/image/catalog/1914/set%203%20paints.png
+      sourceSha256: 7c531b3db1b39e47e3a8ca3c405ec09d6efed03ade849beae08e0d94c0f9ee58
+    1914-set-4:
+      source: https://www.warcolours.com/image/catalog/1914/set%204%20paints.png
+      sourceSha256: 0a9c3670898396c344f32719691841fe1cc3354b8926dedb23486afe66e935ba
+    1914-set-5:
+      source: https://www.warcolours.com/image/catalog/1914/set%205%20paints.jpg
+      sourceSha256: 547098cab8ee39d493c30c92b78a62406f3d6deae8e7a040da4ee6fafc79ce17
+    1914-set-6:
+      source: https://www.warcolours.com/image/catalog/1914/set%206%20paints.jpg
+      sourceSha256: 96ae1375ed76f6b594637c5d2f4cadbca02bf3141250d05dde9d3d590fb6034a
+    gem:
+      source: https://www.warcolours.com/image/catalog/colourcharts/gem-swatch-reference-v2.png
+      sourceSha256: 9402a11bd3586375fd8700fe4ae2572d61165650f4a674dd30c023e4203aa44a
+    glow:
+      source: https://www.warcolours.com/image/catalog/colourcharts/glow-swatch-reference-v2.png
+      sourceSha256: 5baf2031d13aa2e8c93aef70ecb8634d9f40686ecf32e0faaf50a2995ab6def6
+    metallic:
+      source: https://www.warcolours.com/image/catalog/colourcharts/metallic-swatch-reference-v2.png
+      sourceSha256: f46e19ac772d4d1a6c24b04f0fec5c24fe235757b16905d34f1fdee7fe9b0f61
     nostalgia-88:
       source: https://www.warcolours.com/image/catalog/nostalgia/nostalgia%2088%20colourchart%202.jpg
       sourceSha256: 529dc8df23d6f6a47889ad6c29188c087e4c347b4239fcc417f2a029abccccff
@@ -27,6 +54,15 @@ warcolours:
     nostalgia-rackham-metallics:
       source: https://www.warcolours.com/image/catalog/colourcharts/rackham%20complete%20colorchart.jpg
       sourceSha256: 5840ce6726c0e84cd28de1e60892622aae0d1da3e9e9d597d0021019e4ffe7e0
+    one-coat:
+      source: https://www.warcolours.com/image/catalog/colourcharts/onecoat-swatch-reference_upd-v2.png
+      sourceSha256: c8d6bab2623029f10ea3a69caf40c46d0c7df69703b5f29aa92b5b8e4bc97485
+    osl-white:
+      source: https://www.warcolours.com/image/catalog/colourcharts/osl-white-reference-v2.png
+      sourceSha256: b3794d29828c165fac88cd1a6ad715e644760aa8b064a72935eb9e1d44dcf89d
+    pearlescent:
+      source: https://www.warcolours.com/image/catalog/colourcharts/pearlescent-swatch-reference-v2.png
+      sourceSha256: dc221656674b23940101d064752e97765d55cc82b819261c3814f2492ebb9f76
   colours:
     10 Year Jubilee|Limited editions|jubilee: {hex: '#713A2D', method: item-image, chart: jubilee-bottle}
     Aarklash Green|Nostalgia Rackham|057: {hex: '#096848', method: grid-image, chart: nostalgia-rackham, page: 0}
@@ -42,13 +78,16 @@ warcolours:
     Alahan Yellow|Nostalgia Rackham|065: {hex: '#C5A141', method: grid-image, chart: nostalgia-rackham, page: 0}
     Alchemical Orange|Nostalgia Rackham|097: {hex: '#FE6A00', method: grid-image, chart: nostalgia-rackham, page: 0}
     Alchemical Yellow|Nostalgia Rackham|047: {hex: '#D4FF00', method: grid-image, chart: nostalgia-rackham, page: 0}
+    Amethyst Gem|Gem paints|: {hex: '#8029A9', method: grid-image, chart: gem, page: 0}
     Amethyst Purple|Nostalgia '88|68: {hex: '#C04EFF', method: grid-image, chart: nostalgia-88, page: 0}
     Amethyst Purple|Nostalgia '94|83350: {hex: '#743EB2', method: grid-image, chart: nostalgia-94-metallics, page: 0, confidence: medium}
+    Antioch White|1914|: {hex: '#FAF0E1', method: grid-image, chart: 1914-set-1, page: 0}
     Antique Green|Nostalgia Rackham|013: {hex: '#00B7A1', method: grid-image, chart: nostalgia-rackham, page: 0}
     Arkavia Red|Nostalgia Rackham|035: {hex: '#A7181A', method: grid-image, chart: nostalgia-rackham, page: 0}
     Armour Wash|Nostalgia '94|83342: {hex: '#282828', method: grid-image, chart: nostalgia-94-washes, page: 0}
     Ash Grey|Nostalgia Rackham|091: {hex: '#C0C0C0', method: grid-image, chart: nostalgia-rackham, page: 0}
     Ash Waste Grey|Nostalgia '88|63: {hex: '#BABABA', method: grid-image, chart: nostalgia-88, page: 0}
+    Ash of the Innocent|1914|: {hex: '#7D8A9A', method: grid-image, chart: 1914-set-5, page: 0}
     Avagddu Green|Nostalgia Rackham|017: {hex: '#425535', method: grid-image, chart: nostalgia-rackham, page: 0}
     Bad Loona Yellow|Nostalgia '94|83316: {hex: '#F3FF31', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Bad Moon Yellow|Nostalgia '88|49: {hex: '#FEE332', method: grid-image, chart: nostalgia-88, page: 0}
@@ -65,14 +104,17 @@ warcolours:
     Bilious Green|Nostalgia '88|20: {hex: '#C4DA16', method: grid-image, chart: nostalgia-88, page: 0}
     Bilious Green|Nostalgia '98|47329: {hex: '#94C10E', method: grid-image, chart: nostalgia-98, page: 0}
     Black Ink|Nostalgia '98|47363: {hex: '#000000', method: grid-image, chart: nostalgia-98, page: 0}
+    Black Mass|1914|: {hex: '#001D23', method: grid-image, chart: 1914-set-1, page: 0}
     Black Shade|Shade paints|: {hex: '#1F1F1F', method: stated, chart: shop}
     Black Wash|Nostalgia '94|83357: {hex: '#000000', method: grid-image, chart: nostalgia-94-washes, page: 0}
     Black|Antithesis paints|: {hex: '#000000', method: stated, chart: shop}
     Black|INKredible inks|: {hex: '#000000', method: stated, chart: shop}
+    Blasphemous Copper|1914|: {hex: '#733F31', method: grid-image, chart: 1914-set-4, page: 0}
     Blazing Orange|Nostalgia '94|83314: {hex: '#FF3200', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Blazing Orange|Nostalgia '98|47295: {hex: '#D40000', method: grid-image, chart: nostalgia-98, page: 0}
     Bleached Bone|Nostalgia '88|55: {hex: '#D6C992', method: grid-image, chart: nostalgia-88, page: 0}
     Bleached Bone|Nostalgia '94|83317: {hex: '#FFF0AD', method: grid-image, chart: nostalgia-94-paints, page: 0}
+    Blessed Oil|1914|: {hex: '#11110F', method: grid-image, chart: 1914-set-3, page: 0}
     Blood Angel Orange|Nostalgia '88|45: {hex: '#DB3735', method: grid-image, chart: nostalgia-88, page: 0}
     Blood Cherubs Red|Nostalgia '94|83334: {hex: '#FF5000', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Blood Red '88|Nostalgia '88|04: {hex: '#D40000', method: grid-image, chart: nostalgia-88, page: 0}
@@ -133,13 +175,21 @@ warcolours:
     Chestnut Ink|Nostalgia '98|47357: {hex: '#AA301B', method: grid-image, chart: nostalgia-98, page: 0}
     Chestnut Wash|Nostalgia '94|83341: {hex: '#A43B02', method: grid-image, chart: nostalgia-94-washes, page: 0}
     Chitin Green|Nostalgia Rackham|019: {hex: '#003E39', method: grid-image, chart: nostalgia-rackham, page: 0}
+    Citrine Gem|Gem paints|: {hex: '#ECBE0F', method: grid-image, chart: gem, page: 0}
+    Coagulated Sorrow|1914|: {hex: '#5C190D', method: grid-image, chart: 1914-set-3, page: 0}
     Codex Grey|Nostalgia '88|59: {hex: '#404040', method: grid-image, chart: nostalgia-88, page: 0}
     Codex Grey|Nostalgia '98|47340: {hex: '#404040', method: grid-image, chart: nostalgia-98, page: 0}
     Cool Grey Glaze|Glazing paints|: {hex: '#CECFCE', method: stated, chart: shop}
     Cool Grey Shade|Shade paints|: {hex: '#4D4D51', method: stated, chart: shop}
+    Cool Grey|Antithesis Primer|:
+      hex: '#ADADAD'
+      method: estimate
+      chart: primer-cool-grey
+      source: https://www.warcolours.com/image/catalog/paints/technique/all%20primers.jpg
     Cool Grey|Antithesis paints|: {hex: '#696A6E', method: stated, chart: shop}
     Copper|Drybrushin' paints|: {hex: '#C8674E', method: stated, chart: shop}
     Copper|Nostalgia Rackham|098: {hex: '#B98569', method: grid-image, chart: nostalgia-rackham-metallics, page: 0, confidence: medium}
+    Corroded Litany|1914|: {hex: '#369597', method: grid-image, chart: 1914-set-5, page: 0}
     Cosmic Wolf Grey|Nostalgia '88|43: {hex: '#7677D4', method: grid-image, chart: nostalgia-88, page: 0}
     Cosmic Wolf Grey|Nostalgia '94|83346: {hex: '#C9D3D4', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Cosmic Wolves Grey|Nostalgia '98|47337: {hex: '#838294', method: grid-image, chart: nostalgia-98, page: 0}
@@ -159,6 +209,7 @@ warcolours:
     Dead Flesh|Nostalgia Rackham|011: {hex: '#B5AE68', method: grid-image, chart: nostalgia-rackham, page: 0}
     Deadly Nightshade|Nostalgia '94|83361: {hex: '#000A23', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Deep Gold|Drybrushin' paints|: {hex: '#CC9D3E', method: stated, chart: shop}
+    Desiccated Bone|1914|: {hex: '#CDBEA1', method: grid-image, chart: 1914-set-6, page: 0}
     Dirty Leather|Nostalgia Rackham|020: {hex: '#3E0F07', method: grid-image, chart: nostalgia-rackham, page: 0, confidence: medium}
     Disha Green|Nostalgia Rackham|018: {hex: '#006322', method: grid-image, chart: nostalgia-rackham, page: 0}
     Divine Purple|Nostalgia Rackham|006: {hex: '#351433', method: grid-image, chart: nostalgia-rackham, page: 0}
@@ -172,6 +223,7 @@ warcolours:
     Elf Grey|Nostalgia '88|14: {hex: '#A59794', method: grid-image, chart: nostalgia-88, page: 0}
     Elf Grey|Nostalgia '94|83330: {hex: '#E8EAE9', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Elven Flesh|Nostalgia Rackham|027: {hex: '#F2E09E', method: grid-image, chart: nostalgia-rackham, page: 0}
+    Emerald Gem|Gem paints|: {hex: '#1CB209', method: grid-image, chart: gem, page: 0}
     Emerald Green|Nostalgia '94|83365: {hex: '#2C8045', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Emerald Shade|Shade paints|: {hex: '#316C4D', method: stated, chart: shop}
     Emerald|Antithesis paints|: {hex: '#63C185', method: stated, chart: shop}
@@ -203,6 +255,7 @@ warcolours:
     Fluorescent Yellow|Fluorescent paints|: {hex: '#FFFF00', method: stated, chart: shop}
     Forgotten Gold|Nostalgia Rackham|025: {hex: '#C89101', method: grid-image, chart: nostalgia-rackham, page: 0}
     Fortress Grey|Nostalgia '98|47341: {hex: '#828282', method: grid-image, chart: nostalgia-98, page: 0}
+    Fresh Stigmata|1914|: {hex: '#C4120E', method: grid-image, chart: 1914-set-4, page: 0}
     Fuchsia|Drybrushin' paints|: {hex: '#D15B94', method: stated, chart: shop}
     Fur|Antithesis paints|: {hex: '#E48234', method: stated, chart: shop}
     Fusion Red|Nostalgia Rackham|037: {hex: '#D02410', method: grid-image, chart: nostalgia-rackham, page: 0}
@@ -211,7 +264,18 @@ warcolours:
     Glacier Blue|Nostalgia Rackham|009: {hex: '#C1D4E5', method: grid-image, chart: nostalgia-rackham, page: 0}
     Glistening Green|Nostalgia '88|70: {hex: '#25722E', method: grid-image, chart: nostalgia-88, page: 0, confidence: medium}
     Glistening Green|Nostalgia '94|83352: {hex: '#97B889', method: grid-image, chart: nostalgia-94-metallics, page: 0, confidence: medium}
+    Glow|Glow paint|glow15: {hex: '#F5F9AD', method: grid-image, chart: glow, page: 0}
     Go Fasta Red|Nostalgia '88|50: {hex: '#FE0000', method: grid-image, chart: nostalgia-88, page: 0}
+    Goblin Green Paint Marker Refill|Markers|:
+      hex: '#577A2F'
+      method: estimate
+      chart: goblin-green-refill
+      source: https://www.warcolours.com/image/catalog/accessories/goblin%20green%20100ml.jpg
+    Goblin Green Paint Marker|Markers|:
+      hex: '#57772E'
+      method: estimate
+      chart: goblin-green-marker
+      source: https://www.warcolours.com/image/catalog/nostalgia/goblin%20green%20marker%2015mm.jpg
     Goblin Green|Nostalgia '88|17: {hex: '#7D802F', method: grid-image, chart: nostalgia-88, page: 0}
     Goblin Green|Nostalgia '94|83307: {hex: '#71B230', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Goblin Green|Nostalgia '98|47330: {hex: '#488422', method: grid-image, chart: nostalgia-98, page: 0}
@@ -232,6 +296,8 @@ warcolours:
     Hawk Turquoise|Nostalgia '88|54: {hex: '#006261', method: grid-image, chart: nostalgia-88, page: 0}
     Hawk Turquoise|Nostalgia '94|83367: {hex: '#0D695E', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Hawk Turquoise|Nostalgia '98|47325: {hex: '#004C59', method: grid-image, chart: nostalgia-98, page: 0}
+    Hellfire Glow|1914|: {hex: '#E85004', method: grid-image, chart: 1914-set-6, page: 0}
+    Heretic's Bruise|1914|: {hex: '#411E78', method: grid-image, chart: 1914-set-4, page: 0}
     Hideous Blue|Nostalgia '94|83369: {hex: '#6677A3', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Hobgoblin Orange|Nostalgia '88|13: {hex: '#E66116', method: grid-image, chart: nostalgia-88, page: 0}
     Horizon Blue|Nostalgia '88|61: {hex: '#9696D4', method: grid-image, chart: nostalgia-88, page: 0}
@@ -242,6 +308,7 @@ warcolours:
     Imperial Strike Green|Nostalgia '88|64: {hex: '#699301', method: grid-image, chart: nostalgia-88, page: 0}
     Indigo|Antithesis paints|: {hex: '#8A46E4', method: stated, chart: shop}
     Indigo|INKredible inks|: {hex: '#002D58', method: stated, chart: shop}
+    Iron Lung|1914|: {hex: '#382419', method: grid-image, chart: 1914-set-3, page: 0}
     Jade Green|Nostalgia '94|83332: {hex: '#205946', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Jade Green|Nostalgia '98|47334: {hex: '#1C6145', method: grid-image, chart: nostalgia-98, page: 0}
     Jade Green|Nostalgia Rackham|058: {hex: '#0B8E64', method: grid-image, chart: nostalgia-rackham, page: 0}
@@ -284,13 +351,21 @@ warcolours:
     Marine Dark Blue|Nostalgia '88|42: {hex: '#182977', method: grid-image, chart: nostalgia-88, page: 0}
     Marine Shade|Shade paints|: {hex: '#2B3C56', method: stated, chart: shop}
     Marine|Antithesis paints|: {hex: '#233D72', method: stated, chart: shop}
+    Martyr's Robe|1914|: {hex: '#D21C15', method: grid-image, chart: 1914-set-2, page: 0}
     Merin's Fire|Nostalgia Rackham|038: {hex: '#EB5A01', method: grid-image, chart: nostalgia-rackham, page: 0}
+    Metallic Black Gold|Metallic paints|: {hex: '#544825', method: grid-image, chart: metallic, page: 0}
+    Metallic Black Silver|Metallic paints|: {hex: '#545454', method: grid-image, chart: metallic, page: 0}
+    Metallic Lead|Metallic paints|: {hex: '#6F6F6F', method: grid-image, chart: metallic, page: 0}
+    Metallic Magenta|Metallic paints|: {hex: '#F30CF3', method: grid-image, chart: metallic, page: 0}
+    Metallic Tin|Metallic paints|: {hex: '#9B9B9B', method: grid-image, chart: metallic, page: 0}
     Midnight Blue|Nostalgia '98|47318: {hex: '#01002A', method: grid-image, chart: nostalgia-98, page: 0}
+    Midnight Mass|1914|: {hex: '#171E30', method: grid-image, chart: 1914-set-6, page: 0}
     Migol Blue|Nostalgia Rackham|005: {hex: '#0C3585', method: grid-image, chart: nostalgia-rackham, page: 0}
     Mithril Silver|Nostalgia '88|09: {hex: '#9D9D9D', method: grid-image, chart: nostalgia-88, page: 0, confidence: medium}
     Mithril Silver|Nostalgia '94|83305: {hex: '#C8C8C8', method: grid-image, chart: nostalgia-94-metallics, page: 0}
     Mithril Silver|Nostalgia '98|47343: {hex: '#969696', method: grid-image, chart: nostalgia-98, page: 0, confidence: medium}
     Moody Blue|Nostalgia '88|26: {hex: '#384567', method: grid-image, chart: nostalgia-88, page: 0}
+    Mustard Gas|1914|: {hex: '#B87D2D', method: grid-image, chart: 1914-set-5, page: 0}
     Mutant Flesh|Nostalgia Rackham|050: {hex: '#2B3A19', method: grid-image, chart: nostalgia-rackham, page: 0}
     Mystic Green|Nostalgia Rackham|015: {hex: '#01BE24', method: grid-image, chart: nostalgia-rackham, page: 0}
     Natural Leather|Nostalgia Rackham|034: {hex: '#913415', method: grid-image, chart: nostalgia-rackham, page: 0}
@@ -299,9 +374,11 @@ warcolours:
     Nefara Violet|Nostalgia Rackham|083: {hex: '#A34E9F', method: grid-image, chart: nostalgia-rackham, page: 0}
     Neutral Grey|Drybrushin' paints|: {hex: '#747371', method: stated, chart: shop}
     Nightworld Blue|Nostalgia '88|62: {hex: '#00003E', method: grid-image, chart: nostalgia-88, page: 0}
+    No Man's Land|1914|: {hex: '#611300', method: grid-image, chart: 1914-set-1, page: 0}
     No-Dan-Kar Grey|Nostalgia Rackham|088: {hex: '#8EA0AE', method: grid-image, chart: nostalgia-rackham, page: 0}
     No-Dan-Kar Purple|Nostalgia Rackham|077: {hex: '#591224', method: grid-image, chart: nostalgia-rackham, page: 0}
     Noesis White|Nostalgia Rackham|041: {hex: '#DBBE78', method: grid-image, chart: nostalgia-rackham, page: 0}
+    OSL White|OSL ink|osl35: {hex: '#FFFFFF', method: grid-image, chart: osl-white, page: 0}
     Ochre Shade|Shade paints|: {hex: '#9B6521', method: stated, chart: shop}
     Ochre|Antithesis paints|: {hex: '#C5A031', method: stated, chart: shop}
     Ochre|Drybrushin' paints|: {hex: '#C69854', method: stated, chart: shop}
@@ -315,6 +392,7 @@ warcolours:
     One-coat Beige|One-coat paints|: {hex: '#E5C298', method: stated, chart: shop}
     One-coat Black|One-coat paints|: {hex: '#000000', method: stated, chart: shop}
     One-coat Blue|One-coat paints|: {hex: '#006FB7', method: stated, chart: shop}
+    One-coat Gold|One-coat paints|: {hex: '#BEA14A', method: grid-image, chart: one-coat, page: 0}
     One-coat Green|One-coat paints|: {hex: '#049F3A', method: stated, chart: shop}
     One-coat Grey|One-coat paints|: {hex: '#7B7B7B', method: stated, chart: shop}
     One-coat Magenta|One-coat paints|: {hex: '#E6007E', method: stated, chart: shop}
@@ -324,6 +402,7 @@ warcolours:
     One-coat Purple|One-coat paints|: {hex: '#5D335E', method: stated, chart: shop}
     One-coat Red-orange|One-coat paints|: {hex: '#F26522', method: stated, chart: shop}
     One-coat Red|One-coat paints|: {hex: '#DA2127', method: stated, chart: shop}
+    One-coat Silver|One-coat paints|: {hex: '#B1B1B1', method: grid-image, chart: one-coat, page: 0}
     One-coat Turquoise|One-coat paints|: {hex: '#01B78F', method: stated, chart: shop}
     One-coat Violet|One-coat paints|: {hex: '#6A397B', method: stated, chart: shop}
     One-coat White|One-coat paints|: {hex: '#FFFFFF', method: stated, chart: shop}
@@ -339,11 +418,17 @@ warcolours:
     Orc Brown|Nostalgia '88|12: {hex: '#C68E3B', method: grid-image, chart: nostalgia-88, page: 0}
     Orc Flesh Wash|Nostalgia '94|83337: {hex: '#004701', method: grid-image, chart: nostalgia-94-washes, page: 0}
     Ork Flesh|Nostalgia '88|51: {hex: '#1D5901', method: grid-image, chart: nostalgia-88, page: 0}
+    Oxidized Prayer|1914|: {hex: '#C42317', method: grid-image, chart: 1914-set-3, page: 0}
     Pale Grey|Antithesis paints|: {hex: '#CECFCE', method: stated, chart: shop}
     Palladin Turquoise|Nostalgia Rackham|056: {hex: '#007D7F', method: grid-image, chart: nostalgia-rackham, page: 0}
     Pallid Flesh|Nostalgia '98|47312: {hex: '#DFBE8B', method: grid-image, chart: nostalgia-98, page: 0}
     Parchment Yellow|Nostalgia Rackham|026: {hex: '#EAC14B', method: grid-image, chart: nostalgia-rackham, page: 0}
     Patino Green|Nostalgia Rackham|010: {hex: '#69B49F', method: grid-image, chart: nostalgia-rackham, page: 0}
+    Pearl Blue|Pearlescent paints|: {hex: '#407AC8', method: grid-image, chart: pearlescent, page: 0}
+    Pearl Green|Pearlescent paints|: {hex: '#43A982', method: grid-image, chart: pearlescent, page: 0}
+    Pearl Red|Pearlescent paints|: {hex: '#6E4070', method: grid-image, chart: pearlescent, page: 0}
+    Pearl Violet|Pearlescent paints|: {hex: '#7A4ECD', method: grid-image, chart: pearlescent, page: 0}
+    Pearl Yellow|Pearlescent paints|: {hex: '#928D4E', method: grid-image, chart: pearlescent, page: 0}
     Pearly Flesh|Nostalgia Rackham|031: {hex: '#FAD8B3', method: grid-image, chart: nostalgia-rackham, page: 0}
     Pewter|Drybrushin' paints|: {hex: '#808285', method: stated, chart: shop}
     Phthalo Blue|INKredible inks|: {hex: '#0076C2', method: stated, chart: shop}
@@ -352,6 +437,7 @@ warcolours:
     Pink Glaze|Glazing paints|: {hex: '#F4529E', method: stated, chart: shop}
     Pink Shade|Shade paints|: {hex: '#A82D4F', method: stated, chart: shop}
     Pink|Antithesis paints|: {hex: '#F4529E', method: stated, chart: shop}
+    Pitted Iron|1914|: {hex: '#48443C', method: grid-image, chart: 1914-set-1, page: 0}
     Plasma Red|Nostalgia '88|29: {hex: '#F21000', method: grid-image, chart: nostalgia-88, page: 0}
     Polished Blue|Nostalgia '88|65: {hex: '#5C5AC4', method: grid-image, chart: nostalgia-88, page: 0, confidence: medium}
     Polished Blue|Nostalgia '94|83348: {hex: '#6270A1', method: grid-image, chart: nostalgia-94-metallics, page: 0, confidence: medium}
@@ -364,6 +450,7 @@ warcolours:
     Purple Wash|Nostalgia '94|83356: {hex: '#990052', method: grid-image, chart: nostalgia-94-washes, page: 0}
     Purple|Antithesis paints|: {hex: '#8E1F5A', method: stated, chart: shop}
     Putrid Green|Nostalgia '94|83359: {hex: '#6ABA01', method: grid-image, chart: nostalgia-94-paints, page: 0}
+    Putrid Ichor|1914|: {hex: '#D5DB9B', method: grid-image, chart: 1914-set-4, page: 0}
     Quithayran Green|Nostalgia Rackham|014: {hex: '#007224', method: grid-image, chart: nostalgia-rackham, page: 0}
     Rackham Red|Nostalgia Rackham|036: {hex: '#D60002', method: grid-image, chart: nostalgia-rackham, page: 0}
     Red Glaze|Glazing paints|: {hex: '#FF2D2D', method: stated, chart: shop}
@@ -377,23 +464,29 @@ warcolours:
     Red|Antithesis paints|: {hex: '#FF2D2D', method: stated, chart: shop}
     Red|Drybrushin' paints|: {hex: '#CD6165', method: stated, chart: shop}
     Regal Blue|Nostalgia '94|83311: {hex: '#001451', method: grid-image, chart: nostalgia-94-paints, page: 0}
+    Relic Gold|1914|: {hex: '#E19A38', method: grid-image, chart: 1914-set-2, page: 0}
     Rose|Drybrushin' paints|: {hex: '#E89DA6', method: stated, chart: shop}
+    Rotting Faith|1914|: {hex: '#E1D835', method: grid-image, chart: 1914-set-4, page: 0}
     Rotting Flesh|Nostalgia '88|11: {hex: '#D8CBA1', method: grid-image, chart: nostalgia-88, page: 0}
     Rotting Flesh|Nostalgia '94|83343: {hex: '#DBDE6D', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Rotting Flesh|Nostalgia '98|47331: {hex: '#E8E08B', method: grid-image, chart: nostalgia-98, page: 0}
     Royal Yellow|Nostalgia Rackham|039: {hex: '#F8B101', method: grid-image, chart: nostalgia-rackham, page: 0}
+    Ruby Gem|Gem paints|: {hex: '#BE0000', method: grid-image, chart: gem, page: 0}
     Ruby Red|Nostalgia '94|83310: {hex: '#FF1623', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Rust Brown|Nostalgia '88|36: {hex: '#861823', method: grid-image, chart: nostalgia-88, page: 0}
     Sacred Blue|Nostalgia Rackham|008: {hex: '#5878B3', method: grid-image, chart: nostalgia-rackham, page: 0}
     Salamander Black|Nostalgia '88|40: {hex: '#002400', method: grid-image, chart: nostalgia-88, page: 0}
     Salamander Green|Nostalgia '88|39: {hex: '#004C01', method: grid-image, chart: nostalgia-88, page: 0}
+    Sanctified Steel|1914|: {hex: '#706D69', method: grid-image, chart: 1914-set-2, page: 0}
     Sand Yellow|Nostalgia Rackham|066: {hex: '#DCB148', method: grid-image, chart: nostalgia-rackham, page: 0}
     Sand|Drybrushin' paints|: {hex: '#DDC3A2', method: stated, chart: shop}
     Sap Green|INKredible inks|: {hex: '#298F3A', method: stated, chart: shop}
+    Sapphire Gem|Gem paints|: {hex: '#0E47BE', method: grid-image, chart: gem, page: 0}
     Scab Red|Nostalgia '98|47292: {hex: '#4B0000', method: grid-image, chart: nostalgia-98, page: 0}
     Scaly Green|Nostalgia '98|47333: {hex: '#113A2A', method: grid-image, chart: nostalgia-98, page: 0}
     Scarlet|INKredible inks|: {hex: '#FF421C', method: stated, chart: shop}
     Scorched Brown|Nostalgia '98|47300: {hex: '#351613', method: grid-image, chart: nostalgia-98, page: 0}
+    Scorched Timber|1914|: {hex: '#5D351C', method: grid-image, chart: 1914-set-3, page: 0}
     Scorpion Green|Nostalgia '94|83366: {hex: '#4E9E00', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Scorpion Green|Nostalgia '98|47328: {hex: '#5F7C08', method: grid-image, chart: nostalgia-98, page: 0}
     Sea Blue|Nostalgia Rackham|051: {hex: '#2F3F63', method: grid-image, chart: nostalgia-rackham, page: 0}
@@ -408,8 +501,10 @@ warcolours:
     Shadow Grey|Nostalgia '94|83345: {hex: '#A2ABAA', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Shadow Grey|Nostalgia '98|47336: {hex: '#383840', method: grid-image, chart: nostalgia-98, page: 0}
     Sharp Grey|Nostalgia Rackham|043: {hex: '#A0A0A0', method: grid-image, chart: nostalgia-rackham, page: 0}
+    Shell Khaki|1914|: {hex: '#344926', method: grid-image, chart: 1914-set-1, page: 0}
     Shining Gold|Nostalgia '88|06: {hex: '#C6B662', method: grid-image, chart: nostalgia-88, page: 0, confidence: medium}
     Shining Gold|Nostalgia '94|83306: {hex: '#E4C361', method: grid-image, chart: nostalgia-94-metallics, page: 0}
+    Silt of the Somme|1914|: {hex: '#22332D', method: grid-image, chart: 1914-set-6, page: 0}
     Silver|Drybrushin' paints|: {hex: '#B5B5B5', method: stated, chart: shop}
     Skaven Brown|Nostalgia '88|35: {hex: '#470E15', method: grid-image, chart: nostalgia-88, page: 0}
     Skin Glaze|Glazing paints|: {hex: '#C5A031', method: stated, chart: shop}
@@ -421,6 +516,7 @@ warcolours:
     Smelly Primer|Nostalgia '88|28: {hex: '#FFFFFF', method: grid-image, chart: nostalgia-88, page: 0}
     Smelly Primer|Nostalgia '94|83312: {hex: '#FFFFFF', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Smelly Primer|Nostalgia '98|47366: {hex: '#F2F2F2', method: grid-image, chart: nostalgia-98, page: 0}
+    Smog of War|1914|: {hex: '#69788F', method: grid-image, chart: 1914-set-6, page: 0}
     Snot Green|Nostalgia '94|83329: {hex: '#368300', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Snot Green|Nostalgia '98|47327: {hex: '#294F1C', method: grid-image, chart: nostalgia-98, page: 0}
     Soil of Avagddu|Nostalgia Rackham|022: {hex: '#4C1C06', method: grid-image, chart: nostalgia-rackham, page: 0}
@@ -447,7 +543,10 @@ warcolours:
     Titillating Pink|Nostalgia '88|27: {hex: '#E874B1', method: grid-image, chart: nostalgia-88, page: 0}
     Toxic Green|Nostalgia Rackham|062: {hex: '#6ABD23', method: grid-image, chart: nostalgia-rackham, page: 0}
     Toxic Red|Nostalgia Rackham|073: {hex: '#CC0003', method: grid-image, chart: nostalgia-rackham, page: 0}
+    Trench Foot|1914|: {hex: '#C0755C', method: grid-image, chart: 1914-set-2, page: 0}
+    Trench Ghost|1914|: {hex: '#DAC2A8', method: grid-image, chart: 1914-set-5, page: 0}
     Turquoise Blue|Drybrushin' paints|: {hex: '#5B9CB5', method: stated, chart: shop}
+    Turquoise Gem|Gem paints|: {hex: '#00C0C0', method: grid-image, chart: gem, page: 0}
     Turquoise Glaze|Nostalgia '94|83375: {hex: '#0FA5A4', method: grid-image, chart: nostalgia-94-washes, page: 0}
     Turquoise Green|Drybrushin' paints|: {hex: '#7CB9AE', method: stated, chart: shop}
     Turquoise Shade|Shade paints|: {hex: '#215B61', method: stated, chart: shop}
@@ -460,6 +559,7 @@ warcolours:
     Ultraviolet|Antithesis paints|: {hex: '#812E6E', method: stated, chart: shop}
     Umber|INKredible inks|: {hex: '#6E3F27', method: stated, chart: shop}
     Undead Glaze|Glazing paints|: {hex: '#E9F4C2', method: stated, chart: shop}
+    Vellum of Sin|1914|: {hex: '#F9ECD8', method: grid-image, chart: 1914-set-2, page: 0}
     Vermin Brown|Nostalgia '98|47307: {hex: '#BA652E', method: grid-image, chart: nostalgia-98, page: 0}
     Vermin Fur|Nostalgia '94|83327: {hex: '#B73F00', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Vile Green|Nostalgia '98|47335: {hex: '#2C996F', method: grid-image, chart: nostalgia-98, page: 0}
@@ -469,6 +569,7 @@ warcolours:
     Violet|Antithesis paints|: {hex: '#9E35E5', method: stated, chart: shop}
     Violet|Drybrushin' paints|: {hex: '#8767A9', method: stated, chart: shop}
     Violet|INKredible inks|: {hex: '#5A3592', method: stated, chart: shop}
+    Void Soul|1914|: {hex: '#1D3A7E', method: grid-image, chart: 1914-set-5, page: 0}
     Vomit Brown|Nostalgia '94|83360: {hex: '#FF8235', method: grid-image, chart: nostalgia-94-paints, page: 0}
     Vortex Blue|Nostalgia '88|33: {hex: '#00269F', method: grid-image, chart: nostalgia-88, page: 0}
     Waaargh! Green|Nostalgia '88|32: {hex: '#108300', method: grid-image, chart: nostalgia-88, page: 0}
@@ -476,12 +577,22 @@ warcolours:
     Warlock Purple|Nostalgia '98|47316: {hex: '#79002B', method: grid-image, chart: nostalgia-98, page: 0}
     Warm Grey Glaze|Glazing paints|: {hex: '#988B83', method: stated, chart: shop}
     Warm Grey Shade|Shade paints|: {hex: '#635F57', method: stated, chart: shop}
+    Warm Grey|Antithesis Primer|:
+      hex: '#D2BF85'
+      method: estimate
+      chart: primer-warm-grey
+      source: https://www.warcolours.com/image/catalog/paints/technique/all%20primers.jpg
     Warm Grey|Antithesis paints|: {hex: '#988B83', method: stated, chart: shop}
     Warm Grey|Drybrushin' paints|: {hex: '#B6AD9F', method: stated, chart: shop}
     Water|Antithesis paints|: {hex: '#6B979A', method: stated, chart: shop}
     White Rose|Drybrushin' paints|: {hex: '#F2E3E8', method: stated, chart: shop}
     White Yellow|Drybrushin' paints|: {hex: '#F9F7D9', method: stated, chart: shop}
     White Yellow|Nostalgia Rackham|069: {hex: '#F7EA60', method: grid-image, chart: nostalgia-rackham, page: 0}
+    White|Antithesis Primer|:
+      hex: '#E8E8E8'
+      method: estimate
+      chart: primer-white
+      source: https://www.warcolours.com/image/catalog/paints/technique/all%20primers.jpg
     White|Drybrushin' paints|: {hex: '#EAECEB', method: stated, chart: shop}
     White|INKredible inks|: {hex: '#FFFFFF', method: stated, chart: shop}
     Wildcat Grey|Nostalgia Rackham|042: {hex: '#B39F84', method: grid-image, chart: nostalgia-rackham, page: 0}

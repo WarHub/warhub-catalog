@@ -36,6 +36,21 @@ huge-miniatures:
   colours:
     Antimatter Black|Airbrush Paints|AIR285: {hex: '#000000', method: grid-image, chart: more-airbrush, page: 2}
     Antimatter Black|Model Paints|PNT169: {hex: '#000000', method: grid-image, chart: more-brush, page: 2}
+    Aqua Fuchsia|Multicolor Paints|AIR325:
+      hex: '#5762DC'
+      method: estimate
+      chart: shift-tile
+      source: https://image.nobleknight.com/h/jpg1500/humair325a.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#7167E9'}
+          - {pos: 0.3, hex: '#6965E4'}
+          - {pos: 0.5, hex: '#5762DC'}
+          - {pos: 0.7, hex: '#345DCD'}
+          - {pos: 0.9, hex: '#065ABC'}
     Aqua Wash|Model Washes|PNT215: {hex: '#018A7A', method: grid-image, chart: washes, page: 3}
     Black Wash|Model Washes|PNT188: {hex: '#000000', method: grid-image, chart: washes, page: 3}
     Blaster Blue|Airbrush Paints|AIR305: {hex: '#0864EB', method: grid-image, chart: fluorescent-airbrush, page: 2}
@@ -43,12 +58,40 @@ huge-miniatures:
     Blue Jade|Airbrush Paints|AIR271: {hex: '#0B5B5C', method: grid-image, chart: basic-airbrush, page: 1}
     Blue Lagoon|Airbrush Paints|AIR269: {hex: '#01AEBF', method: grid-image, chart: basic-airbrush, page: 1}
     Blue Lagoon|Model Paints|PNT161: {hex: '#01AEBF', method: grid-image, chart: basic-brush, page: 1}
+    Blue Maroon|Multicolor Paints|AIR326:
+      hex: '#6A4392'
+      method: estimate
+      chart: shift-tile
+      source: https://image.nobleknight.com/h/jpg1500/humair326a.jpg
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#7E4291'}
+          - {pos: 0.3, hex: '#774393'}
+          - {pos: 0.5, hex: '#6A4392'}
+          - {pos: 0.7, hex: '#4E4693'}
+          - {pos: 0.9, hex: '#2B4F9D'}
     Blue Skies|Airbrush Paints|AIR268: {hex: '#60C9DC', method: grid-image, chart: basic-airbrush, page: 1}
     Blue Skies|Model Paints|PNT235: {hex: '#60C9DC', method: grid-image, chart: basic-brush, page: 1}
     Blue Wash|Model Washes|PNT194: {hex: '#092E37', method: grid-image, chart: washes, page: 3}
     Bone White|Model Paints|PNT171: {hex: '#E9D9B5', method: grid-image, chart: more-brush, page: 2}
     Brick Red|Airbrush Paints|AIR255: {hex: '#80180F', method: grid-image, chart: basic-airbrush, page: 1}
     Brick Red|Model Paints|PNT176: {hex: '#80180F', method: grid-image, chart: basic-brush, page: 1}
+    Bronze Gold|Multicolor Paints|AIR322:
+      hex: '#CB9728'
+      method: estimate
+      chart: shift-tile
+      source: https://image.nobleknight.com/h/jpg1500/humair322a.jpg
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#D9A72C'}
+          - {pos: 0.3, hex: '#D4A12B'}
+          - {pos: 0.5, hex: '#CB9728'}
+          - {pos: 0.7, hex: '#BC8424'}
+          - {pos: 0.9, hex: '#AF6C23'}
     Bronze|Airbrush Paints|AIR316: {hex: '#946037', method: grid-image, chart: metals-airbrush, page: 3, confidence: medium}
     Bronze|Metallic Paints|PNT183: {hex: '#946037', method: grid-image, chart: metals-brush, page: 3, confidence: medium}
     Brown Leather|Airbrush Paints|AIR294: {hex: '#9F7529', method: grid-image, chart: more-airbrush, page: 2}
@@ -83,10 +126,53 @@ huge-miniatures:
     Fools Gold|Metallic Paints|PNT185: {hex: '#DABC47', method: grid-image, chart: metals-brush, page: 3, confidence: medium}
     Gamma Green|Airbrush Paints|AIR304: {hex: '#00E600', method: grid-image, chart: fluorescent-airbrush, page: 2}
     Gamma Green|Model Paints|PNT220: {hex: '#00E600', method: grid-image, chart: fluorescent-brush, page: 2}
+    Gold Green|Multicolor Paints|AIR351:
+      hex: '#518A5D'
+      method: estimate
+      chart: shift-tile
+      source: https://image.nobleknight.com/h/jpg1500/humair351a.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#3D8059'}
+          - {pos: 0.3, hex: '#43835A'}
+          - {pos: 0.5, hex: '#518A5D'}
+          - {pos: 0.7, hex: '#6F9B67'}
+          - {pos: 0.9, hex: '#A9BE86'}
     Golden Yellow|Airbrush Paints|AIR277: {hex: '#F2EB83', method: grid-image, chart: basic-airbrush, page: 1}
     Golden Yellow|Model Paints|PNT244: {hex: '#F2EB83', method: grid-image, chart: basic-brush, page: 1}
     Gold|Airbrush Paints|AIR318: {hex: '#DFAD34', method: grid-image, chart: metals-airbrush, page: 3, confidence: medium}
     Gold|Metallic Paints|PNT186: {hex: '#DFAD34', method: grid-image, chart: metals-brush, page: 3, confidence: medium}
+    Green Purple|Multicolor Paints|AIR321:
+      hex: '#585441'
+      method: estimate
+      chart: shift-tile
+      source: https://image.nobleknight.com/h/jpg1500/humair321a.jpg
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#5D4641'}
+          - {pos: 0.3, hex: '#5B4A41'}
+          - {pos: 0.5, hex: '#585441'}
+          - {pos: 0.7, hex: '#556441'}
+          - {pos: 0.9, hex: '#547340'}
+    Green Teal|Multicolor Paints|AIR324:
+      hex: '#1F7961'
+      method: estimate
+      chart: shift-tile
+      source: https://image.nobleknight.com/h/jpg1500/humair324a.jpg
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#167468'}
+          - {pos: 0.3, hex: '#197565'}
+          - {pos: 0.5, hex: '#1F7961'}
+          - {pos: 0.7, hex: '#2C815D'}
+          - {pos: 0.9, hex: '#439B61'}
     Green Wash|Model Washes|PNT195: {hex: '#243407', method: grid-image, chart: washes, page: 3}
     Iron|Airbrush Paints|AIR310: {hex: '#535353', method: grid-image, chart: metals-airbrush, page: 3, confidence: medium}
     Iron|Metallic Paints|PNT180: {hex: '#535353', method: grid-image, chart: metals-brush, page: 3, confidence: medium}
@@ -99,6 +185,21 @@ huge-miniatures:
     Marine Teal|Model Paints|PNT160: {hex: '#00918E', method: grid-image, chart: basic-brush, page: 1}
     Metal Medium|Airbrush Paints|AIR314: {hex: '#F9F9FA', method: grid-image, chart: metals-airbrush, page: 3}
     Metal Medium|Metallic Paints|PNT227: {hex: '#F9F9FA', method: grid-image, chart: metals-brush, page: 3}
+    Mint Pink|Multicolor Paints|AIR328:
+      hex: '#AAACB2'
+      method: estimate
+      chart: shift-tile
+      source: https://image.nobleknight.com/h/jpg1500/humair328a.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#C5A6BD'}
+          - {pos: 0.3, hex: '#BCA8B9'}
+          - {pos: 0.5, hex: '#AAACB2'}
+          - {pos: 0.7, hex: '#85B4A6'}
+          - {pos: 0.9, hex: '#4CC695'}
     Monarch Magenta|Airbrush Paints|AIR263: {hex: '#9A1F5E', method: grid-image, chart: basic-airbrush, page: 1}
     Monarch Magenta|Model Paints|PNT236: {hex: '#9A1F5E', method: grid-image, chart: basic-brush, page: 1}
     Nebula Orange|Airbrush Paints|AIR282: {hex: '#EC600B', method: grid-image, chart: more-airbrush, page: 2}
@@ -108,6 +209,21 @@ huge-miniatures:
     Oceanic Blue|Model Paints|PNT163: {hex: '#002B94', method: grid-image, chart: basic-brush, page: 1}
     Ochre|Airbrush Paints|AIR293: {hex: '#B88917', method: grid-image, chart: more-airbrush, page: 2}
     Ochre|Model Paints|PNT172: {hex: '#B88917', method: grid-image, chart: more-brush, page: 2}
+    Olive Red|Multicolor Paints|AIR323:
+      hex: '#7F5A1B'
+      method: estimate
+      chart: shift-tile
+      source: https://image.nobleknight.com/h/jpg1500/humair323a.jpg
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#7F501C'}
+          - {pos: 0.3, hex: '#7F541B'}
+          - {pos: 0.5, hex: '#7F5A1B'}
+          - {pos: 0.7, hex: '#80691B'}
+          - {pos: 0.9, hex: '#87841A'}
+    Orange Wash|Model Washes|PNT346: {hex: '#6E3500', method: estimate, chart: wash-splash, source: https://image.nobleknight.com/h/jpg1500/humpnt346.jpg}
     Pale Rose|Airbrush Paints|AIR289: {hex: '#E4D1CB', method: grid-image, chart: more-airbrush, page: 2}
     Pale Rose|Model Paints|PNT170: {hex: '#E4D1CB', method: grid-image, chart: more-brush, page: 2}
     Photon Purple|Airbrush Paints|AIR306: {hex: '#4121C0', method: grid-image, chart: fluorescent-airbrush, page: 2}
@@ -123,6 +239,21 @@ huge-miniatures:
     Polar White|Model Paints|PNT167: {hex: '#FFFFFF', method: grid-image, chart: more-brush, page: 2}
     Pulsewave Pink|Airbrush Paints|AIR308: {hex: '#FF0078', method: grid-image, chart: fluorescent-airbrush, page: 2}
     Pulsewave Pink|Model Paints|PNT224: {hex: '#FF0078', method: grid-image, chart: fluorescent-brush, page: 2}
+    Purple Pink|Multicolor Paints|AIR329:
+      hex: '#C545DA'
+      method: estimate
+      chart: shift-tile
+      source: https://image.nobleknight.com/h/jpg1500/humair329a.jpg
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#DC4FEC'}
+          - {pos: 0.3, hex: '#D54BE6'}
+          - {pos: 0.5, hex: '#C545DA'}
+          - {pos: 0.7, hex: '#A838C1'}
+          - {pos: 0.9, hex: '#8B2AA5'}
     Purple Wash|Model Washes|PNT193: {hex: '#461E36', method: grid-image, chart: washes, page: 3}
     Quantum Green|Airbrush Paints|AIR303: {hex: '#A3EE0B', method: grid-image, chart: fluorescent-airbrush, page: 2}
     Quantum Green|Model Paints|PNT219: {hex: '#A3EE0B', method: grid-image, chart: fluorescent-brush, page: 2}
@@ -157,6 +288,21 @@ huge-miniatures:
     Sun Orange|Model Paints|PNT156: {hex: '#FC8B01', method: grid-image, chart: more-brush, page: 2}
     Tawny|Airbrush Paints|AIR295: {hex: '#98621A', method: grid-image, chart: more-airbrush, page: 2}
     Tawny|Model Paints|PNT250: {hex: '#98621A', method: grid-image, chart: more-brush, page: 2}
+    Teal Red|Multicolor Paints|AIR327:
+      hex: '#615473'
+      method: estimate
+      chart: shift-tile
+      source: https://image.nobleknight.com/h/jpg1500/humair327a.jpg
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#704771'}
+          - {pos: 0.3, hex: '#6B4C72'}
+          - {pos: 0.5, hex: '#615473'}
+          - {pos: 0.7, hex: '#506576'}
+          - {pos: 0.9, hex: '#478481'}
+    Teal Wash|Model Washes|PNT347: {hex: '#00312D', method: estimate, chart: wash-splash, source: https://image.nobleknight.com/h/jpg1500/humpnt347.jpg}
     Terracotta|Airbrush Paints|AIR283: {hex: '#AE4E1E', method: grid-image, chart: more-airbrush, page: 2}
     Terracotta|Model Paints|PNT174: {hex: '#AE4E1E', method: grid-image, chart: more-brush, page: 2}
     Treefrog Green|Airbrush Paints|AIR275: {hex: '#98BF00', method: grid-image, chart: basic-airbrush, page: 1}

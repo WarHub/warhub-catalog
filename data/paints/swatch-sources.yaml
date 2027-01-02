@@ -23,7 +23,8 @@
 #   paints that it lists. With `gradientStops` it is for the paints whose hue shifts, and stands before a chart that
 #   reads the others of the set: so many hues are read across, down or from corner to corner, whichever way they
 #   change most. Set it only where the part shows them side by side, in an order. `isEstimate: true` says that the part
-#   shows the cap or the bottle and not the paint.
+#   shows the cap or the bottle and not the paint. Pictures that are all too dark are multiplied by `brightness`, and of those
+#   that are all too bright `gamma` darkens the middle tones: the number that brings them nearest to the known colours.
 # - type: pdf-cells -- a PDF drawn as a table of cells: the chip's size in points, and the label is
 #   what is printed to its left. `barePrefix` names the pages that print bare numbers,
 #   and `badge` the colour of the NEW badge that covers a corner of some chips.
@@ -2560,8 +2561,7 @@ kimera-kolors:
   # The picture of each box shows its colours as flat chips, beside the pigments of each or in a row. They
   # are the archive's colours: over the 26 paints of three boxes it had, the median distance is 11 in RGB.
   # The maker's colour chart (kolors-charts.pdf) is not used. Its swatches are scans, far brighter than the
-  # chips (42 over 39 paints, Dark Ochre #EE9620 against #956B23), so the three paints that are only on the
-  # chart have no colour. All read 2026-12-24.
+  # chips (42 over 39 paints, Dark Ochre #EE9620 against #956B23).
   charts:
     - id: box-shifted-primaries
       type: grid-image
@@ -2657,6 +2657,14 @@ kimera-kolors:
       sample: { x0: 0.42, y0: 0.45, x1: 0.58, y1: 0.58 }
       set: Velvet Light Blender
       names: [Parchment, Platinum, Oyster, Pale Mauve, Aurora, Blue Grey]
+    # The names stand in the middle of the chips, so the strip above them is read. The other three of the box have a colour.
+    - id: box-tenebrae
+      type: grid-image
+      url: https://alphaspel.se/media/products/13fe0de0-8ef0-4861-b385-c1df87450573
+      set: Kimera Kolors Signature Blend
+      grid: { originX: 314.7, originY: 517.7, cellWidth: 83.7, cellHeight: 16, cols: 3, rows: 1 }
+      names: [Nature Green, Undead Skintone, Tenebrous Teal]
+      sample: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.2 }
 mission-models:
   # The shop's picture of a paint is a tile of its colour. The Color Change paints are shown as bottles,
   # which look white, and have no one colour. The pearls are photographs of the paint as it is stirred, in light and shade.
@@ -3023,12 +3031,111 @@ bear-cavalry:
         - { x0: 0.27, y0: 0.60, x1: 0.34, y1: 0.74 }
         - { x0: 0.24, y0: 0.54, x1: 0.31, y1: 0.62 }
         - { x0: 0.26, y0: 0.68, x1: 0.34, y1: 0.76 }
-
+    # The strokes that are not even, and those two.
+    - id: brush-out-uneven
+      type: item-image
+      set: Acrylic Paint
+      isEstimate: true
+      rejectBackdrop: false
+      onlyCodes: [Dark Eternal Night, Emerald Scream, Forest of Shadows, Mindcrime Magenta, Pale Blue Dot, Rust in Peace,
+        Sekigahara, Violet Skies]
+      region: { x0: 0.22, y0: 0.6, x1: 0.35, y1: 0.8 }
 heller:
   # The label of each pot has a flat disc in the colour of the paint. A metal and a clear colour have one too, flat like the others.
   rps: 0.5
   charts:
     - { id: label-disc, type: item-image, rejectBackdrop: false, region: { x0: 0.465, y0: 0.605, x1: 0.535, y1: 0.66 } }
+alclad-ii:
+  # MegaHobby, a dealer, draws a ball painted with the metal or the clear colour beside each bottle, and for the primers the bottle alone.
+  rps: 0.5
+  charts:
+    - id: ball-metal
+      type: item-image
+      isEstimate: true
+      maxSpread: 100
+      rejectBackdrop: false
+      region: { x0: 0.12, y0: 0.25, x1: 0.4, y1: 0.52 }
+      urlTemplate: '{name}'
+      spellings:
+        Airframe Aluminum: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC119-Preview.png
+        Aluminum: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC101-Preview.png
+        Black Chrome: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC124-Preview.png
+        Bright Silver Candy Base: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC701-Preview.png
+        Burnt Iron: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC121-Preview.png
+        Candy Bottle Green Enamel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC707-Preview.png
+        Candy Cobalt Blue Enamel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC710-Preview.png
+        Candy Electric Blue Enamel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC709-Preview.png
+        Candy Emerald Green Enamel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC708-Preview.png
+        Candy Golden Yellow Enamel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC706-Preview.png
+        Candy Indigo Enamel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC711-Preview.png
+        Candy Lemon Yellow Enamel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC705-Preview.png
+        Candy Lime Green Enamel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC713-Preview.png
+        Candy Orange Enamel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC704-Preview.png
+        Candy Red Enamel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC702-Preview.png
+        Candy Ruby Red Enamel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC703-Preview.png
+        Candy Violet Enamel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC712-Preview.png
+        Chrome for Plastic: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC107-Preview.png
+        Copper: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC110-Preview.png
+        Dark Aluminum: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC103-Preview.png
+        Dull Aluminum: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC117-Preview.png
+        Duraluminum: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC102-Preview.png
+        Exhaust Manifold: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC123-Preview.png
+        Gloss Black Base: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC304-Preview-With-Swatch.png
+        Gold Titanium: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC118-Preview.png
+        Gun Metal: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC120-Preview.png
+        Hi-Shine Plus: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC126-Preview.png
+        Holomatic Spectral Chrome: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC205-Preview.png
+        Jet Exhaust: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC113-Preview.png
+        Magnesium: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC111-Preview.png
+        Mirrored Gold for Lexan: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC122-Preview.png
+        Pale Burnt Metal: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC104-Preview.png
+        Pale Gold: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC108-Preview.png
+        Polished Aluminum: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC105-Preview.png
+        RAF High Speed Silver: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC125-Preview.png
+        Semi Matte Aluminum: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC116-Preview.png
+        Stainless Steel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC115-Preview.png
+        Steel: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC112-Preview.png
+        White Aluminum: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC106-Preview.png
+    - id: ball-transparent
+      type: item-image
+      set: Transparent
+      isEstimate: true
+      maxSpread: 100
+      rejectBackdrop: false
+      region: { x0: 0.12, y0: 0.25, x1: 0.4, y1: 0.52 }
+      urlTemplate: '{name}'
+      spellings:
+        Armoured Glass Tint: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC408-Preview.png
+        Black/Smoke: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC405-Preview.png
+        Blue: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC403-Preview.png
+        Green: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC404-Preview.png
+        Red: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC401-Preview.png
+        Yellow: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC402-Preview.png
+    - id: ball-hot-metal
+      type: item-image
+      set: Hot Metal
+      isEstimate: true
+      maxSpread: 100
+      rejectBackdrop: false
+      region: { x0: 0.12, y0: 0.25, x1: 0.4, y1: 0.52 }
+      urlTemplate: '{name}'
+      spellings:
+        Blue: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC413-Preview.png
+        Red: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC411-Preview.png
+        Sepia: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC416-Preview.png
+        Violet: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC417-Preview.png
+    - id: bottle-primer
+      type: item-image
+      isEstimate: true
+      maxSpread: 100
+      rejectBackdrop: false
+      region: { x0: 0.4, y0: 0.63, x1: 0.6, y1: 0.72 }
+      urlTemplate: '{name}'
+      spellings:
+        Black Primer/Micro Filler: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC309-Preview.png
+        Gloss Pale Grey Base: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC315-Preview.png
+        Grey Primer/Micro Filler: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC302-Preview.png
+        White Primer/Micro Filler: https://cdn.shopify.com/s/files/1/0565/3066/5546/files/ALC306-Preview.png
 splash-paints:
   # The shop draws a colour into the picture of most paints: a hexagon of it, the letters of its name, or a ground of it behind a car,
   # an engine or a bottle. The ground of many cars is lit in the middle and dark at the edges, and does not say how bright the paint is.
@@ -3066,6 +3173,324 @@ splash-paints:
       ]
     - { id: ground-engine, type: item-image, set: Engine, region: { x0: 0.1, y0: 0.84, x1: 0.9, y1: 0.95 } }
     - { id: ground-pastel, type: item-image, set: Pastel, rejectBackdrop: false, region: { x0: 0.03, y0: 0.3, x1: 0.2, y1: 0.8 } }
+    # The grounds that are lit: bright at one height and dark at another. Read where they are brighter than two thirds of the ground, they are
+    # as near to the same colours of other makers of car paint as the even grounds are. So they are estimates, each read at the edge where
+    # it has that brightness. Without the paints that shift, and those before a ground of another colour.
+    - id: lit-ground-left-14
+      type: item-image
+      set: Automotive
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0, y0: 0.14, x1: 0.04, y1: 0.20 }
+      onlyCodes: [
+        SP-001, SP-003, SP-006, SP-009, SP-011, SP-012, SP-015, SP-017, SP-020, SP-022, SP-025, SP-028, SP-029, SP-031, SP-033,
+        SP-034, SP-036, SP-037, SP-038, SP-042, SP-044, SP-047, SP-056, SP-056, SP-060, SP-064, SP-066, SP-067, SP-071, SP-075,
+        SP-076, SP-081, SP-082, SP-089, SP-091, SP-094, SP-103, SP-107, SP-108, SP-109, SP-110, SP-112, SP-113, SP-116, SP-120,
+        SP-122, SP-123, SP-128, SP-131, SP-134, SP-137, SP-140, SP-141, SP-150, SP-151, SP-153, SP-158, SP-159, SP-160, SP-163,
+        SP-164, SP-165, SP-166, SP-171, SP-173, SP-177, SP-181, SP-186, SP-190, SP-195, SP-199, SP-201, SP-202, SP-204, SP-212,
+        SP-214, SP-216, SP-217, SP-219, SP-220, SP-227, SP-231, SP-232, SP-234, SP-235, SP-237, SP-239, SP-242, SP-243, SP-247,
+        SP-249, SP-250, SP-252, SP-256, SP-258, SP-259, SP-261, SP-265, SP-266, SP-274, SP-282, SP-283, SP-287, SP-290, SP-294,
+        SP-296, SP-298, SP-302, SP-307, SP-308, SP-309, SP-311, SP-317, SP-319, SP-320, SP-327, SP-328, SP-329, SP-334, SP-335,
+        SP-339, SP-340, SP-341, SP-342, SP-343, SP-344, SP-352, SP-353, SP-353, SP-354, SP-356, SP-357, SP-364, SP-366, SP-367,
+        SP-368, SP-377, SP-378
+      ]
+    - id: lit-ground-right-56
+      type: item-image
+      set: Automotive
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.96, y0: 0.56, x1: 1, y1: 0.62 }
+      onlyCodes: [
+        SP-010, SP-013, SP-024, SP-026, SP-027, SP-040, SP-048, SP-058, SP-062, SP-065, SP-069, SP-078, SP-079, SP-080, SP-083,
+        SP-098, SP-099, SP-100, SP-105, SP-124, SP-132, SP-133, SP-138, SP-143, SP-147, SP-151, SP-152, SP-155, SP-156, SP-175,
+        SP-182, SP-183, SP-184, SP-185, SP-191, SP-193, SP-198, SP-205, SP-207, SP-209, SP-210, SP-213, SP-221, SP-226, SP-228,
+        SP-233, SP-236, SP-245, SP-255, SP-264, SP-269, SP-270, SP-277, SP-279, SP-284, SP-289, SP-293, SP-299, SP-300, SP-301,
+        SP-304, SP-310, SP-370, SP-373, SP-374, SP-376, SP-380, SP-383
+      ]
+    - id: lit-ground-right-32
+      type: item-image
+      set: Automotive
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.96, y0: 0.32, x1: 1, y1: 0.38 }
+      onlyCodes: [
+        SP-007, SP-039, SP-046, SP-052, SP-061, SP-063, SP-077, SP-087, SP-117, SP-121, SP-135, SP-146, SP-148, SP-172, SP-178,
+        SP-211, SP-215, SP-229, SP-246, SP-251, SP-262, SP-268, SP-271, SP-278, SP-286, SP-318, SP-331, SP-360, SP-361
+      ]
+    - id: lit-ground-left-68
+      type: item-image
+      set: Automotive
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0, y0: 0.68, x1: 0.04, y1: 0.74 }
+      onlyCodes: [
+        SP-054, SP-070, SP-088, SP-090, SP-125, SP-126, SP-127, SP-168, SP-179, SP-206, SP-224, SP-276, SP-281, SP-285, SP-295,
+        SP-348, SP-358, SP-369
+      ]
+    - id: lit-ground-left-38
+      type: item-image
+      set: Automotive
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0, y0: 0.38, x1: 0.04, y1: 0.44 }
+      onlyCodes: [
+        SP-005, SP-032, SP-139, SP-144, SP-145, SP-149, SP-169, SP-174, SP-241, SP-355
+      ]
+    - id: lit-ground-right-62
+      type: item-image
+      set: Automotive
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.96, y0: 0.62, x1: 1, y1: 0.68 }
+      onlyCodes: [
+        SP-057, SP-096, SP-162, SP-244, SP-263
+      ]
+    - id: lit-ground-right-44
+      type: item-image
+      set: Automotive
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.96, y0: 0.44, x1: 1, y1: 0.50 }
+      onlyCodes: [
+        SP-161, SP-170, SP-203, SP-257
+      ]
+    - id: lit-ground-right-26
+      type: item-image
+      set: Automotive
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.96, y0: 0.26, x1: 1, y1: 0.32 }
+      onlyCodes: [
+        SP-157, SP-218, SP-225, SP-325
+      ]
+    - id: lit-ground-right-92
+      type: item-image
+      set: Automotive
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.96, y0: 0.92, x1: 1, y1: 0.98 }
+      onlyCodes: [
+        SP-068, SP-297, SP-305
+      ]
+    - id: lit-ground-right-20
+      type: item-image
+      set: Automotive
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.96, y0: 0.20, x1: 1, y1: 0.26 }
+      onlyCodes: [
+        SP-086, SP-346
+      ]
+    - id: lit-ground-right-80
+      type: item-image
+      set: Automotive
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.96, y0: 0.80, x1: 1, y1: 0.86 }
+      onlyCodes: [
+        SP-267
+      ]
+    - id: lit-ground-right-68
+      type: item-image
+      set: Automotive
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.96, y0: 0.68, x1: 1, y1: 0.74 }
+      onlyCodes: [
+        SP-345
+      ]
+    - id: lit-ground-right-38
+      type: item-image
+      set: Automotive
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.96, y0: 0.38, x1: 1, y1: 0.44 }
+      onlyCodes: [
+        SP-074
+      ]
+    # Two paints of one motorcycle, on a ground of both.
+    - { id: ground-repsol-orange, type: item-image, onlyCodes: [SP-050], isEstimate: true, region: { x0: 0, y0: 0.14, x1: 0.04, y1: 0.2 } }
+    - { id: ground-repsol-red, type: item-image, onlyCodes: [SP-051], isEstimate: true, region: { x0: 0.96, y0: 0.56, x1: 1, y1: 0.62 } }
+    # The ball in the middle, painted with the clear colour over silver.
+    - { id: ball-kandy, type: item-image, set: Kandy, isEstimate: true, maxSpread: 255, rejectBackdrop: false, region: { x0: 0.36, y0: 0.37, x1: 0.64, y1: 0.64 } }
+    - { id: spoon-clear, type: item-image, set: Clearcoat, isEstimate: true, maxSpread: 80, region: { x0: 0.14, y0: 0.8, x1: 0.34, y1: 0.86 },
+        onlyCodes: [2K Gloss Clear Blue, 2K Gloss Clear Red, 2K Gloss Clear Yellow] }
+    - { id: spoon-gloss-black, type: item-image, set: Clearcoat, isEstimate: true, onlyCodes: [2K Gloss Black], region: { x0: 0.2, y0: 0.6, x1: 0.4, y1: 0.72 } }
+    # The shoulder of the bottle, where no label is. White shows grey there, so the white ones are left out.
+    - { id: bottle-interior, type: item-image, set: Interior, isEstimate: true, maxSpread: 100, region: { x0: 0.24, y0: 0.3, x1: 0.4, y1: 0.36 },
+        onlyCodes: [SPI-001, SPI-002, SPI-003, SPI-004, SPI-005, SPI-006, SPI-007] }
+    - { id: bottle-interior-creme, type: item-image, onlyCodes: [SPI-008], isEstimate: true, region: { x0: 0.42, y0: 0.33, x1: 0.6, y1: 0.45 } }
+    - { id: bottle-primer, type: item-image, set: Primer, isEstimate: true, region: { x0: 0.4, y0: 0.72, x1: 0.6, y1: 0.78 }, onlyCodes: [SPP-004, SPP-006, SPP-007] }
+    - { id: bottle-primer-pink, type: item-image, onlyCodes: [SPP-010], isEstimate: true, region: { x0: 0.2, y0: 0.77, x1: 0.36, y1: 0.81 } }
+    - { id: bottle-primer-2k-black, type: item-image, set: Primer, onlyCodes: [2K Black Primer], isEstimate: true, region: { x0: 0.27, y0: 0.79, x1: 0.5, y1: 0.85 } }
+    - { id: bottle-primer-2k-grey, type: item-image, set: Primer, onlyCodes: [2K Grey Primer], isEstimate: true, region: { x0: 0.3, y0: 0.66, x1: 0.5, y1: 0.7 } }
+    - { id: bottle-jet-black, type: item-image, onlyCodes: [ES-018], isEstimate: true, region: { x0: 0.4, y0: 0.76, x1: 0.6, y1: 0.79 } }
+    - { id: hexagon-sheen, type: item-image, onlyCodes: [MSO-010], isEstimate: true, region: { x0: 0.35, y0: 0.35, x1: 0.65, y1: 0.55 } }
+    - { id: ground-wheels, type: item-image, set: Wheels, isEstimate: true, rejectBackdrop: false, region: { x0: 0.03, y0: 0.14, x1: 0.3, y1: 0.24 },
+        onlyCodes: [SPW-02, SPW-03, SPW-04, SPW-05, SPW-06, SPW-07] }
+    - { id: ground-wheels-gold, type: item-image, onlyCodes: [SPW-01], isEstimate: true, region: { x0: 0.02, y0: 0.4, x1: 0.09, y1: 0.55 } }
+    # The metals in printed bottles stand in a warm light that makes aluminium brown, and are not read.
+    - { id: ground-metalizer, type: item-image, set: Metalizer, isEstimate: true, rejectBackdrop: false, region: { x0: 0.02, y0: 0.4, x1: 0.25, y1: 0.6 }, onlyCodes: [SPM-15, SPM-18] }
+    - { id: ground-metalizer-carbon, type: item-image, onlyCodes: [SPM-016], isEstimate: true, region: { x0: 0.05, y0: 0.5, x1: 0.35, y1: 0.63 } }
+    - { id: ground-metalizer-rubber, type: item-image, onlyCodes: [SPM-017], isEstimate: true, region: { x0: 0.03, y0: 0.1, x1: 0.2, y1: 0.3 } }
+    - { id: bottle-metalizer-black, type: item-image, onlyCodes: [SPM-13], isEstimate: true, region: { x0: 0.44, y0: 0.3, x1: 0.56, y1: 0.37 } }
+    # The ground behind a shifting paint runs through its hues from top to bottom.
+    - { id: ground-shift, type: item-image, set: Colorshift, isEstimate: true, gradientStops: 5, maxSpread: 255, rejectBackdrop: false, region: { x0: 0.02, y0: 0.14, x1: 0.3, y1: 0.95 } }
+xtracolor:
+  # A Dutch shop photographs the tins from above, and the paint shows on the lid. All are lit too brightly, which `gamma` mends.
+  rps: 0.5
+  charts:
+    - id: lid-of-the-tin
+      type: item-image
+      isEstimate: true
+      rejectBackdrop: false
+      gamma: 1.6
+      region: { x0: 0.36, y0: 0.28, x1: 0.64, y1: 0.44 }
+      urlTemplate: '{name}'
+      spellings:
+        RAF Dark Green BS241: https://www.flashie.nl/F/TC/TC091001.jpg
+        RAF Ocean Grey: https://www.flashie.nl/F/TC/TC091006.jpg
+        RAF Middle Stone: https://www.flashie.nl/F/TC/TC091009.jpg
+        RAF Trainer Yellow: https://www.flashie.nl/F/TC/TC091011.jpg
+        Night Black (21) BS642: https://www.flashie.nl/F/TC/TC091012.jpg
+        Red Arrows Red BS537: https://www.flashie.nl/F/TC/TC091014.jpg
+        RAF Hemp 10B-21: https://www.flashie.nl/F/TC/TC091016.jpg
+        NATO Green BS285: https://www.flashie.nl/F/TC/TC091018.jpg
+        RAF Rescue Yellow BS256: https://www.flashie.nl/F/TC/TC091019.jpg
+        NIVO: https://www.flashie.nl/F/TC/TC091020.jpg
+        RFC Doped Natural Fabric: https://www.flashie.nl/F/TC/TC091021.jpg
+        RFC PC 10 Khaki: https://www.flashie.nl/F/TC/TC091022.jpg
+        RAF Lichen Green 12-B-25: https://www.flashie.nl/F/TC/TC091024.jpg
+        RAF Dark Slate Grey: https://www.flashie.nl/F/TC/TC091025.jpg
+        RAF Azure Blue: https://www.flashie.nl/F/TC/TC091026.jpg
+        Post Office Red BS538: https://www.flashie.nl/F/TC/TC091031.jpg
+        RAF Desert Pink Gulf War: https://www.flashie.nl/F/TC/TC091032.jpg
+        RAF PRU Pink: https://www.flashie.nl/F/TC/TC091034.jpg
+        RAF High Speed Silver: https://www.flashie.nl/F/TC/TC091038.jpg
+        'Deep Cream BS353, Llanbedr drones': https://www.flashie.nl/F/TC/TC091041.jpg
+        FAA Sky Grey: https://www.flashie.nl/F/TC/TC091042.jpg
+        Faded Olive Drab: https://www.flashie.nl/F/TC/TC091113.jpg
+        F-15 Interior Blue/Grey: https://www.flashie.nl/F/TC/TC091159.jpg
+        Blue Angels F/A-18 Blue 1999: https://www.flashie.nl/F/TC/TC091163.jpg
+        RLM 01 Silver: https://www.flashie.nl/F/TC/TC091216.jpg
+        RLM 24 Dunkelblau: https://www.flashie.nl/F/TC/TC091218.jpg
+        RLM 79a Sand Braun: https://www.flashie.nl/F/TC/TC091224.jpg
+        RLM 83 Dunkelgrun: https://www.flashie.nl/F/TC/TC091226.jpg
+        WWI Topside Green: https://www.flashie.nl/F/TC/TC091241.jpg
+        WWI Topside Purple: https://www.flashie.nl/F/TC/TC091242.jpg
+        WWI Underside Blue: https://www.flashie.nl/F/TC/TC091243.jpg
+        RAL 9001 Weissaluminium: https://www.flashie.nl/F/TC/TC091252.jpg
+        Boeing Grey: https://www.flashie.nl/F/TC/TC091301.jpg
+        Federal Express Purple: https://www.flashie.nl/F/TC/TC091303.jpg
+        British Airways Grey: https://www.flashie.nl/F/TC/TC091304.jpg
+        S.W. Airlines Desert Gold: https://www.flashie.nl/F/TC/TC091305.jpg
+        British Midland Blue: https://www.flashie.nl/F/TC/TC091306.jpg
+        Aer Lingus Green: https://www.flashie.nl/F/TC/TC091307.jpg
+        City Bird Green: https://www.flashie.nl/F/TC/TC091313.jpg
+        Broadmoor Light Peach.: https://www.flashie.nl/F/TC/TC091314.jpg
+        Broadmoor Bordeaux Red.: https://www.flashie.nl/F/TC/TC091315.jpg
+        Thrifty Blue.: https://www.flashie.nl/F/TC/TC091317.jpg
+        Security Service Blue: https://www.flashie.nl/F/TC/TC091318.jpg
+        Crested Butte Purple: https://www.flashie.nl/F/TC/TC091319.jpg
+        TNT Orange: https://www.flashie.nl/F/TC/TC091323.jpg
+        Japanese Army Green: https://www.flashie.nl/F/TC/TC091351.jpg
+        Japanese Army Grey: https://www.flashie.nl/F/TC/TC091352.jpg
+        Imperial Japanese Navy/IJN Green: https://www.flashie.nl/F/TC/TC091353.jpg
+        BEA Red 1960: https://www.flashie.nl/F/TC/TC091552.jpg
+    # Some of the newest are a lid alone or a sheet of the colour, and lit well.
+    - id: lid-alone
+      type: item-image
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.38, y0: 0.38, x1: 0.62, y1: 0.62 }
+      urlTemplate: '{name}'
+      spellings:
+        BAC7070 Presidential Flight Dark Blue: https://www.flashie.nl/F/TC/TC091164.jpg
+        BAC7071 Presidential Flight Light Blue: https://www.flashie.nl/F/TC/TC091165.jpg
+        SAS Red/Orange: https://www.flashie.nl/F/TC/TC091339.jpg
+        America West Pearl Grey: https://www.flashie.nl/F/TC/TC091346.jpg
+        Aloha Airlines Dark Blue: https://www.flashie.nl/F/TC/TC091348.jpg
+        Qantas Red: https://www.flashie.nl/F/TC/TC091361.jpg
+xtracrylix:
+  # A Dutch shop shows a disc of each colour from the maker's card, small and a few steps off the colours that are known. Silver shows
+  # lilac, and two stand under each other's number.
+  rps: 0.5
+  charts:
+    - id: disc-of-the-card
+      type: item-image
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.35, y0: 0.35, x1: 0.65, y1: 0.65 }
+      skipCodes: [XA1130, XA1215, XA1216]
+      urlTemplate: '{name}'
+      spellings:
+        ADC Grey FS16473: https://www.flashie2.nl/Thumbs/TC/TC911138_t.jpg
+        AMC Battle Grey FS16173: https://www.flashie2.nl/Thumbs/TC/TC911158_t.jpg
+        Africa Korps Tan Yellow RAL 8020: https://www.flashie2.nl/Thumbs/TC/TC911808_t.jpg
+        Afrika Korps Sand/Grey RAL 7027: https://www.flashie2.nl/Thumbs/TC/TC911809_t.jpg
+        Aircraft Grey/Green Matt BS283: https://www.flashie2.nl/Thumbs/TC/TC911010_t.jpg
+        Braunviolett RLM 81: https://www.flashie2.nl/Thumbs/TC/TC911210_t.jpg
+        Brit Gulf Armour Lt Stone BS361: https://www.flashie2.nl/Thumbs/TC/TC911813_t.jpg
+        British Dark Earth: https://www.flashie2.nl/Thumbs/TC/TC911817_t.jpg
+        British Deep Bronze Green: https://www.flashie2.nl/Thumbs/TC/TC911814_t.jpg
+        British Khaki Drab: https://www.flashie2.nl/Thumbs/TC/TC911816_t.jpg
+        British Mid Bronze Green: https://www.flashie2.nl/Thumbs/TC/TC911815_t.jpg
+        Dark Blue/Grey FS15237: https://www.flashie2.nl/Thumbs/TC/TC911126_t.jpg
+        Dark Compass Grey FS16320: https://www.flashie2.nl/Thumbs/TC/TC911135_t.jpg
+        Dark Grey FS16081: https://www.flashie2.nl/Thumbs/TC/TC911129_t.jpg
+        Dark Gull Grey FS16231: https://www.flashie2.nl/Thumbs/TC/TC911131_t.jpg
+        Dunkelblau RLM 24: https://www.flashie2.nl/Thumbs/TC/TC911218_t.jpg
+        Dunkelgelb: https://www.flashie2.nl/Thumbs/TC/TC911805_t.jpg
+        Dunkelgrun RLM 71: https://www.flashie2.nl/Thumbs/TC/TC911205_t.jpg
+        Dunkelgrun RLM 83: https://www.flashie2.nl/Thumbs/TC/TC911226_t.jpg
+        Faded Olive Drab: https://www.flashie2.nl/Thumbs/TC/TC911113_t.jpg
+        Forest Green FS14079: https://www.flashie2.nl/Thumbs/TC/TC911110_t.jpg
+        German Tank Interior Cream: https://www.flashie2.nl/Thumbs/TC/TC911818_t.jpg
+        Gloss Sea Blue FS15042: https://www.flashie2.nl/Thumbs/TC/TC911121_t.jpg
+        Grau RLM 02: https://www.flashie2.nl/Thumbs/TC/TC911201_t.jpg
+        Graugrun RLM 74: https://www.flashie2.nl/Thumbs/TC/TC911206_t.jpg
+        Graunbraun RAL 8000: https://www.flashie2.nl/Thumbs/TC/TC911803_t.jpg
+        Grun RLM 80: https://www.flashie2.nl/Thumbs/TC/TC911215_t.jpg
+        Gunship Grey FS16118: https://www.flashie2.nl/Thumbs/TC/TC911130_t.jpg
+        Helblau RLM 65: https://www.flashie2.nl/Thumbs/TC/TC911202_t.jpg
+        Hellblau RLM 78: https://www.flashie2.nl/Thumbs/TC/TC911214_t.jpg
+        Hellgrun RLM 82: https://www.flashie2.nl/Thumbs/TC/TC911225_t.jpg
+        Interior Green Matt FS34151: https://www.flashie2.nl/Thumbs/TC/TC911117_t.jpg
+        Intermediate Blue FS15164: https://www.flashie2.nl/Thumbs/TC/TC911125_t.jpg
+        Light Compass Grey FS16375: https://www.flashie2.nl/Thumbs/TC/TC911136_t.jpg
+        Light Grey FS16622: https://www.flashie2.nl/Thumbs/TC/TC911140_t.jpg
+        Light Gull Grey FS16440: https://www.flashie2.nl/Thumbs/TC/TC911137_t.jpg
+        Lightblau RLM 76: https://www.flashie2.nl/Thumbs/TC/TC911208_t.jpg
+        Medium Green FS14092: https://www.flashie2.nl/Thumbs/TC/TC911114_t.jpg
+        Neutral Grey FS16270: https://www.flashie2.nl/Thumbs/TC/TC911133_t.jpg
+        Night Black BS642: https://www.flashie2.nl/Thumbs/TC/TC911012_t.jpg
+        Olive Drab ANA613: https://www.flashie2.nl/Thumbs/TC/TC911112_t.jpg
+        Olive Drab FS14087: https://www.flashie2.nl/Thumbs/TC/TC911111_t.jpg
+        Olivgrun RAL 6003: https://www.flashie2.nl/Thumbs/TC/TC911806_t.jpg
+        RAF Azure Blue: https://www.flashie2.nl/Thumbs/TC/TC911026_t.jpg
+        RAF Camouflage (Barley) Grey BS626: https://www.flashie2.nl/Thumbs/TC/TC911017_t.jpg
+        RAF Dark Camouflage Grey BS629: https://www.flashie2.nl/Thumbs/TC/TC911036_t.jpg
+        RAF Dark Earth BS450: https://www.flashie2.nl/Thumbs/TC/TC911002_t.jpg
+        RAF Dark Green BS241: https://www.flashie2.nl/Thumbs/TC/TC911001_t.jpg
+        RAF Extra Dark Sea Grey BS640: https://www.flashie2.nl/Thumbs/TC/TC911005_t.jpg
+        RAF Light Aircraft Grey BS627: https://www.flashie2.nl/Thumbs/TC/TC911015_t.jpg
+        RAF Middle Stone: https://www.flashie2.nl/Thumbs/TC/TC911009_t.jpg
+        RAF Rescue Yellow BS356: https://www.flashie2.nl/Thumbs/TC/TC911019_t.jpg
+        RAF Sky BS210: https://www.flashie2.nl/Thumbs/TC/TC911007_t.jpg
+        RAF Trainer Yellow: https://www.flashie2.nl/Thumbs/TC/TC911011_t.jpg
+        RAL 7021 Panzer Grey: https://www.flashie2.nl/Thumbs/TC/TC911800_t.jpg
+        Rot RLM 23: https://www.flashie2.nl/Thumbs/TC/TC911217_t.jpg
+        Russian Tank Green: https://www.flashie2.nl/Thumbs/TC/TC911811_t.jpg
+        Sand Braun RLM 79a: https://www.flashie2.nl/Thumbs/TC/TC911224_t.jpg
+        Sandgelb RLM 79: https://www.flashie2.nl/Thumbs/TC/TC911209_t.jpg
+        Schokoladebraun RAL 8017: https://www.flashie2.nl/Thumbs/TC/TC911807_t.jpg
+        Schwarzgrau RLM 66: https://www.flashie2.nl/Thumbs/TC/TC911203_t.jpg
+        Schwarzgrun RLM 70: https://www.flashie2.nl/Thumbs/TC/TC911204_t.jpg
+        Signalbraun RAL 8002: https://www.flashie2.nl/Thumbs/TC/TC911801_t.jpg
+        Silber RLM 01: https://www.flashie2.nl/Thumbs/TC/TC911216_t.jpg
+        Tan Vietnam FS10219: https://www.flashie2.nl/Thumbs/TC/TC911102_t.jpg
+        US Gulf War Armour FS23446: https://www.flashie2.nl/Thumbs/TC/TC911812_t.jpg
+        White FS17875: https://www.flashie2.nl/Thumbs/TC/TC911141_t.jpg
 scale-modellers-supply:
   rps: 0.4
   # Beside each bottle the shop's picture has a flat tile of the colour, with its number and name across the
@@ -3077,16 +3502,58 @@ scale-modellers-supply:
       type: item-image
       region: { x0: 0.60, y0: 0.55, x1: 0.88, y1: 0.62 }
       rejectBackdrop: false
-      # The tile shows glitter or the glow in the dark, or stands for a clear primer; SMSLTD has no tile.
+      # The tile shows glitter, a run of tones or the glow in the dark, or stands for a clear primer; SMSLTD has no tile.
       skipCodes: [HS01, HS02, CR01, CR02, CR03, CR04, CR05, PRL06, PRL08, PRL10, PRL18, PRL19,
         PRL20, PRL23, EFF01, EFF02, EFF03, EFF04, EFF05, PLP04, SMSLTD01, SMSLTD02, SMSLTD03, SMSLTD04,
         SMSLTD05, SMSLTD06, SMSLTD07, SMSLTD08, SMSLTD09]
+    - { id: tile-flip, type: item-image, onlyCodes: [PRL06, PRL08, PRL10], rejectBackdrop: false, gradientStops: 5, maxSpread: 255,
+        region: { x0: 0.585, y0: 0.535, x1: 0.905, y1: 0.845 } }
+    # A tile with glitter or a run of tones, and the strong side of one that fades to white. Clear Pearl and Clear Prismatic have
+    # the colour of what is below them.
+    - { id: tile-of-tones, type: item-image, isEstimate: true, rejectBackdrop: false,
+        onlyCodes: [EFF01, EFF02, EFF03, HS01, HS02, PRL18, PRL19, PRL20, PRL23],
+        region: { x0: 0.57, y0: 0.54, x1: 0.91, y1: 0.68 } }
+    - { id: tile-crystal, type: item-image, set: Crystal, isEstimate: true, rejectBackdrop: false,
+        region: { x0: 0.57, y0: 0.62, x1: 0.66, y1: 0.74 } }
+    - { id: bottle-limited-edition, type: item-image, set: Event Limited Edition, isEstimate: true, rejectBackdrop: false,
+        region: { x0: 0.4, y0: 0.81, x1: 0.58, y1: 0.86 } }
+    # The boxes of the tramway sets print a chip of each colour.
+    - id: box-tramway-w-class
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0039/5565/4765/products/TWSET01WClass.jpg?v=1640236134
+      grid: { originX: 84.5, originY: 524.2, cellWidth: 35.5, cellHeight: 58.3, cols: 1, rows: 3 }
+      codes: { prefix: TW, start: 1, pad: 2, maxCount: 3 }
+      sample: { x0: 0.1, y0: 0.4, x1: 0.9, y1: 0.6 }
+    - id: box-tramway-sec-class
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0039/5565/4765/products/TWSET02SECClass.jpg?v=1640236120
+      grid: { originX: 84.5, originY: 524.2, cellWidth: 35.5, cellHeight: 58.3, cols: 1, rows: 3 }
+      codes: { prefix: TW, start: 4, pad: 2, maxCount: 3 }
+      sample: { x0: 0.1, y0: 0.4, x1: 0.9, y1: 0.6 }
+    - id: box-tramway-lamta
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0039/5565/4765/products/TWSET03LAMTA.jpg?v=1640236104
+      grid: { originX: 84.5, originY: 524.2, cellWidth: 35.5, cellHeight: 58.3, cols: 1, rows: 2 }
+      codes: { prefix: TW, start: 9, pad: 2, maxCount: 2 }
+      sample: { x0: 0.1, y0: 0.4, x1: 0.9, y1: 0.6 }
+    - id: box-tramway-brisbane
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0039/5565/4765/products/TWSET04Brisbane.jpg?v=1640236087
+      grid: { originX: 84.5, originY: 524.2, cellWidth: 35.5, cellHeight: 58.3, cols: 1, rows: 3 }
+      codes: { prefix: TW, start: 11, pad: 2, maxCount: 3 }
+      sample: { x0: 0.1, y0: 0.4, x1: 0.9, y1: 0.6 }
+    - id: box-tramway-sydney
+      type: grid-image
+      url: https://cdn.shopify.com/s/files/1/0039/5565/4765/products/TWSET05SydneyTram.jpg?v=1653893249
+      grid: { originX: 84.5, originY: 525.3, cellWidth: 35.5, cellHeight: 56.2, cols: 1, rows: 4 }
+      codes: { prefix: TW, start: 14, pad: 2, maxCount: 4 }
+      sample: { x0: 0.1, y0: 0.4, x1: 0.9, y1: 0.6 }
 createx:
   rps: 0.4
   # The shop has a picture CODE.jpg for nearly every colour: a tile that runs from full strength at the left to
   # thin at the right for a transparent one, or a plastic shape painted with it. The region lies in the strong part
-  # of the tile and on the flat face of the shape. Not read are Wicked Pearl-Flake and Flair, which it shows over
-  # black, and candy2o, which it shows over streaked silver: the colour one sees there is not the paint's alone.
+  # of the tile and on the flat face of the shape. Wicked Pearl-Flake and Flair it shows over black, and candy2o over
+  # streaked silver: the colour one sees there is not the paint's alone, and so an estimate.
   # In skipCodes are the whites that its light makes grey and 6001, that shows the bottle.
   charts:
     # The second picture of a Pure Pigment is one flat colour. Raw Sienna has none.
@@ -3156,6 +3623,22 @@ createx:
       codePattern: 'W0(01|17|30|50|89)'
       pages: [6, 9]
       sample: { dx: 40, dy: -54, width: 26, height: 12 }
+    # Of Hot Rod Sparkle and Hi-Lite Green one sees little more than that black.
+    - { id: shape-pearl-flake, type: item-image, set: Wicked Pearl-Flake, isEstimate: true, rejectBackdrop: false,
+        skipCodes: [W403, W420, W421, W422, W423, W424, W425, W426],
+        region: { x0: 0.3, y0: 0.45, x1: 0.5, y1: 0.6 } }
+    - { id: shape-flair, type: item-image, set: Wicked Flair, isEstimate: true, rejectBackdrop: false,
+        region: { x0: 0.4, y0: 0.46, x1: 0.55, y1: 0.58 } }
+    - { id: shape-candy2o, type: item-image, set: candy2o, isEstimate: true, rejectBackdrop: false, maxSpread: 100,
+        region: { x0: 0.42, y0: 0.4, x1: 0.58, y1: 0.8 } }
+    # Of these there is only the bottle, which shows the paint below its label. The bottles of the Pure Pigments are of a milky
+    # plastic, and those that glow in the dark look white.
+    - { id: bottle-fluorescent, type: item-image, isEstimate: true, rejectBackdrop: false, maxSpread: 110,
+        onlyCodes: ['5411', W119], region: { x0: 0.42, y0: 0.82, x1: 0.58, y1: 0.85 } }
+    - { id: bottle-opaque, type: item-image, isEstimate: true, rejectBackdrop: false, maxSpread: 80,
+        onlyCodes: [W116, W117], region: { x0: 0.42, y0: 0.84, x1: 0.58, y1: 0.89 } }
+    - { id: bottle-wicked, type: item-image, isEstimate: true, rejectBackdrop: false,
+        onlyCodes: [W118, W384, W385], region: { x0: 0.42, y0: 0.89, x1: 0.58, y1: 0.94 } }
 tru-color:
   # The maker's charts, which it calls "representative of the Tru-Color Paint product line". Each has six rows of
   # six squares, a square to the left of its label and a little below it. Those of the matte paints and of the
@@ -3188,6 +3671,11 @@ tru-color:
       sample: { dx: -45, dy: 22, width: 29, height: 8, inset: 0.1 }
     - id: chips-216-252
       url: https://trucolorpaint.com/wp-content/uploads/2016/02/216-252.pdf
+      codePattern: '(?<code>TCP-\d{3,4}):?'
+      sample: { dx: -45, dy: 22, width: 29, height: 8, inset: 0.1 }
+    - id: chips-233-285
+      # The page of the charts does not link this one.
+      url: https://trucolorpaint.com/wp-content/uploads/2016/02/233-285.pdf
       codePattern: '(?<code>TCP-\d{3,4}):?'
       sample: { dx: -45, dy: 22, width: 29, height: 8, inset: 0.1 }
     - id: chips-286-321
@@ -3316,6 +3804,45 @@ tru-color:
           '4037', '4038', '4039', '4040', '4041', '4042', '4043', '4045']
       skipCells: [20] # "Gloss Fire Engine Red", printed black
       sample: { x0: 0.2, y0: 0.3, x1: 0.45, y1: 0.7 }
+    # MegaHobby, a dealer, draws a flat ground behind each bottle: the colour of the maker's chart where there is one, its misprinted
+    # squares included, but often far from the standard that a name states, so it is an estimate. Of 371 and 521 it has another paint,
+    # 395 is clear, the light green 388 is darker there than the dark green 387, and a few have no picture.
+    - id: ground-behind-bottle
+      type: item-image
+      isEstimate: true
+      urlTemplate: 'https://cdn.shopify.com/s/files/1/0565/3066/5546/files/{code}.png'
+      rejectBackdrop: false
+      region: { x0: 0.03, y0: 0.05, x1: 0.45, y1: 0.7 }
+      skipCodes: [TCP-361, TCP-371, TCP-387, TCP-388, TCP-395, TCP-521, TCP-834, TCP-1020, TCP-1098, TCP-1106]
+    # Painted spoons, and a painted strip, in the pictures of another dealer.
+    - id: painted-spoon
+      type: item-image
+      urlTemplate: '{name}'
+      spellings:
+        Coaster Dark Blue: https://cdn.shopify.com/s/files/1/0581/3410/2098/files/Tru-Color-Paint-Railroad-Color-Acrylic-Paints-1oz-296ml-Coaster-Dark-Blue-ModelTrainStuff_492259__95937.jpg
+        Coaster Teal Blue: https://cdn.shopify.com/s/files/1/0581/3410/2098/files/Tru-Color-Paint-Railroad-Color-Acrylic-Paints-1oz-296ml-Coaster-Teal-Blue-ModelTrainStuff_492260__38667.jpg
+        Black: https://cdn.shopify.com/s/files/1/0581/3410/2098/files/tru-color-1533-wwi-details-matte-black-1-oz-acrylic-model-paint_389x268__81428.png
+      region: { x0: 0.3, y0: 0.6, x1: 0.7, y1: 0.66 }
+      onlyCodes: [TCP-1533, TCP-4200, TCP-4201]
+      isEstimate: true
+    - id: same-colour
+      type: same-colour
+      # The paints for 3D prints carry the number of the same railroad colour after a 9, and two flat paints its name.
+      colours:
+        TCP-858: TCP-027
+        TCP-859: TCP-105
+        TCP-9084: TCP-084
+        TCP-9116: TCP-116
+        TCP-9289: TCP-289
+        TCP-9290: TCP-290
+        TCP-9299: TCP-299
+        TCP-9300: TCP-300
+        TCP-9311: TCP-311
+        TCP-9313: TCP-313
+        TCP-9326: TCP-326
+        TCP-9327: TCP-327
+        TCP-9360: TCP-360
+        TCP-9373: TCP-378
 kaleido:
   # The first picture of a paint has a rectangle of its colour at the top right. The longer the name beside it, the
   # further left it stands, so the first even strip that is not the picture's own white is read. That leaves over the five
@@ -3681,7 +4208,7 @@ badger:
   # out: neon paints, and the metals of Minitaire and Modelflex, which have one yellow for two golds and one drawn grain for every
   # silver. So is Midnight Blue (D6-177), which the chart shows in the brown of Muddy Brown. The metals and iridescents of RC Air
   # have a flat field each. The coats have no sample.
-  # Stynylrez has no colours: its two charts, of 2017 and of today, show Olive Green, Neutral and Ebony Flesh otherwise.
+  # Stynylrez is read off its bottles: its two charts, of 2017 and of today, show Olive Green, Neutral and Ebony Flesh otherwise.
   charts:
     # The chart of Minitaire has two columns of 42 rows. A cell begins in the names, because a dark chip in its black frame
     # would pass for an empty one.
@@ -3736,6 +4263,81 @@ badger:
         RCA-337: { x: 420.3, y: 449.9 }, RCA-338: { x: 480.5, y: 449.9 }, RCA-339: { x: 541, y: 449.9 }, RCA-340: { x: 601.4, y: 449.9 }, RCA-341: { x: 420.3, y: 526.9 },
         RCA-342: { x: 480.5, y: 526.9 }, RCA-343: { x: 541, y: 526.9 }, RCA-344: { x: 601.4, y: 526.9 }, RCA-345: { x: 661.6, y: 526.9 }, RCA-346: { x: 723.1, y: 526.9 } }
       sample: { x0: 0.2, y0: 0.2, x1: 0.8, y1: 0.8 }
+    # The bottle below its label, in pictures of shops. Some show that of 4 US fl oz.
+    # Copper, Bronze and Gold (SNR-214 to 216) are left out, because their bottles look alike.
+    - id: stynylrez-bottle
+      type: item-image
+      set: Stynylrez
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.42, y0: 0.86, x1: 0.56, y1: 0.92 }
+      urlTemplate: '{name}'
+      spellings:
+        Dull Pink: https://www.michtoy.com/michtoy2013/products/BAD-409-1.jpg
+        Oceanic Blue: https://www.michtoy.com/michtoy2013/products/BAD-411-1.jpg
+    # These shine in the middle and below, so they are read beside that, above the label.
+    - id: stynylrez-beside-the-shine
+      type: item-image
+      set: Stynylrez
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.22, y0: 0.24, x1: 0.32, y1: 0.29 }
+      urlTemplate: '{name}'
+      spellings:
+        Gray: https://www.michtoy.com/michtoy2013/products/BAD-402.jpg
+        Black: https://www.michtoy.com/michtoy2013/products/BAD-403.jpg
+        Light Flesh: https://www.michtoy.com/michtoy2013/products/BAD-407.jpg
+        Metal: https://www.michtoy.com/michtoy2013/products/BAD-412.jpg
+    - id: stynylrez-bottle-foot
+      type: item-image
+      set: Stynylrez
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.42, y0: 0.93, x1: 0.56, y1: 0.943 }
+      urlTemplate: '{name}'
+      spellings:
+        White: https://www.michtoy.com/michtoy2013/products/BAD-201-1.jpg
+        Red Brown: https://www.michtoy.com/michtoy2013/products/BAD-204-1.jpg
+        Olive Green: https://www.michtoy.com/michtoy2013/products/BAD-405-1.jpg
+        Neutral: https://www.michtoy.com/michtoy2013/products/BAD-206-1.jpg
+    - id: stynylrez-two-bottles
+      type: item-image
+      set: Stynylrez
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.66, y0: 0.87, x1: 0.73, y1: 0.92 }
+      urlTemplate: '{name}'
+      spellings:
+        Terracotta: https://www.michtoy.com/michtoy2013/products/BAD-218.jpg
+        Pale Sage: https://www.michtoy.com/michtoy2013/products/BAD-419.jpg
+        Pale Mustard: https://www.michtoy.com/michtoy2013/products/BAD-420.jpg
+    - id: stynylrez-shoulder
+      type: item-image
+      set: Stynylrez
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.42, y0: 0.275, x1: 0.56, y1: 0.305 }
+      urlTemplate: '{name}'
+      spellings:
+        Ebony Flesh: https://www.michtoy.com/michtoy2013/products/BAD-208-1.jpg
+    - id: stynylrez-gloss
+      type: item-image
+      set: Stynylrez
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.3, y0: 0.925, x1: 0.6, y1: 0.95 }
+      urlTemplate: '{name}'
+      spellings:
+        Black Gloss: https://www.michtoy.com/michtoy2013/products/BAD-413.jpg
+    - id: ghost-tint-bottle
+      type: item-image
+      set: Minitaire Ghost Tint
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.4, y0: 0.8, x1: 0.55, y1: 0.86 }
+      urlTemplate: '{name}'
+      spellings:
+        Midnight Blue: https://image.nobleknight.com/b/jpg1500/badd6-177.jpg
 sunin7:
   # The maker's site is gone, so both charts are read from the web archive. Each patch is one flat tone. 015, an orange, is
   # printed in the red of 003, and the clear ones have no colour: these cells are skipped, and their codes not listed.
@@ -3994,6 +4596,43 @@ sunin7:
         { PC01: { x: 6, y: 3 }, PC02: { x: 129.3, y: 3 }, PC03: { x: 252.6, y: 3 }, PC05: { x: 129.3, y: 253.4 },
           PC06: { x: 252.6, y: 253.4 }, PC07: { x: 6, y: 503.8 }, PC08: { x: 129.3, y: 503.8 } }
       sample: { x0: 0.05, y0: 0.15, x1: 0.22, y1: 0.85 }
+    # "The cap is painted with the paint", says the maker's card. Several pots stand on each.
+    - id: brush-gold
+      type: item-image
+      set: Waterbased Brush
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.61, y0: 0.27, x1: 0.675, y1: 0.31 }
+      urlTemplate: '{name}'
+      spellings:
+        Old Gold: https://cdn.store-assets.com/s/623130/i/93543327.jpeg
+    - id: brush-bronze
+      type: item-image
+      set: Waterbased Brush
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.097, y0: 0.73, x1: 0.172, y1: 0.773 }
+      urlTemplate: '{name}'
+      spellings:
+        Bronze: https://cdn.store-assets.com/s/623130/i/93543327.jpeg
+    - id: brush-copper
+      type: item-image
+      set: Waterbased Brush
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.346, y0: 0.73, x1: 0.421, y1: 0.773 }
+      urlTemplate: '{name}'
+      spellings:
+        Copper: https://cdn.store-assets.com/s/623130/i/93543327.jpeg
+    - id: super-metal-purple-red
+      type: item-image
+      set: Super Metal Brush
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.888, y0: 0.681, x1: 0.935, y1: 0.714 }
+      urlTemplate: '{name}'
+      spellings:
+        Metallic Purple Red: https://cdn.store-assets.com/s/623130/i/79404954.jpeg
 darkstar:
   rps: 0.4
   charts:
@@ -4970,7 +5609,7 @@ reaper:
 warcolours:
   # The shop draws a circle in the colour of each paint. For most ranges that is a measured colour; for the Nostalgia range
   # it is often just the colour of that name (orangered), so those come from the charts that the maker sells them by. The
-  # metallic, transparent, gem and pearlescent paints have a gradient there and get no colour.
+  # metallic, transparent, gem and pearlescent paints have a gradient there, which is not read.
   charts:
     # The jubilee paint is on no chart. The shop's picture is its bottle, whose lower end shows the paint.
     - { id: jubilee-bottle, type: item-image, set: Limited editions, region: { x0: 0.3, y0: 0.85, x1: 0.7, y1: 0.9 } }
@@ -5054,6 +5693,101 @@ warcolours:
       grid: { cellWidth: 108.3, cellHeight: 122.8, cols: 4, rows: 1, originX: 758.5, originY: 1749.2 }
       codes: { prefix: '', list: ['049', '100', '099', '098'] }
       sample: { x0: 0.05, y0: 0.24, x1: 0.17, y1: 0.4 }
+    # The maker's newer charts are drawn. Balls stand for the metals, and are read between the shine and the dark edge.
+    - id: metallic
+      type: grid-image
+      url: https://www.warcolours.com/image/catalog/colourcharts/metallic-swatch-reference-v2.png
+      set: Metallic paints
+      grid: { originX: 89.7, originY: 239.5, cellWidth: 236.6, cellHeight: 239, cols: 6, rows: 4 }
+      names: [Metallic White, Metallic Silver, Metallic Tin, Metallic Pewter, Metallic Lead, Metallic Black Silver, Metallic Pale Gold, Metallic Bright Gold, Metallic Antique Gold, Metallic Black Gold, Metallic Yellow, Metallic Sand, Metallic Brown, Metallic Choco, Metallic Lemon, Metallic Green, Metallic Dark Green, Metallic Emerald, Metallic Turquoise, Metallic Sky, Metallic Blue, Metallic Ultramarine, Metallic Violet, Metallic Magenta]
+      sample: { x0: 0.331, y0: 0.626, x1: 0.382, y1: 0.676 }
+    - id: one-coat
+      type: grid-image
+      url: https://www.warcolours.com/image/catalog/colourcharts/onecoat-swatch-reference_upd-v2.png
+      set: One-coat paints
+      grid: { originX: 90, originY: 239.7, cellWidth: 284, cellHeight: 298.7, cols: 5, rows: 4 }
+      names: [One-coat White, One-coat Yellow, One-coat Orange, One-coat Red-orange, One-coat Red, One-coat Magenta, One-coat Pink, One-coat Purple, One-coat Violet, One-coat Blue, One-coat Baby-blue, One-coat Turquoise, One-coat Green, One-coat Yellow-green, One-coat Ochre, One-coat Beige, One-coat Grey, One-coat Black, One-coat Silver, One-coat Gold]
+      sample: { x0: 0.331, y0: 0.62, x1: 0.38, y1: 0.667 }
+    # Clear colours, which get darker towards the edge: read half way.
+    - id: gem
+      type: grid-image
+      url: https://www.warcolours.com/image/catalog/colourcharts/gem-swatch-reference-v2.png
+      set: Gem paints
+      grid: { originX: 88, originY: 457, cellWidth: 473.75, cellHeight: 380, cols: 3, rows: 2 }
+      names: [Citrine Gem, Emerald Gem, Turquoise Gem, Sapphire Gem, Amethyst Gem, Ruby Gem]
+      sample: { x0: 0.597, y0: 0.474, x1: 0.64, y1: 0.526 }
+    # Over white one hardly sees them, so the row over black is read.
+    - id: pearlescent
+      type: grid-image
+      url: https://www.warcolours.com/image/catalog/colourcharts/pearlescent-swatch-reference-v2.png
+      set: Pearlescent paints
+      grid: { originX: 90, originY: 1056, cellWidth: 284, cellHeight: 200, cols: 5, rows: 1 }
+      names: [Pearl Yellow, Pearl Red, Pearl Blue, Pearl Violet, Pearl Green]
+      sample: { x0: 0.36, y0: 0.3, x1: 0.64, y1: 0.7 }
+    # By daylight.
+    - id: glow
+      type: grid-image
+      url: https://www.warcolours.com/image/catalog/colourcharts/glow-swatch-reference-v2.png
+      set: Glow paint
+      grid: { originX: 650, originY: 418, cellWidth: 300, cellHeight: 300, cols: 1, rows: 1 }
+      codes: { prefix: '', list: [glow15] }
+      sample: { x0: 0.35, y0: 0.35, x1: 0.65, y1: 0.65 }
+    - id: osl-white
+      type: grid-image
+      url: https://www.warcolours.com/image/catalog/colourcharts/osl-white-reference-v2.png
+      set: OSL ink
+      grid: { originX: 650, originY: 418, cellWidth: 300, cellHeight: 300, cols: 1, rows: 1 }
+      codes: { prefix: '', list: [osl35] }
+      sample: { x0: 0.35, y0: 0.35, x1: 0.65, y1: 0.65 }
+    # Below the five bottles of each set stands a daub or a disc of each.
+    - id: 1914-set-1
+      type: grid-image
+      url: https://www.warcolours.com/image/catalog/1914/set%2001%20paints.png
+      set: '1914'
+      grid: { originX: 24.9, originY: 411, cellWidth: 95.9, cellHeight: 40, cols: 5, rows: 1 }
+      names: ['No Man''s Land', Pitted Iron, Black Mass, Antioch White, Shell Khaki]
+      sample: { x0: 0.44, y0: 0.3, x1: 0.56, y1: 0.7 }
+    - id: 1914-set-2
+      type: grid-image
+      url: https://www.warcolours.com/image/catalog/1914/set%2002%20paints.png
+      set: '1914'
+      grid: { originX: 36.4, originY: 375, cellWidth: 92.8, cellHeight: 40, cols: 5, rows: 1 }
+      names: ['Martyr''s Robe', Vellum of Sin, Sanctified Steel, Relic Gold, Trench Foot]
+      sample: { x0: 0.44, y0: 0.3, x1: 0.56, y1: 0.7 }
+    - id: 1914-set-3
+      type: grid-image
+      url: https://www.warcolours.com/image/catalog/1914/set%203%20paints.png
+      set: '1914'
+      grid: { originX: 28.3, originY: 604, cellWidth: 141.5, cellHeight: 40, cols: 5, rows: 1 }
+      names: [Coagulated Sorrow, Oxidized Prayer, Blessed Oil, Scorched Timber, Iron Lung]
+      sample: { x0: 0.44, y0: 0.3, x1: 0.56, y1: 0.7 }
+    - id: 1914-set-4
+      type: grid-image
+      url: https://www.warcolours.com/image/catalog/1914/set%204%20paints.png
+      set: '1914'
+      grid: { originX: 53.7, originY: 651, cellWidth: 156.1, cellHeight: 40, cols: 5, rows: 1 }
+      names: ['Heretic''s Bruise', Blasphemous Copper, Rotting Faith, Putrid Ichor, Fresh Stigmata]
+      sample: { x0: 0.44, y0: 0.3, x1: 0.56, y1: 0.7 }
+    - id: 1914-set-5
+      type: grid-image
+      url: https://www.warcolours.com/image/catalog/1914/set%205%20paints.jpg
+      set: '1914'
+      grid: { originX: 41, originY: 669.5, cellWidth: 163.7, cellHeight: 40, cols: 5, rows: 1 }
+      names: [Trench Ghost, Mustard Gas, Corroded Litany, Void Soul, Ash of the Innocent]
+      sample: { x0: 0.44, y0: 0.3, x1: 0.56, y1: 0.7 }
+    - id: 1914-set-6
+      type: grid-image
+      url: https://www.warcolours.com/image/catalog/1914/set%206%20paints.jpg
+      set: '1914'
+      grid: { originX: 45.8, originY: 629, cellWidth: 163.9, cellHeight: 40, cols: 5, rows: 1 }
+      names: [Hellfire Glow, Silt of the Somme, Desiccated Bone, Midnight Mass, Smog of War]
+      sample: { x0: 0.44, y0: 0.3, x1: 0.56, y1: 0.7 }
+    # One picture of the four primers. That of Ivory is drawn in a yellow green, which it cannot be.
+    - { id: primer-white, type: item-image, set: Antithesis Primer, onlyCodes: [White], isEstimate: true, rejectBackdrop: false, urlTemplate: 'https://www.warcolours.com/image/catalog/paints/technique/all%20primers.jpg', region: { x0: 0.11, y0: 0.84, x1: 0.19, y1: 0.89 } }
+    - { id: primer-warm-grey, type: item-image, set: Antithesis Primer, onlyCodes: [Warm Grey], isEstimate: true, region: { x0: 0.595, y0: 0.84, x1: 0.675, y1: 0.89 }, urlTemplate: 'https://www.warcolours.com/image/catalog/paints/technique/all%20primers.jpg' }
+    - { id: primer-cool-grey, type: item-image, set: Antithesis Primer, onlyCodes: [Cool Grey], isEstimate: true, region: { x0: 0.825, y0: 0.84, x1: 0.905, y1: 0.89 }, urlTemplate: 'https://www.warcolours.com/image/catalog/paints/technique/all%20primers.jpg' }
+    - { id: goblin-green-marker, type: item-image, set: Markers, onlyCodes: [Goblin Green Paint Marker], isEstimate: true, urlTemplate: 'https://www.warcolours.com/image/catalog/nostalgia/goblin%20green%20marker%2015mm.jpg', region: { x0: 0.18, y0: 0.78, x1: 0.24, y1: 0.89 } }
+    - { id: goblin-green-refill, type: item-image, set: Markers, onlyCodes: [Goblin Green Paint Marker Refill], isEstimate: true, urlTemplate: 'https://www.warcolours.com/image/catalog/accessories/goblin%20green%20100ml.jpg', region: { x0: 0.29, y0: 0.82, x1: 0.45, y1: 0.92 } }
 lifecolor:
   rps: 0.15
   # The maker's shop has a drawn card for each colour. The colour fills it down to a white strip with the
@@ -5094,7 +5828,7 @@ lifecolor:
     # The front of a box that is no longer sold prints a chip of each of its six colours.
     - id: polish-army-box
       type: grid-image
-      url: https://web.archive.org/web/2015im_/http://www.astromodel.it/media/catalog/product/cache/1/image/5e06319eda06f020e43594a9c230972d/x/s/xs05_3.jpg
+      url: https://web.archive.org/web/20110113193446im_/http://www.astromodel.it/media/catalog/product/cache/1/image/5e06319eda06f020e43594a9c230972d/x/s/xs05_3.jpg
       set: Color from Sets
       grid: { originX: 47.5, originY: 7, cellWidth: 32.3, cellHeight: 13, cols: 6, rows: 1 }
       codes: { prefix: UA, start: 431, maxCount: 6 }
@@ -5258,11 +5992,14 @@ lifecolor:
         Ash: 9/6/6/55439_rd.jpg
       rejectBackdrop: false
       region: { x0: 0.1, y0: 0.35, x1: 0.9, y1: 0.95 }
+    # Not read: the box of the Finnish army (LC-XS08), whose chips contradict the names. The grey is salmon, and the blue grey white.
+    - { id: chip-terracotta, type: item-image, onlyCodes: [UA226], region: { x0: 0.36, y0: 0.45, x1: 0.64, y1: 0.55 }, urlTemplate: 'https://www.bnamodelworld.com/image/cache2/1000x1000_contain/catalog/lifecolor/LC-UA226.jpg' }
+    # A drawn metal: the even band between two lights.
+    - { id: card-weathered-steel, type: item-image, onlyCodes: [UA7001], region: { x0: 0.72, y0: 0.28, x1: 0.9, y1: 0.5 }, urlTemplate: 'https://www.astromodel.it/wp-content/uploads/2026/06/7001.webp' }
 gaianotes:
   # The maker's colour chart writes the colour of each plain range into the page. It has none for the colours of
-  # the series after films and games, of which the site shows a bottle. Those pictures are not read: cap and glass
-  # are darker than the colours that the chart states, and at the best place of the glass, its neck, only half of the
-  # paints come within 40 of 255. For some paints it also shows a sample (塗装見本), a dome painted with it.
+  # the series after films and games, of which the site shows a bottle. For some paints it also shows a sample (塗装見本),
+  # a dome painted with it.
   rps: 0.5
   charts:
     - { id: colour-chart, type: stated, source: mfr-gaianotes }
@@ -5325,6 +6062,10 @@ gaianotes:
       onlyCodes: [NP004]
       region: { x0: 0.35, y0: 0.28, x1: 0.65, y1: 0.52 }
       urlTemplate: https://www.gaianotes.com/products/img/modelers_produce/sp_np4mihon.png
+    # The glass just above the label is the place of a bottle that comes nearest to the colours that the chart states. Caps are often black or
+    # white. Left out is what has no glass, cans of spray and of primer, and two whose glass is black though the paint is not.
+    - { id: shoulder-surfacer, type: item-image, set: Surfacer EVO, isEstimate: true, rejectBackdrop: false, region: { x0: 0.5, y0: 0.34, x1: 0.57, y1: 0.365 } }
+    - { id: bottle-shoulder, type: item-image, isEstimate: true, rejectBackdrop: false, region: { x0: 0.3, y0: 0.31, x1: 0.5, y1: 0.34 }, skipCodes: [GSS-02, GSS-03, P-01a, NC-011, VO-04, VO-09] }
 dspiae:
   # The colour cards of the soft tip markers show a flat field of each, a photograph of the dried paint as they
   # say. All other cards show a glossy figure, painted with it. Of the fluorescent markers the field in daylight is
@@ -5570,6 +6311,40 @@ dspiae:
         { PP-01: { x: 73, y: 3397 }, PP-02: { x: 418, y: 3400 }, PP-03: { x: 242, y: 3585 }, PP-04: { x: 71, y: 3772 }, PP-05: { x: 416, y: 3773 } }
       gradientStops: 5
       sample: { x0: 0.35, y0: 0.05, x1: 0.7, y1: 0.93 }
+    # Shapes painted with the paint, in pictures of shops.
+    - id: ready-mixed-basic-shape
+      type: item-image
+      set: Pre-Mixed Paint Basic
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.62, y0: 0.66, x1: 0.7, y1: 0.71 }
+      urlTemplate: '{name}'
+      spellings:
+        Racing Pink: https://cdn1.sgliteasset.com/mygunpla/images/product/product-8161698/8qPtaPWk6ad023cd6cc43_1792025549.jpg
+        Coral Orange: https://cdn1.sgliteasset.com/mygunpla/images/product/product-8161699/YTl5JEqA6ad023cde1490_1792025549.jpg
+        Racing Miku Green 2026 Ver.: https://cdn1.sgliteasset.com/mygunpla/images/product/product-8161700/jxurzQzo6ad023ce67e68_1792025550.jpg
+        Midnight Blue: https://cdn1.sgliteasset.com/mygunpla/images/product/product-8161701/OXFDe5iA6ad023cedea90_1792025550.jpg
+    - id: ready-mixed-metallic-figure
+      type: item-image
+      set: Pre-Mixed Paint Metallic
+      isEstimate: true
+      rejectBackdrop: false
+      maxSpread: 70
+      region: { x0: 0.53, y0: 0.58, x1: 0.8, y1: 0.7 }
+      urlTemplate: '{name}'
+      spellings:
+        Pearl Metallic Red: https://cdn1.sgliteasset.com/mygunpla/images/product/product-8176943/b3wXML3A6ad2dbae622f8_1792203694.jpg
+        Matt Metallic Gray: https://cdn1.sgliteasset.com/mygunpla/images/product/product-8176944/8tHHkbcE6ad2dbaed6216_1792203694.jpg
+        Cold Steel Metallic: https://cdn1.sgliteasset.com/mygunpla/images/product/product-8176945/1l5wyF1Q6ad2dbaf619ff_1792203695.jpg
+    - id: chrome-marker-stroke
+      type: item-image
+      set: Chrome Silver Markers
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.58, y0: 0.662, x1: 0.76, y1: 0.672 }
+      urlTemplate: '{name}'
+      spellings:
+        Chrome Silver: https://riseofgunpla.com/wp-content/uploads/2022/02/MKC-01.png
 hataka:
   # The archive, which has a few of the pictures, refuses a reader that asks for more than about fifteen a minute.
   rps: 0.2
@@ -5591,6 +6366,14 @@ hataka:
       rejectBackdrop: false
       region: *stroke
       spellings:
+        'Beige': https://www.hataka-hobby.com/userdata/public/gfx/1677/C057.jpg
+        'Vert Foncé': https://www.hataka-hobby.com/userdata/public/gfx/1683/C063.jpg
+        'Vert Olive': https://www.hataka-hobby.com/userdata/public/gfx/1714/C094.jpg
+        'Jaune d''ocre': https://www.hataka-hobby.com/userdata/public/gfx/1717/C097.jpg
+        'Terre d''ombre': https://www.hataka-hobby.com/userdata/public/gfx/1718/C098.jpg
+        'Gris Vert': https://www.hataka-hobby.com/userdata/public/gfx/1719/C099.jpg
+        'Faded Eggplant Grey': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1873/C296.jpg
+        'Signal Grey (RAL 7004, FS26295)': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1906/HTK-C334-Signal-Grey-RAL-7004%2C-FS26295.jpg
         '1945 Dunkelgelb Flash': https://web.archive.org/web/20160823052314id_/http://hataka-hobby.com/modelarstwo/uploads/2015/11/A179-244x183.png
         '507A RN Dark Grey': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1908/HTK-C501-507A-RN-Dark-Grey.jpg
         '507B RN Medium Grey': https://www.hataka-hobby.com/environment/cache/images/300_300_productGfx_1909/A502.jpg
@@ -5745,7 +6528,7 @@ huge-miniatures:
   # The maker's own chart, "Paint Range & Equivalents", as the Internet Archive has it: its first column is the maker's range. Each
   # colour stands there once for the brush (PNT) and the airbrush (AIR), "an exact color match", so each column is read for both.
   # The metals are drawn as gradients, of which the middle tone counts. The colours that shift are not on it, nor are Orange Wash
-  # and Teal Wash, which are newer.
+  # and Teal Wash, which are newer: they are read off the pictures of shops.
   rps: 0.08
   charts:
     - id: basic-brush
@@ -5836,6 +6619,37 @@ huge-miniatures:
         prefix: ''
         list: [AIR310, AIR311, AIR312, AIR313, AIR314, AIR315, AIR316, AIR317, AIR318, AIR319]
       sample: { x0: 0.1, y0: 0.08, x1: 0.9, y1: 0.7 }
+    # A tile on which the two colours turn into each other round the middle: from the left side to the top.
+    - id: shift-tile
+      type: item-image
+      isEstimate: true
+      set: Multicolor Paints
+      rejectBackdrop: false
+      maxSpread: 255
+      gradientStops: 5
+      region: { x0: 0.1, y0: 0.42, x1: 0.5, y1: 0.43 }
+      urlTemplate: '{name}'
+      spellings:
+        Green Purple: https://image.nobleknight.com/h/jpg1500/humair321a.jpg
+        Bronze Gold: https://image.nobleknight.com/h/jpg1500/humair322a.jpg
+        Olive Red: https://image.nobleknight.com/h/jpg1500/humair323a.jpg
+        Green Teal: https://image.nobleknight.com/h/jpg1500/humair324a.jpg
+        Aqua Fuchsia: https://image.nobleknight.com/h/jpg1500/humair325a.jpg
+        Blue Maroon: https://image.nobleknight.com/h/jpg1500/humair326a.jpg
+        Teal Red: https://image.nobleknight.com/h/jpg1500/humair327a.jpg
+        Mint Pink: https://image.nobleknight.com/h/jpg1500/humair328a.jpg
+        Purple Pink: https://image.nobleknight.com/h/jpg1500/humair329a.jpg
+        Gold Green: https://image.nobleknight.com/h/jpg1500/humair351a.jpg
+    - id: wash-splash
+      type: item-image
+      isEstimate: true
+      set: Model Washes
+      rejectBackdrop: false
+      region: { x0: 0.66, y0: 0.1, x1: 0.75, y1: 0.2 }
+      urlTemplate: '{name}'
+      spellings:
+        Orange Wash: https://image.nobleknight.com/h/jpg1500/humpnt346.jpg
+        Teal Wash: https://image.nobleknight.com/h/jpg1500/humpnt347.jpg
 modern-masters:
   # The even swatches of the maker's site and of its catalogue; data/paints/lists/modern-masters.yaml says which.
   rps: 0.5
@@ -7618,10 +8432,35 @@ jumpwind:
       rejectBackdrop: false
       skipCodes: [PC11]
       regions: [{ x0: 0.72, y0: 0.555, x1: 0.82, y1: 0.59 }]
+    # The caps have the colour of the paint.
+    - id: core-caps
+      type: item-image
+      set: Core Color
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.2, y0: 0.36, x1: 0.36, y1: 0.42 }
+      urlTemplate: '{name}'
+      spellings:
+        Cyan: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5189209/6ekHdKLw66c5ef754b2a9_1724247925.jpg
+        Magenta: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5189210/t1wWYwZG66c5ef766de95_1724247926.jpg
+        Yellow: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5189211/3lLIyFJT66c5ef7797021_1724247927.jpg
+        Green: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5189212/6GZzZIIJ66c5ef78bc753_1724247928.jpg
+        Violet: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5189213/PlekW2B466c5ef796d308_1724247929.jpg
+        Orange: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5189214/5wlazr8Y66c5ef7a21c96_1724247930.jpg
+    - id: hyper-caps
+      type: item-image
+      set: Neo Color
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.2, y0: 0.27, x1: 0.5, y1: 0.36 }
+      urlTemplate: '{name}'
+      spellings:
+        Hyper White: https://cdn.store-assets.com/s/1371834/i/81563899.jpg
+        Hyper Black: https://cdn.store-assets.com/s/1371834/i/81563900.jpg
 hobby-mio:
   # The maker's own pictures, where shops show them: data/paints/lists/hobby-mio.yaml. Next to the bottle stands a spoon, a cat or a
-  # coin that is painted with it. Not read: the caps of the other pens and the cats of Basic Color, which are far from the maker's
-  # own chart where that has the paint (B-07, 009).
+  # coin that is painted with it. The caps of the other pens and the cats of Basic Color give estimates only: some are far
+  # from the maker's own chart where that has the paint (B-07, 009).
   rps: 0.5
   charts:
     - {id: colour-list, type: stated, source: hobby-mio-shops}
@@ -7712,6 +8551,119 @@ hobby-mio:
       grid: { cellWidth: 61, cellHeight: 33 }
       sample: { x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.9 }
       places: { '183': { x: 580, y: 914 }, '184': { x: 713, y: 914 } }
+    - id: basic-cats
+      type: item-image
+      set: Basic Color
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.34, y0: 0.8, x1: 0.42, y1: 0.85 }
+      urlTemplate: '{name}'
+      spellings:
+        Glossy Purple: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5419805/y7wMgT9v66f026ca37adb_1727014602.jpg
+        Glossy Pink: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5419807/roVzsKPJ66f026cb246cf_1727014603.jpg
+        Glossy Azure: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5419808/y0qqT8Wi66f026cb9fb04_1727014603.jpg
+        Glossy Wine Red: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5419809/bN2f5Cgb66f026cc3221d_1727014604.jpg
+    # A brushed disc of the metal behind the pen.
+    - id: second-generation-disc
+      type: item-image
+      set: Metallic Marker Second Generation
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.05, y0: 0.5, x1: 0.2, y1: 0.75 }
+      urlTemplate: '{name}'
+      spellings:
+        Deep Stainless Steel: https://cdn.store-assets.com/s/1360660/i/113186678.jpg
+        Silver: https://cdn.store-assets.com/s/1360660/i/113186679.jpg
+        Knight Gold: https://cdn.store-assets.com/s/1360660/i/113186680.jpg
+        Dark Iron: https://cdn.store-assets.com/s/1360660/i/113186691.jpg
+        Metal Red: https://cdn.store-assets.com/s/1360660/i/113186682.jpg
+        Metal Violet: https://cdn.store-assets.com/s/1360660/i/113186689.jpg
+    - id: metallic-caps
+      type: item-image
+      set: Metallic Marker
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.19, y0: 0.64, x1: 0.27, y1: 0.68 }
+      urlTemplate: '{name}'
+      spellings:
+        Knight Gold: https://cdn.store-assets.com/s/1360660/i/113186675.jpg
+        Armor Silver: https://cdn.store-assets.com/s/1360660/i/113186676.jpg
+        Stainless Steel: https://cdn.store-assets.com/s/1360660/i/113186677.jpg
+        Metallic Red: https://cdn.store-assets.com/s/1360660/i/113186681.jpg
+        Metallic Blue: https://cdn.store-assets.com/s/1360660/i/113186683.jpg
+        Metallic Green: https://cdn.store-assets.com/s/1360660/i/113186684.jpg
+        Metallic Turquoise Green: https://cdn.store-assets.com/s/1360660/i/113186685.jpg
+        Metallic Pink: https://cdn.store-assets.com/s/1360660/i/113186686.jpg
+        Metallic Fuchsia: https://cdn.store-assets.com/s/1360660/i/113186687.jpg
+        Metallic Purple: https://cdn.store-assets.com/s/1360660/i/113186688.jpg
+        Metallic Black: https://cdn.store-assets.com/s/1360660/i/113186690.jpg
+        Metallic Antique Brass: https://cdn.store-assets.com/s/1360660/i/113186692.jpg
+    - id: soft-touch-caps
+      type: item-image
+      set: Soft Touch Marker
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.095, y0: 0.715, x1: 0.12, y1: 0.74 }
+      urlTemplate: '{name}'
+      spellings:
+        Orange: https://cdn.store-assets.com/s/1360660/i/113186693.jpg
+        Yellow: https://cdn.store-assets.com/s/1360660/i/113186694.jpg
+        Blue: https://cdn.store-assets.com/s/1360660/i/113186699.jpg
+        Normal Skin Tone: https://cdn.store-assets.com/s/1360660/i/113186704.jpg
+    - id: fluorescent-caps
+      type: item-image
+      set: Fluorescent Marker
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.365, y0: 0.73, x1: 0.385, y1: 0.75 }
+      urlTemplate: '{name}'
+      spellings:
+        Fluorescent Red: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181794/FBlDgLX666c34fb6eac00_1724075959.jpg
+        Fluorescent Yellow: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181795/Qt8xAhUO66c34fb7733ef_1724075959.jpg
+        Fluorescent Blue: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181796/S7m3er5K66c34fb82f0ca_1724075960.jpg
+        Fluorescent Green: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181797/kith885466c34fb8b61fd_1724075960.jpg
+        Fluorescent Orange: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181798/pBfCkIxl66c34fb94348d_1724075961.jpg
+        Fluorescent Pink: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181799/nZewRtCi66c34fb9b6192_1724075961.jpg
+        Fluorescent Purple: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181800/AS0BaTi966c34fba5316f_1724075962.jpg
+    - id: panel-line-caps
+      type: item-image
+      set: Panel Line Marker
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.16, y0: 0.43, x1: 0.2, y1: 0.46 }
+      urlTemplate: '{name}'
+      spellings:
+        Panel Line Black: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181802/ImtI9xGK66c34fc0ca11d_1724075968.jpg
+        Panel Line Gray: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181803/pzLnU6Uy66c34fc14ef8d_1724075969.jpg
+        Panel Line Brown: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181804/3rFOE1jn66c34fc1be9ee_1724075969.jpg
+    - id: limited-yellow
+      type: item-image
+      set: Limited Color
+      isEstimate: true
+      rejectBackdrop: false
+      maxSpread: 110
+      region: { x0: 0.53, y0: 0.29, x1: 0.59, y1: 0.33 }
+      urlTemplate: '{name}'
+      spellings:
+        '99T Yellow': https://cdn1.sgliteasset.com/mygunpla/images/product/product-5419668/So5AUo7f66f01970caacb_1727011184.jpg
+    - id: limited-pink
+      type: item-image
+      set: Limited Color
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.53, y0: 0.64, x1: 0.59, y1: 0.68 }
+      urlTemplate: '{name}'
+      spellings:
+        Pink Pig: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5419668/So5AUo7f66f01970caacb_1727011184.jpg
+    - id: surfacer-bottle
+      type: item-image
+      set: Surfacer Evo
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.42, y0: 0.915, x1: 0.58, y1: 0.935 }
+      urlTemplate: '{name}'
+      spellings:
+        NB Black Surfacer: https://cdn.shopify.com/s/files/1/0579/0095/7832/products/NB-Black-Surfacer-EVO-202.jpg?v=1650976222
 kaizo:
   # The flat chip on the picture of each paint of Mizu, measured in the middle: data/paints/lists/kaizo.yaml.
   charts:
@@ -7732,6 +8684,45 @@ kaizo:
       rejectBackdrop: false
       showsSheen: true
       region: { x0: 0.54, y0: 0.715, x1: 0.645, y1: 0.762 }
+    # The metals of the first range have the numbers and names of the later one.
+    - id: same-colour
+      type: same-colour
+      colours:
+        MC-01: KMP-01
+        MC-02: KMP-02
+        MC-03: KMP-03
+        MC-04: KMP-04
+        MC-05: KMP-05
+        MC-06: KMP-06
+    # The others of it, and its surfacers, on a small cat that is painted with them.
+    - id: barbatos-rex-cat
+      type: item-image
+      set: Barbatos Rex Metallic Color
+      isEstimate: true
+      rejectBackdrop: false
+      maxSpread: 100
+      region: { x0: 0.645, y0: 0.55, x1: 0.725, y1: 0.73 }
+      urlTemplate: '{name}'
+      spellings:
+        Glacial Blue Ice: https://cdn.shopify.com/s/files/1/0579/0095/7832/files/7A21194D-A768-4923-94C9-9FA8369144CB.webp?v=1749996017
+        Seafoam Steel: https://cdn.shopify.com/s/files/1/0579/0095/7832/files/327AC0F1-8F2C-4972-B5E1-A6ADFC05E730.webp?v=1749996201
+        Coral Alloy: https://cdn.shopify.com/s/files/1/0579/0095/7832/files/02C96CA1-9500-419A-B675-EB5A606F0D5A.webp?v=1749996513
+        Flamingo Alloy: https://cdn.shopify.com/s/files/1/0579/0095/7832/files/D7C2D1C7-ECBD-4544-A9C1-380EC1D2E90E.webp?v=1749996689
+        Steel Salmon: https://cdn.shopify.com/s/files/1/0579/0095/7832/files/8B0BB227-3740-4499-B15A-556B14D2DEC5.webp?v=1749996879
+        Lithium Lilac: https://cdn.shopify.com/s/files/1/0579/0095/7832/files/1A21E5CB-973E-4F7F-AAEF-777DC0AD45D8.webp?v=1749997016
+    - id: barbatos-rex-surfacer-cat
+      type: item-image
+      set: Barbatos Rex Surfacer
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.69, y0: 0.68, x1: 0.72, y1: 0.71 }
+      urlTemplate: '{name}'
+      spellings:
+        Gray Surfacer: https://cdn.shopify.com/s/files/1/0579/0095/7832/files/pm01_7d6f4021-f7d8-4233-ac02-0e224d60cd6f_860x860_1.webp?v=1749849763
+        White Surfacer: https://cdn.shopify.com/s/files/1/0579/0095/7832/files/2703A6E4-AE6C-4A63-A42A-6C4340B916A1.webp?v=1749998463
+        Dark Gray Surfacer: https://cdn.shopify.com/s/files/1/0579/0095/7832/files/E418E269-BF04-4D8F-915C-711ECB0B8636.webp?v=1749998209
+        Pink Surfacer: https://cdn.shopify.com/s/files/1/0579/0095/7832/files/1E0B35D7-41B3-4C3F-9941-9C6DC2093E46.webp?v=1749998044
+        Black Surfacer: https://cdn.shopify.com/s/files/1/0579/0095/7832/files/94BD4CDD-F71F-46A7-B1D0-CF1A1F726541.webp?v=1749997759
 mindwork-games:
   charts:
     - { id: colour-list, type: stated, source: mindwork-games-shop }
@@ -7839,6 +8830,20 @@ scalecoat:
         'Lehigh Valley Cornell Red #2': https://cdn.shopify.com/s/files/1/0659/2105/6856/files/2199.png?width=300
         MBTA Purple: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/2167.png?width=300
         Wabash Blue: https://cdn.shopify.com/s/files/1/0659/2105/6856/files/2170.png?width=300
+    # A jar that is drawn in the colour of its paint, and darker than it.
+    - id: shop-jar
+      type: item-image
+      isEstimate: true
+      rejectBackdrop: false
+      brightness: 1.6
+      skipCodes: ['1131', '2131']
+      region: { x0: 0.34, y0: 0.315, x1: 0.6, y1: 0.33 }
+    - id: shop-jar-and-disc
+      type: item-image
+      isEstimate: true
+      rejectBackdrop: false
+      onlyCodes: ['1131', '2131']
+      region: { x0: 0.19, y0: 0.44, x1: 0.28, y1: 0.54 }
 1-shot:
   charts:
   # Each chip stands above its label. The four metallics are photographs of a shine.
@@ -7850,8 +8855,8 @@ scalecoat:
 micro-mark:
   # The second picture of a paint in the maker's shop: a splash of its colour, drawn even. That of a bottle in the air range is the
   # same as in the other. Each address is that of the shop's list, read on 2026-12-28.
-  # Left out: Ghost Gray and Radar Absorbing Light Gray, which have one and the same picture.
-  # Makersource has none: both pictures of a paint are photographs of its bottle.
+  # Ghost Gray and Radar Absorbing Light Gray have one and the same splash. Those, the metallics and Makersource are read off the
+  # bottle, below its label.
   rps: 0.3
   charts:
     # A square of the colour stands beside the bottle.
@@ -8009,6 +9014,13 @@ micro-mark:
         White Primer: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-white-primer-acrylic-paint-20ml-hobby-supplies-4189742.jpg
         Black Primer: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-black-primer-acrylic-paint-20ml-primers-6057647.jpg
         Gray Primer: https://cdn.shopify.com/s/files/1/0648/5550/7115/files/micro-mark-gray-primer-acrylic-paint-20ml-primers-9184197.jpg
+    - { id: bottle-metallic, type: item-image, isEstimate: true, rejectBackdrop: false,
+        onlyCodes: ['29353', '29354', '29355', '29356', '29357', '29358', '29363'], region: { x0: 0.43, y0: 0.82, x1: 0.57, y1: 0.85 } }
+    - { id: bottle-gray, type: item-image, isEstimate: true, rejectBackdrop: false, onlyCodes: ['29480', '29481'],
+        region: { x0: 0.43, y0: 0.855, x1: 0.57, y1: 0.875 } }
+    # These photographs are dark: the white of Titanium White is a middle gray in its own.
+    - { id: bottle-makersource, type: item-image, set: Makersource, isEstimate: true, rejectBackdrop: false, brightness: 1.7,
+        region: { x0: 0.45, y0: 0.74, x1: 0.55, y1: 0.77 } }
 testors:
   # The chips stand above their names. The catalogue shows a colour once for the bottle, the marker and the spray.
   charts:
@@ -8738,6 +9750,171 @@ alpha-6:
         Rustique, Brick Red, Burgundy, Goldenrod, Electroshock Orange, Electroshock Magenta, Electroshock Pink,
         Electroshock Red, Electroshock Yellow, Electroshock Green, Electroshock Blue ]
     sample: {x0: 0.05, y0: 0.05, x1: 0.92, y1: 0.12}
+  # The maker shows no colours of its airbrush paints and markers. They have the names of its paints for canvas and leather, which
+  # are alike where both have one.
+  - id: same-colour
+    type: same-colour
+    colours:
+      Alpha Blue|AlphaAir: Alpha Blue|Alphakrylik
+      Alpha Green|AlphaAir: Alpha Green|Alphakrylik
+      Alpha Grey|AlphaAir: Alpha Grey|Alphakrylik
+      Alpha Orange|AlphaAir: Alpha Orange|Alphakrylik
+      Alpha Purple|AlphaAir: Alpha Purple|Alphakrylik
+      Alpha Red|AlphaAir: Alpha Red|Alphakrylik
+      Alpha White|AlphaAir: Alpha White|Alphakrylik
+      Alpha Yellow|AlphaAir: Alpha Yellow|Alphakrylik
+      Aqua|AlphaAir: Aqua|AlphaFlex
+      Army Green|AlphaAir: Army Green|Alphakrylik
+      Baby Blue|AlphaAir: Baby Blue|Alphakrylik
+      Brick Red|AlphaAir: Brick Red|Alphakrylik
+      Burgundy|AlphaAir: Burgundy|Alphakrylik
+      Burnt Caramel|AlphaAir: Burnt Caramel|Alphakrylik
+      Burnt Orange|AlphaAir: Burnt Orange|Alphakrylik
+      Caramel|AlphaAir: Caramel|Alphakrylik
+      Concord|AlphaAir: Concord|Alphakrylik
+      Coral|AlphaAir: Coral|Alphakrylik
+      Dark Blue|AlphaAir: Dark Blue|Alphakrylik
+      Dark Green|AlphaAir: Dark Green|Alphakrylik
+      Dark Grey|AlphaAir: Dark Grey|Alphakrylik
+      Dark Olive|AlphaAir: Dark Olive|Alphakrylik
+      Dark Orange|AlphaAir: Dark Orange|Alphakrylik
+      Dark Pink|AlphaAir: Dark Pink|Alphakrylik
+      Dark Yellow|AlphaAir: Dark Yellow|Alphakrylik
+      French Blue|AlphaAir: French Blue|AlphaFlex
+      Fuchsia|AlphaAir: Fuchsia|Alphakrylik
+      Goldenrod|AlphaAir: Goldenrod|Alphakrylik
+      Hot Pink|AlphaAir: Hot Pink|Alphakrylik
+      Ivory|AlphaAir: Ivory|Alphakrylik
+      Jet Black|AlphaAir: Jet Black|Alphakrylik
+      Lemon Sherbet|AlphaAir: Lemon Sherbet|Alphakrylik
+      Light Blue|AlphaAir: Light Blue|Alphakrylik
+      Medium Brown|AlphaAir: Medium Brown|Alphakrylik
+      Mint|AlphaAir: Mint|Alphakrylik
+      Monster Green|AlphaAir: Monster Green|Alphakrylik
+      Orange Sherbet|AlphaAir: Orange Sherbet|Alphakrylik
+      Peach|AlphaAir: Peach|AlphaFlex
+      Peacock|AlphaAir: Peacock|Alphakrylik
+      Raspberry Sherbet|AlphaAir: Raspberry Sherbet|Alphakrylik
+      Rustique|AlphaAir: Rustique|Alphakrylik
+      Sage|AlphaAir: Sage|AlphaFlex
+      Sea Foam|AlphaAir: Sea Foam|AlphaFlex
+      Slime Green|AlphaAir: Slime Green|Alphakrylik
+      Taupe|AlphaAir: Taupe|AlphaFlex
+      Turquoise|AlphaAir: Turquoise|Alphakrylik
+      Ultramarine|AlphaAir: Ultramarine|Alphakrylik
+      Vermilion|AlphaAir: Vermilion|Alphakrylik
+      Violet|AlphaAir: Violet|Alphakrylik
+      Baby Blue|AlphaFlex: Baby Blue|Alphakrylik
+      Burnt Orange|AlphaFlex: Burnt Orange|Alphakrylik
+      Alpha Blue|AlphaFlex Airbrush: Alpha Blue|AlphaFlex
+      Alpha Green|AlphaFlex Airbrush: Alpha Green|AlphaFlex
+      Alpha Grey|AlphaFlex Airbrush: Alpha Grey|Alphakrylik
+      Alpha Orange|AlphaFlex Airbrush: Alpha Orange|AlphaFlex
+      Alpha Purple|AlphaFlex Airbrush: Alpha Purple|AlphaFlex
+      Alpha Red|AlphaFlex Airbrush: Alpha Red|AlphaFlex
+      Alpha White|AlphaFlex Airbrush: Alpha White|AlphaFlex
+      Alpha Yellow|AlphaFlex Airbrush: Alpha Yellow|AlphaFlex
+      Aqua|AlphaFlex Airbrush: Aqua|AlphaFlex
+      Army Green|AlphaFlex Airbrush: Army Green|AlphaFlex
+      Baby Blue|AlphaFlex Airbrush: Baby Blue|Alphakrylik
+      Brick Red|AlphaFlex Airbrush: Brick Red|AlphaFlex
+      Burgundy|AlphaFlex Airbrush: Burgundy|AlphaFlex
+      Burnt Caramel|AlphaFlex Airbrush: Burnt Caramel|AlphaFlex
+      Burnt Orange|AlphaFlex Airbrush: Burnt Orange|Alphakrylik
+      Caramel|AlphaFlex Airbrush: Caramel|AlphaFlex
+      Concord|AlphaFlex Airbrush: Concord|AlphaFlex
+      Coral|AlphaFlex Airbrush: Coral|AlphaFlex
+      Dark Blue|AlphaFlex Airbrush: Dark Blue|AlphaFlex
+      Dark Green|AlphaFlex Airbrush: Dark Green|AlphaFlex
+      Dark Grey|AlphaFlex Airbrush: Dark Grey|AlphaFlex
+      Dark Olive|AlphaFlex Airbrush: Dark Olive|AlphaFlex
+      Dark Orange|AlphaFlex Airbrush: Dark Orange|AlphaFlex
+      Dark Pink|AlphaFlex Airbrush: Dark Pink|AlphaFlex
+      Dark Yellow|AlphaFlex Airbrush: Dark Yellow|AlphaFlex
+      French Blue|AlphaFlex Airbrush: French Blue|AlphaFlex
+      Fuchsia|AlphaFlex Airbrush: Fuchsia|AlphaFlex
+      Goldenrod|AlphaFlex Airbrush: Goldenrod|AlphaFlex
+      Hot Pink|AlphaFlex Airbrush: Hot Pink|AlphaFlex
+      Ivory|AlphaFlex Airbrush: Ivory|AlphaFlex
+      Jet Black|AlphaFlex Airbrush: Jet Black|AlphaFlex
+      Lemon Sherbet|AlphaFlex Airbrush: Lemon Sherbet|AlphaFlex
+      Light Blue|AlphaFlex Airbrush: Light Blue|AlphaFlex
+      Medium Brown|AlphaFlex Airbrush: Medium Brown|AlphaFlex
+      Mint|AlphaFlex Airbrush: Mint|Alphakrylik
+      Monster Green|AlphaFlex Airbrush: Monster Green|AlphaFlex
+      Orange Sherbet|AlphaFlex Airbrush: Orange Sherbet|AlphaFlex
+      Peach|AlphaFlex Airbrush: Peach|AlphaFlex
+      Peacock|AlphaFlex Airbrush: Peacock|AlphaFlex
+      Raspberry Sherbet|AlphaFlex Airbrush: Raspberry Sherbet|AlphaFlex
+      Rustique|AlphaFlex Airbrush: Rustique|AlphaFlex
+      Sage|AlphaFlex Airbrush: Sage|AlphaFlex
+      Sea Foam|AlphaFlex Airbrush: Sea Foam|AlphaFlex
+      Slime Green|AlphaFlex Airbrush: Slime Green|AlphaFlex
+      Taupe|AlphaFlex Airbrush: Taupe|AlphaFlex
+      Turquoise|AlphaFlex Airbrush: Turquoise|AlphaFlex
+      Ultramarine|AlphaFlex Airbrush: Ultramarine|AlphaFlex
+      Vermilion|AlphaFlex Airbrush: Vermilion|AlphaFlex
+      Violet|AlphaFlex Airbrush: Violet|AlphaFlex
+      Dark Green|AlphaFlex Paint Markers: Dark Green|AlphaFlex
+      Dark Grey|AlphaFlex Paint Markers: Dark Grey|AlphaFlex
+      Hot Pink|AlphaFlex Paint Markers: Hot Pink|AlphaFlex
+      Ivory|AlphaFlex Paint Markers: Ivory|AlphaFlex
+      Light Blue|AlphaFlex Paint Markers: Light Blue|AlphaFlex
+      Aqua|Alphakrylik: Aqua|AlphaFlex
+      French Blue|Alphakrylik: French Blue|AlphaFlex
+      Peach|Alphakrylik: Peach|AlphaFlex
+      Sage|Alphakrylik: Sage|AlphaFlex
+      Sea Foam|Alphakrylik: Sea Foam|AlphaFlex
+      Taupe|Alphakrylik: Taupe|AlphaFlex
+      Dark Green|Alphakrylik Paint Markers: Dark Green|Alphakrylik
+      Dark Grey|Alphakrylik Paint Markers: Dark Grey|Alphakrylik
+      Dark Yellow|Alphakrylik Paint Markers: Dark Yellow|Alphakrylik
+      Hot Pink|Alphakrylik Paint Markers: Hot Pink|Alphakrylik
+      Ivory|Alphakrylik Paint Markers: Ivory|Alphakrylik
+      Light Blue|Alphakrylik Paint Markers: Light Blue|Alphakrylik
+      Medium Brown|Alphakrylik Paint Markers: Medium Brown|Alphakrylik
+      Vermilion|Alphanamel: Vermilion|Alphakrylik
+  # The bottles of those that stand on none of the charts, in pictures of shops.
+  - id: alphaflex-bottle
+    type: item-image
+    set: AlphaFlex
+    isEstimate: true
+    rejectBackdrop: false
+    region: { x0: 0.42, y0: 0.868, x1: 0.55, y1: 0.884 }
+    urlTemplate: '{name}'
+    spellings:
+      Metallic Antique Gold: https://cdn.shopify.com/s/files/1/0269/8235/0945/products/AlphaFlex_2_5oz_MetallicAntiqueGold.jpg?v=1622632571
+      Metallic Bronze: https://cdn.shopify.com/s/files/1/0269/8235/0945/products/AlphaFlex_2_5oz_MetallicBronze.jpg?v=1622632595
+      Metallic Crimson: https://cdn.shopify.com/s/files/1/0269/8235/0945/products/AlphaFlex_2_5oz_MetallicCrimson.jpg?v=1622632696
+      Metallic Silver: https://cdn.shopify.com/s/files/1/0269/8235/0945/products/AlphaFlex_2_5oz_MetallicSilver.jpg?v=1622632741
+  - id: alphaflex-blush
+    type: item-image
+    set: AlphaFlex
+    isEstimate: true
+    rejectBackdrop: false
+    region: { x0: 0.6, y0: 0.355, x1: 0.7, y1: 0.375 }
+    urlTemplate: '{name}'
+    spellings:
+      Blush: https://cdn.shopify.com/s/files/1/0269/8235/0945/products/AlphaFlex_Blush-800x800.jpg?v=1652778089
+  - id: alphaair-blush
+    type: item-image
+    set: AlphaAir
+    isEstimate: true
+    rejectBackdrop: false
+    region: { x0: 0.63, y0: 0.37, x1: 0.71, y1: 0.39 }
+    urlTemplate: '{name}'
+    spellings:
+      Blush: https://badasscustomcoatings.ca/wp-content/uploads/2022/05/AlphaAir_Blush-800x800-1.jpg
+  - id: alphanamel-bottle
+    type: item-image
+    set: Alphanamel
+    isEstimate: true
+    rejectBackdrop: false
+    region: { x0: 0.43, y0: 0.868, x1: 0.55, y1: 0.9 }
+    urlTemplate: '{name}'
+    spellings:
+      Metallic Gold: https://badasscustomcoatings.ca/wp-content/uploads/2021/04/gold.jpg
+      Metallic Silver: https://badasscustomcoatings.ca/wp-content/uploads/2021/04/grey.jpg
 schmincke:
   # Flat coats on the maker's site and its chart of 12/2020, measured in data/paints/lists/schmincke.yaml.
   charts: [{id: colour-list, type: stated, source: schmincke-colour-charts}]
@@ -8805,6 +9982,68 @@ titan-arts:
       skipCells: [8]
       names: [Cotton White, Sweet Vanilla, Sand Beige, Pastel Pink, Dusty Pink, Dusty Blue, Dusty Green, Deep Taupe]
       sample: { x0: 0.12, y0: 0.15, x1: 0.5, y1: 0.4 }
+    # A flat tile of each in the shop of Artemiranda.
+    - id: study
+      type: item-image
+      isEstimate: true
+      set: Study Acrylic
+      rejectBackdrop: false
+      region: { x0: 0.1, y0: 0.1, x1: 0.9, y1: 0.9 }
+      urlTemplate: '{name}'
+      spellings:
+        Titanium White: https://www.artemiranda.com/716890/titan-arts-study-acrylic-titan-white-no-1-196017.jpg
+        Naples Yellow Reddish: https://www.artemiranda.com/716910/titan-arts-study-acrylic-naples-yellow-reddish-no-10-196037.jpg
+        Pyrrole Red: https://www.artemiranda.com/716925/titan-arts-study-acrylic-pyrrole-red-no-133-196052.jpg
+        Titan Yellow Lemon: https://www.artemiranda.com/716897/titan-arts-study-acrylic-titan-lemon-yellow-no-26-196024.jpg
+        Titan Yellow Medium: https://www.artemiranda.com/716901/titan-arts-study-acrylic-titan-yellow-medium-no-28-196028.jpg
+        Titan Yellow Orange: https://www.artemiranda.com/716913/titan-arts-study-acrylic-titan-yellow-orange-no-30-196040.jpg
+        Titan Red Deep: https://www.artemiranda.com/716916/titan-arts-study-acrylic-titan-red-deep-no-36-196043.jpg
+        Permanent Carmine: https://www.artemiranda.com/716919/titan-arts-study-acrylic-carmine-red-permanent-no-37-196046.jpg
+        Cadmium Red Hue: https://www.artemiranda.com/716922/titan-arts-study-acrylic-cadmium-red-hue-no-41-196049.jpg
+        Magenta: https://www.artemiranda.com/716928/titan-arts-study-acrylic-magenta-no-43-196055.jpg
+        Titan Blue: https://www.artemiranda.com/716935/titan-arts-study-acrylic-titan-blue-no-46-196062.jpg
+        Prussian Blue: https://www.artemiranda.com/716938/titan-arts-study-acrylic-prussian-blue-no-47-196065.jpg
+        Turquoise Blue: https://www.artemiranda.com/716941/titan-arts-study-acrylic-turquoise-no-48-196068.jpg
+        Primary Cyan: https://www.artemiranda.com/716944/titan-arts-study-acrylic-cyan-blue-no-55-196071.jpg
+        Ultramarine Deep: https://www.artemiranda.com/716948/titan-arts-study-acrylic-ultramarine-deep-no-56-196075.jpg
+        Zinc White: https://www.artemiranda.com/716894/titan-arts-study-acrylic-zinc-white-no-6-196021.jpg
+        Titan Violet: https://www.artemiranda.com/716932/titan-arts-study-acrylic-titan-violet-no-62-196059.jpg
+        Titan Green Light: https://www.artemiranda.com/716951/titan-arts-study-acrylic-titan-green-light-no-66-196078.jpg
+        Sap Green: https://www.artemiranda.com/716957/titan-arts-study-acrylic-sap-green-no-69-196084.jpg
+        Titan Green Deep: https://www.artemiranda.com/716954/titan-arts-study-acrylic-titan-green-deep-no-71-196081.jpg
+        Olive Green: https://www.artemiranda.com/716960/titan-arts-study-acrylic-olive-green-no-73-196087.jpg
+        Raw Umber: https://www.artemiranda.com/716963/titan-arts-study-acrylic-raw-umber-no-74-196090.jpg
+        Burnt Umber: https://www.artemiranda.com/716966/titan-arts-study-acrylic-burnt-umber-no-78-196093.jpg
+        Naples Yellow: https://www.artemiranda.com/716907/titan-arts-study-acrylic-naples-yellow-no-8-196034.jpg
+        Payne's Grey: https://www.artemiranda.com/716978/titan-arts-study-acrylic-payne-s-grey-no-81-196105.jpg
+        Ivory Black: https://www.artemiranda.com/716981/titan-arts-study-acrylic-ivory-black-no-82-196108.jpg
+        Yellow Ochre: https://www.artemiranda.com/716969/titan-arts-study-acrylic-yellow-ochre-no-88-196096.jpg
+        Royal Yellow: https://www.artemiranda.com/716904/titan-arts-study-acrylic-royal-yellow-no-9-196031.jpg
+        Raw Sienna: https://www.artemiranda.com/716972/titan-arts-study-acrylic-raw-sienna-no-90-196099.jpg
+        Burnt Sienna: https://www.artemiranda.com/716975/titan-arts-study-acrylic-burnt-sienna-no-96-196102.jpg
+    # The daub on canvas where the paint lies thick.
+    - id: extra-fine-metals
+      type: item-image
+      set: Extra Fine Acrylic
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.05, y0: 0.15, x1: 0.4, y1: 0.85 }
+      urlTemplate: '{name}'
+      spellings:
+        Gold: https://www.artemiranda.com/680292/titan-arts-extra-fine-acrylic-paint-gold-series-4-no-300-101929.jpg
+        Silver: https://www.artemiranda.com/680296/titan-arts-extra-fine-acrylic-paint-silver-series-4-no-301-101931.jpg
+        Pearl White Medium: https://www.artemiranda.com/680300/titan-arts-extra-fine-acrylic-paint-pearl-white-medium-series-4-no-303-101933.jpg
+    # The strokes of these two metals are a flat grey and orange.
+    - id: aqua-arts-bottle
+      type: item-image
+      set: Aqua Arts
+      isEstimate: true
+      rejectBackdrop: false
+      region: { x0: 0.6, y0: 0.865, x1: 0.73, y1: 0.895 }
+      urlTemplate: '{name}'
+      spellings:
+        Silver: https://vpiera.com/157582-large_default/titan-aqua-arts-silver-100ml.jpg
+        Copper: https://vpiera.com/157584-large_default/titan-aqua-arts-copper-100ml.jpg
 atelier:
   # On each chart a stroke begins full and ends thin; the full part is read. The metals are left out: a print cannot show them.
   # Free Flow has a picture for each colour instead.
@@ -10040,3 +11279,63 @@ american-crafts:
       set: Vicki Boutin Mixed Media Acrylic Paint
       region: { x0: 0.42, y0: 0.5, x1: 0.55, y1: 0.65 }
       rejectBackdrop: false
+mindtaker-miniatures:
+  # The maker's shop shows a flat disc of each paint. It allows one request an hour, so they are read from the Internet Archive, which
+  # has those of a third.
+  rps: 0.2
+  charts:
+    - id: disc
+      type: item-image
+      set: Marvelous Paint
+      rejectBackdrop: false
+      region: { x0: 0.35, y0: 0.25, x1: 0.65, y1: 0.6 }
+      urlTemplate: '{name}'
+      spellings:
+        '1K Blue': https://web.archive.org/web/20251229200404id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Blue-6-300x300.jpg
+        '90''s Base Green': https://web.archive.org/web/20230311063921id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Green-3-300x300.jpg
+        Aether Blue: https://web.archive.org/web/20230311074242id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Blue-3-300x300.jpg
+        Aged Paper Yellow: https://web.archive.org/web/20230621032959id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Yellow-3-300x300.jpg
+        Antique White: https://web.archive.org/web/20230621014354id_/https://www.mindtaker.org/wp-content/uploads/2022/01/White-4-300x300.jpg
+        August Grass Yellow: https://web.archive.org/web/20230630155824id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Yellow-2-300x300.jpg
+        Brick Red: https://web.archive.org/web/20250330195123id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Red-1-300x300.jpg
+        Bruise Purple: https://web.archive.org/web/20251229200402id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Purple-2-300x300.jpg
+        Custard Yellow: https://web.archive.org/web/20230629224545id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Yellow-4-300x300.jpg
+        Dungeon Grey: https://web.archive.org/web/20251229200402id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Grey-1-300x300.jpg
+        Ecru White: https://web.archive.org/web/20230630125622id_/https://www.mindtaker.org/wp-content/uploads/2022/01/White-3-300x300.jpg
+        Mauve: https://web.archive.org/web/20250330195126id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Purple-3-300x300.jpg
+        Midnight Black: https://web.archive.org/web/20260220040600id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Black-4-300x300.jpg
+        MindTaker Yellow: https://web.archive.org/web/20230620235414id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Yellow-1-300x300.jpg
+        Pond Blue: https://web.archive.org/web/20230311115027id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Blue-8-300x300.jpg
+        Putrid Black: https://web.archive.org/web/20260220040600id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Black-3-300x300.jpg
+        Rat Brown: https://web.archive.org/web/20251229200402id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Brown-1-300x300.jpg
+        Red Brown: https://web.archive.org/web/20251229200402id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Brown-5-300x300.jpg
+        Secret Purple: https://web.archive.org/web/20250330195030id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Purple-4-300x300.jpg
+        Sky Blue: https://web.archive.org/web/20251229200404id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Blue-7-300x300.jpg
+        Storm Blue: https://web.archive.org/web/20251229200404id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Blue-4-300x300.jpg
+        Uniform Grey: https://web.archive.org/web/20251229200402id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Grey-3-300x300.jpg
+        Volcanic Black: https://web.archive.org/web/20251229200404id_/https://www.mindtaker.org/wp-content/uploads/2022/01/Black-1-300x300.jpg
+        White: https://web.archive.org/web/20230621070015id_/https://www.mindtaker.org/wp-content/uploads/2022/01/White-5--300x300.jpg
+villainy-ink:
+  # A Swedish shop has the maker's posters. Those of the first range are drawn around a splash in the colour of the wash, those of the
+  # second show a pool of it.
+  rps: 0.5
+  charts:
+    - id: poster-splash
+      type: item-image
+      isEstimate: true
+      region: { x0: 0.58, y0: 0.83, x1: 0.604, y1: 0.885 }
+      urlTemplate: '{name}'
+      spellings:
+        Carrion Crimson: https://alphaspel.se/media/products/8de80954-fece-42cc-8750-6fdb6b46361f
+        Coelia Green: https://alphaspel.se/media/products/3078eb50-a205-4bf0-b5d0-c63a97c15ba3
+        Decay of Death: https://alphaspel.se/media/products/29d29ab1-31dd-46e8-b27e-f7a5662797bb
+        Dystopian Brown: https://alphaspel.se/media/products/928a7ce5-2a4f-4a91-bf02-1219f5da6630
+        'Goon''s Grime': https://alphaspel.se/media/products/de5b499e-0fd7-4965-a51f-d728917b1538
+        Ichor of the Damned: https://alphaspel.se/media/products/823130a5-03a2-403e-8460-92807d24255c
+        Sector Rust: https://alphaspel.se/media/products/8dd42724-d120-482c-babc-c6f61710732d
+    - { id: pool-all-is-dust, type: item-image, onlyCodes: [VI-014], maxSpread: 80, region: { x0: 0.24, y0: 0.1, x1: 0.27, y1: 0.22 }, urlTemplate: 'https://alphaspel.se/media/products/72367187-778e-482a-8059-e5db62dcb3c7' }
+    - { id: pool-blighted-bone-ochre, type: item-image, onlyCodes: [VI-013], maxSpread: 80, region: { x0: 0.24, y0: 0.34, x1: 0.27, y1: 0.46 }, urlTemplate: 'https://alphaspel.se/media/products/3f0bba89-af4e-4202-87b0-08a7ac27b573' }
+    - { id: pool-caput-mortuum, type: item-image, onlyCodes: [VI-011], maxSpread: 80, region: { x0: 0.28, y0: 0.82, x1: 0.31, y1: 0.94 }, urlTemplate: 'https://alphaspel.se/media/products/e5847728-86fa-4edd-b7b7-502329bd53b9' }
+    - { id: pool-decrepit-filth, type: item-image, onlyCodes: [VI-009], maxSpread: 80, region: { x0: 0.22, y0: 0.84, x1: 0.25, y1: 0.96 }, urlTemplate: 'https://alphaspel.se/media/products/32fa5325-2848-414d-8e5d-f9654a3857b7' }
+    - { id: pool-ex-machina, type: item-image, onlyCodes: [VI-015], maxSpread: 80, region: { x0: 0.24, y0: 0.5, x1: 0.27, y1: 0.62 }, urlTemplate: 'https://alphaspel.se/media/products/79594f43-c785-4d0c-8e70-51742dcb39e8' }
+    - { id: pool-umbral-nightshade, type: item-image, onlyCodes: [VI-010], maxSpread: 80, region: { x0: 0.22, y0: 0.76, x1: 0.25, y1: 0.88 }, urlTemplate: 'https://alphaspel.se/media/products/39737a04-6dee-41ff-9aaf-1aa22167125a' }

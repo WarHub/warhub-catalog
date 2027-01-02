@@ -16,6 +16,12 @@ hobby-mio:
       source: https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2Fmygunpla%2Fimages%2Fproduct%2Fproduct-5181808%2FSPCldwnO66c34fc46e559_1724075972.jpg&w=3840&q=85
       sourceSha256: 36feb34effbe768de65018eda37d3e3d8ce415240d6045727254bcdc71243978
   colours:
+    99T Yellow|Limited Color|SP01:
+      hex: '#FFC040'
+      method: estimate
+      chart: limited-yellow
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5419668/So5AUo7f66f01970caacb_1727011184.jpg
+      confidence: medium
     Antique Gold|Super Metallic Marker|:
       hex: '#8F5F42'
       method: grid-image
@@ -32,6 +38,12 @@ hobby-mio:
           - {pos: 0.7, hex: '#C08A63'}
           - {pos: 0.9, hex: '#FCCEA5'}
     Armor Black|Mecha Marker|MC01: {hex: '#25354D', method: item-image, chart: mecha-markers}
+    Armor Silver|Metallic Marker|M-02:
+      hex: '#C1C1B6'
+      method: estimate
+      chart: metallic-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186676.jpg
+      confidence: medium
     Armor White|Mecha Marker|MC02: {hex: '#B6BEC9', method: item-image, chart: mecha-markers}
     Awakening Red|Laser Pearlescent Marker|P-03:
       hex: '#AD6A8A'
@@ -50,6 +62,11 @@ hobby-mio:
     Black Surfacer|Acrylic Surfacer|W201: {hex: '#090909', method: item-image, chart: acrylic-surfacer-coins}
     Black|Acrylic Basic Color|W002: {hex: '#050505', method: stated, chart: colour-list}
     Blue|Acrylic Basic Color|W005: {hex: '#2459B3', method: stated, chart: colour-list}
+    Blue|Soft Touch Marker|B-06:
+      hex: '#298CF1'
+      method: estimate
+      chart: soft-touch-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186699.jpg
     Champagne Gold (Light)|Acrylic Metal Color|W108:
       hex: '#EFDAAB'
       method: item-image
@@ -134,6 +151,11 @@ hobby-mio:
           - {pos: 0.5, hex: '#3A4042'}
           - {pos: 0.7, hex: '#777D7F'}
           - {pos: 0.9, hex: '#9DA5A9'}
+    Dark Iron|Metallic Marker Second Generation|MK-114:
+      hex: '#424242'
+      method: estimate
+      chart: second-generation-disc
+      source: https://cdn.store-assets.com/s/1360660/i/113186691.jpg
     Deep Skin Tone|Soft Touch Marker|B-10: {hex: '#F1C2A2', method: stated, chart: colour-list}
     Deep Stainless Steel|Acrylic Metal Color|W103:
       hex: '#828389'
@@ -163,6 +185,12 @@ hobby-mio:
           - {pos: 0.5, hex: '#ACB8B6'}
           - {pos: 0.7, hex: '#C8D2D0'}
           - {pos: 0.9, hex: '#E2ECEB'}
+    Deep Stainless Steel|Metallic Marker Second Generation|MK-103:
+      hex: '#736E6B'
+      method: estimate
+      chart: second-generation-disc
+      source: https://cdn.store-assets.com/s/1360660/i/113186678.jpg
+      confidence: medium
     Detail Metal Color|Metallic Color|105:
       hex: '#7C9195'
       method: item-image
@@ -222,15 +250,71 @@ hobby-mio:
     Flaming Red|Acrylic Premium Color|W803: {hex: '#F91916', method: stated, chart: colour-list}
     Flaming Red|Mecha Color|053: {hex: '#E93122', method: stated, chart: colour-list}
     Flaming Red|Mecha Marker|MC03: {hex: '#EF3A42', method: item-image, chart: mecha-markers}
+    Fluorescent Blue|Fluorescent Marker|MF03:
+      hex: '#3689F3'
+      method: estimate
+      chart: fluorescent-caps
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181796/S7m3er5K66c34fb82f0ca_1724075960.jpg
+    Fluorescent Green|Fluorescent Marker|MF04:
+      hex: '#4ADC49'
+      method: estimate
+      chart: fluorescent-caps
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181797/kith885466c34fb8b61fd_1724075960.jpg
+    Fluorescent Orange|Fluorescent Marker|MF05:
+      hex: '#F29449'
+      method: estimate
+      chart: fluorescent-caps
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181798/pBfCkIxl66c34fb94348d_1724075961.jpg
+    Fluorescent Pink|Fluorescent Marker|MF06:
+      hex: '#F522AA'
+      method: estimate
+      chart: fluorescent-caps
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181799/nZewRtCi66c34fb9b6192_1724075961.jpg
+    Fluorescent Purple|Fluorescent Marker|MF07:
+      hex: '#8D18DD'
+      method: estimate
+      chart: fluorescent-caps
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181800/AS0BaTi966c34fba5316f_1724075962.jpg
+    Fluorescent Red|Fluorescent Marker|MF01:
+      hex: '#FE1B1C'
+      method: estimate
+      chart: fluorescent-caps
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181794/FBlDgLX666c34fb6eac00_1724075959.jpg
+      confidence: medium
+    Fluorescent Yellow|Fluorescent Marker|MF02:
+      hex: '#DDD91F'
+      method: estimate
+      chart: fluorescent-caps
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181795/Qt8xAhUO66c34fb7733ef_1724075959.jpg
     GK Surfacer|Surfacer Evo|205: {hex: '#9F9F9A', method: stated, chart: colour-list}
     Gloss Black Surfacer|Acrylic Surfacer|W205: {hex: '#090909', method: item-image, chart: acrylic-surfacer-coins}
+    Glossy Azure|Basic Color|014:
+      hex: '#0191DB'
+      method: estimate
+      chart: basic-cats
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5419808/y0qqT8Wi66f026cb9fb04_1727014603.jpg
     Glossy Black|Basic Color|002: {hex: '#000002', method: stated, chart: colour-list}
     Glossy Blue|Basic Color|005: {hex: '#204EA0', method: stated, chart: colour-list}
     Glossy Green|Basic Color|006: {hex: '#2D963A', method: stated, chart: colour-list}
     Glossy Orange|Basic Color|004: {hex: '#E85304', method: stated, chart: colour-list}
+    Glossy Pink|Basic Color|013:
+      hex: '#D98FC0'
+      method: estimate
+      chart: basic-cats
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5419807/roVzsKPJ66f026cb246cf_1727014603.jpg
+    Glossy Purple|Basic Color|008:
+      hex: '#211F71'
+      method: estimate
+      chart: basic-cats
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5419805/y7wMgT9v66f026ca37adb_1727014602.jpg
     Glossy Red|Basic Color|003: {hex: '#C7141C', method: stated, chart: colour-list}
     Glossy Rose Red|Basic Color|009: {hex: '#DD426D', method: stated, chart: colour-list}
     Glossy White|Basic Color|001: {hex: '#FBFCFF', method: stated, chart: colour-list}
+    Glossy Wine Red|Basic Color|015:
+      hex: '#8D256B'
+      method: estimate
+      chart: basic-cats
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5419809/bN2f5Cgb66f026cc3221d_1727014604.jpg
     Glossy Yellow|Basic Color|007: {hex: '#F6CC36', method: stated, chart: colour-list}
     Gray Surfacer|Acrylic Surfacer|W202: {hex: '#A9A9A9', method: item-image, chart: acrylic-surfacer-coins, confidence: medium}
     Gray Surfacer|Surfacer Evo|201: {hex: '#6F7279', method: stated, chart: colour-list}
@@ -308,6 +392,18 @@ hobby-mio:
           - {pos: 0.5, hex: '#DDC593'}
           - {pos: 0.7, hex: '#ECDAAC'}
           - {pos: 0.9, hex: '#F7E7C4'}
+    Knight Gold|Metallic Marker Second Generation|MK-106:
+      hex: '#8C684B'
+      method: estimate
+      chart: second-generation-disc
+      source: https://cdn.store-assets.com/s/1360660/i/113186680.jpg
+      confidence: medium
+    Knight Gold|Metallic Marker|M-01:
+      hex: '#DCB582'
+      method: estimate
+      chart: metallic-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186675.jpg
+      confidence: medium
     Knight Gold|Super Metallic Marker|:
       hex: '#917045'
       method: grid-image
@@ -503,6 +599,11 @@ hobby-mio:
           - {pos: 0.5, hex: '#CA1A30'}
           - {pos: 0.7, hex: '#ED3946'}
           - {pos: 0.9, hex: '#FC7285'}
+    Metal Red|Metallic Marker Second Generation|MK-121:
+      hex: '#EE584D'
+      method: estimate
+      chart: second-generation-disc
+      source: https://cdn.store-assets.com/s/1360660/i/113186682.jpg
     Metal Sapphire Blue|Color Metal|128:
       hex: '#026CB1'
       method: item-image
@@ -559,6 +660,12 @@ hobby-mio:
           - {pos: 0.5, hex: '#5D6370'}
           - {pos: 0.7, hex: '#677382'}
           - {pos: 0.9, hex: '#A5B6C4'}
+    Metal Violet|Metallic Marker Second Generation|MK-124:
+      hex: '#8E7ABA'
+      method: estimate
+      chart: second-generation-disc
+      source: https://cdn.store-assets.com/s/1360660/i/113186689.jpg
+      confidence: medium
     Metal Yellow|Metallic Color|303:
       hex: '#A89B7F'
       method: item-image
@@ -587,6 +694,44 @@ hobby-mio:
           - {pos: 0.5, hex: '#01A560'}
           - {pos: 0.7, hex: '#13BE75'}
           - {pos: 0.9, hex: '#66F9BE'}
+    Metallic Antique Brass|Metallic Marker|M-13:
+      hex: '#DBB4A4'
+      method: estimate
+      chart: metallic-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186692.jpg
+      confidence: medium
+    Metallic Black|Metallic Marker|M-12: {hex: '#505050', method: estimate, chart: metallic-caps, source: https://cdn.store-assets.com/s/1360660/i/113186690.jpg}
+    Metallic Blue|Metallic Marker|M-05:
+      hex: '#8AC2DA'
+      method: estimate
+      chart: metallic-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186683.jpg
+      confidence: medium
+    Metallic Fuchsia|Metallic Marker|M-10:
+      hex: '#ED99BE'
+      method: estimate
+      chart: metallic-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186687.jpg
+      confidence: medium
+    Metallic Green|Metallic Marker|M-06:
+      hex: '#BDD8A8'
+      method: estimate
+      chart: metallic-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186684.jpg
+      confidence: medium
+    Metallic Pink|Metallic Marker|M-09:
+      hex: '#D9AFAF'
+      method: estimate
+      chart: metallic-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186686.jpg
+      confidence: medium
+    Metallic Purple|Metallic Marker|M-11: {hex: '#CDB6D1', method: estimate, chart: metallic-caps, source: https://cdn.store-assets.com/s/1360660/i/113186688.jpg}
+    Metallic Red|Metallic Marker|M-04:
+      hex: '#F67879'
+      method: estimate
+      chart: metallic-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186681.jpg
+      confidence: medium
     Metallic Rose Red|Color Metal|129:
       hex: '#943C7B'
       method: item-image
@@ -601,6 +746,12 @@ hobby-mio:
           - {pos: 0.5, hex: '#943C7B'}
           - {pos: 0.7, hex: '#B95C9F'}
           - {pos: 0.9, hex: '#F9DAFD'}
+    Metallic Turquoise Green|Metallic Marker|M-08:
+      hex: '#94C9AF'
+      method: estimate
+      chart: metallic-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186685.jpg
+      confidence: medium
     Mirror Silver|Metallic Color|104:
       hex: '#CBD4D2'
       method: item-image
@@ -629,9 +780,44 @@ hobby-mio:
           - {pos: 0.5, hex: '#BDC8D7'}
           - {pos: 0.7, hex: '#DEE6F3'}
           - {pos: 0.9, hex: '#E5EEF7'}
+    NB Black Surfacer|Surfacer Evo|202:
+      hex: '#191919'
+      method: estimate
+      chart: surfacer-bottle
+      source: https://cdn.shopify.com/s/files/1/0579/0095/7832/products/NB-Black-Surfacer-EVO-202.jpg?v=1650976222
     NB Gray Surfacer|Surfacer Evo|203: {hex: '#8B8F93', method: stated, chart: colour-list}
     NB White Surfacer|Surfacer Evo|204: {hex: '#FFFFFF', method: stated, chart: colour-list}
+    Normal Skin Tone|Soft Touch Marker|B-09:
+      hex: '#FFCCB1'
+      method: estimate
+      chart: soft-touch-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186704.jpg
     Orange|Acrylic Basic Color|W004: {hex: '#EA6F1D', method: stated, chart: colour-list}
+    Orange|Soft Touch Marker|B-02:
+      hex: '#F7803C'
+      method: estimate
+      chart: soft-touch-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186693.jpg
+    Panel Line Black|Panel Line Marker|L-01:
+      hex: '#1D1D1D'
+      method: estimate
+      chart: panel-line-caps
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181802/ImtI9xGK66c34fc0ca11d_1724075968.jpg
+    Panel Line Brown|Panel Line Marker|L-03:
+      hex: '#7B4835'
+      method: estimate
+      chart: panel-line-caps
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181804/3rFOE1jn66c34fc1be9ee_1724075969.jpg
+    Panel Line Gray|Panel Line Marker|L-02:
+      hex: '#636363'
+      method: estimate
+      chart: panel-line-caps
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5181803/pzLnU6Uy66c34fc14ef8d_1724075969.jpg
+    Pink Pig|Limited Color|SP02:
+      hex: '#F8A697'
+      method: estimate
+      chart: limited-pink
+      source: https://cdn1.sgliteasset.com/mygunpla/images/product/product-5419668/So5AUo7f66f01970caacb_1727011184.jpg
     Pink|Acrylic Basic Color|W010: {hex: '#F7A8C7', method: stated, chart: colour-list}
     Premium Blue|Premium Color|184: {hex: '#2E65B5', method: grid-image, chart: premium, page: 0}
     Premium Red|Premium Color|183: {hex: '#F52118', method: grid-image, chart: premium, page: 0}
@@ -740,6 +926,12 @@ hobby-mio:
           - {pos: 0.5, hex: '#C5C5C7'}
           - {pos: 0.7, hex: '#ECECEE'}
           - {pos: 0.9, hex: '#F5F5F7'}
+    Silver|Metallic Marker Second Generation|MK-104:
+      hex: '#A7A09E'
+      method: estimate
+      chart: second-generation-disc
+      source: https://cdn.store-assets.com/s/1360660/i/113186679.jpg
+      confidence: medium
     Silver|Super Metallic Marker|:
       hex: '#83807F'
       method: grid-image
@@ -756,6 +948,12 @@ hobby-mio:
           - {pos: 0.7, hex: '#B0B3B4'}
           - {pos: 0.9, hex: '#F7F7F9'}
     Sky Blue|Acrylic Basic Color|W011: {hex: '#489FF0', method: stated, chart: colour-list}
+    Stainless Steel|Metallic Marker|M-03:
+      hex: '#7B7868'
+      method: estimate
+      chart: metallic-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186677.jpg
+      confidence: medium
     Stand Green|Laser Pearlescent Marker|P-04:
       hex: '#527F7C'
       method: item-image
@@ -858,3 +1056,8 @@ hobby-mio:
     White|Acrylic Basic Color|W001: {hex: '#FFFDFC', method: stated, chart: colour-list}
     Wine Red|Acrylic Basic Color|W012: {hex: '#A61272', method: stated, chart: colour-list}
     Yellow|Acrylic Basic Color|W007: {hex: '#F8D551', method: stated, chart: colour-list}
+    Yellow|Soft Touch Marker|B-03:
+      hex: '#FB9A27'
+      method: estimate
+      chart: soft-touch-caps
+      source: https://cdn.store-assets.com/s/1360660/i/113186694.jpg
