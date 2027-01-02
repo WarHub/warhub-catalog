@@ -30,6 +30,9 @@ citadel-colour:
     - title: 'Scalemates, whose users enter the colours: two paints of 2012'
       url: https://www.scalemates.com/colors/citadel--672
       read: '2026-12-31'
+    - title: 'Collector-Info, an archive of old miniatures and paints, with a page for each pot: the series 83 and 47'
+      url: http://collector-info.com/Manufacturer/CIT/GAWPAT/Paints-Colour-83-Serie.html
+      read: '2027-01-02'
   ranges:
     # The pages of the ranges say: "One pot contains 12ml."
     - set: Base
@@ -213,6 +216,111 @@ citadel-colour:
         '99189999193': {name: Tallarn Flesh}
         '99189999194': {name: Hormagaunt Purple}
         '99189999195': {name: Mordian Blue}
+    # The hexagonal pots of the 1990s, before those of 12 ml. They hold 17.5 ml, and a size is a whole number here. 83331 is
+    # missing, because the archive has no page for it. The barcodes are in data/paints/pages/citadel-colour.yaml.
+    - set: Foundation (discontinued)
+      volumeMl: 18
+      paints:
+        '83301': {name: Skull White}
+        '83302': {name: Chaos Black}
+        '83303': {name: Blood Red}
+        '83304': {name: Sunburst Yellow}
+        '83305': {name: Mithril Silver}
+        '83306': {name: Shining Gold}
+        '83307': {name: Goblin Green}
+        '83308': {name: Fiery Orange}
+        '83309': {name: Chainmail}
+        '83310': {name: Ruby Red}
+        '83311': {name: Regal Blue}
+        '83313': {name: Ultramarine Blue}
+        '83314': {name: Blazing Orange}
+        '83315': {name: Dark Angels Green}
+        '83316': {name: Bad Moon Yellow}
+        '83317': {name: Bleached Bone}
+        '83318': {name: Tin Bitz}
+        '83320': {name: Enchanted Blue}
+        '83321': {name: Bronzed Flesh}
+        '83322': {name: Snakebite Leather}
+        '83323': {name: Leprous Brown}
+        '83324': {name: Warlock Purple}
+        '83325': {name: Lightning Blue}
+        '83326': {name: Liche Purple}
+        '83327': {name: Vermin Fur}
+        '83328': {name: Bestial Brown}
+        '83329': {name: Snot Green}
+        '83330': {name: Elf Grey}
+        '83332': {name: Jade Green}
+        '83333': {name: Dwarf Flesh}
+        '83334': {name: Blood Angel Red}
+        '83335': {name: Golden Yellow}
+        '83343': {name: Rotting Flesh}
+        '83344': {name: Bubonic Brown}
+        '83345': {name: Shadow Grey}
+        '83346': {name: Space Wolves Grey}
+        '83347': {name: Boltgun Metal}
+        '83348': {name: Polished Blue}
+        '83349': {name: Dwarf Bronze}
+        '83350': {name: Amethyst Purple}
+        '83351': {name: Beaten Copper}
+        '83352': {name: Glistening Green}
+        '83354': {name: Yellow Glaze}
+        '83355': {name: Blue Glaze}
+        '83358': {name: Crimson Gore}
+        '83359': {name: Putrid Green}
+        '83360': {name: Vomit Brown}
+        '83361': {name: Deadly Nightshade}
+        '83362': {name: Nauseating Blue}
+        '83363': {name: Tentacle Pink}
+        '83364': {name: Brazen Brass}
+        '83365': {name: Emerald Green}
+        '83366': {name: Scorpion Green}
+        '83367': {name: Hawk Turquoise}
+        '83368': {name: Festering Blue}
+        '83369': {name: Hideous Blue}
+        '83370': {name: Burnished Gold}
+        '83372': {name: Red Glaze}
+        '83373': {name: Green Glaze}
+        '83374': {name: Purple Glaze}
+        '83375': {name: Turquoise Glaze}
+    - set: Foundation Wash (discontinued)
+      volumeMl: 18
+      paints:
+        '83319': {name: Red Wash}
+        '83336': {name: Flesh Wash}
+        '83337': {name: Orc Flesh Wash}
+        '83338': {name: Blue Wash}
+        '83339': {name: Yellow Wash}
+        '83340': {name: Brown Wash}
+        '83341': {name: Chestnut Wash}
+        '83342': {name: Armour Wash}
+        '83353': {name: Orange Wash}
+        '83356': {name: Purple Wash}
+        '83357': {name: Black Wash}
+        '83371': {name: Green Wash}
+    - set: Foundation Primer (discontinued)
+      volumeMl: 18
+      paints:
+        '83312': {name: Smelly Primer}
+    # The pots of 12 ml that came next, as far as no other list has them with a code.
+    - set: Foundation (discontinued)
+      volumeMl: 12
+      paints:
+        '47308': {name: Leprous Brown}
+        '47313': {name: Nauseating Blue}
+        '47323': {name: Lightning Blue}
+        '47334': {name: Jade Green}
+        '47347': {name: Beaten Copper}
+        '47354': {name: Orange Ink}
+        '47360': {name: Sky Blue Ink}
+        '47361': {name: Green Ink}
+    - set: Foundation Wash (discontinued)
+      volumeMl: 12
+      paints:
+        '47364': {name: Flesh Wash}
+    - set: Foundation Primer (discontinued)
+      volumeMl: 12
+      paints:
+        '47366': {name: Smelly Primer}
     # Of the 66 paints of that store only these six were not in the catalog. A seventh, Flesh Ink (61-76), is left out,
     # because it may be the Flesh Wash that is.
     - set: Foundation (discontinued)
