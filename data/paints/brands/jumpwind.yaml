@@ -21,7 +21,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: CC03
     ean: '6921646715032'
-    details: {set: Core Color, hex: '', volumeMl: 18, container: jar, type: Standard}
+    details: {set: Core Color, hex: '#2969A9', hexBasis: estimate, volumeMl: 18, container: jar, type: Standard}
   - name: Gray Tone 10%
     id: jumpwind/gray-tone-10
     status: current
@@ -111,7 +111,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: CC06
     ean: '6921646715063'
-    details: {set: Core Color, hex: '', volumeMl: 18, container: jar, type: Standard}
+    details: {set: Core Color, hex: '#207B7F', hexBasis: estimate, volumeMl: 18, container: jar, type: Standard}
   - name: Magenta
     id: jumpwind/magenta
     status: current
@@ -120,7 +120,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: CC04
     ean: '6921646715049'
-    details: {set: Core Color, hex: '', volumeMl: 18, container: jar, type: Standard}
+    details: {set: Core Color, hex: '#C6335E', hexBasis: estimate, volumeMl: 18, container: jar, type: Standard}
   - name: Orange
     id: jumpwind/orange-core-color
     status: current
@@ -129,7 +129,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: CC08
     ean: '6921646715087'
-    details: {set: Core Color, hex: '', volumeMl: 18, container: jar, type: Standard}
+    details: {set: Core Color, hex: '#FB7038', hexBasis: estimate, volumeMl: 18, container: jar, type: Standard}
   - name: Violet
     id: jumpwind/violet
     status: current
@@ -138,7 +138,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: CC07
     ean: '6921646715070'
-    details: {set: Core Color, hex: '', volumeMl: 18, container: jar, type: Standard}
+    details: {set: Core Color, hex: '#43326E', hexBasis: estimate, volumeMl: 18, container: jar, type: Standard}
   - name: White
     id: jumpwind/white-core-color
     status: current
@@ -156,7 +156,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: CC05
     ean: '6921646715056'
-    details: {set: Core Color, hex: '', volumeMl: 18, container: jar, type: Standard}
+    details: {set: Core Color, hex: '#EDB23A', hexBasis: estimate, volumeMl: 18, container: jar, type: Standard}
   - name: Aluminum
     id: jumpwind/aluminum
     status: current
@@ -1850,7 +1850,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '042'
     ean: '6921646720425'
-    details: {set: Neo Color, hex: '', volumeMl: 18, container: jar, type: Standard, finish: Gloss}
+    details: {set: Neo Color, hex: '#0E0D12', hexBasis: estimate, volumeMl: 18, container: jar, type: Standard, finish: Gloss}
   - name: Hyper White
     id: jumpwind/hyper-white
     status: current
@@ -1859,7 +1859,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '041'
     ean: '6921646720418'
-    details: {set: Neo Color, hex: '', volumeMl: 18, container: jar, type: Standard, finish: Gloss}
+    details: {set: Neo Color, hex: '#EBEBEE', hexBasis: estimate, volumeMl: 18, container: jar, type: Standard, finish: Gloss}
   - name: Lavender
     id: jumpwind/lavender
     status: current
@@ -2537,6 +2537,7 @@ paints:
     role: medium
     firstSeen: '2026-12-29'
     productCode: CT06P
+    ean: '6921646702063'
     details: {set: Thinners, hex: '', volumeMl: 150, container: bottle, type: Technical}
   - name: Retarder
     id: jumpwind/retarder
@@ -2546,6 +2547,7 @@ paints:
     role: medium
     firstSeen: '2026-12-29'
     productCode: CT07P
+    ean: '6921646702070'
     details: {set: Thinners, hex: '', volumeMl: 150, container: bottle, type: Technical}
   - name: Standard Thinner
     id: jumpwind/standard-thinner

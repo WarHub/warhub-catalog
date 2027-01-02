@@ -6,32 +6,177 @@
 # says that such tiles can be trusted, and where no other colour is known.
 splash-paints:
   colours:
+    1K Black Primer|Primer|SPP-007: {hex: '#2D2D31', method: estimate, chart: bottle-primer}
+    1K Dark Grey Primer|Primer|SPP-006: {hex: '#36373B', method: estimate, chart: bottle-primer}
+    1K Light Grey Primer|Primer|SPP-004: {hex: '#9D9EA1', method: estimate, chart: bottle-primer, confidence: medium}
+    2K Black Primer|Primer|: {hex: '#727275', method: estimate, chart: bottle-primer-2k-black}
+    2K Gloss Black|Clearcoat|: {hex: '#020204', method: estimate, chart: spoon-gloss-black}
+    2K Gloss Clear Blue|Clearcoat|: {hex: '#00CDFE', method: estimate, chart: spoon-clear}
+    2K Gloss Clear Red|Clearcoat|: {hex: '#FF0000', method: estimate, chart: spoon-clear, confidence: medium}
+    2K Gloss Clear Yellow|Clearcoat|: {hex: '#F5EF00', method: estimate, chart: spoon-clear}
+    2K Grey Primer|Primer|: {hex: '#AAACAE', method: estimate, chart: bottle-primer-2k-grey}
     917 Blue|Automotive|SP-291: {hex: '#A0C9E9', method: item-image, chart: ground-automotive}
     917 Orange|Automotive|SP-292: {hex: '#E55316', method: item-image, chart: ground-automotive}
+    AMG Battlefield Copper|Automotive|SP-054: {hex: '#BA5829', method: estimate, chart: lit-ground-left-68}
+    Absolute Black|Automotive|SP-057: {hex: '#11161B', method: estimate, chart: lit-ground-right-62}
+    Abyss Gray|Automotive|SP-358: {hex: '#565C6F', method: estimate, chart: lit-ground-left-68}
+    Acapulco Blue|Automotive|SP-236: {hex: '#6DA3D8', method: estimate, chart: lit-ground-right-56}
+    Accelerate Yellow|Automotive|SP-265: {hex: '#F2E939', method: estimate, chart: lit-ground-left-14}
+    Acid Green|Automotive|SP-181: {hex: '#DAFF12', method: estimate, chart: lit-ground-left-14}
+    Acid Orange|Wheels|SPW-06: {hex: '#AE5B1B', method: estimate, chart: ground-wheels}
+    Alien Chameleon|Colorshift|SPU-006:
+      hex: '#978F0D'
+      method: estimate
+      chart: ground-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#89A239'}
+          - {pos: 0.3, hex: '#989E27'}
+          - {pos: 0.5, hex: '#978F0D'}
+          - {pos: 0.7, hex: '#969321'}
+          - {pos: 0.9, hex: '#738628'}
+    Alpine White|Automotive|SP-311: {hex: '#E5EBF0', method: estimate, chart: lit-ground-left-14}
     Altron Green 1|Mecha|MSO-034: {hex: '#0E361F', method: item-image, chart: letters-mecha-green-1}
     Altron Green 2|Mecha|MSO-035: {hex: '#597A20', method: item-image, chart: letters-mecha-green-2}
+    Alubeam Silber|Automotive|SP-183: {hex: '#CACACE', method: estimate, chart: lit-ground-right-56}
+    Amethyst Metallic|Automotive|SP-058: {hex: '#852F50', method: estimate, chart: lit-ground-right-56}
     Amplify Orange|Automotive|SP-288: {hex: '#DD5B06', method: item-image, chart: ground-automotive}
+    Anniversary Gold|Automotive|SP-329: {hex: '#C1A16B', method: estimate, chart: lit-ground-left-14}
+    Antimatter Blue|Automotive|SP-284: {hex: '#020532', method: estimate, chart: lit-ground-right-56}
+    Apex Blue Pearl|Automotive|SP-116: {hex: '#017EE0', method: estimate, chart: lit-ground-left-14}
+    Apollo Silver|Automotive|SP-071: {hex: '#C7C3C5', method: estimate, chart: lit-ground-left-14}
+    Apple Red Kandy|Kandy|SPK-014: {hex: '#A9362E', method: estimate, chart: ball-kandy, confidence: medium}
+    Arancio Argos|Automotive|SP-065: {hex: '#FA4816', method: estimate, chart: lit-ground-right-56}
+    Arancio Atlas|Automotive|SP-003: {hex: '#F96C03', method: estimate, chart: lit-ground-left-14}
+    Arancio Borealis|Automotive|SP-252: {hex: '#E9680C', method: estimate, chart: lit-ground-left-14}
+    Area 51|Automotive|SP-270: {hex: '#4A6B86', method: estimate, chart: lit-ground-right-56}
+    Arena Red Metallic|Automotive|SP-271: {hex: '#9C1E3B', method: estimate, chart: lit-ground-right-32}
+    Arizona Bronze|Automotive|SP-342: {hex: '#996C4B', method: estimate, chart: lit-ground-left-14}
+    Aston Martin Almond Green|Automotive|SP-044: {hex: '#3A4C50', method: estimate, chart: lit-ground-left-14}
+    Aston Martin Appletree Green|Automotive|SP-235: {hex: '#6DB174', method: estimate, chart: lit-ground-left-14}
+    Aston Martin Flugplatz Blue|Automotive|SP-249: {hex: '#2698CB', method: estimate, chart: lit-ground-left-14}
+    Aston Martin Madagascar Orange|Automotive|SP-144: {hex: '#AE4604', method: estimate, chart: lit-ground-left-38}
+    Aston Martin Ming Blue|Automotive|SP-281: {hex: '#031234', method: estimate, chart: lit-ground-left-68}
+    Aubergine|Automotive|SP-098: {hex: '#160018', method: estimate, chart: lit-ground-right-56}
+    Austin Yellow|Automotive|SP-032: {hex: '#A4973E', method: estimate, chart: lit-ground-left-38}
+    Avocado Metallic|Automotive|SP-373: {hex: '#557401', method: estimate, chart: lit-ground-right-56}
+    Azzurro California|Automotive|SP-282: {hex: '#6E9FC7', method: estimate, chart: lit-ground-left-14}
+    Azzurro Dino|Automotive|SP-205: {hex: '#2157FD', method: estimate, chart: lit-ground-right-56}
+    Azzurro Thetys|Automotive|SP-025: {hex: '#CBDDF8', method: estimate, chart: lit-ground-left-14}
+    BBS Gold|Wheels|SPW-01: {hex: '#C89E4A', method: estimate, chart: ground-wheels-gold}
     Bahama Yellow|Automotive|SP-095: {hex: '#E9A144', method: item-image, chart: ground-automotive}
+    Bayside Blue|Automotive|SP-063: {hex: '#0057D0', method: estimate, chart: lit-ground-right-32}
+    Beige Grey|Automotive|SP-103: {hex: '#C2BCA4', method: estimate, chart: lit-ground-left-14}
+    Beluga Black|Automotive|SP-028: {hex: '#201F1F', method: estimate, chart: lit-ground-left-14}
+    Birch Green|Automotive|SP-064: {hex: '#CAE107', method: estimate, chart: lit-ground-left-14}
+    Bittersweet|Automotive|SP-201: {hex: '#C45623', method: estimate, chart: lit-ground-left-14}
+    Black Kandy|Kandy|SPK-007: {hex: '#3E445E', method: estimate, chart: ball-kandy, confidence: medium}
+    Black|Interior|SPI-001: {hex: '#0F0D11', method: estimate, chart: bottle-interior, confidence: medium}
+    Blu Aegir|Automotive|SP-214: {hex: '#004FA9', method: estimate, chart: lit-ground-left-14}
+    Blu Cepheus|Automotive|SP-108: {hex: '#69BCFA', method: estimate, chart: lit-ground-left-14}
+    Blu Corsa|Automotive|SP-060: {hex: '#0056B9', method: estimate, chart: lit-ground-left-14}
     Blu Glauco|Automotive|SP-254: {hex: '#519DAA', method: item-image, chart: ground-automotive}
+    Blu Monterey|Automotive|SP-160: {hex: '#003A9F', method: estimate, chart: lit-ground-left-14}
     Blu Scozia|Automotive|SP-330: {hex: '#09122B', method: item-image, chart: ground-automotive}
+    Blu Tour De France|Automotive|SP-178: {hex: '#043866', method: estimate, chart: lit-ground-right-32}
+    Blue Chameleon|Colorshift|SPU-005:
+      hex: '#8C5954'
+      method: estimate
+      chart: ground-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#01020C'}
+          - {pos: 0.3, hex: '#500569'}
+          - {pos: 0.5, hex: '#8C5954'}
+          - {pos: 0.7, hex: '#4D3729'}
+          - {pos: 0.9, hex: '#090220'}
+    Blue Kandy|Kandy|SPK-010: {hex: '#186CD3', method: estimate, chart: ball-kandy, confidence: medium}
     Blue|Mecha|MSO-011: {hex: '#0749BB', method: item-image, chart: hexagon-mecha}
     Boost Blue Pearl|Automotive|SP-362: {hex: '#138BF4', method: item-image, chart: ground-automotive}
+    Boulder Grey Pearl|Automotive|SP-147: {hex: '#8198B1', method: estimate, chart: lit-ground-right-56}
+    Brandy Wine Kandy|Kandy|SPK-016: {hex: '#702E34', method: estimate, chart: ball-kandy, confidence: medium}
+    Bridgewater Brown|Automotive|SP-345: {hex: '#7D2313', method: estimate, chart: lit-ground-right-68}
     British Racing Green|Automotive|SP-084: {hex: '#002725', method: item-image, chart: ground-automotive}
+    Bronze Metallic|Automotive|SP-374: {hex: '#B05931', method: estimate, chart: lit-ground-right-56}
+    Brown Chameleon|Colorshift|SPU-004:
+      hex: '#B3A43A'
+      method: estimate
+      chart: ground-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#B76A59'}
+          - {pos: 0.3, hex: '#B69D42'}
+          - {pos: 0.5, hex: '#B3A43A'}
+          - {pos: 0.7, hex: '#B27D46'}
+          - {pos: 0.9, hex: '#B76A59'}
+    Burgundy|Interior|SPI-005: {hex: '#4E0817', method: estimate, chart: bottle-interior, confidence: medium}
     Cactus Grey|Automotive|SP-273: {hex: '#ACACA2', method: item-image, chart: ground-automotive}
+    California Sage|Automotive|SP-038: {hex: '#A3A886', method: estimate, chart: lit-ground-left-14}
+    Calsonic Blue|Automotive|SP-261: {hex: '#1E51C9', method: estimate, chart: lit-ground-left-14}
+    Carbon Ceramic|Metalizer|SPM-016: {hex: '#9497A1', method: estimate, chart: ground-metalizer-carbon}
+    Ceramic Matrix Grey|Automotive|SP-225: {hex: '#A9B3B9', method: estimate, chart: lit-ground-right-26}
+    Ceramic Metallic|Automotive|SP-356: {hex: '#BDC1C8', method: estimate, chart: lit-ground-left-14}
+    Cerulean Blue|Automotive|SP-070: {hex: '#169DD8', method: estimate, chart: lit-ground-left-68}
     Chalk Grey|Automotive|SP-008: {hex: '#69696B', method: item-image, chart: ground-automotive}
     Championship White|Automotive|SP-260: {hex: '#D2D5D6', method: item-image, chart: ground-automotive}
     Char Pink|Mecha|MSO-009: {hex: '#CD857A', method: item-image, chart: hexagon-mecha}
     Char Red|Mecha|MSO-008: {hex: '#430B19', method: item-image, chart: hexagon-mecha}
+    Chevrolet Admiral Blue|Automotive|SP-243: {hex: '#00428C', method: estimate, chart: lit-ground-left-14}
+    Chevrolet Ash Gold|Automotive|SP-290: {hex: '#9BA385', method: estimate, chart: lit-ground-left-14}
+    Chevrolet Azure Turquoise|Automotive|SP-247: {hex: '#5590B3', method: estimate, chart: lit-ground-left-14}
     Chevrolet Butternut Yellow|Automotive|SP-248: {hex: '#E1D486', method: item-image, chart: ground-automotive}
+    Chevrolet Cortez Silver|Automotive|SP-305: {hex: '#B9BBBC', method: estimate, chart: lit-ground-right-92}
+    Chevrolet Evening Orchid|Automotive|SP-193: {hex: '#B8A8CE', method: estimate, chart: lit-ground-right-56}
+    Chevrolet Fathom Green|Automotive|SP-300: {hex: '#374037', method: estimate, chart: lit-ground-right-56}
+    Chevrolet Garnet Red|Automotive|SP-304: {hex: '#7F3A42', method: estimate, chart: lit-ground-right-56}
+    Chevrolet Hugger Orange|Automotive|SP-302: {hex: '#D24116', method: estimate, chart: lit-ground-left-14}
     Chevrolet India Ivory|Automotive|SP-196: {hex: '#EBE5D2', method: item-image, chart: ground-automotive}
+    Chevrolet Island Teal|Automotive|SP-310: {hex: '#6B9CAD', method: estimate, chart: lit-ground-right-56}
+    Chevrolet Lemans Blue|Automotive|SP-297: {hex: '#1A74A3', method: estimate, chart: lit-ground-right-92}
+    Chevrolet Misty Turquoise|Automotive|SP-309: {hex: '#56A4AE', method: estimate, chart: lit-ground-left-14}
+    Chevrolet Mountain Green|Automotive|SP-296: {hex: '#9BB8AF', method: estimate, chart: lit-ground-left-14}
+    Chevrolet Olympic Gold|Automotive|SP-295: {hex: '#987C53', method: estimate, chart: lit-ground-left-68}
+    Chevrolet Racing Yellow|Automotive|SP-006: {hex: '#EFD339', method: estimate, chart: lit-ground-left-14}
     Chevrolet Roman Red|Automotive|SP-194: {hex: '#BA0F04', method: item-image, chart: ground-automotive}
+    Chevrolet Sunfire Yellow|Automotive|SP-301: {hex: '#B7A964', method: estimate, chart: lit-ground-right-56}
+    Chevrolet Sunset Coral|Automotive|SP-227: {hex: '#D796A4', method: estimate, chart: lit-ground-left-14}
     Cockpit Green|Military|M37: {hex: '#8BA589', method: item-image, chart: hexagon-military}
     Cockpit Turquoise|Military|M38: {hex: '#38ACA0', method: item-image, chart: hexagon-military}
     Corporate Blue|Engine|SPE-05: {hex: '#075DA7', method: item-image, chart: ground-engine}
+    Creme|Interior|SPI-008: {hex: '#C1B696', method: estimate, chart: bottle-interior-creme}
+    Cyber Orange|Automotive|SP-274: {hex: '#F89500', method: estimate, chart: lit-ground-left-14}
+    Dakar Yellow|Automotive|SP-206: {hex: '#F2E8A2', method: estimate, chart: lit-ground-left-68}
+    Dark Blue|Interior|SPI-003: {hex: '#141C37', method: estimate, chart: bottle-interior, confidence: medium}
     Dark Green|Mecha|MSO-002: {hex: '#454F44', method: item-image, chart: hexagon-mecha}
+    Dark Oak|Interior|SPI-007: {hex: '#5E3203', method: estimate, chart: bottle-interior, confidence: medium}
     Daytona Yellow|Automotive|SP-303: {hex: '#E7CA2D', method: item-image, chart: ground-automotive}
     Deathsythe Purple|Mecha|MSO-037: {hex: '#A4A2AF', method: item-image, chart: letters-mecha-purple}
+    Deep Impact Blue|Automotive|SP-361: {hex: '#111A65', method: estimate, chart: lit-ground-right-32}
+    Desert Tan|Interior|SPI-004: {hex: '#AB6900', method: estimate, chart: bottle-interior, confidence: medium}
     Desert Tan|Military|M33: {hex: '#DCC78E', method: item-image, chart: hexagon-military}
+    Destroyer Gray|Automotive|SP-173: {hex: '#6C6C6E', method: estimate, chart: lit-ground-left-14}
+    Diavolo Red|Automotive|SP-346: {hex: '#B93C56', method: estimate, chart: lit-ground-right-20}
+    Divine Red|Automotive|SP-344: {hex: '#271010', method: estimate, chart: lit-ground-left-14}
+    Dodge B5 Blue|Automotive|SP-169: {hex: '#1E7CD2', method: estimate, chart: lit-ground-left-38}
+    Dodge Flame Red (General Lee)|Automotive|SP-209: {hex: '#CF2F07', method: estimate, chart: lit-ground-right-56}
+    Dodge Go Mango|Automotive|SP-171: {hex: '#CE610C', method: estimate, chart: lit-ground-left-14}
+    Dodge Lemon Twist|Automotive|SP-163: {hex: '#E1D328', method: estimate, chart: lit-ground-left-14}
+    Dodge Panther Pink|Automotive|SP-174: {hex: '#FF4BB9', method: estimate, chart: lit-ground-left-38}
+    Dodge Plum Crazy Purple|Automotive|SP-040: {hex: '#42268B', method: estimate, chart: lit-ground-right-56}
+    Dodge Tor Red|Automotive|SP-172: {hex: '#D12432', method: estimate, chart: lit-ground-right-32}
+    Dove Blue|Automotive|SP-124: {hex: '#295374', method: estimate, chart: lit-ground-right-56}
+    Dover White|Automotive|SP-177: {hex: '#EAE3DA', method: estimate, chart: lit-ground-left-14}
+    Downshift Blue|Automotive|SP-087: {hex: '#19294A', method: estimate, chart: lit-ground-right-32}
+    Ducati Anniversary Rosso|Automotive|SP-080: {hex: '#930010', method: estimate, chart: lit-ground-right-56}
     Dull Red|Military|M39: {hex: '#45242A', method: item-image, chart: hexagon-military}
     Dull Yellow|Military|M46: {hex: '#CCBF84', method: item-image, chart: hexagon-military}
     EVA Dark Blue|Mecha|MSO-026: {hex: '#0B1632', method: item-image, chart: hexagon-mecha}
@@ -50,105 +195,324 @@ splash-paints:
     EVA Yellow Orange|Mecha|MSO-017: {hex: '#CB9125', method: item-image, chart: hexagon-mecha}
     EVA Yellow|Mecha|MSO-019: {hex: '#E7D500', method: item-image, chart: hexagon-mecha}
     Early Blue|Engine|SPE-07: {hex: '#35A0B4', method: item-image, chart: ground-engine}
+    Electric Blue Pearl|Automotive|SP-027: {hex: '#02126E', method: estimate, chart: lit-ground-right-56}
+    Elkhart Blue|Automotive|SP-241: {hex: '#3057A4', method: estimate, chart: lit-ground-left-38}
+    Eruption Green|Automotive|SP-283: {hex: '#1B301F', method: estimate, chart: lit-ground-left-14}
+    Eternal Blue|Automotive|SP-355: {hex: '#425C7C', method: estimate, chart: lit-ground-left-38}
+    F8 Green|Automotive|SP-170: {hex: '#627F72', method: estimate, chart: lit-ground-right-44}
     Fazz Grey|Itsagunpla|IG006: {hex: '#7B8489', method: item-image, chart: hexagon-itsagunpla}
     Feddy Grey 1|Itsagunpla|IG004: {hex: '#A3A3A3', method: item-image, chart: hexagon-itsagunpla}
     Feddy Grey 2|Itsagunpla|IG005: {hex: '#999999', method: item-image, chart: hexagon-itsagunpla}
     Feddy Off White 1|Itsagunpla|IG001: {hex: '#E1E1E1', method: item-image, chart: hexagon-itsagunpla}
     Feddy Off White 2|Itsagunpla|IG002: {hex: '#CFCFCF', method: item-image, chart: hexagon-itsagunpla}
     Feddy Off White 3|Itsagunpla|IG003: {hex: '#B1B1B1', method: item-image, chart: hexagon-itsagunpla}
+    Fire Orange|Automotive|SP-185: {hex: '#D74912', method: estimate, chart: lit-ground-right-56}
     Flesh|Military|M47: {hex: '#F7DEB7', method: item-image, chart: hexagon-military}
+    Ford Black Jade|Automotive|SP-198: {hex: '#313328', method: estimate, chart: lit-ground-right-56}
+    Ford Dark Highland Green|Automotive|SP-251: {hex: '#194449', method: estimate, chart: lit-ground-right-32}
+    Ford Dark Jade Met|Automotive|SP-164: {hex: '#25493E', method: estimate, chart: lit-ground-left-14}
     Ford Frozen White|Automotive|SP-030: {hex: '#EBEBEB', method: item-image, chart: ground-automotive}
     Ford Grabber Blue|Automotive|SP-043: {hex: '#3CBBFE', method: item-image, chart: ground-automotive}
+    Ford Grabber Green|Automotive|SP-107: {hex: '#0B8F7C', method: estimate, chart: lit-ground-left-14}
+    Ford Guardsmen Blue|Automotive|SP-191: {hex: '#1F3258', method: estimate, chart: lit-ground-right-56}
     Ford Highland Green|Automotive|SP-014: {hex: '#003826', method: item-image, chart: ground-automotive}
+    Ford Indian Fire Red|Automotive|SP-226: {hex: '#D85F56', method: estimate, chart: lit-ground-right-56}
+    Ford Ivy Green Metallic|Automotive|SP-298: {hex: '#384424', method: estimate, chart: lit-ground-left-14}
+    Ford Light Blue|Automotive|SP-190: {hex: '#668EA9', method: estimate, chart: lit-ground-left-14}
+    Ford Liquid Blue|Automotive|SP-013: {hex: '#1391B9', method: estimate, chart: lit-ground-right-56}
+    Ford Liquid Grey Pearl|Automotive|SP-237: {hex: '#535C5E', method: estimate, chart: lit-ground-left-14}
     Ford Magnetic|Automotive|SP-130: {hex: '#28272F', method: item-image, chart: ground-automotive}
+    Ford Royal Maroon|Automotive|SP-307: {hex: '#2F1620', method: estimate, chart: lit-ground-left-14}
+    Ford Triple Yellow|Automotive|SP-046: {hex: '#F7D043', method: estimate, chart: lit-ground-right-32}
+    Ford Twilight Turquoise|Automotive|SP-186: {hex: '#235357', method: estimate, chart: lit-ground-left-14}
+    Ford Ultimate Green|Automotive|SP-228: {hex: '#97D65C', method: estimate, chart: lit-ground-right-56}
+    Ford Wimbledon White|Automotive|SP-233: {hex: '#E3D9D0', method: estimate, chart: lit-ground-right-56}
     Frame Grey|Itsagunpla|IG008: {hex: '#161B20', method: item-image, chart: hexagon-itsagunpla}
+    Frame Lime Green|Automotive|SP-267: {hex: '#45C143', method: estimate, chart: lit-ground-right-80}
+    Frost Green Metallic|Automotive|SP-152: {hex: '#AFBC9A', method: estimate, chart: lit-ground-right-56}
+    Frostbite Metallic|Automotive|SP-131: {hex: '#042C73', method: estimate, chart: lit-ground-left-14}
+    GTLM Purple Pearl|Automotive|SP-325: {hex: '#9B0091', method: estimate, chart: lit-ground-right-26}
     German Grey|Military|M41: {hex: '#2B3238', method: item-image, chart: hexagon-military}
     German Sand|Military|M42: {hex: '#D4CFB3', method: item-image, chart: hexagon-military}
     Ghost Grey 2|Military|M23: {hex: '#758A88', method: item-image, chart: hexagon-military}
     Ghost Grey|Military|M22: {hex: '#86959A', method: item-image, chart: hexagon-military}
+    Giallo Maggio|Automotive|SP-075: {hex: '#FFE601', method: estimate, chart: lit-ground-left-14}
     Giallo Modena|Automotive|SP-002: {hex: '#FCC300', method: item-image, chart: ground-automotive}
+    Giallo Triplo Strato|Automotive|SP-022: {hex: '#FAC625', method: estimate, chart: lit-ground-left-14}
+    Glacier Blue|Automotive|SP-294: {hex: '#7996AA', method: estimate, chart: lit-ground-left-14}
+    Gold Bronze|Wheels|SPW-07: {hex: '#B1A693', method: estimate, chart: ground-wheels}
+    Gold Rush Metallic|Automotive|SP-153: {hex: '#B59F30', method: estimate, chart: lit-ground-left-14}
+    Gotham Grey Metallic|Automotive|SP-066: {hex: '#262533', method: estimate, chart: lit-ground-left-14}
     Grabber Lime|Automotive|SP-104: {hex: '#B9EE67', method: item-image, chart: ground-automotive}
     Grabber Orange|Automotive|SP-106: {hex: '#FE940D', method: item-image, chart: ground-automotive}
+    Grabber Yellow|Automotive|SP-039: {hex: '#F0D95B', method: estimate, chart: lit-ground-right-32}
     Grand Prix Maroon|Automotive|SP-385: {hex: '#1E100D', method: item-image, chart: ground-automotive}
     Grand Prix White|Automotive|SP-101: {hex: '#DBDBE3', method: item-image, chart: ground-automotive}
     Graphite Grey Metallic|Automotive|SP-189: {hex: '#1C1F21', method: item-image, chart: ground-automotive}
+    Gray|Interior|SPI-006: {hex: '#909092', method: estimate, chart: bottle-interior, confidence: medium}
+    Green Chameleon|Colorshift|SPU-003:
+      hex: '#8B5854'
+      method: estimate
+      chart: ground-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#01020C'}
+          - {pos: 0.3, hex: '#500569'}
+          - {pos: 0.5, hex: '#8B5854'}
+          - {pos: 0.7, hex: '#4D4418'}
+          - {pos: 0.9, hex: '#021415'}
+    Green Hell Magno|Automotive|SP-029: {hex: '#448F4B', method: estimate, chart: lit-ground-left-14}
+    Green Jewel|Automotive|SP-286: {hex: '#006464', method: estimate, chart: lit-ground-right-32}
+    Green Kandy|Kandy|SPK-011: {hex: '#1AA725', method: estimate, chart: ball-kandy, confidence: medium}
     Green Zinc Chromate|Military|M28: {hex: '#6FA751', method: item-image, chart: hexagon-military}
     Green|Mecha|MSO-007: {hex: '#959E71', method: item-image, chart: hexagon-mecha}
+    Grigio Telesto|Automotive|SP-255: {hex: '#798388', method: estimate, chart: lit-ground-right-56}
     Guards Red|Automotive|SP-023: {hex: '#DA0015', method: item-image, chart: ground-automotive}
     Gulf Blue|Automotive|: {hex: '#50AAD4', method: item-image, chart: ground-automotive}
+    Gulf Orange|Automotive|SP-137: {hex: '#EC781A', method: estimate, chart: lit-ground-left-14}
     Gunship Grey 2|Military|M44: {hex: '#6F7572', method: item-image, chart: hexagon-military}
     Gunship Grey|Military|M43: {hex: '#4E5760', method: item-image, chart: hexagon-military}
     Halo White Pearl|Automotive|SP-200: {hex: '#F2E8E5', method: item-image, chart: ground-automotive}
     Heavy Arms Blue 1|Mecha|MSO-032: {hex: '#005F98', method: item-image, chart: letters-mecha-blue}
     Heavy Arms Blue 2|Mecha|MSO-033: {hex: '#A2DBCC', method: item-image, chart: letters-mecha-blue}
+    Hellraisin Metallic|Automotive|SP-156: {hex: '#25061D', method: estimate, chart: lit-ground-right-56}
     Hemi Orange|Engine|SPE-01: {hex: '#FD6F20', method: item-image, chart: ground-engine}
+    Hologram|Colorshift|PRS-08:
+      hex: '#9CC9DE'
+      method: estimate
+      chart: ground-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#D9BEBB'}
+          - {pos: 0.3, hex: '#B8C8D0'}
+          - {pos: 0.5, hex: '#9CC9DE'}
+          - {pos: 0.7, hex: '#97CBE5'}
+          - {pos: 0.9, hex: '#A4C7E6'}
+    Honda Midori Green|Automotive|SP-229: {hex: '#49957B', method: estimate, chart: lit-ground-right-32}
+    Honda Monte Carlo Blue Metallic|Automotive|SP-150: {hex: '#1B1E68', method: estimate, chart: lit-ground-left-14}
+    Honda Nouvelle Blue Pearl|Automotive|SP-276: {hex: '#284EBB', method: estimate, chart: lit-ground-left-68}
+    Honda Repsol Fluorescent Red|Automotive|SP-051: {hex: '#FC260E', method: estimate, chart: ground-repsol-red}
+    Honda Repsol Vibrant Orange|Automotive|SP-050: {hex: '#FFA432', method: estimate, chart: ground-repsol-orange}
+    Honda Spoon Blue|Automotive|SP-231: {hex: '#006CB7', method: estimate, chart: lit-ground-left-14}
+    Honda Spoon Yellow|Automotive|SP-232: {hex: '#DFAD48', method: estimate, chart: lit-ground-left-14}
+    Honda Valencia Red|Automotive|SP-165: {hex: '#B70001', method: estimate, chart: lit-ground-left-14}
+    Hypersonic Grey|Automotive|SP-268: {hex: '#83969E', method: estimate, chart: lit-ground-right-32}
     IJA Dark Green 2|Military|M16: {hex: '#213A36', method: item-image, chart: hexagon-military}
     IJA Dark Green|Military|M15: {hex: '#16532C', method: item-image, chart: hexagon-military}
     IJN Green Grey|Military|M17: {hex: '#C7D9B4', method: item-image, chart: hexagon-military}
+    Ikazuchi Yellow Pearl|Automotive|SP-112: {hex: '#EFD415', method: estimate, chart: lit-ground-left-14}
+    Indigo Blue|Wheels|SPW-03: {hex: '#233A5B', method: estimate, chart: ground-wheels}
+    Indy Yellow Pearl|Automotive|SP-109: {hex: '#FFCB34', method: estimate, chart: lit-ground-left-14}
+    Infrared|Automotive|SP-151: {hex: '#8D1118', method: estimate, chart: lit-ground-left-14}
     Insignia Blue|Military|M26: {hex: '#233756', method: item-image, chart: hexagon-military}
     Insignia Red|Military|M25: {hex: '#C20B07', method: item-image, chart: hexagon-military}
     Insignia White|Military|M24: {hex: '#E5E6D7', method: item-image, chart: hexagon-military}
+    Iris Blue|Automotive|SP-099: {hex: '#152652', method: estimate, chart: lit-ground-right-56}
+    Java Green|Automotive|SP-175: {hex: '#99C31A', method: estimate, chart: lit-ground-right-56}
+    Jet Black ES|Mecha|ES-018: {hex: '#3E3F43', method: estimate, chart: bottle-jet-black}
+    Jet Black Mica|Automotive|SP-354: {hex: '#353B41', method: estimate, chart: lit-ground-left-14}
+    Jägermeister Orange|Automotive|SP-122: {hex: '#FF6E22', method: estimate, chart: lit-ground-left-14}
     Khaki Drab|Military|M29: {hex: '#5D604F', method: item-image, chart: hexagon-military}
     Khaki|Military|M30: {hex: '#B9A453', method: item-image, chart: hexagon-military}
+    Kilimanjaro White|Automotive|SP-378: {hex: '#B3B2BA', method: estimate, chart: lit-ground-left-14}
+    Kona Blue|Automotive|SP-126: {hex: '#041930', method: estimate, chart: lit-ground-left-68}
+    Kopi Bronze|Automotive|SP-340: {hex: '#332C27', method: estimate, chart: lit-ground-left-14}
     Laguna Seca Blue|Automotive|SP-230: {hex: '#02458D', method: item-image, chart: ground-automotive}
     Lava Orange|Automotive|SP-004: {hex: '#E15012', method: item-image, chart: ground-automotive}
+    Lexus Atomic Silver|Automotive|SP-148: {hex: '#8A8680', method: estimate, chart: lit-ground-right-32}
+    Lexus Autumn Shimmer|Automotive|SP-145: {hex: '#6B4A4B', method: estimate, chart: lit-ground-left-38}
+    Lexus Nurburgring Orange|Automotive|SP-277: {hex: '#C6680B', method: estimate, chart: lit-ground-right-56}
+    Lexus Pearl Red|Automotive|SP-217: {hex: '#B42430', method: estimate, chart: lit-ground-left-14}
+    Lexus Smoky Granite|Automotive|SP-149: {hex: '#5F636F', method: estimate, chart: lit-ground-left-38}
     Light Blue|Engine|SPE-03: {hex: '#00BACD', method: item-image, chart: ground-engine}
     Light Blue|Mecha|MSO-003: {hex: '#4A78B4', method: item-image, chart: hexagon-mecha}
+    Light Pewter|Automotive|SP-020: {hex: '#A5A499', method: estimate, chart: lit-ground-left-14}
     Lightning Yellow|Automotive|SP-187: {hex: '#F2C62A', method: item-image, chart: ground-automotive}
+    Lime Gold|Automotive|SP-011: {hex: '#798A62', method: estimate, chart: lit-ground-left-14}
+    Lime Green Metallic|Automotive|SP-202: {hex: '#A5B182', method: estimate, chart: lit-ground-left-14}
+    Limestone|Automotive|SP-364: {hex: '#BCBBB6', method: estimate, chart: lit-ground-left-14}
+    Linen Grey Met|Automotive|SP-090: {hex: '#C0BCAE', method: estimate, chart: lit-ground-left-68}
+    Liquid Blue Pearl|Automotive|SP-216: {hex: '#010390', method: estimate, chart: lit-ground-left-14}
+    Long Beach Blue Metallic|Automotive|SP-100: {hex: '#1793BB', method: estimate, chart: lit-ground-right-56}
+    Lucid Red Pearl|Automotive|SP-327: {hex: '#99020F', method: estimate, chart: lit-ground-left-14}
     Luftwaffe Dark Green|Military|M05: {hex: '#485453', method: item-image, chart: hexagon-military}
     Luftwaffe Grey Green|Military|M01: {hex: '#54625D', method: item-image, chart: hexagon-military}
     Luftwaffe Grey Purple|Military|M02: {hex: '#6B7991', method: item-image, chart: hexagon-military}
     Luftwaffe Light Blue|Military|M03: {hex: '#9FC6CE', method: item-image, chart: hexagon-military}
     Luftwaffe Light Green|Military|M04: {hex: '#6D9E61', method: item-image, chart: hexagon-military}
+    MP4 Fluorescent Red|Automotive|SP-132: {hex: '#FF3142', method: estimate, chart: lit-ground-right-56}
+    Machine Gray|Automotive|SP-352: {hex: '#6E7277', method: estimate, chart: lit-ground-left-14}
+    Mamba Green|Automotive|SP-048: {hex: '#6E9426', method: estimate, chart: lit-ground-right-56}
+    Mango Green|Automotive|SP-017: {hex: '#B1AD75', method: estimate, chart: lit-ground-left-14}
+    Marine Blue|Automotive|SP-056: {hex: '#3F6E8E', method: estimate, chart: lit-ground-left-14}
     Maritime Blue|Automotive|SP-115: {hex: '#2444B1', method: item-image, chart: ground-automotive}
+    Marrone Dino|Automotive|SP-179: {hex: '#422A0B', method: estimate, chart: lit-ground-left-68}
+    Mauve Metallic|Automotive|SP-037: {hex: '#6A5493', method: estimate, chart: lit-ground-left-14}
     Mazda 787B Green|Automotive|SP-019: {hex: '#1A522A', method: item-image, chart: ground-automotive}
+    McLaren Graphite|Automotive|SP-120: {hex: '#292F34', method: estimate, chart: lit-ground-left-14}
     Medium Grey|Military|M40: {hex: '#8F9389', method: item-image, chart: hexagon-military}
     Mexico Blue|Automotive|SP-093: {hex: '#0D82EA', method: item-image, chart: ground-automotive}
+    Miami Blue|Automotive|SP-024: {hex: '#0FAEE9', method: estimate, chart: lit-ground-right-56}
+    Mid Welsh Gray|Automotive|SP-353: {hex: '#757C89', method: estimate, chart: lit-ground-left-14}
+    Midnight Purple|Automotive|SP-062: {hex: '#393340', method: estimate, chart: lit-ground-right-56}
     Mint Green|Automotive|SP-085: {hex: '#30C4BE', method: item-image, chart: ground-automotive}
+    Mira Orange|Automotive|SP-368: {hex: '#F68438', method: estimate, chart: lit-ground-left-14}
     Nardo Grey|Automotive|SP-114: {hex: '#70818E', method: item-image, chart: ground-automotive}
+    Nassau Blue|Automotive|SP-086: {hex: '#307AAE', method: estimate, chart: lit-ground-right-20}
     Nato Black|Military|M36: {hex: '#2C3339', method: item-image, chart: hexagon-military}
     Nato Brown|Military|M35: {hex: '#5D3C30', method: item-image, chart: hexagon-military}
     Nato Green|Military|M34: {hex: '#3C5C4D', method: item-image, chart: hexagon-military}
+    Nero Pegaso|Automotive|SP-078: {hex: '#313C4E', method: estimate, chart: lit-ground-right-56}
+    Nightfall Grey|Automotive|SP-033: {hex: '#505052', method: estimate, chart: lit-ground-left-14}
+    Nissan Chicane Yellow|Automotive|SP-285: {hex: '#C1740C', method: estimate, chart: lit-ground-left-68}
+    Nissan Deep Blue Pearl|Automotive|SP-221: {hex: '#1C294F', method: estimate, chart: lit-ground-right-56}
+    Nissan Katsura Orange|Automotive|SP-105: {hex: '#DB4F00', method: estimate, chart: lit-ground-right-56}
+    Nissan Millenium Jade|Automotive|SP-061: {hex: '#52564E', method: estimate, chart: lit-ground-right-32}
+    Nissan Super Silver|Automotive|SP-155: {hex: '#8498A7', method: estimate, chart: lit-ground-right-56}
+    Nitro Yellow|Automotive|SP-331: {hex: '#FEB801', method: estimate, chart: lit-ground-right-32}
     Nu Accent Grey|Itsagunpla|IG007: {hex: '#666D71', method: item-image, chart: hexagon-itsagunpla}
     O Yellow|Mecha|MSO-031: {hex: '#FDEF90', method: item-image, chart: letters-mecha-yellow}
+    Oak Green|Automotive|SP-259: {hex: '#283332', method: estimate, chart: lit-ground-left-14}
+    Octane Red|Automotive|SP-168: {hex: '#DE6785', method: estimate, chart: lit-ground-left-68}
     Old Blue|Engine|SPE-04: {hex: '#4097DB', method: item-image, chart: ground-engine}
     Olive Drab|Military|M31: {hex: '#484D3C', method: item-image, chart: hexagon-military}
     Olive Green|Military|M32: {hex: '#3F553C', method: item-image, chart: hexagon-military}
+    Orange Kandy|Kandy|SPK-013: {hex: '#CD6A00', method: estimate, chart: ball-kandy, confidence: medium}
     Orange Red|Engine|SPE-02: {hex: '#FA4F15', method: item-image, chart: ground-engine}
+    Oro Elios|Automotive|SP-162: {hex: '#E8C64C', method: estimate, chart: lit-ground-right-62}
     Oslo Blue|Automotive|SP-097: {hex: '#0E628C', method: item-image, chart: ground-automotive}
+    Ossi Blue|Automotive|SP-094: {hex: '#000C8B', method: estimate, chart: lit-ground-left-14}
     Oxford White|Automotive|SP-275: {hex: '#CFCECF', method: item-image, chart: ground-automotive}
+    Passion Red Pearl|Automotive|SP-143: {hex: '#80070F', method: estimate, chart: lit-ground-right-56}
     Pastel Blue|Pastel|SPC-03: {hex: '#A7DDF3', method: item-image, chart: ground-pastel}
     Pastel Gold|Pastel|SPC-07: {hex: '#F9EECB', method: item-image, chart: ground-pastel}
+    Pastel Green|Automotive|SP-366: {hex: '#99A78E', method: estimate, chart: lit-ground-left-14}
     Pastel Green|Pastel|SPC-01: {hex: '#C9E9DE', method: item-image, chart: ground-pastel}
     Pastel Orange|Pastel|SPC-05: {hex: '#F6DBC7', method: item-image, chart: ground-pastel}
     Pastel Purple|Pastel|SPC-02: {hex: '#CFC8E2', method: item-image, chart: ground-pastel}
     Pastel Red|Pastel|SPC-06: {hex: '#E5C9C7', method: item-image, chart: ground-pastel}
     Pastel Yellow|Pastel|SPC-04: {hex: '#F5EDA3', method: item-image, chart: ground-pastel}
+    Pavement Grey|Automotive|SP-047: {hex: '#1D232D', method: estimate, chart: lit-ground-left-14}
+    Pennz Yellow|Automotive|SP-339: {hex: '#F8DC2C', method: estimate, chart: lit-ground-left-14}
+    Pepper Black Metallic (Stripe)|Automotive|SP-220: {hex: '#131417', method: estimate, chart: lit-ground-left-14}
+    Pepper Grey|Automotive|SP-219: {hex: '#27262C', method: estimate, chart: lit-ground-left-14}
+    Phantom Gray|Automotive|SP-068: {hex: '#474D50', method: estimate, chart: lit-ground-right-92}
     Phoenix Yellow|Automotive|SP-365: {hex: '#F4C118', method: item-image, chart: ground-automotive}
+    Pink Kandy|Kandy|SPK-008: {hex: '#C14DA5', method: estimate, chart: ball-kandy, confidence: medium}
     Pink Pig|Automotive|SP-167: {hex: '#E78A82', method: item-image, chart: ground-automotive}
+    Pink Sealer (Pink Red Base)|Primer|SPP-010: {hex: '#B36B76', method: estimate, chart: bottle-primer-pink}
+    Plymouth Butterscotch|Automotive|SP-211: {hex: '#C58E28', method: estimate, chart: lit-ground-right-32}
+    Plymouth Petty Blue|Automotive|SP-308: {hex: '#0A93D4', method: estimate, chart: lit-ground-left-14}
+    Plymouth Seafoam Turquoise|Automotive|SP-293: {hex: '#48A8A9', method: estimate, chart: lit-ground-right-56}
+    Plymouth Sublime Green|Automotive|SP-134: {hex: '#B7F867', method: estimate, chart: lit-ground-left-14}
+    Plymouth Tawny Gold|Automotive|SP-210: {hex: '#84611E', method: estimate, chart: lit-ground-right-56}
     Poppy Red/Calypso Coral|Automotive|SP-092: {hex: '#E20001', method: item-image, chart: ground-automotive}
+    Porsche Midnight Blue|Automotive|SP-287: {hex: '#0E1F38', method: estimate, chart: lit-ground-left-14}
+    Porsche Signal Yellow|Automotive|SP-117: {hex: '#E09E1C', method: estimate, chart: lit-ground-right-32}
+    Portimao Blue|Automotive|SP-067: {hex: '#11397A', method: estimate, chart: lit-ground-left-14}
     Purple|Mecha|MSO-001: {hex: '#9C64AB', method: item-image, chart: hexagon-mecha}
+    Pyro Red|Wheels|SPW-04: {hex: '#CB011D', method: estimate, chart: ground-wheels}
     RAF Dark Brown|Military|M21: {hex: '#4D4238', method: item-image, chart: hexagon-military}
     RAF Dark Green|Military|M18: {hex: '#4E5530', method: item-image, chart: hexagon-military}
     RAF Ocean Grey 2|Military|M20: {hex: '#66879B', method: item-image, chart: hexagon-military}
     RAF Ocean Grey|Military|M19: {hex: '#5A6466', method: item-image, chart: hexagon-military}
+    RB Blue Pearl|Automotive|SP-262: {hex: '#002599', method: estimate, chart: lit-ground-right-32}
+    RB Solid Yellow|Automotive|SP-263: {hex: '#FFC11D', method: estimate, chart: lit-ground-right-62}
     Race Red|Automotive|SP-129: {hex: '#D61120', method: item-image, chart: ground-automotive}
+    Racing Green Met|Automotive|SP-121: {hex: '#2B2A1E', method: estimate, chart: lit-ground-right-32}
+    Racing Green|Automotive|SP-380: {hex: '#002215', method: estimate, chart: lit-ground-right-56}
     Red|Engine|SPE-06: {hex: '#FD1E1C', method: item-image, chart: ground-engine}
+    Red|Interior|SPI-002: {hex: '#8E0000', method: estimate, chart: bottle-interior, confidence: medium}
     Red|Mecha|MSO-004: {hex: '#BC1E20', method: item-image, chart: hexagon-mecha}
     Red|Military|M45: {hex: '#850112', method: item-image, chart: hexagon-military}
+    Renaissance Red 2|Automotive|SP-335: {hex: '#900013', method: estimate, chart: lit-ground-left-14}
+    Rhodium Silver|Automotive|SP-083: {hex: '#9AA4AC', method: estimate, chart: lit-ground-right-56}
+    Root Beer Kandy|Kandy|SPK-015: {hex: '#733C28', method: estimate, chart: ball-kandy, confidence: medium}
+    Rose Gold|Metalizer|SPM-15: {hex: '#A28B7D', method: estimate, chart: ground-metalizer}
     Rosso 70 Anni|Automotive|SP-272: {hex: '#7E0C0D', method: item-image, chart: ground-automotive}
+    Rosso Bia|Automotive|SP-007: {hex: '#BA2437', method: estimate, chart: lit-ground-right-32}
+    Rosso Competizione|Automotive|SP-213: {hex: '#A20017', method: estimate, chart: lit-ground-right-56}
+    Rosso Corsa Metallic|Automotive|SP-138: {hex: '#E44B52', method: estimate, chart: lit-ground-right-56}
+    Rosso Corsa|Automotive|SP-001: {hex: '#C01E2A', method: estimate, chart: lit-ground-left-14}
+    Rosso Fiorano|Automotive|SP-203: {hex: '#92211D', method: estimate, chart: lit-ground-right-44}
+    Rosso Fuoco|Automotive|SP-036: {hex: '#960000', method: estimate, chart: lit-ground-left-14}
+    Rosso Mars|Automotive|SP-166: {hex: '#EF0101', method: estimate, chart: lit-ground-left-14}
+    Rosso Monza|Automotive|SP-299: {hex: '#9A062E', method: estimate, chart: lit-ground-right-56}
     Rosso Mugello|Automotive|SP-180: {hex: '#6D060F', method: item-image, chart: ground-automotive}
     Rosso Scuderia|Automotive|SP-059: {hex: '#FD3216', method: item-image, chart: ground-automotive}
+    Rosso Targa|Automotive|SP-113: {hex: '#FF0039', method: estimate, chart: lit-ground-left-14}
     Rosso Vinaccia|Automotive|SP-045: {hex: '#3B181F', method: item-image, chart: ground-automotive}
+    Rubber Black|Metalizer|SPM-017: {hex: '#1C2228', method: estimate, chart: ground-metalizer-rubber, confidence: medium}
+    Ruby Red|Automotive|SP-128: {hex: '#AD3740', method: estimate, chart: lit-ground-left-14}
     Rubystone Red|Automotive|SP-016: {hex: '#821430', method: item-image, chart: ground-automotive}
+    Safari Gold|Automotive|SP-383: {hex: '#E7A300', method: estimate, chart: lit-ground-right-56}
+    Sakhir Orange|Automotive|SP-244: {hex: '#D14030', method: estimate, chart: lit-ground-right-62}
     Sandrock Purple|Mecha|MSO-036: {hex: '#A180A3', method: item-image, chart: letters-mecha-purple}
     Sazabi Red|Mecha|MSO-030: {hex: '#B41E1C', method: item-image, chart: hexagon-mecha}
     Seamist Green|Automotive|SP-055: {hex: '#8CAFB2', method: item-image, chart: ground-automotive}
+    Selene Bronze|Automotive|SP-341: {hex: '#8F7C6A', method: estimate, chart: lit-ground-left-14}
+    Selenite Grey|Automotive|SP-052: {hex: '#40454A', method: estimate, chart: lit-ground-right-32}
+    Semi-Gloss Black|Metalizer|SPM-13: {hex: '#000000', method: estimate, chart: bottle-metalizer-black}
+    Silver Arrow|Automotive|SP-212: {hex: '#C8CCCD', method: estimate, chart: lit-ground-left-14}
+    Silver Metallic|Automotive|SP-376: {hex: '#BFB7B5', method: estimate, chart: lit-ground-right-56}
+    Silverstone Blue|Automotive|SP-264: {hex: '#CCD3DA', method: estimate, chart: lit-ground-right-56}
+    Slate Blue Metallic|Automotive|SP-089: {hex: '#6D799A', method: estimate, chart: lit-ground-left-14}
     Slate Grey|Automotive|SP-102: {hex: '#242A32', method: item-image, chart: ground-automotive}
+    Solarbeam Yellow|Automotive|SP-026: {hex: '#FBBF01', method: estimate, chart: lit-ground-right-56}
+    Soul Red Crystal|Automotive|SP-278: {hex: '#A6000B', method: estimate, chart: lit-ground-right-32}
+    Sparkle Gold Kandy Base|Kandy|SPK-006: {hex: '#E1D700', method: estimate, chart: ball-kandy, confidence: medium}
+    Sparkle Silver Kandy Base|Kandy|SPK-003: {hex: '#C3C4C8', method: estimate, chart: ball-kandy, confidence: medium}
     Speed Yellow|Automotive|SP-118: {hex: '#FFD900', method: item-image, chart: ground-automotive, confidence: medium}
+    Storm Grey|Automotive|SP-369: {hex: '#676C71', method: estimate, chart: lit-ground-left-68}
+    TE Bronze|Wheels|SPW-02: {hex: '#7C6F52', method: estimate, chart: ground-wheels}
+    Teal Blue Metallic|Automotive|SP-289: {hex: '#436C96', method: estimate, chart: lit-ground-right-56}
+    Teal Kandy|Kandy|SPK-009: {hex: '#2EABCF', method: estimate, chart: ball-kandy, confidence: medium}
+    Techno Violet|Automotive|SP-279: {hex: '#311532', method: estimate, chart: lit-ground-right-56}
     Titan Blue|Mecha|MSO-029: {hex: '#162852', method: item-image, chart: hexagon-mecha}
     Titan Grey|Mecha|MSO-028: {hex: '#52595D', method: item-image, chart: hexagon-mecha}
+    Titanium Gold|Metalizer|SPM-18: {hex: '#A09F9B', method: estimate, chart: ground-metalizer}
+    Torch Chameleon|Colorshift|SPU-002:
+      hex: '#737507'
+      method: estimate
+      chart: ground-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#774106'}
+          - {pos: 0.3, hex: '#646D03'}
+          - {pos: 0.5, hex: '#737507'}
+          - {pos: 0.7, hex: '#7D5106'}
+          - {pos: 0.9, hex: '#512703'}
+    Toyota Deep Jewel Green|Automotive|SP-319: {hex: '#192E31', method: estimate, chart: lit-ground-left-14}
+    Toyota Hot Lava|Automotive|SP-204: {hex: '#F85F21', method: estimate, chart: lit-ground-left-14}
+    Toyota Royal Sapphire|Automotive|SP-320: {hex: '#0F163E', method: estimate, chart: lit-ground-left-14}
     Track Red|Automotive|SP-240: {hex: '#D70220', method: item-image, chart: ground-automotive}
+    Tropical Chameleon|Colorshift|SPU-007:
+      hex: '#476841'
+      method: estimate
+      chart: ground-shift
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#190440'}
+          - {pos: 0.3, hex: '#112757'}
+          - {pos: 0.5, hex: '#476841'}
+          - {pos: 0.7, hex: '#373F2A'}
+          - {pos: 0.9, hex: '#0A0220'}
+    Turquoise Metallic|Automotive|SP-096: {hex: '#23608C', method: estimate, chart: lit-ground-right-62}
+    Twister Orange|Automotive|SP-328: {hex: '#E76303', method: estimate, chart: lit-ground-left-14}
+    Tyrrell Blue|Automotive|SP-317: {hex: '#0C2C5F', method: estimate, chart: lit-ground-left-14}
+    UNT Gray|Mecha|MSO-010: {hex: '#383B40', method: estimate, chart: hexagon-sheen}
     USAF Green|Military|M08: {hex: '#305D53', method: item-image, chart: hexagon-military}
     USAF Medium Grey|Military|M07: {hex: '#808F9C', method: item-image, chart: hexagon-military}
     USAF Olive Drab|Military|M06: {hex: '#788B71', method: item-image, chart: hexagon-military}
@@ -156,10 +520,42 @@ splash-paints:
     USAF Tan|Military|M10: {hex: '#E3D2A1', method: item-image, chart: hexagon-military}
     USN Blue|Military|M13: {hex: '#213142', method: item-image, chart: hexagon-military}
     USN Medium Blue|Military|M11: {hex: '#5F7C92', method: item-image, chart: hexagon-military}
+    Ultimate Opal Black|Automotive|SP-334: {hex: '#251519', method: estimate, chart: lit-ground-left-14}
     Ultra Violet|Automotive|SP-021: {hex: '#4A297D', method: item-image, chart: ground-automotive}
+    Universal Blue|Automotive|SP-377: {hex: '#1365BA', method: estimate, chart: lit-ground-left-14}
     Vaillant Green|Automotive|SP-049: {hex: '#049397', method: item-image, chart: ground-automotive}
+    Valencia Orange|Automotive|SP-234: {hex: '#B3301B', method: estimate, chart: lit-ground-left-14}
+    Vega Blue|Automotive|SP-370: {hex: '#0255EC', method: estimate, chart: lit-ground-right-56}
+    Venetian Violet|Automotive|SP-069: {hex: '#444071', method: estimate, chart: lit-ground-right-56}
+    Verde Alceo|Automotive|SP-256: {hex: '#ACC15E', method: estimate, chart: lit-ground-left-14}
+    Verde Artemis|Automotive|SP-076: {hex: '#035B62', method: estimate, chart: lit-ground-left-14}
+    Verde Draco|Automotive|SP-161: {hex: '#C6C192', method: estimate, chart: lit-ground-right-44}
+    Verde Ermes|Automotive|SP-074: {hex: '#19420D', method: estimate, chart: lit-ground-right-38}
+    Verde Hydra|Automotive|SP-218: {hex: '#0B1E1A', method: estimate, chart: lit-ground-right-26}
+    Verde Ithaca|Automotive|SP-005: {hex: '#B5D58A', method: estimate, chart: lit-ground-left-38}
+    Verde Mantis Pearl|Automotive|SP-250: {hex: '#4DC33F', method: estimate, chart: lit-ground-left-14}
+    Verde Mantis|Automotive|SP-140: {hex: '#71C356', method: estimate, chart: lit-ground-left-14}
+    Verdoro Green|Automotive|SP-195: {hex: '#2A401E', method: estimate, chart: lit-ground-left-14}
+    Victory Grey|Automotive|SP-367: {hex: '#A2B5CD', method: estimate, chart: lit-ground-left-14}
+    Viola Ophelia|Automotive|SP-077: {hex: '#481A27', method: estimate, chart: lit-ground-right-32}
+    Viola Parsifae|Automotive|SP-135: {hex: '#580B98', method: estimate, chart: lit-ground-right-32}
+    Violet Kandy|Kandy|SPK-017: {hex: '#4E25AA', method: estimate, chart: ball-kandy, confidence: medium}
+    Viper Green|Automotive|SP-182: {hex: '#007A26', method: estimate, chart: lit-ground-right-56}
+    Volcano Orange|Automotive|SP-141: {hex: '#F5690E', method: estimate, chart: lit-ground-left-14}
+    Volcano Red|Automotive|SP-343: {hex: '#95434B', method: estimate, chart: lit-ground-left-14}
+    Volcano Red|Automotive|SP-357: {hex: '#800124', method: estimate, chart: lit-ground-left-14}
+    Volt Green|Automotive|SP-360: {hex: '#E8D800', method: estimate, chart: lit-ground-right-32}
+    Voodoo Blue|Automotive|SP-318: {hex: '#1486C8', method: estimate, chart: lit-ground-right-32}
+    WR Blue|Automotive|SP-199: {hex: '#0318AA', method: estimate, chart: lit-ground-left-14}
+    Weissach Gold|Wheels|SPW-05: {hex: '#B8B5A2', method: estimate, chart: ground-wheels}
+    Whitest White|Automotive|SP-015: {hex: '#F0EFF1', method: estimate, chart: lit-ground-left-14}
     White|Mecha|MSO-006: {hex: '#CFCDCD', method: item-image, chart: hexagon-mecha}
+    Yachting Blue|Automotive|SP-224: {hex: '#7399C0', method: estimate, chart: lit-ground-left-68}
+    Yas Marina Blue|Automotive|SP-245: {hex: '#B6CEF5', method: estimate, chart: lit-ground-right-56}
+    Yellow Kandy|Kandy|SPK-012: {hex: '#B1AA00', method: estimate, chart: ball-kandy, confidence: medium}
     Yellow Zinc Chromate|Military|M27: {hex: '#BEC73B', method: item-image, chart: hexagon-military}
     Yellow|Mecha|MSO-005: {hex: '#E3C314', method: item-image, chart: hexagon-mecha}
     Yellow|Military|M48: {hex: '#FDDD11', method: item-image, chart: hexagon-military}
+    Yosemite Blue|Automotive|SP-257: {hex: '#A4C0D1', method: estimate, chart: lit-ground-right-44}
     Zeon Gray|Mecha|MSO-012: {hex: '#3B3D43', method: item-image, chart: hexagon-mecha}
+    Zeus Bronze|Automotive|SP-348: {hex: '#595849', method: estimate, chart: lit-ground-left-68}

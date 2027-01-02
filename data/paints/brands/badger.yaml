@@ -1007,7 +1007,14 @@ paints:
     firstSeen: '2026-12-27'
     productCode: D6-177
     ean: '0047459141779'
-    details: {set: Minitaire Ghost Tint, hex: '', volumeMl: 30, container: bottle, type: Transparent, opacity: transparent}
+    details:
+      set: Minitaire Ghost Tint
+      hex: '#323C4A'
+      hexBasis: estimate
+      volumeMl: 30
+      container: bottle
+      type: Transparent
+      opacity: transparent
   - name: Oil Discharge
     id: badger/oil-discharge
     status: current
@@ -4311,7 +4318,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-213
     ean: '0047459492192'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Gloss}
+    details: {set: Stynylrez, hex: '#1B1B1C', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Gloss}
   - name: Black
     id: badger/black-stynylrez
     status: current
@@ -4319,7 +4326,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-203
     ean: '0047459492031'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Matte}
+    details: {set: Stynylrez, hex: '#1F1F21', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Matte}
   - name: Bronze
     id: badger/bronze
     status: current
@@ -4357,7 +4364,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-209
     ean: '0047459492093'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Matte}
+    details: {set: Stynylrez, hex: '#E592A7', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Matte}
   - name: Ebony Flesh
     id: badger/ebony-flesh
     status: current
@@ -4365,7 +4372,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-208
     ean: '0047459492086'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Matte}
+    details: {set: Stynylrez, hex: '#3B2B1C', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Matte}
   - name: Gold
     id: badger/gold
     status: current
@@ -4388,7 +4395,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-202
     ean: '0047459492024'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Matte}
+    details: {set: Stynylrez, hex: '#4C4E4B', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Matte}
   - name: Light Flesh
     id: badger/light-flesh-stynylrez
     status: current
@@ -4396,7 +4403,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-207
     ean: '0047459492079'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Matte}
+    details: {set: Stynylrez, hex: '#F1CCAB', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Matte}
   - name: Metal
     id: badger/metal
     status: current
@@ -4406,7 +4413,8 @@ paints:
     ean: '0047459492185'
     details:
       set: Stynylrez
-      hex: ''
+      hex: '#9F9EA3'
+      hexBasis: estimate
       volumeMl: 60
       container: bottle
       type: Primer
@@ -4419,7 +4427,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-206
     ean: '0047459492062'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Matte}
+    details: {set: Stynylrez, hex: '#C48632', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Matte}
   - name: Oceanic Blue
     id: badger/oceanic-blue
     status: current
@@ -4427,7 +4435,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-211
     ean: '0047459492178'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Matte}
+    details: {set: Stynylrez, hex: '#7C9AB6', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Matte}
   - name: Olive Green
     id: badger/olive-green
     status: current
@@ -4435,7 +4443,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-205
     ean: '0047459492055'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Matte}
+    details: {set: Stynylrez, hex: '#636831', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Matte}
   - name: Pale Mustard
     id: badger/pale-mustard
     status: current
@@ -4443,7 +4451,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-220
     ean: '0047459492253'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Matte}
+    details: {set: Stynylrez, hex: '#AE905E', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Matte}
   - name: Pale Sage
     id: badger/pale-sage
     status: current
@@ -4451,7 +4459,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-219
     ean: '0047459492246'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Matte}
+    details: {set: Stynylrez, hex: '#9F8F6D', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Matte}
   - name: Red Brown
     id: badger/red-brown
     status: current
@@ -4459,7 +4467,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-204
     ean: '0047459492048'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Matte}
+    details: {set: Stynylrez, hex: '#A1563F', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Matte}
   - name: Terracotta
     id: badger/terracotta
     status: current
@@ -4467,7 +4475,7 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-218
     ean: '0047459492239'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Matte}
+    details: {set: Stynylrez, hex: '#91483F', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Matte}
   - name: White
     id: badger/white-stynylrez
     status: current
@@ -4475,4 +4483,4 @@ paints:
     firstSeen: '2026-12-27'
     productCode: SNR-201
     ean: '0047459492017'
-    details: {set: Stynylrez, hex: '', volumeMl: 60, container: bottle, type: Primer, finish: Matte}
+    details: {set: Stynylrez, hex: '#D3D3D3', hexBasis: estimate, volumeMl: 60, container: bottle, type: Primer, finish: Matte}

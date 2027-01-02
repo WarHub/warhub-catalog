@@ -48,7 +48,7 @@ sunin7:
           - {pos: 0.5, hex: '#92929A'}
           - {pos: 0.7, hex: '#AFB1BA'}
           - {pos: 0.9, hex: '#E2E4EA'}
-    Amethyst Purple|Pearl|XC-04: {hex: '#6E3CAA', method: item-image, chart: pearl-balls-over-black, confidence: medium}
+    Amethyst Purple|Pearl|XC-04: {hex: '#6E3CAA', method: item-image, chart: pearl-balls-over-black, confidence: medium, hasSheen: false}
     Basic Skintone|Waterbased Brush|X017: {hex: '#F5D1A0', method: stated, chart: colour-list}
     Beige Red|Waterbased Brush|X036: {hex: '#FBC3AA', method: grid-image, chart: brush-033, page: 0}
     Beige|Waterbased Brush|X008: {hex: '#EEDB89', method: stated, chart: colour-list}
@@ -98,6 +98,12 @@ sunin7:
     Bright Red|Science Fiction Color|SF02: {hex: '#D64242', method: stated, chart: colour-list}
     Bright Yellow|Science Fiction Color|SF03: {hex: '#EFD33F', method: stated, chart: colour-list}
     Bronze Gold|Super Metal Brush|SX15: {hex: '#B36952', method: stated, chart: colour-list}
+    Bronze|Waterbased Brush|X175:
+      hex: '#A2916E'
+      method: estimate
+      chart: brush-bronze
+      source: https://cdn.store-assets.com/s/623130/i/93543327.jpeg
+      confidence: medium
     Bronze|Waterbased Spray|W113:
       hex: '#767560'
       method: grid-image
@@ -270,6 +276,12 @@ sunin7:
           - {pos: 0.5, hex: '#F5C28E'}
           - {pos: 0.7, hex: '#F5C798'}
           - {pos: 0.9, hex: '#FED7A7'}
+    Copper|Waterbased Brush|X176:
+      hex: '#A0664C'
+      method: estimate
+      chart: brush-copper
+      source: https://cdn.store-assets.com/s/623130/i/93543327.jpeg
+      confidence: medium
     Copper|Waterbased Spray|W111:
       hex: '#8A7262'
       method: grid-image
@@ -369,7 +381,7 @@ sunin7:
           - {pos: 0.9, hex: '#DADADE'}
     Deep Yellow|Waterbased Brush|X014: {hex: '#FCE637', method: stated, chart: colour-list}
     Desert Yellow|Military|T001: {hex: '#BCB17B', method: item-image, chart: military-balls-4}
-    Diamond Silver|Pearl|XC-01: {hex: '#8A93A5', method: item-image, chart: pearl-balls-over-black, confidence: medium}
+    Diamond Silver|Pearl|XC-01: {hex: '#8A93A5', method: item-image, chart: pearl-balls-over-black, confidence: medium, hasSheen: false}
     Diamond Silver|Waterbased Spray|W121:
       hex: '#7A7677'
       method: grid-image
@@ -911,6 +923,11 @@ sunin7:
           - {pos: 0.7, hex: '#FDB1EC'}
           - {pos: 0.9, hex: '#FECBFD'}
     Metallic Pink|Super Metal Brush|SX10: {hex: '#AE6AA1', method: stated, chart: colour-list}
+    Metallic Purple Red|Super Metal Brush|SX27:
+      hex: '#C33752'
+      method: estimate
+      chart: super-metal-purple-red
+      source: https://cdn.store-assets.com/s/623130/i/79404954.jpeg
     Metallic Purple|Super Metal Brush|SX13: {hex: '#8D5DB4', method: stated, chart: colour-list}
     Metallic Purple|Super Metal Color|SEM20:
       hex: '#7B55BF'
@@ -1033,7 +1050,19 @@ sunin7:
     Midnight Blue|Waterbased Spray|W036: {hex: '#363C5A', method: stated, chart: colour-list}
     Military Green|Waterbased Brush|X089: {hex: '#435037', method: stated, chart: colour-list}
     Mint Green|Science Fiction Color|SF24: {hex: '#8ADBE4', method: stated, chart: colour-list}
-    Moonstone Pearl|Pearl|XC-08: {hex: '#606A82', method: item-image, chart: pearl-balls-over-black}
+    Moonstone Pearl|Pearl|XC-08:
+      hex: '#606A82'
+      method: item-image
+      chart: pearl-balls-over-black
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#ADADBB'}
+          - {pos: 0.3, hex: '#C6C9DA'}
+          - {pos: 0.5, hex: '#C8CEDE'}
+          - {pos: 0.7, hex: '#C9CEE2'}
+          - {pos: 0.9, hex: '#DBDCE8'}
     Natural Brown|Basic Color|014: {hex: '#80202B', method: grid-image, chart: basic-color-2017, page: 0}
     Natural Brown|Waterbased Spray|W021: {hex: '#811F2C', method: stated, chart: colour-list}
     Natural Steel|Waterbased Brush|X178: {hex: '#A4A3A5', method: stated, chart: colour-list}
@@ -1083,6 +1112,12 @@ sunin7:
     Notes Flesh White|Basic Color|052: {hex: '#F8EFD0', method: grid-image, chart: basic-color-2017, page: 0}
     Off White|Waterbased Brush|X004: {hex: '#E4DDCF', method: stated, chart: colour-list}
     Oily Steel|Waterbased Brush|X177: {hex: '#C1C2C4', method: stated, chart: colour-list}
+    Old Gold|Waterbased Brush|X173:
+      hex: '#9D917A'
+      method: estimate
+      chart: brush-gold
+      source: https://cdn.store-assets.com/s/623130/i/93543327.jpeg
+      confidence: medium
     Old Rose|Waterbased Brush|X039: {hex: '#E37C7D', method: stated, chart: colour-list}
     Olive Green|Science Fiction Color|SF12: {hex: '#B5C1AD', method: stated, chart: colour-list}
     Olive Green|Waterbased Brush|X082: {hex: '#545E3B', method: stated, chart: colour-list}
@@ -1245,7 +1280,7 @@ sunin7:
     Sand Yellow|Waterbased Brush|X009: {hex: '#F6DA6F', method: stated, chart: colour-list}
     Sandy Brown|Military|J-19: {hex: '#D9B465', method: item-image, chart: military-balls-1}
     Sandy White|Science Fiction Color|SF11: {hex: '#F4EBE7', method: stated, chart: colour-list}
-    Sapphire Blue|Pearl|XC-05: {hex: '#14459C', method: item-image, chart: pearl-balls-over-black, confidence: medium}
+    Sapphire Blue|Pearl|XC-05: {hex: '#14459C', method: item-image, chart: pearl-balls-over-black, confidence: medium, hasSheen: false}
     Sasebo Naval Arsenal Color|Military|SC02: {hex: '#4A4B4F', method: item-image, chart: military-balls-6, confidence: medium}
     Satin Silver|Waterbased Spray|W122:
       hex: '#999BA2'
@@ -1529,10 +1564,35 @@ sunin7:
           - {pos: 0.5, hex: '#838182'}
           - {pos: 0.7, hex: '#B3B4B8'}
           - {pos: 0.9, hex: '#FCFBFE'}
-    Topaz Gold|Pearl|XC-02: {hex: '#766746', method: item-image, chart: pearl-balls-over-black, confidence: medium}
-    Tourmaline Green|Pearl|XC-06: {hex: '#1F6357', method: item-image, chart: pearl-balls-over-black, confidence: medium}
+    Topaz Gold|Pearl|XC-02: {hex: '#766746', method: item-image, chart: pearl-balls-over-black, confidence: medium, hasSheen: false}
+    Tourmaline Green|Pearl|XC-06:
+      hex: '#1F6357'
+      method: item-image
+      chart: pearl-balls-over-black
+      confidence: medium
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#A7AAB4'}
+          - {pos: 0.3, hex: '#D8DDF1'}
+          - {pos: 0.5, hex: '#D8DDF1'}
+          - {pos: 0.7, hex: '#DBDEF2'}
+          - {pos: 0.9, hex: '#F1F5FD'}
     Trick Green|Science Fiction Color|SF05: {hex: '#11968E', method: stated, chart: colour-list}
-    Turquoise Green|Pearl|XC-07: {hex: '#208697', method: item-image, chart: pearl-balls-over-black}
+    Turquoise Green|Pearl|XC-07:
+      hex: '#208697'
+      method: item-image
+      chart: pearl-balls-over-black
+      gradient:
+        axis: horizontal
+        shows: sheen
+        stops:
+          - {pos: 0.1, hex: '#ADADBC'}
+          - {pos: 0.3, hex: '#CFD4E8'}
+          - {pos: 0.5, hex: '#D0D5EB'}
+          - {pos: 0.7, hex: '#D1D6EA'}
+          - {pos: 0.9, hex: '#D9DAEC'}
     U.S. Dark Green|Waterbased Brush|X095: {hex: '#5D5C43', method: stated, chart: colour-list}
     U.S.A. Olive Drab|Waterbased Brush|X091: {hex: '#414337', method: stated, chart: colour-list}
     US Modern Desert Tan (Gloss)|Military|T007G: {hex: '#A8917B', method: item-image, chart: military-balls-3}

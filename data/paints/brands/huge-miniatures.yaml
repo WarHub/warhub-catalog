@@ -1227,7 +1227,14 @@ paints:
     firstSeen: '2026-12-27'
     productCode: PNT346
     ean: '0786899860160'
-    details: {set: Model Washes, hex: '', volumeMl: 17, container: bottle, type: Wash, opacity: transparent}
+    details:
+      set: Model Washes
+      hex: '#6E3500'
+      hexBasis: estimate
+      volumeMl: 17
+      container: bottle
+      type: Wash
+      opacity: transparent
   - name: Purple Wash
     id: huge-miniatures/purple-wash
     status: current
@@ -1251,7 +1258,14 @@ paints:
     firstSeen: '2026-12-27'
     productCode: PNT347
     ean: '0786899860177'
-    details: {set: Model Washes, hex: '', volumeMl: 17, container: bottle, type: Wash, opacity: transparent}
+    details:
+      set: Model Washes
+      hex: '#00312D'
+      hexBasis: estimate
+      volumeMl: 17
+      container: bottle
+      type: Wash
+      opacity: transparent
   - name: Yellow Wash
     id: huge-miniatures/yellow-wash
     status: discontinued
@@ -1269,7 +1283,17 @@ paints:
     ean: '0786899859997'
     details:
       set: Multicolor Paints
-      hex: ''
+      hex: '#5762DC'
+      hexBasis: estimate
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#7167E9'}
+          - {pos: 0.3, hex: '#6965E4'}
+          - {pos: 0.5, hex: '#5762DC'}
+          - {pos: 0.7, hex: '#345DCD'}
+          - {pos: 0.9, hex: '#065ABC'}
       volumeMl: 17
       container: bottle
       type: Colorshift
@@ -1285,7 +1309,17 @@ paints:
     ean: '0786899860009'
     details:
       set: Multicolor Paints
-      hex: ''
+      hex: '#6A4392'
+      hexBasis: estimate
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#7E4291'}
+          - {pos: 0.3, hex: '#774393'}
+          - {pos: 0.5, hex: '#6A4392'}
+          - {pos: 0.7, hex: '#4E4693'}
+          - {pos: 0.9, hex: '#2B4F9D'}
       volumeMl: 17
       container: bottle
       type: Colorshift
@@ -1301,7 +1335,17 @@ paints:
     ean: '0786899859966'
     details:
       set: Multicolor Paints
-      hex: ''
+      hex: '#CB9728'
+      hexBasis: estimate
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#D9A72C'}
+          - {pos: 0.3, hex: '#D4A12B'}
+          - {pos: 0.5, hex: '#CB9728'}
+          - {pos: 0.7, hex: '#BC8424'}
+          - {pos: 0.9, hex: '#AF6C23'}
       volumeMl: 17
       container: bottle
       type: Colorshift
@@ -1317,7 +1361,17 @@ paints:
     ean: '0786899860207'
     details:
       set: Multicolor Paints
-      hex: ''
+      hex: '#518A5D'
+      hexBasis: estimate
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#3D8059'}
+          - {pos: 0.3, hex: '#43835A'}
+          - {pos: 0.5, hex: '#518A5D'}
+          - {pos: 0.7, hex: '#6F9B67'}
+          - {pos: 0.9, hex: '#A9BE86'}
       volumeMl: 17
       container: bottle
       type: Colorshift
@@ -1333,7 +1387,17 @@ paints:
     ean: '0786899859959'
     details:
       set: Multicolor Paints
-      hex: ''
+      hex: '#585441'
+      hexBasis: estimate
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#5D4641'}
+          - {pos: 0.3, hex: '#5B4A41'}
+          - {pos: 0.5, hex: '#585441'}
+          - {pos: 0.7, hex: '#556441'}
+          - {pos: 0.9, hex: '#547340'}
       volumeMl: 17
       container: bottle
       type: Colorshift
@@ -1349,7 +1413,17 @@ paints:
     ean: '0786899859980'
     details:
       set: Multicolor Paints
-      hex: ''
+      hex: '#1F7961'
+      hexBasis: estimate
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#167468'}
+          - {pos: 0.3, hex: '#197565'}
+          - {pos: 0.5, hex: '#1F7961'}
+          - {pos: 0.7, hex: '#2C815D'}
+          - {pos: 0.9, hex: '#439B61'}
       volumeMl: 17
       container: bottle
       type: Colorshift
@@ -1365,7 +1439,17 @@ paints:
     ean: '0786899860023'
     details:
       set: Multicolor Paints
-      hex: ''
+      hex: '#AAACB2'
+      hexBasis: estimate
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#C5A6BD'}
+          - {pos: 0.3, hex: '#BCA8B9'}
+          - {pos: 0.5, hex: '#AAACB2'}
+          - {pos: 0.7, hex: '#85B4A6'}
+          - {pos: 0.9, hex: '#4CC695'}
       volumeMl: 17
       container: bottle
       type: Colorshift
@@ -1381,7 +1465,17 @@ paints:
     ean: '0786899859973'
     details:
       set: Multicolor Paints
-      hex: ''
+      hex: '#7F5A1B'
+      hexBasis: estimate
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#7F501C'}
+          - {pos: 0.3, hex: '#7F541B'}
+          - {pos: 0.5, hex: '#7F5A1B'}
+          - {pos: 0.7, hex: '#80691B'}
+          - {pos: 0.9, hex: '#87841A'}
       volumeMl: 17
       container: bottle
       type: Colorshift
@@ -1397,7 +1491,17 @@ paints:
     ean: '0786899860030'
     details:
       set: Multicolor Paints
-      hex: ''
+      hex: '#C545DA'
+      hexBasis: estimate
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#DC4FEC'}
+          - {pos: 0.3, hex: '#D54BE6'}
+          - {pos: 0.5, hex: '#C545DA'}
+          - {pos: 0.7, hex: '#A838C1'}
+          - {pos: 0.9, hex: '#8B2AA5'}
       volumeMl: 17
       container: bottle
       type: Colorshift
@@ -1429,7 +1533,17 @@ paints:
     ean: '0786899860016'
     details:
       set: Multicolor Paints
-      hex: ''
+      hex: '#615473'
+      hexBasis: estimate
+      gradient:
+        axis: horizontal
+        shows: shift
+        stops:
+          - {pos: 0.1, hex: '#704771'}
+          - {pos: 0.3, hex: '#6B4C72'}
+          - {pos: 0.5, hex: '#615473'}
+          - {pos: 0.7, hex: '#506576'}
+          - {pos: 0.9, hex: '#478481'}
       volumeMl: 17
       container: bottle
       type: Colorshift

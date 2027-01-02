@@ -819,7 +819,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '014'
     ean: '6972852110371'
-    details: {set: Basic Color, hex: '', volumeMl: 100, container: bottle, type: Air, finish: Gloss}
+    details: {set: Basic Color, hex: '#0191DB', hexBasis: estimate, volumeMl: 100, container: bottle, type: Air, finish: Gloss}
   - name: Glossy Black
     id: hobby-mio/glossy-black
     status: current
@@ -864,7 +864,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '013'
     ean: '6972852110364'
-    details: {set: Basic Color, hex: '', volumeMl: 100, container: bottle, type: Air, finish: Gloss}
+    details: {set: Basic Color, hex: '#D98FC0', hexBasis: estimate, volumeMl: 100, container: bottle, type: Air, finish: Gloss}
   - name: Glossy Purple
     id: hobby-mio/glossy-purple
     status: current
@@ -873,7 +873,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '008'
     ean: '6972852110319'
-    details: {set: Basic Color, hex: '', volumeMl: 100, container: bottle, type: Air, finish: Gloss}
+    details: {set: Basic Color, hex: '#211F71', hexBasis: estimate, volumeMl: 100, container: bottle, type: Air, finish: Gloss}
   - name: Glossy Red
     id: hobby-mio/glossy-red
     status: current
@@ -909,7 +909,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: '015'
     ean: '6972852110388'
-    details: {set: Basic Color, hex: '', volumeMl: 100, container: bottle, type: Air, finish: Gloss}
+    details: {set: Basic Color, hex: '#8D256B', hexBasis: estimate, volumeMl: 100, container: bottle, type: Air, finish: Gloss}
   - name: Glossy Yellow
     id: hobby-mio/glossy-yellow
     status: current
@@ -961,6 +961,7 @@ paints:
     role: colour
     firstSeen: '2026-12-29'
     productCode: '048'
+    ean: '6972852110869'
     details:
       set: Clear Color
       hex: '#4AB2A9'
@@ -994,6 +995,7 @@ paints:
     role: colour
     firstSeen: '2026-12-29'
     productCode: '047'
+    ean: '6972852110852'
     details:
       set: Clear Color
       hex: '#5CB73C'
@@ -1506,7 +1508,8 @@ paints:
     ean: '6972852112979'
     details:
       set: Fluorescent Marker
-      hex: ''
+      hex: '#3689F3'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Matte
@@ -1521,7 +1524,8 @@ paints:
     ean: '6972852112986'
     details:
       set: Fluorescent Marker
-      hex: ''
+      hex: '#4ADC49'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Matte
@@ -1536,7 +1540,8 @@ paints:
     ean: '6972852112993'
     details:
       set: Fluorescent Marker
-      hex: ''
+      hex: '#F29449'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Matte
@@ -1551,7 +1556,8 @@ paints:
     ean: '6972852113006'
     details:
       set: Fluorescent Marker
-      hex: ''
+      hex: '#F522AA'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Matte
@@ -1566,7 +1572,8 @@ paints:
     ean: '6972852113013'
     details:
       set: Fluorescent Marker
-      hex: ''
+      hex: '#8D18DD'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Matte
@@ -1581,7 +1588,8 @@ paints:
     ean: '6972852112955'
     details:
       set: Fluorescent Marker
-      hex: ''
+      hex: '#FE1B1C'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Matte
@@ -1597,7 +1605,8 @@ paints:
     additionalEans: ['6972852119404']
     details:
       set: Fluorescent Marker
-      hex: ''
+      hex: '#DDD91F'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Matte
@@ -1740,7 +1749,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: SP01
     ean: '6972852115048'
-    details: {set: Limited Color, hex: '', volumeMl: 10, container: jar, type: Standard, finish: Gloss}
+    details: {set: Limited Color, hex: '#FFC040', hexBasis: estimate, volumeMl: 10, container: jar, type: Standard, finish: Gloss}
   - name: Pink Pig
     id: hobby-mio/pink-pig
     status: current
@@ -1749,7 +1758,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: SP02
     ean: '6972852117172'
-    details: {set: Limited Color, hex: '', volumeMl: 10, container: jar, type: Standard, finish: Gloss}
+    details: {set: Limited Color, hex: '#F8A697', hexBasis: estimate, volumeMl: 10, container: jar, type: Standard, finish: Gloss}
   - name: Cobalt Blue
     id: hobby-mio/cobalt-blue-mecha-color
     status: current
@@ -1829,6 +1838,7 @@ paints:
     role: colour
     firstSeen: '2026-12-29'
     productCode: '051'
+    ean: '6972852110463'
     details: {set: Mecha Color, hex: '#EFF0F3', hexBasis: chart, volumeMl: 100, container: bottle, type: Air}
   - name: Mecha Wine Red
     id: hobby-mio/mecha-wine-red-mecha-color
@@ -2413,7 +2423,8 @@ paints:
     productCode: MK-114
     details:
       set: Metallic Marker Second Generation
-      hex: ''
+      hex: '#424242'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2427,7 +2438,8 @@ paints:
     productCode: MK-103
     details:
       set: Metallic Marker Second Generation
-      hex: ''
+      hex: '#736E6B'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2441,7 +2453,8 @@ paints:
     productCode: MK-106
     details:
       set: Metallic Marker Second Generation
-      hex: ''
+      hex: '#8C684B'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2455,7 +2468,8 @@ paints:
     productCode: MK-121
     details:
       set: Metallic Marker Second Generation
-      hex: ''
+      hex: '#EE584D'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2469,7 +2483,8 @@ paints:
     productCode: MK-124
     details:
       set: Metallic Marker Second Generation
-      hex: ''
+      hex: '#8E7ABA'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2484,7 +2499,8 @@ paints:
     ean: '6972852118667'
     details:
       set: Metallic Marker Second Generation
-      hex: ''
+      hex: '#A7A09E'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2499,7 +2515,8 @@ paints:
     ean: '6972852111170'
     details:
       set: Metallic Marker
-      hex: ''
+      hex: '#C1C1B6'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2514,7 +2531,8 @@ paints:
     ean: '6972852111163'
     details:
       set: Metallic Marker
-      hex: ''
+      hex: '#DCB582'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2529,7 +2547,8 @@ paints:
     ean: '6972852113099'
     details:
       set: Metallic Marker
-      hex: ''
+      hex: '#DBB4A4'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2544,7 +2563,8 @@ paints:
     ean: '6972852113082'
     details:
       set: Metallic Marker
-      hex: ''
+      hex: '#505050'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2559,7 +2579,8 @@ paints:
     ean: '6972852111200'
     details:
       set: Metallic Marker
-      hex: ''
+      hex: '#8AC2DA'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2574,7 +2595,8 @@ paints:
     ean: '6972852113068'
     details:
       set: Metallic Marker
-      hex: ''
+      hex: '#ED99BE'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2589,7 +2611,8 @@ paints:
     ean: '6972852111217'
     details:
       set: Metallic Marker
-      hex: ''
+      hex: '#BDD8A8'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2604,7 +2627,8 @@ paints:
     ean: '6972852113051'
     details:
       set: Metallic Marker
-      hex: ''
+      hex: '#D9AFAF'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2619,7 +2643,8 @@ paints:
     ean: '6972852113075'
     details:
       set: Metallic Marker
-      hex: ''
+      hex: '#CDB6D1'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2634,7 +2659,8 @@ paints:
     ean: '6972852111194'
     details:
       set: Metallic Marker
-      hex: ''
+      hex: '#F67879'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2649,7 +2675,8 @@ paints:
     ean: '6972852113044'
     details:
       set: Metallic Marker
-      hex: ''
+      hex: '#94C9AF'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2664,7 +2691,8 @@ paints:
     ean: '6972852111187'
     details:
       set: Metallic Marker
-      hex: ''
+      hex: '#7B7868'
+      hexBasis: estimate
       container: marker
       type: Marker
       finish: Metallic
@@ -2678,7 +2706,7 @@ paints:
     productCode: L-01
     ean: '6972852113914'
     additionalEans: ['6972852119466']
-    details: {set: Panel Line Marker, hex: '', container: marker, type: Marker}
+    details: {set: Panel Line Marker, hex: '#1D1D1D', hexBasis: estimate, container: marker, type: Marker}
   - name: Panel Line Brown
     id: hobby-mio/panel-line-brown
     status: current
@@ -2687,7 +2715,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: L-03
     ean: '6972852113938'
-    details: {set: Panel Line Marker, hex: '', container: marker, type: Marker}
+    details: {set: Panel Line Marker, hex: '#7B4835', hexBasis: estimate, container: marker, type: Marker}
   - name: Panel Line Gray
     id: hobby-mio/panel-line-gray
     status: current
@@ -2697,7 +2725,7 @@ paints:
     productCode: L-02
     ean: '6972852113921'
     additionalEans: ['6972852119473']
-    details: {set: Panel Line Marker, hex: '', container: marker, type: Marker}
+    details: {set: Panel Line Marker, hex: '#636363', hexBasis: estimate, container: marker, type: Marker}
   - name: Premium Blue
     id: hobby-mio/premium-blue
     status: current
@@ -2724,7 +2752,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: B-06
     ean: '6972852113990'
-    details: {set: Soft Touch Marker, hex: '', container: marker, type: Marker}
+    details: {set: Soft Touch Marker, hex: '#298CF1', hexBasis: estimate, container: marker, type: Marker}
   - name: Cyan
     id: hobby-mio/cyan
     status: current
@@ -2771,7 +2799,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: B-09
     ean: '6972852114027'
-    details: {set: Soft Touch Marker, hex: '', container: marker, type: Marker}
+    details: {set: Soft Touch Marker, hex: '#FFCCB1', hexBasis: estimate, container: marker, type: Marker}
   - name: Orange
     id: hobby-mio/orange-soft-touch-marker
     status: current
@@ -2780,7 +2808,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: B-02
     ean: '6972852113952'
-    details: {set: Soft Touch Marker, hex: '', container: marker, type: Marker}
+    details: {set: Soft Touch Marker, hex: '#F7803C', hexBasis: estimate, container: marker, type: Marker}
   - name: Purple
     id: hobby-mio/purple-soft-touch-marker
     status: current
@@ -2799,7 +2827,7 @@ paints:
     firstSeen: '2026-12-29'
     productCode: B-03
     ean: '6972852113969'
-    details: {set: Soft Touch Marker, hex: '', container: marker, type: Marker}
+    details: {set: Soft Touch Marker, hex: '#FB9A27', hexBasis: estimate, container: marker, type: Marker}
   - name: Antique Gold
     id: hobby-mio/antique-gold
     status: current
@@ -2975,7 +3003,7 @@ paints:
     role: primer
     firstSeen: '2026-12-29'
     productCode: '202'
-    details: {set: Surfacer Evo, hex: '', volumeMl: 50, container: bottle, type: Primer, finish: Satin}
+    details: {set: Surfacer Evo, hex: '#191919', hexBasis: estimate, volumeMl: 50, container: bottle, type: Primer, finish: Satin}
   - name: NB Gray Surfacer
     id: hobby-mio/nb-gray-surfacer
     status: current
@@ -3001,6 +3029,7 @@ paints:
     role: medium
     firstSeen: '2026-12-29'
     productCode: HMT-01
+    ean: '6972852117066'
     details: {set: Thinners, hex: '', volumeMl: 500, container: bottle, type: Technical}
   - name: Enamel Thinner
     id: hobby-mio/enamel-thinner
@@ -3010,6 +3039,7 @@ paints:
     role: medium
     firstSeen: '2026-12-29'
     productCode: HMX-20
+    ean: '6972852110760'
     details: {set: Thinners, hex: '', volumeMl: 80, container: bottle, type: Technical}
   - name: Leveling Thinner
     id: hobby-mio/leveling-thinner
@@ -3027,6 +3057,7 @@ paints:
     role: primer
     firstSeen: '2026-12-29'
     productCode: HMT-10
+    ean: '6972852113525'
     details: {set: Thinners, hex: '', volumeMl: 80, container: bottle, type: Primer}
   - name: Tools Cleaner
     id: hobby-mio/tools-cleaner
@@ -3036,6 +3067,7 @@ paints:
     role: cleaner
     firstSeen: '2026-12-29'
     productCode: HMT-04
+    ean: '6972852110753'
     details: {set: Thinners, hex: '', volumeMl: 500, container: bottle, type: Technical}
   - name: Flat Top Coat
     id: hobby-mio/flat-top-coat
@@ -3045,6 +3077,7 @@ paints:
     role: varnish
     firstSeen: '2026-12-29'
     productCode: '012'
+    ean: '6972852113723'
     details: {set: Top Coat, hex: '', volumeMl: 50, container: bottle, type: Varnish, finish: Matte}
   - name: Gloss Top Coat
     id: hobby-mio/gloss-top-coat
@@ -3054,6 +3087,7 @@ paints:
     role: varnish
     firstSeen: '2026-12-29'
     productCode: '010'
+    ean: '6972852113709'
     details: {set: Top Coat, hex: '', volumeMl: 50, container: bottle, type: Varnish, finish: Gloss}
   - name: Semi Gloss Top Coat
     id: hobby-mio/semi-gloss-top-coat
