@@ -6331,6 +6331,19 @@ paints:
     role: colour
     firstSeen: '2026-07-10'
     details: {set: Foundation (discontinued), hex: '#4A4C58', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Amethyst Purple
+    id: citadel-colour/amethyst-purple
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83350/foundation-discontinued/18ml
+    lineage: gw:83350
+    productCode: '83350'
+    ean: '5011921833504'
+    skus:
+      - {code: '83350'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Astronomicon Grey
     id: citadel-colour/astronomicon-grey
     status: discontinued
@@ -6350,17 +6363,60 @@ paints:
     additionalEans: ['5011921985296']
     skus:
       - {code: 61-11}
+    supersedes: [citadel-colour/bad-moon-yellow-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#FFF200', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Bad Moon Yellow
+    id: citadel-colour/bad-moon-yellow-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-11/foundation-discontinued/18ml
+    lineage: gw:61-11
+    productCode: '83316'
+    ean: '5011921833160'
+    skus:
+      - {code: '83316'}
+    supersededBy: citadel-colour/bad-moon-yellow
+    details: {set: Foundation (discontinued), hex: '#FFF200', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Beaten Copper
     id: citadel-colour/beaten-copper
     status: discontinued
+    statusBasis: gw-trade
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:47347/foundation-discontinued/12ml
+    lineage: gw:47347
+    productCode: '47347'
     ean: '5011921984817'
+    skus:
+      - {code: '47347'}
+    supersedes: [citadel-colour/beaten-copper-foundation-discontinued]
     details:
       set: Foundation (discontinued)
       hex: '#73372D'
       volumeMl: 12
+      container: pot
+      type: Base
+      finish: Metallic
+      effects: [metallic]
+  - name: Beaten Copper
+    id: citadel-colour/beaten-copper-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:47347/foundation-discontinued/18ml
+    lineage: gw:47347
+    productCode: '83351'
+    ean: '5011921833511'
+    skus:
+      - {code: '83351'}
+    supersededBy: citadel-colour/beaten-copper
+    details:
+      set: Foundation (discontinued)
+      hex: '#73372D'
+      volumeMl: 18
       container: pot
       type: Base
       finish: Metallic
@@ -6378,7 +6434,22 @@ paints:
     additionalEans: ['5011921936328', '5011921985272']
     skus:
       - {code: 61-13}
+    supersedes: [citadel-colour/bestial-brown-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#7B4A39', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Bestial Brown
+    id: citadel-colour/bestial-brown-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-13/foundation-discontinued/18ml
+    lineage: gw:61-13
+    productCode: '83328'
+    ean: '5011921833283'
+    skus:
+      - {code: '83328'}
+    supersededBy: citadel-colour/bestial-brown
+    details: {set: Foundation (discontinued), hex: '#7B4A39', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Bilious Green
     id: citadel-colour/bilious-green
     status: discontinued
@@ -6408,6 +6479,20 @@ paints:
       finish: Matte
       opacity: transparent
   - name: Blazing Orange
+    id: citadel-colour/blazing-orange-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-07/foundation-discontinued/18ml
+    lineage: gw:61-07
+    productCode: '83314'
+    ean: '5011921833146'
+    skus:
+      - {code: '83314'}
+    supersededBy: citadel-colour/blazing-orange
+    details: {set: Foundation (discontinued), hex: '#E65925', volumeMl: 18, container: pot, type: Base, finish: Matte}
+  - name: Blazing Orange
     id: citadel-colour/blazing-orange
     status: discontinued
     statusBasis: gw-trade
@@ -6421,7 +6506,22 @@ paints:
     skus:
       - {code: 61-07}
       - {code: '99189999104'}
+    supersedes: [citadel-colour/blazing-orange-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#E65925', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Bleached Bone
+    id: citadel-colour/bleached-bone-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-17/foundation-discontinued/18ml
+    lineage: gw:61-17
+    productCode: '83317'
+    ean: '5011921833177'
+    skus:
+      - {code: '83317'}
+    supersededBy: citadel-colour/bleached-bone
+    details: {set: Foundation (discontinued), hex: '#EED5AC', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Bleached Bone
     id: citadel-colour/bleached-bone
     status: discontinued
@@ -6436,7 +6536,35 @@ paints:
     skus:
       - {code: 61-17}
       - {code: '99189999114'}
+    supersedes: [citadel-colour/bleached-bone-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#EED5AC', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Blood Angel Red
+    id: citadel-colour/blood-angel-red
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83334/foundation-discontinued/18ml
+    lineage: gw:83334
+    productCode: '83334'
+    ean: '5011921833344'
+    skus:
+      - {code: '83334'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 18, container: pot, type: Base, finish: Matte}
+  - name: Blood Red
+    id: citadel-colour/blood-red-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-06/foundation-discontinued/18ml
+    lineage: gw:61-06
+    productCode: '83303'
+    ean: '5011921833030'
+    skus:
+      - {code: '83303'}
+    supersededBy: citadel-colour/blood-red
+    details: {set: Foundation (discontinued), hex: '#D2223E', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Blood Red
     id: citadel-colour/blood-red
     status: discontinued
@@ -6451,7 +6579,28 @@ paints:
     skus:
       - {code: 61-06}
       - {code: '99189999103'}
+    supersedes: [citadel-colour/blood-red-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#D2223E', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Blue Glaze
+    id: citadel-colour/blue-glaze
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83355/foundation-discontinued/18ml
+    lineage: gw:83355
+    productCode: '83355'
+    ean: '5011921833559'
+    skus:
+      - {code: '83355'}
+    details:
+      set: Foundation (discontinued)
+      hex: ''
+      volumeMl: 18
+      container: pot
+      type: Glaze
+      finish: Matte
+      opacity: transparent
   - name: Blue Ink
     id: citadel-colour/blue-ink
     status: discontinued
@@ -6486,10 +6635,32 @@ paints:
     additionalEans: ['5011921935987', '5011921984831']
     skus:
       - {code: 61-57}
+    supersedes: [citadel-colour/boltgun-metal-foundation-discontinued]
     details:
       set: Foundation (discontinued)
       hex: '#888789'
       volumeMl: 12
+      container: pot
+      type: Base
+      finish: Metallic
+      effects: [metallic]
+  - name: Boltgun Metal
+    id: citadel-colour/boltgun-metal-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-57/foundation-discontinued/18ml
+    lineage: gw:61-57
+    productCode: '83347'
+    ean: '5011921833474'
+    skus:
+      - {code: '83347'}
+    supersededBy: citadel-colour/boltgun-metal
+    details:
+      set: Foundation (discontinued)
+      hex: '#888789'
+      volumeMl: 18
       container: pot
       type: Base
       finish: Metallic
@@ -6507,10 +6678,32 @@ paints:
     additionalEans: ['5011921984794']
     skus:
       - {code: 61-61}
+    supersedes: [citadel-colour/brazen-brass-foundation-discontinued]
     details:
       set: Foundation (discontinued)
       hex: '#966747'
       volumeMl: 12
+      container: pot
+      type: Base
+      finish: Metallic
+      effects: [metallic]
+  - name: Brazen Brass
+    id: citadel-colour/brazen-brass-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-61/foundation-discontinued/18ml
+    lineage: gw:61-61
+    productCode: '83364'
+    ean: '5011921833641'
+    skus:
+      - {code: '83364'}
+    supersededBy: citadel-colour/brazen-brass
+    details:
+      set: Foundation (discontinued)
+      hex: '#966747'
+      volumeMl: 18
       container: pot
       type: Base
       finish: Metallic
@@ -6528,7 +6721,22 @@ paints:
     additionalEans: ['5011921985180']
     skus:
       - {code: 61-22}
+    supersedes: [citadel-colour/bronzed-flesh-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#EC9A36', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Bronzed Flesh
+    id: citadel-colour/bronzed-flesh-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-22/foundation-discontinued/18ml
+    lineage: gw:61-22
+    productCode: '83321'
+    ean: '5011921833214'
+    skus:
+      - {code: '83321'}
+    supersededBy: citadel-colour/bronzed-flesh
+    details: {set: Foundation (discontinued), hex: '#EC9A36', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Brown Ink
     id: citadel-colour/brown-ink
     status: discontinued
@@ -6543,6 +6751,20 @@ paints:
       - {code: 61-68}
     details: {set: Foundation (discontinued), hex: '', container: pot, type: Ink, finish: Matte, opacity: transparent}
   - name: Bubonic Brown
+    id: citadel-colour/bubonic-brown-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-15/foundation-discontinued/18ml
+    lineage: gw:61-15
+    productCode: '83344'
+    ean: '5011921833443'
+    skus:
+      - {code: '83344'}
+    supersededBy: citadel-colour/bubonic-brown
+    details: {set: Foundation (discontinued), hex: '#B89142', volumeMl: 18, container: pot, type: Base, finish: Matte}
+  - name: Bubonic Brown
     id: citadel-colour/bubonic-brown
     status: discontinued
     statusBasis: gw-trade
@@ -6556,6 +6778,7 @@ paints:
     skus:
       - {code: 61-15}
       - {code: '99189999112'}
+    supersedes: [citadel-colour/bubonic-brown-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#B89142', volumeMl: 12, container: pot, type: Base, finish: Matte}
   - name: Burnished Gold
     id: citadel-colour/burnished-gold
@@ -6570,10 +6793,32 @@ paints:
     additionalEans: ['5011921935949', '5011921984787']
     skus:
       - {code: 61-62}
+    supersedes: [citadel-colour/burnished-gold-foundation-discontinued]
     details:
       set: Foundation (discontinued)
       hex: '#E0C068'
       volumeMl: 12
+      container: pot
+      type: Base
+      finish: Metallic
+      effects: [metallic]
+  - name: Burnished Gold
+    id: citadel-colour/burnished-gold-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-62/foundation-discontinued/18ml
+    lineage: gw:61-62
+    productCode: '83370'
+    ean: '5011921833702'
+    skus:
+      - {code: '83370'}
+    supersededBy: citadel-colour/burnished-gold
+    details:
+      set: Foundation (discontinued)
+      hex: '#E0C068'
+      volumeMl: 18
       container: pot
       type: Base
       finish: Metallic
@@ -6613,6 +6858,27 @@ paints:
       - {code: 61-84}
     details: {set: Foundation (discontinued), hex: '#455440', volumeMl: 12, container: pot, type: Base, finish: Matte}
   - name: Chainmail
+    id: citadel-colour/chainmail-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-56/foundation-discontinued/18ml
+    lineage: gw:61-56
+    productCode: '83309'
+    ean: '5011921833092'
+    skus:
+      - {code: '83309'}
+    supersededBy: citadel-colour/chainmail
+    details:
+      set: Foundation (discontinued)
+      hex: '#8E8C91'
+      volumeMl: 18
+      container: pot
+      type: Base
+      finish: Metallic
+      effects: [metallic]
+  - name: Chainmail
     id: citadel-colour/chainmail
     status: discontinued
     statusBasis: gw-trade
@@ -6626,6 +6892,7 @@ paints:
     skus:
       - {code: 61-56}
       - {code: '99189999153'}
+    supersedes: [citadel-colour/chainmail-foundation-discontinued]
     details:
       set: Foundation (discontinued)
       hex: '#8E8C91'
@@ -6634,6 +6901,20 @@ paints:
       type: Base
       finish: Metallic
       effects: [metallic]
+  - name: Chaos Black
+    id: citadel-colour/chaos-black-foundation-discontinued-83302
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-51/foundation-discontinued/18ml
+    lineage: gw:61-51
+    productCode: '83302'
+    ean: '5011921833023'
+    skus:
+      - {code: '83302'}
+    supersededBy: citadel-colour/chaos-black-foundation-discontinued
+    details: {set: Foundation (discontinued), hex: '#001522', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Chaos Black
     id: citadel-colour/chaos-black-foundation-discontinued
     status: discontinued
@@ -6648,6 +6929,7 @@ paints:
     skus:
       - {code: 61-51}
       - {code: '99189999148'}
+    supersedes: [citadel-colour/chaos-black-foundation-discontinued-83302]
     details: {set: Foundation (discontinued), hex: '#001522', volumeMl: 12, container: pot, type: Base, finish: Matte}
   - name: Charadon Granite
     id: citadel-colour/charadon-granite
@@ -6697,6 +6979,19 @@ paints:
     role: colour
     firstSeen: '2026-07-10'
     details: {set: Foundation (discontinued), hex: '#9A8C7B', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Crimson Gore
+    id: citadel-colour/crimson-gore
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83358/foundation-discontinued/18ml
+    lineage: gw:83358
+    productCode: '83358'
+    ean: '5011921833580'
+    skus:
+      - {code: '83358'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Dark Angels Green
     id: citadel-colour/dark-angels-green-foundation-discontinued
     status: discontinued
@@ -6710,7 +7005,22 @@ paints:
     additionalEans: ['5011921936137', '5011921985029']
     skus:
       - {code: 61-38}
+    supersedes: [citadel-colour/dark-angels-green-foundation-discontinued-83315]
     details: {set: Foundation (discontinued), hex: '#19553C', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Dark Angels Green
+    id: citadel-colour/dark-angels-green-foundation-discontinued-83315
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-38/foundation-discontinued/18ml
+    lineage: gw:61-38
+    productCode: '83315'
+    ean: '5011921833153'
+    skus:
+      - {code: '83315'}
+    supersededBy: citadel-colour/dark-angels-green-foundation-discontinued
+    details: {set: Foundation (discontinued), hex: '#19553C', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Dark Flesh
     id: citadel-colour/dark-flesh
     status: discontinued
@@ -6746,6 +7056,19 @@ paints:
       type: Ink
       finish: Matte
       opacity: transparent
+  - name: Deadly Nightshade
+    id: citadel-colour/deadly-nightshade
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83361/foundation-discontinued/18ml
+    lineage: gw:83361
+    productCode: '83361'
+    ean: '5011921833610'
+    skus:
+      - {code: '83361'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Desert Yellow
     id: citadel-colour/desert-yellow
     status: discontinued
@@ -6779,6 +7102,7 @@ paints:
     additionalEans: ['5011921935963', '5011921984800']
     skus:
       - {code: 61-60}
+    supersedes: [citadel-colour/dwarf-bronze-foundation-discontinued]
     details:
       set: Foundation (discontinued)
       hex: '#A26840'
@@ -6787,6 +7111,41 @@ paints:
       type: Base
       finish: Metallic
       effects: [metallic]
+  - name: Dwarf Bronze
+    id: citadel-colour/dwarf-bronze-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-60/foundation-discontinued/18ml
+    lineage: gw:61-60
+    productCode: '83349'
+    ean: '5011921833498'
+    skus:
+      - {code: '83349'}
+    supersededBy: citadel-colour/dwarf-bronze
+    details:
+      set: Foundation (discontinued)
+      hex: '#A26840'
+      volumeMl: 18
+      container: pot
+      type: Base
+      finish: Metallic
+      effects: [metallic]
+  - name: Dwarf Flesh
+    id: citadel-colour/dwarf-flesh-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-21/foundation-discontinued/18ml
+    lineage: gw:61-21
+    productCode: '83333'
+    ean: '5011921833337'
+    skus:
+      - {code: '83333'}
+    supersededBy: citadel-colour/dwarf-flesh
+    details: {set: Foundation (discontinued), hex: '#DA9382', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Dwarf Flesh
     id: citadel-colour/dwarf-flesh
     status: discontinued
@@ -6801,6 +7160,7 @@ paints:
     skus:
       - {code: 61-21}
       - {code: '99189999118'}
+    supersedes: [citadel-colour/dwarf-flesh-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#DA9382', volumeMl: 12, container: pot, type: Base, finish: Matte}
   - name: Elf Flesh
     id: citadel-colour/elf-flesh
@@ -6816,6 +7176,46 @@ paints:
     skus:
       - {code: 61-23}
     details: {set: Foundation (discontinued), hex: '#EDAE74', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Elf Grey
+    id: citadel-colour/elf-grey
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83330/foundation-discontinued/18ml
+    lineage: gw:83330
+    productCode: '83330'
+    ean: '5011921833306'
+    skus:
+      - {code: '83330'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 18, container: pot, type: Base, finish: Matte}
+  - name: Emerald Green
+    id: citadel-colour/emerald-green
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83365/foundation-discontinued/18ml
+    lineage: gw:83365
+    productCode: '83365'
+    ean: '5011921833658'
+    skus:
+      - {code: '83365'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 18, container: pot, type: Base, finish: Matte}
+  - name: Enchanted Blue
+    id: citadel-colour/enchanted-blue-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-34/foundation-discontinued/18ml
+    lineage: gw:61-34
+    productCode: '83320'
+    ean: '5011921833207'
+    skus:
+      - {code: '83320'}
+    supersededBy: citadel-colour/enchanted-blue
+    details: {set: Foundation (discontinued), hex: '#0071B7', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Enchanted Blue
     id: citadel-colour/enchanted-blue
     status: discontinued
@@ -6830,6 +7230,7 @@ paints:
     skus:
       - {code: 61-34}
       - {code: '99189999131'}
+    supersedes: [citadel-colour/enchanted-blue-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#0071B7', volumeMl: 12, container: pot, type: Base, finish: Matte}
   - name: Fenrys Grey
     id: citadel-colour/fenrys-grey
@@ -6837,6 +7238,19 @@ paints:
     role: colour
     firstSeen: '2026-07-10'
     details: {set: Foundation (discontinued), hex: '#2C4363', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Festering Blue
+    id: citadel-colour/festering-blue
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83368/foundation-discontinued/18ml
+    lineage: gw:83368
+    productCode: '83368'
+    ean: '5011921833689'
+    skus:
+      - {code: '83368'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Fiery Orange
     id: citadel-colour/fiery-orange
     status: discontinued
@@ -6850,7 +7264,22 @@ paints:
     additionalEans: ['5011921985326']
     skus:
       - {code: 61-08}
+    supersedes: [citadel-colour/fiery-orange-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#F47920', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Fiery Orange
+    id: citadel-colour/fiery-orange-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-08/foundation-discontinued/18ml
+    lineage: gw:61-08
+    productCode: '83308'
+    ean: '5011921833085'
+    skus:
+      - {code: '83308'}
+    supersededBy: citadel-colour/fiery-orange
+    details: {set: Foundation (discontinued), hex: '#F47920', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Fortress Grey
     id: citadel-colour/fortress-grey
     status: discontinued
@@ -6872,6 +7301,19 @@ paints:
     firstSeen: '2026-07-10'
     ean: '5011921984909'
     details: {set: Foundation (discontinued), hex: '#C3C6CD', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Glistening Green
+    id: citadel-colour/glistening-green
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83352/foundation-discontinued/18ml
+    lineage: gw:83352
+    productCode: '83352'
+    ean: '5011921833528'
+    skus:
+      - {code: '83352'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Goblin Green
     id: citadel-colour/goblin-green
     status: discontinued
@@ -6885,7 +7327,22 @@ paints:
     additionalEans: ['5011921936106', '5011921984985']
     skus:
       - {code: 61-42}
+    supersedes: [citadel-colour/goblin-green-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#3D9353', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Goblin Green
+    id: citadel-colour/goblin-green-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-42/foundation-discontinued/18ml
+    lineage: gw:61-42
+    productCode: '83307'
+    ean: '5011921833078'
+    skus:
+      - {code: '83307'}
+    supersededBy: citadel-colour/goblin-green
+    details: {set: Foundation (discontinued), hex: '#3D9353', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Golden Yellow
     id: citadel-colour/golden-yellow
     status: discontinued
@@ -6899,7 +7356,22 @@ paints:
     additionalEans: ['5011921985319']
     skus:
       - {code: 61-09}
+    supersedes: [citadel-colour/golden-yellow-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#FFC20E', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Golden Yellow
+    id: citadel-colour/golden-yellow-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-09/foundation-discontinued/18ml
+    lineage: gw:61-09
+    productCode: '83335'
+    ean: '5011921833351'
+    skus:
+      - {code: '83335'}
+    supersededBy: citadel-colour/golden-yellow
+    details: {set: Foundation (discontinued), hex: '#FFC20E', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Graveyard Earth
     id: citadel-colour/graveyard-earth
     status: discontinued
@@ -6914,6 +7386,39 @@ paints:
     skus:
       - {code: 61-81}
     details: {set: Foundation (discontinued), hex: '#665238', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Green Glaze
+    id: citadel-colour/green-glaze
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83373/foundation-discontinued/18ml
+    lineage: gw:83373
+    productCode: '83373'
+    ean: '5011921833733'
+    skus:
+      - {code: '83373'}
+    details:
+      set: Foundation (discontinued)
+      hex: ''
+      volumeMl: 18
+      container: pot
+      type: Glaze
+      finish: Matte
+      opacity: transparent
+  - name: Green Ink
+    id: citadel-colour/green-ink
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:47361/foundation-discontinued/12ml
+    lineage: gw:47361
+    productCode: '47361'
+    ean: '5011921984671'
+    skus:
+      - {code: '47361'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 12, container: pot, type: Ink, finish: Matte, opacity: transparent}
   - name: Gretchin Green
     id: citadel-colour/gretchin-green
     status: discontinued
@@ -6933,7 +7438,35 @@ paints:
     additionalEans: ['5011921936144', '5011921985036']
     skus:
       - {code: 61-37}
+    supersedes: [citadel-colour/hawk-turquoise-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#008194', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Hawk Turquoise
+    id: citadel-colour/hawk-turquoise-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-37/foundation-discontinued/18ml
+    lineage: gw:61-37
+    productCode: '83367'
+    ean: '5011921833672'
+    skus:
+      - {code: '83367'}
+    supersededBy: citadel-colour/hawk-turquoise
+    details: {set: Foundation (discontinued), hex: '#008194', volumeMl: 18, container: pot, type: Base, finish: Matte}
+  - name: Hideous Blue
+    id: citadel-colour/hideous-blue
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83369/foundation-discontinued/18ml
+    lineage: gw:83369
+    productCode: '83369'
+    ean: '5011921833696'
+    skus:
+      - {code: '83369'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Hormagaunt Purple
     id: citadel-colour/hormagaunt-purple
     status: discontinued
@@ -6984,10 +7517,31 @@ paints:
   - name: Jade Green
     id: citadel-colour/jade-green
     status: discontinued
+    statusBasis: gw-trade
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:47334/foundation-discontinued/12ml
+    lineage: gw:47334
+    productCode: '47334'
     ean: '5011921984947'
+    skus:
+      - {code: '47334'}
+    supersedes: [citadel-colour/jade-green-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#069B7D', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Jade Green
+    id: citadel-colour/jade-green-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:47334/foundation-discontinued/18ml
+    lineage: gw:47334
+    productCode: '83332'
+    ean: '5011921833320'
+    skus:
+      - {code: '83332'}
+    supersededBy: citadel-colour/jade-green
+    details: {set: Foundation (discontinued), hex: '#069B7D', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Khemri Brown
     id: citadel-colour/khemri-brown
     status: discontinued
@@ -7018,10 +7572,45 @@ paints:
   - name: Leprous Brown
     id: citadel-colour/leprous-brown
     status: discontinued
+    statusBasis: gw-trade
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:47308/foundation-discontinued/12ml
+    lineage: gw:47308
+    productCode: '47308'
     ean: '5011921985203'
+    skus:
+      - {code: '47308'}
+    supersedes: [citadel-colour/leprous-brown-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#D88E2D', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Leprous Brown
+    id: citadel-colour/leprous-brown-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:47308/foundation-discontinued/18ml
+    lineage: gw:47308
+    productCode: '83323'
+    ean: '5011921833238'
+    skus:
+      - {code: '83323'}
+    supersededBy: citadel-colour/leprous-brown
+    details: {set: Foundation (discontinued), hex: '#D88E2D', volumeMl: 18, container: pot, type: Base, finish: Matte}
+  - name: Liche Purple
+    id: citadel-colour/liche-purple-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-27/foundation-discontinued/18ml
+    lineage: gw:61-27
+    productCode: '83326'
+    ean: '5011921833269'
+    skus:
+      - {code: '83326'}
+    supersededBy: citadel-colour/liche-purple
+    details: {set: Foundation (discontinued), hex: '#2C2D8B', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Liche Purple
     id: citadel-colour/liche-purple
     status: discontinued
@@ -7036,7 +7625,36 @@ paints:
     skus:
       - {code: 61-27}
       - {code: '99189999124'}
+    supersedes: [citadel-colour/liche-purple-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#2C2D8B', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Lightning Blue
+    id: citadel-colour/lightning-blue-foundation-discontinued-47323
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:47323/foundation-discontinued/12ml
+    lineage: gw:47323
+    productCode: '47323'
+    ean: '5011921985050'
+    skus:
+      - {code: '47323'}
+    supersedes: [citadel-colour/lightning-blue-foundation-discontinued-83325]
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Lightning Blue
+    id: citadel-colour/lightning-blue-foundation-discontinued-83325
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:47323/foundation-discontinued/18ml
+    lineage: gw:47323
+    productCode: '83325'
+    ean: '5011921833252'
+    skus:
+      - {code: '83325'}
+    supersededBy: citadel-colour/lightning-blue-foundation-discontinued-47323
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Lightning Bolt Blue
     id: citadel-colour/lightning-bolt-blue
     status: discontinued
@@ -7109,10 +7727,32 @@ paints:
     additionalEans: ['5011921984855']
     skus:
       - {code: 61-55}
+    supersedes: [citadel-colour/mithril-silver-foundation-discontinued]
     details:
       set: Foundation (discontinued)
       hex: '#B7BEC5'
       volumeMl: 12
+      container: pot
+      type: Base
+      finish: Metallic
+      effects: [metallic]
+  - name: Mithril Silver
+    id: citadel-colour/mithril-silver-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-55/foundation-discontinued/18ml
+    lineage: gw:61-55
+    productCode: '83305'
+    ean: '5011921833054'
+    skus:
+      - {code: '83305'}
+    supersededBy: citadel-colour/mithril-silver
+    details:
+      set: Foundation (discontinued)
+      hex: '#B7BEC5'
+      volumeMl: 18
       container: pot
       type: Base
       finish: Metallic
@@ -7132,16 +7772,50 @@ paints:
   - name: Nauseating Blue
     id: citadel-colour/nauseating-blue
     status: discontinued
+    statusBasis: gw-trade
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:47313/foundation-discontinued/12ml
+    lineage: gw:47313
+    productCode: '47313'
     ean: '5011921985159'
+    skus:
+      - {code: '47313'}
+    supersedes: [citadel-colour/nauseating-blue-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#412A7A', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Nauseating Blue
+    id: citadel-colour/nauseating-blue-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:47313/foundation-discontinued/18ml
+    lineage: gw:47313
+    productCode: '83362'
+    ean: '5011921833627'
+    skus:
+      - {code: '83362'}
+    supersededBy: citadel-colour/nauseating-blue
+    details: {set: Foundation (discontinued), hex: '#412A7A', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Necron Abyss
     id: citadel-colour/necron-abyss
     status: discontinued
     role: colour
     firstSeen: '2026-07-10'
     details: {set: Foundation (discontinued), hex: '#1A213D', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Orange Ink
+    id: citadel-colour/orange-ink
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:47354/foundation-discontinued/12ml
+    lineage: gw:47354
+    productCode: '47354'
+    ean: '5011921984749'
+    skus:
+      - {code: '47354'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 12, container: pot, type: Ink, finish: Matte, opacity: transparent}
   - name: Orkhide Shade
     id: citadel-colour/orkhide-shade
     status: discontinued
@@ -7155,6 +7829,39 @@ paints:
     firstSeen: '2026-07-10'
     ean: '5011921985166'
     details: {set: Foundation (discontinued), hex: '#EEC8C7', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Polished Blue
+    id: citadel-colour/polished-blue
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83348/foundation-discontinued/18ml
+    lineage: gw:83348
+    productCode: '83348'
+    ean: '5011921833481'
+    skus:
+      - {code: '83348'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 18, container: pot, type: Base, finish: Matte}
+  - name: Purple Glaze
+    id: citadel-colour/purple-glaze
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83374/foundation-discontinued/18ml
+    lineage: gw:83374
+    productCode: '83374'
+    ean: '5011921833740'
+    skus:
+      - {code: '83374'}
+    details:
+      set: Foundation (discontinued)
+      hex: ''
+      volumeMl: 18
+      container: pot
+      type: Glaze
+      finish: Matte
+      opacity: transparent
   - name: Purple Ink
     id: citadel-colour/purple-ink
     status: discontinued
@@ -7174,6 +7881,39 @@ paints:
       volumeMl: 12
       container: pot
       type: Ink
+      finish: Matte
+      opacity: transparent
+  - name: Putrid Green
+    id: citadel-colour/putrid-green
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83359/foundation-discontinued/18ml
+    lineage: gw:83359
+    productCode: '83359'
+    ean: '5011921833597'
+    skus:
+      - {code: '83359'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 18, container: pot, type: Base, finish: Matte}
+  - name: Red Glaze
+    id: citadel-colour/red-glaze
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83372/foundation-discontinued/18ml
+    lineage: gw:83372
+    productCode: '83372'
+    ean: '5011921833726'
+    skus:
+      - {code: '83372'}
+    details:
+      set: Foundation (discontinued)
+      hex: ''
+      volumeMl: 18
+      container: pot
+      type: Glaze
       finish: Matte
       opacity: transparent
   - name: Red Gore
@@ -7225,7 +7965,22 @@ paints:
     additionalEans: ['5011921936182', '5011921985081']
     skus:
       - {code: 61-32}
+    supersedes: [citadel-colour/regal-blue-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#003F70', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Regal Blue
+    id: citadel-colour/regal-blue-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-32/foundation-discontinued/18ml
+    lineage: gw:61-32
+    productCode: '83311'
+    ean: '5011921833115'
+    skus:
+      - {code: '83311'}
+    supersededBy: citadel-colour/regal-blue
+    details: {set: Foundation (discontinued), hex: '#003F70', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Rotting Flesh
     id: citadel-colour/rotting-flesh
     status: discontinued
@@ -7239,7 +7994,35 @@ paints:
     additionalEans: ['5011921936090', '5011921984978']
     skus:
       - {code: 61-43}
+    supersedes: [citadel-colour/rotting-flesh-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#B8C39E', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Rotting Flesh
+    id: citadel-colour/rotting-flesh-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-43/foundation-discontinued/18ml
+    lineage: gw:61-43
+    productCode: '83343'
+    ean: '5011921833436'
+    skus:
+      - {code: '83343'}
+    supersededBy: citadel-colour/rotting-flesh
+    details: {set: Foundation (discontinued), hex: '#B8C39E', volumeMl: 18, container: pot, type: Base, finish: Matte}
+  - name: Ruby Red
+    id: citadel-colour/ruby-red
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83310/foundation-discontinued/18ml
+    lineage: gw:83310
+    productCode: '83310'
+    ean: '5011921833108'
+    skus:
+      - {code: '83310'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Scab Red
     id: citadel-colour/scab-red
     status: discontinued
@@ -7296,7 +8079,22 @@ paints:
     additionalEans: ['5011921936113', '5011921985005']
     skus:
       - {code: 61-40}
+    supersedes: [citadel-colour/scorpion-green-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#65B345', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Scorpion Green
+    id: citadel-colour/scorpion-green-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-40/foundation-discontinued/18ml
+    lineage: gw:61-40
+    productCode: '83366'
+    ean: '5011921833665'
+    skus:
+      - {code: '83366'}
+    supersededBy: citadel-colour/scorpion-green
+    details: {set: Foundation (discontinued), hex: '#65B345', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Shadow Grey
     id: citadel-colour/shadow-grey
     status: discontinued
@@ -7310,7 +8108,43 @@ paints:
     additionalEans: ['5011921936069', '5011921984923']
     skus:
       - {code: 61-48}
+    supersedes: [citadel-colour/shadow-grey-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#106993', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Shadow Grey
+    id: citadel-colour/shadow-grey-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-48/foundation-discontinued/18ml
+    lineage: gw:61-48
+    productCode: '83345'
+    ean: '5011921833450'
+    skus:
+      - {code: '83345'}
+    supersededBy: citadel-colour/shadow-grey
+    details: {set: Foundation (discontinued), hex: '#106993', volumeMl: 18, container: pot, type: Base, finish: Matte}
+  - name: Shining Gold
+    id: citadel-colour/shining-gold-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-63/foundation-discontinued/18ml
+    lineage: gw:61-63
+    productCode: '83306'
+    ean: '5011921833061'
+    skus:
+      - {code: '83306'}
+    supersededBy: citadel-colour/shining-gold
+    details:
+      set: Foundation (discontinued)
+      hex: '#EFB736'
+      volumeMl: 18
+      container: pot
+      type: Base
+      finish: Metallic
+      effects: [metallic]
   - name: Shining Gold
     id: citadel-colour/shining-gold
     status: discontinued
@@ -7325,6 +8159,7 @@ paints:
     skus:
       - {code: 61-63}
       - {code: '99189999160'}
+    supersedes: [citadel-colour/shining-gold-foundation-discontinued]
     details:
       set: Foundation (discontinued)
       hex: '#EFB736'
@@ -7333,6 +8168,20 @@ paints:
       type: Base
       finish: Metallic
       effects: [metallic]
+  - name: Skull White
+    id: citadel-colour/skull-white-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-54/foundation-discontinued/18ml
+    lineage: gw:61-54
+    productCode: '83301'
+    ean: '5011921833016'
+    skus:
+      - {code: '83301'}
+    supersededBy: citadel-colour/skull-white
+    details: {set: Foundation (discontinued), hex: '#FFFFFF', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Skull White
     id: citadel-colour/skull-white
     status: discontinued
@@ -7347,7 +8196,35 @@ paints:
     skus:
       - {code: 61-54}
       - {code: '99189999151'}
+    supersedes: [citadel-colour/skull-white-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#FFFFFF', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Sky Blue Ink
+    id: citadel-colour/sky-blue-ink
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:47360/foundation-discontinued/12ml
+    lineage: gw:47360
+    productCode: '47360'
+    ean: '5011921984688'
+    skus:
+      - {code: '47360'}
+    details: {set: Foundation (discontinued), hex: '', volumeMl: 12, container: pot, type: Ink, finish: Matte, opacity: transparent}
+  - name: Snakebite Leather
+    id: citadel-colour/snakebite-leather-foundation-discontinued-83322
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-14/foundation-discontinued/18ml
+    lineage: gw:61-14
+    productCode: '83322'
+    ean: '5011921833221'
+    skus:
+      - {code: '83322'}
+    supersededBy: citadel-colour/snakebite-leather-foundation-discontinued
+    details: {set: Foundation (discontinued), hex: '#8C6C40', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Snakebite Leather
     id: citadel-colour/snakebite-leather-foundation-discontinued
     status: discontinued
@@ -7362,6 +8239,7 @@ paints:
     skus:
       - {code: 61-14}
       - {code: '99189999111'}
+    supersedes: [citadel-colour/snakebite-leather-foundation-discontinued-83322]
     details: {set: Foundation (discontinued), hex: '#8C6C40', volumeMl: 12, container: pot, type: Base, finish: Matte}
   - name: Snot Green
     id: citadel-colour/snot-green
@@ -7376,7 +8254,22 @@ paints:
     additionalEans: ['5011921936120', '5011921985012']
     skus:
       - {code: 61-39}
+    supersedes: [citadel-colour/snot-green-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#006F45', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Snot Green
+    id: citadel-colour/snot-green-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-39/foundation-discontinued/18ml
+    lineage: gw:61-39
+    productCode: '83329'
+    ean: '5011921833290'
+    skus:
+      - {code: '83329'}
+    supersededBy: citadel-colour/snot-green
+    details: {set: Foundation (discontinued), hex: '#006F45', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Space Wolves Grey
     id: citadel-colour/space-wolves-grey-foundation-discontinued
     status: discontinued
@@ -7390,7 +8283,22 @@ paints:
     additionalEans: ['5011921936052']
     skus:
       - {code: 61-49}
+    supersedes: [citadel-colour/space-wolves-grey-foundation-discontinued-83346]
     details: {set: Foundation (discontinued), hex: '#91BFDC', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Space Wolves Grey
+    id: citadel-colour/space-wolves-grey-foundation-discontinued-83346
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-49/foundation-discontinued/18ml
+    lineage: gw:61-49
+    productCode: '83346'
+    ean: '5011921833467'
+    skus:
+      - {code: '83346'}
+    supersededBy: citadel-colour/space-wolves-grey-foundation-discontinued
+    details: {set: Foundation (discontinued), hex: '#91BFDC', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Storm Blue
     id: citadel-colour/storm-blue
     status: discontinued
@@ -7398,6 +8306,20 @@ paints:
     firstSeen: '2026-07-10'
     ean: '5011921985098'
     details: {set: Foundation (discontinued), hex: '#27357E', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Sunburst Yellow
+    id: citadel-colour/sunburst-yellow-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-10/foundation-discontinued/18ml
+    lineage: gw:61-10
+    productCode: '83304'
+    ean: '5011921833047'
+    skus:
+      - {code: '83304'}
+    supersededBy: citadel-colour/sunburst-yellow
+    details: {set: Foundation (discontinued), hex: '#FFD400', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Sunburst Yellow
     id: citadel-colour/sunburst-yellow
     status: discontinued
@@ -7412,6 +8334,7 @@ paints:
     skus:
       - {code: 61-10}
       - {code: '99189999107'}
+    supersedes: [citadel-colour/sunburst-yellow-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#FFD400', volumeMl: 12, container: pot, type: Base, finish: Matte}
   - name: Tallarn Flesh
     id: citadel-colour/tallarn-flesh
@@ -7457,7 +8380,22 @@ paints:
     additionalEans: ['5011921985111']
     skus:
       - {code: 61-29}
+    supersedes: [citadel-colour/tentacle-pink-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#DC9DC6', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Tentacle Pink
+    id: citadel-colour/tentacle-pink-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-29/foundation-discontinued/18ml
+    lineage: gw:61-29
+    productCode: '83363'
+    ean: '5011921833634'
+    skus:
+      - {code: '83363'}
+    supersededBy: citadel-colour/tentacle-pink
+    details: {set: Foundation (discontinued), hex: '#DC9DC6', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Terracotta
     id: citadel-colour/terracotta
     status: discontinued
@@ -7472,6 +8410,27 @@ paints:
       - {code: 61-80}
     details: {set: Foundation (discontinued), hex: '#793721', volumeMl: 12, container: pot, type: Base, finish: Matte}
   - name: Tin Bitz
+    id: citadel-colour/tin-bitz-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-58/foundation-discontinued/18ml
+    lineage: gw:61-58
+    productCode: '83318'
+    ean: '5011921833184'
+    skus:
+      - {code: '83318'}
+    supersededBy: citadel-colour/tin-bitz
+    details:
+      set: Foundation (discontinued)
+      hex: '#473F39'
+      volumeMl: 18
+      container: pot
+      type: Base
+      finish: Metallic
+      effects: [metallic]
+  - name: Tin Bitz
     id: citadel-colour/tin-bitz
     status: discontinued
     statusBasis: gw-trade
@@ -7485,6 +8444,7 @@ paints:
     skus:
       - {code: 61-58}
       - {code: '99189999155'}
+    supersedes: [citadel-colour/tin-bitz-foundation-discontinued]
     details:
       set: Foundation (discontinued)
       hex: '#473F39'
@@ -7493,6 +8453,40 @@ paints:
       type: Base
       finish: Metallic
       effects: [metallic]
+  - name: Turquoise Glaze
+    id: citadel-colour/turquoise-glaze
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83375/foundation-discontinued/18ml
+    lineage: gw:83375
+    productCode: '83375'
+    ean: '5011921833757'
+    skus:
+      - {code: '83375'}
+    details:
+      set: Foundation (discontinued)
+      hex: ''
+      volumeMl: 18
+      container: pot
+      type: Glaze
+      finish: Matte
+      opacity: transparent
+  - name: Ultramarine Blue
+    id: citadel-colour/ultramarine-blue-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-33/foundation-discontinued/18ml
+    lineage: gw:61-33
+    productCode: '83313'
+    ean: '5011921833139'
+    skus:
+      - {code: '83313'}
+    supersededBy: citadel-colour/ultramarine-blue
+    details: {set: Foundation (discontinued), hex: '#0066B3', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Ultramarine Blue
     id: citadel-colour/ultramarine-blue
     status: discontinued
@@ -7507,6 +8501,7 @@ paints:
     skus:
       - {code: 61-33}
       - {code: '99189999130'}
+    supersedes: [citadel-colour/ultramarine-blue-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#0066B3', volumeMl: 12, container: pot, type: Base, finish: Matte}
   - name: Varnish
     id: citadel-colour/varnish
@@ -7541,9 +8536,16 @@ paints:
   - name: Vermin Fur
     id: citadel-colour/vermin-fur
     status: discontinued
+    statusBasis: gw-trade
     role: colour
     firstSeen: '2026-07-10'
-    details: {set: Foundation (discontinued), hex: '#904F2E', volumeMl: 12, container: pot, type: Base, finish: Matte}
+    releaseKey: gw:83327/foundation-discontinued/18ml
+    lineage: gw:83327
+    productCode: '83327'
+    ean: '5011921833276'
+    skus:
+      - {code: '83327'}
+    details: {set: Foundation (discontinued), hex: '#904F2E', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Vile Green
     id: citadel-colour/vile-green
     status: discontinued
@@ -7551,6 +8553,20 @@ paints:
     firstSeen: '2026-07-10'
     ean: '5011921984930'
     details: {set: Foundation (discontinued), hex: '#82C59C', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Vomit Brown
+    id: citadel-colour/vomit-brown-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-16/foundation-discontinued/18ml
+    lineage: gw:61-16
+    productCode: '83360'
+    ean: '5011921833603'
+    skus:
+      - {code: '83360'}
+    supersededBy: citadel-colour/vomit-brown
+    details: {set: Foundation (discontinued), hex: '#CE8B3C', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Vomit Brown
     id: citadel-colour/vomit-brown
     status: discontinued
@@ -7565,7 +8581,22 @@ paints:
     skus:
       - {code: 61-16}
       - {code: '99189999113'}
+    supersedes: [citadel-colour/vomit-brown-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#CE8B3C', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Warlock Purple
+    id: citadel-colour/warlock-purple-foundation-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:61-28/foundation-discontinued/18ml
+    lineage: gw:61-28
+    productCode: '83324'
+    ean: '5011921833245'
+    skus:
+      - {code: '83324'}
+    supersededBy: citadel-colour/warlock-purple
+    details: {set: Foundation (discontinued), hex: '#A43E8B', volumeMl: 18, container: pot, type: Base, finish: Matte}
   - name: Warlock Purple
     id: citadel-colour/warlock-purple
     status: discontinued
@@ -7580,7 +8611,28 @@ paints:
     skus:
       - {code: 61-28}
       - {code: '99189999125'}
+    supersedes: [citadel-colour/warlock-purple-foundation-discontinued]
     details: {set: Foundation (discontinued), hex: '#A43E8B', volumeMl: 12, container: pot, type: Base, finish: Matte}
+  - name: Yellow Glaze
+    id: citadel-colour/yellow-glaze
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83354/foundation-discontinued/18ml
+    lineage: gw:83354
+    productCode: '83354'
+    ean: '5011921833542'
+    skus:
+      - {code: '83354'}
+    details:
+      set: Foundation (discontinued)
+      hex: ''
+      volumeMl: 18
+      container: pot
+      type: Glaze
+      finish: Matte
+      opacity: transparent
   - name: Yellow Ink
     id: citadel-colour/yellow-ink
     status: discontinued
@@ -7597,10 +8649,44 @@ paints:
   - name: Smelly Primer
     id: citadel-colour/smelly-primer
     status: discontinued
+    statusBasis: gw-trade
     role: primer
     firstSeen: '2026-07-10'
+    releaseKey: gw:47366/foundation-primer-discontinued/12ml
+    lineage: gw:47366
+    productCode: '47366'
     ean: '5011921984626'
-    details: {set: Foundation Primer (discontinued), hex: '#FFFFFF', type: Primer, finish: Matte}
+    skus:
+      - {code: '47366'}
+    supersedes: [citadel-colour/smelly-primer-foundation-primer-discontinued]
+    details: {set: Foundation Primer (discontinued), hex: '#FFFFFF', volumeMl: 12, type: Primer, finish: Matte}
+  - name: Smelly Primer
+    id: citadel-colour/smelly-primer-foundation-primer-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: primer
+    firstSeen: '2027-01-02'
+    releaseKey: gw:47366/foundation-primer-discontinued/18ml
+    lineage: gw:47366
+    productCode: '83312'
+    ean: '5011921833122'
+    skus:
+      - {code: '83312'}
+    supersededBy: citadel-colour/smelly-primer
+    details: {set: Foundation Primer (discontinued), hex: '#FFFFFF', volumeMl: 18, type: Primer, finish: Matte}
+  - name: Armour Wash
+    id: citadel-colour/armour-wash
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83342/foundation-wash-discontinued/18ml
+    lineage: gw:83342
+    productCode: '83342'
+    ean: '5011921833429'
+    skus:
+      - {code: '83342'}
+    details: {set: Foundation Wash (discontinued), hex: '', volumeMl: 18, type: Wash, finish: Matte, opacity: transparent}
   - name: Asurmen Blue Wash
     id: citadel-colour/asurmen-blue-wash
     status: discontinued
@@ -7626,6 +8712,58 @@ paints:
     skus:
       - {code: '99189999211'}
     details: {set: Foundation Wash (discontinued), hex: '#000000', type: Wash, finish: Matte, opacity: transparent}
+  - name: Black Wash
+    id: citadel-colour/black-wash
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83357/foundation-wash-discontinued/18ml
+    lineage: gw:83357
+    productCode: '83357'
+    ean: '5011921833573'
+    skus:
+      - {code: '83357'}
+    details: {set: Foundation Wash (discontinued), hex: '', volumeMl: 18, type: Wash, finish: Matte, opacity: transparent}
+  - name: Blue Wash
+    id: citadel-colour/blue-wash
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83338/foundation-wash-discontinued/18ml
+    lineage: gw:83338
+    productCode: '83338'
+    ean: '5011921833382'
+    skus:
+      - {code: '83338'}
+    details: {set: Foundation Wash (discontinued), hex: '', volumeMl: 18, type: Wash, finish: Matte, opacity: transparent}
+  - name: Brown Wash
+    id: citadel-colour/brown-wash
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83340/foundation-wash-discontinued/18ml
+    lineage: gw:83340
+    productCode: '83340'
+    ean: '5011921833405'
+    skus:
+      - {code: '83340'}
+    details: {set: Foundation Wash (discontinued), hex: '', volumeMl: 18, type: Wash, finish: Matte, opacity: transparent}
+  - name: Chestnut Wash
+    id: citadel-colour/chestnut-wash
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83341/foundation-wash-discontinued/18ml
+    lineage: gw:83341
+    productCode: '83341'
+    ean: '5011921833412'
+    skus:
+      - {code: '83341'}
+    details: {set: Foundation Wash (discontinued), hex: '', volumeMl: 18, type: Wash, finish: Matte, opacity: transparent}
   - name: Devlan Mud Wash
     id: citadel-colour/devlan-mud-wash
     status: discontinued
@@ -7641,11 +8779,45 @@ paints:
   - name: Flesh Wash
     id: citadel-colour/flesh-wash
     status: discontinued
+    statusBasis: gw-trade
     role: colour
     firstSeen: '2026-07-10'
+    releaseKey: gw:47364/foundation-wash-discontinued/12ml
+    lineage: gw:47364
+    productCode: '47364'
     ean: '5011921935833'
     additionalEans: ['5011921984640']
-    details: {set: Foundation Wash (discontinued), hex: '#CE8C42', type: Wash, finish: Matte, opacity: transparent}
+    skus:
+      - {code: '47364'}
+    supersedes: [citadel-colour/flesh-wash-foundation-wash-discontinued]
+    details: {set: Foundation Wash (discontinued), hex: '#CE8C42', volumeMl: 12, type: Wash, finish: Matte, opacity: transparent}
+  - name: Flesh Wash
+    id: citadel-colour/flesh-wash-foundation-wash-discontinued
+    status: discontinued
+    statusBasis: superseded
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:47364/foundation-wash-discontinued/18ml
+    lineage: gw:47364
+    productCode: '83336'
+    ean: '5011921833368'
+    skus:
+      - {code: '83336'}
+    supersededBy: citadel-colour/flesh-wash
+    details: {set: Foundation Wash (discontinued), hex: '#CE8C42', volumeMl: 18, type: Wash, finish: Matte, opacity: transparent}
+  - name: Green Wash
+    id: citadel-colour/green-wash
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83371/foundation-wash-discontinued/18ml
+    lineage: gw:83371
+    productCode: '83371'
+    ean: '5011921833719'
+    skus:
+      - {code: '83371'}
+    details: {set: Foundation Wash (discontinued), hex: '', volumeMl: 18, type: Wash, finish: Matte, opacity: transparent}
   - name: Gryphonne Sepia Wash
     id: citadel-colour/gryphonne-sepia-wash
     status: discontinued
@@ -7670,6 +8842,58 @@ paints:
     role: colour
     firstSeen: '2026-07-10'
     details: {set: Foundation Wash (discontinued), hex: '#CE8C42', type: Wash, finish: Matte, opacity: transparent}
+  - name: Orange Wash
+    id: citadel-colour/orange-wash
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83353/foundation-wash-discontinued/18ml
+    lineage: gw:83353
+    productCode: '83353'
+    ean: '5011921833535'
+    skus:
+      - {code: '83353'}
+    details: {set: Foundation Wash (discontinued), hex: '', volumeMl: 18, type: Wash, finish: Matte, opacity: transparent}
+  - name: Orc Flesh Wash
+    id: citadel-colour/orc-flesh-wash
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83337/foundation-wash-discontinued/18ml
+    lineage: gw:83337
+    productCode: '83337'
+    ean: '5011921833375'
+    skus:
+      - {code: '83337'}
+    details: {set: Foundation Wash (discontinued), hex: '', volumeMl: 18, type: Wash, finish: Matte, opacity: transparent}
+  - name: Purple Wash
+    id: citadel-colour/purple-wash
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83356/foundation-wash-discontinued/18ml
+    lineage: gw:83356
+    productCode: '83356'
+    ean: '5011921833566'
+    skus:
+      - {code: '83356'}
+    details: {set: Foundation Wash (discontinued), hex: '', volumeMl: 18, type: Wash, finish: Matte, opacity: transparent}
+  - name: Red Wash
+    id: citadel-colour/red-wash
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83319/foundation-wash-discontinued/18ml
+    lineage: gw:83319
+    productCode: '83319'
+    ean: '5011921833191'
+    skus:
+      - {code: '83319'}
+    details: {set: Foundation Wash (discontinued), hex: '', volumeMl: 18, type: Wash, finish: Matte, opacity: transparent}
   - name: Thraka Green Wash
     id: citadel-colour/thraka-green-wash
     status: discontinued
@@ -7679,6 +8903,19 @@ paints:
     releaseKey: gw:thraka-green-wash/foundation-wash-discontinued
     lineage: gw:thraka-green-wash
     details: {set: Foundation Wash (discontinued), hex: '', type: Wash, finish: Matte, opacity: transparent}
+  - name: Yellow Wash
+    id: citadel-colour/yellow-wash
+    status: discontinued
+    statusBasis: gw-trade
+    role: colour
+    firstSeen: '2027-01-02'
+    releaseKey: gw:83339/foundation-wash-discontinued/18ml
+    lineage: gw:83339
+    productCode: '83339'
+    ean: '5011921833399'
+    skus:
+      - {code: '83339'}
+    details: {set: Foundation Wash (discontinued), hex: '', volumeMl: 18, type: Wash, finish: Matte, opacity: transparent}
   - name: Bloodletter
     id: citadel-colour/bloodletter
     status: discontinued
