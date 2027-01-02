@@ -55,6 +55,15 @@ public sealed record RgbImage(int Width, int Height, Rgb[] Pixels)
         return new RgbImage(box.Width, box.Height, part);
     }
 
+    /// <summary>The picture as another light would show it: <see cref="ItemImage"/> says what the numbers do.</summary>
+    public RgbImage InLight(double brightness, double gamma)
+    {
+        var lit = new byte[256];
+        for (var channel = 0; channel < lit.Length; channel++)
+            lit[channel] = (byte)Math.Clamp(Math.Round(255 * Math.Pow(channel / 255.0, gamma) * brightness), 0, 255);
+        return this with { Pixels = Array.ConvertAll(Pixels, pixel => new Rgb(lit[pixel.Red], lit[pixel.Green], lit[pixel.Blue])) };
+    }
+
     /// <summary>The middle colour of the four corners, each a square of the given size: the paper, or a tile's margin.</summary>
     public Rgb CornerColour(int size) => Rgb.Median(
     [

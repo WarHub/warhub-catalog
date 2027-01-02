@@ -102,13 +102,16 @@ internal static partial class PictureColours
         {
             null => paint.ImageUrl,
             "{name}" => spelling,
-            _ when spelling?.StartsWith("http", StringComparison.Ordinal) == true => spelling,
+            _ when IsWhole(spelling) => spelling,
             var template => template.Replace("{name}", spelling ?? Slug.Paint(paint.Name), StringComparison.Ordinal)
                 .Replace("{Name}", spelling ?? Hyphenated(paint.Name), StringComparison.Ordinal)
                 .Replace("{code}", paint.ProductCode, StringComparison.Ordinal),
         };
         return url?.StartsWith(chart.UrlPrefix ?? "", StringComparison.Ordinal) == true ? url : null;
     }
+
+    /// <summary>An address of the Internet Archive without its beginning has another one in it, and is none itself.</summary>
+    private static bool IsWhole(string? address) => Uri.TryCreate(address, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https";
 
     /// <summary>The words of a name in the letters it is written in, but without accents and apostrophes.</summary>
     private static string Hyphenated(string name) => NotInWord().Replace(Mark().Replace(name.Normalize(NormalizationForm.FormD), ""), "-").Trim('-');
