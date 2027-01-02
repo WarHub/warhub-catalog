@@ -107,7 +107,7 @@ maker's own shop or printed list has are added. What is missing in one place is 
 | type, finish, role | the maker; else the paint's name and its range in the maker's file |
 | effects | what the paint's name, its range and the maker's file say of it; `effects` under `names` in the maker's file replaces all of that |
 | opacity | the maker; else `transparent` for a wash, shade, ink, glaze, contrast or clear paint. Of others it is absent, because nobody stated it |
-| barcode | the paint's code, where the maker's file has a `barcodeBlock` and `barcodeCodes` fits the code (Vallejo and AMMO make their barcodes of their codes); else the maker's shop; else other shops, by the maker's code; for some brands the product with the same code |
+| barcode | the paint's code, where the maker's file has a `barcodeBlock` and `barcodeCodes` fits the code (Vallejo and AMMO make their barcodes of their codes); else the maker's shop; else other shops, by the maker's code; for some brands the product with the same code; else a page in `pages/`; else the same rule by the paint's item number, where its code is another (Tamiya's TS-1 is 85001) |
 | status | the maker's list or shop: `discontinued` when it says that the paint was withdrawn or replaced, `suspected-discontinued` when it no longer has it. A paint that its sources have not named in three runs of `warhub paints` is suspected too. All others are `current`, and a suspected one is again when it comes back |
 
 What a person writes into `overrides.yaml` wins over all of these.

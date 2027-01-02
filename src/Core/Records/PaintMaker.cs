@@ -37,15 +37,16 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     /// </summary>
     public string? BarcodeBlock { get; init; }
     /// <summary>
-    /// A pattern for the whole codes of the ranges in which a source confirms that rule and none refutes it. A barcode is
-    /// never taken back, so a paint with another code gets one only when somebody states it. Left out: no code.
+    /// A pattern for the whole codes of the ranges in which a source confirms that rule and none refutes it, and for the item
+    /// numbers of paints whose code is another (TS-1 is 85001). A barcode is never taken back, so a paint with another code
+    /// gets one only when somebody states it. Left out: no code.
     /// </summary>
     public string? BarcodeCodes { get; init; }
     /// <summary>
-    /// By the letters of a code, the digits that stand for them in the barcode: with IONIC as 9, IONIC-0050 is 90050 in it. For codes
-    /// whose number alone is too short, or would be that of another paint.
+    /// The codes whose five digits in the barcode are others than their own, by a pattern for the whole code, and what it becomes:
+    /// with <c>IONIC-([0-9]{4})</c> as <c>9\1</c>, IONIC-0050 is 90050 in it. The first that fits and makes five digits decides.
     /// </summary>
-    public IReadOnlyDictionary<string, string> BarcodeLetters { get; init; } = ReadOnlyDictionary<string, string>.Empty;
+    public IReadOnlyDictionary<string, string> BarcodeNumbers { get; init; } = ReadOnlyDictionary<string, string>.Empty;
     /// <summary>What the paints are sold for. Left out: models and miniatures.</summary>
     public MadeFor? MadeFor { get; init; }
     /// <summary>The finish of a paint when its range and name say nothing. Left out for a brand whose ranges mix finishes.</summary>
@@ -57,10 +58,10 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     public PaintMakerHarvest Harvest { get; init; } = new();
 
     /// <summary>The barcode of the paint with this code, where the maker makes them of its codes: 9001 is 09001 in it, 434 is 00434, and of 71.001 and AMIG0001 only the digits count.
-    /// Behind a dash (ATOM-20000) the number must have all five, unless <see cref="BarcodeLetters"/> has the letters: IONIC-0050 is another paint than AMIG0050.</summary>
+    /// Behind a dash (ATOM-20000) the number must have all five, unless <see cref="BarcodeNumbers"/> has the code: IONIC-0050 is another paint than AMIG0050.</summary>
     public string? BarcodeOf(string? code)
     {
-        if (BarcodeBlock is null || (Lettered(code ?? "") ?? Number(code ?? "")) is not { } number) return null;
+        if (BarcodeBlock is null || (Rewritten(code ?? "") ?? Number(code ?? "")) is not { } number) return null;
         var body = BarcodeBlock + number;
         return body + Barcode.CheckDigit(body);
     }
@@ -68,9 +69,9 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     private static string? Number(string code) =>
         NumberIn().Match(code) is { Success: true } number ? (number.Groups[1].Value + number.Groups[2].Value + number.Groups[3].Value + number.Groups[4].Value).PadLeft(5, '0') : null;
 
-    private string? Lettered(string code) =>
-        LettersIn().Match(code) is { Success: true } parts && BarcodeLetters.TryGetValue(parts.Groups[1].Value, out var digits) && digits.Length + parts.Groups[2].Length == 5
-            ? digits + parts.Groups[2].Value : null;
+    private string? Rewritten(string code) =>
+        BarcodeNumbers.Where(rule => DataPattern.Whole(rule.Key).IsMatch(code))
+            .Select(rule => DataPattern.Whole(rule.Key).Replace(code, DataPattern.Replacement(rule.Value))).FirstOrDefault(number => FiveDigits().IsMatch(number));
 
     /// <summary>The barcode of a paint for which nobody states one.</summary>
     public string? UnstatedBarcodeOf(string? code) => BarcodeCodes is not null && code is not null && DataPattern.Whole(BarcodeCodes).IsMatch(code) ? BarcodeOf(code) : null;
@@ -78,12 +79,13 @@ public sealed partial record PaintMaker : IJsonOnDeserialized
     void IJsonOnDeserialized.OnDeserialized()
     {
         DataPattern.Check(BarcodeCodes);
+        foreach (var (pattern, digits) in BarcodeNumbers) DataPattern.Check(pattern, digits);
         if (Website is not null && !Uri.IsWellFormedUriString(Website, UriKind.Absolute)) throw new JsonException($"website: '{Website}' is no address");
         if (MadeFor is not null && Hobbies.Count > 0) throw new JsonException("a brand has madeFor or hobbies, not both");
     }
 
     [GeneratedRegex(@"^(?:[A-Z]*(?:([0-9]{2})\.?([0-9]{2,3})|-([0-9]{5}))|([0-9]{3}))\z", RegexOptions.CultureInvariant)] private static partial Regex NumberIn();
-    [GeneratedRegex(@"^([A-Z]+)-?([0-9]+)\z", RegexOptions.CultureInvariant)] private static partial Regex LettersIn();
+    [GeneratedRegex(@"^[0-9]{5}\z", RegexOptions.CultureInvariant)] private static partial Regex FiveDigits();
 }
 
 public sealed record FormerBrand(DateOnly RenamedOn, string SucceededBy);

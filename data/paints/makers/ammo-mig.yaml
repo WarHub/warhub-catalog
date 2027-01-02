@@ -10,7 +10,7 @@ chartsBeforeList: [shop-one-shot-primers, shop-acrylics-disc] # the list has the
 # barcode: that of IONIC-0301 has the one of 0300, and that of R-0500 one that begins as no other of Rail Center does.
 barcodeBlock: '8432074'
 barcodeCodes: '.*'
-barcodeLetters: {IONIC: '9', R: '1', F: '00'}
+barcodeNumbers: {'IONIC-([0-9]{4})': '9\1', 'R-([0-9]{4})': '1\1', 'F-([0-9]{3})': '00\1'}
 finish: Matte
 # Sizes and containers are those of AMMO's catalogue of 2023, whose pages 8 to 15 (as printed) say what each range is and comes in,
 # and for Ionic and Rail Center those of the shop's pages.

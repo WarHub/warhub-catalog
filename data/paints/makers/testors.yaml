@@ -3,6 +3,13 @@ name: Testors
 maker: testors
 website: https://www.rustoleum.com
 hobbies: [scale-models]
+barcodeBlock: '0075611'
+barcodeNumbers: {'([0-9]{4})': '\10'} # 1103 is 11030 in it
+# 124 of 128 stated barcodes fit, and the listings of some 100 withdrawn paints in every range named here (2027-01-02). The four
+# are markers (25xx), which have a later edition in the last digit. Left out because no listing has them: Model Master Acryl (46xx)
+# and Model Master Acrylic Enamel (50xxx), and the numbers of six digits, whose barcodes are Rust-Oleum's. Listings have the barcodes of
+# 1307, 1320, 1325 and 1326 on bottles of Model Master Acryl too.
+barcodeCodes: '1(?!307|320|325|326)[1-46-9][0-9]{2}|2[0179][0-9]{2}|48[0-9]{2}|94[0-9]{2}|281[0-9]{2}|52[0-9]{3}|79[0-9]{3}'
 ranges:
   Enamel: {type: Standard, volumeMl: 7, container: bottle}
   Enamel Spray: {type: Spray, volumeMl: 89, container: spray}

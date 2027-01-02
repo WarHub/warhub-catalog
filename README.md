@@ -259,7 +259,7 @@ with a small page made up for it.
 
 If the maker states no barcodes, `data/paints/store-sources.yaml` names shops that do, the most trusted
 first, and `warhub stores <brand>` reads them. If the barcodes are made of the maker's codes, write `barcodeBlock` into
-the maker's file, with `barcodeLetters` where the letters of a code are digits in the barcode, and under `barcodeCodes` the
+the maker's file, with `barcodeNumbers` where a code has other digits in the barcode than its own, and under `barcodeCodes` the
 codes of the ranges in which a source confirms it. The barcodes that nobody states are published as `calculatedEans`.
 
 ### Add a colour chart
