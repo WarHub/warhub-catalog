@@ -6,9 +6,11 @@ hobbies: [scale-models]
 arcturus: Tamiya
 chartsBeforeList: [tile-spray, tile-acrylic-flat, tile-acrylic-gloss, tile-acrylic-mini-flat, tile-acrylic-mini-gloss, tile-enamel-flat, tile-enamel-gloss] # the maker's own hexagons. Those of the lacquers and the AS sprays are too far from other makers' paints of the same name
 barcodeBlock: '4950344'
-# Of the items of five digits 43 stated barcodes fit and one does not (87183, 2026-12-30). Of the special cans (89xxx) only 89911 is
-# among the 43: few shops have a page of them.
-barcodeCodes: '89[0-9]{3}'
+# By item number, because the code of many is another (TS-1 is 85001). Shops confirm the rule for 10 of the polycarbonate paints
+# (820xx), all four Scenic Sprays (855xx), 16 of the Mini 4WD markers (891xx, 892xx) and 89911 of the special cans; of the Mini 4WD
+# sprays (853xx), which are newer than those, no shop states one (2027-01-02). The rule does not hold for the Paint Markers (890xx,
+# 893xx), the lacquers (821xx) and the sprays up to 85050 and 86054: theirs are older numbers, or Japanese ones of eight digits.
+barcodeCodes: '820[0-2][0-9]|85[35][0-9]{2}|89[129][0-9]{2}'
 ranges:
   Acrylics Flat: {type: Standard, volumeMl: 23, container: jar}
   Acrylics Gloss: {type: Standard, volumeMl: 23, container: jar}

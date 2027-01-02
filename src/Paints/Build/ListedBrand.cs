@@ -140,7 +140,10 @@ internal static class ListedBrand
         // A paint that is only sold in a box has no barcode, and one that got another label left its number to that.
         var soldSeparately = paint.SoldSeparately ?? (range?.OnlyInBoxes == true ? false : null);
         var hasOwn = soldSeparately != false && draft.Decision?.SupersededBy is null;
-        var ean = (hasOwn ? brand.Maker.UnstatedBarcodeOf(paint.ProductCode) : null) ?? paint.Ean ?? entry?.Ean;
+        IReadOnlyList<Sku> skus = paint.Skus.Count > 0 ? paint.Skus : Skus(entry?.ItemNumber);
+        // An item number is often that of one bottle of several, so what somebody states of the paint counts before it.
+        var ean = (hasOwn ? brand.Maker.UnstatedBarcodeOf(paint.ProductCode) : null) ?? paint.Ean ?? entry?.Ean
+            ?? (hasOwn ? skus.Select(sku => brand.Maker.UnstatedBarcodeOf(sku.Code)).FirstOrDefault(barcode => barcode is not null) : null);
         // One date is true of all prices, so they come from one place.
         var priced = paint.PriceDate is null ? entry : null;
         // The maker's page says what is in the pot, then the list, then the range.
@@ -152,7 +155,7 @@ internal static class ListedBrand
             Status = entry?.Status ?? paint.Status,
             Ean = ean,
             AdditionalEans = Merge.Others(ean, [.. paint.AdditionalEans, .. entry?.AdditionalEans ?? []]),
-            Skus = paint.Skus.Count > 0 ? paint.Skus : Skus(entry?.ItemNumber),
+            Skus = skus,
             Url = paint.Url ?? MakersPage(entry?.Source, entry?.SourceUrl),
             ImageUrl = paint.ImageUrl ?? entry?.ImageUrl,
             PriceGbp = paint.PriceGbp ?? priced?.PriceGbp,

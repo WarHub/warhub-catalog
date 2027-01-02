@@ -570,8 +570,26 @@ public class ListedBrandTests
     [InlineData("X-501", null)]
     [InlineData("Z-1001", null)]
     [InlineData("AMIG1001", "9900000010010")]
-    public void The_letters_of_a_code_can_be_digits_in_its_barcode(string code, string? barcode) =>
-        Assert.Equal(barcode, new Small { Maker = "barcodeBlock: '9900000'\nbarcodeCodes: '.*'\nbarcodeLetters: {X: '9', YY: '80'}", Upstream = [$"Red|{code}|Base|#FF0000"] }.Paint.Ean);
+    [InlineData("3001", "9900000300104")]
+    [InlineData("93012", "9900000009120")]
+    public void A_code_can_have_other_digits_in_the_barcode_than_its_own(string code, string? barcode) =>
+        Assert.Equal(barcode, new Small
+        {
+            Maker = "barcodeBlock: '9900000'\nbarcodeCodes: '.*'\nbarcodeNumbers: {'X-([0-9]+)': '9\\1', 'YY([0-9]{3})': '80\\1', '(3[0-9]{3})': '\\10', '930([0-9]{2})': '009\\1'}",
+            Upstream = [$"Red|{code}|Base|#FF0000"],
+        }.Paint.Ean);
+
+    [Fact]
+    public void A_paint_whose_code_is_no_item_number_has_the_barcode_of_its_item_number_when_nobody_states_one()
+    {
+        var small = new Small
+        {
+            Maker = "barcodeBlock: '9900000'\nbarcodeCodes: '85[0-9]{3}'", Upstream = ["Red|TS-1|Sprays|#FF0000", "Blue|TS-2|Sprays|#0000FF", "Pink|TS-3|Sprays|#FF00FF"],
+            Enrich = "{Red|Sprays: {itemNumber: '85001', source: mfr-acme, sourceUrl: https://a}, Blue|Sprays: {itemNumber: '85002', ean: '9900000000028', source: mfr-acme, sourceUrl: https://a}, "
+                + "Pink|Sprays: {itemNumber: '86003', source: mfr-acme, sourceUrl: https://a}}",
+        };
+        Assert.Equal(("9900000850012", "9900000000028", null), (small["acme/red"].Ean, small["acme/blue"].Ean, small["acme/pink"].Ean));
+    }
 
     [Fact]
     public void Where_no_source_confirms_the_rule_a_paint_has_only_a_barcode_that_somebody_states()
