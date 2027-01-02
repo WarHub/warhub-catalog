@@ -1,4 +1,27 @@
 conflicts:
+  - type: barcode-db-unjoined
+    key: bdb-goupc:8436564929303
+    name: AK Interactive Watercolor Pencil Buff
+    ean: '8436564929303'
+  - type: barcode-db-unjoined
+    key: bdb-upcitemdb:8436564929303
+    name: Ak Interactive Buff Color Weathering Pencil Ak10029
+    ean: '8436564929303'
+  - type: sku-group-ean-conflict
+    source: ret-radaddel
+    sku: '109040'
+    keys: [ret-radaddel:/base-castellan-green-21-14, ret-radaddel:base-castellan-green-21-14]
+    eans: ['5011921196265', '5011921196333']
+  - type: sku-group-ean-conflict
+    source: ret-radaddel
+    sku: '109047'
+    keys: [ret-radaddel:/base-xv-88-12ml-21-21, ret-radaddel:base-xv-88-12ml-21-21]
+    eans: ['5011921196265', '5011921196333']
+  - type: sku-group-ean-conflict
+    source: ret-radaddel
+    sku: '111576'
+    keys: [ret-radaddel:/aeldari-farseer, ret-radaddel:aeldari-farseer]
+    eans: ['5011921172382', '5011921255658']
   - type: sku-group-ean-conflict
     source: ret-radaddel
     sku: '128864'
@@ -9,6 +32,11 @@ conflicts:
     sku: '128865'
     keys: [ret-radaddel:/tau-empire-kroot-trail-shaper, ret-radaddel:tau-empire-kroot-trail-shaper]
     eans: ['5011921204946', '5011921255610']
+  - type: sku-group-ean-conflict
+    source: ret-radaddel
+    sku: '129674'
+    keys: [ret-radaddel:/adepta-sororitas-ministorum-priest, ret-radaddel:adepta-sororitas-ministorum-priest]
+    eans: ['5011921183609', '5011921256174']
   - type: sku-group-ean-conflict
     source: ret-radaddel
     sku: '131282'

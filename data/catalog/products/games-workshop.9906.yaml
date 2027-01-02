@@ -6020,12 +6020,18 @@ products:
     gameSystems: [middle-earth]
     category: miniatures
     status: current
-    basis: {status: maker, category: code, gameSystems: classified}
+    availability: in_stock
+    basis: {status: maker, category: code, gameSystems: mapped}
     firstListed: '2015-05-24'
     priceGbp: 27.0
     priceDate: '2026-07-23'
-    url: https://web.archive.org/web/20150524075304/http://www.games-workshop.com/en-GB/Cave-Troll
-    evidence: [arc-gw-webstore:/en-GB/Cave-Troll, mfr-gw-trade:99061466020]
+    url: https://radaddel.de/products/cave-troll-lotr-evil
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/131271-cave-troll-lotr-evil-99061466060-1.webp?v=1781218086
+    evidence:
+      - arc-gw-webstore:/en-GB/Cave-Troll
+      - mfr-gw-trade:99061466020
+      - ret-radaddel:/cave-troll-lotr-evil
+      - ret-radaddel:cave-troll-lotr-evil
   - id: games-workshop/99061466022
     name: Bat Swarm
     productCode: '99061466022'
@@ -6333,8 +6339,6 @@ products:
       - mfr-gw-algolia:P-201885-99061466060
       - mfr-gw-trade:99061466060
       - ret-goblingaming:forces-of-evil-cave-troll
-      - ret-radaddel:/cave-troll-lotr-evil
-      - ret-radaddel:cave-troll-lotr-evil
       - ret-tistaminis:middle-earth-sbg-cave-troll-pre-order
       - ret-tistaminis:warhammer-lord-of-the-rings-cave-troll
   - id: games-workshop/99061499014
