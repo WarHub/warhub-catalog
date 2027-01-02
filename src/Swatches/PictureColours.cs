@@ -102,7 +102,7 @@ internal static partial class PictureColours
         {
             null => paint.ImageUrl,
             "{name}" => spelling,
-            _ when spelling?.Contains("://", StringComparison.Ordinal) == true => spelling,
+            _ when spelling?.StartsWith("http", StringComparison.Ordinal) == true => spelling,
             var template => template.Replace("{name}", spelling ?? Slug.Paint(paint.Name), StringComparison.Ordinal)
                 .Replace("{Name}", spelling ?? Hyphenated(paint.Name), StringComparison.Ordinal)
                 .Replace("{code}", paint.ProductCode, StringComparison.Ordinal),

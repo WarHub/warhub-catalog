@@ -176,6 +176,17 @@ public sealed class SwatchRunTests : IDisposable
     }
 
     [Fact]
+    public async Task An_archived_address_may_stand_in_a_template()
+    {
+        shop.WriteBrand("acme", $"name: Rust, productCode: A1, {Details("Base", "")}");
+        AddPictures();
+        shop.Files["http://archive.test/web/2001id_/http://maker.test/a1.png"] = shop.Files["http://maker.test/red"];
+        Charts("{id: chips, type: item-image, urlTemplate: 'http://archive.test/web/{name}.png', region: {}, spellings: {Rust: '2001id_/http://maker.test/a1'}}");
+        await shop.Run();
+        Assert.Equal((Red.Hex, "http://archive.test/web/2001id_/http://maker.test/a1.png"), (Assert.Single(shop.Swatches("acme")).Value.Hex, shop.Swatches("acme").Values.Single().Source));
+    }
+
+    [Fact]
     public async Task What_is_true_of_a_whole_chart_stands_once_and_a_colour_from_another_file_or_an_unknown_one_keeps_its_word()
     {
         shop.WriteBrand("acme", $"name: One, productCode: A1, {Details("Base", "")}", $"name: Two, productCode: A2, {Details("Base", "")}", $"name: Old, productCode: A7, {Details("Base", "#111111")}", $"name: Shop, {Details("Base", "#222222")}",

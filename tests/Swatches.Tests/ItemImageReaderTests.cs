@@ -45,4 +45,17 @@ public class ItemImageReaderTests
         Assert.Equal(White, ItemImageReader.Read(Picture((_, _) => White), "1", chart).Colour);
         Assert.Equal(Confidence.Medium, ItemImageReader.Read(Picture(Stripes), "1", chart).Confidence);
     }
+
+    [Theory]
+    [InlineData(1.5, 1, 255, 150, 3)] // no channel gets brighter than white
+    [InlineData(1, 2, 157, 39, 0)]
+    public void A_chart_can_even_out_the_light_of_its_pictures(double brightness, double gamma, byte red, byte green, byte blue)
+    {
+        var chart = Chart with { Brightness = brightness, Gamma = gamma };
+        Assert.Equal(new Rgb(red, green, blue), ItemImageReader.Read(Picture((_, _) => new Rgb(200, 100, 2)), "1", chart).Colour);
+    }
+
+    [Fact]
+    public void Black_and_white_stay_when_the_middle_tones_get_darker() =>
+        Assert.Equal((Black, White), (Black.InLight(1, 1.6), White.InLight(1, 1.6)));
 }

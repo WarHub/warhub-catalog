@@ -144,6 +144,10 @@ public sealed record ItemImage : Chart
     public bool RejectBackdrop { get; init; } = true;
     /// <summary>How uneven the surface may be, as the standard deviation of a channel: 60 when left out.</summary>
     public int? MaxSpread { get; init; }
+    /// <summary>For pictures that are all too dark: what every channel is multiplied by. As much as brings them nearest to the known colours.</summary>
+    public double Brightness { get; init; } = 1;
+    /// <summary>For pictures that are all too bright: above 1, the middle tones get darker, and black and white stay. Found in the same way.</summary>
+    public double Gamma { get; init; } = 1;
     /// <summary>The region shows the cap or the bottle and not the paint, so what is read there is an estimate.</summary>
     public bool IsEstimate { get; init; }
     /// <summary>For the paints whose hue shifts, and no other: so many hues are read, which lie side by side in an order.</summary>

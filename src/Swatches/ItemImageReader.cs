@@ -26,7 +26,7 @@ public static class ItemImageReader
             var sample = image.Crop(box);
             if (chart.RejectBackdrop && sample.Median.DistanceTo(Backdrop) < BackdropDistance) refusals.Add("backdrop-white");
             else if (sample.Spread > (chart.MaxSpread ?? 60)) refusals.Add(string.Create(CultureInfo.InvariantCulture, $"busy (spread {sample.Spread:F0})"));
-            else return new Reading(code, 0, sample.Median, Reading.ConfidenceOf(sample), sample);
+            else return new Reading(code, 0, sample.Median.InLight(chart.Brightness, chart.Gamma), Reading.ConfidenceOf(sample), sample);
         }
         throw new InvalidDataException(string.Join("; ", refusals));
     }

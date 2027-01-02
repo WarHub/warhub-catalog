@@ -21,6 +21,14 @@ public readonly record struct Rgb(byte Red, byte Green, byte Blue)
     /// <summary>How different two colours look (CIEDE2000): 1 is just visible, 5 is close.</summary>
     public double DeltaE(Rgb other) => Colour.DeltaE2000(Lab, other.Lab);
 
+    /// <summary>The colour that a picture would show in another light: <see cref="ItemImage"/> says what the numbers do.</summary>
+    public Rgb InLight(double brightness, double gamma)
+    {
+        return new Rgb(Lit(Red), Lit(Green), Lit(Blue));
+
+        byte Lit(byte channel) => (byte)Math.Clamp(Math.Round(255 * Math.Pow(channel / 255.0, gamma) * brightness), 0, 255);
+    }
+
     /// <summary>The middle value of each channel. Unlike a mean it ignores a highlight, printed text or a chip's border.</summary>
     public static Rgb Median(IReadOnlyCollection<Rgb> colours)
     {
