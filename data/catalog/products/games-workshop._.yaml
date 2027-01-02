@@ -2344,6 +2344,18 @@ products:
     url: https://www.sceneryworkshop.nl/en/abaddon-black-base-paint-12ml-21-25.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171150/image.jpg
     evidence: [ret-sceneryworkshop:128283676]
+  - id: games-workshop/adepta-sororitas-ministorum-priest
+    name: 'Adepta Sororitas: Ministorum Priest'
+    ean: '5011921256174'
+    eanConfidence: provisional
+    gameSystems: [warhammer-40k]
+    status: current
+    availability: in_stock
+    basis: {status: retailer, category: unknown, gameSystems: mapped}
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/adepta-sororitas-ministorum-priest
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/129674-adepta-sororitas-ministorum-priest-99070108011-1.webp?v=1784587068
+    evidence: [ret-radaddel:adepta-sororitas-ministorum-priest]
   - id: games-workshop/adeptus-custodes-datenblattkarten-deutsch
     name: 'Adeptus Custodes: Datenblattkarten (deutsch)'
     ean: '5011921209750'
@@ -2381,6 +2393,18 @@ products:
     lastListed: '2025-04-27'
     url: https://web.archive.org/web/20250427175805/https://tistaminis.com/products/adeptus-titanicus-warlord-battle-titan-weapon-card-pack-new
     evidence: [arc-tistaminis:/products/adeptus-titanicus-warlord-battle-titan-weapon-card-pack-new]
+  - id: games-workshop/aeldari-farseer
+    name: 'Aeldari: Farseer'
+    ean: '5011921255658'
+    eanConfidence: provisional
+    gameSystems: [warhammer-40k]
+    status: current
+    availability: in_stock
+    basis: {status: retailer, category: unknown, gameSystems: mapped}
+    firstListed: '2025-12-28'
+    url: https://radaddel.de/products/aeldari-farseer
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/111576-aeldari-farseer-99070104011-1.webp?v=1781227368
+    evidence: [ret-radaddel:aeldari-farseer]
   - id: games-workshop/age-of-darkness-rulebook
     name: 'Age of Darkness: Rulebook'
     gameSystems: [horus-heresy]
@@ -2592,19 +2616,6 @@ products:
     url: https://www.sceneryworkshop.nl/en/apothecary-white-contrast-paint-18ml-29-34.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171429/image.jpg
     evidence: [ret-sceneryworkshop:128283945]
-  - id: games-workshop/aragorn-the-black-gate-lotr-good
-    name: Aragorn (The Black Gate) (LOTR - Good)
-    ean: '0501192102409'
-    eanConfidence: provisional
-    gameSystems: [middle-earth]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2025-12-28'
-    url: https://radaddel.de/products/aragorn-the-black-gate-lotr-good
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/131232-aragorn-the-black-gate-lotr-good-99801464006-1.webp?v=1781218017
-    evidence: [ret-radaddel:/aragorn-the-black-gate-lotr-good, ret-radaddel:aragorn-the-black-gate-lotr-good]
   - id: games-workshop/armageddon-season-of-fire-pb-english
     name: 'Armageddon: Season of Fire (Pb) (English)'
     sku: BL3356
@@ -4070,23 +4081,12 @@ products:
     lastListed: '2026-07-14'
     url: https://www.radaddel.de/horus-heresy-sammelband-1-deutsch
     evidence: [ret-radaddel:/horus-heresy-sammelband-1-deutsch]
-  - id: games-workshop/journal-tactica-battle-of-tallarn-pt-2
-    name: 'Journal Tactica: Battle of Tallarn Pt: 2'
-    shortCode: 31-190
-    sku: 31-190
-    gameSystems: [horus-heresy]
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: unknown, gameSystems: mapped}
-    firstListed: '2026-12-26'
-    url: https://tistaminis.com/products/journal-tactica-battle-of-tallarn-pt-2-pre-order
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_12_TR-31-190_60033046001_The_Horus_Heresy_Journal_Tactica_The_Battle_Of_Tallarn_PartTwo_ENG.jpg?v=1798344697
-    evidence: [ret-tistaminis:journal-tactica-battle-of-tallarn-pt-2-pre-order]
   - id: games-workshop/journal-tactica-battle-of-tallarn-pt-2-english
     name: 'Journal Tactica: Battle of Tallarn Pt: 2 (English)'
+    shortCode: 31-190
+    sku: 31-190
     ean: '9781837791989'
-    eanConfidence: provisional
-    language: en
+    eanConfidence: confirmed
     gameSystems: [horus-heresy]
     status: current
     availability: in_stock
@@ -4094,7 +4094,9 @@ products:
     firstListed: '2026-12-26'
     url: https://radaddel.de/products/journal-tactica-battle-of-tallarn-pt-2-englisch
     imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/journal-tactica-battle-of-tallarn-pt-2-englisch-games-workshop-radaddel.webp?v=1798247133
-    evidence: [ret-radaddel:journal-tactica-battle-of-tallarn-pt-2-englisch]
+    evidence:
+      - ret-radaddel:journal-tactica-battle-of-tallarn-pt-2-englisch
+      - ret-tistaminis:journal-tactica-battle-of-tallarn-pt-2-pre-order
   - id: games-workshop/khazalite-holds-armeeset-deutsch
     name: 'Khazalite Holds: Armeeset (deutsch)'
     ean: '5011921268085'
@@ -4546,17 +4548,6 @@ products:
     url: https://www.sceneryworkshop.nl/en/macragge-blue-base-paint-12ml-21-08.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171130/image.jpg
     evidence: [ret-sceneryworkshop:128283658]
-  - id: games-workshop/maggotkin-of-nurgle-plague-drones-seuchendrohnen
-    name: 'Maggotkin of Nurgle: Plague Drones / Seuchendrohnen'
-    gameSystems: [age-of-sigmar]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-12-03'
-    url: https://radaddel.de/products/maggotkin-of-nurgle-plague-drones-seuchendrohnen
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/maggotkin-of-nurgle-plague-drones-seuchendrohnen-games-workshop-radaddel.webp?v=1796347133
-    evidence: [ret-radaddel:maggotkin-of-nurgle-plague-drones-seuchendrohnen]
   - id: games-workshop/martian-ironcrust-technical-paint-24ml
     name: Martian Ironcrust - Technical Paint - 24ml
     shortCode: 27-25
@@ -4841,17 +4832,6 @@ products:
     url: https://www.sceneryworkshop.nl/en/ork-flesh-contrast-paint-18ml-29-22.html
     imageUrl: https://cdn.webshopapp.com/shops/7221/files/387171405/image.jpg
     evidence: [ret-sceneryworkshop:128283933]
-  - id: games-workshop/orks-kommand-krew
-    name: 'Orks: Kommand Krew'
-    gameSystems: [warhammer-40k]
-    category: miniatures
-    status: current
-    availability: in_stock
-    basis: {status: retailer, category: code, gameSystems: mapped}
-    firstListed: '2026-08-22'
-    url: https://radaddel.de/products/orks-kommand-krew
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/orks-kommand-krew-games-workshop-radaddel.webp?v=1788226366
-    evidence: [ret-radaddel:orks-kommand-krew]
   - id: games-workshop/orruk-flesh-base-paint-12ml
     name: Orruk Flesh - Base Paint - 12ml
     shortCode: 21-56

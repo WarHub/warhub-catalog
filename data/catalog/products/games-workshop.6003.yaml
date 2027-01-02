@@ -1740,7 +1740,6 @@ products:
       - ret-goblingaming:warhammer-40k-codex-adeptus-custodes-eng-10th-edition
       - ret-radaddel:/adeptus-custodes-codex-englisch
       - ret-radaddel:adeptus-custodes-codex-10th-edition-englisch
-      - ret-radaddel:adeptus-custodes-codex-englisch
       - ret-tistaminis:codex-adeptus-custodes-1
   - id: games-workshop/60030108020
     name: 'Codex: Adepta Sororitas (Hardback) (English)'
@@ -2487,10 +2486,13 @@ products:
     status: current
     availability: out_of_stock
     basis: {status: maker, category: code, gameSystems: mapped}
-    releaseDate: '2026-10-17'
-    url: https://tistaminis.com/products/codex-adeptus-custodes-pre-order
-    imageUrl: https://cdn.shopify.com/s/files/1/0022/6158/1926/files/https___trade.games-workshop.com_assets_2026_10_60030143001_ENGAdeptusCustodesCodex01.jpg?v=1790993498
-    evidence: [mfr-gw-trade:60030143001, ret-tistaminis:codex-adeptus-custodes-pre-order]
+    firstListed: '2026-08-21'
+    url: https://radaddel.de/products/adeptus-custodes-codex-englisch
+    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/adeptus-custodes-codex-englisch-games-workshop-radaddel.webp?v=1790989802
+    evidence:
+      - mfr-gw-trade:60030143001
+      - ret-radaddel:adeptus-custodes-codex-englisch
+      - ret-tistaminis:codex-adeptus-custodes-pre-order
   - id: games-workshop/60030199037
     name: 'Codex: Stronghold Assault (English)'
     productCode: '60030199037'

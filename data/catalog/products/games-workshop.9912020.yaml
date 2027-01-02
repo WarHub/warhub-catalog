@@ -488,20 +488,18 @@ products:
     faction: grand-alliance-chaos
     category: miniatures
     status: discontinued
-    availability: in_stock
-    basis: {status: maker, category: code, gameSystems: mapped}
+    basis: {status: maker, category: code, gameSystems: code}
     firstListed: '2015-09-22'
+    lastListed: '2026-07-14'
     withdrawnDate: '2023-03-20'
     priceGbp: 34.5
     priceDate: '2015-09-23'
-    url: https://radaddel.de/products/blades-of-khorne-wrathmongers
-    imageUrl: https://cdn.shopify.com/s/files/1/0706/8699/8771/files/114992-blades-of-khorne-wrathmongers-99120201248-1.webp?v=1781190818
+    url: https://web.archive.org/web/20150923004010/http://www.games-workshop.com/en-GB/Khorne-Bloodbound-Skullreapers
     evidence:
       - arc-gw-webstore:/en-GB/Khorne-Bloodbound-Skullreapers
       - arc-gw-webstore:/en-GB/Khorne-Bloodbound-Wrathmongers
       - mfr-gw-trade:99120201042
       - ret-radaddel:/blades-of-khorne-wrathmongers
-      - ret-radaddel:blades-of-khorne-wrathmongers
   - id: games-workshop/99120201043
     name: Mighty Skullcrushers
     productCode: '99120201043'
@@ -3788,6 +3786,7 @@ products:
     status: current
     availability: in_stock
     basis: {status: maker, category: mapped, gameSystems: stated}
+    firstListed: '2025-12-28'
     priceGbp: 41.0
     priceDate: '2026-09-30'
     url: https://www.warhammer.com/en-GB/shop/Khorne-Bloodbound-Wrathmongers
@@ -3798,6 +3797,7 @@ products:
       - mfr-gw-algolia:prod2980135-99120201248
       - mfr-gw-trade:99120201248
       - ret-goblingaming:khorne-bloodbound-wrathmongers
+      - ret-radaddel:blades-of-khorne-wrathmongers
   - id: games-workshop/99120201250
     name: Centaurion Marshal
     productCode: '99120201250'
