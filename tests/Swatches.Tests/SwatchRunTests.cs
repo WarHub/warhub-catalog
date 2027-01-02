@@ -175,6 +175,31 @@ public sealed class SwatchRunTests : IDisposable
         Assert.Equal([(Red.Hex, "http://maker.test/blood-red.png"), (Green.Hex, "http://maker.test/disseneter.png")], shop.Swatches("acme").Values.Select(entry => (entry.Hex!, entry.Source!)));
     }
 
+    [Theory]
+    [InlineData("2001id_/http://maker.test/a1", "http://archive.test/web/2001id_/http://maker.test/a1.png")]
+    [InlineData("http-red", "http://archive.test/web/http-red.png")]
+    [InlineData("HTTP://maker.test/red", "HTTP://maker.test/red")]
+    public async Task A_spelling_is_a_whole_address_only_when_it_begins_as_one(string spelling, string address)
+    {
+        shop.WriteBrand("acme", $"name: Rust, productCode: A1, {Details("Base", "")}");
+        shop.Files[address] = Draw(20, 20, (_, _) => Red).ToPng();
+        Charts($"{{id: chips, type: item-image, urlTemplate: 'http://archive.test/web/{{name}}.png', region: {{}}, spellings: {{Rust: '{spelling}'}}}}");
+        await shop.Run();
+        Assert.Equal((Red.Hex, address), (Assert.Single(shop.Swatches("acme")).Value.Hex, shop.Swatches("acme").Values.Single().Source));
+    }
+
+    [Fact]
+    public async Task The_colours_of_a_gradient_are_in_the_light_of_the_chart_too()
+    {
+        shop.WriteBrand("acme", $"name: Shift, productCode: A1, imageUrl: 'http://maker.test/shift', {Details("Base", "", ", effects: [colour-shift]")}");
+        shop.Files["http://maker.test/shift"] = Draw(90, 20, (x, _) => x < 30 ? new(100, 20, 20) : x < 60 ? new(60, 60, 20) : new(20, 100, 20)).ToPng();
+        Charts("{id: tiles, type: item-image, region: {}, maxSpread: 255, gradientStops: 3, brightness: 2}");
+        await shop.Run();
+        var swatch = Assert.Single(shop.Swatches("acme")).Value;
+        Assert.Equal("#787828", swatch.Hex);
+        Assert.Equal("#C82828 #787828 #28C828", string.Join(' ', swatch.Gradient!.Stops.Select(stop => stop.Hex)));
+    }
+
     [Fact]
     public async Task What_is_true_of_a_whole_chart_stands_once_and_a_colour_from_another_file_or_an_unknown_one_keeps_its_word()
     {
@@ -485,6 +510,8 @@ public sealed class SwatchRunTests : IDisposable
     [Theory]
     [InlineData("{id: c, type: grid-image, url: x, grid: {cellWidth: 1, cellHeight: 1, cols: 1, rows: 1}, sample: {}, names: [A]}", "acme/c: a chart that prints names needs a set")]
     [InlineData("{id: c, type: grid-image, url: x, grid: {cellWidth: 1, cellHeight: 1, cols: 1, rows: 1}, sample: {}, codes: {prefix: A, start: 1}}", "acme/c: codes need a list or a maxCount")]
+    [InlineData("{id: c, type: item-image, region: {}, brightness: 0}", "acme/c: brightness and gamma are above 0")]
+    [InlineData("{id: c, type: item-image, region: {}, gamma: -1}", "acme/c: brightness and gamma are above 0")]
     [InlineData("{id: c, url: x, sample: {dx: 1, dy: 1, width: 1, height: 1}}", "acme/c: needs codePattern or anchorNames")]
     [InlineData("{id: c, url: x, sample: {dx: 1, dy: 1, width: 1, height: 1}, anchorNames: true}", "acme/c: a chart that prints names needs a set")]
     [InlineData("{id: c, type: gw-tiles, gate: {median: 1, p90: 1, minN: 1}, layouts: {Dry: svg}, calibrateWith: {Dry: [Dry]}}", "acme/c: calibrateWith: Dry is an svg set")]

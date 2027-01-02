@@ -18,6 +18,7 @@ public static class ChartFaults
         PdfChart { AnchorNames: true, Set: null } or GridImage { Codes: null, Places.Count: 0, Set: null } => ["a chart that prints names needs a set, because two ranges may share a name"],
         GridImage { Codes: { List: null, MaxCount: null } } => ["codes need a list or a maxCount"],
         PdfChart { AnchorNames: false, CodePattern: null } => ["needs codePattern or anchorNames"],
+        ItemImage { Brightness: not > 0 } or ItemImage { Gamma: not > 0 } => ["brightness and gamma are above 0, because 0 makes every paint black or white"],
         GwTiles tiles => Calibration.FindFaults(tiles),
         _ => [],
     };

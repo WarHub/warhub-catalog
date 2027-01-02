@@ -11,7 +11,7 @@ public sealed record Reading(string Label, int Page, Rgb Colour, Confidence Conf
     /// <summary>The tones from left to right, when the chart draws the paint as a run of them; of a sheen, from dark to bright.</summary>
     public IReadOnlyList<GradientStop> Stops { get; init; } = [];
 
-    /// <summary>The part of <see cref="Crop"/> that the colour was read off, where it is not all of it.</summary>
+    /// <summary>What the colour was read off, where that is only a part of <see cref="Crop"/>, or the same in another light.</summary>
     public RgbImage Measured { get => field ?? Crop; init; }
 
     /// <summary>JPEG noise and grain stay below 18; a brushed metal or a gradient does not.</summary>
