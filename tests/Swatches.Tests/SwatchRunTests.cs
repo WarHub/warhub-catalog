@@ -510,6 +510,8 @@ public sealed class SwatchRunTests : IDisposable
     [Theory]
     [InlineData("{id: c, type: grid-image, url: x, grid: {cellWidth: 1, cellHeight: 1, cols: 1, rows: 1}, sample: {}, names: [A]}", "acme/c: a chart that prints names needs a set")]
     [InlineData("{id: c, type: grid-image, url: x, grid: {cellWidth: 1, cellHeight: 1, cols: 1, rows: 1}, sample: {}, codes: {prefix: A, start: 1}}", "acme/c: codes need a list or a maxCount")]
+    [InlineData("{id: c, type: item-image, region: {}, brightness: 0}", "acme/c: brightness and gamma are above 0")]
+    [InlineData("{id: c, type: item-image, region: {}, gamma: -1}", "acme/c: brightness and gamma are above 0")]
     [InlineData("{id: c, url: x, sample: {dx: 1, dy: 1, width: 1, height: 1}}", "acme/c: needs codePattern or anchorNames")]
     [InlineData("{id: c, url: x, sample: {dx: 1, dy: 1, width: 1, height: 1}, anchorNames: true}", "acme/c: a chart that prints names needs a set")]
     [InlineData("{id: c, type: gw-tiles, gate: {median: 1, p90: 1, minN: 1}, layouts: {Dry: svg}, calibrateWith: {Dry: [Dry]}}", "acme/c: calibrateWith: Dry is an svg set")]
