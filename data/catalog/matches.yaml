@@ -53,6 +53,8 @@ joins:
   'ret-gamenerdz:/warhammer-40k-datacards-genestealer-cults': games-workshop/60220117002
   'ret-radaddel:citadel-water-pot': games-workshop/99229999171
   'ret-radaddel:khazalite-holds-magmic-fyrd-spearhead': games-workshop/99120205084
+  # Its barcode is that of the 24 ml pot, and rejectEans takes it off. The name and the size are those of the 18 ml.
+  'ret-sceneryworkshop:128283876': games-workshop/99189953049
   'ret-radaddel:maggotkin-of-nurgle-faction-pack-englisch': games-workshop/60050201011
   'ret-radaddel:skaven-schriftrollenkarten-deutsch': games-workshop/04050206002
   'ret-radaddel:sons-of-behemat-battletome-englisch': games-workshop/60030231001
@@ -435,6 +437,9 @@ reassignManufacturer:
 # item's own manufacturer gives it another barcode, or the number is another product's, by its
 # prefix or by its place among the maker's numbers. That two sources disagree is not enough.
 rejectEans:
+  # Scenery Workshop gives the pot of 18 ml of Reikland Fleshshade the barcode of the pot of 24 ml that it replaced. GW's
+  # trade sheet has 5011921176434 for 99189953049, the 18 ml, and two Polish shops have this one for 24 ml (2027-01-02).
+  'ret-sceneryworkshop:128283876': ['5011921069057']
   # Tistaminis has one barcode for two boxes of Wargames Atlantic. Sorcerer's Spoils is the older one, and the page of
   # the newer is a copy of its page (2026-12-29).
   'ret-tistaminis:wargames-atlantic-monstrous-mutations': ['673498518953']
